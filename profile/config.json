@@ -1,0 +1,65 @@
+{
+  "username": "exonxo",
+  "name": "PROLOY",
+  "role": "UX designer and vibe coder",
+  "location": "",
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": { "left": 0.04, "top": 0.2, "size": 0.66 }
+  },
+  "about": [
+    { "message": "Building playbawaal: 14 desi party games for TV + phones", "date": "today" },
+    { "message": "Learning to ship faster with AI coding tools", "date": "this week" },
+    { "message": "Shipped Food-Tracker", "date": "last month" },
+    { "message": "Started vibe coding alongside UX design", "date": "2024" }
+  ],
+  "stack": [
+    "Figma", "Framer", "TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Node.js",
+    "HTML5", "CSS", "Supabase", "Git", "GitHub", "Vercel", "Claude", "Notion"
+  ],
+  "projects": [
+    {
+      "name": "playbawaal",
+      "url": "https://github.com/exonxo/playbawaal",
+      "description": "A multiplayer party game collection of 14 desi games, played on a TV with players' phones.",
+      "language": "TypeScript",
+      "tags": ["multiplayer", "party games"]
+    },
+    {
+      "name": "Portfolio",
+      "url": "https://github.com/exonxo/Portfolio",
+      "description": "The code behind my design portfolio site.",
+      "language": "TypeScript",
+      "tags": ["portfolio", "ux"]
+    },
+    {
+      "name": "Easecarecrossplatform",
+      "url": "https://github.com/exonxo/Easecarecrossplatform",
+      "description": "EaseCare as a cross-platform app, built largely with AI coding tools.",
+      "language": "TypeScript",
+      "tags": ["cross-platform", "ai-built"]
+    },
+    {
+      "name": "Food-Tracker",
+      "url": "https://github.com/exonxo/Food-Tracker",
+      "description": "A simple tracker for logging what you eat.",
+      "language": "TypeScript",
+      "tags": ["tracker", "health"]
+    }
+  ],
+  "links": [
+    { "label": "Website", "icon": "website", "url": "https://uxproloy.framer.website" },
+    { "label": "X", "icon": "X", "url": "https://x.com/proloyoncloud" },
+    { "label": "GitHub", "icon": "GitHub", "url": "https://github.com/exonxo" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
