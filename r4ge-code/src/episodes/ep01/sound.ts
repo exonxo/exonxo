@@ -38,7 +38,7 @@ export const SFX_CUES: SfxCue[] = [
   sfx('whoosh_long', A('crew', S2.map + 4), 0.28),
   sfx('ui_tick', A('crew', S2.fuel + 2), 0.4),
   sfx('ui_tick', A('crew', S2.regroup + 2), 0.4),
-  sfx('soft_chime', A('crew', S2.plan + 30), 0.35),
+  // (no chime on the pre-ride checklist: removed on client note "remove the chime sound on the intro")
   // ── S3 pace ──────────────────────────────────────────────
   sfx('engine_group_ambience', A('pace', 0), 0.28, {duration: SCENES.pace.dur, loop: true, fadeOut: 6}),
   ...S3.speedoTicks.map((f) => sfx('speedo_tick', A('pace', f), 0.5)),

@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {COLORS, FONTS, VIDEO} from '../../brand/tokens';
+import {COLORS, FONTS, POST, VIDEO} from '../../brand/tokens';
 import {EASE, ramp} from '../../lib/anim';
 import {Grain} from '../fx/Grain';
+import {WordmarkWall} from '../fx/BrandTexture';
 import {SAFE_X1, fitSize} from './metrics';
 
 /**
@@ -16,6 +17,10 @@ import {SAFE_X1, fitSize} from './metrics';
  *   logoHit     logo fades + settles 1.04 -> 1 (bass/sting lands here); optional "THE [R4GE] CODE" kicker above
  *   handleAt    Instagram handle pill (+ optional tagline) fades in under it
  * The R4GE mark is ALWAYS the PNG, never typeset.
+ *
+ * look="post" (ep01 v2+): the Instagram style sheet. Charcoal ground with the wordmark wall, white
+ * and red display caps, a bigger "JOIN US.", an ink-on-red pill, Poppins for the small lines.
+ * look="classic" keeps the v1 card (#0D0D0D, vignette, Inter).
  */
 export const OUTRO_LOGO_HIT = 92; // v1 default at duration 180
 
@@ -67,7 +72,9 @@ export const R4GEOutro: React.FC<{
   /** join CTA under the logo (v2): big title (red) at `at`, then a red "link in bio" pill at `subAt`.
    *  With it, the logo block moves up so title, pill, handle and tagline all sit above y ≈1300. */
   join?: {title: string; sub: string; at: number; subAt: number};
-}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop, cta = V1_CTA, ctaY = 800, ctaOutAt, logoHit, handleAt, seriesKicker, tagline, join}) => {
+  look?: 'classic' | 'post';
+}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop, cta = V1_CTA, ctaY = 800, ctaOutAt, logoHit, handleAt, seriesKicker, tagline, join, look = 'classic'}) => {
+  const post = look === 'post';
   const k = Math.max(0.6, duration / 180);
   const T = (f: number) => Math.round(f * k);
   const f = frame;
@@ -90,16 +97,16 @@ export const R4GEOutro: React.FC<{
   const logoH = (logoW * 1000) / 3654;
   const logoCy = join ? 730 : 820;
   const joinTop = logoCy + logoH / 2 + 58;
-  const joinSize = 104;
-  const pillTop = joinTop + joinSize * 1.05 + 22;
+  const joinSize = post && join ? Math.round(fitSize(join.title, 'headline', 2 * HALF_MAX - 20, 168, -0.02)) : 104;
+  const pillTop = joinTop + joinSize * (post ? 0.92 : 1.05) + (post ? 30 : 22);
   const handleTop = join ? pillTop + 66 + 46 : logoCy + logoH / 2 + 80;
   const ctaH = cta.reduce((h, l) => h + (l.small ? small * 1.08 + 34 : big * 1.08), 0);
   const kickerH = 46;
   const wordmarkW = (kickerH * 0.62 * 3654) / 699;
 
   return (
-    <AbsoluteFill style={{background: COLORS.bg, overflow: 'hidden'}}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 42% at 50% 44%, #1B1B1D 0%, ${COLORS.bg} 72%)`}} />
+    <AbsoluteFill style={{background: post ? POST.charcoal : COLORS.bg, overflow: 'hidden'}}>
+      {post ? <WordmarkWall /> : <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 42% at 50% 44%, #1B1B1D 0%, ${COLORS.bg} 72%)`}} />}
       {ctaK > 0.001 && ctaBackdrop ? <AbsoluteFill style={{opacity: ctaK}}>{ctaBackdrop}</AbsoluteFill> : null}
       {ctaK > 0.001 && (
         <Row top={ctaY - ctaH / 2} style={{opacity: ctaK, transform: `translateY(${((1 - ctaIn) * 36 - ctaOut * 16).toFixed(1)}px)`}}>
@@ -107,13 +114,13 @@ export const R4GEOutro: React.FC<{
             <div
               key={i}
               style={{
-                fontFamily: l.small ? FONTS.body : FONTS.headline,
+                fontFamily: l.small ? (post ? FONTS.post : FONTS.body) : FONTS.headline,
                 fontStretch: l.small ? undefined : FONTS.headlineStretch,
-                fontWeight: l.small ? 600 : 900,
-                fontSize: l.small ? small : big,
+                fontWeight: l.small ? (post ? 500 : 600) : 900,
+                fontSize: l.small ? (post ? Math.round(small * 1.12) : small) : big,
                 lineHeight: 1.08,
-                letterSpacing: l.small ? '0.18em' : '-0.01em',
-                color: l.red ? COLORS.red : l.small ? 'rgba(245,245,245,0.72)' : COLORS.white,
+                letterSpacing: l.small ? (post ? '0' : '0.18em') : '-0.01em',
+                color: l.red ? (post ? POST.red : COLORS.red) : l.small ? (post ? POST.white : 'rgba(245,245,245,0.72)') : post ? POST.white : COLORS.white,
                 marginTop: l.small ? 34 : 0,
                 whiteSpace: 'nowrap',
                 textShadow: '0 4px 24px rgba(0,0,0,0.6)',
@@ -128,10 +135,16 @@ export const R4GEOutro: React.FC<{
         <>
           {seriesKicker && (
             <Row top={logoCy - logoH / 2 - kickerH - 58} style={{opacity: logoK}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 16, height: kickerH, fontFamily: FONTS.body, fontWeight: 700, fontSize: 30, letterSpacing: '0.32em', color: 'rgba(245,245,245,0.78)'}}>
+              <div
+                style={
+                  post
+                    ? {display: 'flex', alignItems: 'center', gap: 16, height: kickerH, fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: 26, letterSpacing: '0.14em', color: POST.white}
+                    : {display: 'flex', alignItems: 'center', gap: 16, height: kickerH, fontFamily: FONTS.body, fontWeight: 700, fontSize: 30, letterSpacing: '0.32em', color: 'rgba(245,245,245,0.78)'}
+                }
+              >
                 <span>THE</span>
                 <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{width: wordmarkW, display: 'block'}} />
-                <span style={{marginRight: '-0.32em'}}>CODE</span>
+                <span style={{marginRight: post ? '-0.14em' : '-0.32em'}}>CODE</span>
               </div>
             </Row>
           )}
@@ -142,28 +155,34 @@ export const R4GEOutro: React.FC<{
       )}
       {join && f >= join.at && (
         <Row top={joinTop} style={{opacity: ramp(f, join.at, join.at + 8, EASE.out), transform: `translateY(${((1 - ramp(f, join.at, join.at + 10, EASE.out)) * 20).toFixed(1)}px)`}}>
-          <div style={{fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: joinSize, lineHeight: 1.05, letterSpacing: '-0.01em', color: COLORS.red, whiteSpace: 'nowrap', textShadow: '0 4px 24px rgba(0,0,0,0.6)'}}>{join.title}</div>
+          <div style={{fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: joinSize, lineHeight: post ? 0.92 : 1.05, letterSpacing: post ? '-0.02em' : '-0.01em', color: post ? POST.red : COLORS.red, whiteSpace: 'nowrap', textShadow: post ? undefined : '0 4px 24px rgba(0,0,0,0.6)'}}>{join.title}</div>
         </Row>
       )}
       {join && f >= join.subAt && (
         <Row top={pillTop} style={{opacity: ramp(f, join.subAt, join.subAt + 6, EASE.out), transform: `scale(${(0.94 + 0.06 * ramp(f, join.subAt, join.subAt + 8, EASE.out)).toFixed(3)})`}}>
-          <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, height: 66, padding: '0 34px', borderRadius: 999, background: COLORS.red, fontFamily: FONTS.body, fontWeight: 800, fontSize: 36, letterSpacing: '0.16em', color: COLORS.white, whiteSpace: 'nowrap'}}>
-            <span style={{marginRight: '-0.16em'}}>{join.sub}</span>
+          <div
+            style={
+              post
+                ? {display: 'inline-flex', alignItems: 'center', gap: 14, height: 66, padding: '0 36px', borderRadius: 999, background: POST.red, fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: 30, letterSpacing: '0.14em', color: POST.ink, whiteSpace: 'nowrap'}
+                : {display: 'inline-flex', alignItems: 'center', gap: 14, height: 66, padding: '0 34px', borderRadius: 999, background: COLORS.red, fontFamily: FONTS.body, fontWeight: 800, fontSize: 36, letterSpacing: '0.16em', color: COLORS.white, whiteSpace: 'nowrap'}
+            }
+          >
+            <span style={{marginRight: post ? '-0.14em' : '-0.16em'}}>{join.sub}</span>
           </div>
         </Row>
       )}
       {tagK > 0 && (
         <Row top={handleTop} style={{opacity: tagK, transform: `translateY(${((1 - tagK) * 12).toFixed(1)}px)`, whiteSpace: 'nowrap'}}>
-          <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, padding: '14px 30px', borderRadius: 999, border: '2px solid rgba(245,245,245,0.22)', fontFamily: FONTS.body, fontWeight: 600, fontSize: 40, letterSpacing: '0.02em', color: COLORS.white}}>
+          <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, padding: '14px 30px', borderRadius: 999, border: '2px solid rgba(245,245,245,0.22)', fontFamily: post ? FONTS.post : FONTS.body, fontWeight: 600, fontSize: 40, letterSpacing: post ? '0' : '0.02em', color: post ? POST.white : COLORS.white}}>
             <InstaGlyph size={40} />
             <span>@{handle}</span>
           </div>
           {tagline && (
-            <div style={{marginTop: 44, fontFamily: FONTS.body, fontWeight: 500, fontStyle: 'italic', fontSize: 34, letterSpacing: '0.01em', color: 'rgba(245,245,245,0.7)'}}>{tagline}</div>
+            <div style={post ? {marginTop: 40, fontFamily: FONTS.post, fontWeight: 500, fontSize: 34, color: POST.muted} : {marginTop: 44, fontFamily: FONTS.body, fontWeight: 500, fontStyle: 'italic', fontSize: 34, letterSpacing: '0.01em', color: 'rgba(245,245,245,0.7)'}}>{tagline}</div>
           )}
         </Row>
       )}
-      <Grain frame={f} opacity={0.035} />
+      <Grain frame={f} opacity={post ? 0.05 : 0.035} />
     </AbsoluteFill>
   );
 };

@@ -32,15 +32,32 @@ export const COLORS = {
 } as const;
 
 /**
- * Horizon is not freely redistributable, so the repo ships Archivo Expanded
- * (wide grotesque, very close in feel). Drop Horizon into public/fonts and set
- * HAS_HORIZON = true to switch every headline over.
+ * R4GE post look (the Instagram style sheet: charcoal or red grounds, B&W riders, one giant
+ * word, wordmark wall on charcoal, halftone on red). Used by the intro title and the end card.
+ */
+export const POST = {
+  red: '#FF3B2A',
+  ink: '#161516', // type + logo on red (5.1:1)
+  charcoal: '#1E1E1E',
+  charcoalRaised: '#282828', // wordmark wall on charcoal
+  halftone: '#C61D0B', // dot screen on red
+  white: '#FFFFFF',
+  muted: '#A8A8A8', // secondary text on charcoal (7.0:1)
+} as const;
+
+/**
+ * The posts use Horizon from Canva's font menu (the wide one, NOT "GC Horizon" by Glyphonic,
+ * which is a condensed face). Canva fonts can't be exported, so the repo ships Archivo at
+ * width 125 as the stand-in. With a commercially licensed file of the wide Horizon, drop it
+ * into public/fonts and set HAS_HORIZON = true to switch every headline over.
  */
 export const HAS_HORIZON = false;
 export const FONTS = {
   headline: HAS_HORIZON ? 'Horizon, "Archivo Variable", sans-serif' : '"Archivo Variable", sans-serif',
   headlineStretch: HAS_HORIZON ? '100%' : '125%',
   body: 'Inter, sans-serif',
+  /** body face of the post look (bios, handles, small lines) */
+  post: 'Poppins, Inter, sans-serif',
   mono: '"JetBrains Mono", monospace',
 } as const;
 

@@ -5,7 +5,8 @@ import {BroCam} from '../../../components/hud/BroCam';
 import {MotoRider, BIKE} from '../../../components/moto';
 import {RiderFront} from '../../../components/characters/RiderFront';
 import {BRO, CAPTAIN} from '../../../components/characters/looks';
-import {COLORS} from '../../../brand/tokens';
+import {COLORS, POST} from '../../../brand/tokens';
+import {BW_FILTER} from '../../../components/fx/BrandTexture';
 import {ramp} from '../../../lib/anim';
 import {SCENES, local, voWordOf} from '../timeline';
 import {FormationDiagram} from '../../../components/formation';
@@ -68,7 +69,7 @@ const Backdrop: React.FC<{f: number}> = ({f}) => {
   const c = 26;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{opacity: 0.35}}>
+      <AbsoluteFill style={{opacity: 0.42, filter: BW_FILTER}}>
         <Callback f={f} />
       </AbsoluteFill>
       <FrameSvg>
@@ -78,7 +79,7 @@ const Backdrop: React.FC<{f: number}> = ({f}) => {
           [-1, 1],
           [1, 1],
         ].map(([sx, sy], i) => (
-          <path key={i} d={`M${h.x + sx * b} ${h.y + sy * b - sy * c} L${h.x + sx * b} ${h.y + sy * b} L${h.x + sx * b - sx * c} ${h.y + sy * b}`} fill="none" stroke={COLORS.red} strokeWidth={5} />
+          <path key={i} d={`M${h.x + sx * b} ${h.y + sy * b - sy * c} L${h.x + sx * b} ${h.y + sy * b} L${h.x + sx * b - sx * c} ${h.y + sy * b}`} fill="none" stroke={POST.red} strokeWidth={5} />
         ))}
       </FrameSvg>
     </AbsoluteFill>
@@ -113,9 +114,10 @@ export const S8Outro: React.FC = () => {
         seriesKicker
         tagline="We grow together, RAGE together."
         join={{title: 'JOIN US.', sub: 'LINK IN BIO', at: S8.join - S8.cta, subAt: S8.link - S8.cta}}
+        look="post"
       />
       {crewK > 0.001 && (
-        <AbsoluteFill style={{opacity: crewK}}>
+        <AbsoluteFill style={{opacity: crewK, filter: BW_FILTER}}>
           <CrewFormation f={f} />
         </AbsoluteFill>
       )}

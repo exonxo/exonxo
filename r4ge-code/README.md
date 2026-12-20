@@ -92,11 +92,21 @@ pinned to those beats. Retime a line and its picture and sound move together.
   the leader in the right third of the lane, 1 s to the diagonal rider, at least 2 s in the same
   track, single file in real corners, and regroup at a planned stop instead of chasing.
 - Critical text stays inside the Instagram safe area (top 250, bottom 420, left 70, right 160 px).
+- **Intro and outro follow the R4GE post look** (the Instagram style sheet; tokens in `POST`,
+  textures in `components/fx/BrandTexture.tsx`):
+  - The title is a red band with halftone and black display caps ("GROUP RIDING / 101") over a
+    black-and-white riding shot. Colour returns as the band lifts.
+  - The CTA sits over a B&W callback, and "Want a crew…" plays over a B&W formation.
+  - The end card is charcoal with the wordmark wall, a giant red "JOIN US.", a red pill with black
+    text, and Poppins for the handle and tagline.
+  - The middle scenes keep the illustrated full-colour look.
 
 ## Open items for the client
 
-- **Headline font:** Archivo Expanded stands in for Horizon. Drop the Horizon files into `public/fonts`
-  and set `HAS_HORIZON = true` in `src/brand/tokens.ts`.
+- **Headline font:** the posts use Horizon from Canva's font menu, which can't be exported. Archivo at
+  width 125 stands in. "GC Horizon" by Glyphonic is a different, condensed face: don't use it. With a
+  commercially licensed file of the wide Horizon, drop it into `public/fonts` and set
+  `HAS_HORIZON = true` in `src/brand/tokens.ts`.
 - **Voice licence:** check that your Sarvam plan covers commercial use of the generated VO.
 - **"Aazad Hind Dhaba":** it closely resembles a real chain (Azad Hind Dhaba). The spelling was the
   client's choice, and it is shown without that business's endorsement. The fuel brand "Pravah Fuels"
