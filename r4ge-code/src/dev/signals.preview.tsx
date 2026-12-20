@@ -3,8 +3,8 @@ import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {COLORS, FONTS} from '../brand/tokens';
 import {GloveHand, GlovePose, HAND_SIGNALS, HandSignalCard, RiderRear, SignalPose, riderRearAnchors} from '../components/signals';
 
-const GLOVE_POSES: GlovePose[] = ['indexUp', 'twoUp', 'palmDown', 'palmBack'];
-const SIGNALS: SignalPose[] = ['grip', 'singleFile', 'staggered', 'slowDown', 'stop'];
+const GLOVE_POSES: GlovePose[] = ['indexUp', 'twoUp', 'palmDown', 'palmBack', 'fistUp'];
+const SIGNALS: SignalPose[] = ['grip', 'singleFile', 'staggered', 'slowDown', 'stop', 'stopFist'];
 const LIGHT = '#C9CCD0';
 const RIM = '#9AA3AD';
 

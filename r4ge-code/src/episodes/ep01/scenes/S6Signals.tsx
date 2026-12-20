@@ -11,10 +11,11 @@ const ID = 'e1_s6_signals';
 
 /**
  * Scene 6 "Learn these four signals. One finger up, single file. Two fingers, staggered. Palm down,
- * slow down. Arm down, palm back, stop." MSF signals, LEFT arm (right hand stays on the throttle),
+ * slow down. Closed fist, arm up, stop." Signals 1–3 are MSF; STOP is the R4GE crew's fist-up "L".
+ * LEFT arm throughout (right hand stays on the throttle),
  * Captain seen from a following rider's rear three-quarter view.
  */
-const WORDS = ['ONE', 'TWO', 'PALM', 'ARM'] as const;
+const WORDS = ['ONE', 'TWO', 'PALM', 'CLOSED'] as const;
 /** Beats (local frames) — shared with the sound map. One consistent tick per signal. */
 export const S6 = {
   title: 2,
@@ -139,7 +140,7 @@ export const S6Signals: React.FC = () => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(180deg, rgba(13,13,13,0.55), rgba(13,13,13,0))', opacity: 1 - ramp(f, S6.signals[0] - 6, S6.signals[0] + 4)}} />
       <TeachTitle frame={f - S6.title} kicker="LEARN THESE" kickerColor={COLORS.white} lines={['4 HAND SIGNALS']} colors={[COLORS.white]} y={330} maxSize={100} exitAt={S6.signals[0] - LEAD - 6 - S6.title} />
       <SignalIndex f={f} idx={s.idx} />
-      <Note frame={f - S6.note} text="Agree on signals before the ride. Signal only when safe." y={1440} w={820} />
+      <Note frame={f - S6.note} text="Our crew's signals. Agree on yours before the ride. Signal only when safe." y={1440} w={820} />
     </AbsoluteFill>
   );
 };

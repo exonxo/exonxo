@@ -7,13 +7,14 @@ import {GloveHand, GlovePose} from './GloveHand';
 import type {SignalPose} from './RiderRear';
 
 /**
- * The four MSF group-riding hand signals, in teaching order. `pose` = GloveHand inset, `rider` = RiderRear pose.
+ * The four group-riding hand signals R4GE teaches, in order: 1–3 follow MSF, 4 is the R4GE crew's STOP
+ * (fist up in an L) rather than MSF's arm-down stop. `pose` = GloveHand inset, `rider` = RiderRear pose.
  */
 export const HAND_SIGNALS: {index: number; label: string; pose: GlovePose; rider: SignalPose; caption: string}[] = [
   {index: 1, label: 'SINGLE FILE', pose: 'indexUp', rider: 'singleFile', caption: 'Left arm up · index finger'},
   {index: 2, label: 'STAGGERED', pose: 'twoUp', rider: 'staggered', caption: 'Left arm up · two fingers'},
   {index: 3, label: 'SLOW DOWN', pose: 'palmDown', rider: 'slowDown', caption: 'Arm out · palm down · swing'},
-  {index: 4, label: 'STOP', pose: 'palmBack', rider: 'stop', caption: 'Arm down · palm back'},
+  {index: 4, label: 'STOP', pose: 'fistUp', rider: 'stopFist', caption: 'Arm up in an L · closed fist'},
 ];
 
 export type HandSignalCardProps = {

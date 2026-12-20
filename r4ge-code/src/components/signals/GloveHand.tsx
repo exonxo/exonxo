@@ -224,7 +224,7 @@ export const HandArt: React.FC<HandArtProps> = ({kind, look = CAPTAIN, lw = CONT
 };
 
 // ==================================================================== inset component
-export type GlovePose = 'indexUp' | 'twoUp' | 'palmDown' | 'palmBack';
+export type GlovePose = 'indexUp' | 'twoUp' | 'palmDown' | 'palmBack' | 'fistUp';
 
 export type GloveHandProps = {
   pose: GlovePose;
@@ -246,6 +246,8 @@ const INSET: Record<GlovePose, {kind: HandArtKind; rot: number; sy: number; cx: 
   palmDown: {kind: 'flat', rot: -90, sy: 0.78, cx: 4.2, cy: 0},
   // arm straight down, palm turned back toward the follower: fingers down, thumb toward the body (viewer's right)
   palmBack: {kind: 'palm', rot: 180, sy: 1, cx: 0, cy: -4.2},
+  // R4GE STOP: forearm straight up, closed fist, back of the fist toward the follower
+  fistUp: {kind: 'fist', rot: 0, sy: 1, cx: 0, cy: 1.5},
 };
 
 /**

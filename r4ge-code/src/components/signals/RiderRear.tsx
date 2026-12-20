@@ -24,10 +24,12 @@ import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, ro
  *   singleFile – arm straight up, index finger up         staggered – arm straight up, index + middle up
  *   slowDown   – arm straight out to the side, palm down, swinging downward (frame-driven loop)
  *   stop       – arm straight down, palm facing back (toward the viewer)
+ *   stopFist   – R4GE crew STOP: upper arm out to the side, forearm straight up (an "L"), closed fist,
+ *                back of the fist toward the viewer, held still
  * Blend between poses with poseFrom / poseMix (0 = poseFrom, 1 = pose). The arm swings out a little
  * mid-blend so it never passes through the body; the hand shape switches at mix 0.5.
  */
-export type SignalPose = 'grip' | 'singleFile' | 'staggered' | 'slowDown' | 'stop';
+export type SignalPose = 'grip' | 'singleFile' | 'staggered' | 'slowDown' | 'stop' | 'stopFist';
 
 export type RiderRearProps = {
   frame: number;
@@ -108,6 +110,8 @@ const leftArm = (pose: SignalPose, frame: number, period: number): ArmState => {
       const out = (deg: number, z = 0): P3 => n3([-Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180), z]);
       return {u: out(th, 0.1), f: out(th + 5, 0.04), hf: out(th + 9 + 10 * lag), palm: n3([0, 1, 0.85]), kind: 'flat'};
     }
+    case 'stopFist':
+      return {u: n3([-1, 0.04, 0.1]), f: n3([-0.04, -1, 0.02]), hf: [-0.02, -1, 0], palm: [0, 0, 1], kind: 'fist'};
     case 'stop':
       return {u: n3([-0.33, 1, 0.07]), f: n3([-0.22, 1, 0.0]), hf: n3([-0.16, 1, -0.02]), palm: n3([0.14, 0, -1]), kind: 'palm'};
   }
