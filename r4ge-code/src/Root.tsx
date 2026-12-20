@@ -5,6 +5,9 @@ import {ensureFonts} from './brand/fonts';
 import {SvgDefs} from './components/fx/SvgDefs';
 import {Episode01, EP01_DEFAULTS} from './episodes/ep01/Episode01';
 import {Ep01Cover} from './episodes/ep01/Cover';
+import {Episode01 as Episode01V1, EP01_DEFAULTS as EP01V1_DEFAULTS} from './episodes/ep01v1/Episode01';
+import {Ep01Cover as Ep01V1Cover} from './episodes/ep01v1/Cover';
+import {EP01_DURATION as EP01V1_DURATION} from './episodes/ep01v1/timeline';
 import {EP01_DURATION} from './episodes/ep01/timeline';
 import {EpisodeTemplate} from './episodes/_template/EpisodeTemplate';
 import {EPISODE_DURATION as TEMPLATE_DURATION} from './episodes/_template/timeline';
@@ -13,6 +16,9 @@ import {previews as characters} from './dev/characters.preview';
 import {previews as env} from './dev/env.preview';
 import {previews as audio} from './dev/audio.preview';
 import {previews as hud} from './dev/hud.preview';
+import {previews as signals} from './dev/signals.preview';
+import {previews as formation} from './dev/formation.preview';
+import {previews as roadkit} from './dev/roadkit.preview';
 
 ensureFonts();
 
@@ -42,13 +48,16 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit};
 
 export const RemotionRoot: React.FC = () => (
   <>
     {/* ── Episode 01 ── render: npx remotion render Ep01 out/R4GE-Code-Ep01.mp4 */}
     <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
+    {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
+    <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="EpTemplate" component={EpisodeTemplate} durationInFrames={TEMPLATE_DURATION} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {Object.entries(groups).flatMap(([g, list]) =>

@@ -13,6 +13,7 @@ export const COLORS = {
   white: '#F5F5F5',
   grey: '#888888',
   green: '#35D07F',
+  amber: '#FFBE32', // caution (ep01 v2 brief)
   ink: '#0D0D0D',
   // Comic environment neutrals (ink & halftone style)
   paper: '#EDE7DC',

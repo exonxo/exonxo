@@ -52,12 +52,23 @@ ENDPOINT = "https://api.sarvam.ai/text-to-speech"
 # word fixes both and gives the deadpan beat. "aw-ra" respelling was worse ("Avra").
 # "parathas", "MotoGP", "Valentino" were transcribed correctly as written: no respelling needed.
 TTS_RESPELL: dict[str, str] = {
+    # ep01 v2: bulbul expands "Don't" to "Do not" in every take; the apostrophe-less spelling is tried
+    # to keep the contraction the brief wrote (captions follow whatever the take actually says).
+    "e1_s7_regroup": "Lost the group? Dont chase. Ride at your own pace, and meet everyone at the planned regroup point.",
     "10_aura": "You know what actually gives you... aura?",
 }
 
 
 # Per-line pace overrides (default = voice.pace from vo-script.json). Empty: every line uses 0.95.
 PACE_OVERRIDE: dict[str, float] = {
+    # ep01 v2: measured at pace 1.2 -> scaled so every take lands near 160-165 wpm (brief: 150-165).
+    # Lists with built-in pauses (s4, s6) stay at 1.2: their pauses are the rhythm.
+    "e1_s1_hook": 1.05,
+    "e1_s2_crew": 1.12,
+    "e1_s3_pace": 1.05,
+    "e1_s5_single": 1.1,
+    "e1_s7_regroup": 1.05,
+    "e1_s8_outro": 1.0,
 }
 
 
@@ -70,6 +81,8 @@ def tts_request(text: str, voice: dict) -> bytes:
         "pace": voice.get("pace", 0.95),
         "speech_sample_rate": voice.get("sampleRate", SR),
     }
+    if "temperature" in voice:  # bulbul:v3 sampling temperature (higher = more varied delivery)
+        body["temperature"] = voice["temperature"]
     headers = {"Content-Type": "application/json"}
     if os.environ.get("SARVAM_API_KEY"):
         headers["api-subscription-key"] = os.environ["SARVAM_API_KEY"]
@@ -195,6 +208,48 @@ def process(raw: np.ndarray, sr: int, target_lufs=-16.0) -> np.ndarray:
     return fade_edges(x, SR, 3.0)
 
 
+_WHISPER = None
+
+
+def _accuracy(y: np.ndarray, caption: str) -> tuple[float, str]:
+    """Listening proxy: faster-whisper transcript vs the caption, character similarity 0..1."""
+    global _WHISPER
+    import difflib, re
+    from faster_whisper import WhisperModel
+    if _WHISPER is None:
+        _WHISPER = WhisperModel("small.en", device="cpu", compute_type="int8")
+    y16 = signal.resample_poly(y, 1, 3).astype(np.float32)
+    heard = " ".join(s.text.strip() for s in _WHISPER.transcribe(y16, language="en")[0])
+    norm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("’", "'").replace("'", ""))
+    num = {"1": "one", "2": "two", "4": "four"}
+    a = " ".join(num.get(w, w) for w in norm(caption).split())
+    b = " ".join(num.get(w, w) for w in norm(heard).split())
+    return difflib.SequenceMatcher(None, a, b).ratio(), heard
+
+
+def pick_take(lid, line, text, voice, args, raw_wav, raw_meta) -> None:
+    """Request several takes and keep the most accurate one near the target speaking rate.
+    Sarvam has no emphasis/emotion control; temperature makes each take different, so we audition."""
+    words = len(line["text"].split())
+    cands = []
+    for pace in [float(p) for p in args.paces.split(",")]:
+        for k in range(args.takes):
+            wav = tts_request(text, {**voice, "pace": pace})
+            x, sr = sf.read(io.BytesIO(wav))
+            y = process(x, sr)
+            wpm = words / (len(y) / SR) * 60
+            acc, heard = _accuracy(y, line["text"])
+            cands.append((acc, wpm, pace, k, wav, heard))
+            print(f"   take p{pace} #{k}: {wpm:5.0f} wpm  acc {acc:.3f}  | {heard}", flush=True)
+    best_acc = max(c[0] for c in cands)
+    ok = [c for c in cands if c[0] >= best_acc - 0.02]  # accurate enough
+    acc, wpm, pace, k, wav, heard = min(ok, key=lambda c: abs(c[1] - args.target_wpm))
+    raw_wav.write_bytes(wav)
+    raw_meta.write_text(json.dumps({"text": text, "speaker": voice["speaker"], "model": voice["model"], "pace": pace,
+                                    "temperature": voice.get("temperature"), "picked": True, "wpm": round(wpm), "acc": round(acc, 3)}))
+    print(f"[pick] {lid}: pace {pace} take #{k}  {wpm:.0f} wpm  acc {acc:.3f}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("episode", nargs="?", default="ep01")
@@ -202,6 +257,9 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="re-request from the API even if cached")
     ap.add_argument("--process-only", action="store_true")
     ap.add_argument("--pace", type=float, default=None, help="pace override for the --only lines")
+    ap.add_argument("--takes", type=int, default=0, help="take selection: N candidates per pace in --paces, keep the best")
+    ap.add_argument("--paces", default="1.05,1.15,1.25", help="paces tried by --takes")
+    ap.add_argument("--target-wpm", type=float, default=160.0, help="--takes keeps the take closest to this rate (among accurate ones)")
     args = ap.parse_args()
 
     script = json.loads((ROOT / "src" / "episodes" / args.episode / "vo-script.json").read_text())
@@ -214,9 +272,15 @@ def main() -> None:
             continue
         text = TTS_RESPELL.get(lid, line["text"])
         pace = args.pace if (args.pace and args.only) else PACE_OVERRIDE.get(lid, voice["pace"])
-        req = {"text": text, "speaker": voice["speaker"], "model": voice["model"], "pace": pace}
+        req = {"text": text, "speaker": voice["speaker"], "model": voice["model"], "pace": pace, "temperature": voice.get("temperature")}
         raw_wav, raw_meta = RAW_DIR / f"{lid}.wav", RAW_DIR / f"{lid}.json"
-        cached = raw_wav.exists() and raw_meta.exists() and json.loads(raw_meta.read_text()) == req
+        meta = json.loads(raw_meta.read_text()) if raw_meta.exists() else None
+        # A take chosen by --takes stays cached while text/speaker/model are unchanged.
+        picked = bool(meta and meta.get("picked") and all(meta.get(k) == req[k] for k in ("text", "speaker", "model")))
+        cached = raw_wav.exists() and meta is not None and (meta == req or picked)
+        if args.takes and not args.process_only:
+            pick_take(lid, line, text, voice, args, raw_wav, raw_meta)
+            cached = True
         if not args.process_only and (args.force or not cached):
             print(f"[tts] {lid}: {text!r}", flush=True)
             for attempt in range(3):

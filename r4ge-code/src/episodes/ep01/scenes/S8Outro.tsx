@@ -1,0 +1,95 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {R4GEOutro} from '../../../components/hud/R4GEOutro';
+import {BroCam} from '../../../components/hud/BroCam';
+import {MotoRider, BIKE} from '../../../components/moto';
+import {RiderFront} from '../../../components/characters/RiderFront';
+import {BRO, CAPTAIN} from '../../../components/characters/looks';
+import {COLORS} from '../../../brand/tokens';
+import {ramp} from '../../../lib/anim';
+import {local, voWordOf} from '../timeline';
+import {FrameSvg, Place, toPx} from './common';
+import {Bay, BAY} from './Bay';
+
+const L = (g: number) => local('outro', g);
+const ID = 'e1_s8_outro';
+/** Beats (local frames) — shared with the sound map. */
+export const S8 = {
+  broCam: 2, // BRO CAM callback (shutter)
+  cta: L(voWordOf(ID, 'NOW')) - 4, // "Now send this to that one guy…"
+  ctaOut: L(voWordOf(ID, 'TOLL')) - 14,
+  logo: L(voWordOf(ID, 'PLAZA')) - 2, // logo + R4GE sting
+} as const;
+
+const BRO_X = 170;
+const S = BAY.pxPerCm * 1.1;
+const CAPT_X = 800;
+
+/** Bro (parked at the regroup bay) looks over to the Captain. */
+const Callback: React.FC<{f: number}> = ({f}) => (
+  <Bay frame={f + 300}>
+    <Place x={BRO_X} y={BAY.ground} s={S}>
+      <MotoRider variant="sport" look={BRO} frame={f} speed={0} headTilt={-6} />
+    </Place>
+    <Place x={CAPT_X} y={BAY.ground + 20} s={S * 1.05}>
+      <RiderFront look={CAPTAIN} frame={f} pose="crossed" headTurn={-0.5} headTilt={4} />
+    </Place>
+  </Bay>
+);
+
+const broHead = () => toPx(BRO_X, BAY.ground, S, BIKE.sport.pose.head as [number, number]);
+
+/** Dimmed callback frame behind the CTA, Bro kept in his BRO CAM bracket. */
+const Backdrop: React.FC<{f: number}> = ({f}) => {
+  const h = broHead();
+  const b = 70;
+  const c = 26;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{opacity: 0.35}}>
+        <Callback f={f} />
+      </AbsoluteFill>
+      <FrameSvg>
+        {[
+          [-1, -1],
+          [1, -1],
+          [-1, 1],
+          [1, 1],
+        ].map(([sx, sy], i) => (
+          <path key={i} d={`M${h.x + sx * b} ${h.y + sy * b - sy * c} L${h.x + sx * b} ${h.y + sy * b} L${h.x + sx * b - sx * c} ${h.y + sy * b}`} fill="none" stroke={COLORS.red} strokeWidth={5} />
+        ))}
+      </FrameSvg>
+    </AbsoluteFill>
+  );
+};
+
+export const S8Outro: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f < S8.cta) {
+    return (
+      <AbsoluteFill style={{background: COLORS.bg}}>
+        <BroCam frame={f - S8.broCam} target={broHead()} zoomTo={1.35} targetSize={160} focus={{x: 540, y: 1000}} readouts={['GAP: 2 s ✓', 'REGROUPED: ✓']} timecodeStart={1566}>
+          <Callback f={f} />
+        </BroCam>
+      </AbsoluteFill>
+    );
+  }
+  const o = f - S8.cta;
+  return (
+    <AbsoluteFill style={{background: COLORS.bg, opacity: ramp(o, 0, 4)}}>
+      <R4GEOutro
+        frame={o}
+        duration={234}
+        logo="white"
+        ctaBackdrop={<Backdrop f={f} />}
+        cta={[{text: 'SEND THIS TO'}, {text: 'THAT ONE GUY.', red: true}]}
+        ctaY={760}
+        ctaOutAt={S8.ctaOut - S8.cta}
+        logoHit={S8.logo - S8.cta}
+        handleAt={S8.logo - S8.cta + 12}
+        seriesKicker
+        tagline="We grow together, RAGE together."
+      />
+    </AbsoluteFill>
+  );
+};

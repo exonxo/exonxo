@@ -10,7 +10,8 @@ import {SAFE_CX, SAFE_W, inkText, textWidth} from './metrics';
  * starts a new "page" of ≤ 2 lines. Words pop in on their start frame (no idle motion) and the
  * page layout is fixed up-front, so nothing reflows while words appear.
  */
-export type CaptionWord = {text: string; start: number; end: number; highlight?: boolean};
+/** `color` overrides the highlight colour for this word (e.g. green for a correct instructional value). */
+export type CaptionWord = {text: string; start: number; end: number; highlight?: boolean; color?: string};
 
 type Line = {words: number[]; width: number};
 type Page = {lines: Line[]; start: number; end: number; size: number};
@@ -179,7 +180,7 @@ export const KineticCaptions: React.FC<{
                   lineHeight: 1,
                   letterSpacing: '-0.01em',
                   textTransform: 'uppercase',
-                  color: hl ? highlightColor : COLORS.white,
+                  color: hl ? w.color ?? highlightColor : COLORS.white,
                   ...inkText(page.size * 0.13),
                   textShadow: `0 ${page.size * 0.06}px 0 ${COLORS.ink}, 0 ${page.size * 0.1}px ${page.size * 0.35}px rgba(13,13,13,0.55)`,
                   opacity: shown ? a : 0,

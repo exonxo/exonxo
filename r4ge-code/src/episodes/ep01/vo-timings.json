@@ -2,663 +2,833 @@
  "fps": 30,
  "lines": [
   {
-   "id": "01_hook",
-   "file": "audio/vo/01_hook.wav",
-   "durationSec": 5.89,
-   "durationFrames": 177,
+   "id": "e1_s1_hook",
+   "file": "audio/vo/e1_s1_hook.wav",
+   "durationSec": 5.92,
+   "durationFrames": 178,
    "words": [
     {
-     "text": "POV:",
-     "startSec": 0.04,
-     "endSec": 0.4
+     "text": "FIRST",
+     "startSec": 0.09,
+     "endSec": 0.462
     },
     {
-     "text": "YOU",
-     "startSec": 0.64,
-     "endSec": 0.894
+     "text": "GROUP",
+     "startSec": 0.462,
+     "endSec": 0.762
     },
     {
-     "text": "JOINED",
-     "startSec": 0.894,
-     "endSec": 1.324
+     "text": "RIDE?",
+     "startSec": 0.762,
+     "endSec": 1.05
     },
     {
-     "text": "A",
-     "startSec": 1.324,
-     "endSec": 1.471
-    },
-    {
-     "text": "SUNDAY",
-     "startSec": 1.471,
-     "endSec": 1.831
-    },
-    {
-     "text": "BREAKFAST",
-     "startSec": 1.831,
-     "endSec": 2.281
-    },
-    {
-     "text": "RIDE\u2026",
-     "startSec": 2.281,
-     "endSec": 2.75
-    },
-    {
-     "text": "BUT",
-     "startSec": 3.03,
-     "endSec": 3.135
-    },
-    {
-     "text": "BRO",
-     "startSec": 3.135,
-     "endSec": 3.397
-    },
-    {
-     "text": "THINKS",
-     "startSec": 3.397,
-     "endSec": 3.79
-    },
-    {
-     "text": "HE'S",
-     "startSec": 4.1,
-     "endSec": 4.65
-    },
-    {
-     "text": "QUALIFYING",
-     "startSec": 4.65,
-     "endSec": 5.1
-    },
-    {
-     "text": "FOR",
-     "startSec": 5.1,
-     "endSec": 5.368
-    },
-    {
-     "text": "MOTOGP.",
-     "startSec": 5.368,
-     "endSec": 5.85
-    }
-   ],
-   "whisperText": "POV, you joined a Sunday breakfast ride, but bro thinks he's qualifying for MotoGP.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "02_valentino",
-   "file": "audio/vo/02_valentino.wav",
-   "durationSec": 1.45,
-   "durationFrames": 44,
-   "words": [
-    {
-     "text": "RELAX,",
-     "startSec": 0.04,
-     "endSec": 0.671
-    },
-    {
-     "text": "VALENTINO.",
-     "startSec": 0.89,
-     "endSec": 1.4
-    }
-   ],
-   "whisperText": "Relax, Valentino.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "03_parathas",
-   "file": "audio/vo/03_parathas.wav",
-   "durationSec": 3.12,
-   "durationFrames": 94,
-   "words": [
-    {
-     "text": "WE'RE",
-     "startSec": 0.02,
-     "endSec": 0.332
-    },
-    {
-     "text": "GOING",
-     "startSec": 0.332,
-     "endSec": 0.632
-    },
-    {
-     "text": "FOR",
-     "startSec": 0.632,
-     "endSec": 0.881
-    },
-    {
-     "text": "PARATHAS,",
-     "startSec": 0.881,
-     "endSec": 1.55
-    },
-    {
-     "text": "NOT",
-     "startSec": 1.82,
-     "endSec": 2.09
-    },
-    {
-     "text": "A",
-     "startSec": 2.09,
-     "endSec": 2.293
-    },
-    {
-     "text": "PODIUM",
-     "startSec": 2.293,
-     "endSec": 2.675
-    },
-    {
-     "text": "FINISH.",
-     "startSec": 2.675,
-     "endSec": 3.08
-    }
-   ],
-   "whisperText": "We are going for parathas, not a podium finish.",
-   "matchScore": 0.986
-  },
-  {
-   "id": "04_thisguy",
-   "file": "audio/vo/04_thisguy.wav",
-   "durationSec": 1.07,
-   "durationFrames": 33,
-   "words": [
-    {
-     "text": "AND",
-     "startSec": 0.04,
-     "endSec": 0.333
-    },
-    {
-     "text": "THIS",
-     "startSec": 0.333,
-     "endSec": 0.649
-    },
-    {
-     "text": "GUY?",
-     "startSec": 0.649,
-     "endSec": 1.01
-    }
-   ],
-   "whisperText": "and this guy",
-   "matchScore": 1.0
-  },
-  {
-   "id": "05_onebad",
-   "file": "audio/vo/05_onebad.wav",
-   "durationSec": 4.78,
-   "durationFrames": 144,
-   "words": [
-    {
-     "text": "MAINTAINING",
-     "startSec": 0.01,
-     "endSec": 0.489
-    },
-    {
-     "text": "A",
-     "startSec": 0.489,
-     "endSec": 0.906
-    },
-    {
-     "text": "SAFE",
-     "startSec": 0.906,
-     "endSec": 1.26
-    },
-    {
-     "text": "DISTANCE",
-     "startSec": 1.36,
-     "endSec": 1.86
-    },
-    {
-     "text": "OF",
-     "startSec": 1.94,
-     "endSec": 2.11
-    },
-    {
-     "text": "EXACTLY\u2026",
-     "startSec": 2.21,
-     "endSec": 3.21
-    },
-    {
-     "text": "ONE",
-     "startSec": 3.45,
-     "endSec": 4.095
-    },
-    {
-     "text": "BAD",
-     "startSec": 4.095,
-     "endSec": 4.29
-    },
-    {
-     "text": "DECISION.",
-     "startSec": 4.29,
-     "endSec": 4.74
-    }
-   ],
-   "whisperText": "maintaining a safe distance of exactly one bad decision.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "06_backoff",
-   "file": "audio/vo/06_backoff.wav",
-   "durationSec": 4.16,
-   "durationFrames": 125,
-   "words": [
-    {
-     "text": "BACK",
-     "startSec": 0.0,
-     "endSec": 0.36
-    },
-    {
-     "text": "OFF,",
-     "startSec": 0.36,
-     "endSec": 0.636
-    },
-    {
-     "text": "BROTHER.",
-     "startSec": 0.636,
-     "endSec": 1.06
-    },
-    {
-     "text": "PERSONAL",
-     "startSec": 1.31,
-     "endSec": 1.423
-    },
-    {
-     "text": "SPACE",
-     "startSec": 1.423,
-     "endSec": 2.018
-    },
-    {
-     "text": "EXISTS",
-     "startSec": 2.018,
-     "endSec": 2.84
-    },
-    {
-     "text": "ON",
-     "startSec": 2.97,
-     "endSec": 3.35
-    },
-    {
-     "text": "HIGHWAYS",
-     "startSec": 3.35,
-     "endSec": 3.8
-    },
-    {
-     "text": "TOO.",
-     "startSec": 3.88,
-     "endSec": 4.12
-    }
-   ],
-   "whisperText": "Back off brother. Personal space exists on highways too.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "07_lost",
-   "file": "audio/vo/07_lost.wav",
-   "durationSec": 1.17,
-   "durationFrames": 36,
-   "words": [
-    {
-     "text": "LOST",
-     "startSec": 0.04,
-     "endSec": 0.378
-    },
-    {
-     "text": "YOUR",
-     "startSec": 0.378,
-     "endSec": 0.618
-    },
-    {
-     "text": "GROUP?",
-     "startSec": 0.618,
-     "endSec": 1.03
-    }
-   ],
-   "whisperText": "Lost your group?",
-   "matchScore": 1.0
-  },
-  {
-   "id": "08_furious",
-   "file": "audio/vo/08_furious.wav",
-   "durationSec": 3.08,
-   "durationFrames": 93,
-   "words": [
-    {
-     "text": "YOU'RE",
-     "startSec": 0.03,
-     "endSec": 0.365
-    },
-    {
-     "text": "NOT",
-     "startSec": 0.365,
-     "endSec": 0.741
-    },
-    {
-     "text": "IN",
-     "startSec": 0.741,
-     "endSec": 0.992
-    },
-    {
-     "text": "A",
-     "startSec": 0.992,
-     "endSec": 1.159
-    },
-    {
-     "text": "FAST",
-     "startSec": 1.159,
-     "endSec": 1.515
-    },
-    {
-     "text": "AND",
-     "startSec": 1.515,
-     "endSec": 1.765
-    },
-    {
-     "text": "FURIOUS",
-     "startSec": 1.765,
-     "endSec": 2.205
-    },
-    {
-     "text": "SEQUEL,",
-     "startSec": 2.205,
-     "endSec": 2.6
-    },
-    {
-     "text": "BROTHER.",
-     "startSec": 2.6,
-     "endSec": 3.02
-    }
-   ],
-   "whisperText": "You are not in a fast and furious sequel, brother.",
-   "matchScore": 0.987
-  },
-  {
-   "id": "09_plan",
-   "file": "audio/vo/09_plan.wav",
-   "durationSec": 2.05,
-   "durationFrames": 62,
-   "words": [
-    {
-     "text": "STICK",
-     "startSec": 0.01,
-     "endSec": 0.232
-    },
-    {
-     "text": "TO",
-     "startSec": 0.232,
-     "endSec": 0.352
-    },
-    {
-     "text": "THE",
-     "startSec": 0.352,
-     "endSec": 0.532
-    },
-    {
-     "text": "PLAN.",
-     "startSec": 0.532,
-     "endSec": 0.88
-    },
-    {
-     "text": "WE'LL",
-     "startSec": 1.23,
-     "endSec": 1.58
-    },
-    {
-     "text": "REGROUP.",
-     "startSec": 1.58,
-     "endSec": 2.0
-    }
-   ],
-   "whisperText": "Stick to the plan, we will regroup.",
-   "matchScore": 0.962
-  },
-  {
-   "id": "10_aura",
-   "file": "audio/vo/10_aura.wav",
-   "durationSec": 2.6,
-   "durationFrames": 78,
-   "words": [
-    {
-     "text": "YOU",
-     "startSec": 0.05,
-     "endSec": 0.13
-    },
-    {
-     "text": "KNOW",
-     "startSec": 0.13,
-     "endSec": 0.29
-    },
-    {
-     "text": "WHAT",
-     "startSec": 0.29,
-     "endSec": 0.53
-    },
-    {
-     "text": "ACTUALLY",
-     "startSec": 0.61,
-     "endSec": 1.158
-    },
-    {
-     "text": "GIVES",
-     "startSec": 1.158,
-     "endSec": 1.49
-    },
-    {
-     "text": "YOU",
-     "startSec": 1.49,
-     "endSec": 1.94
-    },
-    {
-     "text": "AURA?",
-     "startSec": 2.2,
-     "endSec": 2.56
-    }
-   ],
-   "whisperText": "You know what actually gives you aura?",
-   "matchScore": 1.0
-  },
-  {
-   "id": "11_predictably",
-   "file": "audio/vo/11_predictably.wav",
-   "durationSec": 5.05,
-   "durationFrames": 152,
-   "words": [
-    {
-     "text": "RIDING",
-     "startSec": 0.01,
-     "endSec": 0.429
-    },
-    {
-     "text": "PREDICTABLY,",
-     "startSec": 0.429,
-     "endSec": 1.078
-    },
-    {
-     "text": "RESPECTING",
-     "startSec": 1.758,
-     "endSec": 2.208
-    },
-    {
-     "text": "THE",
-     "startSec": 2.208,
-     "endSec": 2.564
-    },
-    {
-     "text": "ROAD,",
-     "startSec": 2.564,
-     "endSec": 2.92
-    },
-    {
-     "text": "AND",
-     "startSec": 3.16,
-     "endSec": 3.692
-    },
-    {
-     "text": "LOOKING",
-     "startSec": 3.692,
-     "endSec": 4.112
-    },
-    {
-     "text": "OUT",
-     "startSec": 4.112,
-     "endSec": 4.292
-    },
-    {
-     "text": "FOR",
-     "startSec": 4.292,
-     "endSec": 4.472
-    },
-    {
-     "text": "YOUR",
-     "startSec": 4.472,
-     "endSec": 4.712
-    },
-    {
-     "text": "BOYS.",
-     "startSec": 4.712,
-     "endSec": 5.0
-    }
-   ],
-   "whisperText": "riding predictably, respecting the road and looking out for your boys.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "12_throttle",
-   "file": "audio/vo/12_throttle.wav",
-   "durationSec": 1.92,
-   "durationFrames": 58,
-   "words": [
-    {
-     "text": "ANYBODY",
-     "startSec": 0.04,
-     "endSec": 0.606
-    },
-    {
-     "text": "CAN",
-     "startSec": 0.606,
-     "endSec": 0.911
-    },
-    {
-     "text": "TWIST",
-     "startSec": 0.911,
-     "endSec": 1.347
-    },
-    {
-     "text": "A",
-     "startSec": 1.347,
-     "endSec": 1.427
-    },
-    {
-     "text": "THROTTLE.",
-     "startSec": 1.427,
-     "endSec": 1.87
-    }
-   ],
-   "whisperText": "Anybody can twist a throttle.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "13_ride",
-   "file": "audio/vo/13_ride.wav",
-   "durationSec": 2.64,
-   "durationFrames": 80,
-   "words": [
-    {
-     "text": "NOT",
-     "startSec": 0.03,
-     "endSec": 0.38
-    },
-    {
-     "text": "EVERYONE",
-     "startSec": 0.49,
-     "endSec": 1.162
-    },
-    {
-     "text": "KNOWS",
-     "startSec": 1.162,
-     "endSec": 1.582
+     "text": "HERE'S",
+     "startSec": 1.26,
+     "endSec": 1.53
     },
     {
      "text": "HOW",
-     "startSec": 1.582,
-     "endSec": 2.023
+     "startSec": 1.53,
+     "endSec": 1.732
     },
     {
      "text": "TO",
-     "startSec": 2.023,
-     "endSec": 2.233
+     "startSec": 1.732,
+     "endSec": 1.911
     },
     {
-     "text": "RIDE.",
-     "startSec": 2.233,
-     "endSec": 2.59
-    }
-   ],
-   "whisperText": "Not everyone knows how to ride.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "14_send",
-   "file": "audio/vo/14_send.wav",
-   "durationSec": 1.43,
-   "durationFrames": 43,
-   "words": [
-    {
-     "text": "SEND",
-     "startSec": 0.04,
-     "endSec": 0.333
+     "text": "RIDE",
+     "startSec": 1.911,
+     "endSec": 2.226
     },
     {
-     "text": "THIS",
-     "startSec": 0.333,
-     "endSec": 0.573
+     "text": "TOGETHER",
+     "startSec": 2.226,
+     "endSec": 2.72
     },
     {
-     "text": "TO",
-     "startSec": 0.573,
-     "endSec": 0.693
+     "text": "WITHOUT",
+     "startSec": 2.98,
+     "endSec": 3.363
+    },
+    {
+     "text": "BECOMING",
+     "startSec": 3.363,
+     "endSec": 3.813
     },
     {
      "text": "THAT",
-     "startSec": 0.693,
-     "endSec": 0.933
+     "startSec": 3.813,
+     "endSec": 4.053
     },
     {
      "text": "ONE",
-     "startSec": 0.933,
-     "endSec": 1.141
+     "startSec": 4.053,
+     "endSec": 4.313
     },
     {
-     "text": "GUY.",
-     "startSec": 1.141,
-     "endSec": 1.39
+     "text": "GUY",
+     "startSec": 4.313,
+     "endSec": 4.59
+    },
+    {
+     "text": "EVERYONE",
+     "startSec": 4.69,
+     "endSec": 5.106
+    },
+    {
+     "text": "COMPLAINS",
+     "startSec": 5.106,
+     "endSec": 5.578
+    },
+    {
+     "text": "ABOUT.",
+     "startSec": 5.578,
+     "endSec": 5.88
     }
    ],
-   "whisperText": "Send this to that one guy.",
+   "whisperText": "First group ride? Here's how to ride together without becoming that one guy everyone complains about.",
    "matchScore": 1.0
   },
   {
-   "id": "15_who",
-   "file": "audio/vo/15_who.wav",
-   "durationSec": 1.95,
-   "durationFrames": 59,
+   "id": "e1_s2_crew",
+   "file": "audio/vo/e1_s2_crew.wav",
+   "durationSec": 6.33,
+   "durationFrames": 190,
    "words": [
     {
-     "text": "YOU",
-     "startSec": 0.01,
-     "endSec": 0.335
+     "text": "FIRST,",
+     "startSec": 0.07,
+     "endSec": 0.42
     },
     {
      "text": "KNOW",
-     "startSec": 0.335,
-     "endSec": 0.79
+     "startSec": 0.67,
+     "endSec": 0.94
     },
     {
-     "text": "EXACTLY",
-     "startSec": 0.88,
-     "endSec": 1.38
+     "text": "YOUR",
+     "startSec": 0.94,
+     "endSec": 1.27
     },
     {
-     "text": "WHO.",
-     "startSec": 1.46,
-     "endSec": 1.91
+     "text": "CAPTAIN,",
+     "startSec": 1.36,
+     "endSec": 1.58
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.67,
+     "endSec": 1.75
+    },
+    {
+     "text": "SWEEP",
+     "startSec": 1.67,
+     "endSec": 2.088
+    },
+    {
+     "text": "RIDER,",
+     "startSec": 2.088,
+     "endSec": 2.7
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.83,
+     "endSec": 2.946
+    },
+    {
+     "text": "ROUTE",
+     "startSec": 2.946,
+     "endSec": 3.41
+    },
+    {
+     "text": "AND",
+     "startSec": 3.6,
+     "endSec": 3.68
+    },
+    {
+     "text": "YOUR",
+     "startSec": 3.68,
+     "endSec": 3.899
+    },
+    {
+     "text": "REGROUP",
+     "startSec": 3.899,
+     "endSec": 4.381
+    },
+    {
+     "text": "POINTS.",
+     "startSec": 4.381,
+     "endSec": 4.84
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 5.22,
+     "endSec": 5.489
+    },
+    {
+     "text": "YOUR",
+     "startSec": 5.489,
+     "endSec": 5.729
+    },
+    {
+     "text": "RIDE",
+     "startSec": 5.729,
+     "endSec": 5.969
+    },
+    {
+     "text": "PLAN.",
+     "startSec": 5.969,
+     "endSec": 6.29
     }
    ],
-   "whisperText": "You know exactly who.",
+   "whisperText": "First, know your captain, your sweep rider, your route, and your regroup points. That's your right plan.",
+   "matchScore": 0.969
+  },
+  {
+   "id": "e1_s3_pace",
+   "file": "audio/vo/e1_s3_pace.wav",
+   "durationSec": 7.05,
+   "durationFrames": 212,
+   "words": [
+    {
+     "text": "KEEP",
+     "startSec": 0.03,
+     "endSec": 0.279
+    },
+    {
+     "text": "A",
+     "startSec": 0.279,
+     "endSec": 0.483
+    },
+    {
+     "text": "STEADY,",
+     "startSec": 0.483,
+     "endSec": 1.05
+    },
+    {
+     "text": "LEGAL",
+     "startSec": 1.3,
+     "endSec": 1.876
+    },
+    {
+     "text": "PACE",
+     "startSec": 1.876,
+     "endSec": 2.24
+    },
+    {
+     "text": "THAT",
+     "startSec": 2.51,
+     "endSec": 2.849
+    },
+    {
+     "text": "EVERYONE",
+     "startSec": 2.849,
+     "endSec": 3.299
+    },
+    {
+     "text": "CAN",
+     "startSec": 3.299,
+     "endSec": 3.625
+    },
+    {
+     "text": "COMFORTABLY",
+     "startSec": 3.625,
+     "endSec": 4.088
+    },
+    {
+     "text": "FOLLOW.",
+     "startSec": 4.088,
+     "endSec": 4.5
+    },
+    {
+     "text": "IT'S",
+     "startSec": 4.7,
+     "endSec": 4.811
+    },
+    {
+     "text": "A",
+     "startSec": 4.811,
+     "endSec": 4.891
+    },
+    {
+     "text": "BREAKFAST",
+     "startSec": 4.891,
+     "endSec": 5.233
+    },
+    {
+     "text": "RIDE,",
+     "startSec": 5.233,
+     "endSec": 5.7
+    },
+    {
+     "text": "NOT",
+     "startSec": 5.94,
+     "endSec": 6.129
+    },
+    {
+     "text": "A",
+     "startSec": 6.129,
+     "endSec": 6.297
+    },
+    {
+     "text": "QUALIFYING",
+     "startSec": 6.297,
+     "endSec": 6.779
+    },
+    {
+     "text": "LAP.",
+     "startSec": 6.779,
+     "endSec": 7.01
+    }
+   ],
+   "whisperText": "Keep a steady legal base that everyone can comfortably follow. It's a breakfast ride, not a qualifying lap.",
+   "matchScore": 0.977
+  },
+  {
+   "id": "e1_s4_stagger",
+   "file": "audio/vo/e1_s4_stagger.wav",
+   "durationSec": 7.89,
+   "durationFrames": 237,
+   "words": [
+    {
+     "text": "CLEAR,",
+     "startSec": 0.04,
+     "endSec": 0.29
+    },
+    {
+     "text": "STRAIGHT",
+     "startSec": 0.29,
+     "endSec": 0.74
+    },
+    {
+     "text": "ROAD?",
+     "startSec": 0.74,
+     "endSec": 1.14
+    },
+    {
+     "text": "RIDE",
+     "startSec": 1.34,
+     "endSec": 1.586
+    },
+    {
+     "text": "STAGGERED.",
+     "startSec": 1.586,
+     "endSec": 2.25
+    },
+    {
+     "text": "ALTERNATE",
+     "startSec": 2.51,
+     "endSec": 2.865
+    },
+    {
+     "text": "POSITIONS.",
+     "startSec": 2.865,
+     "endSec": 3.48
+    },
+    {
+     "text": "AT",
+     "startSec": 3.74,
+     "endSec": 3.82
+    },
+    {
+     "text": "LEAST",
+     "startSec": 3.82,
+     "endSec": 4.057
+    },
+    {
+     "text": "1",
+     "startSec": 4.057,
+     "endSec": 4.248,
+     "interpolated": true
+    },
+    {
+     "text": "SECOND",
+     "startSec": 4.248,
+     "endSec": 4.608
+    },
+    {
+     "text": "BETWEEN",
+     "startSec": 4.608,
+     "endSec": 5.028
+    },
+    {
+     "text": "OFFSET",
+     "startSec": 5.028,
+     "endSec": 5.408
+    },
+    {
+     "text": "RIDERS,",
+     "startSec": 5.408,
+     "endSec": 5.83
+    },
+    {
+     "text": "2",
+     "startSec": 6.13,
+     "endSec": 6.344,
+     "interpolated": true
+    },
+    {
+     "text": "BETWEEN",
+     "startSec": 6.344,
+     "endSec": 6.764
+    },
+    {
+     "text": "RIDERS",
+     "startSec": 6.764,
+     "endSec": 7.124
+    },
+    {
+     "text": "IN",
+     "startSec": 7.124,
+     "endSec": 7.244
+    },
+    {
+     "text": "THE",
+     "startSec": 7.244,
+     "endSec": 7.424
+    },
+    {
+     "text": "SAME",
+     "startSec": 7.424,
+     "endSec": 7.54
+    },
+    {
+     "text": "TRACK.",
+     "startSec": 7.54,
+     "endSec": 7.84
+    }
+   ],
+   "whisperText": "Clear straight road, ride staggered, alternate positions, at least one second between offset riders, two between riders in the same track.",
+   "matchScore": 0.964
+  },
+  {
+   "id": "e1_s5_single",
+   "file": "audio/vo/e1_s5_single.wav",
+   "durationSec": 7.62,
+   "durationFrames": 229,
+   "words": [
+    {
+     "text": "BENDS,",
+     "startSec": 0.01,
+     "endSec": 0.54
+    },
+    {
+     "text": "NARROW",
+     "startSec": 0.73,
+     "endSec": 0.984
+    },
+    {
+     "text": "ROADS",
+     "startSec": 0.984,
+     "endSec": 1.47
+    },
+    {
+     "text": "OR",
+     "startSec": 1.83,
+     "endSec": 1.908
+    },
+    {
+     "text": "POOR",
+     "startSec": 1.908,
+     "endSec": 2.218
+    },
+    {
+     "text": "VISIBILITY?",
+     "startSec": 2.218,
+     "endSec": 2.71
+    },
+    {
+     "text": "SWITCH",
+     "startSec": 2.96,
+     "endSec": 3.042
+    },
+    {
+     "text": "TO",
+     "startSec": 3.042,
+     "endSec": 3.178
+    },
+    {
+     "text": "SINGLE",
+     "startSec": 3.178,
+     "endSec": 3.538
+    },
+    {
+     "text": "FILE.",
+     "startSec": 3.538,
+     "endSec": 3.95
+    },
+    {
+     "text": "KEEP",
+     "startSec": 4.22,
+     "endSec": 4.412
+    },
+    {
+     "text": "AT",
+     "startSec": 4.412,
+     "endSec": 4.532
+    },
+    {
+     "text": "LEAST",
+     "startSec": 4.532,
+     "endSec": 4.8
+    },
+    {
+     "text": "2",
+     "startSec": 4.9,
+     "endSec": 4.98
+    },
+    {
+     "text": "SECONDS,",
+     "startSec": 4.98,
+     "endSec": 5.21
+    },
+    {
+     "text": "AND",
+     "startSec": 5.21,
+     "endSec": 5.52
+    },
+    {
+     "text": "INCREASE",
+     "startSec": 5.87,
+     "endSec": 6.28
+    },
+    {
+     "text": "THE",
+     "startSec": 6.28,
+     "endSec": 6.587
+    },
+    {
+     "text": "GAP",
+     "startSec": 6.587,
+     "endSec": 6.92
+    },
+    {
+     "text": "WHEN",
+     "startSec": 7.02,
+     "endSec": 7.21
+    },
+    {
+     "text": "NEEDED.",
+     "startSec": 7.21,
+     "endSec": 7.57
+    }
+   ],
+   "whisperText": "bends, narrow roads, or poor visibility. Switch to single file, keep at least 2 seconds and increase the gap when needed.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e1_s6_signals",
+   "file": "audio/vo/e1_s6_signals.wav",
+   "durationSec": 7.85,
+   "durationFrames": 236,
+   "words": [
+    {
+     "text": "LEARN",
+     "startSec": 0.01,
+     "endSec": 0.281
+    },
+    {
+     "text": "THESE",
+     "startSec": 0.281,
+     "endSec": 0.619
+    },
+    {
+     "text": "FOUR",
+     "startSec": 0.619,
+     "endSec": 0.92,
+     "interpolated": true
+    },
+    {
+     "text": "SIGNALS.",
+     "startSec": 0.92,
+     "endSec": 1.34
+    },
+    {
+     "text": "ONE",
+     "startSec": 1.6,
+     "endSec": 1.694,
+     "interpolated": true
+    },
+    {
+     "text": "FINGER",
+     "startSec": 1.694,
+     "endSec": 2.054
+    },
+    {
+     "text": "UP,",
+     "startSec": 2.054,
+     "endSec": 2.22
+    },
+    {
+     "text": "SINGLE",
+     "startSec": 2.53,
+     "endSec": 2.75
+    },
+    {
+     "text": "FILE.",
+     "startSec": 2.75,
+     "endSec": 3.19
+    },
+    {
+     "text": "TWO",
+     "startSec": 3.38,
+     "endSec": 3.58,
+     "interpolated": true
+    },
+    {
+     "text": "FINGERS,",
+     "startSec": 3.58,
+     "endSec": 4.0
+    },
+    {
+     "text": "STAGGERED.",
+     "startSec": 4.17,
+     "endSec": 4.66
+    },
+    {
+     "text": "PALM",
+     "startSec": 4.82,
+     "endSec": 4.933
+    },
+    {
+     "text": "DOWN,",
+     "startSec": 4.933,
+     "endSec": 5.34
+    },
+    {
+     "text": "SLOW",
+     "startSec": 5.5,
+     "endSec": 5.631
+    },
+    {
+     "text": "DOWN.",
+     "startSec": 5.631,
+     "endSec": 5.98
+    },
+    {
+     "text": "ARM",
+     "startSec": 6.16,
+     "endSec": 6.355
+    },
+    {
+     "text": "DOWN,",
+     "startSec": 6.355,
+     "endSec": 6.72
+    },
+    {
+     "text": "PALM",
+     "startSec": 6.86,
+     "endSec": 6.993
+    },
+    {
+     "text": "BACK,",
+     "startSec": 6.993,
+     "endSec": 7.37
+    },
+    {
+     "text": "STOP.",
+     "startSec": 7.53,
+     "endSec": 7.81
+    }
+   ],
+   "whisperText": "Learn these 4 signals, 1 finger up, single file, 2 fingers, staggered, bombed down, slowed down, armed down, bombed back, stopped.",
+   "matchScore": 0.816
+  },
+  {
+   "id": "e1_s7_regroup",
+   "file": "audio/vo/e1_s7_regroup.wav",
+   "durationSec": 6.58,
+   "durationFrames": 198,
+   "words": [
+    {
+     "text": "LOST",
+     "startSec": 0.05,
+     "endSec": 0.26
+    },
+    {
+     "text": "THE",
+     "startSec": 0.26,
+     "endSec": 0.44
+    },
+    {
+     "text": "GROUP?",
+     "startSec": 0.44,
+     "endSec": 0.69
+    },
+    {
+     "text": "DON'T",
+     "startSec": 0.97,
+     "endSec": 1.409
+    },
+    {
+     "text": "CHASE.",
+     "startSec": 1.409,
+     "endSec": 1.76
+    },
+    {
+     "text": "RIDE",
+     "startSec": 2.17,
+     "endSec": 2.22
+    },
+    {
+     "text": "AT",
+     "startSec": 2.25,
+     "endSec": 2.3
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.267,
+     "endSec": 2.483
+    },
+    {
+     "text": "OWN",
+     "startSec": 2.483,
+     "endSec": 2.663
+    },
+    {
+     "text": "PACE",
+     "startSec": 2.663,
+     "endSec": 2.936
+    },
+    {
+     "text": "AND",
+     "startSec": 2.936,
+     "endSec": 3.48
+    },
+    {
+     "text": "MEET",
+     "startSec": 3.89,
+     "endSec": 4.29
+    },
+    {
+     "text": "EVERYONE",
+     "startSec": 4.38,
+     "endSec": 4.901
+    },
+    {
+     "text": "AT",
+     "startSec": 4.901,
+     "endSec": 5.149
+    },
+    {
+     "text": "THE",
+     "startSec": 5.149,
+     "endSec": 5.329
+    },
+    {
+     "text": "PLANNED",
+     "startSec": 5.329,
+     "endSec": 5.749
+    },
+    {
+     "text": "REGROUP",
+     "startSec": 5.749,
+     "endSec": 6.24
+    },
+    {
+     "text": "POINT.",
+     "startSec": 6.24,
+     "endSec": 6.54
+    }
+   ],
+   "whisperText": "Lost the group? Don't chase. Ride at your own pace and meet everyone at the planned regroup point.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e1_s8_outro",
+   "file": "audio/vo/e1_s8_outro.wav",
+   "durationSec": 6.06,
+   "durationFrames": 182,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.01,
+     "endSec": 0.413
+    },
+    {
+     "text": "GROUP",
+     "startSec": 0.413,
+     "endSec": 0.713
+    },
+    {
+     "text": "RIDING.",
+     "startSec": 0.713,
+     "endSec": 1.13
+    },
+    {
+     "text": "NOW",
+     "startSec": 1.72,
+     "endSec": 1.981
+    },
+    {
+     "text": "SEND",
+     "startSec": 1.981,
+     "endSec": 2.283
+    },
+    {
+     "text": "THIS",
+     "startSec": 2.283,
+     "endSec": 2.525
+    },
+    {
+     "text": "TO",
+     "startSec": 2.525,
+     "endSec": 2.687
+    },
+    {
+     "text": "THAT",
+     "startSec": 2.687,
+     "endSec": 2.927
+    },
+    {
+     "text": "ONE",
+     "startSec": 2.927,
+     "endSec": 3.249
+    },
+    {
+     "text": "GUY",
+     "startSec": 3.249,
+     "endSec": 3.571
+    },
+    {
+     "text": "WHO",
+     "startSec": 3.571,
+     "endSec": 3.812
+    },
+    {
+     "text": "DISAPPEARS",
+     "startSec": 3.812,
+     "endSec": 4.295
+    },
+    {
+     "text": "AFTER",
+     "startSec": 4.295,
+     "endSec": 4.757
+    },
+    {
+     "text": "THE",
+     "startSec": 4.757,
+     "endSec": 4.94
+    },
+    {
+     "text": "FIRST",
+     "startSec": 4.94,
+     "endSec": 5.24
+    },
+    {
+     "text": "TOLL",
+     "startSec": 5.34,
+     "endSec": 5.643
+    },
+    {
+     "text": "PLAZA.",
+     "startSec": 5.643,
+     "endSec": 6.01
+    }
+   ],
+   "whisperText": "That's group riding. Now send this to that one guy who disappears after the first toll plaza.",
    "matchScore": 1.0
   }
  ]

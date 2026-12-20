@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {COLORS, FONTS} from '../brand/tokens';
 import {AudioManager, MusicCue, SfxCue, VoCue, sfx} from '../audio/AudioManager';
-import timings from '../episodes/ep01/vo-timings.json';
+import timings from '../episodes/ep01v1/vo-timings.json'; // v1 lines (02_valentino …) are the mix test material
 
 /** Dev previews owned by the "audio" workstream. Each entry is registered in Root as a composition
  *  with id "dev-audio-<id>" (1080x1920, 30fps). */

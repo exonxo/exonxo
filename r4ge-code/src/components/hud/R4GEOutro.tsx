@@ -1,26 +1,33 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {COLORS, FONTS} from '../../brand/tokens';
+import {COLORS, FONTS, VIDEO} from '../../brand/tokens';
 import {EASE, ramp} from '../../lib/anim';
 import {Grain} from '../fx/Grain';
-import {SAFE_CX, SAFE_W, SAFE_X0, fitSize} from './metrics';
+import {SAFE_X1, fitSize} from './metrics';
 
 /**
- * Outro v2: premium, minimal (client note: "too many elements"). Designed for 180 f; timings scale with `duration`.
- *   0–14    CTA block rises in as ONE unit (no word-by-word slams): SEND THIS TO / THAT ONE GUY / IN YOUR RIDING GROUP.
- *   76–88   CTA fades out
- *   92      LOGO: clean fade + 1.04→1 settle (bass hit lands here). No splat, flash, ring or shake.
- *   ≥106    logo fully static to the end (aesthetic rule R1)
- *   112–124 the Instagram handle (@r4ge.crew) fades in under it. Nothing else on screen (client: logo + handle).
- * The R4GE mark is ALWAYS the PNG.
+ * End screen. Everything is centred on the FRAME centre (x 540), not the Instagram safe-area centre
+ * (x 495): the 45 px offset made the end card look off-balance (client note). Widths are capped so a
+ * centred block still clears the right-hand action rail (x > 920): half-width <= SAFE_X1 - 540 = 380.
+ *
+ * Beats (frames, at the 180 f reference duration; all scale with `duration` unless given explicitly):
+ *   0–14        CTA block rises in as ONE unit
+ *   ctaOut      CTA fades (12 f)
+ *   logoHit     logo fades + settles 1.04 -> 1 (bass/sting lands here); optional "THE [R4GE] CODE" kicker above
+ *   handleAt    Instagram handle pill (+ optional tagline) fades in under it
+ * The R4GE mark is ALWAYS the PNG, never typeset.
  */
-export const OUTRO_LOGO_HIT = 92; // at duration 180
+export const OUTRO_LOGO_HIT = 92; // v1 default at duration 180
 
-const CTA: {text: string; red?: boolean; small?: boolean}[] = [
+export type CtaLine = {text: string; red?: boolean; small?: boolean};
+const V1_CTA: CtaLine[] = [
   {text: 'SEND THIS TO'},
   {text: 'THAT ONE GUY', red: true},
   {text: 'IN YOUR RIDING GROUP.', small: true},
 ];
+
+const CX = VIDEO.width / 2;
+const HALF_MAX = SAFE_X1 - CX; // 380
 
 /** Simple outline camera glyph (generic, not the Instagram logo artwork). */
 const InstaGlyph: React.FC<{size: number}> = ({size}) => (
@@ -33,33 +40,63 @@ const InstaGlyph: React.FC<{size: number}> = ({size}) => (
 
 export const R4GE_HANDLE = 'r4ge.crew';
 
-export const R4GEOutro: React.FC<{frame: number; duration: number; logo?: 'white' | 'red'; handle?: string; /** art shown dimmed behind the CTA only */ ctaBackdrop?: React.ReactNode}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop}) => {
+/** A centred block of absolutely positioned content (full-width row, text centred on x 540). */
+const Row: React.FC<{top: number; children: React.ReactNode; style?: React.CSSProperties}> = ({top, children, style}) => (
+  <div style={{position: 'absolute', left: 0, width: VIDEO.width, top, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', ...style}}>
+    {children}
+  </div>
+);
+
+export const R4GEOutro: React.FC<{
+  frame: number;
+  duration: number;
+  logo?: 'white' | 'red';
+  handle?: string;
+  /** art shown dimmed behind the CTA only */
+  ctaBackdrop?: React.ReactNode;
+  cta?: CtaLine[];
+  /** CTA vertical centre (px) */
+  ctaY?: number;
+  /** explicit beat frames (override the scaled v1 defaults) */
+  ctaOutAt?: number;
+  logoHit?: number;
+  handleAt?: number;
+  /** "THE [R4GE] CODE" kicker above the logo */
+  seriesKicker?: boolean;
+  tagline?: string;
+}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop, cta = V1_CTA, ctaY = 800, ctaOutAt, logoHit, handleAt, seriesKicker, tagline}) => {
   const k = Math.max(0.6, duration / 180);
   const T = (f: number) => Math.round(f * k);
   const f = frame;
-  const maxW = SAFE_W - 60;
-  const big = Math.min(...CTA.filter((l) => !l.small).map((l) => fitSize(l.text, 'headline', maxW, 132, -0.01)));
+  const maxW = HALF_MAX * 2 - 40; // 720
+  const big = Math.min(...cta.filter((l) => !l.small).map((l) => fitSize(l.text, 'headline', maxW, 132, -0.01)));
   const small = Math.round(big * 0.42);
 
+  const outAt = ctaOutAt ?? T(76);
+  const hit = logoHit ?? T(OUTRO_LOGO_HIT);
+  const hAt = handleAt ?? T(112);
   const ctaIn = ramp(f, 0, T(14), EASE.out);
-  const ctaOut = ramp(f, T(76), T(88), EASE.in);
+  const ctaOut = ramp(f, outAt, outAt + 12, EASE.in);
   const ctaK = ctaIn * (1 - ctaOut);
 
-  const lf = f - T(OUTRO_LOGO_HIT);
+  const lf = f - hit;
   const logoK = ramp(lf, 0, 14, EASE.out);
   const logoScale = 1.04 - 0.04 * logoK;
-  const tagK = ramp(f, T(112), T(124), EASE.out);
-  const logoW = SAFE_W - 170;
-  const logoCy = 820;
+  const tagK = ramp(f, hAt, hAt + 12, EASE.out);
+  const logoW = 680;
   const logoH = (logoW * 1000) / 3654;
+  const logoCy = 820;
+  const ctaH = cta.reduce((h, l) => h + (l.small ? small * 1.08 + 34 : big * 1.08), 0);
+  const kickerH = 46;
+  const wordmarkW = (kickerH * 0.62 * 3654) / 699;
 
   return (
     <AbsoluteFill style={{background: COLORS.bg, overflow: 'hidden'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 42% at 50% 44%, #1B1B1D 0%, ${COLORS.bg} 72%)`}} />
       {ctaK > 0.001 && ctaBackdrop ? <AbsoluteFill style={{opacity: ctaK}}>{ctaBackdrop}</AbsoluteFill> : null}
       {ctaK > 0.001 && (
-        <div style={{position: 'absolute', left: SAFE_X0 + 30, width: maxW, top: 640, textAlign: 'center', opacity: ctaK, transform: `translateY(${((1 - ctaIn) * 36 - ctaOut * 16).toFixed(1)}px)`}}>
-          {CTA.map((l, i) => (
+        <Row top={ctaY - ctaH / 2} style={{opacity: ctaK, transform: `translateY(${((1 - ctaIn) * 36 - ctaOut * 16).toFixed(1)}px)`}}>
+          {cta.map((l, i) => (
             <div
               key={i}
               style={{
@@ -72,25 +109,40 @@ export const R4GEOutro: React.FC<{frame: number; duration: number; logo?: 'white
                 color: l.red ? COLORS.red : l.small ? 'rgba(245,245,245,0.72)' : COLORS.white,
                 marginTop: l.small ? 34 : 0,
                 whiteSpace: 'nowrap',
+                textShadow: '0 4px 24px rgba(0,0,0,0.6)',
               }}
             >
               {l.text}
             </div>
           ))}
-        </div>
+        </Row>
       )}
       {lf >= 0 && (
-        <div style={{position: 'absolute', left: SAFE_CX - logoW / 2, top: logoCy - logoH / 2, width: logoW, opacity: logoK, transform: `scale(${logoScale.toFixed(4)})`}}>
-          <Img src={staticFile(`brand/r4ge-logo-${logo}.png`)} style={{width: '100%', display: 'block'}} />
-        </div>
+        <>
+          {seriesKicker && (
+            <Row top={logoCy - logoH / 2 - kickerH - 58} style={{opacity: logoK}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 16, height: kickerH, fontFamily: FONTS.body, fontWeight: 700, fontSize: 30, letterSpacing: '0.32em', color: 'rgba(245,245,245,0.78)'}}>
+                <span>THE</span>
+                <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{width: wordmarkW, display: 'block'}} />
+                <span style={{marginRight: '-0.32em'}}>CODE</span>
+              </div>
+            </Row>
+          )}
+          <div style={{position: 'absolute', left: CX - logoW / 2, top: logoCy - logoH / 2, width: logoW, opacity: logoK, transform: `scale(${logoScale.toFixed(4)})`}}>
+            <Img src={staticFile(`brand/r4ge-logo-${logo}.png`)} style={{width: '100%', display: 'block'}} />
+          </div>
+        </>
       )}
       {tagK > 0 && (
-        <div style={{position: 'absolute', left: SAFE_X0, width: SAFE_W, top: logoCy + logoH / 2 + 80, textAlign: 'center', opacity: tagK, transform: `translateY(${((1 - tagK) * 12).toFixed(1)}px)`, whiteSpace: 'nowrap'}}>
+        <Row top={logoCy + logoH / 2 + 80} style={{opacity: tagK, transform: `translateY(${((1 - tagK) * 12).toFixed(1)}px)`, whiteSpace: 'nowrap'}}>
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, padding: '14px 30px', borderRadius: 999, border: '2px solid rgba(245,245,245,0.22)', fontFamily: FONTS.body, fontWeight: 600, fontSize: 40, letterSpacing: '0.02em', color: COLORS.white}}>
             <InstaGlyph size={40} />
             <span>@{handle}</span>
           </div>
-        </div>
+          {tagline && (
+            <div style={{marginTop: 44, fontFamily: FONTS.body, fontWeight: 500, fontStyle: 'italic', fontSize: 34, letterSpacing: '0.01em', color: 'rgba(245,245,245,0.7)'}}>{tagline}</div>
+          )}
+        </Row>
       )}
       <Grain frame={f} opacity={0.035} />
     </AbsoluteFill>

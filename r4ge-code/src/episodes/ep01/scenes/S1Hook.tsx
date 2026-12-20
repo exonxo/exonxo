@@ -1,108 +1,100 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {HighwaySide, HIGHWAY} from '../../../components/env/HighwaySide';
 import {MotoRider, BIKE} from '../../../components/moto';
-import {BRO, CAPTAIN, RIDER_ADV} from '../../../components/characters/looks';
+import {BRO, CAPTAIN, RIDER_ADV, RIDER_TOUR} from '../../../components/characters/looks';
 import {BroCam} from '../../../components/hud/BroCam';
-import {Headline} from '../../../components/hud/Headline';
-import {EpisodeCard} from '../../../components/hud/EpisodeCard';
-import {ComicAccent} from '../../../components/fx/ComicAccents';
-import {SpeedLines} from '../../../components/fx/SpeedLines';
-import {ImpactFrame} from '../../../components/fx/ImpactFrame';
-import {EASE, ramp, noise1} from '../../../lib/anim';
+import {TeachTitle} from '../../../components/hud/Teach';
+import {CinematicTransition} from '../../../components/hud/CinematicTransition';
+import {COLORS, FONTS} from '../../../brand/tokens';
+import {EASE, noise1, ramp} from '../../../lib/anim';
+import {local, voWordOf} from '../timeline';
 import {HeadlineScrim, Place, toPx} from './common';
 
-/** Beats (local frames) — shared with the sound table. */
+const L = (g: number) => local('hook', g);
+const ID = 'e1_s1_hook';
+/** Beats (local frames) — shared with the sound map. */
 export const S1 = {
-  // Council fix: the title must be on screen within the first second.
-  rev: 4, // Bro blips the throttle
-  lean: 8, // starts edging out
-  freeze: 20, // FREEZE before the manoeuvre develops
-  headline: 26, // headline slam + impact frame (0.87 s)
+  title: 10, // "GROUP RIDING 101" on "First group ride?" (inside the first second)
+  titleOut: L(voWordOf(ID, 'WITHOUT')) - 4,
+  freeze: L(voWordOf(ID, 'THAT')) - 3, // freeze + BRO CAM on "that one guy"
+  whip: 182, // whip into the briefing
 } as const;
 
-const SPEED = 60; // km/h, legal group cruising
-const BRO_X = 70;
-const BRO_S = 3.6;
+const S = 2.25; // px per cm (wider shot than the HighwaySide default so the gap reads)
+const G = HIGHWAY.laneY.near;
+const GF = HIGHWAY.laneY.far;
+const AHEAD_X = 590; // rider ahead (near track)
+/** Bro closes the gap: rear axle x over time (crowding the rider ahead). */
+const broX = (t: number) => -260 + 300 * ramp(t, 0, S1.freeze, EASE.inOut);
 
-/** The frozen-able highway shot. `t` = animation time (stops at the freeze). */
 const Shot: React.FC<{t: number}> = ({t}) => {
-  const near = HIGHWAY.laneY.near;
-  const far = HIGHWAY.laneY.far;
-  const fs = HIGHWAY.pxPerCm * HIGHWAY.farScale;
-  // Bro edges forward + outward (toward the centre line) before the freeze.
-  const edge = ramp(t, S1.lean, S1.freeze + 10, EASE.in);
-  const twitch = t >= S1.rev && t < S1.rev + 8 ? Math.sin((t - S1.rev) * 2.2) * 3 : 0;
+  const close = ramp(t, 20, S1.freeze, EASE.in);
   return (
-    <HighwaySide frame={t} scroll={t * 95} time="morning" dhabaSign={false}>
-      {/* far lane: group ahead (Captain leading), properly spaced */}
-      <Place x={680} y={far} s={fs}>
-        <MotoRider variant="ronin" look={CAPTAIN} frame={t} speed={SPEED} motionBlur />
+    <HighwaySide frame={t + 120} scroll={(t + 120) * 95} time="morning" dhabaSign={false}>
+      {/* far track: Captain leading, sweep-side rider behind — properly spaced */}
+      <Place x={760} y={GF} s={S * HIGHWAY.farScale}>
+        <MotoRider variant="ronin" look={CAPTAIN} frame={t} speed={60} motionBlur />
       </Place>
-      <Place x={-560} y={far} s={fs}>
-        <MotoRider variant="himalayan" look={RIDER_ADV} frame={t} speed={SPEED} motionBlur />
+      <Place x={120} y={GF} s={S * HIGHWAY.farScale}>
+        <MotoRider variant="himalayan" look={RIDER_ADV} frame={t} speed={60} motionBlur />
       </Place>
-      {/* near lane: Bro, impatient */}
-      <g transform={`translate(${edge * 70 + twitch} ${-edge * 22})`}>
-        <Place x={BRO_X} y={near} s={BRO_S}>
-          <MotoRider
-            variant="sport"
-            look={BRO}
-            frame={t}
-            speed={SPEED + edge * 25}
-            motionBlur
-            headTilt={6 + edge * 10 + noise1(t / 6, 3) * 2}
-            lean={-edge * 3}
-          />
-        </Place>
-      </g>
+      {/* near track: the rider ahead glances back; Bro crowds him */}
+      <Place x={AHEAD_X} y={G} s={S}>
+        <MotoRider variant="ktm390adv" look={RIDER_TOUR} frame={t} speed={60} motionBlur headTilt={-4 - close * 10 + Math.sin(t / 5) * 2 * close} />
+      </Place>
+      <Place x={broX(t)} y={G} s={S}>
+        <MotoRider variant="sport" look={BRO} frame={t} speed={60} motionBlur headTilt={6 + close * 8 + noise1(t / 6, 3) * 2} />
+      </Place>
     </HighwaySide>
   );
 };
 
-/** Bro's helmet in frame px at the freeze (BroCam target). */
-const broHelmet = () => {
-  const p = toPx(BRO_X, HIGHWAY.laneY.near, BRO_S, BIKE.sport.pose.head as [number, number]);
-  const edge = ramp(S1.freeze, S1.lean, S1.freeze + 10, EASE.in);
-  return {x: p.x + edge * 70, y: p.y - edge * 22};
+/** THE [R4GE wordmark PNG] CODE • EP. 01 — the brand mark is never typeset. */
+const SeriesTag: React.FC<{frame: number; exitAt: number; y: number}> = ({frame, exitAt, y}) => {
+  if (frame < 0) return null;
+  const k = ramp(frame, 0, 10, EASE.out) * (1 - ramp(frame, exitAt, exitAt + 8, EASE.in));
+  if (k <= 0) return null;
+  const h = 30;
+  return (
+    <div style={{position: 'absolute', left: 0, width: 1080, top: y, display: 'flex', justifyContent: 'center', opacity: k}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 20px', background: 'rgba(13,13,13,0.82)', borderRadius: 6, fontFamily: FONTS.mono, fontWeight: 700, fontSize: 26, letterSpacing: '0.1em', color: COLORS.white}}>
+        <span>THE</span>
+        <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{height: h * 0.72, width: (h * 0.72 * 3654) / 699, display: 'block'}} />
+        <span>CODE</span>
+        <span style={{color: COLORS.red}}>•</span>
+        <span>EP. 01</span>
+      </div>
+    </div>
+  );
 };
 
 export const S1Hook: React.FC = () => {
   const f = useCurrentFrame();
   const t = Math.min(f, S1.freeze);
-  const target = broHelmet();
+  const head = toPx(broX(S1.freeze), G, S, BIKE.sport.pose.head as [number, number]);
+  const scrim = ramp(f, S1.title - 4, S1.title + 4) * (1 - ramp(f, S1.titleOut, S1.titleOut + 8));
   return (
-    <AbsoluteFill style={{background: '#0D0D0D'}}>
+    <AbsoluteFill style={{background: COLORS.bg}}>
       {f < S1.freeze ? (
-        <AbsoluteFill>
-          <Shot t={t} />
-          <SpeedLines frame={f} type="horizontal" speed={-60} opacity={0.25 + ramp(f, S1.lean, S1.freeze) * 0.45} />
-          <ComicAccent kind="exclaim" frame={f - S1.rev} x={target.x + 120} y={target.y - 140} size={110} rotate={12} />
-          <ComicAccent kind="puff" frame={f - S1.rev} x={BRO_X - 40} y={HIGHWAY.laneY.near - 90} size={120} />
-        </AbsoluteFill>
+        <Shot t={t} />
       ) : (
         <BroCam
           frame={f - S1.freeze}
-          target={target}
-          zoomTo={2.5}
+          target={head}
+          zoomTo={1.9}
           targetSize={150}
-          focus={{x: 520, y: 900}}
-          readouts={['EGO: 9000', 'MODE: MAIN CHARACTER']}
+          focus={{x: 470, y: 980}}
+          readouts={['GAP AHEAD: 0.4 s', 'NEEDED: 2 s+']}
           timecodeStart={S1.freeze}
         >
           <Shot t={t} />
         </BroCam>
       )}
-      <HeadlineScrim k={ramp(f, S1.headline - 6, S1.headline)} top={210} height={560} />
-      <Headline
-        frame={f - S1.headline}
-        lines={["BRO THINKS HE'S", 'THE MAIN', 'CHARACTER']}
-        highlight={[2]}
-        y={470}
-        maxSize={128}
-      />
-      <ImpactFrame frame={f - S1.headline} cx={540} cy={470} inner={260} />
-      <EpisodeCard frame={f} episode="01" exitAt={S1.headline - 6} />
+      <HeadlineScrim k={scrim} top={250} height={470} />
+      <TeachTitle frame={f - S1.title} lines={['GROUP RIDING', '101']} colors={[COLORS.white, COLORS.red]} y={330} maxSize={124} exitAt={S1.titleOut - S1.title} />
+      <SeriesTag frame={f - S1.title - 6} exitAt={S1.titleOut - S1.title - 6} y={612} />
+      <CinematicTransition frame={f - S1.whip} type="whip" duration={10} />
     </AbsoluteFill>
   );
 };
