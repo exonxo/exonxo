@@ -2,22 +2,29 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {COLORS, FONTS} from '../../brand/tokens';
 import {hash, noise1} from '../../lib/anim';
-import {Cloud, H, HalftoneFade, INK, Steam, Tree, VGrad, W, rnd, useSvgId, wrap} from './common';
+import {Bamboo, Banana, H, INK, Palm, Steam, VGrad, W, ridgePath, useSvgId, wrap} from './common';
 
 /**
- * Classic Indian roadside dhaba, morning. Tin roof shack with hand-painted sign
- * "JUGNU DA DHABA · PURE VEG" (fictional), chai counter with a big kettle + steam, tandoor glow,
- * charpais, plastic chairs, hanging bananas + chips strips, gravel parking (children slot at
- * groundY, pxPerCm), the highway behind on the left with a passing truck.
+ * AAZAD HIND DHABA (fictional), clear blue Sunday morning on the Bengal plains (NH16 feel),
+ * ART-V2 env rule 7. A good, modern highway family restaurant: rooftop name board with lit
+ * letters, white fascia, glass frontage with a warm interior, limestone pier, porch canopy,
+ * tiled forecourt, potted plants, outdoor seating, and the chai counter (kettle + steam) with a
+ * tandoor glowing at the front. Beside/behind it on the left: a petrol pump of an invented,
+ * neutral brand ("PRAVAH FUELS"): canopy on columns, two dispensers, a price totem.
+ * Flat scenery behind: coconut/toddy palms, banana clumps, bamboo, paddy, soft blue-green tree
+ * bands. Far elements carry no outlines.
  *
- * `foreground` adds a close-up table edge in front of everything: steel plate of aloo parathas +
- * butter cube + achaar, and two glasses of cutting chai with steam (tea-clink punchline;
- * set `clinkAt` to the frame where the glasses should touch).
+ * Children (parked bikes / characters) stand on `groundY` (front, pxPerCm) or `backGroundY`
+ * (the restaurant's porch line, backPxPerCm). The forecourt is kept open for parking.
+ *
+ * `foreground` adds a close-up table edge in front of everything (background softly
+ * defocused): steel plate of aloo parathas + butter cube + achaar, and two glasses of cutting
+ * chai with steam (tea-clink punchline; set `clinkAt` to the frame where the glasses touch).
  */
 export const DHABA = {
   groundY: 1560,
   pxPerCm: 3.2,
-  /** y of the shack floor line (things standing at the shack are ~0.75x scale) */
+  /** y of the restaurant's porch/floor line (things standing at the building are ~0.75x scale) */
   backGroundY: 1252,
   backPxPerCm: 2.4,
   /** suggested x positions (px) for parked bikes' rear-axle ground points, left to right */
@@ -25,201 +32,534 @@ export const DHABA = {
 } as const;
 
 const C = {
-  skyTop: '#DEDAD2', skyBot: '#F4F0E8', cloud: '#F8F5EF', cloudShade: '#DCD6CB',
-  tree: '#A3A68F', treeShade: '#787C69', trunk: '#6E665B',
-  wall: '#EAE2D3', wallShade: '#CFC5B3', dado: '#C2694A', dadoShade: '#99503A',
-  tin: '#A9A39A', tinDark: '#7D776E', rust: '#B0683F', post: '#7A5A3F', postShade: '#5A412C',
-  signBg: '#F2BE34', signRed: '#E2321F', signGreen: '#2F8A45',
-  steel: '#D5D8DB', steelDark: '#8F959B', alu: '#C9CBCC',
+  // sky + view
+  skyTop: '#2F6FD0', skyMid: '#5C9BE6', skyHaze: '#BFDDF5',
+  bandFar: '#9FC0CF', bandMid: '#7FA8A6', bandNear: '#5E8E6E',
+  paddy: '#8DBB4E', paddyDark: '#6E9E3C', paddyLine: '#A9CF66',
+  green: '#4E8A3E', greenDark: '#2F5E2E', greenShade: '#24452A',
+  palmFar: '#5F8F66', palmFarShade: '#46705A', palmTrunkFar: '#8C9488',
+  palm: '#4E8A3E', palmShade: '#2F5E2E', palmTrunk: '#8A7A64',
+  // pump (invented brand: teal + white + graphite)
+  teal: '#0E8A86', tealDark: '#0A625F', pumpWhite: '#F3F6F8', pumpGrey: '#C9D0D6', graphite: '#2B3138',
+  apron: '#C3C9CF', apronDark: '#A9B0B7',
+  // building
+  fasciaShade: '#D8DDE2', coping: '#E3E7EB', canopyUnder: '#8F99A4',
+  stone: '#E6E3DE', stoneJoint: '#CFCBC4', stoneShade: '#D2CEC7',
+  mullion: '#4A525B', interiorTop: '#F7E9D2', interiorBot: '#E6C99E', ceiling: '#4B3E36',
+  boardRedDark: '#5A1418', boardStrip: '#20252B', letter: '#FFF6E2', letterGlow: '#FFB24A',
+  saffron: '#F08A24', indiaGreen: '#2E8B4A',
+  // forecourt
+  tile: '#CFD3D8', tileFront: '#D9DCE0', tileBack: '#C2C7CD', grout: '#AEB4BB', plinth: '#ECEEF0',
+  // props
+  line: '#2B3036', steel: '#D8DCDF', steelDark: '#8F969D', alu: '#CDD1D4',
   clay: '#B8653D', clayDark: '#8A4529', glow: '#FF8A2A',
-  gravel: '#CFC6B5', gravelDark: '#B4A994', gravelLight: '#E3DCCE',
-  wood: '#9A6E47', woodDark: '#6E4B2E', rope: '#E3D3AE',
+  wood: '#8E5E3C', woodLight: '#B07B52', woodDark: '#5E3D27',
   chai: '#C58B54', paratha: '#D9A355', parathaDark: '#A8682D', butter: '#F7E39A', achaar: '#D2551E',
-  tableTop: '#8C6A4D', tableDark: '#5E452F',
-  road: '#4A4A4D', field: '#CEC6B2',
+  tableTop: '#7A5236', tableDark: '#4F3322',
 };
 
-/* ---------------------------------------------------------------- small props */
+/** Line colour for mid-ground props (thin, not ink-black). */
+const L = C.line;
 
-const Kettle: React.FC<{x: number; y: number; frame: number}> = ({x, y, frame}) => (
-  <g transform={`translate(${x} ${y})`}>
-    {/* gas bhatti */}
-    <rect x={-80} y={-34} width={160} height={34} fill="#2A2A2C" stroke={INK} strokeWidth={4} />
-    <rect x={-70} y={-48} width={140} height={14} fill="#444" stroke={INK} strokeWidth={3} />
-    {Array.from({length: 7}).map((_, i) => (
-      <path key={i} d={`M ${-48 + i * 16} -48 q 3 ${-10 - 4 * noise1(frame / 3 + i, i)} 0 -16`} stroke={COLORS.broBlueLight} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.9} />
-    ))}
-    {/* big aluminium kettle */}
-    <path d="M -76 -56 C -96 -110 -82 -176 -40 -186 L 40 -186 C 82 -176 96 -110 76 -56 Z" fill={C.alu} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-    <path d="M -76 -56 C -96 -110 -82 -176 -40 -186 L -18 -186 C -54 -160 -62 -100 -44 -56 Z" fill={C.steelDark} />
-    <path d="M -76 -56 C -96 -110 -82 -176 -40 -186 L -18 -186 C -54 -160 -62 -100 -44 -56 Z" fill="url(#ht-ink-lg)" />
-    <path d="M 52 -170 C 70 -140 74 -100 62 -70" stroke="#FFFFFF" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.8} />
-    {/* spout */}
-    <path d="M 78 -100 L 132 -150 L 142 -142 L 86 -76 Z" fill={C.alu} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-    {/* lid + knob + handle */}
-    <ellipse cx={0} cy={-188} rx={44} ry={10} fill={C.steel} stroke={INK} strokeWidth={4} />
-    <circle cx={0} cy={-202} r={8} fill={INK} />
-    <path d="M -54 -182 C -60 -250 60 -250 54 -182" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
-    <path d="M -54 -182 C -60 -250 60 -250 54 -182" stroke={C.steelDark} strokeWidth={3} fill="none" strokeLinecap="round" />
-    {/* soot */}
-    <rect x={-74} y={-80} width={150} height={24} fill="url(#ht-ink-lg)" />
+/* ---------------------------------------------------------------- sky + view */
+
+const SoftCloud: React.FC<{x: number; y: number; w: number; seed: number; filter: string; opacity?: number}> = ({x, y, w, seed, filter, opacity = 0.9}) => (
+  <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} opacity={opacity} filter={filter}>
+    {Array.from({length: 6}).map((_, i) => {
+      const t = i / 5;
+      const r = w * (0.09 + 0.07 * Math.sin(t * Math.PI) + 0.025 * hash(seed + i));
+      return <ellipse key={i} cx={(t - 0.5) * w * 0.8} cy={-r * 0.35 - Math.sin(t * Math.PI) * w * 0.035} rx={r * 1.25} ry={r * 0.7} fill="#FFFFFF" />;
+    })}
+    <ellipse cx={0} cy={w * 0.02} rx={w * 0.46} ry={w * 0.045} fill="#E3EDF7" />
   </g>
 );
 
-const SteelJug: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+const Streak: React.FC<{x: number; y: number; w: number; filter: string; opacity?: number}> = ({x, y, w, filter, opacity = 0.5}) => (
+  <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-5)`} opacity={opacity} filter={filter}>
+    <ellipse cx={0} cy={0} rx={w * 0.5} ry={w * 0.018} fill="#FFFFFF" />
+    <ellipse cx={w * 0.12} cy={w * 0.03} rx={w * 0.32} ry={w * 0.012} fill="#FFFFFF" />
+  </g>
+);
+
+/** Distant lattice pylon (thin, value-only). Base centre (0,0). */
+const Pylon: React.FC<{x: number; y: number; h: number; color: string}> = ({x, y, h, color}) => {
+  const w = h * 0.22;
+  const sw = Math.max(1.2, h * 0.012);
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={color} strokeWidth={sw} fill="none" strokeLinecap="round">
+      <path d={`M ${-w / 2} 0 L ${-w * 0.1} ${-h} L ${w * 0.1} ${-h} L ${w / 2} 0`} />
+      {[0.2, 0.4, 0.6, 0.8].map((t) => {
+        const hw = w / 2 - (w / 2 - w * 0.1) * t;
+        return <line key={t} x1={-hw} y1={-h * t} x2={hw} y2={-h * t} />;
+      })}
+      <path d={`M ${-w / 2} 0 L ${w * 0.4} ${-h * 0.2} L ${-w * 0.36} ${-h * 0.4} L ${w * 0.3} ${-h * 0.6} L ${-w * 0.2} ${-h * 0.8}`} />
+      <line x1={-w * 0.75} y1={-h * 0.72} x2={w * 0.75} y2={-h * 0.72} />
+      <line x1={-w * 0.55} y1={-h * 0.88} x2={w * 0.55} y2={-h * 0.88} />
+    </g>
+  );
+};
+
+/** Flat Bengal plains: soft tree bands, paddy, palms, banana, bamboo. Horizon ~1060. */
+const Plains: React.FC<{id: string}> = ({id}) => {
+  const band = (baseY: number, amp: number, scale: number, seed: number) => ridgePath({scroll: 0, factor: 0, baseY, amp, scale, seed, cap: 1, step: 6});
+  return (
+    <g>
+      {/* soft distant tree bands (farther = lighter + bluer) */}
+      <path d={band(1062, 46, 46, 3)} fill={C.bandFar} />
+      {/* far palms poking out of the band */}
+      {[[40, 1060, 150, 4], [230, 1064, 120, 9], [330, 1062, 170, 13], [600, 1060, 140, 17], [880, 1062, 160, 21]].map(([x, y, h, s]) => (
+        <Palm key={s} x={x} y={y} h={h} seed={s} fill={C.bandMid} shade={C.bandFar} trunk={C.bandFar} />
+      ))}
+      <path d={band(1080, 32, 30, 8)} fill={C.bandMid} />
+      <rect x={0} y={920} width={W} height={200} fill={`url(#${id}-haze)`} />
+      <Pylon x={150} y={1072} h={120} color="#7C93A6" />
+      <line x1={0} y1={968} x2={150} y2={960} stroke="#7C93A6" strokeWidth={1.2} opacity={0.7} />
+      <line x1={150} y1={960} x2={420} y2={972} stroke="#7C93A6" strokeWidth={1.2} opacity={0.7} />
+      <path d={band(1092, 22, 22, 14)} fill={C.bandNear} />
+      {/* paddy fields */}
+      <rect x={0} y={1086} width={W} height={60} fill={C.paddy} />
+      {[1092, 1100, 1110, 1122, 1136].map((y, i) => (
+        <rect key={y} x={0} y={y} width={W} height={1.5 + i * 0.6} fill={i % 2 ? C.paddyDark : C.paddyLine} opacity={0.7} />
+      ))}
+      {/* nearer vegetation behind the pump (no outlines) */}
+      <Bamboo x={-10} y={1110} s={300} seed={5} fill={C.palmFar} shade={C.palmFarShade} />
+      <Banana x={300} y={1112} s={150} seed={7} fill={C.palmFar} shade={C.palmFarShade} />
+      <Palm x={86} y={1112} h={560} seed={23} fill={C.palm} shade={C.palmShade} trunk={C.palmTrunk} />
+      <Palm x={392} y={1112} h={640} seed={31} fill={C.palm} shade={C.palmShade} trunk={C.palmTrunk} />
+      <Palm x={268} y={1112} h={430} seed={44} kind="toddy" fill={C.palmFar} shade={C.palmFarShade} trunk={C.palmTrunkFar} />
+      {/* tall coconut palms behind the restaurant, crowns peeking over the roof */}
+      <Palm x={1062} y={1120} h={880} seed={52} fill={C.palm} shade={C.palmShade} trunk={C.palmTrunk} />
+    </g>
+  );
+};
+
+/* ---------------------------------------------------------------- petrol pump */
+
+const PUMP = {g: 1165, under: 770, fasciaTop: 656, fasciaBot: 742};
+
+const Dispenser: React.FC<{x: number}> = ({x}) => (
+  <g transform={`translate(${x} ${PUMP.g})`}>
+    <rect x={-74} y={-18} width={148} height={18} fill="#B7BEC5" />
+    <rect x={-74} y={-18} width={148} height={4} fill="#E4E8EC" />
+    <rect x={-34} y={-150} width={68} height={134} rx={5} fill={C.pumpWhite} />
+    <rect x={-34} y={-150} width={16} height={134} rx={4} fill={C.pumpGrey} />
+    <rect x={-36} y={-162} width={72} height={20} rx={6} fill={C.teal} />
+    <rect x={-36} y={-162} width={72} height={6} rx={3} fill="#3FB7B1" />
+    <rect x={-24} y={-136} width={48} height={26} rx={3} fill="#1A2026" />
+    <rect x={-20} y={-131} width={40} height={7} fill="#7CE0A8" opacity={0.85} />
+    <rect x={-20} y={-121} width={28} height={5} fill="#7CE0A8" opacity={0.6} />
+    <rect x={-34} y={-36} width={68} height={20} fill={C.graphite} />
+    <rect x={-42} y={-104} width={9} height={26} rx={2} fill={C.graphite} />
+    <rect x={33} y={-104} width={9} height={26} rx={2} fill={C.graphite} />
+    <path d="M -40 -80 C -58 -50 -50 -30 -36 -24" stroke="#1E2328" strokeWidth={4} fill="none" />
+    <path d="M 40 -80 C 58 -50 50 -30 36 -24" stroke="#1E2328" strokeWidth={4} fill="none" />
+  </g>
+);
+
+const PriceTotem: React.FC<{x: number}> = ({x}) => (
+  <g transform={`translate(${x} 0)`}>
+    <ellipse cx={-14} cy={PUMP.g + 4} rx={70} ry={8} fill="#000" opacity={0.18} />
+    <rect x={-24} y={820} width={48} height={PUMP.g - 820} fill={C.pumpWhite} />
+    <rect x={-24} y={820} width={14} height={PUMP.g - 820} fill={C.pumpGrey} />
+    <rect x={-24} y={PUMP.g - 60} width={48} height={60} fill={C.teal} />
+    <rect x={-50} y={560} width={100} height={264} rx={6} fill={C.graphite} />
+    <rect x={-46} y={566} width={92} height={92} rx={4} fill={C.teal} />
+    <rect x={-46} y={566} width={92} height={10} rx={3} fill="#3FB7B1" />
+    {/* droplet mark (invented) */}
+    <path d="M 0 584 C 12 600 18 610 18 620 C 18 631 10 638 0 638 C -10 638 -18 631 -18 620 C -18 610 -12 600 0 584 Z" fill="#FFFFFF" />
+    <path d="M -8 622 Q -6 632 4 632" stroke={C.teal} strokeWidth={4} fill="none" strokeLinecap="round" />
+    <text x={0} y={652} textAnchor="middle" fontFamily={FONTS.body} fontWeight={900} fontSize={13} letterSpacing={1.5} fill="#FFFFFF">PRAVAH</text>
+    {[
+      ['PETROL', '104.21'],
+      ['DIESEL', '92.15'],
+    ].map(([k, v], i) => (
+      <g key={k} transform={`translate(0 ${672 + i * 74})`}>
+        <rect x={-44} y={0} width={88} height={66} rx={3} fill="#151A1F" />
+        <text x={0} y={18} textAnchor="middle" fontFamily={FONTS.body} fontWeight={800} fontSize={13} letterSpacing={1} fill="#DDE4EA">{k}</text>
+        <text x={0} y={52} textAnchor="middle" fontFamily={FONTS.mono} fontWeight={700} fontSize={26} fill="#FFB547">{v}</text>
+      </g>
+    ))}
+    <rect x={44} y={564} width={4} height={256} fill="#FFFFFF" opacity={0.35} />
+  </g>
+);
+
+const PumpStation: React.FC<{id: string}> = ({id}) => (
+  <g>
+    <rect x={-20} y={1112} width={480} height={PUMP.g - 1112} fill={C.apronDark} />
+    <rect x={-20} y={1112} width={480} height={4} fill="#DCE1E5" opacity={0.6} />
+    {[150, 352].map((x) => (
+      <g key={x}>
+        <rect x={x - 13} y={PUMP.under} width={26} height={PUMP.g - PUMP.under} fill={C.pumpWhite} />
+        <rect x={x - 13} y={PUMP.under} width={9} height={PUMP.g - PUMP.under} fill={C.pumpGrey} />
+        <rect x={x - 13} y={PUMP.g - 70} width={26} height={70} fill={C.teal} />
+      </g>
+    ))}
+    <Dispenser x={150} />
+    <Dispenser x={352} />
+    {/* canopy underside (seen from just below), LED panels */}
+    <rect x={-40} y={PUMP.fasciaBot} width={510} height={PUMP.under - PUMP.fasciaBot} fill={`url(#${id}-under)`} />
+    {[30, 150, 270, 390].map((x) => (
+      <rect key={x} x={x - 40} y={PUMP.fasciaBot + 8} width={80} height={12} rx={3} fill="#F4FBFF" opacity={0.95} />
+    ))}
+    {/* fascia */}
+    <rect x={-40} y={PUMP.fasciaTop} width={510} height={PUMP.fasciaBot - PUMP.fasciaTop} fill={C.pumpWhite} />
+    <rect x={-40} y={PUMP.fasciaTop} width={510} height={6} fill="#FFFFFF" />
+    <rect x={-40} y={PUMP.fasciaBot - 22} width={510} height={22} fill={C.teal} />
+    <rect x={-40} y={PUMP.fasciaBot - 22} width={510} height={4} fill="#3FB7B1" />
+    <g transform={`translate(146 ${PUMP.fasciaTop + 44})`}>
+      <path d="M 0 -26 C 8 -16 12 -9 12 -3 C 12 5 7 10 0 10 C -7 10 -12 5 -12 -3 C -12 -9 -8 -16 0 -26 Z" fill={C.teal} />
+      <text x={22} y={6} fontFamily={FONTS.body} fontWeight={900} fontSize={25} letterSpacing={3} textLength={200} lengthAdjust="spacingAndGlyphs" fill={C.tealDark}>PRAVAH FUELS</text>
+    </g>
+    <rect x={-20} y={PUMP.g - 4} width={480} height={14} fill="#000" opacity={0.1} />
+    <PriceTotem x={76} />
+  </g>
+);
+
+/* ---------------------------------------------------------------- building pieces */
+
+const B = {x0: 400, copingTop: 590, fasciaTop: 600, fasciaBot: 682, canopyBot: 702, under: 716, plinthTop: 1240};
+
+/** Name board with lit letters on a steel frame above the roof. */
+const NameBoard: React.FC<{id: string; frame: number}> = ({id, frame}) => {
+  const x0 = 420;
+  const x1 = 1040;
+  const top = 392;
+  const mid = 520;
+  const bot = 568;
+  const cx = (x0 + x1) / 2;
+  const flick = 0.85 + 0.15 * noise1(frame / 9, 17);
+  return (
+    <g>
+      {[480, 730, 980].map((x) => (
+        <g key={x}>
+          <rect x={x - 7} y={bot} width={14} height={B.copingTop - bot} fill="#3A4047" />
+          <path d={`M ${x - 7} ${B.copingTop} L ${x - 40} ${bot + 4}`} stroke="#4A5058" strokeWidth={5} />
+        </g>
+      ))}
+      <rect x={x0 + 8} y={top + 10} width={x1 - x0} height={bot - top} fill="#0B2A55" opacity={0.12} filter={`url(#${id}-soft)`} />
+      <rect x={x0} y={top} width={x1 - x0} height={mid - top} fill={`url(#${id}-board)`} />
+      <rect x={x0} y={top} width={x1 - x0} height={5} fill="#A4373B" />
+      <rect x={x0} y={mid} width={x1 - x0} height={bot - mid} fill={C.boardStrip} />
+      <rect x={x0} y={bot} width={x1 - x0} height={9} fill="#14181C" />
+      <rect x={x0} y={top} width={x1 - x0} height={bot - top} fill="none" stroke="#2A1012" strokeWidth={3} />
+      <text x={cx} y={490} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={84}
+        textLength={560} lengthAdjust="spacingAndGlyphs" fill={C.letterGlow} opacity={0.75 * flick} filter={`url(#${id}-glow)`}>AAZAD HIND DHABA</text>
+      <text x={cx} y={490} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={84}
+        textLength={560} lengthAdjust="spacingAndGlyphs" fill={C.letter}>AAZAD HIND DHABA</text>
+      <text x={cx} y={553} textAnchor="middle" fontFamily={FONTS.body} fontWeight={800} fontSize={24} letterSpacing={4}
+        textLength={470} lengthAdjust="spacingAndGlyphs" fill="#F6C27A">FAMILY RESTAURANT · OPEN 24 HRS</text>
+      {[x0 + 22, x1 - 58].map((x) => (
+        <g key={x}>
+          <rect x={x} y={538} width={36} height={4} fill={C.saffron} />
+          <rect x={x} y={543} width={36} height={4} fill="#FFFFFF" />
+          <rect x={x} y={548} width={36} height={4} fill={C.indiaGreen} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Glass bay: warm interior, diners, pendants, sky reflection, mullions. */
+const GlassBay: React.FC<{id: string; x: number; w: number; y0: number; y1: number; seed: number; frame: number; door?: boolean}> = ({id, x, w, y0, y1, seed, frame, door}) => {
+  const cid = `${id}-bay${seed}`;
+  const floor = y1 - 70;
+  const nM = Math.max(1, Math.round(w / 108));
+  return (
+    <g>
+      <clipPath id={cid}>
+        <rect x={x} y={y0} width={w} height={y1 - y0} />
+      </clipPath>
+      <g clipPath={`url(#${cid})`}>
+        <rect x={x} y={y0} width={w} height={y1 - y0} fill={`url(#${id}-interior)`} />
+        <rect x={x} y={y0} width={w} height={46} fill={C.ceiling} />
+        <rect x={x} y={floor - 170} width={w} height={170} fill="#C99B6B" opacity={0.55} />
+        {Array.from({length: Math.ceil(w / 150)}).map((_, i) => (
+          <rect key={i} x={x + 30 + i * 150} y={y0 + 110} width={70} height={52} fill="#B98A5C" stroke="#8C6440" strokeWidth={3} opacity={0.6} />
+        ))}
+        {Array.from({length: Math.ceil(w / 110)}).map((_, i) => {
+          const lx = x + 55 + i * 110;
+          return (
+            <g key={i}>
+              <line x1={lx} y1={y0 + 46} x2={lx} y2={y0 + 86} stroke="#3A302A" strokeWidth={2} />
+              <circle cx={lx} cy={y0 + 96} r={34} fill="#FFD58A" opacity={0.35} />
+              <path d={`M ${lx - 14} ${y0 + 96} Q ${lx} ${y0 + 78} ${lx + 14} ${y0 + 96} Z`} fill="#3A302A" />
+              <ellipse cx={lx} cy={y0 + 97} rx={9} ry={3} fill="#FFF1C9" />
+            </g>
+          );
+        })}
+        {!door &&
+          Array.from({length: Math.ceil(w / 160)}).map((_, i) => {
+            const tx = x + 80 + i * 160 + hash(seed + i) * 12;
+            return (
+              <g key={i} opacity={0.85}>
+                {hash(seed * 3 + i) > -0.3 && (
+                  <g fill="#8C6A55" opacity={0.75}>
+                    <circle cx={tx - 38} cy={floor - 132} r={15} />
+                    <path d={`M ${tx - 58} ${floor - 66} Q ${tx - 60} ${floor - 116} ${tx - 38} ${floor - 116} Q ${tx - 16} ${floor - 116} ${tx - 18} ${floor - 66} Z`} />
+                  </g>
+                )}
+                {hash(seed * 5 + i) > 0 && (
+                  <g fill="#9C7660" opacity={0.7}>
+                    <circle cx={tx + 40} cy={floor - 128} r={14} />
+                    <path d={`M ${tx + 20} ${floor - 66} Q ${tx + 20} ${floor - 112} ${tx + 40} ${floor - 112} Q ${tx + 60} ${floor - 112} ${tx + 60} ${floor - 66} Z`} />
+                  </g>
+                )}
+                <rect x={tx - 46} y={floor - 72} width={92} height={8} fill="#6B4A33" />
+                <rect x={tx - 4} y={floor - 64} width={8} height={64} fill="#4E3828" />
+              </g>
+            );
+          })}
+        <rect x={x} y={floor} width={w} height={y1 - floor} fill="#B99877" opacity={0.6} />
+        <rect x={x} y={y0} width={w} height={y1 - y0} fill={`url(#${id}-reflect)`} />
+        {[0.15, 0.55].map((t, i) => {
+          const sx = x + w * t + wrap(frame * 0.2, 40);
+          return <path key={i} d={`M ${sx} ${y0} L ${sx + 60} ${y0} L ${sx - 80} ${y1} L ${sx - 140} ${y1} Z`} fill="#FFFFFF" opacity={0.12} />;
+        })}
+        <rect x={x} y={y0} width={w} height={90} fill={`url(#${id}-shadowDown)`} />
+      </g>
+      <rect x={x} y={y0 + 60} width={w} height={5} fill={C.mullion} />
+      {Array.from({length: nM + 1}).map((_, i) => (
+        <rect key={i} x={x + (w / nM) * i - 3} y={y0} width={6} height={y1 - y0} fill={C.mullion} />
+      ))}
+      {door && (
+        <g>
+          <rect x={x + w / 2 - 3} y={y0 + 60} width={6} height={y1 - y0 - 60} fill={C.mullion} />
+          <rect x={x + w / 2 - 22} y={y0 + 300} width={6} height={110} rx={3} fill="#C9CED3" />
+          <rect x={x + w / 2 + 16} y={y0 + 300} width={6} height={110} rx={3} fill="#C9CED3" />
+        </g>
+      )}
+      <rect x={x} y={y1 - 8} width={w} height={8} fill={C.mullion} />
+    </g>
+  );
+};
+
+const Kettle: React.FC<{x: number; y: number; s?: number; frame: number}> = ({x, y, s = 1, frame}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -24 0 L -28 -70 Q -30 -86 -18 -90 L 20 -90 L 34 -98 L 30 -84 Q 30 -76 28 -70 L 24 0 Z" fill={C.steel} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <path d="M -24 0 L -28 -70 Q -30 -86 -18 -90 L -8 -90 L -10 0 Z" fill={C.steelDark} opacity={0.7} />
-    <line x1={14} y1={-80} x2={12} y2={-10} stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.85} />
-    <path d="M 26 -70 Q 48 -56 26 -24" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+    <rect x={-80} y={-34} width={160} height={34} fill="#2A2E33" />
+    <rect x={-70} y={-48} width={140} height={14} fill="#454B52" />
+    {Array.from({length: 7}).map((_, i) => (
+      <path key={i} d={`M ${-48 + i * 16} -48 q 3 ${-10 - 4 * noise1(frame / 3 + i, i)} 0 -16`} stroke={COLORS.broBlueLight} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.9} />
+    ))}
+    <path d="M -76 -56 C -96 -110 -82 -176 -40 -186 L 40 -186 C 82 -176 96 -110 76 -56 Z" fill={C.alu} stroke={L} strokeWidth={2.5} strokeLinejoin="round" />
+    <path d="M -76 -56 C -96 -110 -82 -176 -40 -186 L -18 -186 C -54 -160 -62 -100 -44 -56 Z" fill="#9AA1A8" />
+    <path d="M 52 -170 C 70 -140 74 -100 62 -70" stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.85} />
+    <path d="M 78 -100 L 132 -150 L 142 -142 L 86 -76 Z" fill={C.alu} stroke={L} strokeWidth={2.5} strokeLinejoin="round" />
+    <ellipse cx={0} cy={-188} rx={44} ry={10} fill={C.steel} stroke={L} strokeWidth={2} />
+    <circle cx={0} cy={-202} r={8} fill={L} />
+    <path d="M -54 -182 C -60 -250 60 -250 54 -182" stroke={L} strokeWidth={6} fill="none" strokeLinecap="round" />
+    <rect x={-74} y={-76} width={150} height={20} fill="#3A3F45" opacity={0.35} />
   </g>
 );
 
 const GlassJar: React.FC<{x: number; y: number; fill: string}> = ({x, y, fill}) => (
   <g transform={`translate(${x} ${y})`}>
-    <rect x={-26} y={-78} width={52} height={78} rx={12} fill="#E6EDEE" stroke={INK} strokeWidth={4} />
-    <rect x={-20} y={-60} width={40} height={54} rx={8} fill={fill} />
-    {Array.from({length: 3}).map((_, i) => (
-      <line key={i} x1={-18} x2={18} y1={-48 + i * 14} y2={-48 + i * 14} stroke={INK} strokeWidth={2} opacity={0.35} />
-    ))}
-    <rect x={-22} y={-92} width={44} height={16} rx={4} fill={COLORS.red} stroke={INK} strokeWidth={4} />
-    <line x1={14} y1={-70} x2={14} y2={-12} stroke="#FFFFFF" strokeWidth={4} opacity={0.8} />
+    <rect x={-24} y={-74} width={48} height={74} rx={11} fill="#E9F0F2" stroke={L} strokeWidth={2} />
+    <rect x={-18} y={-58} width={36} height={52} rx={7} fill={fill} />
+    <rect x={-20} y={-88} width={40} height={15} rx={4} fill={COLORS.redDeep} />
+    <line x1={13} y1={-66} x2={13} y2={-12} stroke="#FFFFFF" strokeWidth={4} opacity={0.8} />
   </g>
 );
 
 const SmallGlass: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -14 -44 L 14 -44 L 11 0 L -11 0 Z" fill="#EEF3F3" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+    <path d="M -14 -44 L 14 -44 L 11 0 L -11 0 Z" fill="#EEF3F3" stroke={L} strokeWidth={2} strokeLinejoin="round" />
     <path d="M -13 -30 L 13 -30 L 11 0 L -11 0 Z" fill={C.chai} />
   </g>
 );
 
-const Banana: React.FC<{x: number; y: number; frame: number; seed: number}> = ({x, y, frame, seed}) => {
-  const sw = Math.sin(frame * 0.07 + seed) * 2.5;
+const ChaiCounter: React.FC<{id: string; frame: number}> = ({id, frame}) => {
+  const x0 = 470;
+  const x1 = 728;
+  const top = 1064;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${sw})`}>
-      <line x1={0} y1={-30} x2={0} y2={0} stroke={INK} strokeWidth={4} />
-      <path d="M -6 0 L 6 0 L 4 160 L -4 160 Z" fill="#6B5A3A" stroke={INK} strokeWidth={3} />
-      {Array.from({length: 5}).map((_, r) =>
-        [-1, 1].map((side) => (
-          <path key={`${r}${side}`}
-            d={`M ${side * 4} ${20 + r * 28} q ${side * 40} ${-6} ${side * 52} ${30} q ${side * -14} ${-16} ${side * -52} ${-14} Z`}
-            fill={r < 2 ? '#D9C24A' : '#B7BE4E'} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-        )),
-      )}
+    <g>
+      <rect x={x0} y={top} width={x1 - x0} height={B.plinthTop - top} fill={C.wood} />
+      {Array.from({length: 12}).map((_, i) => (
+        <rect key={i} x={x0 + 6 + i * 21.5} y={top + 10} width={10} height={B.plinthTop - top - 10} fill={C.woodLight} opacity={0.55} />
+      ))}
+      <rect x={x0} y={top} width={x1 - x0} height={B.plinthTop - top} fill={`url(#${id}-counterShade)`} />
+      <rect x={x0 + 14} y={1104} width={x1 - x0 - 28} height={46} rx={4} fill="#1C2026" />
+      <text x={(x0 + x1) / 2} y={1137} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={24}
+        textLength={196} lengthAdjust="spacingAndGlyphs" fill={C.letterGlow} opacity={0.7} filter={`url(#${id}-glowSm)`}>SPECIAL CHAI</text>
+      <text x={(x0 + x1) / 2} y={1137} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={24}
+        textLength={196} lengthAdjust="spacingAndGlyphs" fill={C.letter}>SPECIAL CHAI</text>
+      <rect x={x0 - 10} y={top - 12} width={x1 - x0 + 20} height={16} fill={C.steel} />
+      <rect x={x0 - 10} y={top - 12} width={x1 - x0 + 20} height={4} fill="#FFFFFF" opacity={0.8} />
+      <rect x={x0 - 10} y={top + 4} width={x1 - x0 + 20} height={6} fill="#000" opacity={0.2} />
+      <GlassJar x={500} y={top - 12} fill="#D9A45A" />
+      <GlassJar x={550} y={top - 12} fill="#E3CF98" />
+      <Kettle x={632} y={top - 12} s={0.78} frame={frame} />
+      {[0, 1].map((i) => (
+        <SmallGlass key={i} x={706 + i * 20} y={top - 12} s={0.72} />
+      ))}
+      <Steam x={632} y={top - 175} frame={frame} h={240} w={30} n={4} sw={11} opacity={0.9} outline="#9FB0C2" />
     </g>
   );
 };
 
-const ChipsStrip: React.FC<{x: number; y: number; frame: number; seed: number; n?: number}> = ({x, y, frame, seed, n = 5}) => {
-  const cols = [COLORS.red, COLORS.hiVis, COLORS.broBlue, '#2F8A45', COLORS.red];
-  const sw = Math.sin(frame * 0.09 + seed * 1.7) * 3;
+const Tandoor: React.FC<{id: string; x: number; y: number; s: number; frame: number; glow: number}> = ({id, x, y, s, frame, glow}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle cx={0} cy={-180} r={170} fill={`url(#${id}-fire)`} opacity={glow} />
+    <ellipse cx={-14} cy={2} rx={96} ry={10} fill="#000" opacity={0.22} />
+    <path d="M -84 0 L -70 -170 Q 0 -190 70 -170 L 84 0 Z" fill={C.clay} stroke={L} strokeWidth={2.5} strokeLinejoin="round" />
+    <path d="M -84 0 L -70 -170 Q -50 -176 -36 -178 L -48 0 Z" fill={C.clayDark} />
+    <path d="M 40 -160 Q 58 -90 50 -10" stroke="#E08A5C" strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
+    <ellipse cx={0} cy={-172} rx={70} ry={16} fill="#3A1A0A" />
+    <ellipse cx={0} cy={-170} rx={50} ry={9} fill={C.glow} opacity={glow} />
+    {[-28, 0, 26].map((x, i) => (
+      <path key={i} d={`M ${x} -196 q ${8 * Math.sin(frame * 0.2 + i)} -20 0 -40 q ${-8 * Math.sin(frame * 0.2 + i)} -20 0 -40`} stroke="#FFFFFF" strokeWidth={3} fill="none" opacity={0.3} />
+    ))}
+    <rect x={-84} y={-70} width={168} height={10} fill={C.clayDark} />
+  </g>
+);
+
+/** Modern planter (charcoal tapered pot) with a palm or a bougainvillea bush; ground centre (0,0). */
+const Planter: React.FC<{x: number; y: number; s: number; seed: number; frame: number; palm?: boolean; lw?: number}> = ({x, y, s, seed, frame, palm, lw = 0}) => {
+  const sway = Math.sin(frame * 0.05 + seed) * 1.5;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${sw})`}>
-      <line x1={0} y1={-20} x2={0} y2={n * 44} stroke={INK} strokeWidth={3} />
-      {Array.from({length: n}).map((_, i) => {
-        const c = cols[(i + seed) % cols.length];
-        return (
-          <g key={i} transform={`translate(0 ${i * 44}) rotate(${hash(seed * 9 + i) * 6})`}>
-            <path d="M -22 0 L 22 0 L 20 40 L -20 40 Z" fill={c} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-            <ellipse cx={0} cy={20} rx={10} ry={8} fill="#FFF3C9" opacity={0.9} />
-            <path d="M -22 0 L 22 0" stroke={INK} strokeWidth={5} strokeDasharray="3 3" />
-          </g>
-        );
-      })}
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={-16} cy={2} rx={70} ry={9} fill="#000" opacity={0.2} />
+      <g transform={`rotate(${sway} 0 -110)`}>
+        {palm
+          ? Array.from({length: 9}).map((_, i) => {
+              const a = -150 + i * 15 + hash(seed + i) * 6;
+              const r = (a * Math.PI) / 180;
+              const len = 150 + 40 * Math.abs(hash(seed + i * 2));
+              const ex = Math.cos(r) * len;
+              const ey = -110 + Math.sin(r) * len;
+              const lit = Math.cos(r) > -0.2;
+              const d = `M 0 -100 Q ${ex * 0.5} ${-110 + Math.sin(r) * len * 0.9} ${ex} ${ey + 30}`;
+              return (
+                <g key={i}>
+                  <path d={d} stroke={lit ? C.green : C.greenDark} strokeWidth={14} fill="none" strokeLinecap="round" />
+                  <path d={d} stroke={lit ? '#86BC66' : '#3F7438'} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.8} />
+                </g>
+              );
+            })
+          : Array.from({length: 11}).map((_, i) => {
+              const a = hash(seed + i) * Math.PI;
+              const bx = Math.cos(a * 2) * 50 * Math.abs(hash(seed + i * 3));
+              const by = -130 + Math.sin(a * 2) * 40 * Math.abs(hash(seed + i * 5));
+              const r = 30 + 10 * Math.abs(hash(seed + i * 7));
+              return (
+                <g key={i}>
+                  <circle cx={bx} cy={by} r={r} fill={C.greenDark} />
+                  <circle cx={bx + r * 0.25} cy={by - r * 0.3} r={r * 0.66} fill={C.green} />
+                  {hash(seed + i * 11) > 0.2 && <circle cx={bx + r * 0.4} cy={by - r * 0.5} r={7} fill="#E0457B" />}
+                </g>
+              );
+            })}
+      </g>
+      <path d="M -46 -84 L 46 -84 L 38 0 L -38 0 Z" fill="#3B4148" stroke={lw ? INK : 'none'} strokeWidth={lw} strokeLinejoin="round" />
+      <path d="M -46 -84 L -20 -84 L -16 0 L -38 0 Z" fill="#2A2F35" />
+      <rect x={-50} y={-92} width={100} height={10} rx={3} fill="#4C535B" />
+      <rect x={20} y={-80} width={6} height={74} fill="#FFFFFF" opacity={0.15} />
     </g>
   );
 };
 
-/** Rope cot (charpai), slight top-down angle. Ground centre at (0,0). */
-const Charpai: React.FC<{x: number; y: number; w: number; s: number}> = ({x, y, w, s}) => {
-  const d = 70 * s; // depth of top surface on screen
-  const leg = 110 * s;
-  const lw = 4;
-  const top = -leg;
-  const ropes: React.ReactNode[] = [];
-  for (let i = 1; i < 14; i++) {
-    const t = i / 14;
-    ropes.push(<line key={`a${i}`} x1={-w / 2 + w * t} y1={top - d} x2={-w / 2 + w * t - 30 * s} y2={top} stroke={INK} strokeWidth={1.6} opacity={0.5} />);
-    ropes.push(<line key={`b${i}`} x1={-w / 2 + w * t - 30 * s} y1={top - d} x2={-w / 2 + w * t} y2={top} stroke={INK} strokeWidth={1.6} opacity={0.5} />);
+/** Outdoor table + 2 chairs under the porch; ground centre (0,0). */
+const OutdoorSet: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={-10} cy={2} rx={120} ry={10} fill="#000" opacity={0.18} />
+    {[-80, 80].map((cx) => (
+      <g key={cx}>
+        <rect x={cx - 26} y={-150} width={52} height={70} rx={8} fill={C.woodLight} />
+        <rect x={cx - 30} y={-84} width={60} height={10} rx={3} fill={C.wood} />
+        <path d={`M ${cx - 24} -74 L ${cx - 28} 0 M ${cx + 24} -74 L ${cx + 28} 0`} stroke={C.graphite} strokeWidth={5} />
+      </g>
+    ))}
+    <rect x={-60} y={-104} width={120} height={10} rx={3} fill={C.wood} />
+    <rect x={-60} y={-104} width={120} height={3} fill="#D6A57A" />
+    <rect x={-4} y={-94} width={8} height={94} fill={C.graphite} />
+    <rect x={-30} y={-6} width={60} height={6} rx={3} fill={C.graphite} />
+    <SmallGlass x={-20} y={-104} s={0.6} />
+    <SmallGlass x={14} y={-104} s={0.6} />
+  </g>
+);
+
+/** Backlit menu panel on the limestone pier. */
+const MenuPanel: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={4} y={6} width={190} height={170} rx={6} fill="#000" opacity={0.15} />
+    <rect x={0} y={0} width={190} height={170} rx={6} fill="#1D2228" />
+    <rect x={6} y={6} width={178} height={4} fill={C.saffron} />
+    <text x={95} y={42} textAnchor="middle" fontFamily={FONTS.body} fontWeight={900} fontSize={22} letterSpacing={3} fill="#F7F2E8">MENU</text>
+    {[
+      ['ALOO PARATHA', '60'],
+      ['PANEER PARATHA', '90'],
+      ['MASALA CHAI', '20'],
+    ].map(([a, b], i) => (
+      <g key={a}>
+        <text x={14} y={78 + i * 32} fontFamily={FONTS.body} fontWeight={700} fontSize={13} fill="#DCE2E8">{a}</text>
+        <text x={176} y={78 + i * 32} textAnchor="end" fontFamily={FONTS.body} fontWeight={800} fontSize={15} fill="#F6C27A">₹{b}</text>
+      </g>
+    ))}
+  </g>
+);
+
+/* ---------------------------------------------------------------- forecourt */
+
+const VP = {x: 540, y: 880};
+
+const Forecourt: React.FC<{id: string}> = ({id}) => {
+  const y0 = B.plinthTop + 16;
+  const k = (H - VP.y) / (y0 - VP.y);
+  const verts: React.ReactNode[] = [];
+  for (let x = -1800; x <= 2900; x += 110) {
+    const xb = VP.x + (x - VP.x) * k;
+    verts.push(<line key={`v${x}`} x1={x} y1={y0} x2={xb} y2={H} stroke={C.grout} strokeWidth={1.6} opacity={0.5} />);
+  }
+  const rows: React.ReactNode[] = [];
+  for (let i = 1; i < 40; i++) {
+    const d = 1 - 0.07 * i;
+    if (d <= 0.05) break;
+    const y = VP.y + (y0 - VP.y) / d;
+    if (y > H + 10) break;
+    rows.push(<line key={`r${i}`} x1={0} y1={y} x2={W} y2={y} stroke={C.grout} strokeWidth={1.4 + i * 0.12} opacity={0.5} />);
   }
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx={-20} cy={4} rx={w * 0.55} ry={14} fill="rgba(13,13,13,0.2)" />
-      {[-w / 2 + 10, w / 2 - 10].map((lx) => (
-        <path key={lx} d={`M ${lx - 9} ${top} L ${lx - 6} 0 L ${lx + 6} 0 L ${lx + 9} ${top} Z`} fill={C.wood} stroke={INK} strokeWidth={lw} />
-      ))}
-      {[-w / 2 + 26, w / 2 - 26].map((lx) => (
-        <path key={lx} d={`M ${lx - 7} ${top - d} L ${lx - 5} ${-d * 0.6} L ${lx + 5} ${-d * 0.6} L ${lx + 7} ${top - d} Z`} fill={C.woodDark} stroke={INK} strokeWidth={lw} />
-      ))}
-      <path d={`M ${-w / 2 + 16} ${top - d} L ${w / 2 - 16} ${top - d} L ${w / 2} ${top} L ${-w / 2} ${top} Z`} fill={C.rope} stroke={INK} strokeWidth={lw} strokeLinejoin="round" />
-      {ropes}
-      <rect x={-w / 2} y={top} width={w} height={16 * s + 6} fill={C.wood} stroke={INK} strokeWidth={lw} />
-      <rect x={-w / 2} y={top} width={w} height={16 * s + 6} fill="url(#ht-ink-lg)" opacity={0.6} />
+    <g>
+      <rect x={0} y={y0} width={W} height={H - y0} fill={`url(#${id}-tiles)`} />
+      {verts}
+      {rows}
+      <rect x={0} y={y0} width={W} height={H - y0} fill={`url(#${id}-sheen)`} />
+      <rect x={0} y={y0} width={W} height={40} fill={`url(#${id}-shadowDown)`} />
     </g>
   );
 };
 
-/** Monobloc plastic chair, front-ish view. Ground centre (0,0). */
-const PlasticChair: React.FC<{x: number; y: number; s: number; color: string; flip?: boolean}> = ({x, y, s, color, flip}) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-    <path d="M -46 -100 L -52 0 M 46 -100 L 52 0 M -40 -96 L -30 -6 M 40 -96 L 30 -6" stroke={INK} strokeWidth={13} strokeLinecap="round" />
-    <path d="M -46 -100 L -52 0 M 46 -100 L 52 0 M -40 -96 L -30 -6 M 40 -96 L 30 -6" stroke={color} strokeWidth={7} strokeLinecap="round" />
-    <path d="M -56 -96 L 56 -96 L 50 -122 L -50 -122 Z" fill={color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <path d="M -50 -122 L -46 -210 Q 0 -228 46 -210 L 50 -122 Z" fill={color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    {[-24, 0, 24].map((sx) => (
-      <rect key={sx} x={sx - 7} y={-196} width={14} height={50} rx={6} fill="rgba(0,0,0,0.25)" />
-    ))}
-    <path d="M -50 -122 L -46 -210 L -30 -214 L -36 -122 Z" fill="url(#ht-ink-lg)" />
-  </g>
-);
-
-const Matka: React.FC<{x: number; y: number}> = ({x, y}) => (
+/** Freestanding REGROUP POINT board with a blue P sign above it; pole base (0,0). */
+const RegroupSign: React.FC<{x: number; y: number}> = ({x, y}) => (
   <g transform={`translate(${x} ${y})`}>
-    <path d="M -46 0 L -40 -70 L 40 -70 L 46 0 M -30 0 L -26 -60 M 30 0 L 26 -60" stroke={INK} strokeWidth={6} fill="none" />
-    <path d="M -24 -70 C -70 -80 -66 -160 -20 -168 L 20 -168 C 66 -160 70 -80 24 -70 Z" fill={C.clay} stroke={INK} strokeWidth={4.5} />
-    <path d="M -24 -70 C -70 -80 -66 -160 -20 -168 L -8 -168 C -40 -150 -42 -90 -10 -70 Z" fill={C.clayDark} />
-    <rect x={-18} y={-182} width={36} height={14} rx={3} fill={C.clay} stroke={INK} strokeWidth={4} />
-    <path d="M 30 -150 Q 44 -120 34 -92" stroke="#FFFFFF" strokeWidth={5} fill="none" opacity={0.5} strokeLinecap="round" />
-    <rect x={-50} y={-30} width={100} height={8} fill={C.wood} stroke={INK} strokeWidth={3} />
-  </g>
-);
-
-/** Half-buried white/red painted tyre (parking edge marker). */
-const PaintedTyre: React.FC<{x: number; y: number; r: number; red?: boolean}> = ({x, y, r, red}) => (
-  <g transform={`translate(${x} ${y})`}>
-    <path d={`M ${-r} 0 A ${r} ${r * 0.9} 0 0 1 ${r} 0 Z`} fill={red ? COLORS.red : '#F2EFE8'} stroke={INK} strokeWidth={5} />
-    <path d={`M ${-r * 0.5} 0 A ${r * 0.5} ${r * 0.45} 0 0 1 ${r * 0.5} 0 Z`} fill={INK} opacity={0.85} />
-    <path d={`M ${-r} 0 A ${r} ${r * 0.9} 0 0 1 ${-r * 0.3} ${-r * 0.86} L ${-r * 0.2} ${-r * 0.5} A ${r * 0.5} ${r * 0.45} 0 0 0 ${-r * 0.5} 0 Z`} fill="url(#ht-ink-lg)" />
-  </g>
-);
-
-/** Distant goods truck (side), facing left, base centre (0,0). */
-const DistantTruck: React.FC = () => (
-  <g>
-    <rect x={-10} y={-74} width={170} height={66} fill={COLORS.hiVis} stroke={INK} strokeWidth={3.5} />
-    <rect x={-10} y={-74} width={170} height={10} fill={COLORS.red} />
-    <rect x={-10} y={-18} width={170} height={8} fill={COLORS.broBlue} />
-    <path d="M -10 -8 L -10 -64 L -48 -64 L -64 -38 L -64 -8 Z" fill={COLORS.red} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
-    <path d="M -24 -58 L -44 -58 L -56 -40 L -24 -40 Z" fill="#2A3138" />
-    {[-40, 100, 130].map((x) => (
-      <circle key={x} cx={x} cy={-6} r={11} fill={INK} />
-    ))}
+    <ellipse cx={-18} cy={2} rx={50} ry={7} fill="#000" opacity={0.2} />
+    <rect x={-6} y={-470} width={12} height={470} fill="#6D757E" />
+    <rect x={-6} y={-470} width={4} height={470} fill="#9AA2AA" />
+    <rect x={-58} y={-478} width={116} height={116} rx={12} fill="#1F5FD1" />
+    <rect x={-50} y={-470} width={100} height={100} rx={8} fill="none" stroke="#FFFFFF" strokeWidth={3.5} />
+    <text x={0} y={-386} textAnchor="middle" fontFamily={FONTS.body} fontWeight={900} fontSize={82} fill="#FFFFFF">P</text>
+    <rect x={-104} y={-352} width={208} height={118} rx={8} fill="#1D2228" />
+    <rect x={-104} y={-352} width={208} height={6} rx={3} fill={C.saffron} />
+    <text x={0} y={-308} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={30} textLength={168} lengthAdjust="spacingAndGlyphs" fill="#F7F2E8">REGROUP</text>
+    <text x={0} y={-276} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={30} textLength={130} lengthAdjust="spacingAndGlyphs" fill="#F7F2E8">POINT</text>
+    <text x={0} y={-246} textAnchor="middle" fontFamily={FONTS.mono} fontWeight={700} fontSize={18} fill="#F6C27A">KM 42</text>
   </g>
 );
 
 /* ---------------------------------------------------------------- foreground close-up */
 
+const FL = 3; // foreground line width (<= 60% of v1)
+
 const Paratha: React.FC<{cx: number; cy: number; rx: number; ry: number; seed: number}> = ({cx, cy, rx, ry, seed}) => (
   <g>
-    <ellipse cx={cx} cy={cy + 8} rx={rx} ry={ry} fill={C.parathaDark} stroke={INK} strokeWidth={5} />
-    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={C.paratha} stroke={INK} strokeWidth={5} />
+    <ellipse cx={cx} cy={cy + 8} rx={rx} ry={ry} fill={C.parathaDark} stroke={INK} strokeWidth={FL} />
+    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={C.paratha} stroke={INK} strokeWidth={FL} />
     {Array.from({length: 14}).map((_, i) => {
       const a = hash(seed + i) * Math.PI;
       const d = Math.abs(hash(seed + i * 3));
-      return <ellipse key={i} cx={cx + Math.cos(a * 2) * rx * 0.7 * d} cy={cy + Math.sin(a * 2) * ry * 0.7 * d} rx={10 + 8 * Math.abs(hash(seed + i * 5))} ry={5 + 3 * Math.abs(hash(seed + i * 7))} fill={C.parathaDark} opacity={0.85} />;
+      return <ellipse key={i} cx={cx + Math.cos(a * 2) * rx * 0.7 * d} cy={cy + Math.sin(a * 2) * ry * 0.7 * d} rx={10 + 8 * Math.abs(hash(seed + i * 5))} ry={5 + 3 * Math.abs(hash(seed + i * 7))} fill={C.parathaDark} opacity={0.7} />;
     })}
-    <ellipse cx={cx} cy={cy} rx={rx * 0.62} ry={ry * 0.6} fill="none" stroke={C.parathaDark} strokeWidth={3} strokeDasharray="30 18" opacity={0.7} />
+    <ellipse cx={cx} cy={cy} rx={rx * 0.62} ry={ry * 0.6} fill="none" stroke={C.parathaDark} strokeWidth={2.5} strokeDasharray="30 18" opacity={0.6} />
     <ellipse cx={cx + rx * 0.25} cy={cy - ry * 0.35} rx={rx * 0.35} ry={ry * 0.2} fill="#FFFFFF" opacity={0.25} />
   </g>
 );
@@ -229,14 +569,12 @@ const ChaiGlass: React.FC<{x: number; y: number; tilt: number; frame: number; se
   const h = 170;
   return (
     <g>
-      <ellipse cx={x - 22} cy={y + 4} rx={68} ry={14} fill="rgba(13,13,13,0.3)" />
+      <ellipse cx={x - 22} cy={y + 4} rx={68} ry={14} fill="#000" opacity={0.28} />
       <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
         <path d={`M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w / 2 - 14} 0 L ${-w / 2 + 14} 0 Z`} fill="#EEF4F4" opacity={0.9} />
-        {/* chai */}
         <path d={`M ${-w / 2 + 6} ${-h + 34} L ${w / 2 - 6} ${-h + 34} L ${w / 2 - 15} -6 L ${-w / 2 + 15} -6 Z`} fill={C.chai} />
-        <path d={`M ${-w / 2 + 6} ${-h + 34} L ${-w / 2 + 34} ${-h + 34} L ${-w / 2 + 38} -6 L ${-w / 2 + 15} -6 Z`} fill="url(#ht-ink-lg)" />
-        <ellipse cx={0} cy={-h + 34} rx={w / 2 - 6} ry={9} fill="#D8A776" stroke={INK} strokeWidth={2.5} />
-        {/* fluted glass ridges */}
+        <path d={`M ${-w / 2 + 6} ${-h + 34} L ${-w / 2 + 34} ${-h + 34} L ${-w / 2 + 38} -6 L ${-w / 2 + 15} -6 Z`} fill="#8E5A2E" opacity={0.45} />
+        <ellipse cx={0} cy={-h + 34} rx={w / 2 - 6} ry={9} fill="#D8A776" />
         {Array.from({length: 6}).map((_, i) => {
           const t = (i + 0.5) / 6;
           const xt = -w / 2 + w * t;
@@ -244,17 +582,16 @@ const ChaiGlass: React.FC<{x: number; y: number; tilt: number; frame: number; se
           return <line key={i} x1={xt} y1={-h + 4} x2={xb} y2={-4} stroke="#FFFFFF" strokeWidth={3} opacity={0.35} />;
         })}
         <line x1={w / 2 - 16} y1={-h + 14} x2={w / 2 - 26} y2={-14} stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.85} />
-        <path d={`M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w / 2 - 14} 0 L ${-w / 2 + 14} 0 Z`} fill="none" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        <ellipse cx={0} cy={-h} rx={w / 2} ry={10} fill="none" stroke={INK} strokeWidth={4} />
-        <rect x={-w / 2 + 14} y={-12} width={w - 28} height={12} fill="#DCE6E6" stroke={INK} strokeWidth={4} />
+        <path d={`M ${-w / 2} ${-h} L ${w / 2} ${-h} L ${w / 2 - 14} 0 L ${-w / 2 + 14} 0 Z`} fill="none" stroke={INK} strokeWidth={FL} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-h} rx={w / 2} ry={10} fill="none" stroke={INK} strokeWidth={FL * 0.8} />
+        <rect x={-w / 2 + 14} y={-12} width={w - 28} height={12} fill="#DCE6E6" stroke={INK} strokeWidth={FL * 0.8} />
       </g>
-      <Steam x={x} y={y - h - 6} frame={frame} h={200} w={26} n={3} seed={seed} sw={10} outline="#5E452F" />
+      <Steam x={x} y={y - h - 6} frame={frame} h={200} w={26} n={3} seed={seed} sw={10} outline="#7A5A40" />
     </g>
   );
 };
 
-const TableCloseup: React.FC<{frame: number; clinkAt?: number}> = ({frame, clinkAt}) => {
-  // clink: glasses slide in from apart, touch at clinkAt, tiny recoil
+const TableCloseup: React.FC<{id: string; frame: number; clinkAt?: number}> = ({id, frame, clinkAt}) => {
   let gap = 0;
   let tilt = 0;
   if (clinkAt !== undefined) {
@@ -265,56 +602,49 @@ const TableCloseup: React.FC<{frame: number; clinkAt?: number}> = ({frame, clink
   }
   const g1x = 660 - gap;
   const g2x = 780 + gap;
-  const showTink = clinkAt !== undefined && frame >= clinkAt && frame < clinkAt + 9;
+  const tinkT = clinkAt !== undefined ? frame - clinkAt : -1;
+  const showTink = tinkT >= 0 && tinkT < 10;
   return (
     <g>
-      {/* table top (laminate/wood) */}
-      <path d="M -20 1200 L 1100 1200 L 1100 1920 L -20 1920 Z" fill={C.tableTop} stroke={INK} strokeWidth={6} />
+      <rect x={-20} y={1200} width={1120} height={740} fill={`url(#${id}-table)`} />
       {Array.from({length: 9}).map((_, i) => (
-        <path key={i} d={`M -20 ${1236 + i * 76} Q 540 ${1228 + i * 76 + (i % 2 ? 10 : -8)} 1100 ${1238 + i * 76}`} stroke={C.tableDark} strokeWidth={3} fill="none" opacity={0.55} />
+        <path key={i} d={`M -20 ${1236 + i * 76} Q 540 ${1228 + i * 76 + (i % 2 ? 10 : -8)} 1100 ${1238 + i * 76}`} stroke={C.tableDark} strokeWidth={2} fill="none" opacity={0.4} />
       ))}
-      <rect x={-20} y={1200} width={1120} height={20} fill="#FFFFFF" opacity={0.12} />
-      <HalftoneFade id="dhaba-table-ht" x={-20} y={1210} w={1120} h={710} from={0} to={0.9} />
+      <rect x={-20} y={1200} width={1120} height={6} fill="#C89870" opacity={0.7} />
+      <rect x={-20} y={1206} width={1120} height={60} fill="#FFFFFF" opacity={0.06} />
       <g transform="translate(-60 -432) scale(1.2)">
-      {/* steel thali */}
-      <ellipse cx={330} cy={1640} rx={330} ry={128} fill="rgba(13,13,13,0.35)" />
-      <ellipse cx={320} cy={1610} rx={330} ry={126} fill={C.steel} stroke={INK} strokeWidth={6} />
-      <ellipse cx={320} cy={1612} rx={286} ry={100} fill="#C3C7CB" stroke={INK} strokeWidth={3} />
-      <path d="M 90 1560 Q 320 1490 560 1560" stroke="#FFFFFF" strokeWidth={8} fill="none" opacity={0.7} strokeLinecap="round" />
-      {/* parathas (stacked) */}
-      <Paratha cx={300} cy={1622} rx={210} ry={72} seed={3} />
-      <Paratha cx={278} cy={1596} rx={196} ry={66} seed={11} />
-      {/* butter cube, melting */}
-      <g transform="translate(300 1590)">
-        <path d="M -60 -6 Q -30 18 10 10 Q 50 18 64 -2 Q 40 -16 0 -14 Q -40 -18 -60 -6 Z" fill="#F7E7A8" opacity={0.95} />
-        <path d="M -34 -14 L 10 -30 L 46 -16 L 46 26 L 2 40 L -34 26 Z" fill={C.butter} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M -34 -14 L 2 0 L 46 -16 M 2 0 L 2 40" stroke={INK} strokeWidth={4} fill="none" />
-        <path d="M -34 -14 L 2 0 L 2 40 L -34 26 Z" fill="#E8CF72" />
-        <path d="M -34 -14 L 2 0 L 2 40 L -34 26 Z" fill="url(#ht-ink-lg)" opacity={0.5} />
-        <path d="M -34 -14 L 10 -30 L 46 -16 L 2 0 Z" fill="#FFF6CF" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-      </g>
-      {/* achaar katori */}
-      <g transform="translate(540 1650)">
-        <ellipse cx={-6} cy={10} rx={78} ry={22} fill="rgba(13,13,13,0.3)" />
-        <path d="M -70 -20 Q -60 30 0 32 Q 60 30 70 -20 Z" fill={C.steel} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        <path d="M -70 -20 Q -60 30 0 32 Q -40 20 -48 -20 Z" fill={C.steelDark} opacity={0.6} />
-        <ellipse cx={0} cy={-20} rx={70} ry={20} fill={C.steel} stroke={INK} strokeWidth={5} />
-        <ellipse cx={0} cy={-20} rx={58} ry={14} fill="#B0461A" />
-        {[[-30, -22], [-6, -26], [20, -20], [-14, -14], [34, -24], [8, -14]].map(([x, y], i) => (
-          <path key={i} d={`M ${x - 12} ${y} q 8 -10 22 -2 q -2 10 -12 10 Z`} fill={C.achaar} stroke={INK} strokeWidth={2.5} />
-        ))}
-        <ellipse cx={20} cy={-26} rx={14} ry={4} fill="#FFFFFF" opacity={0.5} />
-      </g>
-      {/* chai glasses */}
-      <ChaiGlass x={g1x} y={1640} tilt={tilt} frame={frame} seed={1} />
-      <ChaiGlass x={g2x} y={1660} tilt={-tilt} frame={frame} seed={4} />
-      {showTink && (
-        <g transform={`translate(720 1430)`} opacity={1 - (frame - (clinkAt ?? 0)) / 9}>
-          {[-60, -30, 0, 30, 60].map((a) => (
-            <line key={a} x1={Math.sin((a * Math.PI) / 180) * 30} y1={-Math.cos((a * Math.PI) / 180) * 30} x2={Math.sin((a * Math.PI) / 180) * 70} y2={-Math.cos((a * Math.PI) / 180) * 70} stroke={INK} strokeWidth={7} strokeLinecap="round" />
-          ))}
+        <ellipse cx={330} cy={1640} rx={330} ry={128} fill="#000" opacity={0.3} />
+        <ellipse cx={320} cy={1610} rx={330} ry={126} fill={C.steel} stroke={INK} strokeWidth={FL} />
+        <ellipse cx={320} cy={1612} rx={286} ry={100} fill="#C3C7CB" stroke={INK} strokeWidth={FL * 0.6} />
+        <path d="M 90 1560 Q 320 1490 560 1560" stroke="#FFFFFF" strokeWidth={8} fill="none" opacity={0.7} strokeLinecap="round" />
+        <Paratha cx={300} cy={1622} rx={210} ry={72} seed={3} />
+        <Paratha cx={278} cy={1596} rx={196} ry={66} seed={11} />
+        <g transform="translate(300 1590)">
+          <path d="M -60 -6 Q -30 18 10 10 Q 50 18 64 -2 Q 40 -16 0 -14 Q -40 -18 -60 -6 Z" fill="#F7E7A8" opacity={0.95} />
+          <path d="M -34 -14 L 10 -30 L 46 -16 L 46 26 L 2 40 L -34 26 Z" fill={C.butter} stroke={INK} strokeWidth={FL} strokeLinejoin="round" />
+          <path d="M -34 -14 L 2 0 L 2 40 L -34 26 Z" fill="#E3C866" />
+          <path d="M -34 -14 L 10 -30 L 46 -16 L 2 0 Z" fill="#FFF6CF" stroke={INK} strokeWidth={FL * 0.8} strokeLinejoin="round" />
+          <path d="M 2 0 L 2 40" stroke={INK} strokeWidth={FL * 0.8} />
         </g>
-      )}
+        <g transform="translate(540 1650)">
+          <ellipse cx={-6} cy={10} rx={78} ry={22} fill="#000" opacity={0.28} />
+          <path d="M -70 -20 Q -60 30 0 32 Q 60 30 70 -20 Z" fill={C.steel} stroke={INK} strokeWidth={FL} strokeLinejoin="round" />
+          <path d="M -70 -20 Q -60 30 0 32 Q -40 20 -48 -20 Z" fill={C.steelDark} opacity={0.6} />
+          <ellipse cx={0} cy={-20} rx={70} ry={20} fill={C.steel} stroke={INK} strokeWidth={FL} />
+          <ellipse cx={0} cy={-20} rx={58} ry={14} fill="#B0461A" />
+          {[[-30, -22], [-6, -26], [20, -20], [-14, -14], [34, -24], [8, -14]].map(([x, y], i) => (
+            <path key={i} d={`M ${x - 12} ${y} q 8 -10 22 -2 q -2 10 -12 10 Z`} fill={C.achaar} />
+          ))}
+          <ellipse cx={20} cy={-26} rx={14} ry={4} fill="#FFFFFF" opacity={0.5} />
+        </g>
+        <ChaiGlass x={g1x} y={1640} tilt={tilt} frame={frame} seed={1} />
+        <ChaiGlass x={g2x} y={1660} tilt={-tilt} frame={frame} seed={4} />
+        {showTink && (
+          <g transform={`translate(720 1478) scale(${0.7 + tinkT * 0.06})`} opacity={1 - tinkT / 10}>
+            <path d="M 0 -46 L 8 -8 L 46 0 L 8 8 L 0 46 L -8 8 L -46 0 L -8 -8 Z" fill="#FFFFFF" />
+            <circle cx={0} cy={0} r={30} fill="#FFFFFF" opacity={0.35} filter={`url(#${id}-soft)`} />
+          </g>
+        )}
       </g>
     </g>
   );
@@ -330,230 +660,134 @@ export const Dhaba: React.FC<{
   const id = useSvgId('dh');
   const regroup = variant === 'regroup';
   const gY = DHABA.backGroundY;
-  const eave = 700;
-  const truckX = wrap(-frame * 9 + 420, 1500) - 300;
   const glow = 0.75 + 0.25 * noise1(frame / 4, 3);
+
+  const background = (
+    <g>
+      {/* SKY */}
+      <rect width={W} height={1200} fill={`url(#${id}-sky)`} />
+      <circle cx={960} cy={150} r={420} fill={`url(#${id}-sun)`} />
+      <Streak x={wrap(300 - frame * 0.25, 1500) - 200} y={150} w={520} filter={`url(#${id}-blurS)`} opacity={0.45} />
+      <Streak x={wrap(900 - frame * 0.18, 1500) - 200} y={300} w={380} filter={`url(#${id}-blurS)`} opacity={0.35} />
+      <SoftCloud x={wrap(220 - frame * 0.3, 1500) - 200} y={250} w={300} seed={5} filter={`url(#${id}-blurC)`} opacity={0.85} />
+      <SoftCloud x={wrap(780 - frame * 0.22, 1500) - 200} y={200} w={230} seed={9} filter={`url(#${id}-blurC)`} opacity={0.75} />
+
+      {/* VIEW: flat Bengal plains */}
+      <Plains id={id} />
+
+      {/* PETROL PUMP (behind/beside, on the left) */}
+      <PumpStation id={id} />
+
+      {/* ---------- RESTAURANT ---------- */}
+      <rect x={B.x0 - 40} y={B.copingTop} width={40} height={gY - B.copingTop} fill={`url(#${id}-aoLeft)`} />
+      <NameBoard id={id} frame={frame} />
+      <rect x={B.x0} y={B.copingTop} width={W - B.x0 + 20} height={B.fasciaTop - B.copingTop} fill={C.coping} />
+      <rect x={B.x0} y={B.fasciaTop} width={W - B.x0 + 20} height={B.fasciaBot - B.fasciaTop} fill={`url(#${id}-fascia)`} />
+      <rect x={B.x0} y={B.fasciaBot - 16} width={W - B.x0 + 20} height={4} fill={C.saffron} />
+      <rect x={B.x0} y={B.fasciaBot - 10} width={W - B.x0 + 20} height={4} fill={C.indiaGreen} />
+      <rect x={B.x0} y={B.fasciaBot} width={W - B.x0 + 20} height={B.canopyBot - B.fasciaBot} fill="#FBFCFD" />
+      <rect x={B.x0} y={B.canopyBot} width={W - B.x0 + 20} height={B.under - B.canopyBot} fill={C.canopyUnder} />
+      {[470, 620, 790, 950].map((x) => (
+        <ellipse key={x} cx={x} cy={B.under - 4} rx={14} ry={3} fill="#FFF4D6" />
+      ))}
+      <rect x={B.x0} y={B.under} width={14} height={B.plinthTop - B.under} fill={C.stone} />
+      <GlassBay id={id} x={B.x0 + 14} w={326} y0={B.under} y1={B.plinthTop} seed={1} frame={frame} />
+      {/* limestone pier (light behind the Captain) */}
+      <rect x={740} y={B.under} width={262} height={B.plinthTop - B.under} fill={C.stone} />
+      {Array.from({length: 6}).map((_, i) => (
+        <rect key={i} x={740} y={B.under + 86 + i * 88} width={262} height={2} fill={C.stoneJoint} />
+      ))}
+      <rect x={870} y={B.under} width={2} height={B.plinthTop - B.under} fill={C.stoneJoint} opacity={0.7} />
+      <rect x={740} y={B.under} width={262} height={90} fill={`url(#${id}-shadowDown)`} />
+      <rect x={740} y={B.under} width={10} height={B.plinthTop - B.under} fill={C.stoneShade} />
+      <MenuPanel x={776} y={770} />
+      <GlassBay id={id} x={1002} w={100} y0={B.under} y1={B.plinthTop} seed={2} frame={frame} door />
+      {/* plinth / porch step */}
+      <rect x={B.x0 - 30} y={B.plinthTop} width={W - B.x0 + 50} height={16} fill={C.plinth} />
+      <rect x={B.x0 - 30} y={B.plinthTop} width={W - B.x0 + 50} height={3} fill="#FFFFFF" />
+      <rect x={B.x0 - 30} y={B.plinthTop + 13} width={W - B.x0 + 50} height={3} fill="#B9BFC6" />
+
+      {/* pump apron in front, merging into the forecourt */}
+      <rect x={-20} y={PUMP.g} width={B.x0 - 10} height={gY + 4 - PUMP.g} fill={C.apron} />
+      <rect x={-20} y={PUMP.g + 40} width={B.x0 - 10} height={2} fill={C.apronDark} />
+
+      {/* porch life: chai counter, tandoor, plant, outdoor seating */}
+      <ChaiCounter id={id} frame={frame} />
+      <Tandoor id={id} x={410} y={gY + 2} s={0.72} frame={frame} glow={glow} />
+      <Planter x={752} y={gY + 2} s={0.95} seed={4} frame={frame} palm />
+      <OutdoorSet x={1048} y={gY + 4} s={0.85} />
+
+      {/* ---------- FORECOURT (kept open for parking) ---------- */}
+      <Forecourt id={id} />
+      {regroup && <RegroupSign x={236} y={1276} />}
+
+      {/* foreground corner planters (thin line: foreground) */}
+      <Planter x={20} y={1975} s={1.15} seed={12} frame={frame} lw={1.5} palm />
+      <Planter x={1064} y={1975} s={1.15} seed={19} frame={frame} lw={1.5} palm />
+    </g>
+  );
 
   return (
     <AbsoluteFill>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{display: 'block'}}>
         <defs>
-          <VGrad id={`${id}-sky`} stops={regroup ? [[0, '#E4E3DE'], [1, '#F7F5F0']] : [[0, C.skyTop], [1, C.skyBot]]} />
-          <radialGradient id={`${id}-glow`} cx={0.5} cy={0.5} r={0.5}>
-            <stop offset={0} stopColor={C.glow} stopOpacity={0.85} />
-            <stop offset={0.5} stopColor={C.glow} stopOpacity={0.35} />
+          <VGrad id={`${id}-sky`} stops={[[0, C.skyTop], [0.45, C.skyMid], [0.85, C.skyHaze], [1, '#D6E9F7']]} />
+          <radialGradient id={`${id}-sun`} cx={0.5} cy={0.5} r={0.5}>
+            <stop offset={0} stopColor="#FFFFFF" stopOpacity={0.9} />
+            <stop offset={0.12} stopColor="#FFF8E1" stopOpacity={0.6} />
+            <stop offset={0.45} stopColor="#E8F3FF" stopOpacity={0.18} />
+            <stop offset={1} stopColor="#E8F3FF" stopOpacity={0} />
+          </radialGradient>
+          <VGrad id={`${id}-haze`} stops={[[0, C.skyHaze, 0], [0.7, C.skyHaze, 0.35], [1, '#D9EAF6', 0.5]]} />
+          <radialGradient id={`${id}-fire`} cx={0.5} cy={0.5} r={0.5}>
+            <stop offset={0} stopColor={C.glow} stopOpacity={0.8} />
+            <stop offset={0.5} stopColor={C.glow} stopOpacity={0.3} />
             <stop offset={1} stopColor={C.glow} stopOpacity={0} />
           </radialGradient>
-          <VGrad id={`${id}-under`} stops={[[0, '#000', 0.55], [1, '#000', 0.05]]} />
-          <VGrad id={`${id}-gravel`} stops={[[0, C.gravelDark], [0.25, C.gravel], [1, C.gravelLight]]} />
-          <pattern id={`${id}-pebbles`} width={90} height={60} patternUnits="userSpaceOnUse">
-            <ellipse cx={12} cy={10} rx={6} ry={3.5} fill={INK} opacity={0.28} />
-            <ellipse cx={52} cy={22} rx={4} ry={2.5} fill={INK} opacity={0.22} />
-            <ellipse cx={74} cy={46} rx={7} ry={4} fill="#FFFFFF" opacity={0.4} />
-            <ellipse cx={30} cy={44} rx={3} ry={2} fill={INK} opacity={0.25} />
-            <ellipse cx={82} cy={8} rx={3} ry={2} fill="#FFFFFF" opacity={0.5} />
-          </pattern>
+          <VGrad id={`${id}-under`} stops={[[0, '#AEB7C0'], [1, '#D3D9DE']]} />
+          <VGrad id={`${id}-board`} stops={[[0, '#94272D'], [1, C.boardRedDark]]} />
+          <VGrad id={`${id}-fascia`} stops={[[0, '#FFFFFF'], [1, C.fasciaShade]]} />
+          <VGrad id={`${id}-interior`} stops={[[0, C.interiorTop], [1, C.interiorBot]]} />
+          <VGrad id={`${id}-reflect`} stops={[[0, '#CFE4F6', 0.5], [0.5, '#BFDDF5', 0.18], [1, '#BFDDF5', 0.08]]} />
+          <VGrad id={`${id}-shadowDown`} stops={[[0, '#1C2530', 0.28], [1, '#1C2530', 0]]} />
+          <VGrad id={`${id}-aoLeft`} x2={1} y2={0} stops={[[0, '#1C2530', 0], [1, '#1C2530', 0.22]]} />
+          <VGrad id={`${id}-counterShade`} x2={1} y2={0} stops={[[0, '#000', 0.25], [0.3, '#000', 0], [1, '#000', 0.05]]} />
+          <VGrad id={`${id}-tiles`} stops={[[0, C.tileBack], [0.35, C.tile], [1, C.tileFront]]} />
+          <linearGradient id={`${id}-sheen`} x1={1} y1={0} x2={0} y2={1}>
+            <stop offset={0} stopColor="#FFFFFF" stopOpacity={0.22} />
+            <stop offset={0.6} stopColor="#FFFFFF" stopOpacity={0} />
+            <stop offset={1} stopColor="#5B6B7C" stopOpacity={0.12} />
+          </linearGradient>
+          <VGrad id={`${id}-table`} stops={[[0, '#8A5D3E'], [0.4, C.tableTop], [1, '#5A3B27']]} />
+          <filter id={`${id}-glow`} x="-10%" y="-60%" width="120%" height="220%">
+            <feGaussianBlur stdDeviation={6} />
+          </filter>
+          <filter id={`${id}-glowSm`} x="-10%" y="-60%" width="120%" height="220%">
+            <feGaussianBlur stdDeviation={3} />
+          </filter>
+          <filter id={`${id}-soft`} x="-20%" y="-50%" width="140%" height="200%">
+            <feGaussianBlur stdDeviation={8} />
+          </filter>
+          <filter id={`${id}-blurC`} x="-50%" y="-150%" width="200%" height="400%">
+            <feGaussianBlur stdDeviation={9} />
+          </filter>
+          <filter id={`${id}-blurS`} x="-30%" y="-600%" width="160%" height="1300%">
+            <feGaussianBlur stdDeviation="22 6" />
+          </filter>
+          <filter id={`${id}-dof`} x={0} y={0} width={W} height={H} filterUnits="userSpaceOnUse">
+            <feGaussianBlur stdDeviation={3.5} />
+          </filter>
         </defs>
 
-        {/* SKY + clouds */}
-        <rect width={W} height={H} fill={`url(#${id}-sky)`} />
-        <HalftoneFade id={`${id}-skyht`} x={0} y={0} w={W} h={700} from={0.28} to={0} />
-        <Cloud x={wrap(170 - frame * 0.3, 1400) - 160} y={300} w={300} seed={5} fill={C.cloud} shade={C.cloudShade} />
-        <Cloud x={wrap(820 - frame * 0.22, 1400) - 160} y={200} w={220} seed={9} fill={C.cloud} shade={C.cloudShade} />
-
-        {/* distant highway on the left, behind */}
-        <rect x={0} y={1060} width={W} height={200} fill={C.field} />
-        <Tree kind="neem" x={60} y={1062} size={300} seed={31} fill={C.tree} shade={C.treeShade} trunk={C.trunk} lw={3} />
-        <Tree kind="eucalyptus" x={200} y={1062} size={380} seed={7} fill={C.tree} shade={C.treeShade} trunk={C.trunk} lw={3} />
-        <path d="M 0 1100 L 1080 1100 L 1080 1150 L 0 1150 Z" fill={C.road} stroke={INK} strokeWidth={3} />
-        <path d="M 0 1124 L 1080 1124" stroke="#EDEAE3" strokeWidth={4} strokeDasharray="40 50" strokeDashoffset={frame * 2} />
-        <g transform={`translate(${truckX.toFixed(1)} 1148)`}>
-          <DistantTruck />
-        </g>
-        <rect x={0} y={1150} width={W} height={110} fill={C.field} />
-        <line x1={0} y1={1150} x2={W} y2={1150} stroke={INK} strokeWidth={3} />
-
-        {/* big neem shading the dhaba */}
-        <Tree kind="banyan" x={990} y={760} size={620} seed={57} fill={C.tree} shade={C.treeShade} trunk={C.trunk} lw={5} />
-
-        {/* ---------- SHACK ---------- */}
-        {/* back wall */}
-        <rect x={270} y={eave} width={W - 270} height={gY - eave} fill={C.wall} stroke={INK} strokeWidth={5} />
-        <rect x={270} y={gY - 170} width={W - 270} height={170} fill={C.dado} stroke={INK} strokeWidth={4} />
-        <rect x={270} y={gY - 170} width={W - 270} height={14} fill={C.dadoShade} />
-        {/* kitchen doorway w/ curtain */}
-        <rect x={880} y={860} width={170} height={gY - 860} fill="#2A2522" stroke={INK} strokeWidth={5} />
-        {[0, 1, 2, 3].map((i) => (
-          <path key={i} d={`M ${886 + i * 42} 866 q 10 ${120 + 20 * Math.sin(frame * 0.05 + i)} 0 ${200}`} stroke="#6E8D88" strokeWidth={40} fill="none" opacity={0.8} />
-        ))}
-        {/* menu board (regroup: REGROUP POINT chalkboard) */}
-        {!regroup ? (
-          <g transform="translate(640 800)">
-            <rect x={0} y={0} width={210} height={240} fill="#2B302C" stroke={INK} strokeWidth={6} />
-            <rect x={8} y={8} width={194} height={224} fill="none" stroke={C.wood} strokeWidth={8} />
-            <text x={105} y={50} textAnchor="middle" fontFamily={FONTS.body} fontWeight={900} fontSize={30} fill="#F2EFE6">MENU</text>
-            {[
-              ['ALOO PARATHA', '60'],
-              ['PANEER PARATHA', '90'],
-              ['MAGGI', '50'],
-              ['CHAI', '15'],
-            ].map(([a, b], i) => (
-              <g key={a}>
-                <text x={20} y={92 + i * 38} fontFamily={FONTS.body} fontWeight={800} fontSize={15} fill="#E9E5DA">{a}</text>
-                <text x={192} y={92 + i * 38} textAnchor="end" fontFamily={FONTS.body} fontWeight={900} fontSize={18} fill={C.signBg}>₹{b}</text>
-              </g>
-            ))}
-          </g>
-        ) : (
-          <g transform="translate(600 770)">
-            <rect x={6} y={8} width={270} height={250} fill="#000" opacity={0.3} />
-            <rect x={0} y={0} width={270} height={250} rx={6} fill="#2B302C" stroke={C.wood} strokeWidth={12} />
-            <rect x={0} y={0} width={270} height={250} rx={6} fill="none" stroke={INK} strokeWidth={4} />
-            <text x={135} y={78} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={40} fill="#F2EFE6">REGROUP</text>
-            <text x={135} y={128} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={40} fill="#F2EFE6">POINT</text>
-            <path d="M 30 150 L 240 150" stroke="#F2EFE6" strokeWidth={3} opacity={0.5} strokeDasharray="8 8" />
-            <text x={135} y={196} textAnchor="middle" fontFamily={FONTS.mono} fontWeight={700} fontSize={28} fill={C.signBg}>KM 42</text>
-            <path d="M 200 214 q 20 -40 40 -10" stroke="#F2EFE6" strokeWidth={4} fill="none" strokeLinecap="round" />
-            <path d="M 236 196 l 6 10 l -12 2" stroke="#F2EFE6" strokeWidth={4} fill="none" strokeLinecap="round" />
-          </g>
-        )}
-        {/* tandoor */}
-        <g transform={`translate(960 ${gY})`}>
-          <circle cx={0} cy={-180} r={170} fill={`url(#${id}-glow)`} opacity={glow} />
-          <path d="M -84 0 L -70 -170 Q 0 -190 70 -170 L 84 0 Z" fill={C.clay} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M -84 0 L -70 -170 Q -50 -176 -36 -178 L -48 0 Z" fill={C.clayDark} />
-          <path d="M -84 0 L -70 -170 Q -50 -176 -36 -178 L -48 0 Z" fill="url(#ht-ink-lg)" />
-          <ellipse cx={0} cy={-172} rx={70} ry={16} fill="#3A1A0A" stroke={INK} strokeWidth={4} />
-          <ellipse cx={0} cy={-170} rx={50} ry={9} fill={C.glow} opacity={glow} />
-          {[-28, 0, 26].map((x, i) => (
-            <path key={i} d={`M ${x} -196 q ${8 * Math.sin(frame * 0.2 + i)} -20 0 -40 q ${-8 * Math.sin(frame * 0.2 + i)} -20 0 -40`} stroke="#FFFFFF" strokeWidth={3} fill="none" opacity={0.35} />
-          ))}
-          <rect x={-84} y={-70} width={168} height={12} fill={C.clayDark} />
-        </g>
-        {/* matka on stand */}
-        <Matka x={790} y={gY} />
-        {/* posts */}
-        {[262, 580, 1050].map((x) => (
-          <g key={x}>
-            <rect x={x - 14} y={eave - 20} width={28} height={gY - eave + 22} fill={C.post} stroke={INK} strokeWidth={5} />
-            <rect x={x - 14} y={eave - 20} width={11} height={gY - eave + 22} fill={C.postShade} />
-          </g>
-        ))}
-        {/* under-roof shadow */}
-        <rect x={270} y={eave} width={W - 270} height={260} fill={`url(#${id}-under)`} />
-        <HalftoneFade id={`${id}-underht`} x={270} y={eave} w={W - 270} h={280} from={0.9} to={0} />
-
-        {/* chai counter */}
-        <g>
-          <rect x={250} y={1060} width={330} height={gY - 1060} fill="#F1ECE2" stroke={INK} strokeWidth={5} />
-          {Array.from({length: 6}).map((_, i) => (
-            <line key={i} x1={250 + i * 55} y1={1078} x2={250 + i * 55} y2={gY} stroke={INK} strokeWidth={2} opacity={0.25} />
-          ))}
-          <rect x={250} y={1120} width={330} height={56} fill={C.signRed} stroke={INK} strokeWidth={4} />
-          <text x={415} y={1162} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={34} fill="#FFF3D6">SPECIAL CHAI</text>
-          <rect x={250} y={1060} width={60} height={gY - 1060} fill="url(#ht-ink-lg)" />
-          <rect x={236} y={1046} width={358} height={22} fill={C.steel} stroke={INK} strokeWidth={5} />
-          <GlassJar x={290} y={1046} fill="#D9A45A" />
-          <GlassJar x={348} y={1046} fill="#E8D7A8" />
-          <Kettle x={450} y={1046} frame={frame} />
-          <SteelJug x={548} y={1046} s={0.9} />
-          {[0, 1, 2].map((i) => (
-            <SmallGlass key={i} x={520 + i * 22} y={1046} s={0.8} />
-          ))}
-          <Steam x={450} y={830} frame={frame} h={260} w={34} n={4} sw={12} opacity={0.95} outline="#8A8378" />
-          <Steam x={590} y={870} frame={frame + 11} h={140} w={20} n={2} sw={8} seed={2} outline="#8A8378" />
-        </g>
-
-        {/* roof: corrugated tin front edge + sign */}
-        <g>
-          <path d={`M 230 ${eave - 40} L ${W + 20} ${eave - 40} L ${W + 20} ${eave + 6} L 230 ${eave + 6} Z`} fill={C.tin} stroke={INK} strokeWidth={5} />
-          {Array.from({length: 30}).map((_, i) => (
-            <path key={i} d={`M ${236 + i * 30} ${eave - 40} q 15 22 0 46`} stroke={C.tinDark} strokeWidth={5} fill="none" />
-          ))}
-          {Array.from({length: 7}).map((_, i) => (
-            <rect key={i} x={300 + i * 120 + hash(i) * 30} y={eave - 30} width={50 + rnd(i) * 40} height={30} fill={C.rust} opacity={0.55} />
-          ))}
-          <rect x={230} y={eave + 6} width={W - 210} height={16} fill="#000" opacity={0.35} />
-          {/* sign supports */}
-          {[340, 660, 980].map((x) => (
-            <rect key={x} x={x - 8} y={460} width={16} height={eave - 480} fill={C.postShade} stroke={INK} strokeWidth={4} />
-          ))}
-          {/* hand-painted sign */}
-          <g transform="translate(250 430)">
-            <rect x={6} y={8} width={820} height={226} fill="#000" opacity={0.25} />
-            <rect x={0} y={0} width={820} height={226} fill={C.signBg} stroke={INK} strokeWidth={7} />
-            <rect x={12} y={12} width={796} height={202} fill="none" stroke={C.signRed} strokeWidth={6} />
-            <rect x={0} y={0} width={820} height={226} fill="url(#ht-ink-lg)" opacity={0.25} />
-            {/* text w/ painted drop shadow */}
-            <text x={414} y={130} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={104}
-              textLength={740} lengthAdjust="spacingAndGlyphs" fill={INK}>JUGNU DA DHABA</text>
-            <text x={408} y={124} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={104}
-              textLength={740} lengthAdjust="spacingAndGlyphs" fill={C.signRed} stroke={INK} strokeWidth={3}>JUGNU DA DHABA</text>
-            {/* PURE VEG + veg mark */}
-            <g transform="translate(250 150)">
-              <rect x={0} y={0} width={320} height={56} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
-              <rect x={12} y={10} width={36} height={36} fill="#FFFFFF" stroke={C.signGreen} strokeWidth={5} />
-              <circle cx={30} cy={28} r={10} fill={C.signGreen} />
-              <text x={186} y={42} textAnchor="middle" fontFamily={FONTS.headline} fontStretch={FONTS.headlineStretch} fontWeight={900} fontSize={34} fill={C.signGreen}>PURE VEG</text>
-            </g>
-            <text x={42} y={192} fontFamily={FONTS.body} fontWeight={900} fontSize={22} fill={INK}>24 HRS</text>
-            <text x={778} y={192} textAnchor="end" fontFamily={FONTS.body} fontWeight={900} fontSize={22} fill={INK}>FAMILY CABIN</text>
-          </g>
-        </g>
-
-        {/* hangings: bananas + chips strips from the eave */}
-        <Banana x={306} y={eave + 30} frame={frame} seed={1} />
-        {!regroup && <ChipsStrip x={598} y={eave + 30} frame={frame} seed={2} n={3} />}
-        <ChipsStrip x={regroup ? 560 : 872} y={eave + 30} frame={frame} seed={3} n={2} />
-
-        {/* ---------- YARD ---------- */}
-        <path d={`M 0 ${gY} L ${W} ${gY} L ${W} ${H} L 0 ${H} Z`} fill={`url(#${id}-gravel)`} />
-        <rect x={0} y={gY} width={W} height={H - gY} fill={`url(#${id}-pebbles)`} />
-        <line x1={0} y1={gY} x2={W} y2={gY} stroke={INK} strokeWidth={5} />
-        <HalftoneFade id={`${id}-yardht`} x={0} y={gY} w={W} h={160} from={0.7} to={0} />
-        {/* tyre tracks */}
-        {[0, 1].map((i) => (
-          <path key={i} d={`M -40 ${1700 + i * 60} C 300 ${1620 + i * 50} 700 ${1520 + i * 40} 1120 ${1470 + i * 34}`} stroke={C.gravelDark} strokeWidth={30} fill="none" opacity={0.5} />
-        ))}
-
-        {/* furniture at the shack front */}
-        {!regroup && <PlasticChair x={140} y={1320} s={0.95} color={COLORS.red} />}
-        <PlasticChair x={regroup ? 150 : 650} y={1300} s={0.85} color={regroup ? COLORS.red : '#EDEBE6'} flip />
-        <Charpai x={regroup ? 880 : 860} y={1330} w={400} s={1} />
-        {!regroup && <SteelJug x={760} y={1222} s={0.8} />}
-        {!regroup && <SmallGlass x={800} y={1222} s={0.9} />}
-
-        {regroup && (
-          <g>
-            {/* lime-painted parking stones + REGROUP chalkboard */}
-            {Array.from({length: 8}).map((_, i) => (
-              <g key={i} transform={`translate(${40 + i * 150} 1400)`}>
-                <ellipse cx={0} cy={0} rx={34} ry={14} fill="#F7F5EF" stroke={INK} strokeWidth={4} />
-                <ellipse cx={-8} cy={2} rx={16} ry={7} fill="url(#ht-ink-lg)" />
-              </g>
-            ))}
-            <path d="M -20 1470 L 1100 1470" stroke="#F7F5EF" strokeWidth={10} strokeDasharray="60 40" opacity={0.9} />
-            {/* blue P parking sign */}
-            <g transform="translate(120 1330)">
-              <rect x={-8} y={-430} width={16} height={430} fill={C.steelDark} stroke={INK} strokeWidth={4} />
-              <rect x={-70} y={-560} width={140} height={140} rx={12} fill={COLORS.broBlue} stroke={INK} strokeWidth={6} />
-              <rect x={-60} y={-550} width={120} height={120} rx={8} fill="none" stroke="#FFFFFF" strokeWidth={4} />
-              <text x={0} y={-450} textAnchor="middle" fontFamily={FONTS.body} fontWeight={900} fontSize={100} fill="#FFFFFF">P</text>
-            </g>
-          </g>
-        )}
-
-        {/* parking edge: painted tyres */}
-        <PaintedTyre x={30} y={1900} r={90} red />
-        <PaintedTyre x={1050} y={1900} r={90} />
+        {foreground ? <g filter={`url(#${id}-dof)`}>{background}</g> : background}
 
         {/* ---------- children (parked bikes / characters) ---------- */}
         {children}
 
         {foreground && (
           <g>
-            <rect width={W} height={H} fill="#F4EFE6" opacity={0.35} />
-            <TableCloseup frame={frame} clinkAt={clinkAt} />
+            <rect width={W} height={H} fill="#EAF3FB" opacity={0.12} />
+            <TableCloseup id={id} frame={frame} clinkAt={clinkAt} />
           </g>
         )}
       </svg>

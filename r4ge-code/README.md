@@ -1,0 +1,84 @@
+# The R4GE Code: Ep01 "Bro Thinks He's the Main Character"
+
+An animated Instagram Reel / YouTube Short for **R4GE** (Riders 4 All Ground Exploration, @r4ge.crew).
+It teaches motorcycle safety disguised as biker memes. The whole thing is built in code with
+[Remotion](https://www.remotion.dev) (React + TypeScript): every frame is drawn as SVG, and there is
+no stock footage, no samples and no copyrighted music.
+
+- 1080×1920, 30 fps, **58 s** (1740 frames), H.264 + AAC
+- Captain voice: Sarvam AI Bulbul v3, speaker `aditya` (en-IN)
+- Music and SFX: synthesised in this repo (`scripts/gen_audio.py`)
+
+## Deliverables
+
+| What | Where |
+|---|---|
+| Final video (music) | `out/R4GE-Code-Ep01.mp4` (`npm run render`) |
+| Final video (no music, for trending audio) | `out/R4GE-Code-Ep01-no-music.mp4` |
+| Reel cover | `out/R4GE-Code-Ep01-cover.png` (`npm run cover`) |
+| Subtitles | `public/subtitles/ep01.srt` and `.vtt` |
+| Editable VO script | `src/episodes/ep01/vo-script.json` |
+| SFX library | `public/audio/sfx/*.wav` + `manifest.json` (see `docs/AUDIO.md`) |
+| Character and bike assets | `src/components/characters/*`, `src/components/moto/*` (previews: `dev-characters-*`, `dev-vehicles-*`) |
+| Episode template | `src/episodes/_template/` (see `TEMPLATE.md`) |
+
+`out/` is git-ignored. Re-render with the commands below.
+
+## Setup
+
+```bash
+cd r4ge-code
+npm install
+# If Chrome isn't found, point Remotion at a local headless shell:
+export R4GE_CHROME=/path/to/chrome-headless-shell
+npm run studio            # live preview in the browser
+npm run render            # out/R4GE-Code-Ep01.mp4
+npx remotion render Ep01 out/R4GE-Code-Ep01-no-music.mp4 --props='{"bgm":false,"captions":true,"grain":true}'
+npm run cover             # out/R4GE-Code-Ep01-cover.png
+npm run subs              # regenerate SRT/VTT from vo-placement.json
+npm run typecheck
+node scripts/stills.mjs Ep01 hook:20 dhaba:297   # quick stills to out/frames/Ep01/
+```
+
+Audio regeneration (Python 3, numpy, scipy, soundfile, faster-whisper) is documented in `docs/AUDIO.md`.
+VO takes are cached, so re-running `npm run audio:vo` only calls the API for changed lines.
+
+## How it's organised
+
+```
+src/brand/          colours (brand red #FF3B2A sampled from the logo file), fonts, safe area
+src/components/
+  characters/       Captain, Bro and crew (side-seated, front-standing, reaction close-up) + looks.ts
+  moto/             bikes: ronin (Captain, full black), sport (Bro #07), himalayan, ktm390adv,
+                    classic, xtreme125, speed400 (+ legacy adventure/tourer); side + top-down
+  env/              HighwaySide (NH16 Bengal plains), TopDownRoad, Dhaba (Aazad Hind + petrol pump),
+                    GhatRoad (plains sunrise sweeper), RaceFantasy, ActionFantasy, SignatureStage
+  hud/              AuraCounter, BroCam, KineticCaptions, Headline, HudLabel, RouteMap, R4GEOutro…
+  fx/               SvgDefs, Grain, Vignette, SpeedLines, ImpactFrame (comic accents/ink bursts off since v2)
+src/audio/          AudioManager (peak-aligned SFX, music ducking under VO)
+src/episodes/ep01/  timeline.ts (scene + VO timing), scenes/S1–S7, sound.ts (cue sheet), captions.ts
+src/episodes/_template/  starting point for the next episode
+docs/               BRIEF, CONTRACTS (APIs + safety rules), ART-V2 (premium art direction), AUDIO
+```
+
+Everything is timed off `timeline.ts`: scene beats are named constants, and the sound cues are
+pinned to those beats. Retime a line and its picture and sound move together.
+
+## Rules this series keeps
+
+- The R4GE mark is always the supplied PNG, never typeset.
+- The Captain's helmet never comes off. Everyone wears full gear. No crashes are shown.
+- Group riding follows MSF guidance adapted to India's left-hand traffic: staggered formation with
+  the leader in the right third of the lane, 1 s to the diagonal rider, at least 2 s in the same
+  track, single file in real corners, and regroup at a planned stop instead of chasing.
+- Critical text stays inside the Instagram safe area (top 250, bottom 420, left 70, right 160 px).
+
+## Open items for the client
+
+- **Headline font:** Archivo Expanded stands in for Horizon. Drop the Horizon files into `public/fonts`
+  and set `HAS_HORIZON = true` in `src/brand/tokens.ts`.
+- **Voice licence:** check that your Sarvam plan covers commercial use of the generated VO.
+- **"Aazad Hind Dhaba":** it closely resembles a real chain (Azad Hind Dhaba). The spelling was the
+  client's choice, and it is shown without that business's endorsement. The fuel brand "Pravah Fuels"
+  is invented. Crew bikes are drawn after real models with no logos.
+- **Sound:** the SFX are synthesised and stylised. Listen on a phone speaker before posting.

@@ -2,9 +2,9 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {COLORS, FONTS} from '../brand/tokens';
 import {Motorcycle, MotoRider} from '../components/moto/Motorcycle';
-import {BRO, CAPTAIN, RIDER_ADV, RIDER_TOUR} from '../components/characters/looks';
+import {BRO, CAPTAIN, RIDER_ADV, RIDER_CLASSIC, RIDER_SPEED, RIDER_TOUR, RIDER_XTREME} from '../components/characters/looks';
 import type {RiderLook} from '../components/characters/looks';
-import {BIKE, BikeVariant} from '../components/moto/geometry';
+import {BIKE, BikeVariant, CREW_VARIANTS} from '../components/moto/geometry';
 import {MotoTopDown} from '../components/moto/MotoTopDown';
 
 const VARIANTS: BikeVariant[] = ['ronin', 'sport', 'adventure', 'tourer'];
@@ -155,6 +155,101 @@ const TopDown: React.FC = () => {
   );
 };
 
+/** Crew bikes with their riders. */
+const CREW: [BikeVariant, RiderLook][] = [
+  ['himalayan', RIDER_ADV],
+  ['ktm390adv', RIDER_TOUR],
+  ['classic', RIDER_CLASSIC],
+  ['xtreme125', RIDER_XTREME],
+  ['speed400', RIDER_SPEED],
+];
+const ALL: BikeVariant[] = [...VARIANTS, ...CREW_VARIANTS];
+
+/** All nine bikes, riderless, at ONE scale (2 columns), ground lines aligned per row. */
+const Lineup: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = 2.05;
+  return (
+    <Paper>
+      {ALL.map((v, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const gy = 330 + row * 370;
+        const spec = BIKE[v];
+        const cx = col === 0 ? 270 : 810;
+        const x0 = cx - ((spec.rearX + spec.frontX) / 2) * s;
+        return (
+          <g key={v}>
+            {col === 0 ? <line x1={0} x2={1080} y1={gy} y2={gy} stroke={COLORS.ink} strokeWidth={2} opacity={0.25} /> : null}
+            <text x={cx - 230} y={gy + 34} fontFamily={FONTS.mono} fontWeight={700} fontSize={20} fill={COLORS.ink}>
+              {`${v}  wb ${spec.wheelbase}  len ${spec.length.toFixed(0)}  seat ${spec.seatH}`}
+            </text>
+            <g transform={`translate(${x0} ${gy}) scale(${s})`}>
+              <Motorcycle variant={v} frame={frame} speed={0} />
+            </g>
+          </g>
+        );
+      })}
+      {/* 1 m scale bar */}
+      <rect x={760} y={1860} width={100 * s} height={8} fill={COLORS.ink} />
+      <Tag x={760} y={1850} t="1 m" />
+    </Paper>
+  );
+};
+
+/** The five crew bikes with their riders seated (hands on grips, feet on pegs), rolling at 40 km/h. */
+const CrewRiders: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = 2.0;
+  return (
+    <Paper>
+      {CREW.map(([v, look], i) => {
+        const gy = 370 + i * 365;
+        const spec = BIKE[v];
+        const x0 = 540 - ((spec.rearX + spec.frontX) / 2) * s;
+        return (
+          <g key={v}>
+            <rect x={0} y={gy} width={1080} height={20} fill={COLORS.asphalt} />
+            <Tag x={40} y={gy - 280} t={v} />
+            <g transform={`translate(${x0} ${gy}) scale(${s})`}>
+              <MotoRider variant={v} look={look} frame={frame} speed={40} motionBlur indicator={i % 2 ? 'left' : 'right'} brakeLight={i % 2 === 0} />
+            </g>
+          </g>
+        );
+      })}
+    </Paper>
+  );
+};
+
+/** Top-down: crew bikes large with riders, then all nine at diagram scale. */
+const CrewTopDown: React.FC = () => {
+  const frame = useCurrentFrame();
+  const all: [BikeVariant, RiderLook | null][] = [...RIDERS, ...CREW];
+  return (
+    <Paper>
+      <rect x={0} y={0} width={1080} height={1920} fill={COLORS.asphalt} opacity={0.12} />
+      {CREW.map(([v, look], i) => (
+        <g key={v}>
+          <Tag x={40 + i * 205} y={180} t={v} />
+          <g transform={`translate(${110 + i * 205} 520) scale(2)`}>
+            <MotoTopDown variant={v} look={look} frame={frame} indicator={i % 2 ? 'left' : null} brakeLight={i === 2} />
+          </g>
+        </g>
+      ))}
+      {all.map(([v, look], i) => (
+        <g key={v + 's'} transform={`translate(${70 + i * 116} 1150) scale(1.2)`}>
+          <MotoTopDown variant={v} look={look} frame={frame} />
+        </g>
+      ))}
+      {all.map(([v], i) => (
+        <g key={v + 'n'} transform={`translate(${70 + i * 116} 1600) scale(1.2)`}>
+          <MotoTopDown variant={v} look={null} frame={frame} />
+        </g>
+      ))}
+    </Paper>
+  );
+};
+
 export const previews: {id: string; component: React.FC; durationInFrames: number}[] = [
   {id: 'side', component: Side, durationInFrames: 30},
   {id: 'ronin-closeup', component: RoninClose, durationInFrames: 30},
@@ -167,4 +262,12 @@ export const previews: {id: string; component: React.FC; durationInFrames: numbe
   {id: 'close-sport-bro', component: close('sport', BRO), durationInFrames: 30},
   {id: 'close-adventure-rider', component: close('adventure', RIDER_ADV), durationInFrames: 30},
   {id: 'close-tourer-rider', component: close('tourer', RIDER_TOUR), durationInFrames: 30},
+  // ---- crew bikes
+  {id: 'lineup', component: Lineup, durationInFrames: 30},
+  {id: 'crew-riders', component: CrewRiders, durationInFrames: 60},
+  {id: 'crew-topdown', component: CrewTopDown, durationInFrames: 30},
+  ...CREW.flatMap(([v, look]) => [
+    {id: `close-${v}`, component: close(v), durationInFrames: 30},
+    {id: `close-${v}-rider`, component: close(v, look), durationInFrames: 30},
+  ]),
 ];

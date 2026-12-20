@@ -16,6 +16,9 @@ import {inkText} from '../hud/metrics';
  */
 export type AccentKind = 'sweat' | 'exclaim' | 'question' | 'action' | 'sparkle' | 'puff' | 'anger';
 
+/** Premium art direction (client, Ep01 v2): comic accents are switched off series-wide. */
+export const COMIC_ACCENTS = false;
+
 export const ComicAccent: React.FC<{
   kind: AccentKind;
   frame: number;
@@ -27,6 +30,7 @@ export const ComicAccent: React.FC<{
   /** frame at which it disappears (quick shrink); undefined = stays */
   out?: number;
 }> = ({kind, frame, x, y, size = 90, rotate = 0, color, out}) => {
+  if (!COMIC_ACCENTS) return null; // premium pass: no cartoon sweat drops / !! / ? / puffs
   if (frame < 0) return null;
   const outK = out === undefined ? 1 : 1 - ramp(frame, out, out + 4, EASE.in);
   if (outK <= 0) return null;

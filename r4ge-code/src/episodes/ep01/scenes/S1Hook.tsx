@@ -14,10 +14,11 @@ import {HeadlineScrim, Place, toPx} from './common';
 
 /** Beats (local frames) — shared with the sound table. */
 export const S1 = {
-  rev: 12, // Bro blips the throttle
-  lean: 20, // starts edging out
-  freeze: 34, // FREEZE before the manoeuvre develops
-  headline: 50, // headline slam + impact frame
+  // Council fix: the title must be on screen within the first second.
+  rev: 4, // Bro blips the throttle
+  lean: 8, // starts edging out
+  freeze: 20, // FREEZE before the manoeuvre develops
+  headline: 26, // headline slam + impact frame (0.87 s)
 } as const;
 
 const SPEED = 60; // km/h, legal group cruising
@@ -33,13 +34,13 @@ const Shot: React.FC<{t: number}> = ({t}) => {
   const edge = ramp(t, S1.lean, S1.freeze + 10, EASE.in);
   const twitch = t >= S1.rev && t < S1.rev + 8 ? Math.sin((t - S1.rev) * 2.2) * 3 : 0;
   return (
-    <HighwaySide frame={t} scroll={t * 95} time="morning">
+    <HighwaySide frame={t} scroll={t * 95} time="morning" dhabaSign={false}>
       {/* far lane: group ahead (Captain leading), properly spaced */}
       <Place x={680} y={far} s={fs}>
         <MotoRider variant="ronin" look={CAPTAIN} frame={t} speed={SPEED} motionBlur />
       </Place>
       <Place x={-560} y={far} s={fs}>
-        <MotoRider variant="adventure" look={RIDER_ADV} frame={t} speed={SPEED} motionBlur />
+        <MotoRider variant="himalayan" look={RIDER_ADV} frame={t} speed={SPEED} motionBlur />
       </Place>
       {/* near lane: Bro, impatient */}
       <g transform={`translate(${edge * 70 + twitch} ${-edge * 22})`}>
@@ -86,7 +87,7 @@ export const S1Hook: React.FC = () => {
           zoomTo={2.5}
           targetSize={150}
           focus={{x: 520, y: 900}}
-          readouts={['EGO: 9000', 'BRAIN: LOADING…', 'MODE: MAIN CHARACTER']}
+          readouts={['EGO: 9000', 'MODE: MAIN CHARACTER']}
           timecodeStart={S1.freeze}
         >
           <Shot t={t} />

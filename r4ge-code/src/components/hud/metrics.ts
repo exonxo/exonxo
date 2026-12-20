@@ -57,7 +57,7 @@ export const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 export const svgId = (raw: string, prefix: string) => `${prefix}-${raw.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
 /** Outlined comic text: ink stroke drawn under the fill (needs paint-order support, Chrome OK). */
+/** Premium pass: no comic outline; a soft shadow keeps legibility over art. */
 export const inkText = (stroke: number, color = '#0D0D0D'): React.CSSProperties => ({
-  WebkitTextStroke: `${stroke}px ${color}`,
-  paintOrder: 'stroke fill',
+  textShadow: `0 ${Math.max(2, stroke * 0.35).toFixed(1)}px ${Math.max(10, stroke * 2.2).toFixed(1)}px rgba(0,0,0,0.55)`,
 });

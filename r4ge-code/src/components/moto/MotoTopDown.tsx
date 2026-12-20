@@ -43,6 +43,14 @@ type TD = {
   cases?: {y0: number; y1: number; x0: number; x1: number; r: number; fill: string; shade: string};
   topBox?: {y0: number; y1: number; half: number};
   rack?: {y0: number; y1: number; half: number};
+  // ---- optional extras (crew bikes); existing variants leave them unset
+  forkFill?: string;
+  armFill?: string;
+  fenderFill?: string;
+  /** crash bars / tank guards, drawn as a thick ink-cased tube path */
+  bars?: string;
+  /** right-side silencer: x centre, y range, width */
+  exhaust?: {x: number; y0: number; y1: number; w: number; fill: string};
 };
 
 const half = (v: BikeVariant) => (BIKE[v].rearX + BIKE[v].frontX) / 2;
@@ -68,7 +76,7 @@ const make = (v: BikeVariant): TD => {
       tailW: 6,
       indFront: [13, Y(116)],
       indRear: [11, Y(-19)],
-      stripe: COLORS.red,
+      stripe: '#2A2B2F', // v2: full black, no red stripe
       stripeW: 1.2,
       stripeFrom: Y(102),
       stripeTo: Y(66),
@@ -122,6 +130,139 @@ const make = (v: BikeVariant): TD => {
       cases: {y0: Y(14), y1: Y(-40), x0: 14, x1: 34, r: 2.5, fill: '#C4C8CD', shade: '#7E848B'},
       rack: {y0: Y(8), y1: Y(-36), half: 11},
     };
+  if (v === 'himalayan')
+    return {
+      frontTyre: [9, 69.6],
+      rearTyre: [14, 65.6],
+      body: `M0 ${Y(116)} C14 ${Y(116)} 20 ${Y(106)} 20 ${Y(95)} C20 ${Y(82)} 15 ${Y(74)} 13 ${Y(66)} L12 ${Y(10)} Q12 ${Y(-6)} 9 ${Y(-14)} L-9 ${Y(-14)} Q-12 ${Y(-6)} -12 ${Y(10)} L-13 ${Y(66)} C-15 ${Y(74)} -20 ${Y(82)} -20 ${Y(95)} C-20 ${Y(106)} -14 ${Y(116)} 0 ${Y(116)} Z`,
+      bodyFill: '#7B5236',
+      bodyShade: '#4A2F1E',
+      seat: `M0 ${Y(70)} C10 ${Y(70)} 13 ${Y(63)} 13 ${Y(55)} L12 ${Y(0)} Q11 ${Y(-12)} 0 ${Y(-13)} Q-11 ${Y(-12)} -12 ${Y(0)} L-13 ${Y(55)} C-13 ${Y(63)} -10 ${Y(70)} 0 ${Y(70)} Z`,
+      seatFill: '#18191B',
+      engine: rr(-24, Y(118), 48, 56, 10),
+      front: `M0 ${Y(141)} C7 ${Y(141)} 12 ${Y(135)} 13 ${Y(127)} L12 ${Y(116)} L-12 ${Y(116)} L-13 ${Y(127)} C-12 ${Y(135)} -7 ${Y(141)} 0 ${Y(141)} Z`,
+      frontFill: '#7B5236',
+      lens: `M-6.5 ${Y(138.5)} Q0 ${Y(142)} 6.5 ${Y(138.5)}`,
+      screen: `M-11 ${Y(124)} Q0 ${Y(132)} 11 ${Y(124)} L10 ${Y(118)} Q0 ${Y(124)} -10 ${Y(118)} Z`,
+      fender: `M0 ${Y(186)} C4 ${Y(181)} 6.5 ${Y(172)} 6.5 ${Y(160)} L6.5 ${Y(126)} L-6.5 ${Y(126)} L-6.5 ${Y(160)} C-6.5 ${Y(172)} -4 ${Y(181)} 0 ${Y(186)} Z`,
+      fenderFill: '#1E1F22',
+      tailY: Y(-36),
+      tailW: 6,
+      indFront: [17, Y(129)],
+      indRear: [12, Y(-26)],
+      stripe: '#B4875F',
+      stripeW: 1,
+      stripeFrom: Y(112),
+      stripeTo: Y(76),
+      rack: {y0: Y(10), y1: Y(-38), half: 11},
+      bars: `M-19 ${Y(116)} L-24 ${Y(104)} L-24 ${Y(84)} L-20 ${Y(70)} M19 ${Y(116)} L24 ${Y(104)} L24 ${Y(84)} L20 ${Y(70)}`,
+      exhaust: {x: 15, y0: Y(54), y1: Y(12), w: 9, fill: '#2A2B2F'},
+    };
+  if (v === 'ktm390adv')
+    return {
+      frontTyre: [10, 66.2],
+      rearTyre: [13, 64],
+      body: `M0 ${Y(118)} L14 ${Y(116)} L22 ${Y(102)} L20 ${Y(86)} L13 ${Y(70)} L11 ${Y(10)} L8 ${Y(-30)} L-8 ${Y(-30)} L-11 ${Y(10)} L-13 ${Y(70)} L-20 ${Y(86)} L-22 ${Y(102)} L-14 ${Y(116)} Z`,
+      bodyFill: '#FF6A00',
+      bodyShade: '#B54700',
+      seat: `M0 ${Y(70)} C9 ${Y(70)} 12 ${Y(64)} 12 ${Y(56)} L11 ${Y(0)} Q10 ${Y(-14)} 0 ${Y(-16)} Q-10 ${Y(-14)} -11 ${Y(0)} L-12 ${Y(56)} C-12 ${Y(64)} -9 ${Y(70)} 0 ${Y(70)} Z`,
+      seatFill: '#18191B',
+      engine: rr(-22, Y(112), 44, 48, 9),
+      front: `M0 ${Y(134)} L9 ${Y(130)} L16 ${Y(118)} L15 ${Y(110)} L-15 ${Y(110)} L-16 ${Y(118)} L-9 ${Y(130)} Z`,
+      frontFill: '#1C1D20',
+      lens: `M-6 ${Y(130)} L-1.6 ${Y(133)} M6 ${Y(130)} L1.6 ${Y(133)}`,
+      screen: `M-9 ${Y(120)} Q0 ${Y(128)} 9 ${Y(120)} L8 ${Y(113)} Q0 ${Y(119)} -8 ${Y(113)} Z`,
+      fender: `M0 ${Y(174)} C4 ${Y(170)} 6 ${Y(162)} 6 ${Y(152)} L6 ${Y(130)} L-6 ${Y(130)} L-6 ${Y(152)} C-6 ${Y(162)} -4 ${Y(170)} 0 ${Y(174)} Z`,
+      fenderFill: '#FF6A00',
+      tailY: Y(-34),
+      tailW: 5,
+      indFront: [16, Y(121)],
+      indRear: [10, Y(-26)],
+      stripe: '#1C1D20',
+      stripeW: 9,
+      stripeFrom: Y(112),
+      stripeTo: Y(74),
+      rack: {y0: Y(2), y1: Y(-30), half: 9},
+      exhaust: {x: 14, y0: Y(46), y1: Y(10), w: 8, fill: '#3A3C40'},
+    };
+  if (v === 'classic')
+    return {
+      frontTyre: [10, 66.2],
+      rearTyre: [12, 65],
+      body: `M0 ${Y(106)} C10 ${Y(106)} 16 ${Y(98)} 16 ${Y(86)} C16 ${Y(76)} 12 ${Y(68)} 10 ${Y(62)} L9 ${Y(30)} Q9 ${Y(0)} 7 ${Y(-20)} Q5 ${Y(-37)} 0 ${Y(-38)} Q-5 ${Y(-37)} -7 ${Y(-20)} Q-9 ${Y(0)} -9 ${Y(30)} L-10 ${Y(62)} C-12 ${Y(68)} -16 ${Y(76)} -16 ${Y(86)} C-16 ${Y(98)} -10 ${Y(106)} 0 ${Y(106)} Z`,
+      bodyFill: '#6A1322',
+      bodyShade: '#3D0912',
+      seat: `M0 ${Y(70)} C9 ${Y(70)} 13 ${Y(62)} 13 ${Y(52)} C13 ${Y(42)} 8 ${Y(34)} 0 ${Y(34)} C-8 ${Y(34)} -13 ${Y(42)} -13 ${Y(52)} C-13 ${Y(62)} -9 ${Y(70)} 0 ${Y(70)} Z M0 ${Y(28)} C7 ${Y(28)} 9 ${Y(24)} 9 ${Y(18)} L9 ${Y(2)} Q8 ${Y(-5)} 0 ${Y(-5)} Q-8 ${Y(-5)} -9 ${Y(2)} L-9 ${Y(18)} C-9 ${Y(24)} -7 ${Y(28)} 0 ${Y(28)} Z`,
+      seatFill: '#2A1E18',
+      engine: rr(-20, Y(100), 40, 44, 9),
+      front: `M0 ${Y(129)} C8 ${Y(129)} 11 ${Y(125)} 11 ${Y(119)} C11 ${Y(113)} 8 ${Y(109)} 0 ${Y(109)} C-8 ${Y(109)} -11 ${Y(113)} -11 ${Y(119)} C-11 ${Y(125)} -8 ${Y(129)} 0 ${Y(129)} Z`,
+      frontFill: '#6A1322',
+      lens: `M-8 ${Y(126)} Q0 ${Y(131)} 8 ${Y(126)}`,
+      fender: `M0 ${Y(177)} C5 ${Y(173)} 7 ${Y(165)} 7 ${Y(150)} L7 ${Y(118)} L-7 ${Y(118)} L-7 ${Y(150)} C-7 ${Y(165)} -5 ${Y(173)} 0 ${Y(177)} Z`,
+      fenderFill: '#6A1322',
+      forkFill: '#C9CDD2',
+      tailY: Y(-35),
+      tailW: 5,
+      indFront: [14, Y(117)],
+      indRear: [12, Y(-28)],
+      stripe: '#C9A23A',
+      stripeW: 0.8,
+      stripeFrom: Y(104),
+      stripeTo: Y(66),
+      exhaust: {x: 13, y0: Y(60), y1: Y(-20), w: 7, fill: '#D3D7DC'},
+    };
+  if (v === 'xtreme125')
+    return {
+      frontTyre: [9, 59.4],
+      rearTyre: [12, 62.4],
+      body: `M0 ${Y(106)} L10 ${Y(104)} L19 ${Y(94)} L18 ${Y(80)} L11 ${Y(66)} L9 ${Y(20)} L6 ${Y(-30)} L3 ${Y(-37)} L-3 ${Y(-37)} L-6 ${Y(-30)} L-9 ${Y(20)} L-11 ${Y(66)} L-18 ${Y(80)} L-19 ${Y(94)} L-10 ${Y(104)} Z`,
+      bodyFill: '#C8102E',
+      bodyShade: '#7A0A1C',
+      seat: `M0 ${Y(68)} C8 ${Y(68)} 10 ${Y(62)} 10 ${Y(54)} L9 ${Y(30)} L-9 ${Y(30)} L-10 ${Y(54)} C-10 ${Y(62)} -8 ${Y(68)} 0 ${Y(68)} Z M0 ${Y(27)} L7 ${Y(27)} L6 ${Y(0)} Q4 ${Y(-8)} 0 ${Y(-9)} Q-4 ${Y(-8)} -6 ${Y(0)} L-7 ${Y(27)} Z`,
+      seatFill: '#18191B',
+      engine: rr(-18, Y(100), 36, 42, 8),
+      front: `M0 ${Y(124)} L7 ${Y(121)} L13 ${Y(112)} L12 ${Y(104)} L-12 ${Y(104)} L-13 ${Y(112)} L-7 ${Y(121)} Z`,
+      frontFill: '#C8102E',
+      lens: `M-6 ${Y(120.5)} L0 ${Y(123)} L6 ${Y(120.5)}`,
+      screen: `M-6 ${Y(112)} Q0 ${Y(117)} 6 ${Y(112)} Z`,
+      fender: `M0 ${Y(160)} C3 ${Y(156)} 5 ${Y(150)} 5 ${Y(142)} L5 ${Y(118)} L-5 ${Y(118)} L-5 ${Y(142)} C-5 ${Y(150)} -3 ${Y(156)} 0 ${Y(160)} Z`,
+      fenderFill: '#1C1D20',
+      tailY: Y(-36),
+      tailW: 4,
+      indFront: [13, Y(110)],
+      indRear: [9, Y(-28)],
+      stripe: '#F2F2F0',
+      stripeW: 1.6,
+      stripeFrom: Y(102),
+      stripeTo: Y(70),
+      exhaust: {x: 12, y0: Y(52), y1: Y(18), w: 7, fill: '#2A2B2F'},
+    };
+  if (v === 'speed400')
+    return {
+      frontTyre: [11, 58.6],
+      rearTyre: [15, 61.2],
+      body: `M0 ${Y(108)} C11 ${Y(108)} 17 ${Y(100)} 17 ${Y(90)} C17 ${Y(80)} 12 ${Y(72)} 10 ${Y(66)} L10 ${Y(20)} Q10 ${Y(-14)} 6 ${Y(-28)} L-6 ${Y(-28)} Q-10 ${Y(-14)} -10 ${Y(20)} L-10 ${Y(66)} C-12 ${Y(72)} -17 ${Y(80)} -17 ${Y(90)} C-17 ${Y(100)} -11 ${Y(108)} 0 ${Y(108)} Z`,
+      bodyFill: '#C41E2A',
+      bodyShade: '#7C0F17',
+      seat: `M0 ${Y(66)} C8 ${Y(66)} 10 ${Y(60)} 10 ${Y(52)} L9 ${Y(6)} Q8 ${Y(-2)} 0 ${Y(-2)} Q-8 ${Y(-2)} -9 ${Y(6)} L-10 ${Y(52)} C-10 ${Y(60)} -8 ${Y(66)} 0 ${Y(66)} Z`,
+      seatFill: '#18191B',
+      engine: rr(-20, Y(104), 40, 44, 9),
+      front: `M0 ${Y(131)} C7 ${Y(131)} 10 ${Y(127)} 10 ${Y(121)} C10 ${Y(116)} 7 ${Y(112)} 0 ${Y(112)} C-7 ${Y(112)} -10 ${Y(116)} -10 ${Y(121)} C-10 ${Y(127)} -7 ${Y(131)} 0 ${Y(131)} Z`,
+      frontFill: '#1E1F22',
+      lens: `M-7 ${Y(128)} Q0 ${Y(132.5)} 7 ${Y(128)}`,
+      fender: `M0 ${Y(162)} C3 ${Y(158)} 5 ${Y(152)} 5 ${Y(144)} L5 ${Y(124)} L-5 ${Y(124)} L-5 ${Y(144)} C-5 ${Y(152)} -3 ${Y(158)} 0 ${Y(162)} Z`,
+      fenderFill: '#1E1F22',
+      forkFill: '#C9A23A',
+      tailY: Y(-29),
+      tailW: 6,
+      indFront: [13, Y(114)],
+      indRear: [10, Y(-22)],
+      stripe: '#F2F0EA',
+      stripeW: 3,
+      stripeFrom: Y(106),
+      stripeTo: Y(68),
+      exhaust: {x: 13, y0: Y(56), y1: Y(26), w: 8, fill: '#2A2B2F'},
+    };
   return {
     frontTyre: [12, 62],
     rearTyre: [18, 62],
@@ -153,6 +294,11 @@ const SPEC: Record<BikeVariant, TD> = {
   sport: make('sport'),
   adventure: make('adventure'),
   tourer: make('tourer'),
+  himalayan: make('himalayan'),
+  ktm390adv: make('ktm390adv'),
+  classic: make('classic'),
+  xtreme125: make('xtreme125'),
+  speed400: make('speed400'),
 };
 
 const Lamp: React.FC<{x: number; y: number; on: boolean; rx?: number; ry?: number}> = ({x, y, on, rx = 3, ry = 2.4}) => (
@@ -197,15 +343,20 @@ export const MotoTopDown: React.FC<{
       <path d={`M0 ${yFront - t.frontTyre[1] / 2 + 3} L0 ${yFront + t.frontTyre[1] / 2 - 3}`} stroke="#3F4045" strokeWidth={1.2} strokeDasharray="2 3" />
       {/* fork legs */}
       {[-1, 1].map((s) => (
-        <rect key={s} x={s * (t.frontTyre[0] / 2 + 2.6) - 2} y={yFront - 22} width={4} height={18} rx={2} fill={variant === 'ronin' ? '#D9A53A' : '#2A2C31'} stroke={INK} strokeWidth={LD} />
+        <rect key={s} x={s * (t.frontTyre[0] / 2 + 2.6) - 2} y={yFront - 22} width={4} height={18} rx={2} fill={t.forkFill ?? (variant === 'ronin' ? '#141416' : '#2A2C31')} stroke={INK} strokeWidth={LD} />
       ))}
       {/* swingarm */}
       {[-1, 1].map((s) => (
         <path key={s} d={`M${s * (t.rearTyre[0] / 2 + 3)} ${yRear} L${s * 11} ${yRear - 46}`} stroke={INK} strokeWidth={5.2} />
       ))}
       {[-1, 1].map((s) => (
-        <path key={'i' + s} d={`M${s * (t.rearTyre[0] / 2 + 3)} ${yRear} L${s * 11} ${yRear - 46}`} stroke={variant === 'sport' || variant === 'tourer' ? '#B9BDC2' : '#3A3C41'} strokeWidth={2.8} />
+        <path key={'i' + s} d={`M${s * (t.rearTyre[0] / 2 + 3)} ${yRear} L${s * 11} ${yRear - 46}`} stroke={t.armFill ?? (variant === 'sport' || variant === 'tourer' ? '#B9BDC2' : '#3A3C41')} strokeWidth={2.8} />
       ))}
+
+      {/* right-side silencer (crew bikes) */}
+      {t.exhaust ? (
+        <Panel d={rr(t.exhaust.x - t.exhaust.w / 2, t.exhaust.y0, t.exhaust.w, t.exhaust.y1 - t.exhaust.y0, t.exhaust.w / 2)} fill={t.exhaust.fill} shade="#141517" sh={[-1.2, 1.2]} rimW={[0.6, -0.6]} />
+      ) : null}
 
       {/* engine / side covers peeking out under the tank */}
       <Panel d={t.engine} fill="#34373C" shade="#17181B" sh={[-2, 2]} rimW={[0.8, -0.8]} />
@@ -224,6 +375,10 @@ export const MotoTopDown: React.FC<{
           ))
         : null}
 
+      {/* crash bars / tank guards */}
+      {t.bars ? <path d={t.bars} stroke={INK} strokeWidth={3.6} fill="none" /> : null}
+      {t.bars ? <path d={t.bars} stroke="#2A2C31" strokeWidth={1.8} fill="none" /> : null}
+
       {/* bodywork */}
       <Panel d={t.body} fill={t.bodyFill} shade={t.bodyShade} sh={[-3, 3]} rimW={[1, -1]} />
       <path d={`M0 ${t.stripeFrom} L0 ${t.stripeTo}`} stroke={t.stripe} strokeWidth={t.stripeW} />
@@ -235,7 +390,7 @@ export const MotoTopDown: React.FC<{
 
       {/* headlight beam, high fender / beak, nacelle / fairing, screen */}
       {headlight ? <Glow cx={0} cy={yFront - t.frontTyre[1] / 2 - 8} r={28} color="#FFF5D0" o={0.5} /> : null}
-      {t.fender ? <Panel d={t.fender} fill={variant === 'ronin' ? '#1E1F22' : '#E6E2D8'} shade={false} rimW={[0.6, -0.6]} /> : null}
+      {t.fender ? <Panel d={t.fender} fill={t.fenderFill ?? (variant === 'ronin' ? '#1E1F22' : '#E6E2D8')} shade={false} rimW={[0.6, -0.6]} /> : null}
       <Panel d={t.front} fill={t.frontFill} shade={t.bodyShade} sh={[-2, 2]} rimW={[1, -1]} />
       {variant === 'sport' ? <path d={`M0 ${t.stripeFrom} L0 ${yFront + 2}`} stroke={t.stripe} strokeWidth={t.stripeW} /> : null}
       <path d={t.lens} stroke={headlight ? '#FFF6D8' : '#6E7C90'} strokeWidth={2.6} fill="none" />

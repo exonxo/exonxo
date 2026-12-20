@@ -10,8 +10,13 @@ import {RoninArt} from './bikes/Ronin';
 import {SportArt} from './bikes/Sport';
 import {AdventureArt} from './bikes/Adventure';
 import {TourerArt} from './bikes/Tourer';
+import {HimalayanArt} from './bikes/Himalayan';
+import {Ktm390AdvArt} from './bikes/Ktm390Adv';
+import {ClassicArt} from './bikes/Classic';
+import {Xtreme125Art} from './bikes/Xtreme125';
+import {Speed400Art} from './bikes/Speed400';
 
-export {BIKE} from './geometry';
+export {BIKE, CREW_VARIANTS} from './geometry';
 export type {BikeVariant, BikePose, BikeSpec} from './geometry';
 
 type WheelCfg = {
@@ -28,11 +33,14 @@ type WheelCfg = {
 };
 
 const IN17 = 21.6; // 17" rim radius (cm)
+const IN18 = 22.9;
+const IN19 = 24.1;
+const IN21 = 26.7;
 
 const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
   ronin: {
-    front: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 14.5, caliperAngle: -128, caliperColor: '#1B1C1F'},
-    rear: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 11.5, caliperAngle: -150, caliperColor: '#1B1C1F'},
+    front: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 14.5, caliperAngle: -128, caliperColor: '#1B1C1F', discColor: '#34363B'},
+    rear: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 11.5, caliperAngle: -150, caliperColor: '#1B1C1F', discColor: '#34363B'},
   },
   sport: {
     front: {rimR: IN17, style: 'three', tread: 'road', rimColor: '#2C2D31', spokeColor: '#2C2D31', rimStripe: '#2E6BFF', discR: 15.5, caliperAngle: -125, caliperColor: '#C9A23A'},
@@ -46,6 +54,27 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
     front: {rimR: IN17 + 0.4, style: 'alloy10', tread: 'road', rimColor: '#55595F', spokeColor: '#4A4E54', discR: 16, caliperAngle: -125, caliperColor: '#2A2B2E'},
     rear: {rimR: IN17 + 0.4, style: 'alloy10', tread: 'road', rimColor: '#55595F', spokeColor: '#4A4E54', discR: 13.5, caliperAngle: -160, caliperColor: '#2A2B2E'},
   },
+  // ---- crew bikes
+  himalayan: {
+    front: {rimR: IN21, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 16, caliperAngle: -125, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN17, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 13, caliperAngle: -160, caliperColor: '#2A2B2E'},
+  },
+  ktm390adv: {
+    front: {rimR: IN19, style: 'alloyY', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', rimStripe: '#FF6A00', discR: 16, caliperAngle: -125, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', rimStripe: '#FF6A00', discR: 12, caliperAngle: -160, caliperColor: '#2A2B2E'},
+  },
+  classic: {
+    front: {rimR: IN19, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 14, caliperAngle: -125, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN18, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 12, caliperAngle: -160, caliperColor: '#2A2B2E'},
+  },
+  xtreme125: {
+    front: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1F2023', spokeColor: '#26272B', rimStripe: '#C8102E', discR: 13.5, caliperAngle: -125, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1F2023', spokeColor: '#26272B', rimStripe: '#C8102E', discR: 0, caliperAngle: -160, caliperColor: '#2A2B2E'},
+  },
+  speed400: {
+    front: {rimR: IN17, style: 'alloy10', tread: 'road', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 15, caliperAngle: -125, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN17, style: 'alloy10', tread: 'road', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 11.5, caliperAngle: -160, caliperColor: '#2A2B2E'},
+  },
 };
 
 const ART: Record<BikeVariant, React.FC<ArtProps>> = {
@@ -53,12 +82,19 @@ const ART: Record<BikeVariant, React.FC<ArtProps>> = {
   sport: SportArt,
   adventure: AdventureArt,
   tourer: TourerArt,
+  himalayan: HimalayanArt,
+  ktm390adv: Ktm390AdvArt,
+  classic: ClassicArt,
+  xtreme125: Xtreme125Art,
+  speed400: Speed400Art,
 };
 
 /** Suspension bob (cm, + = body down). Single-cylinder idle thump at rest, road texture at speed. */
 export const suspensionBob = (variant: BikeVariant, frame: number, speed: number) => {
-  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4}[variant];
-  const idle = Math.sin(frame * 2.1 + seed) * (variant === 'ronin' ? 0.12 : 0.06);
+  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9}[variant];
+  // big singles thump a little more at idle (Ronin, Himalayan, Classic)
+  const thump = variant === 'ronin' || variant === 'classic' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
+  const idle = Math.sin(frame * 2.1 + seed) * thump;
   const k = Math.min(1, speed / 60);
   const road = (noise1(frame * 0.22, seed) * 0.55 + noise1(frame * 0.9, seed + 10) * 0.18) * k;
   return idle + road;

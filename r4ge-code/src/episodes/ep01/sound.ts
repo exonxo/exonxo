@@ -68,7 +68,6 @@ export const SFX_CUES: SfxCue[] = [
   sfx('deep_hit', A('signature', S6.headline), 0.75),
   // ── S7 outro ────────────────────────────────────────────
   sfx('whoosh_short', A('outro', 2), 0.3),
-  sfx('notification_ping', A('outro', 62), 0.55),
   sfx('r4ge_impact', A('outro', OUTRO_LOGO_HIT), 0.8),
   sfx('engine_fade_out', A('outro', OUTRO_LOGO_HIT + 10), 0.35),
 ];

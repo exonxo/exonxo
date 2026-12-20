@@ -1,7 +1,7 @@
 import React from 'react';
 import {INK, LD, LW, RIM, f, P} from './ink';
 
-export type WheelStyle = 'alloyY' | 'three' | 'wire' | 'alloy10';
+export type WheelStyle = 'alloyY' | 'three' | 'wire' | 'alloy10' | 'split5';
 export type TreadStyle = 'dual' | 'road' | 'knobby';
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -131,6 +131,19 @@ export const Wheel: React.FC<{
       const t1 = pol(0, 0, innerRim + 0.5, a - 3.2);
       const t2 = pol(0, 0, innerRim + 0.5, a + 3.2);
       spokes.push(<path key={i} d={`M${f(b1)} L${f(t1)} L${f(t2)} L${f(b2)} Z`} fill={spokeColor} stroke={INK} strokeWidth={LD} strokeLinejoin="round" />);
+    }
+  } else if (style === 'split5') {
+    // five pairs of slim spokes (commuter / modern-classic cast wheels)
+    for (let i = 0; i < 5; i++) {
+      const a = i * 72;
+      for (const s of [-1, 1]) {
+        const b1 = pol(0, 0, hub + 1, a + s * 6 - 4.5);
+        const b2 = pol(0, 0, hub + 1, a + s * 6 + 4.5);
+        const t1 = pol(0, 0, innerRim + 0.5, a + s * 11 - 2.4);
+        const t2 = pol(0, 0, innerRim + 0.5, a + s * 11 + 2.4);
+        spokes.push(<path key={`${i}${s}`} d={`M${f(b1)} L${f(t1)} L${f(t2)} L${f(b2)} Z`} fill={spokeColor} stroke={INK} strokeWidth={LD} strokeLinejoin="round" />);
+      }
+      spokes.push(<path key={'h' + i} d={`M${f(pol(0, 0, hub + 2, a - 8))} L${f(pol(0, 0, innerRim - 0.8, a - 7.5))}`} stroke="#7C8088" strokeWidth={0.5} strokeLinecap="round" />);
     }
   } else {
     // wire: 36 tangential spokes, crossed

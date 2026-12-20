@@ -1,8 +1,8 @@
 import {COLORS} from '../../../brand/tokens';
 /** Shared ink constants (CONTRACTS §1). */
 export const INK = COLORS.ink;
-export const CONTOUR = 1.6;
-export const DETAIL = 0.9;
+export const CONTOUR = 0.95;
+export const DETAIL = 0.5;
 export const RIM = '#F5F1E8';
 export const HT = 'url(#ht-ink)';
 export const HT_WHITE = 'url(#ht-white)';

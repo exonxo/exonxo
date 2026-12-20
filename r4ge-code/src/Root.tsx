@@ -6,6 +6,8 @@ import {SvgDefs} from './components/fx/SvgDefs';
 import {Episode01, EP01_DEFAULTS} from './episodes/ep01/Episode01';
 import {Ep01Cover} from './episodes/ep01/Cover';
 import {EP01_DURATION} from './episodes/ep01/timeline';
+import {EpisodeTemplate} from './episodes/_template/EpisodeTemplate';
+import {EPISODE_DURATION as TEMPLATE_DURATION} from './episodes/_template/timeline';
 import {previews as vehicles} from './dev/vehicles.preview';
 import {previews as characters} from './dev/characters.preview';
 import {previews as env} from './dev/env.preview';
@@ -47,6 +49,7 @@ export const RemotionRoot: React.FC = () => (
     {/* ── Episode 01 ── render: npx remotion render Ep01 out/R4GE-Code-Ep01.mp4 */}
     <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="EpTemplate" component={EpisodeTemplate} durationInFrames={TEMPLATE_DURATION} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (

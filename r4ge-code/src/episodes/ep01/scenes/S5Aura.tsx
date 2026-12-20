@@ -27,11 +27,14 @@ export const S5 = {
 // Gentle sweeper only: MSF says go single file for real corners.
 const CURVE = 0.25;
 const FORMATION: {variant: BikeVariant; look: RiderLook; frac: number; y: number}[] = [
-  {variant: 'ronin', look: CAPTAIN, frac: 0.67, y: 470}, // lead, right third (toward centre line)
-  {variant: 'adventure', look: RIDER_ADV, frac: 0.33, y: 700}, // 1 s diagonal
-  {variant: 'sport', look: BRO, frac: 0.67, y: 930}, // 2 s behind the leader, same track
-  {variant: 'tourer', look: RIDER_TOUR, frac: 0.33, y: 1160}, // sweep
+  // Staggered: 1 s to the diagonal rider, 2 s to the rider in the same track. Bikes drawn at 0.72 scale so
+  // the gaps keep the same proportion as the S3 lesson (tyre gap ≥ 2.4 bike lengths in the same track).
+  {variant: 'ronin', look: CAPTAIN, frac: 0.67, y: 342}, // lead, right third (toward centre line)
+  {variant: 'himalayan', look: RIDER_ADV, frac: 0.33, y: 642}, // 1 s diagonal
+  {variant: 'sport', look: BRO, frac: 0.67, y: 942}, // 2 s behind the leader, same track
+  {variant: 'ktm390adv', look: RIDER_TOUR, frac: 0.33, y: 1242}, // sweep rider
 ];
+const AERIAL_BIKE_SCALE = 0.72;
 
 const Aerial: React.FC<{f: number}> = ({f}) => {
   const rot = -7 + ramp(f, 0, S5.ghat, EASE.inOut) * 10;
@@ -40,7 +43,7 @@ const Aerial: React.FC<{f: number}> = ({f}) => {
     <Cam s={zoom} r={rot} fx={540} fy={860}>
       <TopDownRoad frame={f} scroll={f * 18} time="golden" curve={CURVE}>
         {FORMATION.map((b, i) => (
-          <Place key={i} x={topDownLaneX('our', b.frac, b.y, CURVE) + noise1(f / 24, i) * 3} y={b.y} s={1} rot={topDownHeading(b.y, CURVE)}>
+          <Place key={i} x={topDownLaneX('our', b.frac, b.y, CURVE) + noise1(f / 24, i) * 3} y={b.y} s={AERIAL_BIKE_SCALE} rot={topDownHeading(b.y, CURVE)}>
             <MotoTopDown variant={b.variant} look={b.look} frame={f} />
           </Place>
         ))}
@@ -56,7 +59,7 @@ const Ghat: React.FC<{f: number}> = ({f}) => {
   const mirrorCheck = f > S5.chipBoys - 6 && f < S5.chipBoys + 30 ? -12 : 0;
   return (
     <Cam s={1 + ramp(f, S5.ghat, S5.ghat + 170) * 0.05} fx={540} fy={1300}>
-      <GhatRoad frame={f} scroll={f * 70}>
+      <GhatRoad frame={f} scroll={f * 70} chevrons={false}>
         <Place x={CAP.x} y={CAP.g} s={CAP.s}>
           <MotoRider variant="ronin" look={CAPTAIN} frame={f} speed={50} motionBlur headTilt={mirrorCheck} />
         </Place>
@@ -77,16 +80,16 @@ export const S5Aura: React.FC = () => {
       {f < S5.ghat ? <Aerial f={f} /> : <Ghat f={f} />}
       {f < S5.ghat && (
         <>
-          <HudLabel kind="good" text="+ SPACING" frame={f - S5.chipSpacing} x={640} y={470} exitAt={S5.ghat - S5.chipSpacing - 4} />
+          <HudLabel kind="good" text="+ SPACING" frame={f - S5.chipSpacing} x={500} y={520} exitAt={S5.ghat - S5.chipSpacing - 4} />
           <HudLabel kind="good" text="+ STAGGERED" frame={f - S5.chipSpacing - S5.chipStagger / 2} x={90} y={690} exitAt={S5.ghat - S5.chipSpacing - 34} />
-          <HudLabel kind="good" text="+ SWEEP RIDER" frame={f - S5.chipSpacing - S5.chipStagger} x={90} y={1060} exitAt={S5.ghat - S5.chipSpacing - 64} />
+          <HudLabel kind="good" text="+ SWEEP RIDER" frame={f - S5.chipSpacing - S5.chipStagger} x={500} y={1120} exitAt={S5.ghat - S5.chipSpacing - 64} />
         </>
       )}
       {f >= S5.ghat && (
         <>
-          <HudLabel kind="good" text="+ PREDICTABLE" frame={f - S5.chipPredictable} x={560} y={690} />
+          <HudLabel kind="good" text="+ PREDICTABLE" frame={f - S5.chipPredictable} x={90} y={690} />
           <HudLabel kind="good" text="+ RESPECTS THE ROAD" frame={f - S5.chipRespect} x={90} y={790} />
-          <HudLabel kind="good" text="+ CHECKS ON THE BOYS" frame={f - S5.chipBoys} x={420} y={890} />
+          <HudLabel kind="good" text="+ CHECKS ON THE BOYS" frame={f - S5.chipBoys} x={90} y={890} />
         </>
       )}
       <Headline frame={f - S5.headline} lines={['REAL AURA', 'FARMING.']} highlight={[1]} y={470} maxSize={130} burst="dots" burstColor={COLORS.green} />

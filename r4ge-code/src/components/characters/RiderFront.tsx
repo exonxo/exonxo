@@ -1,3 +1,4 @@
+import {staticFile} from 'remotion';
 import React, {useId} from 'react';
 import {RiderLook} from './looks';
 import {COLORS} from '../../brand/tokens';
@@ -268,10 +269,8 @@ const Torso: React.FC<{look: RiderLook; sy: number; uid: string}> = ({look, sy, 
       {/* chest patch (Captain) — tiny text is fine: it's a patch, not the logo */}
       {j.patch && (
         <g transform={`translate(8.6 ${-131 + sy * 0.6}) rotate(-3)`}>
-          <rect x={-6} y={-2.5} width={12} height={5} rx={1.3} fill={COLORS.red} stroke={INK} strokeWidth={DETAIL} />
-          <text x={0} y={1.2} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={3.3} fill={COLORS.white} textLength={9} lengthAdjust="spacingAndGlyphs">
-            {j.patch}
-          </text>
+          {/* the R4GE letters are always the supplied artwork, never typeset */}
+          <image href={staticFile('brand/r4ge-wordmark-red.png')} x={-5.2} y={-1.6} width={10.4} height={(10.4 * 699) / 3654} preserveAspectRatio="xMidYMid meet" />
         </g>
       )}
     </g>

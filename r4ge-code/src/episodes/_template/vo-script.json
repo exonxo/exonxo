@@ -1,0 +1,10 @@
+{
+  "episode": "epXX",
+  "title": "Episode title here",
+  "voice": {"provider": "sarvam", "model": "bulbul:v3", "speaker": "aditya", "language": "en-IN", "pace": 0.95, "sampleRate": 48000},
+  "delivery": "Captain: natural Indian English, mid-low, dry deadpan. Punchlines land through timing and silence, never shouting.",
+  "lines": [
+    {"id": "01_hook", "scene": 1, "targetStart": 0.2, "text": "POV: one-line setup that names the bad habit.", "caption": "POV: ONE-LINE SETUP THAT NAMES THE BAD HABIT.", "highlight": ["BAD", "HABIT."]},
+    {"id": "02_lesson", "scene": 2, "targetStart": 4.0, "text": "The one safe behaviour, said plainly.", "caption": "THE ONE SAFE BEHAVIOUR, SAID PLAINLY.", "highlight": ["SAFE"]}
+  ]
+}

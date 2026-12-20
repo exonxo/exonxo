@@ -8,15 +8,15 @@ import {SAFE_X0, SAFE_W} from './metrics';
  * Bro's dot travelling at a steady, legal pace (linear in distance — no speeding), ETA ticking.
  * frame: local, 0 = card starts entering.
  */
+// Gentle plains highway (NH 16, Bengal): long straights, soft bends, no ghat hairpins.
 const ROUTE: [number, number][] = [
-  [0.12, 0.94],
-  [0.2, 0.8],
-  [0.42, 0.74],
-  [0.56, 0.62],
-  [0.42, 0.48],
-  [0.3, 0.36],
-  [0.46, 0.22],
-  [0.72, 0.2],
+  [0.14, 0.94],
+  [0.22, 0.78],
+  [0.3, 0.64],
+  [0.4, 0.52],
+  [0.52, 0.42],
+  [0.64, 0.3],
+  [0.74, 0.2],
   [0.84, 0.12],
 ];
 
@@ -65,7 +65,9 @@ export const RouteMap: React.FC<{
   kmFrom?: number;
   kmTo?: number;
   speed?: number;
-}> = ({frame, x = SAFE_X0, y = 270, w = SAFE_W, h = 880, broFrom = 0.08, broTo = 0.9, travel = 210, kmFrom = 31, kmTo = 42, speed = 60}) => {
+  /** frame Bro's dot starts moving */
+  startBro?: number;
+}> = ({frame, x = SAFE_X0, y = 270, w = SAFE_W, h = 880, broFrom = 0.08, broTo = 0.9, travel = 210, kmFrom = 31, kmTo = 42, speed = 60, startBro = 24}) => {
   if (frame < 0) return null;
   const inK = ramp(frame, 0, 9, EASE.out);
   const mapX = 40;
@@ -74,7 +76,6 @@ export const RouteMap: React.FC<{
   const mapH = h - mapY - 190;
   const r = sampleRoute(mapW, mapH);
   const draw = ramp(frame, 6, 26, EASE.inOut);
-  const startBro = 24;
   const u = broFrom + (broTo - broFrom) * Math.max(0, Math.min(1, (frame - startBro) / travel)); // linear = steady pace
   const bro = at(r, u);
   const pin = r.pts[r.pts.length - 1];
@@ -113,7 +114,7 @@ export const RouteMap: React.FC<{
       <div style={{position: 'absolute', left: 36, top: 30, right: 36, display: 'flex', alignItems: 'center', ...mono, color: COLORS.white}}>
         <span style={{fontSize: 34, letterSpacing: '0.1em'}}>GROUP NAV</span>
         <span style={{marginLeft: 16, fontSize: 28, padding: '2px 12px', background: COLORS.green, color: COLORS.ink}}>PLAN ACTIVE</span>
-        <span style={{marginLeft: 'auto', fontSize: 28, color: COLORS.grey}}>NH-48</span>
+        <span style={{marginLeft: 'auto', fontSize: 28, color: COLORS.grey}}>NH-16</span>
       </div>
       <div style={{position: 'absolute', left: 36, top: 82, ...mono, fontSize: 28, color: COLORS.grey, letterSpacing: '0.04em'}}>RIDE YOUR OWN RIDE · NO CHASING</div>
       {/* map */}
@@ -189,7 +190,7 @@ export const RouteMap: React.FC<{
         </svg>
         <div style={{flex: 1}}>
           <div style={{fontSize: 34, color: COLORS.red}}>PLANNED REGROUP</div>
-          <div style={{fontSize: 32}}>KM 42 · JUGNU DA DHABA</div>
+          <div style={{fontSize: 32}}>KM 42 · AAZAD HIND DHABA</div>
         </div>
         <div style={{alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-end', fontSize: 26, color: COLORS.asphalt}}>
           <span style={{color: COLORS.green, fontSize: 30}}>●●●</span>

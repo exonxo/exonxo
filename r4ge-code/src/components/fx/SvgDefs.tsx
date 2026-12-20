@@ -9,24 +9,24 @@ import {COLORS} from '../../brand/tokens';
 export const SvgDefs: React.FC = () => (
   <svg width={0} height={0} style={{position: 'absolute'}} aria-hidden>
     <defs>
-      {/* halftone shadow on light surfaces (scaled for cm-unit artwork) */}
+      {/* PREMIUM PASS: former halftone dot patterns now render a smooth flat tone of similar value (ids kept for compatibility) */}
       <pattern id="ht-ink" width={3.2} height={3.2} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={1.6} cy={1.6} r={0.85} fill={COLORS.ink} opacity={0.55} />
+        <rect width={100} height={100} fill={COLORS.ink} opacity={0.33} />
       </pattern>
       <pattern id="ht-ink-lg" width={14} height={14} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={7} cy={7} r={3.4} fill={COLORS.ink} opacity={0.35} />
+        <rect width={100} height={100} fill={COLORS.ink} opacity={0.21} />
       </pattern>
       <pattern id="ht-white" width={3.2} height={3.2} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={1.6} cy={1.6} r={0.7} fill={COLORS.white} opacity={0.5} />
+        <rect width={100} height={100} fill={COLORS.white} opacity={0.3} />
       </pattern>
       <pattern id="ht-white-lg" width={16} height={16} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={8} cy={8} r={2.6} fill={COLORS.white} opacity={0.22} />
+        <rect width={100} height={100} fill={COLORS.white} opacity={0.132} />
       </pattern>
       <pattern id="ht-red-lg" width={16} height={16} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={8} cy={8} r={3.2} fill={COLORS.red} opacity={0.5} />
+        <rect width={100} height={100} fill={COLORS.red} opacity={0.3} />
       </pattern>
       <pattern id="ht-green-lg" width={16} height={16} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx={8} cy={8} r={3.2} fill={COLORS.green} opacity={0.5} />
+        <rect width={100} height={100} fill={COLORS.green} opacity={0.3} />
       </pattern>
       <linearGradient id="visor-bro" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor={COLORS.visorBlue} />

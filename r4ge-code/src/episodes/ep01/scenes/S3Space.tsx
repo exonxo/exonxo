@@ -27,14 +27,16 @@ export const S3 = {
 } as const;
 
 // ---- top-down formation (1 px = 1 cm across, distances squashed for the diagram) ----
-const GAP_2S = 450; // on-screen "2 seconds" in the same track
-const Y = {captain: 360, adv: 585, tour: 810};
+// Council fix: the 2 s zone must look far longer than the 0.4 s one (real 2 s @ 60 km/h ≈ 33 m,
+// can't be to scale in 9:16, so it's labelled). 0.4 s tyre gap ≈ 29 px, 2 s tyre gap ≈ 524 px.
+const GAP_2S = 740; // on-screen "2 seconds" in the same track (centre to centre)
+const Y = {captain: 380 - GAP_2S, adv: 380 - GAP_2S / 2, tour: 380};
 const BRO_TAIL = Y.tour + 245; // ~0.4 s behind the tourer
 const BRO_SAFE = Y.tour + GAP_2S; // 2 s behind the tourer, same track
 const HALF_BIKE = 108;
 
 /** Diagram camera: zoom onto our lane so the lesson reads on a phone. */
-const TD_CAM = {s: 1.35, fx: 400, fy: 900};
+const TD_CAM = {s: 1.1, fx: 400, fy: 900};
 const tdScreen = (p: {x: number; y: number}) => ({x: TD_CAM.fx + (p.x - TD_CAM.fx) * TD_CAM.s, y: TD_CAM.fy + (p.y - TD_CAM.fy) * TD_CAM.s});
 
 const broY = (f: number) => BRO_TAIL + (BRO_SAFE - BRO_TAIL) * ramp(f, S3.backOffA, S3.backOffB, EASE.inOut);
@@ -65,24 +67,27 @@ const TopDown: React.FC<{f: number; t: number; hideLabel?: boolean}> = ({f, t, h
         <MotoTopDown variant="ronin" look={CAPTAIN} frame={t} />
       </Place>
       <Place x={left + wob(2)} y={Y.adv} s={1}>
-        <MotoTopDown variant="adventure" look={RIDER_ADV} frame={t} />
+        <MotoTopDown variant="himalayan" look={RIDER_ADV} frame={t} />
       </Place>
       <Place x={right + wob(3)} y={Y.tour} s={1}>
-        <MotoTopDown variant="tourer" look={RIDER_TOUR} frame={t} />
+        <MotoTopDown variant="ktm390adv" look={RIDER_TOUR} frame={t} />
       </Place>
       <Place x={right + wob(4)} y={yb} s={1}>
         <MotoTopDown variant="sport" look={BRO} frame={t} brakeLight={f >= S3.backOffA && f < S3.backOffA + 14} />
       </Place>
       {/* diagram labels */}
-      <g fontFamily={FONTS.mono} fontWeight={700} fontSize={30} fill={COLORS.ink} opacity={hideLabel ? 0 : 1}>
-        <rect x={right + 80} y={zoneTop + 10} width={330} height={92} rx={10} fill={COLORS.white} stroke={col} strokeWidth={4} />
+      <g fontFamily={FONTS.mono} fontWeight={700} fontSize={30} fill={COLORS.ink} opacity={hideLabel ? 0 : 1} transform={`translate(0 ${Math.max(0, zoneBottom - zoneTop - 150).toFixed(1)})`}>
+        <rect x={right + 80} y={zoneTop + 10} width={330} height={safe ? 132 : 92} rx={10} fill={COLORS.white} stroke={col} strokeWidth={4} />
+        {safe && (
+          <text x={right + 98} y={zoneTop + 124} fontSize={24} fill={COLORS.ink} opacity={0.75}>
+            ≈ 33 m @ 60 km/h
+          </text>
+        )}
         <text x={right + 98} y={zoneTop + 48}>REACTION SPACE</text>
         <text x={right + 98} y={zoneTop + 86} fill={col}>
           {safe ? '2.0 s  ✓ CLEAR' : `${(0.4 + 1.6 * ramp(f, S3.backOffA, S3.backOffB)).toFixed(1)} s  ✗ NOPE`}
         </text>
-        <text x={left - 150} y={Y.adv + 10} fontSize={24} fill={COLORS.ink} opacity={0.8}>
-          1 s ↗
-        </text>
+        {/* (the '1 s' diagonal label was removed: the diagonal rider is off-frame in the zoomed diagram) */}
       </g>
     </TopDownRoad>
     </Cam>
@@ -102,7 +107,7 @@ export const S3Space: React.FC = () => {
             <MotoRider variant="sport" look={BRO} frame={f} speed={60} motionBlur headTilt={8} />
           </Place>
           <Place x={590} y={g} s={s}>
-            <MotoRider variant="tourer" look={RIDER_TOUR} frame={f} speed={60} motionBlur headTilt={-10 + Math.sin(f / 4) * 3} />
+            <MotoRider variant="ktm390adv" look={RIDER_TOUR} frame={f} speed={60} motionBlur headTilt={-10 + Math.sin(f / 4) * 3} />
           </Place>
         </HighwaySide>
         <ComicAccent kind="sweat" frame={f - 10} x={760} y={g - 330} size={80} />
@@ -113,7 +118,13 @@ export const S3Space: React.FC = () => {
   }
   // Captain's silent stare
   if (f >= S3.stare && f < S3.unfreeze) {
-    return <CaptainReaction frame={f - S3.stare} duration={S3.unfreeze - S3.stare} tiltAt={Math.round((S3.unfreeze - S3.stare) * 0.45)} background="dark" caption="…" />;
+    // council should-fix: a slow push-in keeps the silent stare alive
+    const push = 1 + ramp(f, S3.stare, S3.unfreeze, EASE.inOut) * 0.07;
+    return (
+      <AbsoluteFill style={{transform: `scale(${push.toFixed(4)})`, transformOrigin: '540px 760px'}}>
+        <CaptainReaction frame={f - S3.stare} duration={S3.unfreeze - S3.stare} tiltAt={Math.round((S3.unfreeze - S3.stare) * 0.45)} background="dark" caption="…" />
+      </AbsoluteFill>
+    );
   }
   const frozen = f >= S3.freeze && f < S3.stare;
   const t = frozen ? S3.freeze : f;
@@ -139,7 +150,7 @@ export const S3Space: React.FC = () => {
         )}
       </Cam>
       {frozen && <AuraCounter frame={f - S3.minus} delta={-1000} from={0.82} to={0.12} status="PERSONAL SPACE: VIOLATED" exitAt={S3.stare - S3.minus - 6} />}
-      <AuraCounter frame={f - S3.plus} delta={1000} from={0.12} to={0.9} achievement="SAFE GAP · 2 SECONDS" />
+      <AuraCounter frame={f - S3.plus} delta={1000} from={0.12} to={0.82} achievement="SAFE GAP · 2 SECONDS" />{/* same 0.70 span as the -1000: 1171 → 171 → 1171 */}
       <CinematicTransition frame={f - (S3.unfreeze - 3)} type="flash" duration={6} />
     </AbsoluteFill>
   );

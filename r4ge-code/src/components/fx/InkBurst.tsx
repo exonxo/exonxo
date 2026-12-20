@@ -27,6 +27,9 @@ const splatPath = (r: number, seed: number) => {
   return d + 'Z';
 };
 
+/** Premium art direction (client, Ep01 v2): ink splats/halftone bursts off series-wide. */
+export const INK_BURSTS = false;
+
 export const InkBurst: React.FC<{
   frame: number;
   cx: number;
@@ -40,6 +43,7 @@ export const InkBurst: React.FC<{
   dotsRest?: number;
   splatOpacity?: number;
 }> = ({frame, cx, cy, r = 260, color = COLORS.red, dotColor, mode = 'both', seed = 7, dotsRest = 0, splatOpacity = 1}) => {
+  if (!INK_BURSTS) return null; // premium pass: no ink splats behind type/logo
   if (frame < 0) return null;
   const dc = dotColor ?? color;
   const grow = ramp(frame, 0, 5, EASE.snap); // overshooting snap

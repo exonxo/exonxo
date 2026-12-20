@@ -5,7 +5,7 @@ import {ActionFantasy, actionFantasyAnchor} from '../../../components/env/Action
 import {Dhaba, DHABA} from '../../../components/env/Dhaba';
 import {MotoRider, Motorcycle, BIKE} from '../../../components/moto';
 import {RiderFront} from '../../../components/characters/RiderFront';
-import {BRO, CAPTAIN, RIDER_ADV, RIDER_TOUR} from '../../../components/characters/looks';
+import {BRO, CAPTAIN, RIDER_ADV, RIDER_CLASSIC, RIDER_SPEED, RIDER_TOUR, RIDER_XTREME} from '../../../components/characters/looks';
 import {ThoughtBubble} from '../../../components/hud/ThoughtBubble';
 import {RouteMap} from '../../../components/hud/RouteMap';
 import {Headline} from '../../../components/hud/Headline';
@@ -36,7 +36,7 @@ const LostBro: React.FC<{f: number}> = ({f}) => {
   const away = ramp(f, S4.pop + 2, S4.map, EASE.in);
   return (
     <AbsoluteFill>
-      <HighwaySide frame={f} scroll={f * 95} milestoneKm={37}>
+      <HighwaySide frame={f} scroll={f * 95} milestoneKm={37} dhabaSign={false}>
         <Place x={BRO_X} y={HIGHWAY.laneY.near} s={BRO_S}>
           <MotoRider variant="sport" look={BRO} frame={f} speed={60} motionBlur headTilt={look} />
         </Place>
@@ -78,11 +78,30 @@ const Regroup: React.FC<{f: number}> = ({f}) => {
   return (
     <Cam s={1.02} fx={540} fy={1300}>
       <Dhaba frame={f} variant="regroup">
+        {/* the whole crew already parked and waiting (farthest row first) */}
+        <Place x={-150} y={DHABA.backGroundY - 10} s={DHABA.backPxPerCm * 0.9}>
+          <Motorcycle variant="classic" frame={0} headlight={false} />
+        </Place>
+        <Place x={150} y={DHABA.backGroundY - 10} s={DHABA.backPxPerCm * 0.9}>
+          <Motorcycle variant="speed400" frame={0} headlight={false} />
+        </Place>
+        <Place x={430} y={DHABA.backGroundY - 10} s={DHABA.backPxPerCm * 0.9}>
+          <Motorcycle variant="xtreme125" frame={0} headlight={false} />
+        </Place>
         <Place x={DHABA.parkingX[1] - 40} y={DHABA.backGroundY} s={DHABA.backPxPerCm}>
-          <Motorcycle variant="adventure" frame={0} headlight={false} />
+          <Motorcycle variant="himalayan" frame={0} headlight={false} />
         </Place>
         <Place x={DHABA.parkingX[2] - 60} y={DHABA.backGroundY} s={DHABA.backPxPerCm}>
-          <Motorcycle variant="tourer" frame={0} headlight={false} />
+          <Motorcycle variant="ktm390adv" frame={0} headlight={false} />
+        </Place>
+        <Place x={120} y={DHABA.backGroundY - 6} s={DHABA.backPxPerCm * 0.9}>
+          <RiderFront look={RIDER_CLASSIC} frame={f + 7} pose="crossed" headTurn={-0.3} />
+        </Place>
+        <Place x={330} y={DHABA.backGroundY - 6} s={DHABA.backPxPerCm * 0.9}>
+          <RiderFront look={RIDER_SPEED} frame={f + 13} pose="idle" headTurn={-0.45} />
+        </Place>
+        <Place x={560} y={DHABA.backGroundY - 6} s={DHABA.backPxPerCm * 0.9}>
+          <RiderFront look={RIDER_XTREME} frame={f + 3} pose="handsOnHips" headTurn={-0.35} />
         </Place>
         {/* group riders waiting off the road */}
         <Place x={DHABA.parkingX[1] + 300} y={DHABA.backGroundY + 4} s={DHABA.backPxPerCm}>
@@ -110,11 +129,12 @@ export const S4Furious: React.FC = () => {
       {f < S4.map ? <LostBro f={f} /> : f < S4.regroup ? null : <Regroup f={f} />}
       {f >= S4.map && f < S4.regroup + 4 && (
         <AbsoluteFill style={{background: COLORS.bg}}>
-          <RouteMap frame={f - S4.map} travel={S4.regroup - S4.map + 10} broFrom={0.35} broTo={0.97} kmFrom={37} kmTo={42} speed={60} y={300} h={840} />
+          <RouteMap frame={f - S4.map} startBro={6} travel={Math.max(12, S4.regroup - S4.map - 16)} broFrom={0.35} broTo={1} kmFrom={37} kmTo={42} speed={60} y={290} h={960} />
         </AbsoluteFill>
       )}
-      <HeadlineScrim k={ramp(f, S4.headline - 6, S4.headline)} top={300} height={540} />
-      <Headline frame={f - S4.headline} lines={["DON'T CHASE.", 'REGROUP SAFELY.']} highlight={[1]} y={560} maxSize={112} burst="dots" />
+      {/* council fix: headline sits under the AAZAD HIND DHABA board, not on it */}
+      <HeadlineScrim k={ramp(f, S4.headline - 6, S4.headline)} top={520} height={240} />
+      <Headline frame={f - S4.headline} lines={["DON'T CHASE.", 'REGROUP SAFELY.']} highlight={[1]} y={628} maxSize={74} burst="none" />
       <CinematicTransition frame={f - (S4.map - 3)} type="ink-wipe" duration={8} />
       <CinematicTransition frame={f - (S4.regroup - 3)} type="whip" duration={6} />
     </AbsoluteFill>

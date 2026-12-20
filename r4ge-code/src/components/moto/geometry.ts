@@ -1,6 +1,19 @@
 import {COLORS} from '../../brand/tokens';
 
-export type BikeVariant = 'ronin' | 'sport' | 'adventure' | 'tourer';
+export type BikeVariant =
+  | 'ronin'
+  | 'sport'
+  | 'adventure'
+  | 'tourer'
+  // R4GE crew bikes (real-model-inspired silhouettes, no badges)
+  | 'himalayan'
+  | 'ktm390adv'
+  | 'classic'
+  | 'xtreme125'
+  | 'speed400';
+
+/** The crew's real-world-inspired bikes, in lineup order. */
+export const CREW_VARIANTS: BikeVariant[] = ['himalayan', 'ktm390adv', 'classic', 'xtreme125', 'speed400'];
 
 /** Structurally identical to SidePose in characters/RiderSide.tsx (kept local so the bike art
  *  has no hard dependency on the characters stream). */
@@ -29,6 +42,57 @@ export type BikeSpec = {
   color: string;
   /** top-down half widths etc. */
   barHalf: number; // half handlebar width (cm)
+};
+
+type V2 = [number, number];
+
+/**
+ * Two-bone joint (knee / elbow) from its end points and bone lengths. `side` picks the bend:
+ * +1 bends to the left of a→b in SVG space (below a shoulder→hand line), -1 to the right
+ * (in front of a hip→foot line). If the ends are out of reach the limb is drawn straight.
+ */
+export const bend = (a: V2, b: V2, l1: number, l2: number, side: 1 | -1): V2 => {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
+  const L = Math.hypot(dx, dy) || 1;
+  const ux = dx / L;
+  const uy = dy / L;
+  const t = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, l1 * l1 - t * t));
+  const r = (n: number) => Math.round(n * 10) / 10;
+  return [r(a[0] + ux * t - uy * h * side), r(a[1] + uy * t + ux * h * side)];
+};
+
+/**
+ * Seated pose builder: hip, torso lean (deg forward of vertical), grip + peg contact points.
+ * Knee and elbow are solved so the hands land on the grips and the balls of the feet on the pegs.
+ */
+const seated = (o: {
+  hip: V2;
+  lean: number;
+  hand: V2;
+  foot: V2;
+  torso?: number;
+  thigh?: number;
+  shin?: number;
+  upperArm?: number;
+  forearm?: number;
+  head?: V2; // offset from the shoulder
+}): BikePose => {
+  const a = (o.lean * Math.PI) / 180;
+  const T = o.torso ?? 52;
+  const shoulder: V2 = [Math.round((o.hip[0] + Math.sin(a) * T) * 10) / 10, Math.round((o.hip[1] - Math.cos(a) * T) * 10) / 10];
+  const head = o.head ?? [8 + (o.lean - 15) * 0.3, -17 + (o.lean - 15) * 0.25];
+  return {
+    hip: o.hip,
+    shoulder,
+    head: [Math.round((shoulder[0] + head[0]) * 10) / 10, Math.round((shoulder[1] + head[1]) * 10) / 10],
+    elbow: bend(shoulder, o.hand, o.upperArm ?? 28, o.forearm ?? 19, 1),
+    hand: o.hand,
+    knee: bend(o.hip, o.foot, o.thigh ?? 40, o.shin ?? 51, -1),
+    foot: o.foot,
+  };
 };
 
 const mk = (
@@ -123,5 +187,72 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
       knee: [88, -84],
       foot: [63.5, -42.4],
     },
+  }),
+
+  // ---------------------------------------------------------------- R4GE crew bikes
+  // Royal-Enfield-Himalayan-450-style ADV. 2,245 mm long, 1,510 mm wb, 21"/17" (90/90-21, 140/80-17), seat 825 mm.
+  himalayan: mk({
+    wheelbase: 151,
+    frontR: 34.8,
+    rearR: 32.8,
+    rearX: -38.5,
+    frontX: 186,
+    rake: 27,
+    seatH: 83.5,
+    color: '#7B5236',
+    barHalf: 45,
+    pose: seated({hip: [46, -93.5], lean: 16, hand: [98, -119], foot: [56, -48.3]}),
+  }),
+  // KTM-390-Adventure-style ADV. ~2,150 mm long, 1,430 mm wb, 19"/17" (100/90-19, 130/80-17), seat 855 mm.
+  ktm390adv: mk({
+    wheelbase: 143,
+    frontR: 33.1,
+    rearR: 32,
+    rearX: -37,
+    frontX: 178,
+    rake: 26.5,
+    seatH: 85,
+    color: '#FF6A00',
+    barHalf: 42,
+    pose: seated({hip: [44, -95], lean: 18, hand: [94, -117], foot: [54, -49.3]}),
+  }),
+  // Royal-Enfield-Classic-350-style retro. 2,145 mm long, 1,390 mm wb, 19"/18" (100/90-19, 120/80-18), seat 805 mm.
+  classic: mk({
+    wheelbase: 139,
+    frontR: 33.1,
+    rearR: 32.5,
+    rearX: -38.5,
+    frontX: 176,
+    rake: 26,
+    seatH: 80.5,
+    color: '#6A1322',
+    barHalf: 41,
+    pose: seated({hip: [44, -90], lean: 13, hand: [85, -107], foot: [61, -38.6]}),
+  }),
+  // Hero-Xtreme-125R-style commuter-sport. 2,009 mm long, 1,319 mm wb, 17" (90/90-17, 120/80-17), seat 794 mm.
+  xtreme125: mk({
+    wheelbase: 132,
+    frontR: 29.7,
+    rearR: 31.2,
+    rearX: -38,
+    frontX: 163,
+    rake: 25.5,
+    seatH: 79.4,
+    color: '#C8102E',
+    barHalf: 37,
+    pose: seated({hip: [40, -89], lean: 26, hand: [88, -99], foot: [50, -41.3]}),
+  }),
+  // Triumph-Speed-400-style modern-classic roadster. 2,055 mm long, 1,377 mm wb, 17" (110/70-17, 150/60-17), seat 790 mm.
+  speed400: mk({
+    wheelbase: 137.7,
+    frontR: 29.3,
+    rearR: 30.6,
+    rearX: -37.5,
+    frontX: 168,
+    rake: 24.6,
+    seatH: 79,
+    color: '#C41E2A',
+    barHalf: 40,
+    pose: seated({hip: [42, -88.5], lean: 22, hand: [92, -103], foot: [52, -41.3]}),
   }),
 };

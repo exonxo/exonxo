@@ -6,8 +6,8 @@ import {COLORS} from '../../brand/tokens';
  * Contour stroke 1.6, detail stroke 0.9 (CONTRACTS §1). Light = upper-front-right.
  */
 export const INK = COLORS.ink;
-export const LW = 1.6; // outer contour
-export const LD = 0.9; // inner detail
+export const LW = 0.95; // outer contour (premium pass: was 1.6)
+export const LD = 0.5; // inner detail (premium pass: was 0.9)
 export const RIM = '#F3EFE6'; // off-white rim highlight
 export type P = [number, number];
 

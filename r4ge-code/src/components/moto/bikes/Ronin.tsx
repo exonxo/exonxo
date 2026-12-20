@@ -4,7 +4,7 @@ import {along, forkDir, forkFwd, Glow, INK, LAMP, LD, Line, LW, P, Panel, pipe, 
 import {ArtProps, Indicator, TailGlow, tailFill} from './common';
 
 /**
- * TVS-Ronin-225-style neo-retro roadster, ALL BLACK, high-fender mod, gold USD forks.
+ * TVS-Ronin-225-style neo-retro roadster, FULL BLACK (v2: blacked-out USD forks, no pinstripes), high-fender mod.
  * Seen from its right side (exhaust side), facing right. No maker badges.
  */
 const WB = 136;
@@ -49,7 +49,7 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         {/* far fork leg (static lower + upper) */}
         <path d={tube(fp(3, -1.2), fp(33, -1.2), 3.6)} fill={BLACK_SH} stroke={INK} strokeWidth={LD} transform={`translate(-2.2 -1)`} />
       </g>
-      <path d={tube(fp(31, -1.2), fp(76, -1.2), 5.4)} fill="#7A5A1E" stroke={INK} strokeWidth={LD} transform={`translate(-2.2 ${-1 + bob})`} />
+      <path d={tube(fp(31, -1.2), fp(76, -1.2), 5.4)} fill="#141416" stroke={INK} strokeWidth={LD} transform={`translate(-2.2 ${-1 + bob})`} />
 
       {/* ---------- wheels ---------- */}
       {rearWheel}
@@ -89,7 +89,7 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
 
         {/* side panel / airbox cover */}
         <Panel d="M58 -74 L28 -77 Q21 -76.5 21 -71 L24 -64 Q27 -59 34 -58 L52 -54 L58 -62 Z" fill={BLACK} shade={BLACK_SH} sh={[1.6, -1.8]} />
-        <path d="M27 -68.5 L52 -64.8" stroke={COLORS.red} strokeWidth={0.7} strokeLinecap="round" />
+        
         {/* monoshock glimpse */}
         <path d={tube([48, -56], [30, -48], 3.4)} fill={METAL} stroke={INK} strokeWidth={LD} />
 
@@ -162,7 +162,7 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
           <path d="M70 -97.6 C76 -100.8 83 -101.2 90 -100.6" fill="none" stroke="#8A8F96" strokeWidth={0.8} strokeLinecap="round" />
         </Panel>
         {/* tiny R4GE red pinstripe on the (blank) badge area */}
-        <path d="M70 -88.5 C78 -90.5 88 -90.8 97 -89.6" fill="none" stroke={COLORS.red} strokeWidth={0.8} strokeLinecap="round" />
+        
         {/* tank shroud under front */}
         <Panel d="M101 -86 L105 -81 L100 -71 L90 -73.5 L89 -80.5 Q96 -81.5 101 -86 Z" fill={SATIN} shade={BLACK_SH} sh={[1, -1.4]} stroke={LD + 0.3} />
 
@@ -183,9 +183,9 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         <Line d="M55 -32 L66 -29.5" w={1.3} c={INK} />
 
         {/* ---- front end ---- */}
-        {/* gold USD fork upper (near leg) */}
-        <Panel d={tube(fp(31), fp(77.5), 5.8, 6, false)} fill="url(#gold)" shade="#A37724" sh={[2.4, 1.1]} rimW={[-0.7, -0.3]} ht={false} />
-        <path d={`M${fp(33, 1.5).join(' ')} L${fp(75, 1.5).join(' ')}`} stroke="#FFF0B8" strokeWidth={0.8} strokeLinecap="round" opacity={0.9} />
+        {/* blacked-out USD fork upper (near leg) */}
+        <Panel d={tube(fp(31), fp(77.5), 5.8, 6, false)} fill="#17181B" shade="#0B0B0C" sh={[2.4, 1.1]} rim="#3C3F45" rimW={[-0.7, -0.3]} ht={false} />
+        <path d={`M${fp(33, 1.5).join(' ')} L${fp(75, 1.5).join(' ')}`} stroke="#3A3D43" strokeWidth={0.5} strokeLinecap="round" opacity={0.7} />
         {/* yokes */}
         <Panel d={tube(fp(56.5, -7), fp(56.5, 3.4), 3.2, 3.2, false)} fill={SATIN} shade={false} stroke={LD + 0.3} />
         <Panel d={tube(fp(77.5, -8), fp(77.5, 3.6), 3, 3, false)} fill={SATIN} shade={false} stroke={LD + 0.3} />
@@ -195,7 +195,7 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
       </g>
 
       {/* fork lower slider (near) – stays with the axle */}
-      <Panel d={tube(fp(2.5), fp(34 + bob * 0.9), 4, 4, false)} fill="#16171A" shade={false} rimW={[-0.5, -0.2]} />
+      <Panel d={tube(fp(2.5), fp(34 + bob * 0.9), 4, 4, false)} fill="#16171A" shade={false} rim="#3C3F45" rimW={[-0.5, -0.2]} />
       <Panel d={tube(fp(-2.2, 0.4), fp(8, 0.4), 5.6, 5.2, true)} fill={SATIN} shade={false} rim={false} stroke={LD + 0.3} />
       <circle cx={FA[0]} cy={FA[1]} r={1.6} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
 
