@@ -1,0 +1,121 @@
+import React from 'react';
+import {RiderLook} from '../looks';
+import {CONTOUR, DETAIL, HT, INK, RIM} from './ink';
+import {isDark, lightOf, shadowOf} from './color';
+
+export type HandType = 'fist' | 'point' | 'open' | 'palmUp' | 'flat' | 'thumb' | 'pointFwd';
+
+/**
+ * Front-view gloved hand. Local frame: wrist at the origin, fingers extend toward +y
+ * (callers rotate so +y follows the forearm). 'thumb' is drawn upright (fist above the wrist).
+ */
+export const HandFront: React.FC<{look: RiderLook; type: HandType}> = ({look, type}) => {
+  const g0 = look.gloves;
+  const g = {...g0, base: isDark(g0.base) ? lightOf(g0.base, 0.1) : g0.base};
+  const sh = shadowOf(g0.base);
+  const rim = isDark(g.base) ? lightOf(g.base, 0.4) : RIM;
+  const htOp = isDark(g.base) ? 0.4 : 0.8;
+  const s = {stroke: INK, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  const finger = (x1: number, y1: number, x2: number, y2: number, w = 3, k = '') => (
+    <g key={k}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={w + CONTOUR * 2} strokeLinecap="round" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={g.base} strokeWidth={w} strokeLinecap="round" />
+    </g>
+  );
+  const cuff = <path d="M -6.6 -6.4 L 6.6 -6.4 L 5.6 2 L -5.6 2 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />;
+  const cuffShade = <path d="M -6.6 -6.4 L -2 -6.4 L -2 2 L -5.6 2 Z" fill={sh} />;
+  const cuffLine = <line x1={-6.2} y1={-3.4} x2={6.2} y2={-3.4} stroke={INK} strokeWidth={DETAIL} />;
+
+  if (type === 'thumb') {
+    return (
+      <g>
+        <path d="M -5.6 -1 L 5.6 -1 L 6.4 6 L -6.4 6 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        {finger(-3.2, -11, -3.2, -19.5, 4.2)}
+        <path d="M -6.2 -12 C -6.8 -6 -6 -1.6 -4 -0.6 L 4.6 -0.6 C 7.2 -1.6 7.6 -6 7 -12 C 6.6 -14.2 -5.6 -14.2 -6.2 -12 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -6.2 -12 C -6.8 -6 -6 -1.6 -4 -0.6 L -1 -0.6 L -1.4 -13.4 C -3.6 -13.4 -5.8 -13 -6.2 -12 Z" fill={sh} />
+        <rect x={2.6} y={-12.8} width={3.8} height={11.6} rx={1.6} fill={g.knuckle} {...s} strokeWidth={DETAIL} />
+        {[-9.6, -6.8, -4].map((y) => (
+          <line key={y} x1={-5.6} y1={y} x2={2.4} y2={y} stroke={INK} strokeWidth={DETAIL} />
+        ))}
+        <line x1={-1.9} y1={-18.6} x2={-1.9} y2={-13} stroke={rim} strokeWidth={0.8} />
+      </g>
+    );
+  }
+  if (type === 'pointFwd') {
+    // upright: fist above the wrist, index finger aimed straight at the viewer
+    return (
+      <g>
+        <path d="M -5.6 -1 L 5.6 -1 L 6.6 6 L -6.6 6 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -5.6 -1 L -1.6 -1 L -1.6 6 L -6.6 6 Z" fill={sh} />
+        <path d="M -7.2 -12.6 C -8 -6 -7 -1.8 -4.6 -0.4 L 5 -0.4 C 7.6 -1.8 8.2 -6 7.6 -12.6 C 6.8 -15.4 -6.4 -15.4 -7.2 -12.6 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -7.2 -12.6 C -8 -6 -7 -1.8 -4.6 -0.4 L -2 -0.4 L -2.6 -14.6 C -4.8 -14.4 -6.8 -13.8 -7.2 -12.6 Z" fill={sh} />
+        <path d="M -7.2 -12.6 C -8 -6 -7 -1.8 -4.6 -0.4 L -2 -0.4 L -2.6 -14.6 C -4.8 -14.4 -6.8 -13.8 -7.2 -12.6 Z" fill={HT} opacity={htOp} />
+        {/* curled fingers */}
+        <path d="M -6.6 -5.4 C -3 -4.4 2 -4.4 7.4 -5.4 M -6.8 -2.6 C -3 -1.8 2 -1.8 7 -2.6" fill="none" stroke={INK} strokeWidth={DETAIL} />
+        {/* knuckle armour across the top */}
+        <path d="M -6.4 -13.4 C -2 -15 3 -15 7 -13.4 L 7.2 -11 C 3 -12.4 -2 -12.4 -6.6 -11 Z" fill={g.knuckle} {...s} strokeWidth={DETAIL} />
+        {/* index finger, foreshortened toward the viewer (short shaft + big fingertip pad) */}
+        <path d="M 3.5 -10.3 L -1.9 -2.4 A 3 3 0 0 1 -6.5 -6.4 L 0.5 -12.9 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <ellipse cx={-4.4} cy={-4.6} rx={1.9} ry={1.6} fill={sh} transform="rotate(-40 -4.4 -4.6)" />
+        <line x1={2.9} y1={-11.6} x2={-2.6} y2={-5.2} stroke={rim} strokeWidth={0.8} strokeLinecap="round" />
+        {/* thumb tucked along the side */}
+        <path d="M 7.4 -9.6 C 9 -7 8 -4.6 4.6 -4.4" fill={g.base} {...s} strokeWidth={DETAIL} />
+        {/* emphasis ticks */}
+        <path d="M -7.6 -19 L -9.4 -22.4 M -0.6 -19.6 L -0.6 -23.4 M 6.4 -19 L 8.2 -22.4" stroke={INK} strokeWidth={1.2} />
+      </g>
+    );
+  }
+  if (type === 'open') {
+    return (
+      <g>
+        {cuff}
+        {cuffShade}
+        {finger(-4.6, 4, -10, 8.6, 3.4)}
+        {finger(-3.6, 8, -5.4, 16.4, 2.9, 'a')}
+        {finger(-1.2, 8, -1.6, 18, 2.9, 'b')}
+        {finger(1.4, 8, 2, 17.6, 2.9, 'c')}
+        {finger(3.8, 8, 5.8, 15.4, 2.7, 'd')}
+        <path d="M -5.4 1 C -6 4.6 -5.6 8 -4 10 L 4.6 10 C 5.8 8 6 4.6 5.4 1 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -5.4 1 C -6 4.6 -5.6 8 -4 10 L -0.8 10 L -0.8 1 Z" fill={sh} />
+        <path d="M -3 3.4 C -1 2.6 2 2.6 3.6 3.4" fill="none" stroke={INK} strokeWidth={DETAIL} />
+        <line x1={2.6} y1={9.2} x2={3} y2={16} stroke={rim} strokeWidth={0.7} />
+      </g>
+    );
+  }
+  if (type === 'palmUp' || type === 'flat') {
+    const back = type === 'flat';
+    return (
+      <g>
+        {cuff}
+        {cuffShade}
+        {cuffLine}
+        {finger(back ? 5 : -5, 3.6, back ? 9.4 : -9.4, 9.4, 3.4)}
+        <path d="M -5.4 1 C -6 6 -5.6 12 -3.6 16.4 C -1.6 18.8 2 18.8 3.8 16.4 C 5.8 12 6 6 5.4 1 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -5.4 1 C -6 6 -5.6 12 -3.6 16.4 C -2.6 17.6 -1.6 18 -0.8 18 L -0.8 1 Z" fill={sh} />
+        <path d="M -5.4 1 C -6 6 -5.6 12 -3.6 16.4 C -2.6 17.6 -1.6 18 -0.8 18 L -0.8 1 Z" fill={HT} opacity={htOp} />
+        {[-1.6, 1.2].map((x) => (
+          <line key={x} x1={x} y1={10} x2={x * 1.2} y2={17} stroke={INK} strokeWidth={DETAIL} />
+        ))}
+        {back && <path d="M -4.6 7.2 C -2 6.2 2 6.2 4.8 7.2 L 4.8 10 C 2 9.2 -2 9.2 -4.8 10 Z" fill={g.knuckle} {...s} strokeWidth={DETAIL} />}
+        {!back && <path d="M -3.2 4.4 C -1 5.6 1.6 5.6 3.6 4.4" fill="none" stroke={INK} strokeWidth={DETAIL} />}
+        <line x1={4.2} y1={3} x2={4.4} y2={13} stroke={rim} strokeWidth={0.8} />
+      </g>
+    );
+  }
+  // fist / point
+  return (
+    <g>
+      {cuff}
+      {cuffShade}
+      {cuffLine}
+      {type === 'point' && finger(1.6, 8, 1.8, 19.4, 3.2)}
+      <path d="M -5.2 1 C -5.8 5 -5.6 9.4 -3.6 11.4 C -1 12.8 2 12.8 4.2 11.4 C 6 9.4 6 5 5.2 1 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+      <path d="M -5.2 1 C -5.8 5 -5.6 9.4 -3.6 11.4 C -2.4 12.2 -1.4 12.6 -0.6 12.6 L -0.6 1 Z" fill={sh} />
+      <path d="M -5.2 1 C -5.8 5 -5.6 9.4 -3.6 11.4 C -2.4 12.2 -1.4 12.6 -0.6 12.6 L -0.6 1 Z" fill={HT} opacity={htOp} />
+      <path d="M -4.8 5.6 C -2 4.6 2 4.6 5 5.6 L 5 8.6 C 2 7.8 -2 7.8 -5 8.6 Z" fill={g.knuckle} {...s} strokeWidth={DETAIL} />
+      <path d="M -5 3 C -7.4 5 -7 8.6 -4.4 9.6" fill={g.base} {...s} strokeWidth={DETAIL} />
+      {type === 'fist' && <path d="M -2 10.4 L -1.6 12.2 M 1.6 10.6 L 1.6 12.4" stroke={INK} strokeWidth={DETAIL} />}
+      <line x1={4.6} y1={2} x2={4.8} y2={9} stroke={rim} strokeWidth={0.8} />
+    </g>
+  );
+};

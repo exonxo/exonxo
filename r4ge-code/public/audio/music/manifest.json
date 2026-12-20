@@ -1,0 +1,195 @@
+{
+ "action_sting": {
+  "file": "audio/music/action_sting.wav",
+  "durationSec": 3.292,
+  "energyPeakSec": 1.535,
+  "peakDb": -1.5,
+  "rmsDb": -14.61,
+  "description": "Trailer-style braam + big drum hits (thought-bubble action fantasy)",
+  "bpm": 120,
+  "hits": [
+   {
+    "name": "BRAAM",
+    "sec": 0.0
+   },
+   {
+    "name": "hit",
+    "sec": 1.0
+   },
+   {
+    "name": "hit",
+    "sec": 1.25
+   },
+   {
+    "name": "hit",
+    "sec": 1.5
+   },
+   {
+    "name": "final hit",
+    "sec": 2.0
+   }
+  ]
+ },
+ "cinematic_warm": {
+  "file": "audio/music/cinematic_warm.wav",
+  "durationSec": 11.473,
+  "energyPeakSec": 9.605,
+  "peakDb": -1.5,
+  "rmsDb": -17.56,
+  "description": "Warm pad + plucked arpeggio build -> resolution (Scene 5 'real aura farming')",
+  "bpm": 104.0,
+  "beatSec": 0.576923,
+  "barSec": 2.307692,
+  "key": "D major (Dadd9 Bm7 Gmaj7 Asus4 -> D)",
+  "sections": [
+   {
+    "name": "pad+arp",
+    "startSec": 0.0
+   },
+   {
+    "name": "build (kick pulse)",
+    "startSec": 4.615
+   },
+   {
+    "name": "resolution hit (D)",
+    "startSec": 9.231
+   },
+   {
+    "name": "ring-out",
+    "startSec": 9.731
+   }
+  ]
+ },
+ "orchestral_fantasy": {
+  "file": "audio/music/orchestral_fantasy.wav",
+  "durationSec": 6.494,
+  "energyPeakSec": 1.255,
+  "peakDb": -1.5,
+  "rmsDb": -17.55,
+  "description": "Synth-orchestral 'racing glory' fanfare: timpani roll, brass stabs, strings, crashes (D major)",
+  "bpm": null,
+  "key": "D major",
+  "hits": [
+   {
+    "name": "stab1",
+    "sec": 1.2
+   },
+   {
+    "name": "stab2",
+    "sec": 1.48
+   },
+   {
+    "name": "big hit + crash",
+    "sec": 1.76
+   },
+   {
+    "name": "pickup",
+    "sec": 3.4
+   },
+   {
+    "name": "final hit + crash",
+    "sec": 3.8
+   }
+  ],
+  "notes": "0-1.2 s timpani roll crescendo; 'da-da-DAAA' fanfare; strings swell; fades 5.7-6.5 s. Cut it hard with record_scratch for the reality check."
+ },
+ "trap_bed": {
+  "file": "audio/music/trap_bed.wav",
+  "durationSec": 56.45,
+  "energyPeakSec": 48.015,
+  "peakDb": -1.5,
+  "rmsDb": -16.26,
+  "description": "Original cinematic trap bed, 140 BPM half-time, F minor, 32 bars",
+  "bpm": 140.0,
+  "feel": "half-time trap (clap on beat 3)",
+  "beatSec": 0.428571,
+  "barSec": 1.714286,
+  "beat0Sec": 0.0,
+  "key": "F minor (i-VI-iv-V: Fm Db Bbm C, 2 bars each)",
+  "bars": 32,
+  "sections": [
+   {
+    "name": "intro",
+    "bar": 1,
+    "startSec": 0.0,
+    "startFrame": 0.0,
+    "endSec": 6.8571,
+    "layers": [
+     "hats_lo",
+     "pad"
+    ]
+   },
+   {
+    "name": "A",
+    "bar": 5,
+    "startSec": 6.8571,
+    "startFrame": 205.71,
+    "endSec": 20.5714,
+    "layers": [
+     "808",
+     "clap",
+     "hats",
+     "kick",
+     "pad"
+    ]
+   },
+   {
+    "name": "B",
+    "bar": 13,
+    "startSec": 20.5714,
+    "startFrame": 617.14,
+    "endSec": 34.2857,
+    "layers": [
+     "808",
+     "bell",
+     "clap",
+     "hats",
+     "kick",
+     "pad",
+     "rolls"
+    ]
+   },
+   {
+    "name": "breakdown",
+    "bar": 21,
+    "startSec": 34.2857,
+    "startFrame": 1028.57,
+    "endSec": 41.1429,
+    "layers": [
+     "808",
+     "bell",
+     "pad"
+    ]
+   },
+   {
+    "name": "C",
+    "bar": 25,
+    "startSec": 41.1429,
+    "startFrame": 1234.29,
+    "endSec": 53.1429,
+    "layers": [
+     "808",
+     "bell",
+     "clap",
+     "hats",
+     "kick",
+     "pad",
+     "rolls"
+    ]
+   },
+   {
+    "name": "end",
+    "bar": 32,
+    "startSec": 53.1429,
+    "startFrame": 1594.29,
+    "endSec": 54.8571,
+    "layers": [
+     "808",
+     "kick",
+     "pad"
+    ]
+   }
+  ],
+  "loopable": "bars 5-12 (A) and 13-20 (B) loop cleanly on bar boundaries (offset = startSec*30 frames)"
+ }
+}

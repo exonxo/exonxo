@@ -1,0 +1,57 @@
+import React from 'react';
+import {AbsoluteFill, Composition, Img, staticFile} from 'remotion';
+import {VIDEO} from './brand/tokens';
+import {ensureFonts} from './brand/fonts';
+import {SvgDefs} from './components/fx/SvgDefs';
+import {Episode01, EP01_DEFAULTS} from './episodes/ep01/Episode01';
+import {Ep01Cover} from './episodes/ep01/Cover';
+import {EP01_DURATION} from './episodes/ep01/timeline';
+import {previews as vehicles} from './dev/vehicles.preview';
+import {previews as characters} from './dev/characters.preview';
+import {previews as env} from './dev/env.preview';
+import {previews as audio} from './dev/audio.preview';
+import {previews as hud} from './dev/hud.preview';
+
+ensureFonts();
+
+const withDefs = (C: React.FC): React.FC => () => (
+  <AbsoluteFill style={{background: '#0D0D0D'}}>
+    <SvgDefs />
+    <C />
+  </AbsoluteFill>
+);
+
+/** Logo proof: the wordmark is ALWAYS the supplied PNG, never typeset. */
+const Smoke: React.FC = () => (
+  <AbsoluteFill style={{background: '#0D0D0D', flexDirection: 'column'}}>
+    <SvgDefs />
+    <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <Img src={staticFile('brand/r4ge-logo-white.png')} style={{width: 780}} />
+    </div>
+    <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0D0D0D'}}>
+      <Img src={staticFile('brand/r4ge-logo-red.png')} style={{width: 780}} />
+    </div>
+    <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F5F5F5'}}>
+      <Img src={staticFile('brand/r4ge-logo-black.png')} style={{width: 780}} />
+    </div>
+    <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#262626'}}>
+      <Img src={staticFile('brand/r4ge-sticker.png')} style={{width: 780}} />
+    </div>
+  </AbsoluteFill>
+);
+
+const groups = {vehicles, characters, env, audio, hud};
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {/* ── Episode 01 ── render: npx remotion render Ep01 out/R4GE-Code-Ep01.mp4 */}
+    <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
+    {Object.entries(groups).flatMap(([g, list]) =>
+      list.map((p) => (
+        <Composition key={`${g}-${p.id}`} id={`dev-${g}-${p.id}`} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />
+      )),
+    )}
+  </>
+);

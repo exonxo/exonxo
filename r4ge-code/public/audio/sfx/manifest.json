@@ -1,0 +1,254 @@
+{
+ "achievement_unlocked": {
+  "file": "audio/sfx/achievement_unlocked.wav",
+  "durationSec": 2.296,
+  "energyPeakSec": 0.225,
+  "peakDb": -3.0,
+  "rmsDb": -20.2,
+  "peakSec": 0.0012,
+  "description": "Bright major arpeggio chime (C-E-G-C) + sparkles for +1000 AURA",
+  "category": "game"
+ },
+ "action_impact": {
+  "file": "audio/sfx/action_impact.wav",
+  "durationSec": 3.649,
+  "energyPeakSec": 0.085,
+  "peakDb": -3.0,
+  "rmsDb": -20.73,
+  "peakSec": 0.0002,
+  "description": "Big trailer boom + debris rattle (thought-bubble action fantasy)",
+  "category": "impact"
+ },
+ "bass_impact": {
+  "file": "audio/sfx/bass_impact.wav",
+  "durationSec": 2.401,
+  "energyPeakSec": 0.045,
+  "peakDb": -3.0,
+  "rmsDb": -19.3,
+  "peakSec": 0.0001,
+  "description": "Sub drop + click: headline slam / generic bass hit",
+  "category": "impact"
+ },
+ "bass_pluck_comedic": {
+  "file": "audio/sfx/bass_pluck_comedic.wav",
+  "durationSec": 0.7,
+  "energyPeakSec": 0.045,
+  "peakDb": -3.0,
+  "rmsDb": -11.31,
+  "peakSec": 0.001,
+  "description": "Dry comedic 'boing' bass pluck with spring wobble",
+  "category": "comedic"
+ },
+ "bubble_pop": {
+  "file": "audio/sfx/bubble_pop.wav",
+  "durationSec": 0.332,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -24.47,
+  "peakSec": 0.0006,
+  "description": "Thought-bubble pop (fast upward sine blip + click)",
+  "category": "comedic"
+ },
+ "camera_shutter": {
+  "file": "audio/sfx/camera_shutter.wav",
+  "durationSec": 0.219,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -27.26,
+  "peakSec": 0.0,
+  "description": "DSLR-style shutter: open click + curtain + close click (BRO CAM freeze)",
+  "category": "comedic"
+ },
+ "crowd_cheer": {
+  "file": "audio/sfx/crowd_cheer.wav",
+  "durationSec": 5.047,
+  "energyPeakSec": 1.635,
+  "peakDb": -3.0,
+  "rmsDb": -19.73,
+  "peakSec": 0.35,
+  "description": "3 s stadium roar: formant-shaped crowd noise + whistles + claps (Bro Grand Prix)",
+  "category": "crowd"
+ },
+ "deep_hit": {
+  "file": "audio/sfx/deep_hit.wav",
+  "durationSec": 5.356,
+  "energyPeakSec": 0.265,
+  "peakDb": -3.0,
+  "rmsDb": -17.43,
+  "peakSec": 0.0027,
+  "description": "Cinematic low boom, dark long tail (Scene 6 'DISCIPLINE OVER EGO')",
+  "category": "impact"
+ },
+ "descending_tone": {
+  "file": "audio/sfx/descending_tone.wav",
+  "durationSec": 1.249,
+  "energyPeakSec": 0.915,
+  "peakDb": -3.0,
+  "rmsDb": -11.52,
+  "peakSec": 0.0059,
+  "description": "Retro descending 'aura draining' tone (660 -> 110 Hz, vibrato)",
+  "category": "game"
+ },
+ "dhaba_ambience": {
+  "file": "audio/sfx/dhaba_ambience.wav",
+  "durationSec": 8.0,
+  "energyPeakSec": 0.925,
+  "peakDb": -3.0,
+  "rmsDb": -23.29,
+  "peakSec": 0.0,
+  "description": "8 s seamless loop: roadside dhaba (distant traffic, murmur, steel utensils, faint horn)",
+  "category": "ambience",
+  "loop": true
+ },
+ "engine_fade_out": {
+  "file": "audio/sfx/engine_fade_out.wav",
+  "durationSec": 4.112,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -28.21,
+  "peakSec": 0.0,
+  "description": "Single-cylinder idle (putt-putt) -> ignition off -> cooling ticks (outro)",
+  "category": "engine"
+ },
+ "engine_group_ambience": {
+  "file": "audio/sfx/engine_group_ambience.wav",
+  "durationSec": 8.0,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -27.16,
+  "peakSec": 0.0,
+  "description": "8 s seamless loop: group of single/twin-cylinder bikes cruising + road/wind noise",
+  "category": "engine",
+  "loop": true
+ },
+ "engine_passby": {
+  "file": "audio/sfx/engine_passby.wav",
+  "durationSec": 3.759,
+  "energyPeakSec": 1.595,
+  "peakDb": -3.0,
+  "rmsDb": -27.05,
+  "peakSec": 1.6,
+  "description": "Single bike pass-by L->R with Doppler; sync = closest point",
+  "category": "engine"
+ },
+ "engine_rev": {
+  "file": "audio/sfx/engine_rev.wav",
+  "durationSec": 2.128,
+  "energyPeakSec": 0.875,
+  "peakDb": -3.0,
+  "rmsDb": -17.67,
+  "peakSec": 0.3,
+  "description": "Bro's impatient double throttle blip (inline-4 sportbike); sync = first blip top",
+  "category": "engine"
+ },
+ "game_damage": {
+  "file": "audio/sfx/game_damage.wav",
+  "durationSec": 0.55,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -14.82,
+  "peakSec": 0.0,
+  "description": "8-bit crunch hit for -1000 AURA (square drop + periodic noise + punch)",
+  "category": "game"
+ },
+ "notification_ping": {
+  "file": "audio/sfx/notification_ping.wav",
+  "durationSec": 1.069,
+  "energyPeakSec": 0.085,
+  "peakDb": -3.0,
+  "rmsDb": -17.77,
+  "peakSec": 0.0013,
+  "description": "Playful two-tone notification 'bloop-bling' (outro 'send this')",
+  "category": "ui"
+ },
+ "r4ge_impact": {
+  "file": "audio/sfx/r4ge_impact.wav",
+  "durationSec": 5.017,
+  "energyPeakSec": 0.415,
+  "peakDb": -3.0,
+  "rmsDb": -23.05,
+  "peakSec": 0.3002,
+  "description": "Signature R4GE logo hit: reverse swell -> sub + metallic anvil transient + growl + long tail",
+  "category": "brand"
+ },
+ "record_scratch": {
+  "file": "audio/sfx/record_scratch.wav",
+  "durationSec": 0.846,
+  "energyPeakSec": 0.065,
+  "peakDb": -3.0,
+  "rmsDb": -14.42,
+  "peakSec": 0.065,
+  "description": "Vinyl record scratch (back-forth 'wikka' strokes) for comic interruptions",
+  "category": "comedic"
+ },
+ "riser_cinematic": {
+  "file": "audio/sfx/riser_cinematic.wav",
+  "durationSec": 2.5,
+  "energyPeakSec": 2.405,
+  "peakDb": -3.0,
+  "rmsDb": -22.89,
+  "peakSec": 2.5,
+  "description": "2.5 s cinematic riser (noise sweep + octave-rising tones, accelerating tremolo); peak = end",
+  "category": "riser"
+ },
+ "soft_chime": {
+  "file": "audio/sfx/soft_chime.wav",
+  "durationSec": 2.579,
+  "energyPeakSec": 0.195,
+  "peakDb": -3.0,
+  "rmsDb": -18.16,
+  "peakSec": 0.0014,
+  "description": "Soft two-note confirmation chime (E6, B6)",
+  "category": "ui"
+ },
+ "suspense_riser": {
+  "file": "audio/sfx/suspense_riser.wav",
+  "durationSec": 1.5,
+  "energyPeakSec": 1.435,
+  "peakDb": -3.0,
+  "rmsDb": -19.85,
+  "peakSec": 1.5,
+  "description": "1.5 s dark suspense riser (dissonant cluster + tremolo), peak = end",
+  "category": "riser"
+ },
+ "tea_clink": {
+  "file": "audio/sfx/tea_clink.wav",
+  "durationSec": 1.335,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -24.52,
+  "peakSec": 0.0001,
+  "description": "Chai glass clink (inharmonic glass partials) + small second touch",
+  "category": "foley"
+ },
+ "tick_typing": {
+  "file": "audio/sfx/tick_typing.wav",
+  "durationSec": 1.237,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -31.46,
+  "peakSec": 0.0002,
+  "description": "HUD readout ticks (~16 tiny clicks over 1.2 s); sync = first tick",
+  "category": "ui"
+ },
+ "whoosh_long": {
+  "file": "audio/sfx/whoosh_long.wav",
+  "durationSec": 1.619,
+  "energyPeakSec": 0.795,
+  "peakDb": -3.0,
+  "rmsDb": -23.18,
+  "peakSec": 0.8,
+  "description": "Long whoosh with low rumble for camera moves / whip transitions",
+  "category": "transition"
+ },
+ "whoosh_short": {
+  "file": "audio/sfx/whoosh_short.wav",
+  "durationSec": 0.925,
+  "energyPeakSec": 0.255,
+  "peakDb": -3.0,
+  "rmsDb": -24.7,
+  "peakSec": 0.26,
+  "description": "Short whoosh (swept band-noise, L->R) for cuts/pop-ins; peak mid-swell",
+  "category": "transition"
+ }
+}
