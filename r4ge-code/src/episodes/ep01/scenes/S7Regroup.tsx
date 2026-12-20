@@ -36,26 +36,26 @@ const Alone: React.FC<{f: number}> = ({f}) => (
 
 /** The group waits in the bay, off the road; Bro rolls in slowly and stops. */
 const Arrival: React.FC<{f: number}> = ({f}) => {
-  const s = BAY.pxPerCm;
+  const {ground, pxPerCm: s, standY, scaleAt} = BAY;
   const roll = ramp(f, S7.arrive, S7.arrive + 46, EASE.out);
   return (
     <Bay frame={f}>
-      <Place x={560} y={BAY.ground - 90} s={s * 0.86}>
+      <Place x={520} y={ground - 40} s={scaleAt(ground - 40)}>
         <MotoRider variant="ronin" look={null} frame={0} speed={0} />
       </Place>
-      <Place x={820} y={BAY.ground - 90} s={s * 0.86}>
+      <Place x={300} y={ground - 46} s={scaleAt(ground - 46)}>
         <MotoRider variant="himalayan" look={null} frame={0} speed={0} />
       </Place>
-      <Place x={700} y={BAY.ground - 40} s={s * 0.92}>
+      <Place x={720} y={standY - 16} s={scaleAt(standY - 16)}>
         <RiderFront look={RIDER_TOUR} frame={f + 9} pose="idle" headTurn={-0.35} />
       </Place>
-      <Place x={880} y={BAY.ground - 30} s={s * 0.95}>
+      <Place x={830} y={standY - 8} s={scaleAt(standY - 8)}>
         <RiderFront look={RIDER_ADV} frame={f + 4} pose={roll > 0.8 ? 'thumbsUp' : 'idle'} poseFrom="idle" poseMix={ramp(f, S7.arrive + 36, S7.arrive + 46)} headTurn={-0.4} />
       </Place>
-      <Place x={-560 + 700 * roll} y={BAY.ground} s={s}>
+      <Place x={-420 + 610 * roll} y={ground} s={s}>
         <MotoRider variant="sport" look={BRO} frame={f} speed={(1 - roll) * 25} brakeLight={roll > 0.5 && roll < 0.98} headTilt={4} />
       </Place>
-      <Place x={600} y={BAY.ground + 10} s={s * 1.02}>
+      <Place x={612} y={standY} s={scaleAt(standY)}>
         <RiderFront look={CAPTAIN} frame={f} pose={roll > 0.9 ? 'thumbsUp' : 'crossed'} poseFrom="crossed" poseMix={ramp(f, S7.arrive + 40, S7.arrive + 50)} headTurn={-0.45} headTilt={noise1(f / 20, 2) * 2} />
       </Place>
     </Bay>
@@ -101,7 +101,7 @@ export const S7Regroup: React.FC = () => {
           <Arrival f={f} />
           <HeadlineScrim k={ramp(f, S7.arrive, S7.arrive + 8) * (1 - ramp(f, S7.aura - 6, S7.aura))} top={250} height={380} />
           <TeachTitle frame={f - S7.arrive - 4} lines={['REGROUP SAFELY.']} colors={[COLORS.green]} y={330} maxSize={100} exitAt={S7.aura - S7.arrive - 10} />
-          <AuraCounter frame={f - S7.aura} delta={1000} from={0.5} to={0.9} y={470} achievement="DIDN'T CHASE · REGROUPED SAFELY" />
+          <AuraCounter frame={f - S7.aura} delta={1000} from={0.5} to={0.9} y={330} achievement="DIDN'T CHASE · REGROUPED SAFELY" />
         </>
       )}
       <CinematicTransition frame={f - (S7.map - 4)} type="whip" duration={8} />

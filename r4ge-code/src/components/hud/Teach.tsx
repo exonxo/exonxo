@@ -42,7 +42,7 @@ export const TeachTitle: React.FC<{
   return (
     <div style={{position: 'absolute', left: x - MAX_W / 2, width: MAX_W, top: y, textAlign: 'center', opacity: k, transform: `translateY(${((1 - i) * 26 - o * 10).toFixed(1)}px)`}}>
       {kicker && (
-        <div style={{fontFamily: FONTS.body, fontWeight: 800, fontSize: 28, letterSpacing: '0.26em', color: kickerColor, marginBottom: 14, textShadow: shadow, marginRight: '-0.26em'}}>{kicker}</div>
+        <div style={{fontFamily: FONTS.body, fontWeight: 800, fontSize: Math.min(28, (MAX_W - 40) / (kicker.length * 0.94)), letterSpacing: '0.26em', color: kickerColor, marginBottom: 14, textShadow: shadow, marginRight: '-0.26em', whiteSpace: 'nowrap'}}>{kicker}</div>
       )}
       {lines.map((l, n) => (
         <div

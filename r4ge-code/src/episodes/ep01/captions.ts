@@ -7,7 +7,7 @@ import {VO_LINES, VO_TIMINGS, voStart} from './timeline';
  * Red = key instruction words (`highlight`), green = correct instructional values (`green`).
  */
 /** Words already on screen as the outro CTA ("SEND THIS TO THAT ONE GUY.") are not captioned twice. */
-const SKIP: Record<string, [number, number]> = {e1_s8_outro: [3, 9]}; // NOW … GUY
+const SKIP: Record<string, [number, number]> = {e1_s8_outro: [3, 16]}; // NOW … PLAZA: shown as the on-screen CTA, keeps the end card clean
 
 export const CAPTION_WORDS: CaptionWord[] = VO_LINES.flatMap((l) => {
   const t = VO_TIMINGS[l.id];

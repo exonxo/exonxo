@@ -938,6 +938,161 @@ def sfx_tick_typing():
     return y, 0.0, "HUD readout ticks (~16 tiny clicks over 1.2 s); sync = first tick", "ui"
 
 
+# ---------------------------------------------------------- groove kit (shared by groove_bed, perc_fill, r4ge_sting)
+# Voice-band aware: kick/tom energy < 400 Hz, snare/clap "crack" mostly > 4.5 kHz, hats > 7 kHz,
+# only a small 1-4 kHz component so a voiceover keeps its intelligibility band.
+
+GB_BPM = 116.0
+GB_BEAT = 60.0 / GB_BPM
+GB_S16 = GB_BEAT / 4
+
+
+def _gb_kick(seed=4101, vel=1.0):
+    t = T(0.42)
+    f = 48 + 112 * np.exp(-t / 0.028)
+    body = sine(f) * expdec(t, 0.15)
+    knock = bp(noise(len(t), seed), 120, 400) * expdec(t, 0.012) * 0.35
+    y = sat(body * 1.6 + knock, 1.8)
+    c = hp(noise(N(0.004), seed + 1), 5000) * np.linspace(1, 0, N(0.004)) * 0.35
+    y[: len(c)] += c
+    return y * np.minimum(1, t / 0.0005) * vel
+
+
+def _gb_snare(seed=4111, vel=1.0):
+    t = T(0.32)
+    body = sine(190 * (1 + 0.3 * np.exp(-t / 0.01))) * expdec(t, 0.045) + 0.5 * sine(np.full(len(t), 330.0)) * expdec(t, 0.03)
+    nz = noise(len(t), seed)
+    wires = lp(hp(nz, 4500, 2), 9000, 2) * expdec(t, 0.075)
+    mid = bp(nz, 1000, 4000) * expdec(t, 0.03) * 0.22
+    low = bp(nz, 250, 900) * expdec(t, 0.04) * 0.5
+    clp = np.zeros(len(t))
+    for k, dt in enumerate([0.0, 0.009, 0.018]):  # tight clap layer, mostly above the voice band
+        b = (bp(noise(N(0.03), seed + 5 + k), 4500, 10000) + 0.3 * bp(noise(N(0.03), seed + 9 + k), 700, 1100)) * expdec(N(0.03), 0.005)
+        place(clp, b, dt, 0.5)
+    y = body * 0.9 + wires * 0.9 + mid + low + clp
+    return y * np.minimum(1, t / 0.0005) * vel
+
+
+def _gb_tom(freq, seed=4121, vel=1.0):
+    t = T(0.45)
+    y = sine(freq * (1 + 0.5 * np.exp(-t / 0.02))) * expdec(t, 0.16)
+    y += bp(noise(len(t), seed), 100, 600) * expdec(t, 0.015) * 0.4
+    return sat(y * 1.3, 1.4) * np.minimum(1, t / 0.0005) * vel
+
+
+def _gb_crash(dur=1.2, tau=0.5, seed=4131):
+    t = T(dur)
+    y = hp(noise(len(t), seed), 5500, 4) * expdec(t, tau)
+    y += hp(metal_partials(530, [1, 1.47, 2.31, 3.9, 5.2, 7.1, 9.3], [1, .9, .7, .6, .5, .4, .3], [.2] * 7, dur, seed + 1), 5000) * 0.4
+    return y * np.minimum(1, t / 0.0008)
+
+
+# ---------------------------------------------------------- UI ticks / fills / outro sting (Ep01 groove pack)
+
+
+def sfx_ui_tick():
+    t = T(0.14)
+    f = 1650 * (1 + 0.12 * np.exp(-t / 0.003))
+    y = sine(f) * expdec(t, 0.010) + 0.25 * sine(3.0 * f) * expdec(t, 0.004)
+    y[: N(0.0025)] += hp(noise(N(0.0025), 4201), 6000) * np.linspace(1, 0, N(0.0025)) * 0.35
+    y = y * np.minimum(1, t / 0.0006)
+    y = reverb(y, rt=0.25, wet=0.08, seed=4202)
+    return y, 0.0, "Soft digital tick (1.65 kHz blip, ~15 ms) for diagram labels / checklist items", "ui"
+
+
+def _signal_tick(note, seed):
+    """Shared timbre for the four hand-signal cards: rounded 'tock' (phase-locked 1st-3rd harmonics, so the
+    waveform shape -- hence peak-to-loudness ratio -- is identical for every pitch) + a soft air click."""
+    t = T(0.42)
+    f0 = note_hz(note)
+    th = 2 * np.pi * phase_of(f0 * (1 + 0.03 * np.exp(-t / 0.01)))
+    env = np.minimum(1, t / 0.003) * np.where(t < 0.012, 1.0, np.exp(-(t - 0.012) / 0.075))
+    y = (np.sin(th) + 0.22 * np.sin(2 * th) + 0.06 * np.sin(3 * th)) * env
+    y[: N(0.002)] += hp(noise(N(0.002), seed), 6500) * np.linspace(1, 0, N(0.002)) * 0.2
+    # kept dry on purpose: a near-pure tone through a random reverb IR picks up a pitch-dependent gain
+    # (comb response), which would make the four ticks uneven in loudness
+    return y
+
+
+def sfx_signal_tick_1():
+    return _signal_tick("E5", 4301), 0.0, "Hand-signal card tick 1/4 (E5); same timbre as 2-4, gently ascending E-G-A-B", "ui"
+
+
+def sfx_signal_tick_2():
+    return _signal_tick("G5", 4301), 0.0, "Hand-signal card tick 2/4 (G5); same timbre as 1/3/4, gently ascending E-G-A-B", "ui"
+
+
+def sfx_signal_tick_3():
+    return _signal_tick("A5", 4301), 0.0, "Hand-signal card tick 3/4 (A5); same timbre as 1/2/4, gently ascending E-G-A-B", "ui"
+
+
+def sfx_signal_tick_4():
+    return _signal_tick("B5", 4301), 0.0, "Hand-signal card tick 4/4 (B5); same timbre as 1-3, gently ascending E-G-A-B", "ui"
+
+
+def sfx_speedo_tick():
+    t = T(0.11)
+    y = bp(noise(N(0.004), 4401), 2500, 7000) * expdec(N(0.004), 0.0006) * 0.8  # needle detent click
+    y = np.pad(y, (0, len(t) - len(y)))
+    y += sine(np.full(len(t), 1150.0)) * expdec(t, 0.006) * 0.45  # small metal gauge ping
+    y += sine(np.full(len(t), 2870.0)) * expdec(t, 0.0025) * 0.2
+    y += sine(320 * (1 + 0.2 * np.exp(-t / 0.004))) * expdec(t, 0.012) * 0.5  # plastic housing 'thock'
+    y = y * np.minimum(1, t / 0.0004)
+    y = reverb(y, rt=0.2, wet=0.07, seed=4402)
+    return y, 0.0, "Soft speedometer needle tick (detent click + tiny gauge ping + housing thock)", "ui"
+
+
+def sfx_perc_fill():
+    """2-beat fill at 116 BPM (same kit as groove_bed); sync = the last hit (kick+snare+splash)."""
+    end = 8 * GB_S16
+    y = np.zeros((2, N(end + 0.75)))
+    hits = [(0, "s", 0.55), (2, "s", 0.45), (3, "s", 0.6), (4, "th", 0.75), (5, "th", 0.6), (6, "tl", 0.85)]
+    for st, kind, v in hits:
+        if kind == "s":
+            x, pan = _gb_snare(4501 + st, v), 0.0
+        else:
+            x, pan = _gb_tom(note_hz("A2") if kind == "th" else note_hz("E2"), 4511 + st, v), (0.25 if kind == "th" else -0.25)
+        place(y, stereo(x, pan), st * GB_S16)
+    place(y, _gb_kick(4521, 1.0), end)
+    place(y, _gb_snare(4522, 0.9), end)
+    place(y, stereo(_gb_crash(0.7, 0.18, 4523), 0.3), end, 0.4)
+    y = reverb(y, rt=0.7, wet=0.12, seed=4524, tail=False)
+    return y, end, "2-beat drum fill at 116 BPM (snare-snare-snare, toms, 'ba-dum-tss' final hit); sync = last hit", "comedic"
+
+
+def sfx_r4ge_sting():
+    """Signature outro sting in E minor (matches groove_bed): bass hit at 0 + motif E5 . G5 F#5 B5~."""
+    d = 2.0
+    n = N(d)
+    out = np.zeros((2, n))
+    t = T(d)
+    sub = sine(41.2 + 70 * np.exp(-t / 0.05)) * expdec(t, 0.45)
+    bass = lp(saw(np.full(n, note_hz("E2"))) * 0.5 + sine(np.full(n, note_hz("E2"))), 600) * expdec(t, 0.35)
+    place(out, sat(sub * 1.5 + bass * 0.7, 1.8) * np.minimum(1, t / 0.0005), 0.0)
+    place(out, _gb_kick(4601, 0.8), 0.0)
+    place(out, _gb_snare(4602, 0.8), 0.0)
+    place(out, stereo(_gb_crash(1.6, 0.45, 4603), -0.2), 0.0, 0.35)
+    motif = [("E5", 0, 0.24, 0.85), ("G5", 2, 0.12, 0.75), ("F#5", 3, 0.12, 0.75), ("B5", 4, 1.2, 1.0)]  # (note, 16th, len, vel)
+    lead = np.zeros((2, n))
+    for k, (nm, st, ln, v) in enumerate(motif):
+        f0 = note_hz(nm)
+        tt = T(ln + 0.35)
+        f = f0 * (1 + 0.003 * np.sin(2 * np.pi * 5.5 * tt) * smoothstep((tt - 0.25) / 0.3))
+        osc = 0.5 * (saw(f * 0.997) + saw(f * 1.003)) + 0.4 * square(f / 2) + 0.6 * sine(f)
+        fc = 900 + 2600 * np.exp(-tt / 0.08)
+        osc = stft_shape(osc, lambda fr, ti, fc=fc, tt=tt: 1 / (1 + (fr / np.interp(ti, tt, fc)) ** 3), 512)
+        env = np.minimum(1, tt / 0.004) * np.where(tt < ln, 0.55 + 0.45 * np.exp(-tt / 0.07), 0) \
+            + np.where(tt >= ln, (0.55 + 0.45 * np.exp(-ln / 0.07)) * np.exp(-(tt - ln) / 0.12), 0)
+        bell = fm_bell(f0 * 2, ln + 0.35, ratio=2.0, index=1.2, tau=0.25 if k < 3 else 0.6, idx_tau=0.05) * 0.18
+        place(lead, stereo(osc * env + bell, [-0.15, 0.15, -0.1, 0.0][k]), st * GB_S16, v)
+    place(out, _gb_kick(4604, 0.45), 4 * GB_S16)  # light kick under the last note: the 'da-da-DAA' landing
+    out = out + reverb(lead, rt=1.1, wet=0.25, damp=6000, seed=4605, tail=False) * 1.2
+    out = reverb(out, rt=0.9, wet=0.15, seed=4606, tail=False)
+    fade = np.ones(n)
+    fade[N(1.55):] = np.linspace(1, 0, n - N(1.55)) ** 1.5
+    return out * fade, 0.0, "Signature R4GE outro sting (E minor, 116 BPM feel): sub/bass hit + kick/snare/crash at 0, motif E5 . G5 F#5 B5~ (16ths), ~2 s", "brand"
+
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 
 # ============================================================== MUSIC
@@ -1212,6 +1367,200 @@ def music_cinematic_warm():
             "sections": [{"name": "pad+arp", "startSec": 0.0}, {"name": "build (kick pulse)", "startSec": round(2 * bar, 3)},
                          {"name": "resolution hit (D)", "startSec": round(res_t, 3)}, {"name": "ring-out", "startSec": round(res_t + 0.5, 3)}]}
     return out, "Warm pad + plucked arpeggio build -> resolution (Scene 5 'real aura farming')", info
+
+
+def _fft_eq(x, gain_fn, pad_s=0.5):
+    """Static zero-phase EQ in the FFT domain (zero-padded, so no wrap-around). gain_fn(freqs) -> gains."""
+    x = stereo(x)
+    n = x.shape[1]
+    m = n + N(pad_s)
+    fr = np.fft.rfftfreq(m, 1 / SR)
+    return np.fft.irfft(np.fft.rfft(x, m, axis=-1) * gain_fn(fr), m, axis=-1)[:, :n]
+
+
+def _voice_dip(depth_db, fc=2000.0, width_oct=0.9):
+    """Broad bell cut centred on the speech-intelligibility band (~1-4 kHz)."""
+    def g(fr):
+        r = np.log2(np.maximum(fr, 1.0) / fc) / width_oct
+        return 10 ** (-depth_db * np.exp(-0.5 * r * r) / 20)
+    return g
+
+
+def music_groove_bed():
+    """Ep01 VO bed: 116 BPM instrumental hip-hop / motorsport-electronic groove in E minor.
+    Timeline: 2-beat percussion pickup from 0.0 s -> bar 1 downbeat at 2 beats -> 28 bars of steady groove
+    (Em C G D, 1 bar each) -> resolve hit on the downbeat of bar 29 -> ~1.5 s tail."""
+    bpm, beat, s16 = GB_BPM, GB_BEAT, GB_S16
+    bar = 4 * beat
+    db = 2 * beat  # first downbeat (bar 1)
+    bars = 28
+    t_res = db + bars * bar  # resolve hit on the bar-29 line
+    total = 60.5
+    n = N(total)
+    swing = 0.012  # odd 16ths a touch late: hip-hop pocket (beats/8ths stay on the grid)
+    r = rng(4701)
+
+    def at(b, step):
+        return db + b * bar + step * s16 + (swing if step % 2 else 0.0)
+
+    drums = np.zeros((2, n))
+    kick_times = []
+
+    def K(tt, v=1.0):
+        place(drums, _gb_kick(4702, v), tt)
+        kick_times.append(tt)
+
+    def S(tt, v=1.0, pan=0.0, seed=4703):
+        place(drums, stereo(_gb_snare(seed, v), pan), tt)
+
+    H = hat(False, 4704)
+    HO = hat(True, 4705)
+    toms = {"hi": note_hz("B2"), "mid": note_hz("G2"), "lo": note_hz("E2")}
+
+    def TOM(tt, which, v=1.0):
+        place(drums, stereo(_gb_tom(toms[which], 4706 + len(which), v), {"hi": 0.3, "mid": 0.0, "lo": -0.3}[which]), tt)
+
+    # ---- 0.0 s: 2-beat percussion opening (8 sixteenths) into the bar-1 downbeat
+    K(0.0, 1.0)
+    S(0.0, 0.9)
+    place(drums, stereo(_gb_crash(0.6, 0.15, 4707), 0.25), 0.0, 0.3)
+    place(drums, stereo(H, 0.25), 1 * s16 + swing, 0.25)
+    TOM(2 * s16, "hi", 0.8)
+    TOM(3 * s16 + swing, "hi", 0.65)
+    K(4 * s16, 0.9)
+    S(4 * s16, 0.8)
+    TOM(5 * s16 + swing, "mid", 0.75)
+    TOM(6 * s16, "lo", 0.85)
+    S(7 * s16 + swing, 0.6, seed=4708)
+
+    # ---- groove bars 1..28
+    chords = ["Em", "C", "G", "D"]
+    roots = {"Em": "E2", "C": "C2", "G": "G2", "D": "D2"}
+    vox = {"Em": ["E3", "G3", "B3", "E4"], "C": ["E3", "G3", "C4", "E4"], "G": ["D3", "G3", "B3", "D4"], "D": ["D3", "F#3", "A3", "D4"]}
+    kpat = {0: [0, 6, 10], 1: [0, 8, 10, 15]}
+    bass_pat = [(0, 3, 0), (3, 3, 0), (6, 2, 12), (8, 3, 0), (11, 1, 0), (12, 2, 7), (14, 2, None)]
+    riff_a = [(2, 2, .75), (3, 1, .45), (6, 3, .8), (7, 1, .4), (10, 2, .75), (11, 0, .45), (14, 3, .8), (15, 1, .4)]
+    riff_b = [(0, 0, .6), (2, 2, .75), (5, 3, .7), (6, 1, .5), (8, 0, .6), (10, 2, .75), (13, 3, .7), (14, 1, .5)]
+    bass = np.zeros(n)
+    gtr = np.zeros((2, n))
+    pad = np.zeros((2, n))
+
+    def bass_note(f, dur, v=1.0, tail=0.03, tau=None):
+        tt = T(dur + tail)
+        gate = np.where(tt < dur, 1.0, np.exp(-(tt - dur) / 0.008)) if tau is None else np.exp(-tt / tau)
+        env = np.minimum(1, tt / 0.003) * (0.65 + 0.35 * np.exp(-tt / 0.08)) * gate
+        y = 0.8 * sine(np.full(len(tt), f)) + 0.45 * lp(saw(np.full(len(tt), f)), 700)
+        return sat(y * env * 1.4, 1.5) * v
+
+    def gtr_note(f, v, seed, tau=0.11, dur=0.45):
+        tt = T(dur)
+        return pluck(f, dur, bright=0.35, seed=seed) * expdec(tt, tau) * v
+
+    for b in range(bars):
+        ch = chords[b % 4]
+        nxt = chords[(b + 1) % 4]
+        last = b == bars - 1
+        fill = b % 8 == 7 and not last
+        # kick
+        for s in kpat[b % 2]:
+            if last and s > 8:
+                continue
+            K(at(b, s), 1.0 if s == 0 else 0.85)
+        # snare backbeat + ghosts
+        for s in (4, 12):
+            if not (last and s == 12):
+                S(at(b, s), 1.0)
+        if b % 2 == 1 and not last:
+            S(at(b, 7), 0.22, seed=4709)
+        if b % 4 == 1:
+            S(at(b, 15), 0.25, seed=4710)
+        # hats (16ths, accented); open hat on odd bars at step 14
+        for s in range(16):
+            if (fill and s >= 13) or (last and s >= 8):
+                continue
+            if b % 2 == 1 and s == 14:
+                place(drums, stereo(HO, -0.2), at(b, s), 0.18)
+                continue
+            v = [0.9, 0.35, 0.6, 0.4][s % 4] * r.uniform(0.88, 1.08)
+            place(drums, stereo(H, 0.25), at(b, s), 0.17 * v)
+        if fill:  # light phrase-end fill
+            for s, v in [(13, 0.35), (14, 0.5), (15, 0.7)]:
+                S(at(b, s), v, seed=4711 + s)
+        if last:  # bar 28: beats 3-4 fill into the resolve
+            for s, kind, v in [(8, "hi", 0.8), (9, "hi", 0.6), (10, "s", 0.6), (11, "s", 0.7),
+                               (12, "mid", 0.85), (13, "mid", 0.7), (14, "lo", 0.9), (15, "s", 0.85)]:
+                if kind == "s":
+                    S(at(b, s), v, seed=4720 + s)
+                else:
+                    TOM(at(b, s), kind, v)
+        # bass
+        root = note_hz(roots[ch])
+        for s, ln, semi in bass_pat:
+            if last and s > 8:
+                continue
+            if semi is None:  # last 8th: lead into next chord (approach from a whole step below / 7th)
+                semi = 10 if ch == "Em" else (2 if nxt == "Em" and ch == "D" else 12)
+            if last and s == 8:
+                ln = 4
+            place(bass, bass_note(root * 2 ** (semi / 12), ln * s16 - 0.02, 1.0 if s in (0, 8) else 0.85), at(b, s))
+        # plucked muted-guitar riff (bars 1-4 lighter: offbeat 8ths only)
+        riff = riff_b if (b // 8) % 2 == 1 else riff_a
+        for s, idx, v in riff:
+            if b < 4 and s % 4 != 2:
+                continue
+            if last and s >= 8:
+                continue
+            f = note_hz(vox[ch][idx])
+            place(gtr, stereo(gtr_note(f, v, 4730 + b * 16 + s), 0.3 if s % 4 == 2 else -0.3), at(b, s))
+        # dark glue pad (low-passed well below the voice band)
+        L = bar + 0.4 if not last else 2 * beat
+        seg = supersaw_chord([note_hz(x) for x in vox[ch][:3]], N(L), 3, 0.006, seed=4800 + b)
+        place(pad, seg * adsr(N(L), 0.08, 0.2, 0.8, 0.35), at(b, 0) - (0.02 if b else 0.0))
+
+    # ---- resolve hit (bar 29 downbeat) on Em
+    K(t_res, 1.0)
+    S(t_res, 0.9)
+    place(drums, stereo(_gb_crash(1.6, 0.55, 4740), 0.2), t_res, 0.4)
+    place(bass, bass_note(note_hz("E2"), 1.4, 1.0, tail=0.0, tau=0.45), t_res)
+    place(bass, sine(np.full(N(1.4), note_hz("E1"))) * expdec(N(1.4), 0.4) * np.minimum(1, T(1.4) / 0.004) * 0.6, t_res)
+    for k, nm in enumerate(["E3", "B3", "E4", "G4"]):  # strummed Em, let ring
+        place(gtr, stereo(gtr_note(note_hz(nm), 0.8, 4741 + k, tau=0.45, dur=1.5), (k - 1.5) * 0.2), t_res + 0.012 * k)
+    seg = supersaw_chord([note_hz(x) for x in ["E3", "G3", "B3"]], N(1.5), 3, 0.006, seed=4745)
+    place(pad, seg * adsr(N(1.5), 0.01, 0.1, 0.8, 1.2), t_res)
+
+    # ---- sidechain (bass + pad duck under every kick)
+    duck = np.ones(n)
+    for kt in kick_times:
+        i, L = N(kt), N(0.2)
+        seg = 1 - 0.4 * np.exp(-np.arange(L) / SR / 0.06)
+        duck[i:i + L] = np.minimum(duck[i:i + L], seg[: len(duck[i:i + L])])
+    bass = lp(bass, 900) * duck
+    pad = lp(pad, 700, 4) * duck
+    gtr = lp(gtr, 3000)
+    # ---- voice-band clearance: tonal parts cut harder than drums
+    tonal = _fft_eq(stereo(bass) * 0.55 + gtr * 0.6 + pad * 0.16, _voice_dip(6.0))
+    drums = reverb(drums, rt=0.8, wet=0.1, seed=4750, tail=False)
+    drums = _fft_eq(drums, _voice_dip(4.0))
+    out = drums + reverb(tonal, rt=1.2, wet=0.12, seed=4751, tail=False)
+    fade = np.ones(n)
+    fs = N(total - 0.35)
+    fade[fs:] = np.linspace(1, 0, n - fs) ** 2
+    out = out * fade
+    out = out / np.abs(out).max()
+    out = np.tanh(1.5 * out) / np.tanh(1.5)  # bus glue: gently rounds the kick/snare transients
+    r3 = lambda x: round(x, 4)
+    info = {"bpm": bpm, "beatSec": round(beat, 6), "barSec": round(bar, 6), "key": "E minor (Em C G D, 1 bar each)",
+            "firstHitSec": 0.0, "downbeatSec": r3(db), "downbeatFrame": round(db * 30, 2),
+            "resolveSec": r3(t_res), "resolveFrame": round(t_res * 30, 2), "bars": bars,
+            "swingSec": swing,
+            "sections": [{"name": "percussion pickup (2 beats)", "startSec": 0.0, "endSec": r3(db)},
+                         {"name": "groove (lighter guitar)", "bar": 1, "startSec": r3(db)},
+                         {"name": "groove (full)", "bar": 5, "startSec": r3(db + 4 * bar)},
+                         {"name": "fill into resolve", "bar": 28, "startSec": r3(db + 27 * bar + 2 * beat)},
+                         {"name": "resolve hit (Em) + tail", "bar": 29, "startSec": r3(t_res)}],
+            "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums -4 dB, guitar LP 3 kHz, pad LP 700 Hz, snare crack > 4.5 kHz, hats > 7 kHz",
+            "notes": "Steady groove under VO the whole way (no drops/builds); phrase-end mini fills every 8 bars. Bar lines = downbeatSec + k*barSec."}
+    return out, "Original instrumental hip-hop / motorsport groove, 116 BPM, E minor: 2-beat drum pickup, 28-bar steady VO bed, resolve hit on a bar line", info
 
 
 MUSIC = {k[6:]: v for k, v in globals().items() if k.startswith("music_")}

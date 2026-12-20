@@ -21,9 +21,9 @@ export const S8 = {
   logo: L(voWordOf(ID, 'PLAZA')) - 2, // logo + R4GE sting
 } as const;
 
-const BRO_X = 170;
-const S = BAY.pxPerCm * 1.1;
-const CAPT_X = 800;
+const BRO_X = 330;
+const S = BAY.pxPerCm;
+const CAPT_X = 700;
 
 /** Bro (parked at the regroup bay) looks over to the Captain. */
 const Callback: React.FC<{f: number}> = ({f}) => (
@@ -31,13 +31,13 @@ const Callback: React.FC<{f: number}> = ({f}) => (
     <Place x={BRO_X} y={BAY.ground} s={S}>
       <MotoRider variant="sport" look={BRO} frame={f} speed={0} headTilt={-6} />
     </Place>
-    <Place x={CAPT_X} y={BAY.ground + 20} s={S * 1.05}>
+    <Place x={CAPT_X} y={BAY.standY} s={BAY.scaleAt(BAY.standY)}>
       <RiderFront look={CAPTAIN} frame={f} pose="crossed" headTurn={-0.5} headTilt={4} />
     </Place>
   </Bay>
 );
 
-const broHead = () => toPx(BRO_X, BAY.ground, S, BIKE.sport.pose.head as [number, number]);
+const broHead = () => BAY.toScreen(toPx(BRO_X, BAY.ground, S, BIKE.sport.pose.head as [number, number]));
 
 /** Dimmed callback frame behind the CTA, Bro kept in his BRO CAM bracket. */
 const Backdrop: React.FC<{f: number}> = ({f}) => {
@@ -82,7 +82,7 @@ export const S8Outro: React.FC = () => {
         duration={234}
         logo="white"
         ctaBackdrop={<Backdrop f={f} />}
-        cta={[{text: 'SEND THIS TO'}, {text: 'THAT ONE GUY.', red: true}]}
+        cta={[{text: 'SEND THIS TO'}, {text: 'THAT ONE GUY.', red: true}, {text: 'who disappears after the first toll plaza.', small: true}]}
         ctaY={760}
         ctaOutAt={S8.ctaOut - S8.cta}
         logoHit={S8.logo - S8.cta}

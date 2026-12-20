@@ -1,17 +1,10 @@
 {
-  "01_hook": 6,
-  "02_valentino": 264,
-  "03_parathas": 320,
-  "04_thisguy": 423,
-  "05_onebad": 468,
-  "06_backoff": 660,
-  "07_lost": 807,
-  "08_furious": 852,
-  "09_plan": 969,
-  "10_aura": 1080,
-  "11_predictably": 1176,
-  "12_throttle": 1374,
-  "13_ride": 1452,
-  "14_send": 1569,
-  "15_who": 1620
+  "e1_s1_hook": 8,
+  "e1_s2_crew": 197,
+  "e1_s3_pace": 398,
+  "e1_s4_stagger": 620,
+  "e1_s5_single": 872,
+  "e1_s6_signals": 1112,
+  "e1_s7_regroup": 1361,
+  "e1_s8_outro": 1571
 }

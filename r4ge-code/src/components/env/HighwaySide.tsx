@@ -3,6 +3,9 @@ import {AbsoluteFill} from 'remotion';
 import {COLORS, FONTS} from '../../brand/tokens';
 import {hash, noise1} from '../../lib/anim';
 import {Bamboo, Banana, BlobCanopy, Cloud, H, Palm, Tree, VGrad, W, Wisp, mix, rnd, tiles, treeBlobs, useSvgId, wrap} from './common';
+import {VILLAGE, VillageBackLayer, VillageFarShoulder, VillageForeground, VillageRoadSurface, VillageStallLayer} from '../roadkit/village';
+import {FogBanks, FogVeil, fogVeils} from '../roadkit/fog';
+import {SpeedLimitSign} from '../roadkit/signs';
 
 /**
  * Indian national highway (4-lane divided NH), side view. The camera sits on the MEDIAN side:
@@ -32,6 +35,8 @@ export const HIGHWAY = {
 } as const;
 
 type Time = 'morning' | 'golden';
+/** Road condition (roadkit, ep01 v2). 'highway' = the NH look above (default, unchanged). */
+export type RoadCondition = 'highway' | 'village' | 'fog';
 type Pal = {
   sky: [number, string][]; haze: string; sun: string; sunGlow: string; cloud: string; cloudShade: string; wisp: string;
   ridges: string[]; forest: string; forestShade: string; water: string;
@@ -230,11 +235,30 @@ export const HighwaySide: React.FC<{
   hideForeground?: boolean;
   /** the roadside AAZAD HIND DHABA service sign (off where it would confuse the story) */
   dhabaSign?: boolean;
-}> = ({frame, scroll, time = 'morning', children, speedBlur = 1, milestoneKm = 42, hideForeground = false, dhabaSign = true}) => {
+  /**
+   * Road condition (default 'highway' = this NH set, unchanged).
+   * 'village': narrow undivided Bengal village road (see roadkit VILLAGE for lane y's: our lane is
+   * the FAR half). 'fog': the NH in reduced visibility (layered haze, see fogDensity).
+   */
+  condition?: RoadCondition;
+  /** 0..1 haze density. Default 0.7 for condition 'fog', 0 otherwise (also usable on 'village'). */
+  fogDensity?: number;
+  /** speed-limit number: places an Indian speed-limit sign on the far (left-hand) shoulder */
+  limitSign?: number;
+  /** screen x (px) of the first limit sign at scroll 0 (default 520); it then scrolls with the shoulder */
+  limitSignX?: number;
+  /** repeat distance of the limit sign in shoulder px (default 0 = only one sign) */
+  limitSignEvery?: number;
+}> = ({frame, scroll, time = 'morning', children, speedBlur = 1, milestoneKm = 42, hideForeground = false, dhabaSign = true,
+  condition = 'highway', fogDensity, limitSign, limitSignX = 520, limitSignEvery = 0}) => {
   const p = PAL[time];
   const id = useSvgId('hw');
   const golden = time === 'golden';
-  const {roadTop, roadBottom} = HIGHWAY;
+  const village = condition === 'village';
+  const fogD = Math.max(0, Math.min(1, fogDensity ?? (condition === 'fog' ? 0.7 : 0)));
+  const fog = fogD > 0.001;
+  const veil = fogVeils(fogD);
+  const {roadTop, roadBottom} = village ? VILLAGE : HIGHWAY;
   const horizon = 1000;
   const vergeTop = roadTop - 70;
 
@@ -399,6 +423,13 @@ export const HighwaySide: React.FC<{
             </g>
           );
         })}
+        {fog && (
+          <g>
+            <FogVeil opacity={veil.far} time={time} />
+            {/* the sun as a pale disc through the fog */}
+            <circle cx={sunX} cy={sunY} r={golden ? 90 : 58} fill={golden ? '#FFF1DA' : '#F6F8F8'} opacity={0.75 - fogD * 0.35} />
+          </g>
+        )}
         {/* FIELDS: paddy patchwork, some plots flooded and mirroring the sky ---- */}
         {rows.map((r, ri) => (
           <g key={ri}>
@@ -492,13 +523,23 @@ export const HighwaySide: React.FC<{
           );
         })}
 
+        {fog && (
+          <g>
+            <FogVeil opacity={veil.mid} time={time} />
+            <FogBanks frame={frame} scroll={scroll} factor={0.3} y={horizon + 40} h={110} density={fogD} time={time} seed={2} />
+          </g>
+        )}
+
         {/* FAR VERGE (grass) ------------------------------------------------ */}
         <rect x={0} y={vergeTop} width={W} height={roadTop - vergeTop} fill={`url(#${id}-verge)`} />
-        <rect x={0} y={roadTop - 12} width={W} height={12} fill={p.gravel} />
-        <rect x={0} y={roadTop - 12} width={W} height={3} fill="#000" opacity={0.08} />
+        {!village && <rect x={0} y={roadTop - 12} width={W} height={12} fill={p.gravel} />}
+        {!village && <rect x={0} y={roadTop - 12} width={W} height={3} fill="#000" opacity={0.08} />}
+        {village && <VillageFarShoulder scroll={scroll} roadTop={roadTop} />}
         {tiles(scroll, 0.86, 70, 0).map(({k, x}) => (
           <path key={k} d={`M ${tok(x)} ${roadTop - 14 - rnd(k) * 44} l 6 -${tok(8 + rnd(k * 3) * 12)} M ${tok(x + 6)} ${roadTop - 13 - rnd(k) * 44} l -3 -${tok(7 + rnd(k * 5) * 10)}`} stroke={p.vergeDark} strokeWidth={2.5} strokeLinecap="round" opacity={0.8} />
         ))}
+
+        {village && <VillageBackLayer scroll={scroll} groundY={vergeTop + 26} p={p} />}
 
         {/* electricity poles + sagging wires */}
         {poles.map(({k, x}) => {
@@ -539,25 +580,43 @@ export const HighwaySide: React.FC<{
           );
         })}
 
+        {village && <VillageStallLayer frame={frame} scroll={scroll} groundY={roadTop - 12} p={p} />}
+
         {/* dhaba sign: stands on the verge in front of the tree line, always legible */}
-        {dhabaSign && boards.map(({k, x}) => (
+        {dhabaSign && !village && boards.map(({k, x}) => (
           <g key={k} transform={`translate(${tok(x)} ${roadTop - 52})`}>
             <DhabaSign p={p} gid={id} />
           </g>
         ))}
 
         {/* milestones on the far (left-hand) shoulder */}
-        {stones.map(({k, x}) => (
+        {!village && stones.map(({k, x}) => (
           <g key={k} transform={`translate(${tok(x)} ${roadTop - 8})`}>
             <Milestone km={Math.max(1, milestoneKm - k)} place="KOLKATA" nh="NH 16" p={p} gid={id} />
           </g>
         ))}
 
+        {/* speed-limit sign on the far (left-hand) shoulder: ~75 cm disc, lower edge ~2 m up */}
+        {limitSign !== undefined &&
+          (limitSignEvery > 0 ? tiles(scroll, 0.88, limitSignEvery, limitSignX, 300) : [{k: 0, x: limitSignX - scroll * 0.88}])
+            .filter(({x}) => x > -260 && x < W + 260)
+            .map(({k, x}) => (
+              <g key={`ls${k}`} transform={`translate(${tok(x)} ${roadTop - 8})`}>
+                <ellipse cx={-40} cy={2} rx={70} ry={7} fill={p.shadowSoft} />
+                <g transform="translate(0 -605)">
+                  <SpeedLimitSign limit={limitSign} size={190} post={510} />
+                </g>
+              </g>
+            ))}
+
+        {fog && <FogVeil opacity={veil.near} time={time} />}
+
         {/* ROAD ------------------------------------------------------------- */}
-        <rect x={0} y={roadTop} width={W} height={roadBottom - roadTop} fill={`url(#${id}-road)`} />
-        <rect x={0} y={roadTop} width={W} height={roadBottom - roadTop} fill={`url(#${id}-agg)`} />
+        {!village && <rect x={0} y={roadTop} width={W} height={roadBottom - roadTop} fill={`url(#${id}-road)`} />}
+        {!village && <rect x={0} y={roadTop} width={W} height={roadBottom - roadTop} fill={`url(#${id}-agg)`} />}
         {/* paved shoulder band */}
-        <rect x={0} y={roadTop} width={W} height={26} fill={p.shoulder} opacity={0.7} />
+        {!village && <rect x={0} y={roadTop} width={W} height={26} fill={p.shoulder} opacity={0.7} />}
+        {village && <VillageRoadSurface scroll={scroll} gid={id} />}
         {/* soft tree shadows reaching onto the shoulder (key light upper right, slightly ahead) */}
         <g filter={`url(#${id}-soft)`}>
           {treeLayer.map(({k, x}) => {
@@ -567,6 +626,7 @@ export const HighwaySide: React.FC<{
             return <ellipse key={k} cx={tx - (golden ? 160 : 60)} cy={roadTop + 14} rx={golden ? 210 : 140} ry={14} fill={p.shadow} opacity={0.75} />;
           })}
         </g>
+        {!village && (<>
         {/* polished wheel paths */}
         <rect x={0} y={1236} width={W} height={18} fill="#FFFFFF" opacity={0.025} />
         <rect x={0} y={1372} width={W} height={22} fill="#FFFFFF" opacity={0.025} />
@@ -595,6 +655,7 @@ export const HighwaySide: React.FC<{
         <rect x={0} y={1432} width={W} height={10} fill={p.yellowLine} />
         {/* crisp road top edge */}
         <rect x={0} y={roadTop} width={W} height={2} fill="#000" opacity={0.25} />
+        </>)}
 
         {/* golden: long shadows of the poles across the road */}
         {golden &&
@@ -606,10 +667,14 @@ export const HighwaySide: React.FC<{
             <path key={`sh${k}`} d={`M ${tok(x - 4)} ${roadTop} L ${tok(x - 150)} ${roadTop + 120} L ${tok(x - 138)} ${roadTop + 120} L ${tok(x + 8)} ${roadTop} Z`} fill={p.shadow} opacity={0.35} />
           ))}
 
+        {fog && <FogVeil opacity={veil.road} y0={roadTop - 40} y1={roadBottom} time={time} fade="down" />}
+        {fog && <FogBanks frame={frame} scroll={scroll} factor={0.75} y={roadTop - 30} h={60} density={fogD} time={time} seed={7} opacity={0.4} />}
+
         {/* --- riders / bikes --- */}
         {children}
 
-        {!hideForeground && (
+        {!hideForeground && village && <VillageForeground scroll={scroll} speedBlur={speedBlur} p={p} />}
+        {!hideForeground && !village && (
           <g>
             {/* median kerb: black & white painted kerb stones */}
             {(() => {
@@ -694,6 +759,7 @@ export const HighwaySide: React.FC<{
               })}
           </g>
         )}
+        {fog && <FogVeil opacity={veil.front} time={time} />}
       </svg>
     </AbsoluteFill>
   );

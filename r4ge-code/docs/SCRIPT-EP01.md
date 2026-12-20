@@ -1,39 +1,48 @@
-# The R4GE Code: Ep01 "Bro Thinks He's the Main Character": VO script (edit me)
+# The R4GE Code: Ep01 "How to Actually Ride in a Group": VO script (v2, edit me)
 
-Voice: Captain (Sarvam "Aditya", Indian English, dry deadpan). 58 s total. Speech is about 42 s; the rest is
-deliberate pauses (the silent stare, the logo hold).
+Voice: Sarvam bulbul:v3 "Aditya", en-IN, temperature 0.7, one take per scene. Sarvam exposes only `pace` and
+`temperature` (no emotion/emphasis controls), so delivery energy comes from picking the best of several takes per
+line (`gen_vo.py --takes`), never from time-stretching. 60.0 s total, 55.4 s of speech. The v1 script is in
+`SCRIPT-EP01-v1.md` (composition `Ep01V1`).
 
-**How to edit:** rewrite the **Line** column freely. Keep each line about the same length, or tell me where it
-can run longer, because every scene is timed to the spoken line. In **Highlight** mark the words that turn
-red in the captions. The **Visual locked to** column lists the words the animation currently hits. If you
-change those words, say what the new hit word is (or let me re-time it).
+**How to edit:** change `text` in `src/episodes/ep01/vo-script.json` (or the Line column here and tell me), then
+`python3 scripts/gen_vo.py ep01 --takes 2 --paces 1.1,1.2,1.3 --target-wpm 160` and `python3 scripts/align_vo.py ep01`.
+Scene lengths and every visual hit are derived from the word timings, so most edits re-time themselves.
 
-| # | Starts | Length | Scene / what's on screen | Line | Highlight | Visual locked to |
-|---|---|---|---|---|---|---|
-| 01 | 0.2 s | 5.9 s | **Hook.** Highway; Bro edges out of formation, freeze, BRO CAM, title "BRO THINKS HE'S THE MAIN CHARACTER" | POV: You joined a Sunday breakfast ride... but bro thinks he's qualifying for MotoGP. | MOTOGP | none (title lands at 0.9 s) |
-| 02 | 8.8 s | 1.5 s | **Reality check.** Race-championship daydream, record scratch, cut to "REALITY: BREAKFAST RIDE" at Aazad Hind Dhaba; Captain tilts his helmet | Relax, Valentino. | VALENTINO | word 2 ("Valentino") = helmet tilt |
-| 03 | 10.65 s | 3.1 s | Chai + paratha close-up, then back to the wide; Bro facepalms | We're going for parathas, not a podium finish. | PARATHAS | "parathas" = tea-glass clink |
-| 04 | 14.1 s | 1.1 s | **Personal space.** Side view: Bro tailgating the KTM rider | And this guy? | | none |
-| 05 | 15.6 s | 4.8 s | Top-down diagram: red "0.4 s ✗ NOPE" zone, BRO CAM freeze, **−1000 AURA** | Maintaining a safe distance of exactly... one bad decision. | ONE BAD DECISION | "one" = −1000 hit (after the "exactly..." pause) |
-| | 20.4–22 s | | **Captain's silent stare** (no VO, music cut) | *(silence)* | | |
-| 06 | 22.0 s | 4.2 s | Bro drops back to a long green 2 s gap; **+1000 AURA**, "SAFE GAP · 2 SECONDS" | Back off, brother. Personal space exists on highways too. | PERSONAL SPACE | word 3 ("brother") = Bro brakes; word 8 ("highways") = +1000 |
-| 07 | 26.9 s | 1.2 s | **Don't chase.** Bro alone on the highway, looking around | Lost your group? | | none |
-| 08 | 28.4 s | 3.1 s | Thought bubble: fake action-movie poster "FULL THROTTLE 11"; Captain pokes it and it pops | You're not in a Fast and Furious sequel, brother. | FAST AND FURIOUS | line end = poke + pop |
-| 09 | 32.3 s | 2.1 s | Route map to the planned regroup point (KM 42), then the whole crew waiting at the dhaba; title "DON'T CHASE. REGROUP SAFELY." | Stick to the plan. We'll regroup. | REGROUP | word 5 ("regroup") = cut to the dhaba; word 6 = title |
-| 10 | 36.0 s | 2.6 s | **Real aura.** Aerial staggered formation, chips +SPACING +STAGGERED +SWEEP RIDER | You know what actually gives you aura? | AURA | none |
-| 11 | 39.2 s | 5.1 s | Sunrise sweeper; chips PREDICTABLE / RESPECTS THE ROAD / CHECKS ON THE BOYS; title "REAL AURA FARMING." | Riding predictably, respecting the road, and looking out for your boys. | PREDICTABLY, BOYS | word 2 = chip 1; word 3 = chip 2; word 7 = chip 3 + Captain's mirror check; word 11 = title |
-| 12 | 45.8 s | 1.9 s | **Signature.** Captain + Ronin on a dark red-lit stage, slow push in | Anybody can twist a throttle. | | line end = helmet tilt |
-| 13 | 48.4 s | 2.6 s | (continues) then title "DISCIPLINE OVER EGO." | Not everyone knows how to ride. | RIDE | line end = title + deep hit |
-| 14 | 52.3 s | 1.4 s | **Outro.** "SEND THIS TO THAT ONE GUY / IN YOUR RIDING GROUP" over Bro in a BRO CAM frame | Send this to that one guy. | THAT ONE GUY | (on-screen text, no caption) |
-| 15 | 54.0 s | 2.0 s | then R4GE logo + @r4ge.crew | You know exactly who. | WHO | none |
+| Scene | Starts | Length | Pace / wpm | On screen | Line | Red | Green |
+|---|---|---|---|---|---|---|---|
+| e1_s1_hook | 0.27 s | 5.92 s | 1.1 / 162 | **1 Hook.** Side view: Bro tailgating; freeze, BRO CAM "GAP AHEAD 0.4 s / NEEDED 2 s+"; title GROUP RIDING 101 | First group ride? Here's how to ride together without becoming that one guy everyone complains about. | THAT, ONE, GUY |  |
+| e1_s2_crew | 6.57 s | 6.33 s | 1.1 / 161 | **2 Ride plan.** Briefing at Aazad Hind Dhaba: CAPTAIN / SWEEP RIDER tags, ride order; route map START, FUEL STOP, REGROUP POINT; 2×2 checklist | First, know your captain, your sweep rider, your route and your regroup points. That's your ride plan. | CAPTAIN,, SWEEP, RIDER,, REGROUP |  |
+| e1_s3_pace | 13.27 s | 7.05 s | 1.1 / 153 | **3 Pace.** Bro over the limit eases to the group pace; open highway (80) → village road (40) → low visibility. Speedo tagged ILLUSTRATIVE EXAMPLE; MATCH THE PACE TO list | Keep a steady, legal pace that everyone can comfortably follow. It's a breakfast ride, not a qualifying lap. | STEADY,, PACE | LEGAL |
+| e1_s4_stagger | 20.67 s | 7.89 s | 1.2 / 160 | **4 Staggered.** Top-down formation in one lane, leader right third; 1s+ OFFSET / 2s+ SAME TRACK with a roadside marker + stopwatch; NEVER SIDE BY SIDE | Clear, straight road? Ride staggered. Alternate positions. At least one second between offset riders, two between riders in the same track. | STAGGERED. | 1, SECOND, 2 |
+| e1_s5_single | 29.07 s | 7.62 s | 1.2 / 165 | **5 Single file.** Bend / narrow / rough / poor-visibility icons; riders drop back first, then move into line; 2 SECONDS MINIMUM → MORE SPACE | Bends, narrow roads or poor visibility? Switch to single file. Keep at least two seconds, and increase the gap when needed. | SINGLE, FILE. | 2, SECONDS, |
+| e1_s6_signals | 37.07 s | 7.85 s | 1.3 / 161 | **6 Hand signals.** Captain from behind (rear ¾), left arm; cards 1 SINGLE FILE, 2 STAGGERED, 3 SLOW DOWN, 4 STOP; note on agreeing signals | Learn these four signals. One finger up, single file. Two fingers, staggered. Palm down, slow down. Arm down, palm back, stop. | SINGLE, FILE., STAGGERED., SLOW, DOWN., STOP. |  |
+| e1_s7_regroup | 45.37 s | 6.58 s | 1.0 / 164 | **7 Don't chase.** Bro alone → ride-plan map, YOU · OWN PACE → crew waiting in the bay after the toll plaza; REGROUP SAFELY; +1000 AURA once | Lost the group? Don't chase. Ride at your own pace and meet everyone at the planned regroup point. | DON'T, CHASE. | REGROUP, POINT. |
+| e1_s8_outro | 52.37 s | 6.06 s | 0.9 / 168 | **8 Outro.** BRO CAM callback; SEND THIS TO THAT ONE GUY.; THE R4GE CODE logo, @r4ge.crew, tagline | That's group riding. Now send this to that one guy who disappears after the first toll plaza. | THAT, ONE, GUY |  |
 
-On-screen titles (not spoken, also editable):
-"BRO THINKS HE'S THE MAIN CHARACTER" · "EXPECTATION: WORLD CHAMPIONSHIP" / "REALITY: BREAKFAST RIDE" ·
-"FULL THROTTLE 11 / PARATHA PROTOCOL" · "DON'T CHASE. REGROUP SAFELY." · "REAL AURA FARMING." · "DISCIPLINE OVER EGO." ·
-CTA "SEND THIS TO THAT ONE GUY / IN YOUR RIDING GROUP."
+## Safety sources
 
-## What changing the script costs
-- **New lines need a new voice take.** Sarvam re-generates only the lines that change, then I re-align the words, re-time the scenes and re-render. About 1–2 hours of work, low cost.
-- **New jokes that need new visuals** (a new scene, prop or gag) take longer. Tell me the image you have in mind.
-- **Runtime:** you accepted 58 s. If your version is longer, say whether to trim pauses or go up to 60 s (the Reels/Shorts sweet spot).
-- **Safety lessons:** keep the facts intact (2 s same-track gap, don't chase, regroup at a planned stop, staggered formation), or tell me which ones you're changing.
+- MSF *Group Riding* guidance: staggered formation with at least 1 s to the offset rider and 2 s to the rider in the same track, single file in bends / poor visibility / narrow roads, leader in the third of the lane nearest the centre line; hand signals with the left arm.
+- Adapted for left-hand traffic (India): the leader rides the RIGHT third of the lane (towards the centre line).
+- All speeds on screen are tagged ILLUSTRATIVE EXAMPLE; the rule is "match the pace to the speed limit, road conditions and rider ability".
+
+## Word timings (absolute, seconds from the start of the video)
+
+Source of truth: `src/episodes/ep01/vo-timings.json` (per-line, relative) + `vo-placement.json` (line start frame). Also exported as `docs/WORD-TIMINGS-EP01.csv`.
+
+**e1_s1_hook**: FIRST@0.36 GROUP@0.73 RIDE?@1.03 HERE'S@1.53 HOW@1.80 TO@2.00 RIDE@2.18 TOGETHER@2.49 WITHOUT@3.25 BECOMING@3.63 THAT@4.08 ONE@4.32 GUY@4.58 EVERYONE@4.96 COMPLAINS@5.37 ABOUT.@5.84
+
+**e1_s2_crew**: FIRST,@6.64 KNOW@7.24 YOUR@7.51 CAPTAIN,@7.93 YOUR@8.24 SWEEP@8.24 RIDER,@8.65 YOUR@9.40 ROUTE@9.51 AND@10.17 YOUR@10.25 REGROUP@10.47 POINTS.@10.95 THAT'S@11.79 YOUR@12.06 RIDE@12.30 PLAN.@12.54
+
+**e1_s3_pace**: KEEP@13.30 A@13.55 STEADY,@13.75 LEGAL@14.57 PACE@15.14 THAT@15.78 EVERYONE@16.12 CAN@16.57 COMFORTABLY@16.89 FOLLOW.@17.35 IT'S@17.97 A@18.08 BREAKFAST@18.16 RIDE,@18.50 NOT@19.21 A@19.40 QUALIFYING@19.56 LAP.@20.05
+
+**e1_s4_stagger**: CLEAR,@20.71 STRAIGHT@20.96 ROAD?@21.41 RIDE@22.01 STAGGERED.@22.25 ALTERNATE@23.18 POSITIONS.@23.53 AT@24.41 LEAST@24.49 1@24.72 SECOND@24.91 BETWEEN@25.27 OFFSET@25.69 RIDERS,@26.07 2@26.80 BETWEEN@27.01 RIDERS@27.43 IN@27.79 THE@27.91 SAME@28.09 TRACK.@28.21
+
+**e1_s5_single**: BENDS,@29.08 NARROW@29.80 ROADS@30.05 OR@30.90 POOR@30.97 VISIBILITY?@31.28 SWITCH@32.03 TO@32.11 SINGLE@32.24 FILE.@32.60 KEEP@33.29 AT@33.48 LEAST@33.60 2@33.97 SECONDS,@34.05 AND@34.28 INCREASE@34.94 THE@35.35 GAP@35.65 WHEN@36.09 NEEDED.@36.28
+
+**e1_s6_signals**: LEARN@37.08 THESE@37.35 FOUR@37.69 SIGNALS.@37.99 ONE@38.67 FINGER@38.76 UP,@39.12 SINGLE@39.60 FILE.@39.82 TWO@40.45 FINGERS,@40.65 STAGGERED.@41.24 PALM@41.89 DOWN,@42.00 SLOW@42.57 DOWN.@42.70 ARM@43.23 DOWN,@43.42 PALM@43.93 BACK,@44.06 STOP.@44.60
+
+**e1_s7_regroup**: LOST@45.42 THE@45.63 GROUP?@45.81 DON'T@46.34 CHASE.@46.78 RIDE@47.54 AT@47.62 YOUR@47.63 OWN@47.85 PACE@48.03 AND@48.30 MEET@49.26 EVERYONE@49.75 AT@50.27 THE@50.52 PLANNED@50.70 REGROUP@51.12 POINT.@51.61
+
+**e1_s8_outro**: THAT'S@52.38 GROUP@52.78 RIDING.@53.08 NOW@54.09 SEND@54.35 THIS@54.65 TO@54.89 THAT@55.05 ONE@55.29 GUY@55.62 WHO@55.94 DISAPPEARS@56.18 AFTER@56.66 THE@57.12 FIRST@57.31 TOLL@57.71 PLAZA.@58.01
+

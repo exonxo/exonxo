@@ -1,11 +1,13 @@
-# The R4GE Code: Ep01 "Bro Thinks He's the Main Character"
+# The R4GE Code: Ep01 "How to Actually Ride in a Group" (v2)
 
-An animated Instagram Reel / YouTube Short for **R4GE** (Riders 4 All Ground Exploration, @r4ge.crew).
-It teaches motorcycle safety disguised as biker memes. The whole thing is built in code with
+An animated Instagram Reel / YouTube Short for **R4GE** (Riders 4 All Ground Exploration, @r4ge.crew):
+group-riding basics, about 80% practical education and 20% humour. The whole thing is built in code with
 [Remotion](https://www.remotion.dev) (React + TypeScript): every frame is drawn as SVG, and there is
 no stock footage, no samples and no copyrighted music.
 
-- 1080×1920, 30 fps, **58 s** (1740 frames), H.264 + AAC
+- 1080×1920, 30 fps, **60 s** (1800 frames), 8 scenes, H.264 + AAC
+- The previous cut ("Bro Thinks He's the Main Character", 58 s) is kept as compositions `Ep01V1` / `Ep01V1Cover`
+  (`src/episodes/ep01v1/`, script `docs/SCRIPT-EP01-v1.md`, subtitles `public/subtitles/ep01v1.*`)
 - Captain voice: Sarvam AI Bulbul v3, speaker `aditya` (en-IN)
 - Music and SFX: synthesised in this repo (`scripts/gen_audio.py`)
 
@@ -17,7 +19,12 @@ no stock footage, no samples and no copyrighted music.
 | Final video (no music, for trending audio) | `out/R4GE-Code-Ep01-no-music.mp4` |
 | Reel cover | `out/R4GE-Code-Ep01-cover.png` (`npm run cover`) |
 | Subtitles | `public/subtitles/ep01.srt` and `.vtt` |
-| Editable VO script | `src/episodes/ep01/vo-script.json` |
+| Editable VO script | `src/episodes/ep01/vo-script.json` (readable version + per-scene notes: `docs/SCRIPT-EP01.md`) |
+| Word timings | `src/episodes/ep01/vo-timings.json` (per line) + `docs/WORD-TIMINGS-EP01.csv` (absolute) |
+| Formation diagram kit | `src/components/formation/` (`FormationDiagram`, `TimingMarker`, `FormationMini`; previews `dev-formation-*`) |
+| Hand-signal kit | `src/components/signals/` (`RiderRear`, `GloveHand`, `HandSignalCard`; previews `dev-signals-*`) |
+| Road-condition kit | `src/components/roadkit/` (`Speedometer`, `SpeedLimitSign`, `WarnIcon`, village/fog roads, `TollPlazaBay`; previews `dev-roadkit-*`) |
+| Teaching overlays | `src/components/hud/Teach.tsx`, `RidePlanMap.tsx` |
 | SFX library | `public/audio/sfx/*.wav` + `manifest.json` (see `docs/AUDIO.md`) |
 | Character and bike assets | `src/components/characters/*`, `src/components/moto/*` (previews: `dev-characters-*`, `dev-vehicles-*`) |
 | Episode template | `src/episodes/_template/` (see `TEMPLATE.md`) |
@@ -42,6 +49,14 @@ node scripts/stills.mjs Ep01 hook:20 dhaba:297   # quick stills to out/frames/Ep
 
 Audio regeneration (Python 3, numpy, scipy, soundfile, faster-whisper) is documented in `docs/AUDIO.md`.
 VO takes are cached, so re-running `npm run audio:vo` only calls the API for changed lines.
+For livelier Sarvam reads, audition several takes per line and keep the most accurate one nearest the target rate
+(scored with a faster-whisper transcript check), then re-align:
+
+```bash
+python3 scripts/gen_vo.py ep01 --takes 2 --paces 1.1,1.2,1.3 --target-wpm 160   # add --only <id> to redo one line
+python3 scripts/align_vo.py ep01
+npm run subs
+```
 
 ## How it's organised
 

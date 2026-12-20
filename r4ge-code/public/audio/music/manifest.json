@@ -60,6 +60,54 @@
    }
   ]
  },
+ "groove_bed": {
+  "file": "audio/music/groove_bed.wav",
+  "durationSec": 60.467,
+  "energyPeakSec": 13.505,
+  "peakDb": -1.5,
+  "rmsDb": -14.77,
+  "description": "Original instrumental hip-hop / motorsport groove, 116 BPM, E minor: 2-beat drum pickup, 28-bar steady VO bed, resolve hit on a bar line",
+  "bpm": 116.0,
+  "beatSec": 0.517241,
+  "barSec": 2.068966,
+  "key": "E minor (Em C G D, 1 bar each)",
+  "firstHitSec": 0.0,
+  "downbeatSec": 1.0345,
+  "downbeatFrame": 31.03,
+  "resolveSec": 58.9655,
+  "resolveFrame": 1768.97,
+  "bars": 28,
+  "swingSec": 0.012,
+  "sections": [
+   {
+    "name": "percussion pickup (2 beats)",
+    "startSec": 0.0,
+    "endSec": 1.0345
+   },
+   {
+    "name": "groove (lighter guitar)",
+    "bar": 1,
+    "startSec": 1.0345
+   },
+   {
+    "name": "groove (full)",
+    "bar": 5,
+    "startSec": 9.3103
+   },
+   {
+    "name": "fill into resolve",
+    "bar": 28,
+    "startSec": 57.931
+   },
+   {
+    "name": "resolve hit (Em) + tail",
+    "bar": 29,
+    "startSec": 58.9655
+   }
+  ],
+  "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums -4 dB, guitar LP 3 kHz, pad LP 700 Hz, snare crack > 4.5 kHz, hats > 7 kHz",
+  "notes": "Steady groove under VO the whole way (no drops/builds); phrase-end mini fills every 8 bars. Bar lines = downbeatSec + k*barSec."
+ },
  "orchestral_fantasy": {
   "file": "audio/music/orchestral_fantasy.wav",
   "durationSec": 6.494,
