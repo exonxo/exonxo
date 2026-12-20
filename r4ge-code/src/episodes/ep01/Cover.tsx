@@ -22,8 +22,8 @@ export const Ep01Cover: React.FC = () => {
   return (
     <AbsoluteFill style={{background: COLORS.bg}}>
       <SvgDefs />
-      <AbsoluteFill style={{filter: 'saturate(0.55) contrast(1.1) brightness(0.8)'}}>
-        <HighwaySide frame={20} scroll={1400}>
+      <AbsoluteFill style={{filter: 'contrast(1.06) saturate(1.04)'}}>{/* v2: same light grade as the episode (no vintage desaturation) */}
+        <HighwaySide frame={20} scroll={1400} dhabaSign={false}>
           <Place x={x} y={g} s={s}>
             <MotoRider variant="sport" look={BRO} frame={20} speed={60} motionBlur headTilt={10} />
           </Place>
@@ -61,7 +61,7 @@ export const Ep01Cover: React.FC = () => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 1545, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22}}>
         <span style={{fontFamily: FONTS.mono, fontWeight: 700, fontSize: 30, color: COLORS.white, letterSpacing: '0.12em'}}>EP 01 ·</span>
         <span style={{fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: 34, color: COLORS.white}}>THE</span>
-        <Img src={staticFile('brand/r4ge-logo-red.png')} style={{height: 64}} />
+        <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{height: 64}} />
         <span style={{fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: 34, color: COLORS.white}}>CODE</span>
       </div>
       <Grain frame={3} opacity={0.05} />
