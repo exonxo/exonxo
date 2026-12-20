@@ -2,23 +2,25 @@
 
 Voice: Sarvam bulbul:v3 "Aditya", en-IN, temperature 0.7, one take per scene. Sarvam exposes only `pace` and
 `temperature` (no emotion/emphasis controls), so delivery energy comes from picking the best of several takes per
-line (`gen_vo.py --takes`), never from time-stretching. 60.0 s total, 55.5 s of speech. The v1 script is in
+line (`gen_vo.py --takes`), never from time-stretching. 60.0 s total, 58.0 s of speech (long pauses shortened to 0.25 s with `scripts/tighten_vo.py`; words are never time-stretched). The v1 script is in
 `SCRIPT-EP01-v1.md` (composition `Ep01V1`).
 
 **How to edit:** change `text` in `src/episodes/ep01/vo-script.json` (or the Line column here and tell me), then
-`python3 scripts/gen_vo.py ep01 --takes 2 --paces 1.1,1.2,1.3 --target-wpm 160` and `python3 scripts/align_vo.py ep01`.
+`python3 scripts/gen_vo.py ep01 --takes 2 --paces 1.1,1.2,1.3 --target-wpm 160`, `python3 scripts/align_vo.py ep01`,
+`python3 scripts/tighten_vo.py ep01 --max-pause 0.25` and align again. The timeline fits every scene to its take and fails
+loudly if the episode would run past 60 s.
 Scene lengths and every visual hit are derived from the word timings, so most edits re-time themselves.
 
 | Scene | Starts | Length | Pace / wpm | On screen | Line | Red | Green |
 |---|---|---|---|---|---|---|---|
-| e1_s1_hook | 0.27 s | 5.92 s | 1.1 / 162 | **1 Hook.** Side view: Bro tailgating; freeze, BRO CAM "GAP AHEAD 0.4 s / NEEDED 2 s+"; title GROUP RIDING 101 | First group ride? Here's how to ride together without becoming that one guy everyone complains about. | THAT, ONE, GUY |  |
-| e1_s2_crew | 6.57 s | 6.33 s | 1.1 / 161 | **2 Ride plan.** Briefing at Aazad Hind Dhaba: CAPTAIN / SWEEP RIDER tags, ride order; route map START, FUEL STOP, REGROUP POINT; 2×2 checklist | First, know your captain, your sweep rider, your route and your regroup points. That's your ride plan. | CAPTAIN,, SWEEP, RIDER,, REGROUP |  |
-| e1_s3_pace | 13.27 s | 7.05 s | 1.1 / 153 | **3 Pace.** Bro over the limit eases to the group pace; open highway (80) → village road (40) → low visibility. Speedo tagged ILLUSTRATIVE EXAMPLE; MATCH THE PACE TO list | Keep a steady, legal pace that everyone can comfortably follow. It's a breakfast ride, not a qualifying lap. | STEADY,, PACE | LEGAL |
-| e1_s4_stagger | 20.67 s | 7.89 s | 1.2 / 160 | **4 Staggered.** Top-down formation in one lane, leader right third; 1s+ OFFSET / 2s+ SAME TRACK with a roadside marker + stopwatch; NEVER SIDE BY SIDE | Clear, straight road? Ride staggered. Alternate positions. At least one second between offset riders, two between riders in the same track. | STAGGERED. | 1, SECOND, 2 |
-| e1_s5_single | 29.07 s | 7.62 s | 1.2 / 165 | **5 Single file.** Bend / narrow / rough / poor-visibility icons; riders drop back first, then move into line; 2 SECONDS MINIMUM → MORE SPACE | Bends, narrow roads or poor visibility? Switch to single file. Keep at least two seconds, and increase the gap when needed. | SINGLE, FILE. | 2, SECONDS, |
-| e1_s6_signals | 37.07 s | 7.94 s | 1.2 / 159 | **6 Hand signals.** Captain from behind (rear ¾), left arm; cards 1 SINGLE FILE, 2 STAGGERED, 3 SLOW DOWN, 4 STOP (crew fist-up L); note "Our crew's signals. Agree on yours…" | Learn these four signals. One finger up, single file. Two fingers, staggered. Palm down, slow down. Closed fist, arm up, stop. | SINGLE, FILE., STAGGERED., SLOW, DOWN., STOP. |  |
-| e1_s7_regroup | 45.37 s | 6.58 s | 1.0 / 164 | **7 Don't chase.** Bro alone → ride-plan map, YOU · OWN PACE → crew waiting in the bay after the toll plaza; REGROUP SAFELY; +1000 AURA once | Lost the group? Don't chase. Ride at your own pace and meet everyone at the planned regroup point. | DON'T, CHASE. | REGROUP, POINT. |
-| e1_s8_outro | 52.37 s | 6.06 s | 0.9 / 168 | **8 Outro.** BRO CAM callback; SEND THIS TO THAT ONE GUY.; THE R4GE CODE logo, @r4ge.crew, tagline | That's group riding. Now send this to that one guy who disappears after the first toll plaza. | THAT, ONE, GUY |  |
+| e1_s1_hook | 0.13 s | 5.92 s | 1.1 / 162 | **1 Hook.** Side view: Bro tailgating; freeze, BRO CAM "GAP AHEAD 0.4 s / NEEDED 2 s+"; title GROUP RIDING 101 | First group ride? Here's how to ride together without becoming that one guy everyone complains about. | THAT, ONE, GUY |  |
+| e1_s2_crew | 6.23 s | 6.20 s | 1.1 / 161 | **2 Ride plan.** Briefing at Aazad Hind Dhaba: CAPTAIN / SWEEP RIDER tags, ride order; route map START, FUEL STOP, REGROUP POINT; 2×2 checklist | First, know your captain, your sweep rider, your route and your regroup points. That's your ride plan. | CAPTAIN,, SWEEP, RIDER,, REGROUP |  |
+| e1_s3_pace | 12.63 s | 7.05 s | 1.1 / 153 | **3 Pace.** Bro over the limit eases to the group pace; open highway (80) → village road (40) → low visibility. Speedo tagged ILLUSTRATIVE EXAMPLE; MATCH THE PACE TO list | Keep a steady, legal pace that everyone can comfortably follow. It's a breakfast ride, not a qualifying lap. | STEADY,, PACE | LEGAL |
+| e1_s4_stagger | 19.87 s | 7.84 s | 1.2 / 160 | **4 Staggered.** Top-down formation in one lane, leader right third; 1s+ OFFSET / 2s+ SAME TRACK with a roadside marker + stopwatch; NEVER SIDE BY SIDE | Clear, straight road? Ride staggered. Alternate positions. At least one second between offset riders, two between riders in the same track. | STAGGERED. | 1, SECOND, 2 |
+| e1_s5_single | 27.93 s | 7.41 s | 1.2 / 165 | **5 Single file.** Bend / narrow / rough / poor-visibility icons; riders drop back first, then move into line; 2 SECONDS MINIMUM → MORE SPACE | Bends, narrow roads or poor visibility? Switch to single file. Keep at least two seconds, and increase the gap when needed. | SINGLE, FILE. | 2, SECONDS, |
+| e1_s6_signals | 35.53 s | 7.86 s | 1.2 / 159 | **6 Hand signals.** Captain from behind (rear ¾), left arm; cards 1 SINGLE FILE, 2 STAGGERED, 3 SLOW DOWN, 4 STOP (crew fist-up L); note "Our crew's signals. Agree on yours…" | Learn these four signals. One finger up, single file. Two fingers, staggered. Palm down, slow down. Closed fist, arm up, stop. | SINGLE, FILE., STAGGERED., SLOW, DOWN., STOP. |  |
+| e1_s7_regroup | 43.57 s | 6.23 s | 1.0 / 164 | **7 Don't chase.** Bro alone → ride-plan map, YOU · OWN PACE → crew waiting in the bay after the toll plaza; REGROUP SAFELY; +1000 AURA once | Lost the group? Don't chase. Ride at your own pace and meet everyone at the planned regroup point. | DON'T, CHASE. | REGROUP, POINT. |
+| e1_s8_outro | 49.97 s | 9.45 s | 1.05 / 168 | **8 Outro.** BRO CAM callback; SEND THIS TO THAT ONE GUY.; the crew in staggered formation ("a crew that rides like this"); logo, JOIN US., LINK IN BIO pill, @r4ge.crew, tagline | That's group riding. Send this to that one guy who disappears after the first toll plaza. Want a crew that rides like this? Join us. Link in bio. | CREW |  |
 
 ## Safety sources
 
@@ -31,19 +33,19 @@ Scene lengths and every visual hit are derived from the word timings, so most ed
 
 Source of truth: `src/episodes/ep01/vo-timings.json` (per-line, relative) + `vo-placement.json` (line start frame). Also exported as `docs/WORD-TIMINGS-EP01.csv`.
 
-**e1_s1_hook**: FIRST@0.36 GROUP@0.73 RIDE?@1.03 HERE'S@1.53 HOW@1.80 TO@2.00 RIDE@2.18 TOGETHER@2.49 WITHOUT@3.25 BECOMING@3.63 THAT@4.08 ONE@4.32 GUY@4.58 EVERYONE@4.96 COMPLAINS@5.37 ABOUT.@5.84
+**e1_s1_hook**: FIRST@0.22 GROUP@0.60 RIDE?@0.90 HERE'S@1.39 HOW@1.66 TO@1.87 RIDE@2.04 TOGETHER@2.36 WITHOUT@3.11 BECOMING@3.50 THAT@3.95 ONE@4.19 GUY@4.45 EVERYONE@4.82 COMPLAINS@5.24 ABOUT.@5.71
 
-**e1_s2_crew**: FIRST,@6.64 KNOW@7.24 YOUR@7.51 CAPTAIN,@7.93 YOUR@8.24 SWEEP@8.24 RIDER,@8.65 YOUR@9.40 ROUTE@9.51 AND@10.17 YOUR@10.25 REGROUP@10.47 POINTS.@10.95 THAT'S@11.79 YOUR@12.06 RIDE@12.30 PLAN.@12.54
+**e1_s2_crew**: FIRST,@6.30 KNOW@6.90 YOUR@7.16 CAPTAIN,@7.59 YOUR@7.90 SWEEP@7.94 RIDER,@8.35 YOUR@9.06 ROUTE@9.22 AND@9.83 YOUR@10.06 REGROUP@10.30 POINTS.@10.71 THAT'S@11.32 YOUR@11.59 RIDE@11.83 PLAN.@12.07
 
-**e1_s3_pace**: KEEP@13.30 A@13.55 STEADY,@13.75 LEGAL@14.57 PACE@15.14 THAT@15.78 EVERYONE@16.12 CAN@16.57 COMFORTABLY@16.89 FOLLOW.@17.35 IT'S@17.97 A@18.08 BREAKFAST@18.16 RIDE,@18.50 NOT@19.21 A@19.40 QUALIFYING@19.56 LAP.@20.05
+**e1_s3_pace**: KEEP@12.66 A@12.91 STEADY,@13.12 LEGAL@13.93 PACE@14.51 THAT@15.14 EVERYONE@15.48 CAN@15.93 COMFORTABLY@16.26 FOLLOW.@16.72 IT'S@17.33 A@17.44 BREAKFAST@17.52 RIDE,@17.87 NOT@18.57 A@18.76 QUALIFYING@18.93 LAP.@19.41
 
-**e1_s4_stagger**: CLEAR,@20.71 STRAIGHT@20.96 ROAD?@21.41 RIDE@22.01 STAGGERED.@22.25 ALTERNATE@23.18 POSITIONS.@23.53 AT@24.41 LEAST@24.49 1@24.72 SECOND@24.91 BETWEEN@25.27 OFFSET@25.69 RIDERS,@26.07 2@26.80 BETWEEN@27.01 RIDERS@27.43 IN@27.79 THE@27.91 SAME@28.09 TRACK.@28.21
+**e1_s4_stagger**: CLEAR,@19.91 STRAIGHT@20.17 ROAD?@20.62 RIDE@21.21 STAGGERED.@21.47 ALTERNATE@22.38 POSITIONS.@22.73 AT@23.61 LEAST@23.69 1@23.92 SECOND@24.11 BETWEEN@24.47 OFFSET@24.89 RIDERS,@25.27 2@25.95 BETWEEN@26.14 RIDERS@26.56 IN@26.92 THE@27.05 SAME@27.23 TRACK.@27.36
 
-**e1_s5_single**: BENDS,@29.08 NARROW@29.80 ROADS@30.05 OR@30.90 POOR@30.97 VISIBILITY?@31.28 SWITCH@32.03 TO@32.11 SINGLE@32.24 FILE.@32.60 KEEP@33.29 AT@33.48 LEAST@33.60 2@33.97 SECONDS,@34.05 AND@34.28 INCREASE@34.94 THE@35.35 GAP@35.65 WHEN@36.09 NEEDED.@36.28
+**e1_s5_single**: BENDS,@27.94 NARROW@28.66 ROADS@28.95 OR@29.65 POOR@29.78 VISIBILITY?@30.03 SWITCH@30.78 TO@30.86 SINGLE@30.99 FILE.@31.35 KEEP@32.04 AT@32.24 LEAST@32.36 2@32.72 SECONDS,@32.80 AND@33.05 INCREASE@33.59 THE@34.02 GAP@34.32 WHEN@34.74 NEEDED.@34.93
 
-**e1_s6_signals**: LEARN@37.09 THESE@37.30 FOUR@37.60 SIGNALS.@37.84 ONE@38.47 FINGER@38.57 UP,@38.93 SINGLE@39.45 FILE.@39.62 TWO@40.32 FINGERS,@40.52 STAGGERED.@41.17 PALM@41.94 DOWN,@42.08 SLOW@42.60 DOWN.@42.75 CLOSED@43.29 FIST,@43.47 ARM@44.11 UP,@44.23 STOP.@44.68
+**e1_s6_signals**: LEARN@35.55 THESE@35.76 FOUR@36.06 SIGNALS.@36.30 ONE@36.93 FINGER@37.04 UP,@37.40 SINGLE@37.86 FILE.@38.00 TWO@38.73 FINGERS,@38.93 STAGGERED.@39.58 PALM@40.32 DOWN,@40.47 SLOW@40.98 DOWN.@41.14 CLOSED@41.67 FIST,@41.84 ARM@42.49 UP,@42.62 STOP.@43.06
 
-**e1_s7_regroup**: LOST@45.42 THE@45.63 GROUP?@45.81 DON'T@46.34 CHASE.@46.78 RIDE@47.54 AT@47.62 YOUR@47.63 OWN@47.85 PACE@48.03 AND@48.30 MEET@49.26 EVERYONE@49.75 AT@50.27 THE@50.52 PLANNED@50.70 REGROUP@51.12 POINT.@51.61
+**e1_s7_regroup**: LOST@43.62 THE@43.83 GROUP?@44.01 DON'T@44.51 CHASE.@44.93 RIDE@45.55 AT@45.63 YOUR@45.68 OWN@45.92 PACE@46.10 AND@46.42 MEET@47.11 EVERYONE@47.60 AT@48.10 THE@48.36 PLANNED@48.54 REGROUP@48.96 POINT.@49.46
 
-**e1_s8_outro**: THAT'S@52.38 GROUP@52.78 RIDING.@53.08 NOW@54.09 SEND@54.35 THIS@54.65 TO@54.89 THAT@55.05 ONE@55.29 GUY@55.62 WHO@55.94 DISAPPEARS@56.18 AFTER@56.66 THE@57.12 FIRST@57.31 TOLL@57.71 PLAZA.@58.01
+**e1_s8_outro**: THAT'S@49.98 GROUP@50.42 RIDING.@50.72 SEND@51.33 THIS@51.43 TO@51.69 THAT@51.83 ONE@52.07 GUY@52.41 WHO@52.71 DISAPPEARS@52.96 AFTER@53.47 THE@54.13 FIRST@54.32 TOLL@54.62 PLAZA.@54.93 WANT@55.57 A@55.83 CREW@55.95 THAT@56.19 RIDES@56.43 LIKE@56.73 THIS?@56.98 JOIN@57.53 US.@57.74 LINK@58.47 IN@58.65 BIO.@58.99
 

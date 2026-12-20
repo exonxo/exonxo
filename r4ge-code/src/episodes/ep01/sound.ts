@@ -62,12 +62,15 @@ export const SFX_CUES: SfxCue[] = [
   sfx('achievement_unlocked', A('regroup', S7.aura), 0.4), // the ONE achievement sound
   // ── S8 outro ─────────────────────────────────────────────
   sfx('camera_shutter', A('outro', S8.broCam + 1), 0.5),
+  sfx('whoosh_short', A('outro', S8.crew - 3), 0.28),
   sfx('r4ge_sting', A('outro', S8.logo), 0.55),
+  sfx('ui_tick', A('outro', S8.link), 0.4), // "LINK IN BIO" pill
 ];
 
-/** groove_bed: 116 BPM, resolve hit on bar 29 at 58.9655 s. Starting the file 31 f in (its first
- *  downbeat) puts that resolve exactly on the outro logo hit (frame 1738 = 57.93 s). */
-const GROOVE_OFFSET = 31;
+/** groove_bed: 116 BPM, resolve hit on bar 29 at 58.9655 s (frame 1769 of the file), file 60.47 s long.
+ *  The offset puts that resolve on "LINK in bio" (the last ask), which also lets the file run to the
+ *  last frame. (Resolving on the logo instead would end the bed ~1 s early.) */
+const GROOVE_OFFSET = Math.round(58.9655 * 30) - (SCENES.outro.from + S8.link);
 export const MUSIC: MusicCue[] = [
   {from: 0, to: EP01_DURATION, src: 'audio/music/groove_bed.wav', volume: 0.4, duck: 0.45, offset: GROOVE_OFFSET, fadeIn: 1, fadeOut: 8},
 ];

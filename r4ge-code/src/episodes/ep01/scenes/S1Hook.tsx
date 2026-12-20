@@ -8,7 +8,7 @@ import {TeachTitle} from '../../../components/hud/Teach';
 import {CinematicTransition} from '../../../components/hud/CinematicTransition';
 import {COLORS, FONTS} from '../../../brand/tokens';
 import {EASE, noise1, ramp} from '../../../lib/anim';
-import {local, voWordOf} from '../timeline';
+import {local, voWordOf, SCENES} from '../timeline';
 import {HeadlineScrim, Place, toPx} from './common';
 
 const L = (g: number) => local('hook', g);
@@ -18,7 +18,7 @@ export const S1 = {
   title: 10, // "GROUP RIDING 101" on "First group ride?" (inside the first second)
   titleOut: L(voWordOf(ID, 'WITHOUT')) - 4,
   freeze: L(voWordOf(ID, 'THAT')) - 3, // freeze + BRO CAM on "that one guy"
-  whip: 182, // whip into the briefing
+  whip: SCENES.hook.dur - 10, // whip into the briefing
 } as const;
 
 const S = 2.25; // px per cm (wider shot than the HighwaySide default so the gap reads)

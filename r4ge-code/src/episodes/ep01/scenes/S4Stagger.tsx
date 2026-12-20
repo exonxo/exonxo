@@ -21,7 +21,8 @@ export const S4 = {
   /** the km stone reaches the leader here; rider 2 crosses +30 f (1.0 s), rider 3 +60 f (2.0 s) */
   crossAt: L(voWordOf(ID, '2')) - 60,
   twoSec: L(voWordOf(ID, '2')),
-  note: L(voWordOf(ID, 'SAME')) - 6,
+  /** the safety note needs ~1.5 s to read before the cut: it follows the second crossing */
+  note: L(voWordOf(ID, '2')) + 4,
 } as const;
 
 /**

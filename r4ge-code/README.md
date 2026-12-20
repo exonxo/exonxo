@@ -5,7 +5,7 @@ group-riding basics, about 80% practical education and 20% humour. The whole thi
 [Remotion](https://www.remotion.dev) (React + TypeScript): every frame is drawn as SVG, and there is
 no stock footage, no samples and no copyrighted music.
 
-- 1080×1920, 30 fps, **60 s** (1800 frames), 8 scenes, H.264 + AAC
+- 1080×1920, 30 fps, **60 s** (1800 frames), 8 scenes, H.264 + AAC; ends on a "Join us, link in bio" end card
 - The previous cut ("Bro Thinks He's the Main Character", 58 s) is kept as compositions `Ep01V1` / `Ep01V1Cover`
   (`src/episodes/ep01v1/`, script `docs/SCRIPT-EP01-v1.md`, subtitles `public/subtitles/ep01v1.*`)
 - Captain voice: Sarvam AI Bulbul v3, speaker `aditya` (en-IN)
@@ -55,8 +55,13 @@ For livelier Sarvam reads, audition several takes per line and keep the most acc
 ```bash
 python3 scripts/gen_vo.py ep01 --takes 2 --paces 1.1,1.2,1.3 --target-wpm 160   # add --only <id> to redo one line
 python3 scripts/align_vo.py ep01
+python3 scripts/tighten_vo.py ep01 --max-pause 0.25   # shorten long pauses only (no time-stretch), then:
+python3 scripts/align_vo.py ep01
 npm run subs
 ```
+
+Scene lengths are derived from the takes (`src/episodes/ep01/timeline.ts`): each scene is lead-in + take + a short
+tail, the outro gets the rest of 60 s, and the build fails if the episode would run past 60 s.
 
 ## How it's organised
 

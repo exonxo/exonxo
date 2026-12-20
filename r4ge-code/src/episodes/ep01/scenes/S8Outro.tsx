@@ -7,7 +7,8 @@ import {RiderFront} from '../../../components/characters/RiderFront';
 import {BRO, CAPTAIN} from '../../../components/characters/looks';
 import {COLORS} from '../../../brand/tokens';
 import {ramp} from '../../../lib/anim';
-import {local, voWordOf} from '../timeline';
+import {SCENES, local, voWordOf} from '../timeline';
+import {FormationDiagram} from '../../../components/formation';
 import {FrameSvg, Place, toPx} from './common';
 import {Bay, BAY} from './Bay';
 
@@ -16,10 +17,31 @@ const ID = 'e1_s8_outro';
 /** Beats (local frames) — shared with the sound map. */
 export const S8 = {
   broCam: 2, // BRO CAM callback (shutter)
-  cta: L(voWordOf(ID, 'NOW')) - 4, // "Now send this to that one guy…"
-  ctaOut: L(voWordOf(ID, 'TOLL')) - 14,
-  logo: L(voWordOf(ID, 'PLAZA')) - 2, // logo + R4GE sting
+  cta: L(voWordOf(ID, 'SEND')) - 4, // "Send this to that one guy…"
+  ctaOut: L(voWordOf(ID, 'WANT')) - 12,
+  crew: L(voWordOf(ID, 'WANT')) - 4, // "Want a crew that rides like this?" over the formation
+  logo: L(voWordOf(ID, 'JOIN')) - 2, // logo + R4GE sting + "JOIN US."
+  join: L(voWordOf(ID, 'JOIN')),
+  link: L(voWordOf(ID, 'LINK')), // "LINK IN BIO" pill + music resolve
 } as const;
+
+/** "A crew that rides like this": the staggered formation from scene 4, rolling. */
+const CrewFormation: React.FC<{f: number}> = ({f}) => (
+  <AbsoluteFill style={{background: COLORS.bg}}>
+    <FormationDiagram
+      frame={f + 200}
+      secondPx={220}
+      leaderY={560}
+      bikeScale={0.95}
+      camera={{s: 1.15, fx: 360, fy: 560, x: 70}}
+      numbers={0}
+      offsetDim={1}
+      offsetLabel="1s+"
+      sameTrackDim={1}
+      sameTrackLabel="2s+"
+    />
+  </AbsoluteFill>
+);
 
 const BRO_X = 330;
 const S = BAY.pxPerCm;
@@ -68,28 +90,35 @@ export const S8Outro: React.FC = () => {
   if (f < S8.cta) {
     return (
       <AbsoluteFill style={{background: COLORS.bg}}>
-        <BroCam frame={f - S8.broCam} target={broHead()} zoomTo={1.35} targetSize={160} focus={{x: 540, y: 1000}} readouts={['GAP: 2 s ✓', 'REGROUPED: ✓']} timecodeStart={1566}>
+        <BroCam frame={f - S8.broCam} target={broHead()} zoomTo={1.35} targetSize={160} focus={{x: 540, y: 1000}} readouts={['GAP: 2 s ✓', 'REGROUPED: ✓']} timecodeStart={SCENES.outro.from}>
           <Callback f={f} />
         </BroCam>
       </AbsoluteFill>
     );
   }
   const o = f - S8.cta;
+  const crewK = ramp(f, S8.crew - 2, S8.crew + 4) * (1 - ramp(f, S8.logo - 6, S8.logo));
   return (
     <AbsoluteFill style={{background: COLORS.bg, opacity: ramp(o, 0, 4)}}>
       <R4GEOutro
         frame={o}
-        duration={234}
+        duration={SCENES.outro.dur - S8.cta}
         logo="white"
         ctaBackdrop={<Backdrop f={f} />}
         cta={[{text: 'SEND THIS TO'}, {text: 'THAT ONE GUY.', red: true}, {text: 'who disappears after the first toll plaza.', small: true}]}
         ctaY={760}
         ctaOutAt={S8.ctaOut - S8.cta}
         logoHit={S8.logo - S8.cta}
-        handleAt={S8.logo - S8.cta + 12}
+        handleAt={S8.link - S8.cta + 4}
         seriesKicker
         tagline="We grow together, RAGE together."
+        join={{title: 'JOIN US.', sub: 'LINK IN BIO', at: S8.join - S8.cta, subAt: S8.link - S8.cta}}
       />
+      {crewK > 0.001 && (
+        <AbsoluteFill style={{opacity: crewK}}>
+          <CrewFormation f={f} />
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };

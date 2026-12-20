@@ -64,7 +64,10 @@ export const R4GEOutro: React.FC<{
   /** "THE [R4GE] CODE" kicker above the logo */
   seriesKicker?: boolean;
   tagline?: string;
-}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop, cta = V1_CTA, ctaY = 800, ctaOutAt, logoHit, handleAt, seriesKicker, tagline}) => {
+  /** join CTA under the logo (v2): big title (red) at `at`, then a red "link in bio" pill at `subAt`.
+   *  With it, the logo block moves up so title, pill, handle and tagline all sit above y ≈1300. */
+  join?: {title: string; sub: string; at: number; subAt: number};
+}> = ({frame, duration, logo = 'white', handle = R4GE_HANDLE, ctaBackdrop, cta = V1_CTA, ctaY = 800, ctaOutAt, logoHit, handleAt, seriesKicker, tagline, join}) => {
   const k = Math.max(0.6, duration / 180);
   const T = (f: number) => Math.round(f * k);
   const f = frame;
@@ -85,7 +88,11 @@ export const R4GEOutro: React.FC<{
   const tagK = ramp(f, hAt, hAt + 12, EASE.out);
   const logoW = 680;
   const logoH = (logoW * 1000) / 3654;
-  const logoCy = 820;
+  const logoCy = join ? 730 : 820;
+  const joinTop = logoCy + logoH / 2 + 58;
+  const joinSize = 104;
+  const pillTop = joinTop + joinSize * 1.05 + 22;
+  const handleTop = join ? pillTop + 66 + 46 : logoCy + logoH / 2 + 80;
   const ctaH = cta.reduce((h, l) => h + (l.small ? small * 1.08 + 34 : big * 1.08), 0);
   const kickerH = 46;
   const wordmarkW = (kickerH * 0.62 * 3654) / 699;
@@ -133,8 +140,20 @@ export const R4GEOutro: React.FC<{
           </div>
         </>
       )}
+      {join && f >= join.at && (
+        <Row top={joinTop} style={{opacity: ramp(f, join.at, join.at + 8, EASE.out), transform: `translateY(${((1 - ramp(f, join.at, join.at + 10, EASE.out)) * 20).toFixed(1)}px)`}}>
+          <div style={{fontFamily: FONTS.headline, fontStretch: FONTS.headlineStretch, fontWeight: 900, fontSize: joinSize, lineHeight: 1.05, letterSpacing: '-0.01em', color: COLORS.red, whiteSpace: 'nowrap', textShadow: '0 4px 24px rgba(0,0,0,0.6)'}}>{join.title}</div>
+        </Row>
+      )}
+      {join && f >= join.subAt && (
+        <Row top={pillTop} style={{opacity: ramp(f, join.subAt, join.subAt + 6, EASE.out), transform: `scale(${(0.94 + 0.06 * ramp(f, join.subAt, join.subAt + 8, EASE.out)).toFixed(3)})`}}>
+          <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, height: 66, padding: '0 34px', borderRadius: 999, background: COLORS.red, fontFamily: FONTS.body, fontWeight: 800, fontSize: 36, letterSpacing: '0.16em', color: COLORS.white, whiteSpace: 'nowrap'}}>
+            <span style={{marginRight: '-0.16em'}}>{join.sub}</span>
+          </div>
+        </Row>
+      )}
       {tagK > 0 && (
-        <Row top={logoCy + logoH / 2 + 80} style={{opacity: tagK, transform: `translateY(${((1 - tagK) * 12).toFixed(1)}px)`, whiteSpace: 'nowrap'}}>
+        <Row top={handleTop} style={{opacity: tagK, transform: `translateY(${((1 - tagK) * 12).toFixed(1)}px)`, whiteSpace: 'nowrap'}}>
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, padding: '14px 30px', borderRadius: 999, border: '2px solid rgba(245,245,245,0.22)', fontFamily: FONTS.body, fontWeight: 600, fontSize: 40, letterSpacing: '0.02em', color: COLORS.white}}>
             <InstaGlyph size={40} />
             <span>@{handle}</span>

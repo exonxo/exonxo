@@ -242,7 +242,7 @@ def pick_take(lid, line, text, voice, args, raw_wav, raw_meta) -> None:
             cands.append((acc, wpm, pace, k, wav, heard))
             print(f"   take p{pace} #{k}: {wpm:5.0f} wpm  acc {acc:.3f}  | {heard}", flush=True)
     best_acc = max(c[0] for c in cands)
-    ok = [c for c in cands if c[0] >= best_acc - 0.02]  # accurate enough
+    ok = [c for c in cands if c[0] >= best_acc - 0.005]  # only the most accurate takes (a 0.02 slack let "told plaza" through)
     acc, wpm, pace, k, wav, heard = min(ok, key=lambda c: abs(c[1] - args.target_wpm))
     raw_wav.write_bytes(wav)
     raw_meta.write_text(json.dumps({"text": text, "speaker": voice["speaker"], "model": voice["model"], "pace": pace,
