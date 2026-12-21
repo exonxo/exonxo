@@ -3,7 +3,7 @@ import {INK, LD, LW, RIM} from '../moto/ink';
 import {Cam, P3, V, f2, hull, poly, ringZ, smoothClosed, wheelRing} from './cam';
 
 /**
- * The Captain's TVS-Ronin-225-style roadster (FULL BLACK, high front fender) seen from behind
+ * The Captain's TVS-Ronin-225-style roadster (FULL BLACK, low stock front fender) seen from behind
  * through a `Cam` (see cam.ts for world axes: cm, origin = rear-tyre contact patch, z forward).
  * Split into layers so the rider can be interleaved:
  *   RoninFar   – everything ahead of / below the rider (front wheel, fork, bar, mirrors, tank, engine, wheel)
@@ -29,11 +29,11 @@ const TAIL_ON = '#FF2A1F';
 const st = {stroke: INK, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 
 /** projected convex volume */
-const Vol: React.FC<{c: Cam; pts: P3[]; fill: string; w?: number; o?: number}> = ({c, pts, fill, w = LW, o}) => (
+export const Vol: React.FC<{c: Cam; pts: P3[]; fill: string; w?: number; o?: number}> = ({c, pts, fill, w = LW, o}) => (
   <path d={poly(hull(pts.map(c.p)))} fill={fill} {...st} strokeWidth={w} opacity={o} />
 );
 /** projected planar face */
-const Face: React.FC<{c: Cam; pts: P3[]; fill: string; w?: number; smooth?: boolean; o?: number}> = ({c, pts, fill, w = LD, smooth, o}) => {
+export const Face: React.FC<{c: Cam; pts: P3[]; fill: string; w?: number; smooth?: boolean; o?: number}> = ({c, pts, fill, w = LD, smooth, o}) => {
   const q = pts.map(c.p);
   return <path d={smooth ? smoothClosed(q) : poly(q)} fill={fill} {...st} strokeWidth={w} opacity={o} />;
 };
@@ -48,7 +48,7 @@ export const Tube3: React.FC<{c: Cam; a: P3; b: P3; w: number; fill: string; lin
     </g>
   );
 };
-const Ln: React.FC<{c: Cam; pts: P3[]; col?: string; w?: number; o?: number}> = ({c, pts, col = INK, w = LD, o}) => (
+export const Ln: React.FC<{c: Cam; pts: P3[]; col?: string; w?: number; o?: number}> = ({c, pts, col = INK, w = LD, o}) => (
   <path d={`M${pts.map((p) => f2(c.p(p))).join(' L')}`} fill="none" stroke={col} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={o} />
 );
 
@@ -100,7 +100,7 @@ export const RoninFar: React.FC<RoninRearProps & {part: 'front' | 'mid' | 'rear'
     };
     const fender: P3[] = [];
     for (let a = -150; a <= -40; a += 10) {
-      const r = FR + 12;
+      const r = FR + 3.6; // low stock fender (matches the side-view default livery)
       for (const x of [-6.5, 6.5]) fender.push([x, fa[1] + r * Math.sin((a * Math.PI) / 180), fa[2] + r * Math.cos((a * Math.PI) / 180)]);
     }
     const bar: P3[] = [B([-38, -106.2, 91]), B([-24, -106.8, 90]), B([-8, -105.6, 87.6]), B([8, -105.6, 87.6]), B([24, -106.8, 90]), B([38, -106.2, 91])];

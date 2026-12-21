@@ -6,6 +6,7 @@ import {Bamboo, Banana, BlobCanopy, Cloud, H, Palm, Tree, VGrad, W, Wisp, mix, r
 import {VILLAGE, VillageBackLayer, VillageFarShoulder, VillageForeground, VillageRoadSurface, VillageStallLayer} from '../roadkit/village';
 import {FogBanks, FogVeil, fogVeils} from '../roadkit/fog';
 import {SpeedLimitSign} from '../roadkit/signs';
+import {ExpresswaySign, SignRow} from './ExpresswaySign';
 
 /**
  * Indian national highway (4-lane divided NH), side view. The camera sits on the MEDIAN side:
@@ -249,8 +250,25 @@ export const HighwaySide: React.FC<{
   limitSignX?: number;
   /** repeat distance of the limit sign in shoulder px (default 0 = only one sign) */
   limitSignEvery?: number;
+  /**
+   * Ep02: green route/guide sign on the far (left-hand) shoulder. `true` = "KALYANI EXPRESSWAY"
+   * (bilingual, destinations Kalyani / Barrackpore); a string replaces the English title.
+   */
+  routeSign?: boolean | string;
+  /** screen x (px) of the route sign at scroll 0 (default 700); it scrolls with the shoulder */
+  routeSignX?: number;
+  /** repeat distance of the route sign in shoulder px (default 0 = only one sign) */
+  routeSignEvery?: number;
+  /** destination rows on the route sign */
+  routeSignRows?: SignRow[];
+  /** milestone legend (defaults: 'KOLKATA' / 'NH 16') */
+  milestonePlace?: string;
+  milestoneRoad?: string;
+  /** hide the NH milestones */
+  noMilestones?: boolean;
 }> = ({frame, scroll, time = 'morning', children, speedBlur = 1, milestoneKm = 42, hideForeground = false, dhabaSign = true,
-  condition = 'highway', fogDensity, limitSign, limitSignX = 520, limitSignEvery = 0}) => {
+  condition = 'highway', fogDensity, limitSign, limitSignX = 520, limitSignEvery = 0,
+  routeSign, routeSignX = 700, routeSignEvery = 0, routeSignRows, milestonePlace = 'KOLKATA', milestoneRoad = 'NH 16', noMilestones = false}) => {
   const p = PAL[time];
   const id = useSvgId('hw');
   const golden = time === 'golden';
@@ -590,11 +608,21 @@ export const HighwaySide: React.FC<{
         ))}
 
         {/* milestones on the far (left-hand) shoulder */}
-        {!village && stones.map(({k, x}) => (
+        {!village && !noMilestones && stones.map(({k, x}) => (
           <g key={k} transform={`translate(${tok(x)} ${roadTop - 8})`}>
-            <Milestone km={Math.max(1, milestoneKm - k)} place="KOLKATA" nh="NH 16" p={p} gid={id} />
+            <Milestone km={Math.max(1, milestoneKm - k)} place={milestonePlace} nh={milestoneRoad} p={p} gid={id} />
           </g>
         ))}
+
+        {/* Ep02: green route sign on the far (left-hand) shoulder */}
+        {routeSign &&
+          (routeSignEvery > 0 ? tiles(scroll, 0.88, routeSignEvery, routeSignX, 400) : [{k: 0, x: routeSignX - scroll * 0.88}])
+            .filter(({x}) => x > -420 && x < W + 420)
+            .map(({k, x}) => (
+              <g key={`rs${k}`} transform={`translate(${tok(x)} ${roadTop - 10}) scale(1.35)`}>
+                <ExpresswaySign title={typeof routeSign === 'string' ? routeSign : undefined} rows={routeSignRows} shadow={p.shadowSoft} />
+              </g>
+            ))}
 
         {/* speed-limit sign on the far (left-hand) shoulder: ~75 cm disc, lower edge ~2 m up */}
         {limitSign !== undefined &&

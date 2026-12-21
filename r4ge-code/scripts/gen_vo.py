@@ -263,22 +263,31 @@ def main() -> None:
     args = ap.parse_args()
 
     script = json.loads((ROOT / "src" / "episodes" / args.episode / "vo-script.json").read_text())
-    voice = script["voice"]
+    base_voice = script["voice"]
+    cast = script.get("cast", {})
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     for line in script["lines"]:
         lid = line["id"]
         if args.only and lid not in args.only:
             continue
-        text = TTS_RESPELL.get(lid, line["text"])
-        pace = args.pace if (args.pace and args.only) else PACE_OVERRIDE.get(lid, voice["pace"])
+        # multi-voice episodes (ep02+): the line's character ("who") picks speaker/pace from "cast";
+        # a line may also set "language" (e.g. bn-IN) and a "tts" text in that script.
+        member = cast.get(line.get("who", ""), {})
+        voice = {**base_voice, **{k: member[k] for k in ("speaker", "pace", "temperature") if k in member}}
+        if "language" in line:
+            voice["language"] = line["language"]
+        text = TTS_RESPELL.get(lid, line.get("tts", line["text"]))
+        pace = args.pace if (args.pace and args.only) else PACE_OVERRIDE.get(lid, line.get("pace", voice["pace"]))
         req = {"text": text, "speaker": voice["speaker"], "model": voice["model"], "pace": pace, "temperature": voice.get("temperature")}
+        if voice.get("language", "en-IN") != "en-IN":
+            req["language"] = voice["language"]
         raw_wav, raw_meta = RAW_DIR / f"{lid}.wav", RAW_DIR / f"{lid}.json"
         meta = json.loads(raw_meta.read_text()) if raw_meta.exists() else None
         # A take chosen by --takes stays cached while text/speaker/model are unchanged.
         picked = bool(meta and meta.get("picked") and all(meta.get(k) == req[k] for k in ("text", "speaker", "model")))
         cached = raw_wav.exists() and meta is not None and (meta == req or picked)
-        if args.takes and not args.process_only:
+        if args.takes and not args.process_only and not (picked and not args.force) and voice.get("language", "en-IN") == "en-IN":
             pick_take(lid, line, text, voice, args, raw_wav, raw_meta)
             cached = True
         if not args.process_only and (args.force or not cached):

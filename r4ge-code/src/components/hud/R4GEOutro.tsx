@@ -79,7 +79,8 @@ export const R4GEOutro: React.FC<{
   const T = (f: number) => Math.round(f * k);
   const f = frame;
   const maxW = HALF_MAX * 2 - 40; // 720
-  const big = Math.min(...cta.filter((l) => !l.small).map((l) => fitSize(l.text, 'headline', maxW, 132, -0.01)));
+  // (an empty cta is allowed: callers that stage their own CTA, e.g. Ep02's EndCardEp02, pass [])
+  const big = Math.min(132, ...cta.filter((l) => !l.small).map((l) => fitSize(l.text, 'headline', maxW, 132, -0.01)));
   const small = Math.round(big * 0.42);
 
   const outAt = ctaOutAt ?? T(76);
@@ -108,7 +109,7 @@ export const R4GEOutro: React.FC<{
     <AbsoluteFill style={{background: post ? POST.charcoal : COLORS.bg, overflow: 'hidden'}}>
       {post ? <WordmarkWall /> : <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 42% at 50% 44%, #1B1B1D 0%, ${COLORS.bg} 72%)`}} />}
       {ctaK > 0.001 && ctaBackdrop ? <AbsoluteFill style={{opacity: ctaK}}>{ctaBackdrop}</AbsoluteFill> : null}
-      {ctaK > 0.001 && (
+      {ctaK > 0.001 && cta.length > 0 && (
         <Row top={ctaY - ctaH / 2} style={{opacity: ctaK, transform: `translateY(${((1 - ctaIn) * 36 - ctaOut * 16).toFixed(1)}px)`}}>
           {cta.map((l, i) => (
             <div

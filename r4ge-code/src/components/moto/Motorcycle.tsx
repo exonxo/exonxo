@@ -15,8 +15,11 @@ import {Ktm390AdvArt} from './bikes/Ktm390Adv';
 import {ClassicArt} from './bikes/Classic';
 import {Xtreme125Art} from './bikes/Xtreme125';
 import {Speed400Art} from './bikes/Speed400';
+import {Cb350rsArt} from './bikes/Cb350rs';
+import {R15Art} from './bikes/R15';
+import {Xpulse210Art} from './bikes/Xpulse210';
 
-export {BIKE, CREW_VARIANTS} from './geometry';
+export {BIKE, CREW_VARIANTS, EP02_VARIANTS, LIVERIES} from './geometry';
 export type {BikeVariant, BikePose, BikeSpec} from './geometry';
 
 type WheelCfg = {
@@ -38,9 +41,10 @@ const IN19 = 24.1;
 const IN21 = 26.7;
 
 const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
+  // all-black Captain spec: black split-spoke alloys, dark discs, black calipers, block-pattern dual tyres
   ronin: {
-    front: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 14.5, caliperAngle: -128, caliperColor: '#1B1C1F', discColor: '#34363B'},
-    rear: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#26272A', spokeColor: '#3A3C41', discR: 11.5, caliperAngle: -150, caliperColor: '#1B1C1F', discColor: '#34363B'},
+    front: {rimR: IN17, style: 'split5', tread: 'dual', rimColor: '#232427', spokeColor: '#2E3034', discR: 15, caliperAngle: -140, caliperColor: '#1B1C1F', discColor: '#5A5E64'},
+    rear: {rimR: IN17, style: 'split5', tread: 'dual', rimColor: '#232427', spokeColor: '#2E3034', discR: 12, caliperAngle: -35, caliperColor: '#1B1C1F', discColor: '#5A5E64'},
   },
   sport: {
     front: {rimR: IN17, style: 'three', tread: 'road', rimColor: '#2C2D31', spokeColor: '#2C2D31', rimStripe: '#2E6BFF', discR: 15.5, caliperAngle: -125, caliperColor: '#C9A23A'},
@@ -56,16 +60,16 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
   },
   // ---- crew bikes
   himalayan: {
-    front: {rimR: IN21, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 16, caliperAngle: -125, caliperColor: '#2A2B2E'},
-    rear: {rimR: IN17, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 13, caliperAngle: -160, caliperColor: '#2A2B2E'},
+    front: {rimR: IN21, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 16, caliperAngle: -150, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN17, style: 'wire', tread: 'knobby', rimColor: '#26272A', spokeColor: '#B9BDC2', discR: 13, caliperAngle: -30, caliperColor: '#2A2B2E'},
   },
   ktm390adv: {
     front: {rimR: IN19, style: 'alloyY', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', rimStripe: '#FF6A00', discR: 16, caliperAngle: -125, caliperColor: '#2A2B2E'},
     rear: {rimR: IN17, style: 'alloyY', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', rimStripe: '#FF6A00', discR: 12, caliperAngle: -160, caliperColor: '#2A2B2E'},
   },
   classic: {
-    front: {rimR: IN19, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 14, caliperAngle: -125, caliperColor: '#2A2B2E'},
-    rear: {rimR: IN18, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 12, caliperAngle: -160, caliperColor: '#2A2B2E'},
+    front: {rimR: IN19, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 14, caliperAngle: -150, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN18, style: 'wire', tread: 'road', rimColor: '#D3D7DC', spokeColor: '#C9CDD2', discR: 12, caliperAngle: -30, caliperColor: '#2A2B2E'},
   },
   xtreme125: {
     front: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1F2023', spokeColor: '#26272B', rimStripe: '#C8102E', discR: 13.5, caliperAngle: -125, caliperColor: '#2A2B2E'},
@@ -75,6 +79,25 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
     front: {rimR: IN17, style: 'alloy10', tread: 'road', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 15, caliperAngle: -125, caliperColor: '#2A2B2E'},
     rear: {rimR: IN17, style: 'alloy10', tread: 'road', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 11.5, caliperAngle: -160, caliperColor: '#2A2B2E'},
   },
+  // ---- Ep02 crew
+  cb350rs: {
+    front: {rimR: IN19, style: 'alloy10', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 15.5, caliperAngle: -150, caliperColor: '#26272A', discColor: '#9EA3A9'},
+    rear: {rimR: IN17, style: 'alloy10', tread: 'dual', rimColor: '#1F2023', spokeColor: '#2A2B2F', discR: 12, caliperAngle: -35, caliperColor: '#26272A', discColor: '#9EA3A9'},
+  },
+  r15: {
+    front: {rimR: IN17, style: 'alloyY', tread: 'road', rimColor: '#1C1D20', spokeColor: '#25272B', rimStripe: '#1F5BFF', discR: 14.5, caliperAngle: -150, caliperColor: '#1F5BFF', discColor: '#A9ADB2'},
+    rear: {rimR: IN17, style: 'alloyY', tread: 'road', rimColor: '#1C1D20', spokeColor: '#25272B', rimStripe: '#1F5BFF', discR: 11, caliperAngle: -35, caliperColor: '#2A2B2E', discColor: '#A9ADB2'},
+  },
+  xpulse210: {
+    front: {rimR: IN21, style: 'wire', tread: 'knobby', rimColor: '#1E1F22', spokeColor: '#C9CDD2', discR: 14.5, caliperAngle: -150, caliperColor: '#2A2B2E'},
+    rear: {rimR: IN18, style: 'wire', tread: 'knobby', rimColor: '#1E1F22', spokeColor: '#C9CDD2', discR: 12, caliperAngle: -35, caliperColor: '#2A2B2E'},
+  },
+};
+
+/** Livery-specific wheel overrides, keyed `${variant}:${livery}`. */
+const WHEEL_LIVERY: Record<string, {front?: Partial<WheelCfg>; rear?: Partial<WheelCfg>}> = {
+  'classic:halcyon-green': {front: {rimColor: '#DADDE1', spokeColor: '#C9CDD2'}, rear: {rimColor: '#DADDE1', spokeColor: '#C9CDD2'}},
+  'himalayan:hanle-black': {front: {rimColor: '#1C1D20', spokeColor: '#9CA1A7'}, rear: {rimColor: '#1C1D20', spokeColor: '#9CA1A7'}},
 };
 
 const ART: Record<BikeVariant, React.FC<ArtProps>> = {
@@ -87,13 +110,16 @@ const ART: Record<BikeVariant, React.FC<ArtProps>> = {
   classic: ClassicArt,
   xtreme125: Xtreme125Art,
   speed400: Speed400Art,
+  cb350rs: Cb350rsArt,
+  r15: R15Art,
+  xpulse210: Xpulse210Art,
 };
 
 /** Suspension bob (cm, + = body down). Single-cylinder idle thump at rest, road texture at speed. */
 export const suspensionBob = (variant: BikeVariant, frame: number, speed: number) => {
-  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9}[variant];
-  // big singles thump a little more at idle (Ronin, Himalayan, Classic)
-  const thump = variant === 'ronin' || variant === 'classic' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
+  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9, cb350rs: 10, r15: 11, xpulse210: 12}[variant];
+  // big long-stroke singles thump a little more at idle (Classic, CB350RS, Ronin, Himalayan)
+  const thump = variant === 'ronin' || variant === 'classic' || variant === 'cb350rs' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
   const idle = Math.sin(frame * 2.1 + seed) * thump;
   const k = Math.min(1, speed / 60);
   const road = (noise1(frame * 0.22, seed) * 0.55 + noise1(frame * 0.9, seed + 10) * 0.18) * k;
@@ -112,6 +138,8 @@ export type MotorcycleProps = {
   shadow?: boolean;
   /** override body bob (cm); MotoRider passes its own so rider + bike move together */
   bob?: number;
+  /** paint scheme id (see LIVERIES in geometry.ts); undefined = the variant's default look */
+  livery?: string;
 };
 
 /** Side-view motorcycle (cm, facing right, ground y=0, origin under rear axle). Returns <g>. */
@@ -125,9 +153,12 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
   motionBlur = false,
   shadow = true,
   bob,
+  livery,
 }) => {
   const spec = BIKE[variant];
-  const w = WHEELS[variant];
+  const base = WHEELS[variant];
+  const lw = livery ? WHEEL_LIVERY[`${variant}:${livery}`] : undefined;
+  const w = lw ? {front: {...base.front, ...lw.front}, rear: {...base.rear, ...lw.rear}} : base;
   const b = bob ?? suspensionBob(variant, frame, speed);
   const blur = motionBlur ? Math.min(1, Math.max(0, (speed - 8) / 40)) : 0;
   const on = blinkOn(frame);
@@ -166,6 +197,7 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
         frame={frame}
         bob={b}
         lights={lights}
+        livery={livery}
         rearWheel={mkWheel(w.rear, 0, spec.rearR)}
         frontWheel={mkWheel(w.front, spec.wheelbase, spec.frontR)}
       />
@@ -188,6 +220,8 @@ export type MotoRiderProps = {
   shadow?: boolean;
   /** override the seated pose (defaults to BIKE[variant].pose) */
   pose?: BikePose;
+  /** paint scheme id (see LIVERIES in geometry.ts); undefined = the variant's default look */
+  livery?: string;
 };
 
 /**
@@ -207,6 +241,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
   brakeLight = false,
   shadow = true,
   pose,
+  livery,
 }) => {
   const spec = BIKE[variant];
   const bob = suspensionBob(variant, frame, speed);
@@ -231,6 +266,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
           motionBlur={motionBlur}
           shadow={false}
           bob={bob}
+          livery={livery}
         />
         {look ? (
           <g transform={riderT}>

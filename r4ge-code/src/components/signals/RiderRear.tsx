@@ -7,6 +7,7 @@ import {isDark, lightOf, shadowOf} from '../characters/parts/color';
 import {Limb} from '../characters/parts/Limb';
 import {HandArt, HandArtKind} from './GloveHand';
 import {HelmetRear, HELMET_REAR_NECK} from './HelmetRear';
+import {R15Far, R15Near, R15Shadow, R15_TAIL_LAMP} from './R15Rear';
 import {RoninFar, RoninNear, RoninShadow} from './RoninRear';
 import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, rotZ, s3, smoothClosed, smoothOpen} from './cam';
 
@@ -18,6 +19,9 @@ import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, ro
  * Rough screen extents at scale 1 (view 'rear34'): x −75 … +45, y −182 (helmet top / raised hand −205) … 0.
  * View 'rear34' (default): camera ~14° to the rider's left + 5° above → a sliver of the bike's left side.
  * View 'rear': square-on from behind.
+ * `bike` (default 'ronin'): 'r15' swaps in the faired R15 (R15Rear.tsx) and re-poses the rider into a sport
+ * tuck: low clip-on grips, rear-set pegs, upper body foreshortened / pitched forward, helmet tucked low.
+ * `rider={false}` draws the bike alone (riderless chase plate).
  *
  * Right hand always stays on the throttle grip. The LEFT arm (viewer's left) signals, matching the MSF
  * group-riding hand signals:
@@ -55,20 +59,72 @@ export type RiderRearProps = {
   /** colour of a crisp key-side silhouette rim (no glow) to separate the all-black rider + bike from
    *  dark backgrounds, e.g. '#9BA3AD' or COLORS.red. Default: none. */
   rim?: string;
+  /** which bike: the Captain's Ronin (default) or the R15 (sport tuck) */
+  bike?: RearBike;
+  /** draw the rider (default true); false = bike only */
+  rider?: boolean;
 };
+
+export type RearBike = 'ronin' | 'r15';
 
 export const RIDER_REAR_VIEWS = {rear34: {yaw: 11, pitch: 6}, rear: {yaw: 0, pitch: 6}} as const;
 
 // ------------------------------------------------------------------ skeleton (world cm)
-const SHOULDER: P3 = [19.6, -137.5, 62];
 const UPPER = 28.5;
 const FORE = 25.5;
-const HEAD: P3 = [0, -161.5, 69];
-const HIP: P3 = [11.5, -90, 40];
-const KNEE: P3 = [21, -88, 79];
-const ANKLE: P3 = [18, -44, 57];
-const L_GRIP_WRIST: P3 = [-33.5, -108, 87];
-const R_GRIP_WRIST: P3 = [33.5, -108, 87];
+
+type Skel = {
+  SHOULDER: P3;
+  HEAD: P3;
+  HIP: P3;
+  KNEE: P3;
+  ANKLE: P3;
+  L_GRIP_WRIST: P3;
+  R_GRIP_WRIST: P3;
+  /** upper-body remap (identity for the Ronin): y squashed about the hip by k, z pushed forward by dz + rise·s */
+  k: number;
+  dz: number;
+  s: number;
+  /** boots / pegs moved along z (rear-sets) */
+  legDz: number;
+  tailLamp: P3;
+};
+
+const HIP_Y = -90;
+const upperMap = (sk: Pick<Skel, 'k' | 'dz' | 's'>) => (p: P3): P3 =>
+  sk.k === 1 && sk.dz === 0 && sk.s === 0 ? p : [p[0], HIP_Y + (p[1] - HIP_Y) * sk.k, p[2] + sk.dz + (HIP_Y - p[1]) * sk.s];
+
+const RONIN_SK: Skel = {
+  SHOULDER: [19.6, -137.5, 62],
+  HEAD: [0, -161.5, 69],
+  HIP: [11.5, -90, 40],
+  KNEE: [21, -88, 79],
+  ANKLE: [18, -44, 57],
+  L_GRIP_WRIST: [-33.5, -108, 87],
+  R_GRIP_WRIST: [33.5, -108, 87],
+  k: 1,
+  dz: 0,
+  s: 0,
+  legDz: 0,
+  tailLamp: [0, -80.6, -27],
+};
+
+// R15 tuck (side pose: hip (33,−90), 40° lean, grips (96,−92), pegs (43,−37)): back ≈ 0.84 as tall seen from
+// behind, shoulders ~4 cm further forward, helmet dropped in between them.
+const R15_MAP = {k: 0.84, dz: -7, s: 0.24};
+const R15_SK: Skel = {
+  SHOULDER: upperMap(R15_MAP)([19.6, -137.5, 62]),
+  HEAD: [0, -143.5, 82],
+  HIP: [11.5, -90, 33],
+  KNEE: [21.5, -82, 71],
+  ANKLE: [18, -44, 48],
+  L_GRIP_WRIST: [-30.5, -94.4, 94],
+  R_GRIP_WRIST: [30.5, -94.4, 94],
+  ...R15_MAP,
+  legDz: -9,
+  tailLamp: R15_TAIL_LAMP,
+};
+const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK};
 
 type ArmState = {u: P3; f: P3; hf: P3; palm: P3; kind: HandArtKind};
 
@@ -85,9 +141,11 @@ const ik = (S: P3, W: P3, pole: P3): {u: P3; f: P3} => {
   return {u: n3(s3(E, S)), f: n3(s3(Wd, E))};
 };
 
-const LS: P3 = [-SHOULDER[0], SHOULDER[1], SHOULDER[2]];
-const gripL = ik(LS, L_GRIP_WRIST, [-0.45, 1, -0.3]);
-const gripR = ik(SHOULDER, R_GRIP_WRIST, [0.45, 1, -0.3]);
+const gripsOf = (sk: Skel) => ({
+  L: ik([-sk.SHOULDER[0], sk.SHOULDER[1], sk.SHOULDER[2]], sk.L_GRIP_WRIST, [-0.45, 1, -0.3]),
+  R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45, 1, -0.3]),
+});
+const GRIPS: Record<RearBike, ReturnType<typeof gripsOf>> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK)};
 
 /** slow-down swing: 0 = arm level, 1 = bottom of the stroke. Quick down-stroke, softer return. */
 const swingWave = (frame: number, period: number) => {
@@ -96,7 +154,8 @@ const swingWave = (frame: number, period: number) => {
   return ph < 0.42 ? e(ph / 0.42) : 1 - e((ph - 0.42) / 0.58);
 };
 
-const leftArm = (pose: SignalPose, frame: number, period: number): ArmState => {
+const leftArm = (pose: SignalPose, frame: number, period: number, bike: RearBike = 'ronin'): ArmState => {
+  const gripL = GRIPS[bike].L;
   switch (pose) {
     case 'grip':
       return {u: gripL.u, f: gripL.f, hf: n3([-0.1, 0.12, 1]), palm: n3([0.42, 0.86, 0.3]), kind: 'fist'};
@@ -199,17 +258,18 @@ const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1}
   );
 };
 
-const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1}> = ({c, look, s}) => {
+const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel}> = ({c, look, s, sk}) => {
   const P = (p: P3): P3 => [p[0] * s, p[1], p[2]];
-  const H = c.p(P(HIP));
-  const K = c.p(P(KNEE));
-  const A = c.p(P(ANKLE));
+  const PL = (p: P3): P3 => [p[0] * s, p[1], p[2] + sk.legDz]; // boots + pegs follow the (rear-)sets
+  const H = c.p(P(sk.HIP));
+  const K = c.p(P(sk.KNEE));
+  const A = c.p(P(sk.ANKLE));
   const b = look.boots;
-  const top = c.p(P([19.4, -62, 62.5])); // boot shaft top (mid-shin)
-  const heel = c.p(P([18.2, -39.5, 53.5]));
-  const toe = c.p(P([18.6, -37.5, 72]));
-  const peg0 = c.p(P([14, -37, 55]));
-  const peg1 = c.p(P([23.5, -37, 55]));
+  const top = c.p(PL([19.4, -62, 62.5])); // boot shaft top (mid-shin)
+  const heel = c.p(PL([18.2, -39.5, 53.5]));
+  const toe = c.p(PL([18.6, -37.5, 72]));
+  const peg0 = c.p(PL([14, -37, 55]));
+  const peg1 = c.p(PL([23.5, -37, 55]));
   const sh = shadowOf(b.base);
   const rimB = isDark(b.base) ? lightOf(b.base, 0.3) : RIM;
   // boot from behind: tapered shaft, heel counter, sole edge; the foot runs away from the viewer
@@ -238,12 +298,14 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1}> = ({c, look, s}) => {
 };
 
 // ------------------------------------------------------------------ rig
-type RigIn = Pick<RiderRearProps, 'frame' | 'pose' | 'poseFrom' | 'poseMix' | 'view' | 'swingPeriod' | 'ride'>;
-const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod = 24, ride = true}: RigIn) => {
+type RigIn = Pick<RiderRearProps, 'frame' | 'pose' | 'poseFrom' | 'poseMix' | 'view' | 'swingPeriod' | 'ride' | 'bike'>;
+const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod = 24, ride = true, bike = 'ronin'}: RigIn) => {
+  const sk = SKEL[bike];
+  const SHOULDER = sk.SHOULDER;
   const v = RIDER_REAR_VIEWS[view];
   const c = makeCam(v.yaw, v.pitch);
   const t = poseFrom ? Math.max(0, Math.min(1, poseMix)) : 1;
-  const st = mixArm(leftArm(poseFrom ?? pose, frame, swingPeriod), leftArm(pose, frame, swingPeriod), t);
+  const st = mixArm(leftArm(poseFrom ?? pose, frame, swingPeriod, bike), leftArm(pose, frame, swingPeriod, bike), t);
   const br = ride ? Math.sin((frame / 30) * ((Math.PI * 2) / 3.2)) : 0;
   const bob = ride ? Math.sin((frame / 30) * Math.PI * 2 * 1.3) * 0.18 : 0;
   // shoulder rises with the arm (scapular elevation) and tucks in a touch
@@ -251,7 +313,7 @@ const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod =
   const LSh: P3 = [-SHOULDER[0] + raise * 1.2, SHOULDER[1] - raise * 3.4 - br * 0.3 + bob, SHOULDER[2]];
   const RSh: P3 = [SHOULDER[0], SHOULDER[1] - br * 0.3 + bob, SHOULDER[2]];
   const lean = raise * 1.2; // torso leans a hair to the right to balance the raised arm
-  return {c, v, st, LSh, RSh, raise, lean, bob};
+  return {c, v, st, LSh, RSh, raise, lean, bob, sk};
 };
 
 /**
@@ -259,14 +321,14 @@ const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod =
  * leftHand = centre of the signalling glove, leftShoulder, helmet = helmet centre, tailLamp.
  */
 export const riderRearAnchors = (p: RigIn): {leftHand: V; leftShoulder: V; helmet: V; tailLamp: V} => {
-  const {c, st, LSh, raise, lean, bob} = rig(p);
+  const {c, st, LSh, raise, lean, bob, sk} = rig(p);
   const E = a3(LSh, m3(st.u, UPPER));
   const W = a3(E, m3(st.f, FORE));
   return {
     leftHand: c.p(a3(W, m3(st.hf, 8))),
     leftShoulder: c.p(LSh),
-    helmet: c.p([HEAD[0] + lean * 0.4, HEAD[1] - raise * 0.4 + bob, HEAD[2]]),
-    tailLamp: c.p([0, -80.6 + bob, -27]),
+    helmet: c.p([sk.HEAD[0] + lean * 0.4, sk.HEAD[1] - raise * 0.4 + bob, sk.HEAD[2]]),
+    tailLamp: c.p([sk.tailLamp[0], sk.tailLamp[1] + bob, sk.tailLamp[2]]),
   };
 };
 
@@ -286,14 +348,22 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   swingPeriod = 24,
   ride = true,
   rim,
+  bike = 'ronin',
+  rider = true,
 }) => {
   const uid = cleanId(useId());
-  const {c, v, st, LSh, RSh, raise, lean, bob} = rig({frame, pose, poseFrom, poseMix, view, swingPeriod, ride});
+  const {c, v, st, LSh, RSh, raise, lean, bob, sk} = rig({frame, pose, poseFrom, poseMix, view, swingPeriod, ride, bike});
+  const Far = bike === 'r15' ? R15Far : RoninFar;
+  const Near = bike === 'r15' ? R15Near : RoninNear;
+  const Shadow = bike === 'r15' ? R15Shadow : RoninShadow;
+  const gripR = GRIPS[bike].R;
+  const U = upperMap(sk);
 
   const j = look.jacket;
   const rimC = isDark(j.base) ? lightOf(j.base, 0.35) : RIM;
   const shJ = shadowOf(j.base);
-  const Y = (p: P3): P3 => [p[0] + ((-p[1] - 90) / 50) * lean, p[1] + bob, p[2]];
+  const Yraw = (p: P3): P3 => [p[0] + ((-p[1] - 90) / 50) * lean, p[1] + bob, p[2]];
+  const Y = (p: P3): P3 => Yraw(U(p));
   // back surface: z follows the forward lean of the spine
   const back = (x: number, y: number): P3 => Y([x, y, 40 + (-97 - y) * 0.52]);
   const sL = c.p(LSh);
@@ -316,7 +386,7 @@ export const RiderRear: React.FC<RiderRearProps> = ({
     c.p(back(0, -94.6)),
   ];
   const torso = smoothClosed(torsoPts, 0.9);
-  const helmetC = c.p(Y([HEAD[0] + lean * 0.4, HEAD[1] - raise * 0.4, HEAD[2]]));
+  const helmetC = c.p(Yraw([sk.HEAD[0] + lean * 0.4, sk.HEAD[1] - raise * 0.4, sk.HEAD[2]]));
   const side = v.yaw / 24; // how much of the helmet's left flank shows
   const collarL = c.p(back(-8.2, -145.4));
   const collarR = c.p(back(8.2, -145.4));
@@ -329,16 +399,16 @@ export const RiderRear: React.FC<RiderRearProps> = ({
 
   const body = (
     <g strokeLinejoin="round" strokeLinecap="round">
-      <RoninFar c={c} part="front" bob={bob} />
+      <Far c={c} part="front" bob={bob} />
       {/* right (throttle) arm, mostly hidden behind the torso */}
       <Arm c={c} look={look} S={RSh} st={{u: gripR.u, f: gripR.f, hf: n3([0.1, 0.12, 1]), palm: n3([-0.42, 0.86, 0.3]), kind: 'fist'}} side={1} />
-      <RoninFar c={c} part="mid" bob={bob} />
-      <Leg c={c} look={look} s={1} />
-      <RoninFar c={c} part="rear" bob={bob} />
+      <Far c={c} part="mid" bob={bob} />
+      <Leg c={c} look={look} s={1} sk={sk} />
+      <Far c={c} part="rear" bob={bob} />
       {/* seat contact: rider's backside */}
-      <path d={smoothClosed([[-17.4, -84.2], [-18.8, -92], [-16.2, -99.4], [16.2, -99.4], [18.8, -92], [17.4, -84.2], [0, -82.8]].map(([x, y]) => c.p(Y([x, y, 36]))))} fill={look.pants} stroke={INK} strokeWidth={CONTOUR} />
-      <path d={smoothOpen([c.p(Y([0, -96, 35])), c.p(Y([0.4, -86, 34.6]))])} stroke={INK} strokeWidth={DETAIL} fill="none" />
-      <Leg c={c} look={look} s={-1} />
+      <path d={smoothClosed([[-17.4, -84.2], [-18.8, -92], [-16.2, -99.4], [16.2, -99.4], [18.8, -92], [17.4, -84.2], [0, -82.8]].map(([x, y]) => c.p(Yraw([x, y, sk.HIP[2] - 4]))))} fill={look.pants} stroke={INK} strokeWidth={CONTOUR} />
+      <path d={smoothOpen([c.p(Yraw([0, -96, sk.HIP[2] - 5])), c.p(Yraw([0.4, -86, sk.HIP[2] - 5.4]))])} stroke={INK} strokeWidth={DETAIL} fill="none" />
+      <Leg c={c} look={look} s={-1} sk={sk} />
 
       {/* ---------------- jacket back ---------------- */}
       <defs>
@@ -389,15 +459,24 @@ export const RiderRear: React.FC<RiderRearProps> = ({
         <HelmetRear look={look} turn={headTurn} side={side} />
       </g>
 
-      <RoninNear c={c} brake={brake} bob={bob} />
+      <Near c={c} brake={brake} bob={bob} />
 
       {/* signalling (left) arm — nearest to the viewer */}
       <Arm c={c} look={look} S={LSh} st={st} side={-1} />
     </g>
   );
+  const bikeOnly = (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <Far c={c} part="front" bob={bob} />
+      <Far c={c} part="mid" bob={bob} />
+      <Far c={c} part="rear" bob={bob} />
+      <Near c={c} brake={brake} bob={bob} />
+    </g>
+  );
+  const shown = rider ? body : bikeOnly;
   return (
     <g>
-      {shadow && <RoninShadow c={c} />}
+      {shadow && <Shadow c={c} />}
       {rim ? (
         <>
           <defs>
@@ -419,10 +498,10 @@ export const RiderRear: React.FC<RiderRearProps> = ({
               </feMerge>
             </filter>
           </defs>
-          <g filter={`url(#${uid}-rim)`}>{body}</g>
+          <g filter={`url(#${uid}-rim)`}>{shown}</g>
         </>
       ) : (
-        body
+        shown
       )}
     </g>
   );

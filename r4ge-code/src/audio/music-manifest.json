@@ -60,6 +60,114 @@
    }
   ]
  },
+ "ep02_groove": {
+  "file": "audio/music/ep02_groove.wav",
+  "durationSec": 95.246,
+  "energyPeakSec": 31.695,
+  "peakDb": -1.5,
+  "rmsDb": -13.85,
+  "description": "Original playful instrumental hip-hop bed for Ep02, 110 BPM, G major: punchy kit + claps, shaker, woodblock, bouncy bass, EP stabs, marimba hook; 2-beat pickup, 42 bars, resolve hit on a bar line",
+  "episode": "ep02",
+  "bpm": 110.0,
+  "beatSec": 0.545455,
+  "barSec": 2.181818,
+  "key": "G major (A: G6 Em7 Am7 D9 / B: Cmaj7 Cm6 Bm7 D9, 1 bar each)",
+  "firstHitSec": 0.0,
+  "downbeatSec": 1.0909,
+  "downbeatFrame": 32.73,
+  "resolveSec": 92.7273,
+  "resolveFrame": 2781.82,
+  "bars": 42,
+  "swingSec": 0.018,
+  "sections": [
+   {
+    "name": "intro",
+    "bar": 1,
+    "startSec": 1.0909,
+    "startFrame": 32.73
+   },
+   {
+    "name": "A",
+    "bar": 5,
+    "startSec": 9.8182,
+    "startFrame": 294.55
+   },
+   {
+    "name": "B",
+    "bar": 13,
+    "startSec": 27.2727,
+    "startFrame": 818.18
+   },
+   {
+    "name": "A-sparse",
+    "bar": 21,
+    "startSec": 44.7273,
+    "startFrame": 1341.82
+   },
+   {
+    "name": "B",
+    "bar": 29,
+    "startSec": 62.1818,
+    "startFrame": 1865.45
+   },
+   {
+    "name": "A",
+    "bar": 37,
+    "startSec": 79.6364,
+    "startFrame": 2389.09
+   },
+   {
+    "name": "ending",
+    "bar": 41,
+    "startSec": 88.3636,
+    "startFrame": 2650.91
+   },
+   {
+    "name": "fill into resolve",
+    "bar": 42,
+    "startSec": 91.6364
+   },
+   {
+    "name": "resolve hit (G6/9) + ring-out",
+    "bar": 43,
+    "startSec": 92.7273,
+    "startFrame": 2781.82
+   }
+  ],
+  "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums/perc -4 dB, EP LP 2.8 kHz, bass LP 900 Hz, claps HP 2.5 kHz, shaker > 5.5 kHz, hook (mallet) low in the mix",
+  "notes": "Steady under dialogue (no drops). Bar lines = downbeatSec + k*barSec (k = bar-1). Section changes every 8 bars from bar 5; phrase-end mini fills on bars 8,16,24,32,40. 'A-sparse' (bars 21-28) has no woodblocks and only two hook phrases: the densest-dialogue zone."
+ },
+ "ep02_resolve": {
+  "file": "audio/music/ep02_resolve.wav",
+  "durationSec": 7.291,
+  "energyPeakSec": 4.465,
+  "peakDb": -1.5,
+  "rmsDb": -15.33,
+  "description": "Warm ending phrase for Ep02 (110 BPM, G major): EP + marimba melody, Cmaj7 -> D7sus4/D7 -> RESOLVE G6/9 with ring-out",
+  "episode": "ep02",
+  "bpm": 110.0,
+  "beatSec": 0.545455,
+  "barSec": 2.181818,
+  "key": "G major (Cmaj7 | D7sus4 D7 | G6/9)",
+  "hits": [
+   {
+    "name": "bar 1 (Cmaj7)",
+    "sec": 0.0
+   },
+   {
+    "name": "bar 2 (D7sus4 -> D7)",
+    "sec": 2.1818
+   },
+   {
+    "name": "RESOLVE hit (G6/9)",
+    "sec": 4.3636,
+    "frame": 130.91
+   }
+  ],
+  "resolveSec": 4.3636,
+  "resolveFrame": 130.91,
+  "notes": "Starts directly on a downbeat (no pickup). Same tempo/key as ep02_groove, so it can follow the groove's bar grid. Ring-out faded by the end."
+ },
  "groove_bed": {
   "file": "audio/music/groove_bed.wav",
   "durationSec": 60.467,

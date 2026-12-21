@@ -10,10 +10,30 @@ export type BikeVariant =
   | 'ktm390adv'
   | 'classic'
   | 'xtreme125'
-  | 'speed400';
+  | 'speed400'
+  // Ep02 crew bikes (real-model-inspired silhouettes, no badges)
+  | 'cb350rs'
+  | 'r15'
+  | 'xpulse210';
 
 /** The crew's real-world-inspired bikes, in lineup order. */
 export const CREW_VARIANTS: BikeVariant[] = ['himalayan', 'ktm390adv', 'classic', 'xtreme125', 'speed400'];
+
+/** Episode 02 cast bikes in story order (Captain, Latif, Chaprii, Creator, Plan, Nomad). */
+export const EP02_VARIANTS: BikeVariant[] = ['ronin', 'cb350rs', 'r15', 'himalayan', 'classic', 'xpulse210'];
+
+/**
+ * Named paint schemes per variant (pass as `livery` to Motorcycle / MotoRider / MotoTopDown).
+ * `undefined` or an unknown id = the variant's default look.
+ */
+export const LIVERIES: Partial<Record<BikeVariant, string[]>> = {
+  ronin: ['default', 'high-fender'],
+  classic: ['default', 'halcyon-green'],
+  himalayan: ['default', 'hanle-black'],
+  cb350rs: ['default'],
+  r15: ['default'],
+  xpulse210: ['default'],
+};
 
 /** Structurally identical to SidePose in characters/RiderSide.tsx (kept local so the bike art
  *  has no hard dependency on the characters stream). */
@@ -104,15 +124,16 @@ const mk = (
  * origin under the rear axle.
  */
 export const BIKE: Record<BikeVariant, BikeSpec> = {
-  // TVS-Ronin-225-style neo-retro roadster, all black, high-fender mod. 2,000 mm long, 1,357 mm wb.
+  // TVS Ronin 225 neo-retro: 2,040 mm long, 1,357 mm wb, seat 795 mm, 1,170 mm tall, 110/70-17 + 130/70-17.
+  // (pose kept from Ep01 so existing shots / BroCam targets do not move)
   ronin: mk({
     wheelbase: 136,
     frontR: 29.3,
     rearR: 30.7,
-    rearX: -38,
-    frontX: 165.5,
+    rearX: -39,
+    frontX: 165.3,
     rake: 24,
-    seatH: 80,
+    seatH: 79.5,
     color: '#1C1D20',
     barHalf: 40,
     pose: {
@@ -190,18 +211,19 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
   }),
 
   // ---------------------------------------------------------------- R4GE crew bikes
-  // Royal-Enfield-Himalayan-450-style ADV. 2,245 mm long, 1,510 mm wb, 21"/17" (90/90-21, 140/80-17), seat 825 mm.
+  // Royal Enfield Himalayan 450 ADV. 2,245 mm long, 1,510 mm wb, 21"/17" (90/90-21, 140/80-17), seat 825 mm,
+  // 1,316 mm tall, 230 mm clearance. Upright, tall ADV seating: straight back, high wide bar.
   himalayan: mk({
     wheelbase: 151,
     frontR: 34.8,
     rearR: 32.8,
-    rearX: -38.5,
-    frontX: 186,
+    rearX: -40,
+    frontX: 185.8,
     rake: 27,
-    seatH: 83.5,
+    seatH: 82.5,
     color: '#7B5236',
     barHalf: 45,
-    pose: seated({hip: [46, -93.5], lean: 16, hand: [98, -119], foot: [56, -48.3]}),
+    pose: seated({hip: [44, -90.5], lean: 9, hand: [99, -116], foot: [54, -42.5], torso: 53}),
   }),
   // KTM-390-Adventure-style ADV. ~2,150 mm long, 1,430 mm wb, 19"/17" (100/90-19, 130/80-17), seat 855 mm.
   ktm390adv: mk({
@@ -216,18 +238,19 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
     barHalf: 42,
     pose: seated({hip: [44, -95], lean: 18, hand: [94, -117], foot: [54, -49.3]}),
   }),
-  // Royal-Enfield-Classic-350-style retro. 2,145 mm long, 1,390 mm wb, 19"/18" (100/90-19, 120/80-18), seat 805 mm.
+  // Royal Enfield Classic 350 (J-series). 2,145 mm long, 1,390 mm wb, 19"/18" (100/90-19, 120/80-18),
+  // seat 805 mm, 1,090 mm tall. Bolt-upright, pulled-back bar, feet under the knees.
   classic: mk({
     wheelbase: 139,
     frontR: 33.1,
     rearR: 32.5,
-    rearX: -38.5,
-    frontX: 176,
-    rake: 26,
+    rearX: -42,
+    frontX: 172.1,
+    rake: 27,
     seatH: 80.5,
     color: '#6A1322',
     barHalf: 41,
-    pose: seated({hip: [44, -90], lean: 13, hand: [85, -107], foot: [61, -38.6]}),
+    pose: seated({hip: [37, -87.5], lean: 5, hand: [89, -100], foot: [59, -33.5]}),
   }),
   // Hero-Xtreme-125R-style commuter-sport. 2,009 mm long, 1,319 mm wb, 17" (90/90-17, 120/80-17), seat 794 mm.
   xtreme125: mk({
@@ -254,5 +277,48 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
     color: '#C41E2A',
     barHalf: 40,
     pose: seated({hip: [42, -88.5], lean: 22, hand: [92, -103], foot: [52, -41.3]}),
+  }),
+
+  // ---------------------------------------------------------------- Ep02 crew bikes
+  // Honda CB350RS. 2,171 mm long, 1,441 mm wb, seat 800 mm, 19"/17" (100/90-19, 150/70-17). Upright roadster.
+  cb350rs: mk({
+    wheelbase: 144.1,
+    frontR: 33.1,
+    rearR: 32.1,
+    rearX: -40,
+    frontX: 177.2,
+    rake: 27.5,
+    seatH: 80,
+    color: '#18191C',
+    barHalf: 40,
+    pose: seated({hip: [41, -89], lean: 11, hand: [95, -107], foot: [54, -36]}),
+  }),
+  // Yamaha R15 V4. 1,990 mm long, 1,325 mm wb, seat 815 mm, 1,135 mm tall, 17" (100/80-17, 140/70-17).
+  // Sport tuck: clip-ons low and forward, rear-set pegs.
+  r15: mk({
+    wheelbase: 132.5,
+    frontR: 29.6,
+    rearR: 31.4,
+    rearX: -37,
+    frontX: 162.1,
+    rake: 25,
+    seatH: 81.5,
+    color: '#141518',
+    barHalf: 34,
+    pose: seated({hip: [33, -90], lean: 40, hand: [96, -92], foot: [43, -39], head: [15, -11]}),
+  }),
+  // Hero Xpulse 210. 2,254 mm long, 1,446 mm wb, seat 830 mm, 220 mm clearance, 21"/18" (90/90-21, 120/80-18),
+  // 210/205 mm travel. Tall, upright dual-sport seating.
+  xpulse210: mk({
+    wheelbase: 144.6,
+    frontR: 34.8,
+    rearR: 32.5,
+    rearX: -46,
+    frontX: 179.4,
+    rake: 27,
+    seatH: 83,
+    color: '#1E4FA8',
+    barHalf: 43,
+    pose: seated({hip: [44, -91], lean: 8, hand: [92, -113], foot: [52, -41.5], torso: 53}),
   }),
 };

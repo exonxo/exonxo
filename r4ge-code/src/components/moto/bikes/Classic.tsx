@@ -1,248 +1,215 @@
 import React from 'react';
 import {BIKE} from '../geometry';
-import {along, forkDir, forkFwd, Glow, INK, LD, Line, LW, P, Panel, pipe, RIM, tube} from '../ink';
-import {ArtProps, Indicator, TailGlow, tailFill} from './common';
+import {Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
+import {arcBand, ArtProps, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Indicator, Mirror, pol, Rod, TailGlow, tailFill} from './common';
 
 /**
- * Royal-Enfield-Classic-350-style retro roadster: deep maroon + chrome. Teardrop tank with gold
- * pinstripe and knee pads, round headlamp in a casquette nacelle with a pilot lamp, sprung-saddle
- * look + separate pillion pad, deep valanced mudguards, twin chrome shocks, long chrome
- * peashooter silencer, wire wheels (19"/18"). No maker badges (badge areas left blank).
+ * Royal Enfield Classic 350 (J-series, 2021+), right side, facing right. No badges / script.
+ *
+ * Reference spec (Royal Enfield technical sheet):
+ *   length 2,145 mm · wheelbase 1,390 mm · seat 805 mm · height 1,090 mm (w/o mirrors) · width 785 mm
+ *   100/90-19 front, 120/80-18 rear (spoked on Halcyon / Signals), 41 mm telescopic fork, twin shocks,
+ *   349 cc air-oil-cooled long-stroke single (vertical, deep fins), 13 L teardrop tank.
+ * Side-profile landmarks traced from a studio right-side photo scaled to the wheelbase (cm, rear-axle origin):
+ *   deep valanced rear mudguard, top ≈ −74, tail lamp on its end ≈ (−41, −61), indicators below
+ *   single sprung-style saddle ≈ −82…−80, x 20–55; teardrop tank top ≈ −92 at x≈82, knee pads, front ≈ x 101
+ *   casquette nacelle x 100–128 with round headlamp ≈ (124, −90) r≈9, speedo pod on top, tiger-eye pilots
+ *   triangular toolbox cover x 22–48, round airbox cover ≈ (58, −58); vertical finned barrel x 72–95
+ *   long peashooter silencer ≈ (35, −22)→(−29, −28), header curling under the engine
+ *   deep valanced front mudguard wrapping from behind the tyre (≈ 105, −18) to ≈ (160, −58).
+ * Liveries: 'default' = maroon with gold pinstripes; 'halcyon-green' = dark green, cream pinstripes, chrome.
  */
 const S = BIKE.classic;
 const WB = S.wheelbase;
-const FR = S.frontR;
 const RR = S.rearR;
+const FR = S.frontR;
 const FA: P = [WB, -FR];
-const U = forkDir(S.rake);
-const N = forkFwd(U);
-const fp = (l: number, o = 0): P => {
-  const p = along(FA, U, l);
-  return [p[0] + N[0] * o, p[1] + N[1] * o];
-};
-const HAND = S.pose.hand;
-const FOOT = S.pose.foot;
+const fp = forkFrame(FA, S.rake);
 
-const MAROON = '#6A1322';
-const MAROON_SH = '#3A0811';
-const MAROON_HI = '#B04456';
-const CHROME = '#D3D7DC';
-const CHROME_SH = '#8A9097';
-const CHROME_HI = '#FFFFFF';
-const GOLD = '#C9A23A';
-const LEATHER = '#3A2A20';
-const LEATHER_SH = '#1E1510';
+type Pal = {paint: string; shade: string; hi: string; stripe: string; seat: string; seatSh: string; chrome: string; chromeSh: string; shock: string};
+const PAL: Record<string, Pal> = {
+  default: {paint: '#6A1322', shade: '#3A0811', hi: '#B04456', stripe: '#C9A23A', seat: '#3A2A20', seatSh: '#1E1510', chrome: '#D3D7DC', chromeSh: '#8A9097', shock: '#2A2B2E'},
+  'halcyon-green': {paint: '#2F4A3A', shade: '#172820', hi: '#6E9A80', stripe: '#E8DFC4', seat: '#4A3424', seatSh: '#251912', chrome: '#DADDE1', chromeSh: '#8E949B', shock: '#C9CDD2'},
+};
+
 const BLK = '#1E1F22';
 const BLK_SH = '#0B0B0C';
 const ENG = '#2F3136';
+const SATIN = '#2A2C30';
+const METAL = '#34373C';
+const FIN = '#9EA3A9';
 
-const pol = (c: P, r: number, a: number): P => [c[0] + r * Math.cos((a * Math.PI) / 180), c[1] + r * Math.sin((a * Math.PI) / 180)];
-
-export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel}) => {
+export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery}) => {
+  const c = PAL[livery ?? 'default'] ?? PAL.default;
   const B = `translate(0 ${bob})`;
-  const pivot: P = [58, -48 + bob];
+  const pivot: P = [48, -40 + bob];
   const axle: P = [0, -RR];
-  const hl = fp(67, 10);
-  const peg: P = [FOOT[0], FOOT[1] + 3.3];
-  const H = (dx: number, dy: number) => `${(hl[0] + dx).toFixed(2)} ${(hl[1] + dy).toFixed(2)}`;
-
-  // deep valanced front mudguard (moves with the wheel)
-  const fo = FR + 3.4;
-  const fi = FR - 3.2;
-  const frontGuard = `M${pol(FA, fo, -158).join(' ')} A${fo} ${fo} 0 0 1 ${pol(FA, fo, -18).join(' ')} L${pol(FA, fi + 1, -22).join(' ')} A${fi} ${fi} 0 0 0 ${pol(FA, fi, -150).join(' ')} Z`;
-  // long rear mudguard (body-mounted, follows the bob)
-  const RA: P = [0, -RR + bob];
-  const ro = RR + 3.6;
-  const ri = RR - 2.6;
-  const rearGuard = `M${pol(RA, ro, -58).join(' ')} A${ro} ${ro} 0 0 0 ${pol(RA, ro, -166).join(' ')} L${pol(RA, ri + 1.4, -164).join(' ')} A${ri} ${ri} 0 0 1 ${pol(RA, ri, -66).join(' ')} Z`;
+  const RA: P = [0, -RR + bob]; // rear mudguard is frame-mounted: follows the bob
+  const hl: P = [124, -90 + 0]; // headlamp centre
+  const grip: P = S.pose.hand;
+  const shocks: [P, P] = [[12, -71], [1.5, -37]];
 
   return (
     <g>
-      {/* ---------- far side ---------- */}
+      {/* ================= far side ================= */}
       <g transform={B}>
-        <Indicator x={-19} y={-76} on={lights.left} far r={1.8} stalkTo={[-12, -78]} />
-        <Indicator x={hl[0] - 10} y={hl[1] + 12} on={lights.left} far r={1.8} />
-        <Line d={`M${HAND[0] + 4} ${HAND[1] - 2} L${HAND[0] + 2} ${HAND[1] - 17}`} w={1.2} c={CHROME_SH} />
-        <ellipse cx={HAND[0] + 1.6} cy={HAND[1] - 20} rx={2.2} ry={3.6} fill={CHROME_SH} stroke={INK} strokeWidth={LD} />
-        {/* far shock */}
-        <path d={tube([7, -38], [18, -80], 3.6)} fill={CHROME_SH} stroke={INK} strokeWidth={LD} transform="translate(-2 -1)" />
+        <Indicator x={-34} y={-53} on={lights.left} far r={1.8} />
+        <Indicator x={hl[0] - 9} y={hl[1] + 10} on={lights.left} far r={1.8} />
+        <Mirror base={[grip[0] + 5, grip[1] - 3]} head={[grip[0] + 9, grip[1] - 25]} far />
+        <path d={tube(fp(36, -3), fp(70, -3), 5)} fill="#141416" stroke={INK} strokeWidth={LD} />
+        <CoilShock a={[shocks[0][0] - 3, shocks[0][1]]} b={[shocks[1][0] - 3, shocks[1][1]]} spring={c.chromeSh} body="#141416" />
+        <Footpeg at={[57, -30]} len={7} rubber="#0E0E10" plate="#1A1B1E" />
       </g>
-      <path d={tube(fp(3, -1.2), fp(36, -1.2), 4)} fill={CHROME_SH} stroke={INK} strokeWidth={LD} transform="translate(-2.4 -1)" />
+      <path d={tube(fp(3, -3), fp(32 + bob * 0.9, -3), 4.6)} fill="#121214" stroke={INK} strokeWidth={LD} />
+      <ChainRun front={[60, -34 + bob]} fr={3.6} rear={axle} rr={9.6} />
 
+      {/* ================= wheels ================= */}
       {rearWheel}
       {frontWheel}
 
-      {/* swingarm */}
-      <Panel d={tube(pivot, [axle[0] + 1, axle[1]], 6.6, 4.8)} fill={BLK} shade={BLK_SH} sh={[0, -1.6]} rimW={[0, 0.7]} />
-      <rect x={-3.2} y={-RR - 2.5} width={6.4} height={5} rx={1.2} fill={CHROME_SH} stroke={INK} strokeWidth={LD} />
-      <circle cx={0} cy={-RR} r={1.4} fill={CHROME} stroke={INK} strokeWidth={0.6} />
+      {/* ================= swingarm ================= */}
+      <Rod pts={[pivot, [axle[0] + 2, axle[1]]]} w={4.6} fill={BLK} hi="#45484E" />
+      <rect x={-3.4} y={-RR - 2.4} width={7} height={4.8} rx={1.2} fill={METAL} stroke={INK} strokeWidth={LD} />
+      <circle cx={0} cy={-RR} r={1.5} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
 
+      {/* ================= sprung body ================= */}
       <g transform={B}>
-        {/* rear frame loop */}
-        <path d={pipe([[62, -86], [30, -84], [4, -82], [-14, -80]], 2.6)} fill={BLK} stroke={INK} strokeWidth={LD} />
-        <path d={pipe([[58, -50], [22, -78]], 2.4)} fill={BLK} stroke={INK} strokeWidth={LD} />
-      </g>
-
-      {/* long valanced rear mudguard + tail lamp + plate */}
-      <Panel d={rearGuard} fill={MAROON} shade={MAROON_SH} sh={[1.4, -1.6]} rimW={[-0.6, 0.8]}>
-        <path d={`M${pol(RA, ro - 1.4, -70).join(' ')} A${ro - 1.4} ${ro - 1.4} 0 0 0 ${pol(RA, ro - 1.4, -150).join(' ')}`} stroke={GOLD} strokeWidth={0.5} fill="none" />
-      </Panel>
-      <g transform={B}>
-        <rect x={-38} y={-60} width={2.2} height={14} rx={0.6} fill="#D8D4CA" stroke={INK} strokeWidth={LD} transform="rotate(30 -37 -53)" />
-        <TailGlow x={-31} y={-65} brake={lights.brake} r={2.4} />
-        <Panel d="M-26 -70.4 L-32.6 -68.8 Q-35 -66 -33.6 -62.4 L-27 -63.6 Z" fill={CHROME} shade={CHROME_SH} sh={[0.6, -0.8]} stroke={LD + 0.2} />
-        <ellipse cx={-33.4} cy={-65.6} rx={1.4} ry={2.6} fill={tailFill(lights.brake)} stroke={INK} strokeWidth={LD} transform="rotate(-20 -33.4 -65.6)" />
-        {/* chrome grab rail */}
-        <path d={pipe([[14, -85], [-6, -86], [-14, -83.6], [-16, -79]], 2)} fill={CHROME} stroke={INK} strokeWidth={LD} />
-        <Indicator x={-18} y={-74} on={lights.right} r={1.9} stalkTo={[-11, -77]} />
-
-        {/* twin shock (near): chrome spring */}
-        <path d={tube([6, -37], [17, -79], 3.2)} fill={CHROME_SH} stroke={INK} strokeWidth={LD} />
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => {
-          const t = 0.18 + i * 0.1;
-          const x = 6 + (17 - 6) * t;
-          const y = -37 + (-79 + 37) * t;
-          return <path key={i} d={`M${x - 3} ${y + 0.4} L${x + 3} ${y - 1.4}`} stroke={CHROME} strokeWidth={1.4} strokeLinecap="round" />;
-        })}
-        <circle cx={6} cy={-37} r={1.6} fill={CHROME} stroke={INK} strokeWidth={LD} />
-        <circle cx={17} cy={-79} r={1.6} fill={CHROME} stroke={INK} strokeWidth={LD} />
-
-        {/* chrome header + long peashooter silencer (under the peg, past the rear axle) */}
-        <path d={pipe([[88, -80], [95, -62], [95, -42], [88, -30], [74, -27.6]], 3.6)} fill={CHROME} stroke={INK} strokeWidth={LD} />
-        <path d={pipe([[89, -78], [94, -62], [94, -46]], 1)} fill={CHROME_HI} />
-        <Panel d="M78 -24.6 L20 -37.6 L-18 -44.6 Q-23 -45.6 -23.6 -49.6 Q-23 -53.6 -18 -53 L20 -45.6 L76 -31.4 Q80 -30 80 -27.6 Z" fill={CHROME} shade={CHROME_SH} sh={[1, -2]} rimW={[-0.4, 0.8]}>
-          <path d="M70 -29.6 L-14 -49" stroke={CHROME_HI} strokeWidth={0.9} strokeLinecap="round" />
+        {/* deep valanced rear mudguard + tail lamp + indicators */}
+        <Panel d={arcBand([0, -RR], RR + 1.6, RR + 9.4, -178, -60, 2.4, 4.4)} fill={c.paint} shade={c.shade} sh={[1.6, -2.2]} rimW={[-0.4, 0.9]}>
+          <path d={`M${pol([0, -RR], RR + 8.2, -170).join(' ')} A${RR + 8.2} ${RR + 8.2} 0 0 1 ${pol([0, -RR], RR + 8.2, -68).join(' ')}`} fill="none" stroke={c.stripe} strokeWidth={0.5} />
         </Panel>
-        <ellipse cx={-22.6} cy={-49.4} rx={1.4} ry={4.4} fill={CHROME_SH} stroke={INK} strokeWidth={LD} transform="rotate(12 -22.6 -49.4)" />
+        {/* tail lamp housing on the mudguard end */}
+        <Panel d="M-33 -66 L-40.6 -65.4 Q-43 -61.6 -41 -57.4 L-33.4 -57.8 Z" fill={c.paint} shade={c.shade} sh={[0.6, -1]} />
+        <TailGlow x={-42} y={-61.6} brake={lights.brake} r={2.4} />
+        <ellipse cx={-41.6} cy={-61.6} rx={1.6} ry={3.6} fill={tailFill(lights.brake)} stroke={INK} strokeWidth={LD} />
+        <rect x={-38.6} y={-57} width={3} height={1.6} fill="#FFF6D8" stroke={INK} strokeWidth={0.4} />
+        <Indicator x={-36} y={-52.5} on={lights.right} stalkTo={[-31, -54]} r={2} />
+        {/* chrome grab rail around the mudguard + stay to the axle area */}
+        <path d={`M${pol([0, -RR], RR + 10.8, -66).join(' ')} A${RR + 10.8} ${RR + 10.8} 0 0 0 ${pol([0, -RR], RR + 10.8, -138).join(' ')}`} fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+        <path d={`M${pol([0, -RR], RR + 10.8, -66).join(' ')} A${RR + 10.8} ${RR + 10.8} 0 0 0 ${pol([0, -RR], RR + 10.8, -138).join(' ')}`} fill="none" stroke={c.chrome} strokeWidth={1.4} strokeLinecap="round" />
+        <Rod pts={[pol([0, -RR], RR + 8, -150), [-14, -46], [-5, -38]]} w={1.8} fill={c.chrome} />
+        <Rod pts={[[-18, -50], [20, -62]]} w={1.6} fill={BLK} />
 
-        {/* engine: long-stroke single, finned barrel, round side covers */}
-        <g transform="translate(78 -56) rotate(8)">
-          <Panel d="M-8 0 L-8 -24 L8 -24 L8 0 Z" fill="#26282C" shade={false} rim={false} />
-          {[-3, -7, -11, -15, -19].map((y) => (
+        {/* frame: rear loop + seat post, single downtube */}
+        <Rod pts={[[56, -72], [30, -72], [10, -70]]} w={2.6} fill={SATIN} />
+        <Rod pts={[[56, -72], [52, -56], [49, -40]]} w={3.2} fill={SATIN} />
+        <Rod pts={[[104, -86], [101, -64], [99, -42], [96, -22], [70, -17]]} w={3.2} fill={SATIN} />
+        <circle cx={pivot[0]} cy={-40} r={2.2} fill={METAL} stroke={INK} strokeWidth={LD} />
+
+        {/* twin shock (near): chrome spring on halcyon, black on default */}
+        <CoilShock a={shocks[0]} b={shocks[1]} spring={c.shock} body="#1C1D20" coils={9} />
+
+        {/* triangular toolbox cover + round airbox cover */}
+        <Panel d="M24 -66 L44 -66.6 Q48 -66.6 48 -62.6 L47 -44 Q46 -40.4 42 -41 L33 -43 Q24 -46 22 -55 L22 -62.4 Q22 -66 24 -66 Z" fill={c.paint} shade={c.shade} sh={[1.2, -1.6]}>
+          <path d="M27 -62.6 L43.4 -63 L42.6 -46 L34 -47.6 Q27 -50 26 -56 Z" fill="none" stroke={c.stripe} strokeWidth={0.5} />
+        </Panel>
+        <circle cx={44} cy={-62} r={1.6} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
+        <Panel d="M58 -70 A11 11.4 0 1 1 57.9 -70 Z" fill={BLK} shade={BLK_SH} sh={[1.4, -1.6]}>
+          <circle cx={58} cy={-58.6} r={7.6} fill="#26272B" />
+        </Panel>
+        <circle cx={58} cy={-58.6} r={7.6} fill="none" stroke="#3A3C41" strokeWidth={0.6} />
+
+        {/* ---- long-stroke single: deep fins ---- */}
+        <g transform="translate(84 -47) rotate(2)">
+          <path d="M-10 0 L-10 -25 L10 -25 L10 0 Z" fill="#232528" stroke={INK} strokeWidth={LD} />
+          {[-2.2, -4.6, -7, -9.4, -11.8, -14.2, -16.6, -19, -21.4].map((y) => (
             <g key={y}>
-              <rect x={-10.4} y={y - 1.1} width={20.8} height={2.2} rx={0.8} fill={ENG} stroke={INK} strokeWidth={0.5} />
-              <path d={`M-9.6 ${y - 0.8} L9.6 ${y - 0.8}`} stroke="#9AA0A6" strokeWidth={0.5} />
+              <rect x={-12.8} y={y - 0.9} width={25.6} height={1.7} rx={0.5} fill="#2C2E33" stroke={INK} strokeWidth={0.4} />
+              <path d={`M-12.2 ${y - 0.65} L12.2 ${y - 0.65}`} stroke={FIN} strokeWidth={0.45} />
             </g>
           ))}
-          <Panel d="M-11 -24.4 L11 -24.4 L11.4 -30 Q11 -33 7 -33 L-7 -33 Q-11 -33 -11.4 -30 Z" fill="#34363B" shade="#141517" sh={[1.4, -1.6]} rimW={[0, 0.7]} />
-          {[-26.6, -29.2].map((y) => (
-            <path key={y} d={`M-10.6 ${y} L10.6 ${y}`} stroke="#9AA0A6" strokeWidth={0.5} />
-          ))}
+          <Panel d="M-12.6 -23.4 L12.6 -23.4 L12.8 -27.4 Q12 -29.4 8 -29.4 L-8 -29.4 Q-12 -29.4 -12.8 -27.4 Z" fill="#2E3035" shade="#141517" sh={[1.2, -1.4]} rimW={[0, 0.6]} />
         </g>
+        {/* crankcase + big oval timing cover */}
         <Panel
-          d="M58 -54 C60 -60 70 -61 78 -58 L96 -56 C102 -50 104 -40 101 -32 C98 -26 92 -24 84 -24 L66 -24 C59 -24 55 -30 55 -38 Z"
+          d="M62 -48 C66 -51 72 -51 78 -49.4 L97 -48 C101 -46 103 -38 102 -30 C101 -22 95 -18.4 86 -18.4 L72 -18.4 C64 -18.4 60 -23 60 -30 L60.4 -42 Z"
           fill={ENG}
-          shade="#17181B"
-          sh={[2.2, -2.6]}
+          shade="#131416"
+          sh={[2, -2.4]}
         />
-        <Panel d="M84 -51 A12 10.6 0 1 1 83.9 -51 Z" fill={CHROME} shade={CHROME_SH} sh={[1.8, -1.8]} stroke={LD + 0.4}>
-          <path d="M77 -46 Q83 -49.6 90 -47" stroke={CHROME_HI} strokeWidth={0.8} fill="none" />
+        <Panel d="M68 -43 C74 -46 90 -46 94 -40 C97 -34 95 -26 88 -24 C80 -22 70 -24 67 -30 C65.4 -35 65.6 -40 68 -43 Z" fill="#383A40" shade="#1A1B1E" sh={[1.2, -1.4]} stroke={LD + 0.2}>
+          <path d="M72 -40 C78 -42.6 88 -42.6 91 -38" stroke={RIM} strokeWidth={0.6} fill="none" opacity={0.6} />
         </Panel>
-        <circle cx={85} cy={-40} r={3.6} fill="none" stroke={CHROME_SH} strokeWidth={0.8} />
-        <Panel d="M58 -52 Q64 -54 68 -50 L69 -36 Q66 -30 60 -31 Q55 -34 55.6 -42 Z" fill={CHROME} shade={CHROME_SH} sh={[1, -1.2]} stroke={LD + 0.3} />
+        <Cable d="M96 -66 Q102 -74 104 -84" />
 
-        {/* twin downtube cradle (near) */}
-        <path d={pipe([[105, -98], [103, -72], [100, -44], [92, -26], [70, -23]], 3.2)} fill={BLK} stroke={INK} strokeWidth={LD} />
-        <path d={pipe([[62, -88], [59, -50]], 3.2)} fill={BLK} stroke={INK} strokeWidth={LD} />
-        <circle cx={58} cy={-48} r={2} fill="#5A5E66" stroke={INK} strokeWidth={LD} />
+        {/* chrome header + long peashooter silencer */}
+        <Rod pts={[[92, -68], [100, -62], [103, -44], [101, -24], [94, -17], [70, -15.6], [40, -19]]} w={3.4} fill={c.chrome} hi="#FFFFFF" />
+        <Panel d="M42 -16.6 L30 -18.4 L-27 -24 Q-30 -24.6 -30 -27.6 Q-30 -30.6 -27 -30.8 L30 -27.4 L42 -22.2 Z" fill={c.chrome} shade={c.chromeSh} sh={[0.8, -1.8]} rim="#FFFFFF" rimW={[0, 0.7]} />
+        <path d="M30 -18.4 L30 -27.4" stroke={INK} strokeWidth={LD} />
+        <path d="M-22 -29 L26 -26" stroke="#FFFFFF" strokeWidth={0.7} strokeLinecap="round" opacity={0.9} />
+        <ellipse cx={-30} cy={-27.4} rx={1.2} ry={3.4} fill={c.chromeSh} stroke={INK} strokeWidth={LD} transform="rotate(6 -30 -27.4)" />
 
-        {/* air box + triangular side box */}
-        <Panel d="M64 -86 L44 -84 L40 -70 L60 -62 Z" fill={BLK} shade={BLK_SH} sh={[1, -1.2]} />
-        <Panel d="M58 -82.4 L32 -77.4 Q30 -76 31.6 -72.6 L40 -62.6 Q42 -61 45 -61.4 L55 -63.4 Q57.6 -64.4 58 -67 Z" fill={MAROON} shade={MAROON_SH} sh={[1.4, -1.6]} rimW={[-0.6, 0.8]}>
-          <path d="M54 -78.6 L35 -75 L43 -65.4 L53.6 -67.4 Z" fill="none" stroke={GOLD} strokeWidth={0.5} />
-        </Panel>
-        <ellipse cx={47} cy={-71} rx={3.4} ry={2.2} fill={CHROME} stroke={INK} strokeWidth={LD} />
-
-        {/* teardrop tank: maroon, gold pinstripe, rubber knee pad, blank chrome badge */}
+        {/* teardrop tank with knee pad + pinstripes, blank badge area */}
         <Panel
-          d="M105 -99 C104 -105.6 98 -109.4 88 -109.4 C78.6 -109.4 71 -105.4 66 -97.6 L64 -91.6 C71 -88.6 82 -87.6 92 -88.2 C98.6 -89 102.6 -91.6 105 -94.6 Z"
-          fill={MAROON}
-          shade={MAROON_SH}
-          sh={[3.2, -3.6]}
+          d="M101 -79 C102.6 -86 99 -91 92 -92.6 C84 -94 72 -93.6 64 -90.4 C59 -88.4 56.4 -85 55.6 -80 L56 -76.6 C62 -74.6 74 -74 86 -74.2 L100 -75.6 Z"
+          fill={c.paint}
+          shade={c.shade}
+          sh={[3, -3.6]}
           rimW={[-1, 1.1]}
         >
-          <path d="M70 -103 C77 -107.6 87 -108.6 99 -106.8" stroke={MAROON_HI} strokeWidth={2} fill="none" strokeLinecap="round" />
-          <path d="M74 -104.6 C80 -107 88 -107.6 96 -107" stroke="#F2C9D0" strokeWidth={0.6} fill="none" strokeLinecap="round" />
-          <path d="M101.6 -97.6 C100 -103 95 -105.6 88 -105.6 C80 -105.6 74 -102.4 70.4 -97 L69.6 -94 C76 -92 86 -91.6 94 -92.2 C98.6 -93 101 -95 101.6 -97.6 Z" fill="none" stroke={GOLD} strokeWidth={0.6} />
-          <ellipse cx={92} cy={-98.6} rx={5.4} ry={3.4} fill={CHROME} stroke={INK} strokeWidth={LD} />
-          <ellipse cx={92} cy={-98.6} rx={3.8} ry={2.1} fill="#E9E4D6" stroke={CHROME_SH} strokeWidth={0.4} />
+          <path d="M60 -88 C70 -92 84 -92.6 96 -90.4" fill="none" stroke={c.hi} strokeWidth={1.8} strokeLinecap="round" opacity={0.85} />
+          <path d="M80 -85.6 C86 -87.4 94 -87 97.4 -84 C98.4 -80.6 96 -78 90 -77.6 C84 -77.4 80 -78.6 79 -81 C78.6 -83.4 79 -84.8 80 -85.6 Z" fill="none" stroke={c.stripe} strokeWidth={0.6} />
+          <path d="M58 -79.6 C70 -77.4 86 -77.2 99.4 -78.6" fill="none" stroke={c.stripe} strokeWidth={0.5} />
         </Panel>
-        <Panel d="M77 -98 Q71.6 -98 70.4 -94.6 Q70.2 -91.6 73.4 -91.2 L80 -91 Q82.6 -91.4 82.6 -94 Q82.2 -97.6 77 -98 Z" fill="#2A2B2E" shade={false} rimW={[-0.4, 0.5]} stroke={LD + 0.3}>
-          {[0, 1, 2].map((i) => (
-            <path key={i} d={`M71 ${-95.8 + i * 1.8} L82 ${-95.8 + i * 1.8}`} stroke="#45474C" strokeWidth={0.5} />
-          ))}
-        </Panel>
-
-        {/* sprung saddle + springs, separate pillion pad */}
-        {[30, 36].map((x) => (
-          <g key={x}>
-            <path d={`M${x} -78 L${x + 1} -70`} stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
-            {[0, 1, 2, 3].map((i) => (
-              <path key={i} d={`M${x - 1.4} ${-77 + i * 2} L${x + 2.4} ${-76.2 + i * 2}`} stroke={CHROME} strokeWidth={1} strokeLinecap="round" />
-            ))}
-          </g>
+        <path d="M60 -84.4 C64 -86 72 -86.6 77 -85.4 L76.4 -78.6 C70 -78 64 -78.4 60.4 -79.6 Z" fill="#1A1B1D" stroke={INK} strokeWidth={LD} />
+        {[63, 66, 69, 72, 75].map((x) => (
+          <path key={x} d={`M${x} -85 L${x} -78.8`} stroke="#323438" strokeWidth={0.5} />
         ))}
-        <Panel
-          d="M70 -93 C66 -87.6 58 -84 50 -83.2 Q40 -82.4 33 -83.2 Q26.6 -84.4 27 -80.4 Q28 -77 33 -76.6 Q44 -75.6 56 -77 Q66 -79 70 -87 Z"
-          fill={LEATHER}
-          shade={LEATHER_SH}
-          sh={[1.2, -1.8]}
-          rimW={[-0.5, 0.7]}
-        >
-          <path d="M66 -86 C58 -81.6 48 -80 34 -80.6" stroke="#5A4434" strokeWidth={0.5} fill="none" strokeDasharray="1.2 1" />
-        </Panel>
-        <Panel d="M23 -82 Q23.6 -87.6 17 -87.6 L1 -87.6 Q-4 -87.4 -4 -83.6 L-3 -80.6 L21 -80.4 Z" fill={LEATHER} shade={LEATHER_SH} sh={[0.8, -1.4]} rimW={[-0.5, 0.7]} />
+        <rect x={84} y={-94.2} width={7} height={1.8} rx={0.9} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
 
-        {/* rubber foot peg + brake pedal */}
-        <path d={pipe([[peg[0] - 1, peg[1] + 3], [peg[0] + 2, peg[1] + 9]], 2.4)} fill={ENG} stroke={INK} strokeWidth={LD} />
-        <rect x={peg[0] - 5.4} y={peg[1]} width={10.8} height={3.4} rx={1.7} fill="#1A1B1D" stroke={INK} strokeWidth={LD} />
-        <Line d={`M${peg[0] + 3} ${peg[1] + 4} L${peg[0] + 14} ${peg[1] + 7}`} w={1.4} c={CHROME_SH} />
+        {/* single saddle */}
+        <Panel
+          d="M56 -82 C52 -80.6 46 -79.8 38 -80.2 C30 -80.6 24 -82.6 20 -82.6 Q17.6 -82.2 17.8 -79 L18.8 -75.6 Q20 -73.6 24 -73.8 L52 -74.4 Q56.6 -75.4 57 -79 Z"
+          fill={c.seat}
+          shade={c.seatSh}
+          sh={[1, -1.6]}
+          rimW={[-0.5, 0.8]}
+        />
+        <path d="M22 -76 L52 -76.4" stroke={c.seatSh} strokeWidth={0.5} strokeDasharray="1 0.8" />
+
+        {/* rider peg + brake pedal */}
+        <Footpeg at={[59, -30]} hanger={[62, -36]} len={9} />
+        <Line d="M62 -27 L74 -24.4" w={1.4} c={INK} />
+
+        {/* ---- front end, sprung: fork shrouds + casquette ---- */}
+        <Panel d={tube(fp(34), fp(70), 5.6, 6, false)} fill={BLK} shade={BLK_SH} sh={[1.6, 0.6]} rim="#4A4E55" rimW={[-0.5, -0.2]} ht={false} />
+        <Panel d={tube(fp(52, -7), fp(52, 3.6), 3.2, 3.2, false)} fill={SATIN} shade={false} stroke={LD + 0.3} />
       </g>
 
-      {/* fork: alloy lower legs (static), front mudguard + chrome stays */}
-      <Panel d={tube(fp(3), fp(33 + bob * 0.9), 4.6, 4.4, false)} fill="#C2C6CB" shade="#7E848B" sh={[1.2, 0.5]} ht={false} rimW={[-0.5, -0.2]} />
-      <Panel d={tube(fp(-2.5, 0.4), fp(9, 0.4), 6, 5.4, true)} fill="#C2C6CB" shade={false} rim={false} stroke={LD + 0.3} />
-      <circle cx={FA[0]} cy={FA[1]} r={1.6} fill={CHROME} stroke={INK} strokeWidth={0.6} />
-      <Line d={`M${FA[0] + 1} ${FA[1] - 1} L${pol(FA, fi + 0.5, -35).join(' ')}`} w={1.2} c={CHROME_SH} />
-      <Line d={`M${FA[0] - 1} ${FA[1] - 1} L${pol(FA, fi + 0.5, -140).join(' ')}`} w={1.2} c={CHROME_SH} />
-      <Panel d={frontGuard} fill={MAROON} shade={MAROON_SH} sh={[0.8, -1.4]} rimW={[-0.4, 0.9]}>
-        <path d={`M${pol(FA, fo - 1.4, -150).join(' ')} A${fo - 1.4} ${fo - 1.4} 0 0 1 ${pol(FA, fo - 1.4, -28).join(' ')}`} stroke={GOLD} strokeWidth={0.5} fill="none" />
+      {/* fork: chrome stanchion + black slider (unsprung), valanced front mudguard + stay */}
+      <Panel d={tube(fp(18), fp(36 + bob * 0.9), 3.6, 3.6, false)} fill={c.chrome} shade={false} rim="#FFFFFF" rimW={[-0.4, -0.2]} />
+      <Panel d={tube(fp(-2.4, 0.4), fp(19), 5.6, 5, true)} fill={BLK} shade={false} rim="#4A4E55" rimW={[-0.5, -0.2]} />
+      <circle cx={FA[0]} cy={FA[1]} r={1.6} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
+      <Panel d={arcBand(FA, FR + 1.8, FR + 7.4, -198, -30, 3.4, 2.6)} fill={c.paint} shade={c.shade} sh={[1.2, -1.6]} rimW={[-0.3, 0.9]}>
+        <path d={`M${pol(FA, FR + 6.4, -190).join(' ')} A${FR + 6.4} ${FR + 6.4} 0 0 1 ${pol(FA, FR + 6.4, -36).join(' ')}`} fill="none" stroke={c.stripe} strokeWidth={0.5} />
       </Panel>
+      <Rod pts={[pol(FA, FR + 3, -165), [FA[0] - 5, FA[1] - 3]]} w={1.4} fill={c.chrome} />
+      <Rod pts={[pol(FA, FR + 3, -24), [FA[0] + 6, FA[1] - 4]]} w={1.4} fill={c.chrome} />
+      <Cable d={`M${fp(10, -2.6).join(' ')} Q${fp(40, -7).join(' ')} ${fp(66, -6).join(' ')}`} />
 
       <g transform={B}>
-        {/* fork covers (tins) */}
-        <Panel d={tube(fp(31), fp(60), 6, 6.2, false)} fill={BLK} shade={false} rimW={[-0.6, -0.3]} />
-        <path d={`M${fp(33, 1.8).join(' ')} L${fp(58, 1.8).join(' ')}`} stroke="#5E626A" strokeWidth={0.6} strokeLinecap="round" />
-        <Panel d={tube(fp(58, -7), fp(58, 3.6), 3.2, 3.2, false)} fill={CHROME_SH} shade={false} stroke={LD + 0.3} />
-        <Panel d={tube(fp(77, -8), fp(77, 3.6), 3, 3, false)} fill={CHROME_SH} shade={false} stroke={LD + 0.3} />
-
-        {/* casquette nacelle */}
-        <Panel d={`M${H(-13, -9)} Q${H(-9, -13.6)} ${H(-1, -11.4)} L${H(1, 9.6)} Q${H(-6, 12.6)} ${H(-12, 7)} Q${H(-15, 0)} ${H(-13, -9)} Z`} fill={MAROON} shade={MAROON_SH} sh={[1.6, -2]} rimW={[-0.6, 0.8]}>
-          <path d={`M${H(-11, -9.4)} Q${H(-7, -12)} ${H(-2, -10.6)}`} stroke={GOLD} strokeWidth={0.5} fill="none" />
-        </Panel>
-        {/* speedo pod */}
-        <g transform={`translate(${hl[0] - 9} ${hl[1] - 14}) rotate(-22)`}>
-          <Panel d="M-4.4 1.4 L-4.4 -1 Q-4.4 -4.4 0 -4.4 Q4.4 -4.4 4.4 -1 L4.4 1.4 Z" fill={CHROME} shade={CHROME_SH} sh={[0.6, -0.8]} stroke={LD + 0.3} />
-          <ellipse cx={0} cy={-3.8} rx={3.4} ry={0.9} fill="#F2EEE4" stroke={INK} strokeWidth={0.4} />
+        {/* casquette nacelle with tiger-eye pilot lamp + speedo pod */}
+        {lights.head ? <Glow cx={hl[0] + 10} cy={hl[1]} r={28} color="#FFF3C4" o={0.55} /> : null}
+        <Panel d={`M${fp(66, -6).join(' ')} L${hl[0] - 6} ${hl[1] - 12.6} Q${hl[0]} ${hl[1] - 13.4} ${hl[0] + 4} ${hl[1] - 10} L${hl[0] + 4} ${hl[1] + 9} Q${hl[0]} ${hl[1] + 11} ${hl[0] - 8} ${hl[1] + 9} L${fp(54, -4).join(' ')} Z`} fill={c.paint} shade={c.shade} sh={[1.6, -2]} />
+        <path d={`M${hl[0] - 2} ${hl[1] - 12.6} Q${hl[0] + 5} ${hl[1] - 13.4} ${hl[0] + 8.4} ${hl[1] - 10.2} L${hl[0] + 6} ${hl[1] - 9} Q${hl[0] + 3} ${hl[1] - 10.4} ${hl[0] - 1} ${hl[1] - 10.4} Z`} fill={c.paint} stroke={INK} strokeWidth={LD} />
+        <circle cx={hl[0] - 9} cy={hl[1] + 1} r={2.2} fill={c.chrome} stroke={INK} strokeWidth={LD} />
+        <circle cx={hl[0] - 9} cy={hl[1] + 1} r={1.2} fill={lights.head ? '#FFF6D8' : '#8A93A0'} />
+        <ellipse cx={hl[0] + 4} cy={hl[1]} rx={3.8} ry={9.4} fill={c.chrome} stroke={INK} strokeWidth={LW} />
+        <ellipse cx={hl[0] + 4.4} cy={hl[1]} rx={2.8} ry={7.8} fill={lights.head ? '#FFF7DD' : '#3A4049'} stroke={INK} strokeWidth={0.6} />
+        <path d={`M${hl[0] + 3.2} ${hl[1] - 6.2} Q${hl[0] + 5} ${hl[1] - 6.6} ${hl[0] + 6} ${hl[1] - 4.2}`} stroke={RIM} strokeWidth={0.6} fill="none" strokeLinecap="round" />
+        <g transform={`translate(${hl[0] - 10} ${hl[1] - 13.4}) rotate(-12)`}>
+          <Panel d="M-4.6 1.4 L-4.6 -2 Q-4.6 -4.2 -2.4 -4.2 L2.4 -4.2 Q4.6 -4.2 4.6 -2 L4.6 1.4 Z" fill={c.chrome} shade={false} rimW={[0.5, 0.5]} stroke={LD + 0.3} />
+          <path d="M-3 -3.4 L3 -3.4" stroke="#4A4E55" strokeWidth={0.7} strokeLinecap="round" />
         </g>
-        {/* pilot lamp (near) */}
-        <Line d={`M${H(-6, 6)} L${H(-3, 11)}`} w={1.3} c={CHROME_SH} />
-        <circle cx={hl[0] - 2.4} cy={hl[1] + 12.4} r={2.7} fill={CHROME} stroke={INK} strokeWidth={LD} />
-        <circle cx={hl[0] - 1.8} cy={hl[1] + 12.4} r={1.6} fill={lights.head ? '#FFF7DD' : '#C9B98A'} stroke={INK} strokeWidth={0.4} />
-        {/* round headlamp, chrome bezel */}
-        {lights.head ? <Glow cx={hl[0] + 9} cy={hl[1]} r={26} color="#FFF3C4" o={0.55} /> : null}
-        <Panel d={`M${H(3, -9.8)} L${H(-3, -9.8)} A9.8 9.8 0 0 0 ${H(-3, 9.8)} L${H(3, 9.8)} Z`} fill={BLK} shade={BLK_SH} sh={[1.6, -2]} />
-        <ellipse cx={hl[0] + 3.4} cy={hl[1]} rx={4.6} ry={10} fill={CHROME} stroke={INK} strokeWidth={LW} />
-        <ellipse cx={hl[0] + 3.8} cy={hl[1]} rx={3.2} ry={8.2} fill={lights.head ? '#FFF7DD' : '#D9DCD3'} stroke={INK} strokeWidth={0.6} />
-        <path d={`M${H(2.6, -6.6)} Q${H(4.8, -7.4)} ${H(5.8, -4.6)}`} stroke={RIM} strokeWidth={0.7} fill="none" strokeLinecap="round" />
-        <Indicator x={hl[0] - 8} y={hl[1] + 14.6} on={lights.right} r={1.9} stalkTo={[hl[0] - 12, hl[1] + 11]} />
+        <Indicator x={hl[0] - 5} y={hl[1] + 11.6} on={lights.right} stalkTo={[hl[0] - 9, hl[1] + 8]} r={2} />
 
-        {/* wide swept-back chrome bar, grip, round mirror */}
-        <path d={pipe([fp(78, -1), [HAND[0] + 13, HAND[1] - 3.4], [HAND[0] + 7, HAND[1] - 1.4], [HAND[0] + 3.4, HAND[1] - 0.2]], 2.4)} fill={CHROME} stroke={INK} strokeWidth={LD} />
-        <path d={tube([HAND[0] + 3.6, HAND[1]], [HAND[0] - 3.6, HAND[1] + 0.2], 3.8, 3.8)} fill="#141416" stroke={INK} strokeWidth={LD} />
-        <rect x={HAND[0] + 3} y={HAND[1] - 2.6} width={3} height={4.4} rx={1} fill={CHROME_SH} stroke={INK} strokeWidth={LD} />
-        <Line d={`M${HAND[0] + 4} ${HAND[1] - 2} L${HAND[0] + 3} ${HAND[1] - 18}`} w={1.3} c={CHROME_SH} />
-        <ellipse cx={HAND[0] + 3} cy={HAND[1] - 21.6} rx={2.4} ry={4} fill={CHROME} stroke={INK} strokeWidth={LW} />
+        {/* pulled-back bar, grip, lever, round mirror */}
+        <Rod pts={[[hl[0] - 18, hl[1] - 12], [grip[0] + 12, grip[1] - 6], [grip[0] + 4, grip[1]]]} w={2.4} fill={c.chrome} />
+        <path d={tube([grip[0] + 4, grip[1]], [grip[0] - 4, grip[1] + 0.6], 3.8, 3.8)} fill="#141416" stroke={INK} strokeWidth={LD} />
+        <rect x={grip[0] + 3.6} y={grip[1] - 2.8} width={3.6} height={4.6} rx={1} fill={SATIN} stroke={INK} strokeWidth={LD} />
+        <Line d={`M${grip[0] + 5} ${grip[1] + 0.6} Q${grip[0] + 9} ${grip[1] + 2.6} ${grip[0] + 12} ${grip[1] + 2.8}`} w={1.3} c={c.chrome} />
+        <Cable d={`M${grip[0] + 6} ${grip[1] + 2} Q${grip[0] + 14} ${grip[1] + 14} ${fp(58, -6)[0]} ${fp(58, -6)[1]}`} />
+        <Mirror base={[grip[0] + 5, grip[1] - 1.6]} head={[grip[0] + 4, grip[1] - 24]} fill={c.chrome} stalk={c.chrome} />
       </g>
     </g>
   );

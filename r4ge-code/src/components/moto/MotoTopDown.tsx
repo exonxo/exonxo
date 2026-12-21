@@ -49,16 +49,19 @@ type TD = {
   fenderFill?: string;
   /** crash bars / tank guards, drawn as a thick ink-cased tube path */
   bars?: string;
+  /** carry the centre stripe over the nose fairing (sport shapes) */
+  noseStripe?: boolean;
   /** right-side silencer: x centre, y range, width */
   exhaust?: {x: number; y0: number; y1: number; w: number; fill: string};
 };
 
 const half = (v: BikeVariant) => (BIKE[v].rearX + BIKE[v].frontX) / 2;
 
-const make = (v: BikeVariant): TD => {
+/** `shape` picks the outline family; `v` supplies the dimensions. */
+const make = (v: BikeVariant, shape: BikeVariant = v): TD => {
   const m = half(v);
   const Y = (x: number) => +(m - x).toFixed(2);
-  if (v === 'ronin')
+  if (shape === 'ronin')
     return {
       frontTyre: [11, 2 * 29.3],
       rearTyre: [13, 2 * 30.7],
@@ -81,7 +84,7 @@ const make = (v: BikeVariant): TD => {
       stripeFrom: Y(102),
       stripeTo: Y(66),
     };
-  if (v === 'sport')
+  if (shape === 'sport')
     return {
       frontTyre: [12, 60],
       rearTyre: [18, 60],
@@ -104,7 +107,7 @@ const make = (v: BikeVariant): TD => {
       stripeFrom: Y(149),
       stripeTo: Y(-24),
     };
-  if (v === 'adventure')
+  if (shape === 'adventure')
     return {
       frontTyre: [9, 70],
       rearTyre: [14, 66],
@@ -130,7 +133,7 @@ const make = (v: BikeVariant): TD => {
       cases: {y0: Y(14), y1: Y(-40), x0: 14, x1: 34, r: 2.5, fill: '#C4C8CD', shade: '#7E848B'},
       rack: {y0: Y(8), y1: Y(-36), half: 11},
     };
-  if (v === 'himalayan')
+  if (shape === 'himalayan')
     return {
       frontTyre: [9, 69.6],
       rearTyre: [14, 65.6],
@@ -158,7 +161,7 @@ const make = (v: BikeVariant): TD => {
       bars: `M-19 ${Y(116)} L-24 ${Y(104)} L-24 ${Y(84)} L-20 ${Y(70)} M19 ${Y(116)} L24 ${Y(104)} L24 ${Y(84)} L20 ${Y(70)}`,
       exhaust: {x: 15, y0: Y(54), y1: Y(12), w: 9, fill: '#2A2B2F'},
     };
-  if (v === 'ktm390adv')
+  if (shape === 'ktm390adv')
     return {
       frontTyre: [10, 66.2],
       rearTyre: [13, 64],
@@ -185,7 +188,7 @@ const make = (v: BikeVariant): TD => {
       rack: {y0: Y(2), y1: Y(-30), half: 9},
       exhaust: {x: 14, y0: Y(46), y1: Y(10), w: 8, fill: '#3A3C40'},
     };
-  if (v === 'classic')
+  if (shape === 'classic')
     return {
       frontTyre: [10, 66.2],
       rearTyre: [12, 65],
@@ -211,7 +214,7 @@ const make = (v: BikeVariant): TD => {
       stripeTo: Y(66),
       exhaust: {x: 13, y0: Y(60), y1: Y(-20), w: 7, fill: '#D3D7DC'},
     };
-  if (v === 'xtreme125')
+  if (shape === 'xtreme125')
     return {
       frontTyre: [9, 59.4],
       rearTyre: [12, 62.4],
@@ -237,7 +240,7 @@ const make = (v: BikeVariant): TD => {
       stripeTo: Y(70),
       exhaust: {x: 12, y0: Y(52), y1: Y(18), w: 7, fill: '#2A2B2F'},
     };
-  if (v === 'speed400')
+  if (shape === 'speed400')
     return {
       frontTyre: [11, 58.6],
       rearTyre: [15, 61.2],
@@ -299,6 +302,48 @@ const SPEC: Record<BikeVariant, TD> = {
   classic: make('classic'),
   xtreme125: make('xtreme125'),
   speed400: make('speed400'),
+  // ---- Ep02 crew bikes: nearest outline family, own dimensions + paint
+  cb350rs: {
+    ...make('cb350rs', 'speed400'),
+    frontTyre: [10, 2 * BIKE.cb350rs.frontR],
+    rearTyre: [13, 2 * BIKE.cb350rs.rearR],
+    bodyFill: '#18191C',
+    bodyShade: '#060607',
+    frontFill: '#18191C',
+    fenderFill: '#18191C',
+    forkFill: '#2A2C31',
+    stripe: '#F2C230',
+  },
+  r15: {
+    ...make('r15', 'sport'),
+    frontTyre: [10, 2 * BIKE.r15.frontR],
+    rearTyre: [14, 2 * BIKE.r15.rearR],
+    bodyFill: '#141518',
+    bodyShade: '#050506',
+    frontFill: '#141518',
+    armFill: '#8E939A',
+    forkFill: '#B8902C',
+    stripe: '#1F5BFF',
+    stripeW: 2.2,
+    noseStripe: true,
+  },
+  xpulse210: {
+    ...make('xpulse210', 'ktm390adv'),
+    frontTyre: [9, 2 * BIKE.xpulse210.frontR],
+    rearTyre: [12, 2 * BIKE.xpulse210.rearR],
+    bodyFill: '#1E4FA8',
+    bodyShade: '#12306A',
+    frontFill: '#F2F2F0',
+    fenderFill: '#F2F2F0',
+    stripe: '#F2F2F0',
+  },
+};
+SPEC.sport.noseStripe = true;
+
+/** paint overrides for named liveries (see LIVERIES in geometry.ts) */
+const LIVERY_TD: Record<string, Partial<TD>> = {
+  'classic:halcyon-green': {bodyFill: '#2F4A3A', bodyShade: '#18261E', frontFill: '#2F4A3A', fenderFill: '#2F4A3A', stripe: '#E8DDB8'},
+  'himalayan:hanle-black': {bodyFill: '#1C1D20', bodyShade: '#08080A', frontFill: '#1C1D20', stripe: '#3A3C41'},
 };
 
 const Lamp: React.FC<{x: number; y: number; on: boolean; rx?: number; ry?: number}> = ({x, y, on, rx = 3, ry = 2.4}) => (
@@ -315,9 +360,11 @@ export const MotoTopDown: React.FC<{
   indicator?: 'left' | 'right' | null;
   brakeLight?: boolean;
   headlight?: boolean;
-}> = ({variant, look, frame, indicator = null, brakeLight = false, headlight = true}) => {
+  /** named paint scheme, e.g. 'halcyon-green' (classic), 'hanle-black' (himalayan) */
+  livery?: string;
+}> = ({variant, look, frame, indicator = null, brakeLight = false, headlight = true, livery}) => {
   const spec = BIKE[variant];
-  const t = SPEC[variant];
+  const t: TD = livery && LIVERY_TD[`${variant}:${livery}`] ? {...SPEC[variant], ...LIVERY_TD[`${variant}:${livery}`]} : SPEC[variant];
   const on = blinkOn(frame);
   const L = indicator === 'left' && on;
   const R = indicator === 'right' && on;
@@ -392,7 +439,7 @@ export const MotoTopDown: React.FC<{
       {headlight ? <Glow cx={0} cy={yFront - t.frontTyre[1] / 2 - 8} r={28} color="#FFF5D0" o={0.5} /> : null}
       {t.fender ? <Panel d={t.fender} fill={t.fenderFill ?? (variant === 'ronin' ? '#1E1F22' : '#E6E2D8')} shade={false} rimW={[0.6, -0.6]} /> : null}
       <Panel d={t.front} fill={t.frontFill} shade={t.bodyShade} sh={[-2, 2]} rimW={[1, -1]} />
-      {variant === 'sport' ? <path d={`M0 ${t.stripeFrom} L0 ${yFront + 2}`} stroke={t.stripe} strokeWidth={t.stripeW} /> : null}
+      {t.noseStripe ? <path d={`M0 ${t.stripeFrom} L0 ${yFront + 2}`} stroke={t.stripe} strokeWidth={t.stripeW} /> : null}
       <path d={t.lens} stroke={headlight ? '#FFF6D8' : '#6E7C90'} strokeWidth={2.6} fill="none" />
       {t.screen ? <path d={t.screen} fill="#8FA0B5" stroke={INK} strokeWidth={LD} opacity={0.9} /> : null}
 

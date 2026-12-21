@@ -3,7 +3,8 @@
 An animated Instagram Reel / YouTube Short for **R4GE** (Riders 4 All Ground Exploration, @r4ge.crew):
 group-riding basics, about 80% practical education and 20% humour. The whole thing is built in code with
 [Remotion](https://www.remotion.dev) (React + TypeScript): every frame is drawn as SVG, and there is
-no stock footage, no samples and no copyrighted music.
+no stock footage and no copyrighted music (the only recorded samples are two public-domain
+laugh/sigh clips used in Ep02, sources in `public/audio/sfx/_src/SOURCES.json`).
 
 - 1080×1920, 30 fps, **60 s** (1800 frames), 8 scenes, H.264 + AAC; ends on a "Join us, link in bio" end card
 - The previous cut ("Bro Thinks He's the Main Character", 58 s) is kept as compositions `Ep01V1` / `Ep01V1Cover`
@@ -30,6 +31,25 @@ no stock footage, no samples and no copyrighted music.
 | Episode template | `src/episodes/_template/` (see `TEMPLATE.md`) |
 
 `out/` is git-ignored. Re-render with the commands below.
+
+## Episode 02: "Every Riding Group Has These 5 Guys" (90 s)
+
+Biker sitcom on one Sunday breakfast ride out of Kolkata; the Captain narrates, the crew interrupts.
+Brief: `docs/EP02-BRIEF.md`. Script + timestamped dialogue/SFX/music sheet: `docs/SCRIPT-EP02.md`
+(regenerate with `npx tsx scripts/ep02-docs.ts`).
+
+| What | Where |
+|---|---|
+| Final video (music) | `out/R4GE-Code-Ep02.mp4` (`npx remotion render Ep02 out/R4GE-Code-Ep02.mp4`) |
+| Final video (no music + no character stings, for trending audio) | `out/R4GE-Code-Ep02-no-music.mp4` (props `{"bgm":false}`) |
+| Reel cover | `out/R4GE-Code-Ep02-cover.png` (`npx remotion still Ep02Cover …`) |
+| Subtitles | `public/subtitles/ep02.srt` / `.vtt` (Bengali lines: romanised + English translation) |
+| Editable VO script / casting | `src/episodes/ep02/vo-script.json` (six Sarvam voices; Bengali lines in `tts`) |
+| Voice files | `public/audio/vo/e2_*.wav` (processed), raw takes in `public/audio/vo/raw/` |
+| Timeline / cues / sound map | `src/episodes/ep02/timeline.ts` (from real take lengths), `cues.ts`, `sound.ts` |
+| Music + SFX | `scripts/gen_audio_ep02.py` → `ep02_groove`, `ep02_resolve`, stings, SFX (see `docs/AUDIO.md` §8) |
+| Reusable kits | bikes `cb350rs` / `r15` / `xpulse210` + liveries (`src/components/moto/`), cast poses / `SeatedFront` / `LatifAsleep` / `CaptainToCamera` (`src/components/characters/`), sets `KolkataMeetPoint` / `LatifRoom` / `ExpresswayChase` / `ScenicStop` / `RoadsideFix` / `RestArea` / `DhabaTable*` (`src/components/env/`), HUD `src/components/hud/ep02/` |
+| Previews | `dev-bikes2-*`, `dev-cast2-*`, `dev-env2-*`, `dev-hud2-*`, `dev-audio-ep02` |
 
 ## Setup
 

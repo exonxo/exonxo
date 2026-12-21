@@ -189,6 +189,29 @@ def main() -> None:
             continue
         path = ROOT / "public" / "audio" / "vo" / f"{lid}.wav"
         audio, dur = load16k(path)
+        # ep02+: "[BEEP]" caption tokens are censor beeps played by the sound map right AFTER the take,
+        # not words in the audio; they are timed after the line instead of being aligned.
+        all_tokens = line["caption"].split()
+        beeps = [t for t in all_tokens if t.upper().startswith("[BEEP]")]
+        spoken = [t for t in all_tokens if not t.upper().startswith("[BEEP]")]
+        if line.get("language", "en-IN") != "en-IN":
+            # non-English take (Bengali): whisper small.en can't transcribe it, so words are spread by
+            # length over the voiced span and snapped to energy onsets.
+            total = sum(len(t) for t in spoken)
+            t0, words = 0.05, []
+            for t in spoken:
+                d = (dur - 0.1) * len(t) / total
+                words.append({"text": t, "startSec": round(t0, 3), "endSec": round(t0 + d, 3)})
+                t0 += d
+            refine_with_energy(words, audio, dur)
+            for b in beeps:
+                words.append({"text": b, "startSec": round(dur + 0.02, 3), "endSec": round(dur + 0.42, 3)})
+            rec = {"id": lid, "file": f"audio/vo/{lid}.wav", "durationSec": round(dur, 3),
+                   "durationFrames": int(math.ceil(dur * FPS)), "words": words,
+                   "whisperText": "(" + line.get("language", "") + ", not transcribed)", "matchScore": None, "beepAfter": bool(beeps)}
+            lines.append(rec)
+            print(f"-- {lid:16s} {dur:5.2f}s  {line.get('language')} (length-weighted timing, {len(beeps)} beep)")
+            continue
         segs, _ = model.transcribe(audio, language="en", word_timestamps=True, beam_size=5,
                                    condition_on_previous_text=False, vad_filter=False)
         wwords, texts = [], []
@@ -196,9 +219,11 @@ def main() -> None:
             texts.append(s.text.strip())
             for w in s.words or []:
                 wwords.append({"word": w.word.strip(), "start": float(w.start), "end": float(w.end)})
-        tokens = line["caption"].split()
+        tokens = spoken
         words, score = align(tokens, wwords, dur)
         refine_with_energy(words, audio, dur)
+        for b in beeps:
+            words.append({"text": b, "startSec": round(dur + 0.02, 3), "endSec": round(dur + 0.42, 3)})
         rec = {"id": lid, "file": f"audio/vo/{lid}.wav", "durationSec": round(dur, 3),
                "durationFrames": int(math.ceil(dur * FPS)), "words": words,
                "whisperText": " ".join(texts), "matchScore": round(score, 3)}

@@ -107,6 +107,7 @@ export const buildCues = (episode = 'ep01', placementArg) => {
   const warnings = [];
   const cues = [];
   for (const line of script.lines) {
+    if (line.subtitles === false) continue; // e.g. Ep02's duplicate overlapping "Done!" takes
     const t = timings.lines.find((x) => x.id === line.id);
     if (!t) {
       warnings.push(`no timings for ${line.id}`);
@@ -121,8 +122,17 @@ export const buildCues = (episode = 'ep01', placementArg) => {
       start: t0 + w.startSec,
       end: t0 + w.endSec,
     }));
-    for (const ch of chunkWords(words)) {
-      cues.push({id: line.id, start: ch[0].start, end: Math.max(ch[ch.length - 1].end + TAIL_SEC, ch[0].start + MIN_CUE_SEC), lines: wrap(ch) ?? [ch.map((w) => w.text).join(' ')], voEnd: t0 + t.durationSec});
+    const chunks = chunkWords(words);
+    // a lone censor token joins the chunk before it
+    if (chunks.length > 1 && chunks[chunks.length - 1].every((w) => /^\[BEEP\]/.test(w.text))) chunks[chunks.length - 2].push(...chunks.pop());
+    for (const [ci, ch] of chunks.entries()) {
+      const shown = ch.filter((w) => !/^\[BEEP\]/.test(w.text));
+      const beep = shown.length < ch.length;
+      let lines = wrap(shown) ?? [shown.map((w) => w.text).join(' ')];
+      if (beep) lines[lines.length - 1] += ' [BEEP]!';
+      // non-English line: the English meaning goes under the last romanised cue (one extra line)
+      if (line.translation && ci === chunks.length - 1) lines = [...lines, `(${line.translation})`];
+      cues.push({id: line.id, start: ch[0].start, end: Math.max(ch[ch.length - 1].end + TAIL_SEC, ch[0].start + MIN_CUE_SEC), lines, voEnd: t0 + t.durationSec});
     }
   }
   cues.sort((a, b) => a.start - b.start);

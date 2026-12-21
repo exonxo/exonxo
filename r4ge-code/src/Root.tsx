@@ -5,6 +5,9 @@ import {ensureFonts} from './brand/fonts';
 import {SvgDefs} from './components/fx/SvgDefs';
 import {Episode01, EP01_DEFAULTS} from './episodes/ep01/Episode01';
 import {Ep01Cover, Ep01CoverColour} from './episodes/ep01/Cover';
+import {Episode02, EP02_DEFAULTS} from './episodes/ep02/Episode02';
+import {EP02_DURATION} from './episodes/ep02/timeline';
+import {Ep02Cover} from './episodes/ep02/Cover';
 import {Episode01 as Episode01V1, EP01_DEFAULTS as EP01V1_DEFAULTS} from './episodes/ep01v1/Episode01';
 import {Ep01Cover as Ep01V1Cover} from './episodes/ep01v1/Cover';
 import {EP01_DURATION as EP01V1_DURATION} from './episodes/ep01v1/timeline';
@@ -19,6 +22,10 @@ import {previews as hud} from './dev/hud.preview';
 import {previews as signals} from './dev/signals.preview';
 import {previews as formation} from './dev/formation.preview';
 import {previews as roadkit} from './dev/roadkit.preview';
+import {previews as bikes2} from './dev/bikes2.preview';
+import {previews as cast2} from './dev/cast2.preview';
+import {previews as env2} from './dev/env2.preview';
+import {previews as hud2} from './dev/hud2.preview';
 
 ensureFonts();
 
@@ -48,7 +55,7 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2};
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -56,6 +63,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep01CoverColour" component={Ep01CoverColour} durationInFrames={1} {...VIDEO} />
+    {/* ── Episode 02 ── render: npx remotion render Ep02 out/R4GE-Code-Ep02.mp4 */}
+    <Composition id="Ep02" component={Episode02} durationInFrames={EP02_DURATION} defaultProps={EP02_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep02Cover" component={Ep02Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />

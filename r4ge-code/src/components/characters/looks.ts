@@ -109,4 +109,83 @@ export const RIDER_SPEED: RiderLook = {
   gloves: {base: '#151515', knuckle: '#1F2B45'},
 };
 
-export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED};
+// ─── Episode 02 cast: "Every Riding Group Has These 5 Guys" ─────────────────────────────────────
+// Fixed for the whole episode (and any later appearance): never change a colour, helmet or bike.
+// Optional `extras` are drawn by the character components (backpack, helmet cam, pouches).
+
+/** THE LATE LATIF — Honda-CB350RS-style neo-retro scrambler, black with yellow tank panels.
+ *  Matte grey helmet with a yellow chin stripe, clear-smoke visor (always slightly open: sleepy),
+ *  khaki textile jacket with a hoodie peeking at the collar, riding jeans, brown riding shoes. */
+export const LATIF: RiderLook = {
+  id: 'latif',
+  name: 'The Late Latif',
+  helmet: {style: 'street', base: '#7A7E84', accent: '#F2C230', stripe: '#F2C230', visor: 'clear-smoke'},
+  jacket: {base: '#8A7B5A', panel: '#5E5440', trim: '#3E3829'},
+  pants: '#2C3A52',
+  boots: {base: '#5A3E28', accent: '#2E2016'},
+  gloves: {base: '#3E3829', knuckle: '#5E5440'},
+};
+
+/** THE CHAPRII — Yamaha-R15-style faired sportbike: mostly black, blue accents, ONE green claw mark
+ *  (generic, no energy-drink logo). Black helmet with blue "race" graphics, dark visor;
+ *  black race-style jacket with blue panels and knee sliders. Young, tucks in too much. */
+export const CHAPRII: RiderLook = {
+  id: 'chaprii',
+  name: 'The Chaprii',
+  helmet: {style: 'street', base: '#121316', accent: '#1F5BFF', stripe: '#1F5BFF', visor: 'dark'},
+  jacket: {base: '#121316', panel: '#1F5BFF', trim: '#2B2F36'}, // trim kept dark: the ONLY green is the claw mark (client note)
+  pants: '#121316',
+  boots: {base: '#121316', accent: '#1F5BFF'},
+  gloves: {base: '#121316', knuckle: '#1F5BFF'},
+};
+
+/** THE CONTENT CREATOR — Royal-Enfield-Himalayan-450-style ADV in Hanle Black. Responsible rider.
+ *  White peaked ADV helmet with an action cam on top, sand ADV jacket with grey panels,
+ *  a huge camera backpack (tripod strapped on the side). */
+export const CREATOR: RiderLook = {
+  id: 'creator',
+  name: 'The Content Creator',
+  helmet: {style: 'adventure', base: '#EDEDED', accent: '#2A2A2A', visor: 'dark'},
+  jacket: {base: '#C2AD86', panel: '#6F7074', trim: '#4A4B4F'},
+  pants: '#3E3F43',
+  boots: {base: '#2A2A2A', accent: '#6F7074'},
+  gloves: {base: '#2A2A2A', knuckle: '#C2AD86'},
+};
+
+/** THE MAN WITH A PLAN — Royal-Enfield-Classic-350-style retro in dark green (Halcyon-like) with chrome.
+ *  Ivory retro full-face helmet with brown accents, clear-smoke visor, brown leather-look armoured
+ *  jacket, first-aid pouch on the belt (green with a white cross; never the Red Cross emblem). */
+export const PLAN: RiderLook = {
+  id: 'plan',
+  name: 'The Man With a Plan',
+  helmet: {style: 'street', base: '#E6DCC3', accent: '#5A3A24', stripe: '#5A3A24', visor: 'clear-smoke'},
+  jacket: {base: '#5A3A24', panel: '#3E281A', trim: '#2A1B12'},
+  pants: '#24262C',
+  boots: {base: '#2A1B12', accent: '#140D08'},
+  gloves: {base: '#2A1B12', knuckle: '#5A3A24'},
+};
+
+/** THE NICOTINE NOMAD — Hero-Xpulse-210-style dual-sport in blue. Laid back, always last.
+ *  White MX-style peaked helmet with blue graphics, dark visor, faded blue-grey textile jacket,
+ *  grey riding pants, black/blue MX boots. */
+export const NOMAD: RiderLook = {
+  id: 'nomad',
+  name: 'The Nicotine Nomad',
+  helmet: {style: 'adventure', base: '#F2F4F7', accent: '#1E4FA8', stripe: '#1E4FA8', visor: 'dark'},
+  jacket: {base: '#5C6E86', panel: '#1E4FA8', trim: '#3A4657'},
+  pants: '#4A4E55',
+  boots: {base: '#16181C', accent: '#1E4FA8'},
+  gloves: {base: '#16181C', knuckle: '#5C6E86'},
+};
+
+/** Ep02 cast in story order, with their bikes (variant ids drawn by components/moto). */
+export const EP02_CAST = [
+  {key: 'CAPTAIN', look: CAPTAIN, bike: 'ronin', bikeName: 'TVS Ronin 225'},
+  {key: 'LATIF', look: LATIF, bike: 'cb350rs', bikeName: 'Honda CB350RS'},
+  {key: 'CHAPRII', look: CHAPRII, bike: 'r15', bikeName: 'Yamaha R15'},
+  {key: 'CREATOR', look: CREATOR, bike: 'himalayan', livery: 'hanle-black', bikeName: 'Himalayan 450'},
+  {key: 'PLAN', look: PLAN, bike: 'classic', livery: 'halcyon-green', bikeName: 'Classic 350'},
+  {key: 'NOMAD', look: NOMAD, bike: 'xpulse210', bikeName: 'Xpulse 210'},
+] as const;
+
+export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD};

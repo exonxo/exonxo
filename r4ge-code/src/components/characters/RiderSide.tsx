@@ -8,6 +8,7 @@ import {Limb, shadowSide} from './parts/Limb';
 import {HelmetSide, HELMET_SIDE_NECK} from './parts/HelmetSide';
 import {GloveSide} from './parts/GloveSide';
 import {BootSide, ankleFor} from './parts/BootSide';
+import {ExtrasSideArm, ExtrasSideBack, ExtrasSideHelmet, ExtrasSideHip, ExtrasSideKnee, ExtrasSideTorso} from './parts/extras';
 
 export type SidePose = {
   // all cm, same space as the bike (rear-axle origin, y up = negative)
@@ -30,6 +31,9 @@ type Props = {
   part?: 'all' | 'far' | 'body' | 'near';
   /** default 1 (helmet ~30 cm long) */
   helmetScale?: number;
+  /** draw the look's accessories (Creator backpack + tripod + helmet cam, Plan first-aid pouch,
+   *  Chaprii knee slider + claw patch, Latif hoodie). Default true. */
+  extras?: boolean;
 };
 
 /** Darkened copy of a look for the far-side limb. */
@@ -40,7 +44,7 @@ const farLook = (l: RiderLook, k = 0.28): RiderLook => ({
 });
 
 // ---------------------------------------------------------------- arm
-const ArmSide: React.FC<{look: RiderLook; shoulder: V; elbow: V; hand: V}> = ({look, shoulder, elbow, hand}) => {
+const ArmSide: React.FC<{look: RiderLook; shoulder: V; elbow: V; hand: V; extras?: boolean}> = ({look, shoulder, elbow, hand, extras = false}) => {
   const j = look.jacket;
   // stop the sleeve at the gauntlet cuff
   const fd = norm(sub(hand, elbow));
@@ -68,6 +72,7 @@ const ArmSide: React.FC<{look: RiderLook; shoulder: V; elbow: V; hand: V}> = ({l
         <path d="M -2 -6.8 C -0.6 -2 -0.6 3 -1.4 7.2" fill="none" stroke={INK} strokeWidth={DETAIL} />
         <path d="M 2.4 -7.2 C 3.8 -2.6 3.8 2.6 2.8 7.2" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
         <path d="M -5.6 -5.6 C 0 -7.8 6 -6 7.4 -1" fill="none" stroke={isDark(j.panel) ? lightOf(j.panel, 0.4) : RIM} strokeWidth={0.9} opacity={0.9} />
+        {extras && <ExtrasSideArm look={look} />}
       </g>
       <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${angleOf(fd)})`}>
         <GloveSide look={look} />
@@ -77,7 +82,7 @@ const ArmSide: React.FC<{look: RiderLook; shoulder: V; elbow: V; hand: V}> = ({l
 };
 
 // ---------------------------------------------------------------- leg
-const LegSide: React.FC<{look: RiderLook; hip: V; knee: V; foot: V}> = ({look, hip, knee, foot}) => {
+const LegSide: React.FC<{look: RiderLook; hip: V; knee: V; foot: V; extras?: boolean}> = ({look, hip, knee, foot, extras = false}) => {
   const ankle = ankleFor(foot);
   const ka = angleOf(sub(ankle, knee));
   const kp = add(knee, mul(shadowSide(knee, ankle), -4.2));
@@ -89,6 +94,7 @@ const LegSide: React.FC<{look: RiderLook; hip: V; knee: V; foot: V}> = ({look, h
         <ellipse cx={1.5} cy={0} rx={7.4} ry={4.6} fill={look.jacket.trim} stroke={INK} strokeWidth={CONTOUR} />
         <path d="M -3.4 -1.4 L 6 -1.4 M -3.4 1.6 L 6 1.6" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
         <path d="M -4.6 -3 C -1 -4.6 3.6 -4.6 7 -3" fill="none" stroke={isDark(look.jacket.trim) ? lightOf(look.jacket.trim, 0.4) : RIM} strokeWidth={0.8} />
+        {extras && <ExtrasSideKnee look={look} />}
       </g>
       {/* seam */}
       <path d={`M ${hip[0] + 2} ${hip[1] + 3} L ${knee[0] - 2} ${knee[1] + 4}`} stroke={INK} strokeWidth={DETAIL} opacity={0.45} strokeLinecap="round" />
@@ -98,7 +104,7 @@ const LegSide: React.FC<{look: RiderLook; hip: V; knee: V; foot: V}> = ({look, h
 };
 
 // ---------------------------------------------------------------- torso
-const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; uid: string}> = ({look, hip, shoulder, frame, uid}) => {
+const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; uid: string; extras?: boolean}> = ({look, hip, shoulder, frame, uid, extras = false}) => {
   const j = look.jacket;
   const v = sub(shoulder, hip);
   const L = len(v);
@@ -117,6 +123,7 @@ const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; 
           <path d={torso} />
         </clipPath>
       </defs>
+      {extras && <ExtrasSideBack look={look} T={T} />}
       <path d={torso} fill={j.base} stroke={INK} strokeWidth={CONTOUR * 2} />
       <path d={torso} fill={j.base} />
       <g clipPath={`url(#${uid}-torso)`}>
@@ -147,6 +154,7 @@ const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; 
       {/* collar */}
       <path d={`M -6 ${-T - 3.6} C -2 ${-T - 7} 4 ${-T - 7.2} 7 ${-T - 4.2}`} fill="none" stroke={INK} strokeWidth={5.4} />
       <path d={`M -6 ${-T - 3.6} C -2 ${-T - 7} 4 ${-T - 7.2} 7 ${-T - 4.2}`} fill="none" stroke={j.trim} strokeWidth={2.4} />
+      {extras && <ExtrasSideTorso look={look} T={T} />}
     </g>
   );
 };
@@ -155,7 +163,7 @@ const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; 
  * Seated rider, side view, facing right, in the bike's cm space (rear-axle origin). Driven by SidePose.
  * Use `part` to interleave with the bike: far → (bike) → body → near.
  */
-export const RiderSide: React.FC<Props> = ({look, pose, frame, headTilt = 0, part = 'all', helmetScale = 1}) => {
+export const RiderSide: React.FC<Props> = ({look, pose, frame, headTilt = 0, part = 'all', helmetScale = 1, extras = true}) => {
   const uid = cleanId(useId());
   const hip = pose.hip as V;
   const shoulder = pose.shoulder as V;
@@ -181,19 +189,25 @@ export const RiderSide: React.FC<Props> = ({look, pose, frame, headTilt = 0, par
       )}
       {showBody && (
         <g>
-          <TorsoSide look={look} hip={hip} shoulder={shoulder} frame={frame} uid={uid} />
+          <TorsoSide look={look} hip={hip} shoulder={shoulder} frame={frame} uid={uid} extras={extras} />
           {/* neck / balaclava */}
           <line x1={collar[0]} y1={collar[1]} x2={neckTop[0]} y2={neckTop[1]} stroke={INK} strokeWidth={10.4} strokeLinecap="round" />
           <line x1={collar[0]} y1={collar[1]} x2={neckTop[0]} y2={neckTop[1]} stroke="#1E1F22" strokeWidth={7.2} strokeLinecap="round" />
           <g transform={`translate(${head[0]} ${head[1]}) scale(${helmetScale}) rotate(${tilt} ${HELMET_SIDE_NECK[0]} ${HELMET_SIDE_NECK[1]})`}>
             <HelmetSide look={look} />
+            {extras && <ExtrasSideHelmet look={look} />}
           </g>
         </g>
       )}
       {showNear && (
         <g>
-          <LegSide look={look} hip={hip} knee={pose.knee as V} foot={pose.foot as V} />
-          <ArmSide look={look} shoulder={shoulder} elbow={pose.elbow as V} hand={pose.hand as V} />
+          <LegSide look={look} hip={hip} knee={pose.knee as V} foot={pose.foot as V} extras={extras} />
+          {extras && (
+            <g transform={`translate(${hip[0]} ${hip[1]}) rotate(${angleOf(sub(shoulder, hip)) + 90})`}>
+              <ExtrasSideHip look={look} />
+            </g>
+          )}
+          <ArmSide look={look} shoulder={shoulder} elbow={pose.elbow as V} hand={pose.hand as V} extras={extras} />
         </g>
       )}
     </g>

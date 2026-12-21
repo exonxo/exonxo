@@ -1,4 +1,15 @@
 {
+ "achievement_ok": {
+  "file": "audio/sfx/achievement_ok.wav",
+  "durationSec": 1.355,
+  "energyPeakSec": 0.145,
+  "peakDb": -3.0,
+  "rmsDb": -19.75,
+  "peakSec": 0.0009,
+  "description": "Subtle success: soft mallet D6-G6-B6 (70 ms apart) + faint shimmer \u2014 quieter sibling of achievement_unlocked",
+  "category": "ui",
+  "episode": "ep02"
+ },
  "achievement_unlocked": {
   "file": "audio/sfx/achievement_unlocked.wav",
   "durationSec": 2.296,
@@ -18,6 +29,17 @@
   "peakSec": 0.0002,
   "description": "Big trailer boom + debris rattle (thought-bubble action fantasy)",
   "category": "impact"
+ },
+ "alarm_clock": {
+  "file": "audio/sfx/alarm_clock.wav",
+  "durationSec": 2.993,
+  "energyPeakSec": 1.245,
+  "peakDb": -3.0,
+  "rmsDb": -16.15,
+  "peakSec": 0.0001,
+  "description": "Old twin-bell wind-up alarm clock: hammer ~17 Hz between two bells for 2.2 s, rattle, 0.5 s ring-out",
+  "category": "foley",
+  "episode": "ep02"
  },
  "bass_impact": {
   "file": "audio/sfx/bass_impact.wav",
@@ -58,6 +80,90 @@
   "peakSec": 0.0,
   "description": "DSLR-style shutter: open click + curtain + close click (BRO CAM freeze)",
   "category": "comedic"
+ },
+ "camera_timer_beeps": {
+  "file": "audio/sfx/camera_timer_beeps.wav",
+  "durationSec": 2.623,
+  "energyPeakSec": 1.665,
+  "peakDb": -3.0,
+  "rmsDb": -14.6,
+  "peakSec": 2.25,
+  "description": "Camera self-timer: 3 slow beeps (0, 0.5, 1.0 s) then 7 fast (1.5-2.25 s), 2 kHz; sync = LAST beep (2.25 s) -> put camera_shutter ~0.15 s after",
+  "category": "ui",
+  "episode": "ep02"
+ },
+ "censor_beep_long": {
+  "file": "audio/sfx/censor_beep_long.wav",
+  "durationSec": 0.6,
+  "energyPeakSec": 0.415,
+  "peakDb": -3.0,
+  "rmsDb": -6.03,
+  "peakSec": 0.0011,
+  "description": "Classic TV censor bleep: pure 1 kHz sine, 0.60 s, 2 ms raised-cosine edges",
+  "category": "comedic",
+  "episode": "ep02"
+ },
+ "censor_beep_short": {
+  "file": "audio/sfx/censor_beep_short.wav",
+  "durationSec": 0.35,
+  "energyPeakSec": 0.335,
+  "peakDb": -3.0,
+  "rmsDb": -6.04,
+  "peakSec": 0.0011,
+  "description": "Classic TV censor bleep: pure 1 kHz sine, 0.35 s, 2 ms raised-cosine edges",
+  "category": "comedic",
+  "episode": "ep02"
+ },
+ "clock_tick_loop": {
+  "file": "audio/sfx/clock_tick_loop.wav",
+  "durationSec": 2.0,
+  "energyPeakSec": 0.255,
+  "peakDb": -3.0,
+  "rmsDb": -42.07,
+  "peakSec": 0.25,
+  "description": "2 s seamless loop: wall-clock 'tick' at 0.25 s (sync) and 'tock' at 1.25 s (1 tick/s)",
+  "category": "foley",
+  "episode": "ep02",
+  "loop": true
+ },
+ "collective_sigh": {
+  "file": "audio/sfx/collective_sigh.wav",
+  "durationSec": 1.686,
+  "energyPeakSec": 0.175,
+  "peakDb": -3.0,
+  "rmsDb": -25.18,
+  "peakSec": 0.0,
+  "description": "Collective sigh (~2 s): a real public-domain exhale (ezwa, 'Hm and sigh') layered x3 at different pitches + a public-domain 'uff' (ezwa, 'Three sighs') + one cast 'haah'",
+  "category": "crowd",
+  "episode": "ep02",
+  "sources": [
+   "Hm_and_sigh.flac (public domain, ezwa)",
+   "Three_sighs.flac (public domain, ezwa)",
+   "tts/groan_ashutosh.wav"
+  ]
+ },
+ "contract_cancel": {
+  "file": "audio/sfx/contract_cancel.wav",
+  "durationSec": 1.12,
+  "energyPeakSec": 0.635,
+  "peakDb": -3.0,
+  "rmsDb": -18.45,
+  "peakSec": 0.62,
+  "description": "'Contract terminated': paper rip 0-0.45 s, then rubber-stamp thud; sync = stamp at 0.62 s",
+  "category": "comedic",
+  "episode": "ep02"
+ },
+ "crickets": {
+  "file": "audio/sfx/crickets.wav",
+  "durationSec": 6.0,
+  "energyPeakSec": 0.285,
+  "peakDb": -3.0,
+  "rmsDb": -22.02,
+  "peakSec": 0.0,
+  "description": "6 s seamless loop: three field crickets chirping (4.1-4.75 kHz) over a faint night bed \u2014 the comic 'no reply' silence",
+  "category": "ambience",
+  "episode": "ep02",
+  "loop": true
  },
  "crowd_cheer": {
   "file": "audio/sfx/crowd_cheer.wav",
@@ -100,6 +206,29 @@
   "category": "ambience",
   "loop": true
  },
+ "drone_hum": {
+  "file": "audio/sfx/drone_hum.wav",
+  "durationSec": 4.0,
+  "energyPeakSec": 2.885,
+  "peakDb": -3.0,
+  "rmsDb": -16.06,
+  "peakSec": 0.0,
+  "description": "4 s seamless loop: soft quadcopter hover (4 rotors ~186-207 Hz blade-pass + harmonics, faint motor whine, airflow)",
+  "category": "foley",
+  "episode": "ep02",
+  "loop": true
+ },
+ "dry_percussion_hit": {
+  "file": "audio/sfx/dry_percussion_hit.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -23.8,
+  "peakSec": 0.0001,
+  "description": "Dry woodblock + rimshot 'tok' (comic punctuation), no reverb",
+  "category": "comedic",
+  "episode": "ep02"
+ },
  "engine_fade_out": {
   "file": "audio/sfx/engine_fade_out.wav",
   "durationSec": 4.112,
@@ -141,6 +270,17 @@
   "description": "Bro's impatient double throttle blip (inline-4 sportbike); sync = first blip top",
   "category": "engine"
  },
+ "engine_rev_r15": {
+  "file": "audio/sfx/engine_rev_r15.wav",
+  "durationSec": 2.159,
+  "energyPeakSec": 0.125,
+  "peakDb": -3.0,
+  "rmsDb": -18.48,
+  "peakSec": 0.18,
+  "description": "Chaprii's R15-style high-revving 4-stroke single: 3 sharp blips (tops 0.18 s, 0.68 s = biggest ~11k rpm, 1.15 s); sync = first top",
+  "category": "engine",
+  "episode": "ep02"
+ },
  "game_damage": {
   "file": "audio/sfx/game_damage.wav",
   "durationSec": 0.55,
@@ -151,6 +291,83 @@
   "description": "8-bit crunch hit for -1000 AURA (square drop + periodic noise + punch)",
   "category": "game"
  },
+ "group_groan": {
+  "file": "audio/sfx/group_groan.wav",
+  "durationSec": 1.094,
+  "energyPeakSec": 0.215,
+  "peakDb": -3.0,
+  "rmsDb": -19.39,
+  "peakSec": 0.0,
+  "description": "Disappointed group groan (~1.4 s): 'Ohhh / Aaah / Haah / Oh' from four cast voices layered, pitch sagging downward",
+  "category": "crowd",
+  "episode": "ep02",
+  "sources": [
+   "tts/groan_varun.wav",
+   "tts/groan_aditya.wav",
+   "tts/groan_ashutosh.wav",
+   "tts/groan_kabir.wav"
+  ]
+ },
+ "group_laugh": {
+  "file": "audio/sfx/group_laugh.wav",
+  "durationSec": 2.305,
+  "energyPeakSec": 0.335,
+  "peakDb": -3.0,
+  "rmsDb": -19.2,
+  "peakSec": 0.0,
+  "description": "Small all-male group laugh (~2.4 s): six cast voices layered (Sarvam TTS takes, offsets/pans) over a quiet public-domain audience-laugh bed for breath/air",
+  "category": "crowd",
+  "episode": "ep02",
+  "sources": [
+   "tts/laugh_*.wav (6 cast voices)",
+   "Lachkonserve_1.ogg (public domain, quiet bed)"
+  ]
+ },
+ "lighter_click": {
+  "file": "audio/sfx/lighter_click.wav",
+  "durationSec": 0.103,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -31.15,
+  "peakSec": 0.028,
+  "description": "Lighter: flint-wheel rasp (0-28 ms) -> SPARK SNAP at 28 ms (sync) -> tiny gas 'fff'; ~0.1 s total, dry \u2014 cuts through silence",
+  "category": "foley",
+  "episode": "ep02"
+ },
+ "morning_ambience": {
+  "file": "audio/sfx/morning_ambience.wav",
+  "durationSec": 16.0,
+  "energyPeakSec": 15.285,
+  "peakDb": -3.0,
+  "rmsDb": -23.22,
+  "peakSec": 0.0,
+  "description": "16 s seamless loop: Kolkata dawn \u2014 sparrow/bulbul chatter, myna whistles, distant koel (4 s), far city traffic + faint horns, a far conch (10.5 s)",
+  "category": "ambience",
+  "episode": "ep02",
+  "loop": true
+ },
+ "motorcycle_arrival": {
+  "file": "audio/sfx/motorcycle_arrival.wav",
+  "durationSec": 7.012,
+  "energyPeakSec": 3.585,
+  "peakDb": -3.0,
+  "rmsDb": -30.4,
+  "peakSec": 3.2,
+  "description": "Single-cylinder (CB350RS-style thump) arrives from the right: cruise -> roll-off -> downshift blip (2.05 s) -> STOP at 3.2 s (sync) -> idle -> engine OFF at 5.3 s -> side-stand 6.0 s, cooling tick",
+  "category": "engine",
+  "episode": "ep02"
+ },
+ "music_stop": {
+  "file": "audio/sfx/music_stop.wav",
+  "durationSec": 0.759,
+  "energyPeakSec": 0.045,
+  "peakDb": -3.0,
+  "rmsDb": -16.25,
+  "peakSec": 0.0007,
+  "description": "Tape-stop: a G-major groove chunk slows to a halt (~0.69 s) + needle-off zip + thunk; sync = start (the moment the music 'breaks')",
+  "category": "comedic",
+  "episode": "ep02"
+ },
  "notification_ping": {
   "file": "audio/sfx/notification_ping.wav",
   "durationSec": 1.069,
@@ -160,6 +377,17 @@
   "peakSec": 0.0013,
   "description": "Playful two-tone notification 'bloop-bling' (outro 'send this')",
   "category": "ui"
+ },
+ "paper_rip": {
+  "file": "audio/sfx/paper_rip.wav",
+  "durationSec": 0.641,
+  "energyPeakSec": 0.255,
+  "peakDb": -3.0,
+  "rmsDb": -23.34,
+  "peakSec": 0.0197,
+  "description": "Paper rip (fibrous crackle + hiss), 0.45 s; sync = start",
+  "category": "comedic",
+  "episode": "ep02"
  },
  "perc_fill": {
   "file": "audio/sfx/perc_fill.wav",
@@ -191,6 +419,28 @@
   "description": "Signature R4GE outro sting (E minor, 116 BPM feel): sub/bass hit + kick/snare/crash at 0, motif E5 . G5 F#5 B5~ (16ths), ~2 s",
   "category": "brand"
  },
+ "racing_countdown": {
+  "file": "audio/sfx/racing_countdown.wav",
+  "durationSec": 2.726,
+  "energyPeakSec": 1.645,
+  "peakDb": -3.0,
+  "rmsDb": -10.97,
+  "peakSec": 1.6364,
+  "description": "Racing countdown: 3 beeps A5 at 0, 0.545, 1.091 s (one beat each at 110 BPM) + high GO (A6, 0.6 s) at 1.636 s = sync",
+  "category": "game",
+  "episode": "ep02"
+ },
+ "ratchet_clicks": {
+  "file": "audio/sfx/ratchet_clicks.wav",
+  "durationSec": 1.336,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -29.51,
+  "peakSec": 0.0,
+  "description": "Socket ratchet: 3 strokes x 9 pawl clicks (~28 clicks/s) at 0.0, 0.45, 0.9 s",
+  "category": "foley",
+  "episode": "ep02"
+ },
  "record_scratch": {
   "file": "audio/sfx/record_scratch.wav",
   "durationSec": 0.846,
@@ -201,6 +451,18 @@
   "description": "Vinyl record scratch (back-forth 'wikka' strokes) for comic interruptions",
   "category": "comedic"
  },
+ "rest_area_ambience": {
+  "file": "audio/sfx/rest_area_ambience.wav",
+  "durationSec": 12.0,
+  "energyPeakSec": 9.805,
+  "peakDb": -3.0,
+  "rmsDb": -22.34,
+  "peakSec": 0.0,
+  "description": "12 s seamless loop: highway rest area \u2014 steady road hum, wind, vehicles passing (1, 5, 8 s), crow caws, a distant truck horn",
+  "category": "ambience",
+  "episode": "ep02",
+  "loop": true
+ },
  "riser_cinematic": {
   "file": "audio/sfx/riser_cinematic.wav",
   "durationSec": 2.5,
@@ -210,6 +472,28 @@
   "peakSec": 2.5,
   "description": "2.5 s cinematic riser (noise sweep + octave-rising tones, accelerating tremolo); peak = end",
   "category": "riser"
+ },
+ "rubber_stamp": {
+  "file": "audio/sfx/rubber_stamp.wav",
+  "durationSec": 0.51,
+  "energyPeakSec": 0.015,
+  "peakDb": -3.0,
+  "rmsDb": -16.07,
+  "peakSec": 0.0005,
+  "description": "Rubber stamp thud on a desk (itinerary stamps: DELAYED / EXTENDED); sync = impact",
+  "category": "comedic",
+  "episode": "ep02"
+ },
+ "schedule_error": {
+  "file": "audio/sfx/schedule_error.wav",
+  "durationSec": 0.63,
+  "energyPeakSec": 0.045,
+  "peakDb": -3.0,
+  "rmsDb": -10.49,
+  "peakSec": 0.002,
+  "description": "Comic UI error 'eh-ehh': two descending buzzy square blips (E4, B3) with 28 Hz growl",
+  "category": "ui",
+  "episode": "ep02"
  },
  "signal_tick_1": {
   "file": "audio/sfx/signal_tick_1.wav",
@@ -251,6 +535,20 @@
   "description": "Hand-signal card tick 4/4 (B5); same timbre as 1-3, gently ascending E-G-A-B",
   "category": "ui"
  },
+ "sitcom_laugh": {
+  "file": "audio/sfx/sitcom_laugh.wav",
+  "durationSec": 4.326,
+  "energyPeakSec": 1.695,
+  "peakDb": -3.0,
+  "rmsDb": -19.19,
+  "peakSec": 0.0,
+  "description": "Classic audience/sitcom laugh (~4.4 s): 'Lachkonserve 1' (Wikimedia Commons, PUBLIC DOMAIN, by Sleepytomcat), trimmed; swell 0.1-0.6 s, peak ~0.6-2.6 s, decays",
+  "category": "crowd",
+  "episode": "ep02",
+  "sources": [
+   "Lachkonserve_1.ogg (public domain, Sleepytomcat)"
+  ]
+ },
  "soft_chime": {
   "file": "audio/sfx/soft_chime.wav",
   "durationSec": 2.579,
@@ -270,6 +568,61 @@
   "peakSec": 0.0002,
   "description": "Soft speedometer needle tick (detent click + tiny gauge ping + housing thock)",
   "category": "ui"
+ },
+ "sting_chaprii": {
+  "file": "audio/sfx/sting_chaprii.wav",
+  "durationSec": 2.959,
+  "energyPeakSec": 1.735,
+  "peakDb": -3.0,
+  "rmsDb": -20.8,
+  "peakSec": 0.0,
+  "description": "Chaprii intro sting (~3 s): original dhol bounce (triplet swing, 110 BPM) + bright tumbi-like G riff, then a sub BASS DROP on beat 4 (1.636 s)",
+  "category": "sting",
+  "episode": "ep02"
+ },
+ "sting_creator": {
+  "file": "audio/sfx/sting_creator.wav",
+  "durationSec": 2.787,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -26.1,
+  "peakSec": 0.0,
+  "description": "Content Creator intro sting (~2.3 s): camera-shutter rhythm on 16ths + light kick/clap, then a sparkle arpeggio G6-B7 at 1.636 s",
+  "category": "sting",
+  "episode": "ep02"
+ },
+ "sting_latif": {
+  "file": "audio/sfx/sting_latif.wav",
+  "durationSec": 2.498,
+  "energyPeakSec": 1.025,
+  "peakDb": -3.0,
+  "rmsDb": -16.15,
+  "peakSec": 0.0,
+  "description": "Late Latif intro sting (~2.4 s): lazy G-maj9 EP arpeggio that tape-slows and sags ~9 semitones flat by ~2 s (sleepy)",
+  "category": "sting",
+  "episode": "ep02"
+ },
+ "sting_nomad": {
+  "file": "audio/sfx/sting_nomad.wav",
+  "durationSec": 2.949,
+  "energyPeakSec": 0.155,
+  "peakDb": -3.0,
+  "rmsDb": -16.17,
+  "peakSec": 0.0,
+  "description": "Nicotine Nomad intro sting (~3.2 s): lazy lo-fi \u2014 dusty EP Cmaj9 -> G6/9, wobbly tape, vinyl crackle, laid-back kick/snare",
+  "category": "sting",
+  "episode": "ep02"
+ },
+ "sting_plan": {
+  "file": "audio/sfx/sting_plan.wav",
+  "durationSec": 2.969,
+  "energyPeakSec": 1.715,
+  "peakDb": -3.0,
+  "rmsDb": -17.08,
+  "peakSec": 0.0,
+  "description": "Man With a Plan intro sting (~3.2 s): calm low brass G - C/G - G with soft timpani (hits 0, 1.091, 1.636 s): dependable, quietly heroic",
+  "category": "sting",
+  "episode": "ep02"
  },
  "suspense_riser": {
   "file": "audio/sfx/suspense_riser.wav",
@@ -301,6 +654,28 @@
   "description": "HUD readout ticks (~16 tiny clicks over 1.2 s); sync = first tick",
   "category": "ui"
  },
+ "toolkit_open": {
+  "file": "audio/sfx/toolkit_open.wav",
+  "durationSec": 1.77,
+  "energyPeakSec": 0.945,
+  "peakDb": -3.0,
+  "rmsDb": -24.67,
+  "peakSec": 0.85,
+  "description": "Tool roll / kit: zip open (0-0.55 s), flap rustle, metal tool clatter at 0.85 s (sync)",
+  "category": "foley",
+  "episode": "ep02"
+ },
+ "tripod_open": {
+  "file": "audio/sfx/tripod_open.wav",
+  "durationSec": 1.715,
+  "energyPeakSec": 1.455,
+  "peakDb": -3.0,
+  "rmsDb": -33.43,
+  "peakSec": 0.2,
+  "description": "Tripod: three telescoping leg slides each ending in a flip-lock snap (0.20, 0.68, 1.11 s) + leg-spread clacks (1.45 s); sync = first lock",
+  "category": "foley",
+  "episode": "ep02"
+ },
  "ui_tick": {
   "file": "audio/sfx/ui_tick.wav",
   "durationSec": 0.239,
@@ -310,6 +685,17 @@
   "peakSec": 0.0005,
   "description": "Soft digital tick (1.65 kHz blip, ~15 ms) for diagram labels / checklist items",
   "category": "ui"
+ },
+ "water_bottle_open": {
+  "file": "audio/sfx/water_bottle_open.wav",
+  "durationSec": 0.899,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -32.79,
+  "peakSec": 0.0,
+  "description": "Plastic water bottle: seal-ring cracks (sync 0.0) + tiny hiss + cap scrape + bottle crinkle",
+  "category": "foley",
+  "episode": "ep02"
  },
  "whoosh_long": {
   "file": "audio/sfx/whoosh_long.wav",

@@ -1,0 +1,1220 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e2_c01_plan",
+   "file": "audio/vo/e2_c01_plan.wav",
+   "durationSec": 3.52,
+   "durationFrames": 106,
+   "words": [
+    {
+     "text": "A",
+     "startSec": 0.03,
+     "endSec": 0.17
+    },
+    {
+     "text": "PERFECTLY",
+     "startSec": 0.27,
+     "endSec": 0.724
+    },
+    {
+     "text": "PLANNED",
+     "startSec": 0.724,
+     "endSec": 1.26
+    },
+    {
+     "text": "SUNDAY",
+     "startSec": 1.26,
+     "endSec": 1.652
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 1.652,
+     "endSec": 1.92
+    },
+    {
+     "text": "WHAT",
+     "startSec": 2.13,
+     "endSec": 2.28
+    },
+    {
+     "text": "COULD",
+     "startSec": 2.28,
+     "endSec": 2.58
+    },
+    {
+     "text": "POSSIBLY",
+     "startSec": 2.66,
+     "endSec": 3.05
+    },
+    {
+     "text": "GO",
+     "startSec": 3.05,
+     "endSec": 3.17
+    },
+    {
+     "text": "WRONG?",
+     "startSec": 3.17,
+     "endSec": 3.47
+    }
+   ],
+   "whisperText": "A perfectly planned Sunday ride, what could possibly go wrong?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_l01_almost",
+   "file": "audio/vo/e2_l01_almost.wav",
+   "durationSec": 1.09,
+   "durationFrames": 33,
+   "words": [
+    {
+     "text": "ALMOST",
+     "startSec": 0.01,
+     "endSec": 0.445
+    },
+    {
+     "text": "THERE,",
+     "startSec": 0.445,
+     "endSec": 0.832
+    },
+    {
+     "text": "BRO.",
+     "startSec": 0.832,
+     "endSec": 1.05
+    }
+   ],
+   "whisperText": "Almost there bro",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c02_legend",
+   "file": "audio/vo/e2_c02_legend.wav",
+   "durationSec": 5.98,
+   "durationFrames": 180,
+   "words": [
+    {
+     "text": "REPORTING",
+     "startSec": 0.02,
+     "endSec": 0.501
+    },
+    {
+     "text": "TIME,",
+     "startSec": 0.501,
+     "endSec": 0.91
+    },
+    {
+     "text": "SIX.",
+     "startSec": 1.14,
+     "endSec": 1.61
+    },
+    {
+     "text": "DEPARTURE",
+     "startSec": 1.89,
+     "endSec": 2.454
+    },
+    {
+     "text": "TIME,",
+     "startSec": 2.454,
+     "endSec": 2.75
+    },
+    {
+     "text": "SEVEN.",
+     "startSec": 3.03,
+     "endSec": 3.44
+    },
+    {
+     "text": "ALL",
+     "startSec": 3.69,
+     "endSec": 3.955
+    },
+    {
+     "text": "THANKS",
+     "startSec": 3.955,
+     "endSec": 4.315
+    },
+    {
+     "text": "TO",
+     "startSec": 4.315,
+     "endSec": 4.457
+    },
+    {
+     "text": "THIS",
+     "startSec": 4.457,
+     "endSec": 4.77
+    },
+    {
+     "text": "ABSOLUTE",
+     "startSec": 4.95,
+     "endSec": 5.48
+    },
+    {
+     "text": "LEGEND.",
+     "startSec": 5.48,
+     "endSec": 5.94
+    }
+   ],
+   "whisperText": "Reporting time six departure time seven all thanks to this absolute legend",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_l02_chalo",
+   "file": "audio/vo/e2_l02_chalo.wav",
+   "durationSec": 2.017,
+   "durationFrames": 61,
+   "words": [
+    {
+     "text": "CHALO,",
+     "startSec": 0.03,
+     "endSec": 0.186
+    },
+    {
+     "text": "GUYS!",
+     "startSec": 0.186,
+     "endSec": 0.454
+    },
+    {
+     "text": "WHY",
+     "startSec": 0.721,
+     "endSec": 0.925
+    },
+    {
+     "text": "ARE",
+     "startSec": 0.925,
+     "endSec": 1.105
+    },
+    {
+     "text": "WE",
+     "startSec": 1.105,
+     "endSec": 1.225
+    },
+    {
+     "text": "WASTING",
+     "startSec": 1.225,
+     "endSec": 1.591
+    },
+    {
+     "text": "TIME?",
+     "startSec": 1.591,
+     "endSec": 1.97
+    }
+   ],
+   "whisperText": "So guys, why are we wasting time?",
+   "matchScore": 0.906
+  },
+  {
+   "id": "e2_c03_unbelievable",
+   "file": "audio/vo/e2_c03_unbelievable.wav",
+   "durationSec": 0.9,
+   "durationFrames": 27,
+   "words": [
+    {
+     "text": "UNBELIEVABLE.",
+     "startSec": 0.04,
+     "endSec": 0.86
+    }
+   ],
+   "whisperText": "Unbelievable.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c04_motogp",
+   "file": "audio/vo/e2_c04_motogp.wav",
+   "durationSec": 5.72,
+   "durationFrames": 172,
+   "words": [
+    {
+     "text": "EVERY",
+     "startSec": 0.03,
+     "endSec": 0.279
+    },
+    {
+     "text": "GROUP",
+     "startSec": 0.279,
+     "endSec": 0.579
+    },
+    {
+     "text": "HAS",
+     "startSec": 0.579,
+     "endSec": 0.884
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.884,
+     "endSec": 1.255
+    },
+    {
+     "text": "GUY",
+     "startSec": 1.255,
+     "endSec": 1.435
+    },
+    {
+     "text": "WHO",
+     "startSec": 1.435,
+     "endSec": 1.615
+    },
+    {
+     "text": "THINKS",
+     "startSec": 1.615,
+     "endSec": 1.956
+    },
+    {
+     "text": "HIS",
+     "startSec": 1.956,
+     "endSec": 2.136
+    },
+    {
+     "text": "MONSTER",
+     "startSec": 2.136,
+     "endSec": 2.556
+    },
+    {
+     "text": "ENERGY",
+     "startSec": 2.556,
+     "endSec": 2.916
+    },
+    {
+     "text": "STICKERS",
+     "startSec": 2.916,
+     "endSec": 3.366
+    },
+    {
+     "text": "CAME",
+     "startSec": 3.366,
+     "endSec": 3.655
+    },
+    {
+     "text": "WITH",
+     "startSec": 3.655,
+     "endSec": 3.895
+    },
+    {
+     "text": "A",
+     "startSec": 3.895,
+     "endSec": 4.18
+    },
+    {
+     "text": "MOTOGP",
+     "startSec": 4.3,
+     "endSec": 5.187
+    },
+    {
+     "text": "CONTRACT.",
+     "startSec": 5.187,
+     "endSec": 5.68
+    }
+   ],
+   "whisperText": "Every group has one guy who thinks his Monster Energy stickers came with a MotoGP contract.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_p01_racetrack",
+   "file": "audio/vo/e2_p01_racetrack.wav",
+   "durationSec": 4.34,
+   "durationFrames": 131,
+   "words": [
+    {
+     "text": "IF",
+     "startSec": 0.03,
+     "endSec": 0.166
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.166,
+     "endSec": 0.346
+    },
+    {
+     "text": "WANT",
+     "startSec": 0.346,
+     "endSec": 0.663
+    },
+    {
+     "text": "TO",
+     "startSec": 0.663,
+     "endSec": 0.821,
+     "interpolated": true
+    },
+    {
+     "text": "RACE,",
+     "startSec": 0.821,
+     "endSec": 1.16
+    },
+    {
+     "text": "GO",
+     "startSec": 1.41,
+     "endSec": 1.647
+    },
+    {
+     "text": "TO",
+     "startSec": 1.647,
+     "endSec": 1.841
+    },
+    {
+     "text": "A",
+     "startSec": 1.841,
+     "endSec": 1.97
+    },
+    {
+     "text": "RACETRACK!",
+     "startSec": 1.97,
+     "endSec": 2.68
+    },
+    {
+     "text": "WE'RE",
+     "startSec": 2.93,
+     "endSec": 3.01
+    },
+    {
+     "text": "HERE",
+     "startSec": 3.11,
+     "endSec": 3.425
+    },
+    {
+     "text": "TO",
+     "startSec": 3.425,
+     "endSec": 3.775
+    },
+    {
+     "text": "RIDE!",
+     "startSec": 3.775,
+     "endSec": 4.3
+    }
+   ],
+   "whisperText": "If you want a race, go to a racetrack, we are here to ride!",
+   "matchScore": 0.953
+  },
+  {
+   "id": "e2_r01_control",
+   "file": "audio/vo/e2_r01_control.wav",
+   "durationSec": 1.94,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.04,
+     "endSec": 0.38
+    },
+    {
+     "text": "EVERYTHING",
+     "startSec": 0.62,
+     "endSec": 0.853
+    },
+    {
+     "text": "WAS",
+     "startSec": 0.853,
+     "endSec": 1.158
+    },
+    {
+     "text": "UNDER",
+     "startSec": 1.158,
+     "endSec": 1.458
+    },
+    {
+     "text": "CONTROL!",
+     "startSec": 1.458,
+     "endSec": 1.9
+    }
+   ],
+   "whisperText": "Bro, everything was under control.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_p02_matha",
+   "file": "audio/vo/e2_p02_matha.wav",
+   "durationSec": 2.987,
+   "durationFrames": 90,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.01,
+     "endSec": 0.4
+    },
+    {
+     "text": "TOR",
+     "startSec": 0.4,
+     "endSec": 0.634
+    },
+    {
+     "text": "KI",
+     "startSec": 0.634,
+     "endSec": 0.79
+    },
+    {
+     "text": "MATHA",
+     "startSec": 1.29,
+     "endSec": 1.683
+    },
+    {
+     "text": "KHARAP",
+     "startSec": 1.683,
+     "endSec": 2.154
+    },
+    {
+     "text": "HOYE",
+     "startSec": 2.154,
+     "endSec": 2.468
+    },
+    {
+     "text": "GECHE?",
+     "startSec": 2.468,
+     "endSec": 2.94
+    },
+    {
+     "text": "[BEEP]!",
+     "startSec": 3.007,
+     "endSec": 3.407
+    }
+   ],
+   "whisperText": "(bn-IN, not transcribed)",
+   "matchScore": null,
+   "beepAfter": true
+  },
+  {
+   "id": "e2_c05_terminated",
+   "file": "audio/vo/e2_c05_terminated.wav",
+   "durationSec": 1.11,
+   "durationFrames": 34,
+   "words": [
+    {
+     "text": "CONTRACT",
+     "startSec": 0.04,
+     "endSec": 0.44
+    },
+    {
+     "text": "TERMINATED.",
+     "startSec": 0.56,
+     "endSec": 1.05
+    }
+   ],
+   "whisperText": "Contract donated.",
+   "matchScore": 0.788
+  },
+  {
+   "id": "e2_c06_ladakh",
+   "file": "audio/vo/e2_c06_ladakh.wav",
+   "durationSec": 2.961,
+   "durationFrames": 89,
+   "words": [
+    {
+     "text": "BRO",
+     "startSec": 0.02,
+     "endSec": 0.174
+    },
+    {
+     "text": "PACKED",
+     "startSec": 0.174,
+     "endSec": 0.534
+    },
+    {
+     "text": "FOR",
+     "startSec": 0.534,
+     "endSec": 0.751
+    },
+    {
+     "text": "THREE",
+     "startSec": 1.025,
+     "endSec": 1.325
+    },
+    {
+     "text": "DAYS",
+     "startSec": 1.325,
+     "endSec": 1.49
+    },
+    {
+     "text": "IN",
+     "startSec": 1.49,
+     "endSec": 1.61,
+     "interpolated": true
+    },
+    {
+     "text": "LADAKH.",
+     "startSec": 1.641,
+     "endSec": 1.691
+    },
+    {
+     "text": "WE'RE",
+     "startSec": 1.94,
+     "endSec": 2.036
+    },
+    {
+     "text": "GOING",
+     "startSec": 2.036,
+     "endSec": 2.336
+    },
+    {
+     "text": "TO",
+     "startSec": 2.336,
+     "endSec": 2.514
+    },
+    {
+     "text": "A",
+     "startSec": 2.514,
+     "endSec": 2.91
+    },
+    {
+     "text": "DHABA.",
+     "startSec": 2.514,
+     "endSec": 2.91
+    }
+   ],
+   "whisperText": "Bro, pack for 3 A's in the dark. We are going to adhaba.",
+   "matchScore": 0.767
+  },
+  {
+   "id": "e2_k01_lastshot",
+   "file": "audio/vo/e2_k01_lastshot.wav",
+   "durationSec": 1.08,
+   "durationFrames": 33,
+   "words": [
+    {
+     "text": "GUYS,",
+     "startSec": 0.04,
+     "endSec": 0.301
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.301,
+     "endSec": 0.539
+    },
+    {
+     "text": "LAST",
+     "startSec": 0.539,
+     "endSec": 0.779
+    },
+    {
+     "text": "SHOT!",
+     "startSec": 0.779,
+     "endSec": 1.04
+    }
+   ],
+   "whisperText": "Guys one last shot",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c07_seven",
+   "file": "audio/vo/e2_c07_seven.wav",
+   "durationSec": 3.16,
+   "durationFrames": 95,
+   "words": [
+    {
+     "text": "WE'VE",
+     "startSec": 0.02,
+     "endSec": 0.369
+    },
+    {
+     "text": "HAD",
+     "startSec": 0.369,
+     "endSec": 0.631
+    },
+    {
+     "text": "SEVEN",
+     "startSec": 0.631,
+     "endSec": 1.052
+    },
+    {
+     "text": "PHOTO",
+     "startSec": 1.052,
+     "endSec": 1.352
+    },
+    {
+     "text": "SHOOTS",
+     "startSec": 1.352,
+     "endSec": 1.723
+    },
+    {
+     "text": "AND",
+     "startSec": 1.723,
+     "endSec": 2.13
+    },
+    {
+     "text": "HAVEN'T",
+     "startSec": 2.13,
+     "endSec": 2.49
+    },
+    {
+     "text": "HAD",
+     "startSec": 2.49,
+     "endSec": 2.67
+    },
+    {
+     "text": "BREAKFAST.",
+     "startSec": 2.67,
+     "endSec": 3.12
+    }
+   ],
+   "whisperText": "We have had seven photo shoots and have not had breakfast.",
+   "matchScore": 0.967
+  },
+  {
+   "id": "e2_k02_tonight",
+   "file": "audio/vo/e2_k02_tonight.wav",
+   "durationSec": 1.38,
+   "durationFrames": 42,
+   "words": [
+    {
+     "text": "I'LL",
+     "startSec": 0.04,
+     "endSec": 0.12
+    },
+    {
+     "text": "SEND",
+     "startSec": 0.12,
+     "endSec": 0.26
+    },
+    {
+     "text": "THE",
+     "startSec": 0.26,
+     "endSec": 0.44
+    },
+    {
+     "text": "PHOTOS",
+     "startSec": 0.44,
+     "endSec": 0.66
+    },
+    {
+     "text": "TONIGHT,",
+     "startSec": 0.66,
+     "endSec": 1.08
+    },
+    {
+     "text": "BHAI.",
+     "startSec": 1.08,
+     "endSec": 1.32
+    }
+   ],
+   "whisperText": "I will send the photos tonight, bye.",
+   "matchScore": 0.873
+  },
+  {
+   "id": "e2_c08_patience",
+   "file": "audio/vo/e2_c08_patience.wav",
+   "durationSec": 4.26,
+   "durationFrames": 128,
+   "words": [
+    {
+     "text": "FIRST",
+     "startSec": 0.04,
+     "endSec": 0.296
+    },
+    {
+     "text": "AID,",
+     "startSec": 0.296,
+     "endSec": 0.53
+    },
+    {
+     "text": "TOOLS,",
+     "startSec": 0.61,
+     "endSec": 1.1
+    },
+    {
+     "text": "PUNCTURE",
+     "startSec": 1.35,
+     "endSec": 1.595
+    },
+    {
+     "text": "KIT.",
+     "startSec": 1.595,
+     "endSec": 1.84,
+     "interpolated": true
+    },
+    {
+     "text": "THIS",
+     "startSec": 2.09,
+     "endSec": 2.36
+    },
+    {
+     "text": "MAN",
+     "startSec": 2.36,
+     "endSec": 2.54
+    },
+    {
+     "text": "CARRIES",
+     "startSec": 2.54,
+     "endSec": 2.96
+    },
+    {
+     "text": "EVERYTHING",
+     "startSec": 2.96,
+     "endSec": 3.41
+    },
+    {
+     "text": "EXCEPT",
+     "startSec": 3.41,
+     "endSec": 3.77
+    },
+    {
+     "text": "PATIENCE.",
+     "startSec": 3.77,
+     "endSec": 4.22
+    }
+   ],
+   "whisperText": "First aid, tools, puncture, this man carries everything except patience.",
+   "matchScore": 0.975
+  },
+  {
+   "id": "e2_c09_disaster",
+   "file": "audio/vo/e2_c09_disaster.wav",
+   "durationSec": 3.66,
+   "durationFrames": 110,
+   "words": [
+    {
+     "text": "HONESTLY,",
+     "startSec": 0.01,
+     "endSec": 0.55
+    },
+    {
+     "text": "WITHOUT",
+     "startSec": 0.8,
+     "endSec": 1.063
+    },
+    {
+     "text": "HIM,",
+     "startSec": 1.063,
+     "endSec": 1.54
+    },
+    {
+     "text": "WE'D",
+     "startSec": 1.79,
+     "endSec": 1.987
+    },
+    {
+     "text": "BE",
+     "startSec": 1.987,
+     "endSec": 2.107
+    },
+    {
+     "text": "A",
+     "startSec": 2.072,
+     "endSec": 2.152
+    },
+    {
+     "text": "DISASTER",
+     "startSec": 2.152,
+     "endSec": 2.588
+    },
+    {
+     "text": "MANAGEMENT",
+     "startSec": 2.588,
+     "endSec": 3.198
+    },
+    {
+     "text": "TEAM.",
+     "startSec": 3.198,
+     "endSec": 3.62
+    }
+   ],
+   "whisperText": "Honestly, without him, we'd be a disaster management team.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c10_water",
+   "file": "audio/vo/e2_c10_water.wav",
+   "durationSec": 2.11,
+   "durationFrames": 64,
+   "words": [
+    {
+     "text": "FIVE-MINUTE",
+     "startSec": 0.12,
+     "endSec": 0.527
+    },
+    {
+     "text": "WATER",
+     "startSec": 0.527,
+     "endSec": 0.965
+    },
+    {
+     "text": "BREAK,",
+     "startSec": 0.965,
+     "endSec": 1.465
+    },
+    {
+     "text": "GUYS!",
+     "startSec": 1.465,
+     "endSec": 2.06
+    }
+   ],
+   "whisperText": "5 minute water break guys!",
+   "matchScore": 0.889
+  },
+  {
+   "id": "e2_p03_abar",
+   "file": "audio/vo/e2_p03_abar.wav",
+   "durationSec": 5.64,
+   "durationFrames": 170,
+   "words": [
+    {
+     "text": "ABAR",
+     "startSec": 0.04,
+     "endSec": 0.404
+    },
+    {
+     "text": "CIGARETTE?!",
+     "startSec": 0.404,
+     "endSec": 1.405
+    },
+    {
+     "text": "BHAI,",
+     "startSec": 1.405,
+     "endSec": 1.86
+    },
+    {
+     "text": "PROTI",
+     "startSec": 2.3,
+     "endSec": 2.61
+    },
+    {
+     "text": "PONCHASH",
+     "startSec": 2.69,
+     "endSec": 3.21
+    },
+    {
+     "text": "KILOMETRE",
+     "startSec": 3.29,
+     "endSec": 4.02
+    },
+    {
+     "text": "EI",
+     "startSec": 4.42,
+     "endSec": 4.656
+    },
+    {
+     "text": "EK",
+     "startSec": 4.656,
+     "endSec": 4.892
+    },
+    {
+     "text": "NATOK!",
+     "startSec": 4.892,
+     "endSec": 5.6
+    },
+    {
+     "text": "[BEEP]!",
+     "startSec": 5.66,
+     "endSec": 6.06
+    }
+   ],
+   "whisperText": "(bn-IN, not transcribed)",
+   "matchScore": null,
+   "beepAfter": true
+  },
+  {
+   "id": "e2_n01_lastone",
+   "file": "audio/vo/e2_n01_lastone.wav",
+   "durationSec": 2.14,
+   "durationFrames": 65,
+   "words": [
+    {
+     "text": "LAST",
+     "startSec": 0.03,
+     "endSec": 0.403
+    },
+    {
+     "text": "ONE,",
+     "startSec": 0.403,
+     "endSec": 0.73
+    },
+    {
+     "text": "BHAI.",
+     "startSec": 0.73,
+     "endSec": 1.15
+    },
+    {
+     "text": "PROMISE.",
+     "startSec": 1.44,
+     "endSec": 2.1
+    }
+   ],
+   "whisperText": "Last one bye, promise.",
+   "matchScore": 0.857
+  },
+  {
+   "id": "e2_c11_nicotine",
+   "file": "audio/vo/e2_c11_nicotine.wav",
+   "durationSec": 4.27,
+   "durationFrames": 129,
+   "words": [
+    {
+     "text": "HIS",
+     "startSec": 0.04,
+     "endSec": 0.276
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.276,
+     "endSec": 0.641
+    },
+    {
+     "text": "RUNS",
+     "startSec": 0.641,
+     "endSec": 0.941
+    },
+    {
+     "text": "ON",
+     "startSec": 0.941,
+     "endSec": 1.16
+    },
+    {
+     "text": "PETROL.",
+     "startSec": 1.16,
+     "endSec": 1.52
+    },
+    {
+     "text": "APPARENTLY,",
+     "startSec": 1.74,
+     "endSec": 2.082
+    },
+    {
+     "text": "OUR",
+     "startSec": 2.082,
+     "endSec": 2.398
+    },
+    {
+     "text": "ITINERARY",
+     "startSec": 2.398,
+     "endSec": 2.848
+    },
+    {
+     "text": "RUNS",
+     "startSec": 2.848,
+     "endSec": 3.088
+    },
+    {
+     "text": "ON",
+     "startSec": 3.088,
+     "endSec": 3.41
+    },
+    {
+     "text": "NICOTINE.",
+     "startSec": 3.65,
+     "endSec": 4.22
+    }
+   ],
+   "whisperText": "His bike runs on petrol, apparently our itinerary runs on nicotine.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c12_recap",
+   "file": "audio/vo/e2_c12_recap.wav",
+   "durationSec": 5.58,
+   "durationFrames": 168,
+   "words": [
+    {
+     "text": "AN",
+     "startSec": 0.03,
+     "endSec": 0.195
+    },
+    {
+     "text": "HOUR",
+     "startSec": 0.195,
+     "endSec": 0.587
+    },
+    {
+     "text": "LATE,",
+     "startSec": 0.587,
+     "endSec": 1.0
+    },
+    {
+     "text": "SEVEN",
+     "startSec": 1.23,
+     "endSec": 1.497
+    },
+    {
+     "text": "PHOTO",
+     "startSec": 1.497,
+     "endSec": 1.836
+    },
+    {
+     "text": "SHOOTS,",
+     "startSec": 1.836,
+     "endSec": 2.37
+    },
+    {
+     "text": "COUNTLESS",
+     "startSec": 2.57,
+     "endSec": 2.957
+    },
+    {
+     "text": "LECTURES",
+     "startSec": 2.957,
+     "endSec": 3.61
+    },
+    {
+     "text": "AND",
+     "startSec": 3.87,
+     "endSec": 4.088
+    },
+    {
+     "text": "GOD",
+     "startSec": 4.088,
+     "endSec": 4.369
+    },
+    {
+     "text": "KNOWS",
+     "startSec": 4.369,
+     "endSec": 4.669
+    },
+    {
+     "text": "HOW",
+     "startSec": 4.669,
+     "endSec": 4.94
+    },
+    {
+     "text": "MANY",
+     "startSec": 4.94,
+     "endSec": 5.18
+    },
+    {
+     "text": "BREAKS.",
+     "startSec": 5.18,
+     "endSec": 5.54
+    }
+   ],
+   "whisperText": "an hour late, seven photo shoots, countless lectures, and God knows how many breaks.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c13_nextsunday",
+   "file": "audio/vo/e2_c13_nextsunday.wav",
+   "durationSec": 0.96,
+   "durationFrames": 29,
+   "words": [
+    {
+     "text": "SAME",
+     "startSec": 0.05,
+     "endSec": 0.202
+    },
+    {
+     "text": "TIME",
+     "startSec": 0.202,
+     "endSec": 0.442
+    },
+    {
+     "text": "NEXT",
+     "startSec": 0.442,
+     "endSec": 0.643
+    },
+    {
+     "text": "SUNDAY?",
+     "startSec": 0.643,
+     "endSec": 0.92
+    }
+   ],
+   "whisperText": "same time next Sunday?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_g01_done_plan",
+   "file": "audio/vo/e2_g01_done_plan.wav",
+   "durationSec": 0.5,
+   "durationFrames": 15,
+   "words": [
+    {
+     "text": "DONE!",
+     "startSec": 0.01,
+     "endSec": 0.45
+    }
+   ],
+   "whisperText": "DONE.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_g01_done_chaprii",
+   "file": "audio/vo/e2_g01_done_chaprii.wav",
+   "durationSec": 0.43,
+   "durationFrames": 13,
+   "words": [
+    {
+     "text": "DONE!",
+     "startSec": 0.04,
+     "endSec": 0.39
+    }
+   ],
+   "whisperText": "Done.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_g01_done_creator",
+   "file": "audio/vo/e2_g01_done_creator.wav",
+   "durationSec": 0.41,
+   "durationFrames": 13,
+   "words": [
+    {
+     "text": "DONE!",
+     "startSec": 0.04,
+     "endSec": 0.37
+    }
+   ],
+   "whisperText": "Done.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_g01_done_nomad",
+   "file": "audio/vo/e2_g01_done_nomad.wav",
+   "durationSec": 0.5,
+   "durationFrames": 15,
+   "words": [
+    {
+     "text": "DONE!",
+     "startSec": 0.04,
+     "endSec": 0.46
+    }
+   ],
+   "whisperText": "DONE",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_g01_done_latif",
+   "file": "audio/vo/e2_g01_done_latif.wav",
+   "durationSec": 0.53,
+   "durationFrames": 16,
+   "words": [
+    {
+     "text": "DONE!",
+     "startSec": 0.01,
+     "endSec": 0.49
+    }
+   ],
+   "whisperText": "Done?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_l03_sixsharp",
+   "file": "audio/vo/e2_l03_sixsharp.wav",
+   "durationSec": 1.11,
+   "durationFrames": 34,
+   "words": [
+    {
+     "text": "SIX",
+     "startSec": 0.0,
+     "endSec": 0.468
+    },
+    {
+     "text": "SHARP!",
+     "startSec": 0.468,
+     "endSec": 1.06
+    }
+   ],
+   "whisperText": "Six sharp.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e2_c14_yeahright",
+   "file": "audio/vo/e2_c14_yeahright.wav",
+   "durationSec": 0.84,
+   "durationFrames": 26,
+   "words": [
+    {
+     "text": "YEAH,",
+     "startSec": 0.04,
+     "endSec": 0.31
+    },
+    {
+     "text": "RIGHT.",
+     "startSec": 0.51,
+     "endSec": 0.79
+    }
+   ],
+   "whisperText": "Yeah, right.",
+   "matchScore": 1.0
+  }
+ ]
+}

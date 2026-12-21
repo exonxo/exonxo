@@ -119,8 +119,43 @@ const Duck: React.FC = () => (
   </>
 );
 
+// ---------------------------------------------------------------- 'ep02' (Episode 02 pack audition, ~38 s)
+// Groove (pickup + bars) with foley on top -> tape-stop -> the five intro stings -> the lighter beat in
+// silence -> reactions -> warm resolve with the group laugh on the resolve hit. Names: docs/AUDIO.md §8.
+const EP02_SFX: SfxCue[] = [
+  sfx('alarm_clock', 45, 0.45),
+  sfx('notification_ping', 120, 0.5),
+  sfx('clock_tick_loop', 150, 0.6, {duration: 60, loop: true}),
+  sfx('motorcycle_arrival', 230, 0.8), // stop at 230, engine off ~293
+  sfx('music_stop', 330, 0.7),
+  sfx('sting_latif', 360, 0.8),
+  sfx('sting_chaprii', 450, 0.8),
+  sfx('engine_rev_r15', 520, 0.6),
+  sfx('sting_creator', 570, 0.8),
+  sfx('sting_plan', 660, 0.8),
+  sfx('sting_nomad', 765, 0.8),
+  sfx('lighter_click', 870, 0.9), // must cut through silence
+  sfx('collective_sigh', 900, 0.7),
+  sfx('censor_beep_short', 945, 0.25),
+  sfx('contract_cancel', 975, 0.7),
+  sfx('group_groan', 1010, 0.8),
+  sfx('group_laugh', 1050 + 131, 0.7), // on the ep02_resolve hit (resolveFrame 130.9)
+];
+const EP02_MUSIC: MusicCue[] = [
+  {from: 0, to: 332, src: 'audio/music/ep02_groove.wav', volume: 0.5, fadeOut: 2},
+  {from: 0, to: 330, src: 'audio/sfx/morning_ambience.wav', volume: 0.3, fadeIn: 10, fadeOut: 6, kind: 'ambience', loop: true},
+  {from: 1050, to: 1280, src: 'audio/music/ep02_resolve.wav', volume: 0.55},
+];
+const Ep02: React.FC = () => (
+  <>
+    <AudioManager sfx={EP02_SFX} music={EP02_MUSIC} vo={[]} />
+    <CueBoard title="dev-audio-ep02 · Ep02 pack" total={1280} markers={EP02_SFX.map((c) => ({at: c.at, label: c.src.split('/').pop()!.replace('.wav', '')}))} />
+  </>
+);
+
 export const previews: {id: string; component: React.FC; durationInFrames: number}[] = [
   {id: 'duck', component: Duck, durationInFrames: 150},
   {id: 'mix', component: Mix, durationInFrames: 300},
   {id: 'sync', component: Sync, durationInFrames: 300},
+  {id: 'ep02', component: Ep02, durationInFrames: 1280},
 ];

@@ -2,14 +2,43 @@ import {staticFile} from 'remotion';
 import React, {useId} from 'react';
 import {RiderLook} from './looks';
 import {COLORS} from '../../brand/tokens';
-import {V, add, angleOf, cleanId, deg, lerp, mul, norm, perpCW, rad, sub} from './parts/geom';
+import {V, add, angleOf, cleanId, deg, len, lerp, mul, norm, perpCW, rad, sub} from './parts/geom';
 import {CONTOUR, DETAIL, HT, INK, RIM} from './parts/ink';
 import {isDark, lightOf, shadowOf} from './parts/color';
 import {Limb, shadowSide} from './parts/Limb';
 import {HandFront, HandType} from './parts/HandFront';
 import {HelmetFront, HELMET_FRONT_NECK} from './parts/HelmetFront';
+import {CLIPBOARD, Clipboard, Dslr, HeldProp, HeldPropView} from './parts/props';
+import {ExtrasFrontBack, ExtrasFrontHelmet, ExtrasFrontLegs, ExtrasFrontTorso} from './parts/extras';
 
-export type ArmPose = 'idle' | 'crossed' | 'point' | 'tap' | 'thumbsUp' | 'shrug' | 'facepalm' | 'handsOnHips' | 'wave';
+export type ArmPose =
+  // Episode 01
+  | 'idle'
+  | 'crossed'
+  | 'point'
+  | 'tap'
+  | 'thumbsUp'
+  | 'shrug'
+  | 'facepalm'
+  | 'handsOnHips'
+  | 'wave'
+  // Episode 02
+  | 'watch' // wrist raised across the chest, helmet looks down at the watch
+  | 'watchTap' // same + other index finger tapping the watch (impatient)
+  | 'phone' // phone held up near the chin bar, thumb tapping, helmet looks down at it
+  | 'clipboard' // itinerary clipboard held in front with both hands (paper faces viewer, see clipboardRect)
+  | 'camera' // DSLR raised to the visor, both hands
+  | 'bottle' // water bottle raised to the chin bar (drinking with the helmet on)
+  | 'cigarette' // tiny cigarette near the chin bar, other hand in pocket
+  | 'lighter' // same hand + the other hand lifting a lit lighter to it (the click beat)
+  | 'scolded' // hands behind back, helmet bowed, shoulders up, nodding
+  | 'scold' // finger-wag lecture, other hand on hip
+  | 'tool' // holding a spanner up
+  | 'laugh' // hands on belly, helmet tipped back, shoulders bouncing
+  | 'slump' // exhausted: shoulders dropped, arms hanging, helmet drooped
+  | 'chai' // holding a cutting-chai glass at chest height
+  | 'table' // seated: forearms resting on the table, fists together
+  | 'tableLaugh'; // seated: helmet back, one hand slapping the table
 
 type Props = {
   look: RiderLook;
@@ -22,6 +51,8 @@ type Props = {
   headTilt?: number;
   /** -1..1 fake turn (visor shifts) */
   headTurn?: number;
+  /** -1..1 fake nod: + = looking DOWN, − = looking up. Added to the pose's own pitch. */
+  headPitch?: number;
   /** 0..1 shoulders up */
   shrug?: number;
   /** default true, subtle */
@@ -30,6 +61,14 @@ type Props = {
   lighting?: 'day' | 'rim-red';
   /** rim-red only: how much of the normal key light survives (0 = dark silhouette, 1 = fully lit). Default 0. */
   rimKey?: number;
+  /** amplitude of the pose's built-in cycles (laugh bounce, nod, finger wag, thumb tap). Default 1; 0 = frozen. */
+  energy?: number;
+  /** draw the look's accessories (backpack, helmet cam, pouch, sliders, hoodie). Default true. */
+  extras?: boolean;
+  /** DSLR flash 0..1 (camera pose only) */
+  flash?: number;
+  /** @internal used by SeatedFront */
+  seat?: {tableY: number; depth: number};
 };
 
 // ------------------------------------------------------------------ skeleton (cm, origin between feet)
@@ -43,16 +82,73 @@ const FORE = 25;
 const HIP: V = [9, -91];
 const KNEE: V = [12, -51];
 const ANKLE: V = [14.6, -14];
+/** Seated: the whole upper body sits this many cm lower than standing. */
+const SEAT_DY = 38;
+/** Seated, the clipboard is held this much higher so it clears the table edge. */
+const CLIPBOARD_SEAT_LIFT = 9;
+
+/** Front-view anchors (standing, cm, origin between the feet). */
+export const FRONT = {
+  headY: HEAD_Y,
+  helmetTop: HEAD_Y - 16.2 * HELMET_SCALE,
+  shoulderY: SHOULDER_Y,
+  shoulderX: SHOULDER_X,
+  hipY: -91,
+  seatDy: SEAT_DY,
+} as const;
 
 /**
  * Arm angles are in degrees measured from straight DOWN, positive = away from the body,
  * so the same numbers work for both arms. uf/ff = foreshortening of upper arm / forearm.
+ * `to` = wrist target [x away from the centre line toward this arm's side, y] (standing cm);
+ * when given, f/ff are solved from it. `follow` = how much the target rides with the shoulders.
  */
-type ArmDef = {u: number; f: number; uf?: number; ff?: number; hand: HandType; hr?: number; habs?: number; hs?: number; z?: number};
-type PoseDef = {a: ArmDef; b: ArmDef; shrug?: number; tilt?: number}; // a = viewer-left arm, b = viewer-right arm
+type ArmDef = {
+  u: number;
+  f: number;
+  uf?: number;
+  ff?: number;
+  hand: HandType;
+  hr?: number;
+  habs?: number;
+  hs?: number;
+  z?: number;
+  to?: V;
+  follow?: number;
+  prop?: HeldProp;
+  /** forearm + hand drawn BEHIND the torso (hands behind back) */
+  behind?: boolean;
+  /** hand hidden in the trouser pocket */
+  pocket?: boolean;
+};
+type TwoCtx = {frame: number; look: RiderLook; sy: number; hy: number; ra: ArmRig; rb: ArmRig; flash: number};
+type PoseDef = {
+  a: ArmDef; // viewer-left arm
+  b: ArmDef; // viewer-right arm
+  shrug?: number;
+  tilt?: number;
+  /** helmet nod, + = down */
+  pitch?: number;
+  turn?: number;
+  /** extra helmet drop (cm, + = down) */
+  drop?: number;
+  /** two-handed prop drawn among the front forearms, ordered by z */
+  two?: {z: number; draw: (c: TwoCtx) => React.ReactNode};
+};
 
 const IDLE: ArmDef = {u: 9, f: 4, hand: 'fist'};
-const POSES: Record<ArmPose, (frame: number) => PoseDef> = {
+const HIP_HAND: ArmDef = {u: 42, f: -48, ff: 0.96, hand: 'fist', hr: -10};
+const TABLE_ARM: ArmDef = {u: 34, uf: 0.86, f: 0, to: [5, -117.4], hand: 'fist', z: 1};
+
+/** Two quick nods, then a beat. 0..1 */
+const nodCycle = (frame: number) => {
+  const t = ((frame % 36) + 36) % 36;
+  return t < 16 ? 0.5 * (1 - Math.cos((2 * Math.PI * t) / 8)) : 0;
+};
+/** "ha-ha-ha" shoulder bounce, 0..1 */
+const laughBounce = (frame: number) => Math.abs(Math.sin((frame * Math.PI) / 4.2));
+
+const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => PoseDef> = {
   idle: () => ({a: IDLE, b: IDLE}),
   crossed: () => ({
     a: {u: 1, uf: 0.95, f: -107, ff: 0.96, hand: 'fist', hr: 10, z: 1},
@@ -63,8 +159,130 @@ const POSES: Record<ArmPose, (frame: number) => PoseDef> = {
   thumbsUp: () => ({a: IDLE, b: {u: 26, f: -158, ff: 0.92, hand: 'thumb', habs: 0, hs: 1.15}}),
   shrug: () => ({a: {u: 13, f: 96, ff: 0.8, hand: 'palmUp', hr: -22, hs: 1.12}, b: {u: 13, f: 96, ff: 0.8, hand: 'palmUp', hr: -22, hs: 1.12}, shrug: 0.9, tilt: -3}),
   facepalm: () => ({a: {u: 12, f: 6, hand: 'fist'}, b: {u: -24, uf: 0.74, f: -159, ff: 1.1, hand: 'flat', hr: 0, hs: 1.28, z: 2}, tilt: 6}),
-  handsOnHips: () => ({a: {u: 42, f: -48, ff: 0.96, hand: 'fist', hr: -10}, b: {u: 42, f: -48, ff: 0.96, hand: 'fist', hr: -10}}),
+  handsOnHips: () => ({a: HIP_HAND, b: HIP_HAND}),
   wave: (frame) => ({a: IDLE, b: {u: 74, f: 166 + 13 * Math.sin(frame * 0.42), hand: 'open', hr: 0, hs: 1.05}}),
+  // ---------------------------------------------------------------- Episode 02
+  watch: () => ({
+    a: IDLE,
+    b: {u: 24, uf: 0.9, f: 0, to: [3, -122], hand: 'fist', z: 1, prop: {kind: 'watch', y: -2.6, over: true}},
+    pitch: 0.62,
+    turn: 0.3,
+    tilt: 6,
+  }),
+  watchTap: (frame, e) => {
+    // wrist held up beside the shoulder, other index finger tapping the watch at whoever is late
+    const tap = Math.pow(Math.abs(Math.sin(frame * 0.5)), 3) * 2.6 * e;
+    return {
+      a: {u: -18, uf: 0.8, f: 0, to: [-10 + tap * 0.3, -133 - tap], hand: 'point', z: 2, hs: 0.95},
+      b: {u: 14, f: 178, ff: 0.98, hand: 'fist', habs: 180, z: 1, prop: {kind: 'watch', y: -3, over: true}},
+      tilt: -5,
+    };
+  },
+  phone: () => ({
+    a: IDLE,
+    b: {u: -2, uf: 0.8, f: 0, to: [10, -134], hand: 'fist', habs: 172, z: 2, prop: {kind: 'phone', y: 16}},
+    pitch: 0.62,
+    turn: 0.22,
+    tilt: 7,
+  }),
+  clipboard: (_f, _e, seated) => {
+    const L = seated ? -CLIPBOARD_SEAT_LIFT : 0;
+    return {
+      a: {u: 13, uf: 0.95, f: 0, to: [12.4, -117 + L], hand: 'fist', z: -0.5},
+      b: {u: 13, uf: 0.95, f: 0, to: [12.4, -117 + L], hand: 'fist', z: -0.5},
+      pitch: 0.12,
+      two: {z: 0, draw: (c) => <ClipboardHeld c={c} dy={L} />},
+    };
+  },
+  camera: () => ({
+    a: {u: 30, uf: 0.62, f: 0, to: [10.5, -158], follow: 1, hand: 'fist', z: 2},
+    b: {u: 28, uf: 0.62, f: 0, to: [4, -153], follow: 1, hand: 'palmUp', hr: 0, z: 0},
+    tilt: -3,
+    two: {z: 1, draw: (c) => <g transform={`translate(-0.6 ${HEAD_Y + 1 + c.hy})`}><Dslr frame={c.frame} flash={c.flash} /></g>},
+  }),
+  bottle: () => ({
+    a: IDLE,
+    b: {u: 2, uf: 0.8, f: 0, to: [12, -130], hand: 'fist', habs: 150, z: 2, prop: {kind: 'bottle', x: 0, y: 7, r: 180, s: 1.2}},
+    pitch: -0.5,
+    tilt: -3,
+  }),
+  cigarette: (frame) => ({
+    a: {u: 12, uf: 0.9, f: 0, to: [15, -133], hand: 'fist', habs: 186, z: 2, prop: {kind: 'cigarette', x: 1.4, y: 11.4, r: 122, s: 1.45, over: true}},
+    b: {u: 8, f: 0, to: [12.4, -98], hand: 'fist', pocket: true},
+    tilt: -5 + Math.sin(frame / 40) * 1.2,
+    pitch: -0.08,
+  }),
+  lighter: (frame) => ({
+    a: {u: 12, uf: 0.9, f: 0, to: [15, -133], hand: 'fist', habs: 186, z: 1, prop: {kind: 'cigarette', x: 1.4, y: 11.4, r: 122, s: 1.45, over: true}},
+    b: {u: -14, uf: 0.78, f: 0, to: [-12, -136], hand: 'fist', habs: 150, z: 2, prop: {kind: 'lighter', x: 0, y: 7, r: 210, over: true}},
+    tilt: -5 + Math.sin(frame / 40) * 1.2,
+    pitch: 0.18,
+    turn: -0.2,
+  }),
+  scolded: (frame, e) => {
+    const n = nodCycle(frame) * e;
+    return {
+      a: {u: 4, f: 0, to: [4, -101], hand: 'fist', behind: true},
+      b: {u: 4, f: 0, to: [4, -101], hand: 'fist', behind: true},
+      shrug: 0.8,
+      pitch: 0.6 + 0.3 * n,
+      drop: 2.6 + 1.6 * n,
+    };
+  },
+  scold: (frame, e) => {
+    const wag = Math.sin(frame * 0.75) * 16 * e;
+    return {
+      a: HIP_HAND,
+      b: {u: 32, uf: 0.92, f: 174 + wag * 0.25, ff: 0.95, hand: 'point', habs: 180 + wag, hs: 1.15, z: 2},
+      pitch: 0.12,
+      tilt: -5,
+    };
+  },
+  tool: () => ({
+    a: IDLE,
+    b: {u: 24, uf: 0.92, f: 0, to: [21, -131], hand: 'fist', habs: 176, z: 2, prop: {kind: 'spanner', x: 0, y: 7.4, r: 196}},
+    pitch: 0.08,
+  }),
+  laugh: (frame, e) => {
+    const k = laughBounce(frame) * e;
+    return {
+      a: {u: 22, f: 0, to: [10, -107], follow: 0.3, hand: 'flat', z: 1},
+      b: {u: 22, f: 0, to: [10, -107], follow: 0.3, hand: 'flat', z: 1},
+      shrug: 0.15 + 0.42 * k,
+      pitch: -0.62 + 0.14 * k,
+      tilt: 3 * Math.sin(frame * 0.21) * e,
+    };
+  },
+  slump: (frame, e) => {
+    // slow, heavy sigh every ~3 s: shoulders lift a little, then collapse
+    const sigh = Math.pow(Math.max(0, Math.sin((frame * Math.PI * 2) / 96)), 2) * e;
+    return {
+      a: {u: -3, uf: 0.97, f: -4, ff: 1.04, hand: 'flat', hs: 0.95},
+      b: {u: -3, uf: 0.97, f: -4, ff: 1.04, hand: 'flat', hs: 0.95},
+      shrug: -0.8 + 0.35 * sigh,
+      pitch: 0.95 - 0.15 * sigh,
+      tilt: 13 + Math.sin(frame / 22) * 1.5 * e,
+      drop: 5.5 - 1.5 * sigh,
+    };
+  },
+  chai: () => ({
+    a: IDLE,
+    b: {u: 12, uf: 0.9, f: 0, to: [9, -128], hand: 'fist', habs: 180, z: 2, prop: {kind: 'chai', y: 5.4, r: 180, over: true}},
+    pitch: 0.18,
+  }),
+  table: () => ({a: TABLE_ARM, b: TABLE_ARM}),
+  tableLaugh: (frame, e) => {
+    const k = laughBounce(frame) * e;
+    const ph = ((frame % 12) + 12) % 12;
+    const h = Math.pow(Math.sin((Math.PI * ph) / 12), 0.7) * 9 * e;
+    return {
+      a: TABLE_ARM,
+      b: {u: 40 + h * 0.8, uf: 0.86, f: 0, to: [13, -118 - h], hand: 'flat', z: 1},
+      shrug: 0.15 + 0.4 * k,
+      pitch: -0.6 + 0.14 * k,
+      tilt: -4 + 3 * Math.sin(frame * 0.21) * e,
+    };
+  },
 };
 
 /** Interpolate angles along the shortest arc. */
@@ -73,6 +291,7 @@ const lerpAngle = (p: number, q: number, t: number) => {
   return p + d * t;
 };
 
+const pick = <T,>(p: T, q: T, t: number) => (t < 0.5 ? p : q);
 const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
   u: lerp(p.u, q.u, t),
   f: lerpAngle(p.f, q.f, t),
@@ -80,12 +299,25 @@ const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
   ff: lerp(p.ff ?? 1, q.ff ?? 1, t),
   hs: lerp(p.hs ?? 1, q.hs ?? 1, t),
   hr: lerp(p.hr ?? 0, q.hr ?? 0, t),
-  habs: t < 0.5 ? p.habs : q.habs,
-  hand: t < 0.5 ? p.hand : q.hand,
-  z: t < 0.5 ? p.z : q.z,
+  habs: pick(p.habs, q.habs, t),
+  hand: pick(p.hand, q.hand, t),
+  z: pick(p.z, q.z, t),
+  prop: pick(p.prop, q.prop, t),
+  behind: pick(p.behind, q.behind, t),
+  pocket: pick(p.pocket, q.pocket, t),
 });
 
 const dir = (angle: number, s: number): V => [Math.sin(rad(angle)) * s, Math.cos(rad(angle))];
+
+/** Solve forearm angle/length from a wrist target. */
+const resolveArm = (d: ArmDef, s: number, sy: number): ArmDef => {
+  if (!d.to) return d;
+  const S: V = [s * SHOULDER_X, SHOULDER_Y + sy];
+  const E = add(S, mul(dir(d.u, s), UPPER * (d.uf ?? 1)));
+  const T: V = [s * d.to[0], d.to[1] + sy * (d.follow ?? 0)];
+  const v = sub(T, E);
+  return {...d, f: deg(Math.atan2(v[0] * s, v[1])), ff: len(v) / FORE, to: undefined};
+};
 
 type ArmRig = {s: number; S: V; E: V; W: V; def: ArmDef};
 const rigArm = (def: ArmDef, s: number, sy: number): ArmRig => {
@@ -106,6 +338,39 @@ const handRotOf = (def: ArmDef, s: number) => {
 const outward = (a: V, b: V, s: number): V => {
   const n = perpCW(norm(sub(b, a)));
   return n[0] * s >= 0 ? n : mul(n, -1);
+};
+
+/** Clipboard held in both hands, plus the two thumbs that hook over its side edges. */
+const ClipboardHeld: React.FC<{c: TwoCtx; dy: number}> = ({c, dy}) => {
+  const g = c.look.gloves;
+  const gb = isDark(g.base) ? lightOf(g.base, 0.1) : g.base;
+  const b = CLIPBOARD.board;
+  return (
+    <g>
+      <Clipboard dy={dy} />
+      {[c.ra, c.rb].map((r) => {
+        const x = r.s < 0 ? b.x + 0.6 : b.x + b.w - 0.6;
+        return (
+          <g key={r.s} transform={`translate(${x} ${r.W[1] - 2.6})`}>
+            <path d={`M 0 -2.4 C ${-r.s * 3.6} -2.8 ${-r.s * 4.6} 1.2 ${-r.s * 3} 2.6 C ${-r.s * 1.6} 3.4 0 2.8 0 2.2 Z`} fill={gb} stroke={INK} strokeWidth={CONTOUR} strokeLinejoin="round" />
+            <path d={`M ${-r.s * 1.2} -1.2 L ${-r.s * 2.8} -1.2`} stroke={g.knuckle} strokeWidth={1.1} strokeLinecap="round" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/**
+ * Plain-paper rect of the Captain's clipboard in SCENE pixels for a rider drawn with
+ * `translate(x y) scale(scale)` (x,y = the rider's origin in px). Use for the itinerary overlay.
+ * Pass `seated: true` for SeatedFront. Valid for pose 'clipboard' (any breathing is ≤ 0.5 cm).
+ */
+export const clipboardRect = (opts: {x?: number; y?: number; scale?: number; seated?: boolean; which?: 'paper' | 'board'} = {}) => {
+  const {x = 0, y = 0, scale = 1, seated = false, which = 'paper'} = opts;
+  const r = CLIPBOARD[which];
+  const dy = seated ? SEAT_DY - CLIPBOARD_SEAT_LIFT : 0;
+  return {x: x + r.x * scale, y: y + (r.y + dy) * scale, w: r.w * scale, h: r.h * scale};
 };
 
 // ------------------------------------------------------------------ arm pieces
@@ -129,16 +394,18 @@ const UpperArm: React.FC<{look: RiderLook; r: ArmRig}> = ({look, r}) => {
   );
 };
 
-const Forearm: React.FC<{look: RiderLook; r: ArmRig}> = ({look, r}) => {
+const Forearm: React.FC<{look: RiderLook; r: ArmRig; frame: number}> = ({look, r, frame}) => {
   const j = look.jacket;
   const d = r.def;
   const fd = norm(sub(r.W, r.E));
   // stop the sleeve under the gauntlet
-  const cuffEnd = add(r.W, mul(fd, -1.5));
+  const cuffEnd = add(r.W, mul(fd, d.pocket ? 1.5 : -1.5));
   const n = mul(shadowSide(r.E, r.W), -1);
   const o = mul(n, 3);
   const handRot = handRotOf(d, r.s);
   const ua = angleOf(sub(r.E, r.S));
+  const hs = d.hs ?? 1;
+  const prop = d.prop ? <HeldPropView p={d.prop} frame={frame} /> : null;
   return (
     <g>
       <Limb pts={[r.E, cuffEnd]} w={10.8} fill={j.base} />
@@ -149,9 +416,19 @@ const Forearm: React.FC<{look: RiderLook; r: ArmRig}> = ({look, r}) => {
         <path d="M -2 -4.4 C 0 -5.2 2 -5.2 3.6 -3.8" fill="none" stroke={isDark(j.trim) ? lightOf(j.trim, 0.45) : RIM} strokeWidth={0.8} />
         <line x1={-3.6} y1={0} x2={3.6} y2={0} stroke={INK} strokeWidth={DETAIL} opacity={0.7} transform="rotate(90)" />
       </g>
-      <g transform={`translate(${r.W[0]} ${r.W[1]}) rotate(${handRot}) scale(${(d.hs ?? 1) * r.s} ${d.hs ?? 1})`}>
-        <HandFront look={look} type={d.hand} />
-      </g>
+      {d.pocket ? (
+        // hand tucked into the trouser pocket: the gauntlet cuff disappears under the pocket opening
+        <g transform={`translate(${r.W[0]} ${r.W[1]})`}>
+          <path d={`M ${-r.s * 6.4} -1.4 C ${-r.s * 2} 1.6 ${r.s * 3} 1.6 ${r.s * 6.4} -0.4 L ${r.s * 6.4} 6 L ${-r.s * 6.4} 6 Z`} fill={look.pants} />
+          <path d={`M ${-r.s * 6.4} -1.4 C ${-r.s * 2} 1.6 ${r.s * 3} 1.6 ${r.s * 6.4} -0.4`} fill="none" stroke={INK} strokeWidth={CONTOUR} strokeLinecap="round" />
+        </g>
+      ) : (
+        <g transform={`translate(${r.W[0]} ${r.W[1]}) rotate(${handRot}) scale(${hs * r.s} ${hs})`}>
+          {prop && !d.prop?.over && prop}
+          <HandFront look={look} type={d.hand} />
+          {prop && d.prop?.over && prop}
+        </g>
+      )}
     </g>
   );
 };
@@ -279,6 +556,7 @@ const Torso: React.FC<{look: RiderLook; sy: number; uid: string}> = ({look, sy, 
 
 /**
  * Standing rider, front view, ~178 cm, origin on the ground between the feet. Returns a <g>.
+ * Emotes only through posture, helmet tilt/turn/pitch, shoulders and hands (helmet always on).
  */
 export const RiderFront: React.FC<Props> = ({
   look,
@@ -288,47 +566,109 @@ export const RiderFront: React.FC<Props> = ({
   poseMix = 1,
   headTilt = 0,
   headTurn = 0,
+  headPitch = 0,
   shrug = 0,
   breathe = true,
   lighting = 'day',
   rimKey = 0,
+  energy = 1,
+  extras = true,
+  flash = 0,
+  seat,
 }) => {
   const uid = cleanId(useId());
-  const to = POSES[pose](frame);
-  const from = POSES[poseFrom ?? pose](frame);
+  const seated = !!seat;
+  const seatMap = (p: ArmPose): ArmPose => (seated && p === 'laugh' ? 'tableLaugh' : p);
+  const to = POSES[seatMap(pose)](frame, energy, seated);
+  const from = POSES[seatMap(poseFrom ?? pose)](frame, energy, seated);
   const t = poseFrom ? Math.max(0, Math.min(1, poseMix)) : 1;
-  const a = {...mixArm(from.a, to.a, t), habs: lerpAngle(handRotOf(from.a, -1), handRotOf(to.a, -1), t)};
-  const b = {...mixArm(from.b, to.b, t), habs: lerpAngle(handRotOf(from.b, 1), handRotOf(to.b, 1), t)};
   const poseShrug = lerp(from.shrug ?? 0, to.shrug ?? 0, t);
   const poseTilt = lerp(from.tilt ?? 0, to.tilt ?? 0, t);
-  const sh = Math.min(1.2, shrug + poseShrug);
+  const posePitch = lerp(from.pitch ?? 0, to.pitch ?? 0, t);
+  const poseTurn = lerp(from.turn ?? 0, to.turn ?? 0, t);
+  const poseDrop = lerp(from.drop ?? 0, to.drop ?? 0, t);
+  const sh = Math.max(-0.8, Math.min(1.2, shrug + poseShrug));
   const br = breathe ? Math.sin((frame / 30) * ((Math.PI * 2) / 3.6)) : 0;
   const sy = -sh * 6 - br * 0.45;
-  const hy = -sh * 1.6 - br * 0.25;
+  const pitch = Math.max(-1, Math.min(1, headPitch + posePitch));
+  const hy = -sh * 1.6 - br * 0.25 + poseDrop + Math.max(0, pitch) * 1.4;
+  const fa = resolveArm(from.a, -1, sy);
+  const ta = resolveArm(to.a, -1, sy);
+  const fb = resolveArm(from.b, 1, sy);
+  const tb = resolveArm(to.b, 1, sy);
+  const a = {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
+  const b = {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
   const ra = rigArm(a, -1, sy);
   const rb = rigArm(b, 1, sy);
-  const fore = [ra, rb].sort((p, q) => (p.def.z ?? 0) - (q.def.z ?? 0));
+  const behind = [ra, rb].filter((r) => r.def.behind);
+  const fore = [ra, rb].filter((r) => !r.def.behind).sort((p, q) => (p.def.z ?? 0) - (q.def.z ?? 0));
   const back = fore.filter((r) => (r.def.z ?? 0) < 0);
   const front = fore.filter((r) => (r.def.z ?? 0) >= 0);
   const tilt = headTilt + poseTilt;
+  const turn = Math.max(-1, Math.min(1, headTurn + poseTurn));
+  const two = t < 0.5 ? from.two : to.two;
+  const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash};
+  // front layer: forearms (z >= 0) and the two-handed prop, sorted by z
+  const frontItems: {z: number; node: React.ReactNode}[] = front.map((r) => ({z: r.def.z ?? 0, node: <Forearm key={r.s} look={look} r={r} frame={frame} />}));
+  if (two) frontItems.push({z: two.z, node: <g key="two">{two.draw(ctx)}</g>});
+  frontItems.sort((p, q) => p.z - q.z);
 
-  const body = (
+  const torsoLayer = (
     <g>
-      <Legs look={look} />
+      {extras && <ExtrasFrontBack look={look} sy={sy} />}
+      {!seated && <Legs look={look} />}
+      {!seated && extras && <ExtrasFrontLegs look={look} />}
+      {behind.map((r) => (
+        <Forearm key={r.s} look={look} r={r} frame={frame} />
+      ))}
       <Torso look={look} sy={sy} uid={uid} />
+      {extras && <ExtrasFrontTorso look={look} sy={sy} />}
+    </g>
+  );
+  const armsLayer = (
+    <g>
       {back.map((r) => (
-        <Forearm key={r.s} look={look} r={r} />
+        <Forearm key={r.s} look={look} r={r} frame={frame} />
       ))}
       <UpperArm look={look} r={ra} />
       <UpperArm look={look} r={rb} />
       <g transform={`translate(0 ${HEAD_Y + hy}) rotate(${tilt} ${HELMET_FRONT_NECK[0]} ${HELMET_FRONT_NECK[1]}) translate(0 ${HELMET_FRONT_NECK[1]}) scale(${HELMET_SCALE}) translate(0 ${-HELMET_FRONT_NECK[1]})`}>
-        <HelmetFront look={look} turn={headTurn} />
+        <HelmetFront look={look} turn={turn} pitch={pitch} />
+        {extras && <ExtrasFrontHelmet look={look} turn={turn} />}
       </g>
-      {front.map((r) => (
-        <Forearm key={r.s} look={look} r={r} />
-      ))}
+      {frontItems.map((it) => it.node)}
     </g>
   );
+
+  let body: React.ReactNode;
+  if (seat) {
+    // seated: upper body lowered by SEAT_DY; torso clipped at the table's back edge, arms at its front edge
+    body = (
+      <g>
+        <defs>
+          <clipPath id={`${uid}-tb`}>
+            <rect x={-200} y={-400} width={400} height={400 + seat.tableY - seat.depth} />
+          </clipPath>
+          <clipPath id={`${uid}-ta`}>
+            <rect x={-200} y={-400} width={400} height={400 + seat.tableY} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${uid}-tb)`}>
+          <g transform={`translate(0 ${SEAT_DY})`}>{torsoLayer}</g>
+        </g>
+        <g clipPath={`url(#${uid}-ta)`}>
+          <g transform={`translate(0 ${SEAT_DY})`}>{armsLayer}</g>
+        </g>
+      </g>
+    );
+  } else {
+    body = (
+      <g>
+        {torsoLayer}
+        {armsLayer}
+      </g>
+    );
+  }
 
   if (lighting === 'rim-red') {
     const k = Math.max(0, Math.min(1, rimKey));
@@ -362,3 +702,25 @@ export const RiderFront: React.FC<Props> = ({
   }
   return body;
 };
+
+/** Seated-at-table anchors (cm, origin = floor point under the seat centre). */
+export const SEATED = {
+  /** front edge of the table top: everything below is cut */
+  tableY: -75,
+  /** default table-top depth seen from the front: the torso is cut at tableY − depth (back edge) */
+  depth: 6,
+  shoulderY: SHOULDER_Y + SEAT_DY,
+  headY: HEAD_Y + SEAT_DY,
+} as const;
+
+/**
+ * Rider seated on a bench BEHIND a table, front view. Draws only above the table line: the torso
+ * stops at the table's back edge (tableY − depth) and the arms/hands stop at the front edge (tableY),
+ * so forearms appear to rest ON the table top. Draw the environment's table (top + front) BEFORE this
+ * component; draw anything standing on the table (glasses, plates) AFTER it.
+ * Poses that read well seated: 'table', 'chai', 'laugh' (auto-maps to 'tableLaugh'), 'clipboard',
+ * 'phone', 'shrug', 'crossed', 'facepalm', 'scold', 'camera', 'watch'.
+ */
+export const SeatedFront: React.FC<Omit<Props, 'seat'> & {tableY?: number; tableDepth?: number}> = ({tableY = SEATED.tableY, tableDepth = SEATED.depth, ...rest}) => (
+  <RiderFront {...rest} seat={{tableY, depth: tableDepth}} />
+);
