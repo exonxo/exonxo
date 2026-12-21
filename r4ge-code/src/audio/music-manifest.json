@@ -186,6 +186,187 @@
   "resolveFrame": 130.91,
   "notes": "Starts directly on a downbeat (no pickup). Same tempo/key as ep02_groove, so it can follow the groove's bar grid. Ring-out faded by the end."
  },
+ "ep03_build": {
+  "file": "audio/music/ep03_build.wav",
+  "durationSec": 17.551,
+  "energyPeakSec": 10.475,
+  "peakDb": -1.5,
+  "rmsDb": -13.98,
+  "description": "Gentle 8-bar uplifting build for the first-trail ride (115 BPM, D major, same kit and guitar as ep03_groove): sparse -> full, opening pad, rising fingerpicked lead, soft tom pulse + air swell into the next downbeat",
+  "episode": "ep03",
+  "bpm": 115.0,
+  "beatSec": 0.521739,
+  "barSec": 2.086957,
+  "barFrames": 62.6087,
+  "key": "D major (Bm7 G6 D/F# Asus4 | Bm7 Gmaj7 Em7 A7sus4 -> next downbeat)",
+  "downbeatSec": 0.0,
+  "downbeatFrame": 0.0,
+  "bars": 8,
+  "nextDownbeatSec": 16.6957,
+  "nextDownbeatFrame": 500.87,
+  "sections": [
+   {
+    "name": "sparse (pulse, long bass)",
+    "bar": 1,
+    "startSec": 0.0,
+    "startFrame": 0.0
+   },
+   {
+    "name": "half-time",
+    "bar": 3,
+    "startSec": 4.1739,
+    "startFrame": 125.22
+   },
+   {
+    "name": "full + rising lead",
+    "bar": 5,
+    "startSec": 8.3478,
+    "startFrame": 250.43
+   },
+   {
+    "name": "pulse build + air swell + soft toms",
+    "bar": 7,
+    "startSec": 12.5217,
+    "startFrame": 375.65
+   },
+   {
+    "name": "NEXT DOWNBEAT (start ep03_resolve or groove bar here)",
+    "bar": 9,
+    "startSec": 16.6957,
+    "startFrame": 500.87
+   }
+  ],
+  "notes": "Starts on a downbeat (no pickup). Plays INSTEAD of 8 groove bars (it has its own drums). The pad filter opens and the strums thicken over 8 bars; it ends on A7sus4 into the next downbeat at nextDownbeatSec (tail after that is ring-out, fade it within ~6 frames when the next cue starts)."
+ },
+ "ep03_groove": {
+  "file": "audio/music/ep03_groove.wav",
+  "durationSec": 153.795,
+  "energyPeakSec": 92.905,
+  "peakDb": -1.5,
+  "rmsDb": -14.78,
+  "description": "Original upbeat adventure-inspired instrumental hip-hop bed for Ep03, 115 BPM, D major: round kick + soft snare/clap, shaker, tambourine, clean round bass, light rhythmic steel-string guitar (Karplus-Strong + body; strums, muted chks, fingerpicked answer phrases), soft synth pad, echo blips; 2-beat pickup, 72 bars, button hit on bar 73",
+  "episode": "ep03",
+  "bpm": 115.0,
+  "beatSec": 0.521739,
+  "barSec": 2.086957,
+  "beatFrames": 15.6522,
+  "barFrames": 62.6087,
+  "key": "D major (A: Dadd9 Asus4 Bm7 Gmaj7 / B: Em7 G6 D/F# A7sus4, 1 bar each)",
+  "firstHitSec": 0.0,
+  "downbeatSec": 1.0435,
+  "downbeatFrame": 31.3,
+  "hitSec": 151.3043,
+  "hitFrame": 4539.13,
+  "bars": 72,
+  "swingSec": 0.012,
+  "sections": [
+   {
+    "name": "intro",
+    "bar": 1,
+    "bars": "1-8",
+    "startSec": 1.0435,
+    "startFrame": 31.3
+   },
+   {
+    "name": "A",
+    "bar": 9,
+    "bars": "9-16",
+    "startSec": 17.7391,
+    "startFrame": 532.17
+   },
+   {
+    "name": "A-sparse",
+    "bar": 17,
+    "bars": "17-24",
+    "startSec": 34.4348,
+    "startFrame": 1033.04
+   },
+   {
+    "name": "B",
+    "bar": 25,
+    "bars": "25-32",
+    "startSec": 51.1304,
+    "startFrame": 1533.91
+   },
+   {
+    "name": "A-sparse",
+    "bar": 33,
+    "bars": "33-40",
+    "startSec": 67.8261,
+    "startFrame": 2034.78
+   },
+   {
+    "name": "A",
+    "bar": 41,
+    "bars": "41-48",
+    "startSec": 84.5217,
+    "startFrame": 2535.65
+   },
+   {
+    "name": "A-sparse",
+    "bar": 49,
+    "bars": "49-56",
+    "startSec": 101.2174,
+    "startFrame": 3036.52
+   },
+   {
+    "name": "B",
+    "bar": 57,
+    "bars": "57-64",
+    "startSec": 117.913,
+    "startFrame": 3537.39
+   },
+   {
+    "name": "A",
+    "bar": 65,
+    "bars": "65-72",
+    "startSec": 134.6087,
+    "startFrame": 4038.26
+   },
+   {
+    "name": "button hit (Dadd9) + ring-out",
+    "bar": 73,
+    "startSec": 151.3043,
+    "startFrame": 4539.13
+   }
+  ],
+  "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums/perc -4 dB, bass LP 600 Hz, pad LP 1.3 kHz, claps HP 2.5 kHz, shaker > 5.5 kHz, tambourine > 5 kHz",
+  "notes": "Steady under dialogue: no drops, no builds. Bar k starts at downbeatSec + (k-1)*barSec. Sections every 8 bars; gentle phrase-end fills (snare ghosts + tiny air swell) on bars 8,16,...,72. 'A-sparse' (bars 17-24, 33-40, 49-56) = rim + soft clap, half-time bass, 4 strums/bar, no riff: the dense-teaching zones."
+ },
+ "ep03_resolve": {
+  "file": "audio/music/ep03_resolve.wav",
+  "durationSec": 7.774,
+  "energyPeakSec": 4.215,
+  "peakDb": -1.5,
+  "rmsDb": -15.2,
+  "description": "Warm uplifting ending for Ep03 (115 BPM, D major): guitar strums + fingerpicked melody, Gmaj7 -> A7sus4/A -> RESOLVE Dadd9 (kick, soft crash, bells) with ring-out",
+  "episode": "ep03",
+  "bpm": 115.0,
+  "beatSec": 0.521739,
+  "barSec": 2.086957,
+  "barFrames": 62.6087,
+  "key": "D major (Gmaj7 | A7sus4 A | Dadd9)",
+  "hits": [
+   {
+    "name": "bar 1 (Gmaj7)",
+    "sec": 0.0,
+    "frame": 0.0
+   },
+   {
+    "name": "bar 2 (A7sus4 -> A on beat 3)",
+    "sec": 2.087,
+    "frame": 62.61
+   },
+   {
+    "name": "RESOLVE hit (Dadd9: kick, crash, full strum, bass, bells)",
+    "sec": 4.1739,
+    "frame": 125.22
+   }
+  ],
+  "resolveSec": 4.1739,
+  "resolveFrame": 125.22,
+  "notes": "Starts on a downbeat (no pickup); same tempo/key as ep03_groove and ep03_build, so it can follow either on a bar line. Fingerpicked melody lands on D5 with the hit; ring-out faded by the end."
+ },
  "groove_bed": {
   "file": "audio/music/groove_bed.wav",
   "durationSec": 60.467,

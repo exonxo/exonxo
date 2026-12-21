@@ -61,6 +61,17 @@
   "description": "Dry comedic 'boing' bass pluck with spring wobble",
   "category": "comedic"
  },
+ "boots_dry_ground": {
+  "file": "audio/sfx/boots_dry_ground.wav",
+  "durationSec": 1.505,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -23.7,
+  "peakSec": 0.0008,
+  "description": "Three boot steps on dry soil (heel thud + gritty crunch) at 0.00 / 0.56 / 1.10 s; sync = first heel",
+  "category": "foley",
+  "episode": "ep03"
+ },
  "bubble_pop": {
   "file": "audio/sfx/bubble_pop.wav",
   "durationSec": 0.332,
@@ -114,6 +125,17 @@
   "category": "comedic",
   "episode": "ep02"
  },
+ "check_tick": {
+  "file": "audio/sfx/check_tick.wav",
+  "durationSec": 0.448,
+  "energyPeakSec": 0.095,
+  "peakDb": -3.0,
+  "rmsDb": -24.18,
+  "peakSec": 0.0909,
+  "description": "Soft checklist tick: 90 ms felt-tip stroke then a soft wooden/glassy tick (A6 + E7) at 0.09 s (sync)",
+  "category": "ui",
+  "episode": "ep03"
+ },
  "clock_tick_loop": {
   "file": "audio/sfx/clock_tick_loop.wav",
   "durationSec": 2.0,
@@ -141,6 +163,61 @@
    "Three_sighs.flac (public domain, ezwa)",
    "tts/groan_ashutosh.wav"
   ]
+ },
+ "comedic_perc": {
+  "file": "audio/sfx/comedic_perc.wav",
+  "durationSec": 0.709,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -16.16,
+  "peakSec": 0.0004,
+  "description": "Restrained comic percussion 'ba-dum': low tom + woodblock at 0.00 s (sync), soft kick + higher woodblock at 0.13 s; dry",
+  "category": "comedic",
+  "episode": "ep03"
+ },
+ "completion_chime": {
+  "file": "audio/sfx/completion_chime.wav",
+  "durationSec": 2.045,
+  "energyPeakSec": 0.215,
+  "peakDb": -3.0,
+  "rmsDb": -19.95,
+  "peakSec": 0.21,
+  "description": "Drill-completed chime: quick D-major arpeggio D5 F#5 A5 D6 (0 / 0.07 / 0.14 / 0.21 s) + sparkle; sync = the top D6 at 0.21 s (the 'done' moment)",
+  "category": "ui",
+  "episode": "ep03"
+ },
+ "cone_fall": {
+  "file": "audio/sfx/cone_fall.wav",
+  "durationSec": 1.279,
+  "energyPeakSec": 0.345,
+  "peakDb": -3.0,
+  "rmsDb": -24.62,
+  "peakSec": 0.3439,
+  "description": "Soft rubber cone knocked over at walking pace: nudge (0.00 s), tip-scrape, hollow 'bwomp' landing at 0.34 s (sync), small bounce +0.21 s, tiny bounce +0.36 s, rocks to rest. Comic but soft",
+  "category": "foley",
+  "episode": "ep03"
+ },
+ "cone_place": {
+  "file": "audio/sfx/cone_place.wav",
+  "durationSec": 0.47,
+  "energyPeakSec": 0.035,
+  "peakDb": -3.0,
+  "rmsDb": -21.26,
+  "peakSec": 0.0331,
+  "description": "Soft rubber training cone set down on concrete: tiny base scuff, soft hollow thud (sync), small rim settle at +65 ms",
+  "category": "foley",
+  "episode": "ep03"
+ },
+ "confirm_chime": {
+  "file": "audio/sfx/confirm_chime.wav",
+  "durationSec": 1.294,
+  "energyPeakSec": 0.105,
+  "peakDb": -3.0,
+  "rmsDb": -17.62,
+  "peakSec": 0.0021,
+  "description": "Correct-technique chime: soft rising fourth A5 -> D6 (0.00 / 0.09 s) with a faint shimmer, in the episode key (D)",
+  "category": "ui",
+  "episode": "ep03"
  },
  "contract_cancel": {
   "file": "audio/sfx/contract_cancel.wav",
@@ -206,6 +283,18 @@
   "category": "ambience",
   "loop": true
  },
+ "dirt_roll_loop": {
+  "file": "audio/sfx/dirt_roll_loop.wav",
+  "durationSec": 6.0,
+  "energyPeakSec": 1.825,
+  "peakDb": -3.0,
+  "rmsDb": -22.4,
+  "peakSec": 0.0,
+  "description": "6 s seamless loop: tyres rolling slowly on dry packed dirt (soft crumble, fine grit, dusty hush, low rumble; duller than gravel)",
+  "category": "foley",
+  "episode": "ep03",
+  "loop": true
+ },
  "drone_hum": {
   "file": "audio/sfx/drone_hum.wav",
   "durationSec": 4.0,
@@ -250,6 +339,18 @@
   "category": "engine",
   "loop": true
  },
+ "engine_idle_single": {
+  "file": "audio/sfx/engine_idle_single.wav",
+  "durationSec": 4.0,
+  "energyPeakSec": 3.515,
+  "peakDb": -3.0,
+  "rmsDb": -20.72,
+  "peakSec": 0.0,
+  "description": "4 s seamless loop: calm single-cylinder idle (~1100 rpm, 37 firings/loop, gentle thump + valve tick)",
+  "category": "engine",
+  "episode": "ep03",
+  "loop": true
+ },
  "engine_passby": {
   "file": "audio/sfx/engine_passby.wav",
   "durationSec": 3.759,
@@ -281,6 +382,40 @@
   "category": "engine",
   "episode": "ep02"
  },
+ "engine_slow_roll_loop": {
+  "file": "audio/sfx/engine_slow_roll_loop.wav",
+  "durationSec": 6.0,
+  "energyPeakSec": 4.635,
+  "peakDb": -3.0,
+  "rmsDb": -21.7,
+  "peakSec": 0.0,
+  "description": "6 s seamless loop: walking-pace putter in 1st gear (~1750 rpm, light throttle, 88 firings/loop) + faint tyre-on-dirt; calm, never racing",
+  "category": "engine",
+  "episode": "ep03",
+  "loop": true
+ },
+ "engine_stop_settle": {
+  "file": "audio/sfx/engine_stop_settle.wav",
+  "durationSec": 4.21,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -25.06,
+  "peakSec": 2.0,
+  "description": "Single-cylinder bike rolling to a gentle stop on dirt: putter + tyre crunch slowing (0-2 s), STOP at 2.0 s (sync: suspension settle), boot down 2.35 s, idling, fades by 4 s",
+  "category": "engine",
+  "episode": "ep03"
+ },
+ "error_soft": {
+  "file": "audio/sfx/error_soft.wav",
+  "durationSec": 0.827,
+  "energyPeakSec": 0.015,
+  "peakDb": -3.0,
+  "rmsDb": -16.59,
+  "peakSec": 0.0027,
+  "description": "Subtle 'not quite' tone: two soft notes falling a (slightly flat) minor third E5 -> C#5 (0.00 / 0.14 s); not a buzzer",
+  "category": "ui",
+  "episode": "ep03"
+ },
  "game_damage": {
   "file": "audio/sfx/game_damage.wav",
   "durationSec": 0.55,
@@ -290,6 +425,37 @@
   "peakSec": 0.0,
   "description": "8-bit crunch hit for -1000 AURA (square drop + periodic noise + punch)",
   "category": "game"
+ },
+ "gravel_roll_loop": {
+  "file": "audio/sfx/gravel_roll_loop.wav",
+  "durationSec": 6.0,
+  "energyPeakSec": 1.875,
+  "peakDb": -3.0,
+  "rmsDb": -23.5,
+  "peakSec": 0.0,
+  "description": "6 s seamless loop: tyres rolling slowly over light gravel (stone clicks + crunch with a 1.5 s wheel rhythm, low tyre rumble)",
+  "category": "foley",
+  "episode": "ep03",
+  "loop": true
+ },
+ "group_cheer": {
+  "file": "audio/sfx/group_cheer.wav",
+  "durationSec": 2.905,
+  "energyPeakSec": 0.225,
+  "peakDb": -3.0,
+  "rmsDb": -23.67,
+  "peakSec": 0.0,
+  "description": "Friendly crew cheer (~3 s): cast voices layered (Sarvam TTS: vijay 'Let's gooo!', sunny 'Yesss! Let's go!', varun 'Shabash!', ashutosh 'Waah!', kabir 'Yeah! Nice!', vijay 'Whoo! Yeah!') + light applause (5 synthesised clappers), small outdoor room",
+  "category": "crowd",
+  "episode": "ep03",
+  "sources": [
+   "_src/tts/cheer_varun.wav (Sarvam bulbul:v3, speaker varun, 'Shabash! Shabash!')",
+   "_src/tts/cheer_sunny.wav (Sarvam bulbul:v3, speaker sunny, 'Yesss! Let's go!')",
+   "_src/tts/cheer_ashutosh.wav (Sarvam bulbul:v3, speaker ashutosh, 'Waah! Waah!')",
+   "_src/tts/cheer_vijay.wav (Sarvam bulbul:v3, speaker vijay, 'Let's gooo!')",
+   "_src/tts/cheer_kabir.wav (Sarvam bulbul:v3, speaker kabir, 'Yeah! Nice!')",
+   "_src/tts/cheer_vijay2.wav (Sarvam bulbul:v3, speaker vijay, 'Whoo! Yeah!')"
+  ]
  },
  "group_groan": {
   "file": "audio/sfx/group_groan.wav",
@@ -322,6 +488,17 @@
    "tts/laugh_*.wav (6 cast voices)",
    "Lachkonserve_1.ogg (public domain, quiet bed)"
   ]
+ },
+ "hazard_soft": {
+  "file": "audio/sfx/hazard_soft.wav",
+  "durationSec": 0.767,
+  "energyPeakSec": 0.015,
+  "peakDb": -3.0,
+  "rmsDb": -17.56,
+  "peakSec": 0.0045,
+  "description": "Soft hazard ping for rocks/ruts: two gentle G#5 pings (0.00 / 0.16 s, tritone-ish colour against D), attention not alarm",
+  "category": "ui",
+  "episode": "ep03"
  },
  "lighter_click": {
   "file": "audio/sfx/lighter_click.wav",
@@ -377,6 +554,18 @@
   "peakSec": 0.0013,
   "description": "Playful two-tone notification 'bloop-bling' (outro 'send this')",
   "category": "ui"
+ },
+ "outdoor_ambience_loop": {
+  "file": "audio/sfx/outdoor_ambience_loop.wav",
+  "durationSec": 20.0,
+  "energyPeakSec": 2.215,
+  "peakDb": -3.0,
+  "rmsDb": -19.2,
+  "peakSec": 0.0,
+  "description": "20 s seamless loop: open rural edge of Kolkata, late morning - light gusting wind, leaf rustle, sparse sparrow/bulbul chirps (bulbul phrases 3.1 / 13.7 s), far koel (7.2 s), far crows (11 s), distant cow (16.4 s), far dog (5 s). No traffic",
+  "category": "ambience",
+  "episode": "ep03",
+  "loop": true
  },
  "paper_rip": {
   "file": "audio/sfx/paper_rip.wav",
@@ -644,6 +833,17 @@
   "description": "Chai glass clink (inharmonic glass partials) + small second touch",
   "category": "foley"
  },
+ "terrain_reveal": {
+  "file": "audio/sfx/terrain_reveal.wav",
+  "durationSec": 3.054,
+  "energyPeakSec": 0.995,
+  "peakDb": -3.0,
+  "rmsDb": -23.39,
+  "peakSec": 1.0,
+  "description": "Airy reveal whoosh (terrain overhead / READ THE TERRAIN): 1.0 s swell of air + low sweep, peaks at 1.0 s (sync) with a soft shimmer bloom, airy tail",
+  "category": "transition",
+  "episode": "ep03"
+ },
  "tick_typing": {
   "file": "audio/sfx/tick_typing.wav",
   "durationSec": 1.237,
@@ -696,6 +896,17 @@
   "description": "Plastic water bottle: seal-ring cracks (sync 0.0) + tiny hiss + cap scrape + bottle crinkle",
   "category": "foley",
   "episode": "ep02"
+ },
+ "whoosh_dir": {
+  "file": "audio/sfx/whoosh_dir.wav",
+  "durationSec": 0.992,
+  "energyPeakSec": 0.335,
+  "peakDb": -3.0,
+  "rmsDb": -24.25,
+  "peakSec": 0.34,
+  "description": "Soft directional whoosh, travels L -> R (swap channels / pan for R -> L); sync = mid-swell at 0.34 s",
+  "category": "transition",
+  "episode": "ep03"
  },
  "whoosh_long": {
   "file": "audio/sfx/whoosh_long.wav",
