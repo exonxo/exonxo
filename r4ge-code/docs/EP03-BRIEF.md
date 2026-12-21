@@ -62,7 +62,7 @@ timed/competitive drills. Grip graphics are QUALITATIVE (bars/budgets, no number
    - PLAN `e3_p02_classic`: "So… my Classic can actually do this?"
    - CAPTAIN `e3_c03_basics`: "You don't need modifications to learn the basics. But understand your tyres, ground clearance and your bike's limits."
      (close-ups: tyre tread, ground clearance, ergonomics — qualitative comparison, bikes differ)
-   - CAPTAIN `e3_c04_gearup`: "Gear up. Find a safe practice area. Start on firm, flat ground."
+   - CAPTAIN `e3_c04_gearup`: "Wear your riding gear. Find a safe practice area. Start on firm, flat ground."
      (CHECK YOUR: TYRES / BRAKES / RIDING GEAR / LIMITS; gear callouts: helmet, gloves, jacket, pants, boots)
 3. **BODY POSITION**
    - CAPTAIN `e3_c05_body`: "Relax your arms and look ahead. Sit comfortably on smooth terrain. If your bike allows it, stand on the pegs over uneven ground, with your knees and elbows bent."
