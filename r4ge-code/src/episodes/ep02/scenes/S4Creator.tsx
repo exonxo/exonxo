@@ -83,9 +83,10 @@ export const S4Creator: React.FC = () => {
 
   // A — arrival + "packed for three days in Ladakh"
   if (f < k01.from) {
-    const roll = ramp(f, -6, 10, EASE.out);
+    const arr = bt('creator', 'arrive');
+    const roll = ramp(f, -4, arr.len - 8, EASE.out);
     const hx = -900 + (HIMA.x + 900) * roll;
-    const z = 1.0 + 0.06 * ramp(f, 10, k01.from, EASE.inOut);
+    const z = 1.0 + 0.06 * ramp(f, arr.len - 8, k01.from, EASE.inOut);
     return (
       <Cam s={z} fx={300} fy={1500}>
         <Lineup f={f} creatorPose={f >= tripodAt ? 'handsOnHips' : 'idle'} tripod={f >= tripodAt} hima={{x: roll < 1 ? hx : HIMA.x, speed: roll < 1 ? 30 * (1 - roll) + 4 : 0}} />

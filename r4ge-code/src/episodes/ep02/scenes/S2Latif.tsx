@@ -6,7 +6,7 @@ import {MotoRider} from '../../../components/moto';
 import {CaptainToCamera, LatifAsleep, RiderFront, groupTurn, type ArmPose} from '../../../components/characters';
 import {BigClock, PhoneBanner, CREW} from '../../../components/hud/ep02';
 import {EASE, ramp} from '../../../lib/anim';
-import {BANNER} from '../cues';
+import {BANNER, SKIP_STEP} from '../cues';
 import {SCENES, local} from '../timeline';
 import {BIKE_OF, Blurred, Cam, LOOK, Place, bt, btEnd, useSF, type Who} from './common';
 
@@ -92,7 +92,7 @@ export const S2Latif: React.FC = () => {
     return (
       <AbsoluteFill>
         <Cam s={z} fx={SL[3].x} fy={1180}>
-          <Street f={f} poses={{CAPTAIN: f < 6 ? 'watch' : 'watchTap', PLAN: 'crossed', CREATOR: 'phone', NOMAD: 'handsOnHips', CHAPRII: 'idle'}} />
+          <Street f={f} poses={{CAPTAIN: f < 12 ? 'watch' : 'watchTap', PLAN: 'crossed', CREATOR: 'phone', NOMAD: 'handsOnHips', CHAPRII: 'idle'}} />
         </Cam>
         <BigClock frame={f} keys={[{at: 0, time: '6:05'}]} enterAt={0} exitAt={asleep.from - 6} y={700} scale={0.8} />
         <PhoneBanner frame={f} at={local('latif', BANNER.at)} exitAt={local('latif', BANNER.out)} sender="Latif" initials="L" avatarColor={CREW.LATIF.accent} message="Almost there, bro." />
@@ -118,7 +118,7 @@ export const S2Latif: React.FC = () => {
   // C — the clock jumps, the crew decays
   if (f < arrive.from) {
     const t = f - skip.from;
-    const stage = t < 9 ? 0 : t < 18 ? 1 : 2;
+    const stage = t < SKIP_STEP ? 0 : t < 2 * SKIP_STEP ? 1 : 2;
     const poses: Partial<Record<Who, ArmPose>>[] = [
       {CAPTAIN: 'crossed', PLAN: 'crossed', CREATOR: 'camera', NOMAD: 'idle', CHAPRII: 'phone'},
       {CAPTAIN: 'watchTap', PLAN: 'handsOnHips', CREATOR: 'phone', NOMAD: 'shrug', CHAPRII: 'phone'},
@@ -133,8 +133,8 @@ export const S2Latif: React.FC = () => {
           frame={f}
           keys={[
             {at: skip.from, time: '6:20'},
-            {at: skip.from + 9, time: '6:35'},
-            {at: skip.from + 18, time: '6:45'},
+            {at: skip.from + SKIP_STEP, time: '6:35'},
+            {at: skip.from + 2 * SKIP_STEP, time: '6:45'},
           ]}
           exitAt={arrive.from + 4}
           y={600}
@@ -156,16 +156,17 @@ export const S2Latif: React.FC = () => {
   }
 
   // D + E — arrival (freezes under the intro card), then the roast at the street
-  const rollT = ramp(f, arrive.from - 30, arrive.from + 4, EASE.out);
+  const cardB = bt('latif', 'card');
+  const rollT = ramp(f, arrive.from - 4, arrive.from + arrive.len - 6, EASE.out);
   const latifX = -760 + (LATIF_PARK_X + 760) * rollT;
-  const parked = f >= arrive.from + 70;
+  const parked = f >= cardB.from + 4; // hidden under the card freeze
   const turnAt = chalo.from + chalo.len - 8;
   const turn = (who: Who, x: number) => {
-    const g = groupTurn(f, {at: turnAt, index: Math.abs(x - LATIF_HEAD_X) > 550 ? 2 : Math.abs(x - LATIF_HEAD_X) > 350 ? 1 : 0, selfX: x, targetX: LATIF_HEAD_X, stagger: 3, duration: 8});
+    const g = groupTurn(f, {at: turnAt, index: Math.abs(x - LATIF_HEAD_X) > 550 ? 2 : Math.abs(x - LATIF_HEAD_X) > 350 ? 1 : 0, selfX: x, targetX: LATIF_HEAD_X, stagger: 4, duration: 12});
     return {headTurn: g.headTurn, headTilt: g.headTilt, headPitch: g.headPitch};
   };
   const legendWord = legend.from + Math.round(legend.len * 0.72);
-  const z = 1.1 + (parked ? 0.06 * ramp(f, arrive.from + 70, turnB.from + turnB.len, EASE.inOut) : 0);
+  const z = 1.1 + (parked ? 0.06 * ramp(f, cardB.from + cardB.len, turnB.from + turnB.len, EASE.inOut) : 0);
   return (
     <Cam s={z} fx={500} fy={1600}>
       <Street

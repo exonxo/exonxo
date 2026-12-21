@@ -6,7 +6,7 @@ import {CaptainToCamera, RiderFront, type ArmPose} from '../../../components/cha
 import {BW_FILTER, Halftone} from '../../../components/fx/BrandTexture';
 import {FONTS, POST} from '../../../brand/tokens';
 import {EASE, ramp} from '../../../lib/anim';
-import {voWordOf, local} from '../timeline';
+import {SCENES, voWordOf, local} from '../timeline';
 import {CARDS} from '../cues';
 import {Blurred, Cam, LOOK, Place, bt, useSF} from './common';
 
@@ -82,7 +82,7 @@ export const S5Fix: React.FC = () => {
   const plan: ArmPose = f >= c09.from ? (f >= c09.from + c09.len * 0.6 ? 'crossed' : 'idle') : f >= patience ? 'handsOnHips' : 'tool';
   const capt: ArmPose = f >= c09.from ? (f >= c09.from + 40 ? 'shrug' : 'thumbsUp') : 'crossed';
   return (
-    <Cam s={z + 0.03 * ramp(f, 0, 268, EASE.inOut)} fx={fx} fy={fy}>
+    <Cam s={z + 0.03 * ramp(f, 0, SCENES.fix.dur, EASE.inOut)} fx={fx} fy={fy}>
       <Layby f={f} plan={plan} capt={capt} planTurn={f >= patience && f < c09.from ? 0.5 : -0.3} />
     </Cam>
   );

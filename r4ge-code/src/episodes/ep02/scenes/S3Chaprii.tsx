@@ -27,9 +27,9 @@ const S = 2.2;
 const G = HIGHWAY.laneY.near;
 const GF = HIGHWAY.laneY.far;
 
-const Formation: React.FC<{f: number}> = ({f}) => {
+const Formation: React.FC<{f: number; span: number}> = ({f, span}) => {
   // R15: a needless surge forward + a twitchy lane drift, then back in line
-  const surge = Math.sin(Math.min(1, f / 60) * Math.PI);
+  const surge = Math.sin(Math.min(1, f / span) * Math.PI); // the card freezes it mid-surge
   const rx = 330 + 260 * surge + noise1(f / 6, 3) * 14;
   const lean = -2.5 * surge + noise1(f / 5, 9) * 0.8;
   return (
@@ -108,7 +108,7 @@ export const S3Chaprii: React.FC = () => {
   const term = bt('chaprii', 'c05_terminated');
   const chaseFrom = local('chaprii', CARDS.CHAPRII.out) + 4;
 
-  if (f < chaseFrom) return <Formation f={f} />;
+  if (f < chaseFrom) return <Formation f={f} span={Math.round(bt('chaprii', 'rev').len * 1.4)} />;
   if (f < stop.from) return <Chase f={f - chaseFrom} />;
 
   if (f < term.from) {

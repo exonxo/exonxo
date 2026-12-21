@@ -61,7 +61,7 @@ export const MUSIC: MusicCue[] = [
   groove(after('PLAN'), NOMAD_BEAT.click, 0.5, 6, 1), // hard stop on the lighter click
   groove(nextBar(NOMAD_BEAT.lapse - 30), at('dhaba', B.dhaba.look.from), 0.48, 8, 3), // record-scratch stop when everyone looks at Latif
   // warm ending: in on the dominant under the laugh, resolves on the logo
-  {from: END.laugh, to: EP02_DURATION, src: 'audio/music/ep02_resolve.wav', volume: 0.55, offset: Math.max(0, END.laugh - resolveFrom) + RESOLVE_OFFSET, fadeIn: 4, fadeOut: 10},
+  {from: Math.max(END.laugh, resolveFrom), to: EP02_DURATION, src: 'audio/music/ep02_resolve.wav', volume: 0.55, offset: Math.max(0, END.laugh - resolveFrom) + RESOLVE_OFFSET, fadeIn: 4, fadeOut: 10},
 ];
 
 // ── Character stings (dropped with bgm=false) ────────────────────────────────────────────────
@@ -99,7 +99,8 @@ export const SFX_CUES: SfxCue[] = [
   // ── 3. the Chaprii ──────────────────────────────────────
   sfx('engine_group_ambience', SCENES.chaprii.from, 0.3, {duration: B.chaprii.stop.from + 4, loop: true, fadeOut: 6}),
   sfx('engine_rev_r15', P('chaprii', 'rev', 2), 0.55),
-  sfx('engine_rev_r15', P('chaprii', 'rev', 16), 0.45, {duration: 20, fadeOut: 6}),
+  sfx('engine_rev_r15', P('chaprii', 'rev', 18), 0.45, {duration: 22, fadeOut: 6}),
+  sfx('engine_rev_r15', P('chaprii', 'rev', 36), 0.5, {duration: 20, fadeOut: 4}),
   sfx('dry_percussion_hit', CARDS.CHAPRII.slam, 0.35),
   sfx('engine_rev_r15', voWordOf('e2_c04_motogp', 'MOTOGP') - 2, 0.3, {duration: 24, fadeOut: 8}),
   sfx('whoosh_short', P('chaprii', 'stop', 2), 0.3),

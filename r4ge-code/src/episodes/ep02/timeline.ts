@@ -3,14 +3,13 @@ import script from './vo-script.json';
 import timings from './vo-timings.json';
 
 /**
- * Episode 02 "Every Riding Group Has These 5 Guys" master timeline (30 fps, exactly 90.0 s).
+ * Episode 02 "Every Riding Group Has These 5 Guys" master timeline (30 fps).
  *
  * Unlike Ep01 (one take per scene), Ep02 is a conversation: every scene is a list of STEPS, each a
  * VO line (placed `gap` frames after the previous step ends) or a named silent BEAT (a gag, a card,
  * a reaction). Scene length = sum of its steps, computed from the REAL take durations in
  * vo-timings.json, so a new take re-flows everything after it. A line "ends" after its last caption
  * word, which includes the [BEEP] appended after the Bengali takes.
- * The last scene's `end` beat (end card) gets whatever is left of 90 s; it must hold >= END_MIN.
  */
 export type VoLine = (typeof script.lines)[number];
 export const VO_LINES: VoLine[] = script.lines;
@@ -18,8 +17,10 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const EP02_DURATION = 90 * FPS; // 2700 f
-const END_MIN = 66;
+/** Intro-card freeze length: the card is its own beat, nobody talks over it. */
+export const CARD_LEN = 84;
+/** Last beat: the end card (TAG YOUR CREW → logo → handle), with room to read. */
+export const END_LEN = 200;
 
 export const SCENE_ORDER = ['plan', 'latif', 'chaprii', 'creator', 'fix', 'nomad', 'dhaba'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
@@ -37,87 +38,99 @@ const lineLen = (id: string) => {
   return Math.max(t.durationFrames, lastWord);
 };
 
+/**
+ * v2 pacing (the 90 s cut was too dense: ~80% speech). Rules: every intro card is its own silent
+ * beat; ~0.4 s between speakers; a reaction hold after every punchline; the gags (asleep, clock,
+ * the lighter silence, the stare at Latif) get real screen time.
+ */
 const STEPS: Record<SceneKey, Step[]> = {
   // 1. The perfect plan: dawn meeting point, Captain + itinerary, then the title slam (music cut).
   plan: [
-    {beat: 'open', len: 6},
+    {beat: 'open', len: 24},
     {line: 'e2_c01_plan', gap: 0},
-    {beat: 'title', len: 38},
+    {beat: 'hold', len: 16},
+    {beat: 'title', len: 60},
   ],
   // 2. The Late Latif
   latif: [
-    {beat: 'watch', len: 12}, // crew waiting, Captain checks the watch: 6:05
-    {beat: 'banner', len: 4}, // phone banner drops in
+    {beat: 'watch', len: 30}, // crew waiting, Captain checks the watch: 6:05
+    {beat: 'banner', len: 12}, // phone banner drops in
     {line: 'e2_l01_almost', gap: 0},
-    {beat: 'asleep', len: 26}, // cut: Latif asleep in full gear
-    {beat: 'skip', len: 26}, // clock 6:20 → 6:35 → 6:45
-    {beat: 'arrive', len: 16}, // CB350RS rolls in → freeze card
-    {line: 'e2_c02_legend', gap: 4},
-    {line: 'e2_l02_chalo', gap: 5},
-    {beat: 'turn', len: 10}, // everyone turns to Latif
+    {beat: 'asleep', len: 60}, // cut: Latif asleep in full gear
+    {beat: 'skip', len: 66}, // clock 6:20 → 6:35 → 6:45
+    {beat: 'arrive', len: 36}, // CB350RS rolls in
+    {beat: 'card', len: CARD_LEN},
+    {line: 'e2_c02_legend', gap: 8},
+    {line: 'e2_l02_chalo', gap: 14},
+    {beat: 'turn', len: 26}, // everyone turns to Latif
     {line: 'e2_c03_unbelievable', gap: 0}, // Captain to camera
-    {beat: 'stamp', len: 12}, // itinerary: DEPARTURE → DELAYED
+    {beat: 'stamp', len: 36}, // itinerary: DEPARTURE → DELAYED
   ],
   // 3. The Chaprii
   chaprii: [
-    {beat: 'rev', len: 20}, // expressway, R15 revving, drifting out of formation → card
-    {line: 'e2_c04_motogp', gap: 4},
-    {beat: 'stop', len: 6}, // cut to the safe stop
+    {beat: 'rev', len: 44}, // expressway, R15 revving, drifting out of formation
+    {beat: 'card', len: CARD_LEN},
+    {line: 'e2_c04_motogp', gap: 6}, // over the chase
+    {beat: 'stop', len: 20}, // cut to the safe stop
     {line: 'e2_p01_racetrack', gap: 0},
-    {line: 'e2_r01_control', gap: 2},
-    {line: 'e2_p02_matha', gap: 4},
-    {beat: 'nod', len: 8}, // scolded-schoolboy nod
+    {line: 'e2_r01_control', gap: 12},
+    {line: 'e2_p02_matha', gap: 14},
+    {beat: 'nod', len: 30}, // scolded-schoolboy nod
     {line: 'e2_c05_terminated', gap: 0}, // to camera
-    {beat: 'tail', len: 6},
+    {beat: 'tail', len: 30},
   ],
   // 4. The Content Creator
   creator: [
-    {beat: 'arrive', len: 10}, // loaded Himalayan → card
-    {line: 'e2_c06_ladakh', gap: 0},
-    {line: 'e2_k01_lastshot', gap: 4},
-    {beat: 'montage', len: 14}, // pose / re-angle / pose / lighting / pose (continues under c07)
+    {beat: 'arrive', len: 34}, // loaded Himalayan rolls in
+    {beat: 'card', len: CARD_LEN},
+    {line: 'e2_c06_ladakh', gap: 6},
+    {line: 'e2_k01_lastshot', gap: 14},
+    {beat: 'montage', len: 30}, // pose / re-angle / pose / lighting / pose (continues under c07)
     {line: 'e2_c07_seven', gap: 0},
-    {line: 'e2_k02_tonight', gap: 4},
-    {beat: 'later', len: 22}, // THREE MONTHS LATER…
-    {beat: 'chat', len: 34}, // group chat "Bro, photos?" — seen, no reply, crickets
+    {line: 'e2_k02_tonight', gap: 16},
+    {beat: 'thumbs', len: 24},
+    {beat: 'later', len: 42}, // THREE MONTHS LATER…
+    {beat: 'chat', len: 75}, // group chat "Bro, photos?" — seen, no reply, crickets
   ],
   // 5. The Man With a Plan
   fix: [
-    {beat: 'kit', len: 6}, // kit opens → card
-    {line: 'e2_c08_patience', gap: 0},
-    {beat: 'fix', len: 8}, // spanner turn, callback flash to the scolding
+    {beat: 'kit', len: 30}, // the tool roll unrolls
+    {beat: 'card', len: CARD_LEN},
+    {line: 'e2_c08_patience', gap: 6},
+    {beat: 'fix', len: 26}, // spanner turn, callback flash to the scolding
     {line: 'e2_c09_disaster', gap: 0},
-    {beat: 'look', len: 16}, // Plan's silent look at the Captain
+    {beat: 'look', len: 40}, // Plan's silent look at the Captain
   ],
   // 6. The Nicotine Nomad
   nomad: [
-    {beat: 'open', len: 4},
+    {beat: 'open', len: 14},
     {line: 'e2_c10_water', gap: 0},
-    {beat: 'water', len: 10}, // everyone grabs water
-    {beat: 'click', len: 36}, // lighter click → music cut → silence → heads turn slowly
-    {beat: 'card', len: 30},
-    {line: 'e2_p03_abar', gap: 0},
-    {line: 'e2_n01_lastone', gap: 5},
-    {beat: 'lapse', len: 14}, // time-lapse: everyone ready, Nomad still not
+    {beat: 'water', len: 30}, // everyone grabs water
+    {beat: 'click', len: 60}, // lighter click → music cut → silence → heads turn slowly
+    {beat: 'card', len: 60}, // short card: Plan's Bengali reaction is the payoff
+    {line: 'e2_p03_abar', gap: 4},
+    {line: 'e2_n01_lastone', gap: 16},
+    {beat: 'sigh', len: 18},
+    {beat: 'lapse', len: 44}, // time-lapse: everyone ready, Nomad still not
     {line: 'e2_c11_nicotine', gap: 0},
-    {beat: 'stamp', len: 10}, // 5-MIN BREAK → EXTENDED
+    {beat: 'stamp', len: 36}, // 5-MIN BREAK → EXTENDED
   ],
   // 7. Same time next Sunday?
   dhaba: [
-    {beat: 'settle', len: 8},
+    {beat: 'settle', len: 30},
     {line: 'e2_c12_recap', gap: 0},
-    {beat: 'putaway', len: 6},
+    {beat: 'putaway', len: 24},
     {line: 'e2_c13_nextsunday', gap: 0},
     {
       group: ['e2_g01_done_plan', 'e2_g01_done_chaprii', 'e2_g01_done_creator', 'e2_g01_done_nomad', 'e2_g01_done_latif'],
       stagger: [0, 2, 1, 3, 4],
-      gap: 5,
+      gap: 10,
     },
-    {line: 'e2_l03_sixsharp', gap: 5},
-    {beat: 'look', len: 10}, // everyone looks at Latif
+    {line: 'e2_l03_sixsharp', gap: 14},
+    {beat: 'look', len: 36}, // everyone looks at Latif
     {line: 'e2_c14_yeahright', gap: 0},
-    {beat: 'laugh', len: 20}, // freeze on everyone laughing
-    {beat: 'end', len: -1}, // end card: rest of the 90 s
+    {beat: 'laugh', len: 30}, // freeze on everyone laughing
+    {beat: 'end', len: END_LEN}, // end card
   ],
 };
 
@@ -132,10 +145,8 @@ const build = () => {
     beats[k] = {};
     for (const s of STEPS[k]) {
       if ('beat' in s) {
-        const len = s.len >= 0 ? s.len : EP02_DURATION - from - cur;
-        if (s.len < 0 && len < END_MIN) throw new Error(`Ep02 over 90 s: end card has ${len} f (min ${END_MIN})`);
-        beats[k][s.beat] = {from: cur, len};
-        cur += len;
+        beats[k][s.beat] = {from: cur, len: s.len};
+        cur += s.len;
       } else if ('line' in s) {
         cur += s.gap ?? 0;
         place[s.line] = from + cur;
@@ -155,9 +166,11 @@ const build = () => {
     scenes[k] = {from, dur: cur};
     from += cur;
   }
-  return {scenes, beats, place};
+  return {scenes, beats, place, total: from};
 };
 const BUILT = build();
+/** Episode length = sum of all scenes (re-flows with the takes and the beats above). */
+export const EP02_DURATION = BUILT.total;
 
 /** Scene windows in global frames. */
 export const SCENES = BUILT.scenes;

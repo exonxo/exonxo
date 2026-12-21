@@ -20,6 +20,7 @@ export const S1Plan: React.FC = () => {
   const back = MEETPOINT.bikeSlots[4];
   const me = MEETPOINT.riderSlots[3];
   const lineEnd = bt('plan', 'title').from;
+  const o = bt('plan', 'c01_plan').from; // the line starts after the establishing beat
   return (
     <AbsoluteFill>
       <Cam s={push} fx={560} fy={1420}>
@@ -28,12 +29,12 @@ export const S1Plan: React.FC = () => {
             <MotoRider variant={BIKE_OF.CAPTAIN.variant} look={null} frame={f} speed={0} />
           </Place>
           <Place x={me.x} y={me.y + 10} s={me.s * 1.04}>
-            <RiderFront look={LOOK.CAPTAIN} frame={f} pose="clipboard" headPitch={f < 46 ? 0.35 : 0.1 - 0.25 * ramp(f, 70, 82)} headTurn={f < 70 ? 0 : -0.15} />
+            <RiderFront look={LOOK.CAPTAIN} frame={f} pose="clipboard" headPitch={f < o + 40 ? 0.35 : 0.1 - 0.25 * ramp(f, o + 64, o + 76)} headTurn={f < o + 64 ? 0 : -0.15} />
           </Place>
         </KolkataMeetPoint>
       </Cam>
       {/* the plan itself — ticks in, then gets out of the way of the title band */}
-      <Itinerary frame={f} rows={ITINERARY_ROWS} mode="full" enterAt={8} exitAt={lineEnd - 6} x={520} y={700} scale={0.78} rotate={-3} />
+      <Itinerary frame={f} rows={ITINERARY_ROWS} mode="full" enterAt={o + 2} exitAt={lineEnd - 6} x={520} y={700} scale={0.78} rotate={-3} />
     </AbsoluteFill>
   );
 };

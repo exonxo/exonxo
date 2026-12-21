@@ -87,7 +87,7 @@ export const S6Nomad: React.FC = () => {
         <Cam s={1.12 + 0.05 * ramp(t, 0, 140, EASE.inOut)} fx={620} fy={1450}>
           <Stall f={f} mounted poses={{NOMAD: 'cigarette'}} turns={{NOMAD: {headTurn: 0.5, headTilt: 4}}} />
         </Cam>
-        <TimeSkip frame={f} at={lapse.from} exitAt={lapse.from + 40} label="TIME-LAPSE" count={{from: 5, to: 25, unit: 'MIN', dur: 16}} y={520} />
+        <TimeSkip frame={f} at={lapse.from} exitAt={lapse.from + 56} label="TIME-LAPSE" count={{from: 5, to: 25, unit: 'MIN', dur: 30}} y={520} />
       </AbsoluteFill>
     );
   }
@@ -114,10 +114,10 @@ export const S6Nomad: React.FC = () => {
   const turns: Partial<Record<Who, {headTurn?: number; headTilt?: number; headPitch?: number}>> = {};
   STAND.filter((w) => w !== 'NOMAD').forEach((w) => {
     const x = SPOT[w].x;
-    const g = groupTurn(f, {at: turnAt, index: Math.round(Math.abs(SPOT.NOMAD.x - x) / 200), selfX: x, targetX: SPOT.NOMAD.x, stagger: 4, duration: 20});
+    const g = groupTurn(f, {at: turnAt, index: Math.round(Math.abs(SPOT.NOMAD.x - x) / 200), selfX: x, targetX: SPOT.NOMAD.x, stagger: 6, duration: 30});
     turns[w] = {headTurn: g.headTurn, headTilt: g.headTilt, headPitch: g.headPitch};
   });
-  const push = ramp(f, click - 6, click + 34, EASE.inOut);
+  const push = ramp(f, click - 6, click + 48, EASE.inOut);
   const water_ = (w: Who): ArmPose => (w === 'CAPTAIN' && !drinking ? 'wave' : drinking ? 'bottle' : 'idle');
   return (
     <Cam s={1.08 + 0.32 * push} fx={540 + 320 * push} fy={1400 - 60 * push}>

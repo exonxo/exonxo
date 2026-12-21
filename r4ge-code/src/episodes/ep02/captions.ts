@@ -34,5 +34,5 @@ export const TRANSLATIONS: Translation[] = VO_LINES.filter((l) => 'translation' 
   id: l.id,
   text: (l as {translation: string}).translation,
   from: voStart(l.id),
-  to: voEnd(l.id) + 18,
+  to: voEnd(l.id) + 30,
 }));

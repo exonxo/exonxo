@@ -77,7 +77,7 @@ export const S7Dhaba: React.FC = () => {
   const turns: Partial<Record<Who, Turn>> = {};
   if (f >= look.from - 2) {
     SEATS.filter((w) => w !== 'LATIF').forEach((w, i) => {
-      const g = groupTurn(f, {at: look.from - 2, index: i, selfX: seatX(w), targetX: seatX('LATIF'), stagger: 2, duration: 8, amount: 0.95});
+      const g = groupTurn(f, {at: look.from - 2, index: i, selfX: seatX(w), targetX: seatX('LATIF'), stagger: 3, duration: 12, amount: 0.95});
       turns[w] = {headTurn: g.headTurn, headTilt: g.headTilt, headPitch: g.headPitch};
     });
   } else if (f >= put.from) {

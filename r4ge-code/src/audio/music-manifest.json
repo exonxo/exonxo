@@ -62,11 +62,11 @@
  },
  "ep02_groove": {
   "file": "audio/music/ep02_groove.wav",
-  "durationSec": 95.246,
+  "durationSec": 130.155,
   "energyPeakSec": 31.695,
   "peakDb": -1.5,
-  "rmsDb": -13.85,
-  "description": "Original playful instrumental hip-hop bed for Ep02, 110 BPM, G major: punchy kit + claps, shaker, woodblock, bouncy bass, EP stabs, marimba hook; 2-beat pickup, 42 bars, resolve hit on a bar line",
+  "rmsDb": -13.81,
+  "description": "Original playful instrumental hip-hop bed for Ep02, 110 BPM, G major: punchy kit + claps, shaker, woodblock, bouncy bass, EP stabs, marimba hook; 2-beat pickup, 58 bars, resolve hit on a bar line",
   "episode": "ep02",
   "bpm": 110.0,
   "beatSec": 0.545455,
@@ -75,9 +75,9 @@
   "firstHitSec": 0.0,
   "downbeatSec": 1.0909,
   "downbeatFrame": 32.73,
-  "resolveSec": 92.7273,
-  "resolveFrame": 2781.82,
-  "bars": 42,
+  "resolveSec": 127.6364,
+  "resolveFrame": 3829.09,
+  "bars": 58,
   "swingSec": 0.018,
   "sections": [
    {
@@ -117,21 +117,39 @@
     "startFrame": 2389.09
    },
    {
-    "name": "ending",
+    "name": "A-sparse",
     "bar": 41,
     "startSec": 88.3636,
     "startFrame": 2650.91
    },
    {
+    "name": "B",
+    "bar": 49,
+    "startSec": 105.8182,
+    "startFrame": 3174.55
+   },
+   {
+    "name": "A",
+    "bar": 53,
+    "startSec": 114.5455,
+    "startFrame": 3436.36
+   },
+   {
+    "name": "ending",
+    "bar": 57,
+    "startSec": 123.2727,
+    "startFrame": 3698.18
+   },
+   {
     "name": "fill into resolve",
-    "bar": 42,
-    "startSec": 91.6364
+    "bar": 58,
+    "startSec": 126.5455
    },
    {
     "name": "resolve hit (G6/9) + ring-out",
-    "bar": 43,
-    "startSec": 92.7273,
-    "startFrame": 2781.82
+    "bar": 59,
+    "startSec": 127.6364,
+    "startFrame": 3829.09
    }
   ],
   "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums/perc -4 dB, EP LP 2.8 kHz, bass LP 900 Hz, claps HP 2.5 kHz, shaker > 5.5 kHz, hook (mallet) low in the mix",

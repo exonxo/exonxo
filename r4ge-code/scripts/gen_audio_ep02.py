@@ -899,10 +899,13 @@ PROG_B = ["Cmaj7", "Cm6", "Bm7", "D9"]
 
 
 def music_ep02_groove():
-    """Ep02 bed: playful instrumental hip-hop, 110 BPM, G major. 2-beat pickup, 42 bars, resolve on bar 43."""
+    """Ep02 bed: playful instrumental hip-hop, 110 BPM, G major. 2-beat pickup, 58 bars, resolve on bar 59."""
     beat, s16, bar = BEAT, S16, BAR
     db = 2 * beat
-    bars = 42
+    # v2 (2:13 cut): 14 four-bar phrases + 2-bar ending = 58 bars (~127 s) so the bar grid covers the whole episode
+    plan = [("intro", PROG_A), ("A", PROG_A), ("A", PROG_A), ("B", PROG_B), ("B", PROG_B), ("A-sparse", PROG_A), ("A-sparse", PROG_A),
+            ("B", PROG_B), ("B", PROG_B), ("A", PROG_A), ("A-sparse", PROG_A), ("A-sparse", PROG_A), ("B", PROG_B), ("A", PROG_A)]
+    bars = len(plan) * 4 + 2
     t_res = db + bars * bar
     total = t_res + 2.6
     n = N(total)
@@ -914,8 +917,6 @@ def music_ep02_groove():
 
     # chord per bar + section map
     prog, sect = [], []
-    plan = [("intro", PROG_A), ("A", PROG_A), ("A", PROG_A), ("B", PROG_B), ("B", PROG_B), ("A-sparse", PROG_A), ("A-sparse", PROG_A),
-            ("B", PROG_B), ("B", PROG_B), ("A", PROG_A)]
     for name, p in plan:
         for c in p:
             prog.append(c)
@@ -1093,7 +1094,7 @@ def music_ep02_groove():
                                       {"name": "resolve hit (G6/9) + ring-out", "bar": bars + 1, "startSec": r3(t_res), "startFrame": round(t_res * 30, 2)}],
             "voiceBand": "1-4 kHz kept clear: tonal bus -6 dB bell @2 kHz, drums/perc -4 dB, EP LP 2.8 kHz, bass LP 900 Hz, claps HP 2.5 kHz, shaker > 5.5 kHz, hook (mallet) low in the mix",
             "notes": "Steady under dialogue (no drops). Bar lines = downbeatSec + k*barSec (k = bar-1). Section changes every 8 bars from bar 5; phrase-end mini fills on bars 8,16,24,32,40. 'A-sparse' (bars 21-28) has no woodblocks and only two hook phrases: the densest-dialogue zone."}
-    return out, "Original playful instrumental hip-hop bed for Ep02, 110 BPM, G major: punchy kit + claps, shaker, woodblock, bouncy bass, EP stabs, marimba hook; 2-beat pickup, 42 bars, resolve hit on a bar line", info
+    return out, "Original playful instrumental hip-hop bed for Ep02, 110 BPM, G major: punchy kit + claps, shaker, woodblock, bouncy bass, EP stabs, marimba hook; 2-beat pickup, 58 bars, resolve hit on a bar line", info
 
 
 def music_ep02_resolve():

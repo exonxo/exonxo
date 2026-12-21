@@ -89,17 +89,17 @@
   {
    "id": "e2_c02_legend",
    "file": "audio/vo/e2_c02_legend.wav",
-   "durationSec": 5.98,
-   "durationFrames": 180,
+   "durationSec": 6.05,
+   "durationFrames": 182,
    "words": [
     {
      "text": "REPORTING",
      "startSec": 0.02,
-     "endSec": 0.501
+     "endSec": 0.525
     },
     {
      "text": "TIME,",
-     "startSec": 0.501,
+     "startSec": 0.525,
      "endSec": 0.91
     },
     {
@@ -110,11 +110,11 @@
     {
      "text": "DEPARTURE",
      "startSec": 1.89,
-     "endSec": 2.454
+     "endSec": 2.459
     },
     {
      "text": "TIME,",
-     "startSec": 2.454,
+     "startSec": 2.459,
      "endSec": 2.75
     },
     {
@@ -124,33 +124,33 @@
     },
     {
      "text": "ALL",
-     "startSec": 3.69,
-     "endSec": 3.955
+     "startSec": 3.76,
+     "endSec": 4.1
     },
     {
      "text": "THANKS",
-     "startSec": 3.955,
-     "endSec": 4.315
+     "startSec": 4.1,
+     "endSec": 4.46
     },
     {
      "text": "TO",
-     "startSec": 4.315,
-     "endSec": 4.457
+     "startSec": 4.46,
+     "endSec": 4.6
     },
     {
      "text": "THIS",
-     "startSec": 4.457,
-     "endSec": 4.77
+     "startSec": 4.6,
+     "endSec": 4.84
     },
     {
      "text": "ABSOLUTE",
-     "startSec": 4.95,
-     "endSec": 5.48
+     "startSec": 5.02,
+     "endSec": 5.614
     },
     {
      "text": "LEGEND.",
-     "startSec": 5.48,
-     "endSec": 5.94
+     "startSec": 5.614,
+     "endSec": 6.01
     }
    ],
    "whisperText": "Reporting time six departure time seven all thanks to this absolute legend",
@@ -159,43 +159,43 @@
   {
    "id": "e2_l02_chalo",
    "file": "audio/vo/e2_l02_chalo.wav",
-   "durationSec": 2.017,
-   "durationFrames": 61,
+   "durationSec": 2.23,
+   "durationFrames": 67,
    "words": [
     {
      "text": "CHALO,",
      "startSec": 0.03,
-     "endSec": 0.186
+     "endSec": 0.184
     },
     {
      "text": "GUYS!",
-     "startSec": 0.186,
-     "endSec": 0.454
+     "startSec": 0.184,
+     "endSec": 0.449
     },
     {
      "text": "WHY",
-     "startSec": 0.721,
-     "endSec": 0.925
+     "startSec": 0.912,
+     "endSec": 1.132
     },
     {
      "text": "ARE",
-     "startSec": 0.925,
-     "endSec": 1.105
+     "startSec": 1.132,
+     "endSec": 1.312
     },
     {
      "text": "WE",
-     "startSec": 1.105,
-     "endSec": 1.225
+     "startSec": 1.312,
+     "endSec": 1.432
     },
     {
      "text": "WASTING",
-     "startSec": 1.225,
-     "endSec": 1.591
+     "startSec": 1.432,
+     "endSec": 1.815
     },
     {
      "text": "TIME?",
-     "startSec": 1.591,
-     "endSec": 1.97
+     "startSec": 1.815,
+     "endSec": 2.19
     }
    ],
    "whisperText": "So guys, why are we wasting time?",
@@ -309,78 +309,77 @@
   {
    "id": "e2_p01_racetrack",
    "file": "audio/vo/e2_p01_racetrack.wav",
-   "durationSec": 4.34,
-   "durationFrames": 131,
+   "durationSec": 4.6,
+   "durationFrames": 138,
    "words": [
     {
      "text": "IF",
      "startSec": 0.03,
-     "endSec": 0.166
+     "endSec": 0.173
     },
     {
      "text": "YOU",
-     "startSec": 0.166,
-     "endSec": 0.346
+     "startSec": 0.173,
+     "endSec": 0.353
     },
     {
      "text": "WANT",
-     "startSec": 0.346,
-     "endSec": 0.663
+     "startSec": 0.353,
+     "endSec": 0.676
     },
     {
      "text": "TO",
-     "startSec": 0.663,
-     "endSec": 0.821,
-     "interpolated": true
+     "startSec": 0.676,
+     "endSec": 0.837
     },
     {
      "text": "RACE,",
-     "startSec": 0.821,
+     "startSec": 0.837,
      "endSec": 1.16
     },
     {
      "text": "GO",
-     "startSec": 1.41,
-     "endSec": 1.647
+     "startSec": 1.62,
+     "endSec": 1.891
     },
     {
      "text": "TO",
-     "startSec": 1.647,
-     "endSec": 1.841
+     "startSec": 1.891,
+     "endSec": 2.078
     },
     {
      "text": "A",
-     "startSec": 1.841,
-     "endSec": 1.97
+     "startSec": 2.078,
+     "endSec": 2.203
     },
     {
      "text": "RACETRACK!",
-     "startSec": 1.97,
-     "endSec": 2.68
+     "startSec": 2.203,
+     "endSec": 2.89
     },
     {
      "text": "WE'RE",
-     "startSec": 2.93,
-     "endSec": 3.01
+     "startSec": 3.19,
+     "endSec": 3.27
     },
     {
      "text": "HERE",
-     "startSec": 3.11,
-     "endSec": 3.425
+     "startSec": 3.37,
+     "endSec": 3.744
     },
     {
      "text": "TO",
-     "startSec": 3.425,
-     "endSec": 3.775
+     "startSec": 3.744,
+     "endSec": 4.05
     },
     {
      "text": "RIDE!",
-     "startSec": 3.775,
-     "endSec": 4.3
+     "startSec": 4.05,
+     "endSec": 4.56
     }
    ],
-   "whisperText": "If you want a race, go to a racetrack, we are here to ride!",
-   "matchScore": 0.953
+   "whisperText": "If you want to race, go to a racetrack, we are here to ride.",
+   "matchScore": 0.989
   },
   {
    "id": "e2_r01_control",
@@ -491,32 +490,32 @@
   {
    "id": "e2_c06_ladakh",
    "file": "audio/vo/e2_c06_ladakh.wav",
-   "durationSec": 2.961,
-   "durationFrames": 89,
+   "durationSec": 3.12,
+   "durationFrames": 94,
    "words": [
     {
      "text": "BRO",
      "startSec": 0.02,
-     "endSec": 0.174
+     "endSec": 0.167
     },
     {
      "text": "PACKED",
-     "startSec": 0.174,
-     "endSec": 0.534
+     "startSec": 0.167,
+     "endSec": 0.527
     },
     {
      "text": "FOR",
-     "startSec": 0.534,
-     "endSec": 0.751
+     "startSec": 0.527,
+     "endSec": 0.742
     },
     {
      "text": "THREE",
-     "startSec": 1.025,
-     "endSec": 1.325
+     "startSec": 1.01,
+     "endSec": 1.31
     },
     {
      "text": "DAYS",
-     "startSec": 1.325,
+     "startSec": 1.31,
      "endSec": 1.49
     },
     {
@@ -532,28 +531,28 @@
     },
     {
      "text": "WE'RE",
-     "startSec": 1.94,
-     "endSec": 2.036
+     "startSec": 2.1,
+     "endSec": 2.216
     },
     {
      "text": "GOING",
-     "startSec": 2.036,
-     "endSec": 2.336
+     "startSec": 2.216,
+     "endSec": 2.516
     },
     {
      "text": "TO",
-     "startSec": 2.336,
-     "endSec": 2.514
+     "startSec": 2.516,
+     "endSec": 2.674
     },
     {
      "text": "A",
-     "startSec": 2.514,
-     "endSec": 2.91
+     "startSec": 2.674,
+     "endSec": 3.07
     },
     {
      "text": "DHABA.",
-     "startSec": 2.514,
-     "endSec": 2.91
+     "startSec": 2.674,
+     "endSec": 3.07
     }
    ],
    "whisperText": "Bro, pack for 3 A's in the dark. We are going to adhaba.",
@@ -687,17 +686,17 @@
   {
    "id": "e2_c08_patience",
    "file": "audio/vo/e2_c08_patience.wav",
-   "durationSec": 4.26,
-   "durationFrames": 128,
+   "durationSec": 4.53,
+   "durationFrames": 136,
    "words": [
     {
      "text": "FIRST",
      "startSec": 0.04,
-     "endSec": 0.296
+     "endSec": 0.274
     },
     {
      "text": "AID,",
-     "startSec": 0.296,
+     "startSec": 0.274,
      "endSec": 0.53
     },
     {
@@ -707,54 +706,53 @@
     },
     {
      "text": "PUNCTURE",
-     "startSec": 1.35,
-     "endSec": 1.595
+     "startSec": 1.39,
+     "endSec": 1.578
     },
     {
      "text": "KIT.",
-     "startSec": 1.595,
-     "endSec": 1.84,
-     "interpolated": true
+     "startSec": 1.578,
+     "endSec": 1.88
     },
     {
      "text": "THIS",
-     "startSec": 2.09,
-     "endSec": 2.36
+     "startSec": 2.36,
+     "endSec": 2.495
     },
     {
      "text": "MAN",
-     "startSec": 2.36,
-     "endSec": 2.54
+     "startSec": 2.495,
+     "endSec": 2.702
     },
     {
      "text": "CARRIES",
-     "startSec": 2.54,
-     "endSec": 2.96
+     "startSec": 2.702,
+     "endSec": 3.122
     },
     {
      "text": "EVERYTHING",
-     "startSec": 2.96,
-     "endSec": 3.41
+     "startSec": 3.122,
+     "endSec": 3.638
     },
     {
      "text": "EXCEPT",
-     "startSec": 3.41,
-     "endSec": 3.77
+     "startSec": 3.638,
+     "endSec": 4.04
     },
     {
      "text": "PATIENCE.",
-     "startSec": 3.77,
-     "endSec": 4.22
+     "startSec": 4.04,
+     "endSec": 4.49
     }
    ],
-   "whisperText": "First aid, tools, puncture, this man carries everything except patience.",
-   "matchScore": 0.975
+   "whisperText": "First aid, tools, puncture kit. This man carries everything except patience.",
+   "matchScore": 1.0
   },
   {
    "id": "e2_c09_disaster",
    "file": "audio/vo/e2_c09_disaster.wav",
-   "durationSec": 3.66,
-   "durationFrames": 110,
+   "durationSec": 3.76,
+   "durationFrames": 113,
    "words": [
     {
      "text": "HONESTLY,",
@@ -763,43 +761,43 @@
     },
     {
      "text": "WITHOUT",
-     "startSec": 0.8,
-     "endSec": 1.063
+     "startSec": 0.85,
+     "endSec": 1.113
     },
     {
      "text": "HIM,",
-     "startSec": 1.063,
-     "endSec": 1.54
+     "startSec": 1.113,
+     "endSec": 1.59
     },
     {
      "text": "WE'D",
-     "startSec": 1.79,
-     "endSec": 1.987
+     "startSec": 1.89,
+     "endSec": 2.047
     },
     {
      "text": "BE",
-     "startSec": 1.987,
-     "endSec": 2.107
+     "startSec": 2.047,
+     "endSec": 2.167
     },
     {
      "text": "A",
-     "startSec": 2.072,
-     "endSec": 2.152
+     "startSec": 2.131,
+     "endSec": 2.211
     },
     {
      "text": "DISASTER",
-     "startSec": 2.152,
-     "endSec": 2.588
+     "startSec": 2.211,
+     "endSec": 2.661
     },
     {
      "text": "MANAGEMENT",
-     "startSec": 2.588,
-     "endSec": 3.198
+     "startSec": 2.661,
+     "endSec": 3.311
     },
     {
      "text": "TEAM.",
-     "startSec": 3.198,
-     "endSec": 3.62
+     "startSec": 3.311,
+     "endSec": 3.72
     }
    ],
    "whisperText": "Honestly, without him, we'd be a disaster management team.",
