@@ -58,10 +58,10 @@ export const EndCard3: React.FC<{
       {backdrop && outK < 1 ? <AbsoluteFill style={{opacity: ramp(f, 0, 8, EASE.out) * (1 - outK)}}>{backdrop}</AbsoluteFill> : null}
       {lf >= 0 && (
         <>
-          <div data-rc="end3-kicker" style={{position: 'absolute', left: 0, width: 1080, top: logoCy - logoH / 2 - 46 - 58, height: 46, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: logoK, ...HEAD, fontSize: 26, letterSpacing: '0.14em', color: POST.white, lineHeight: 1}}>
-            <span>THE</span>
+          <div style={{position: 'absolute', left: 0, width: 1080, top: logoCy - logoH / 2 - 46 - 58, height: 46, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: logoK, ...HEAD, fontSize: 26, letterSpacing: '0.14em', color: POST.white, lineHeight: 1}}>
+            <span data-rc="end3-kicker-the">THE</span>
             <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{width: (46 * 0.62 * 3654) / 699, display: 'block'}} />
-            <span style={{marginRight: '-0.14em'}}>CODE</span>
+            <span data-rc="end3-kicker-code" style={{marginRight: '-0.14em'}}>CODE</span>
           </div>
           <div style={{position: 'absolute', left: CX - logoW / 2, top: logoCy - logoH / 2, width: logoW, opacity: logoK, transform: `scale(${(1.04 - 0.04 * logoK).toFixed(4)})`}}>
             <Img src={staticFile('brand/r4ge-logo-white.png')} style={{width: '100%', display: 'block'}} />
