@@ -4,7 +4,7 @@ import {VIDEO} from './brand/tokens';
 import {ensureFonts} from './brand/fonts';
 import {SvgDefs} from './components/fx/SvgDefs';
 import {Episode01, EP01_DEFAULTS} from './episodes/ep01/Episode01';
-import {Ep01Cover} from './episodes/ep01/Cover';
+import {Ep01Cover, Ep01CoverColour} from './episodes/ep01/Cover';
 import {Episode01 as Episode01V1, EP01_DEFAULTS as EP01V1_DEFAULTS} from './episodes/ep01v1/Episode01';
 import {Ep01Cover as Ep01V1Cover} from './episodes/ep01v1/Cover';
 import {EP01_DURATION as EP01V1_DURATION} from './episodes/ep01v1/timeline';
@@ -55,6 +55,7 @@ export const RemotionRoot: React.FC = () => (
     {/* ── Episode 01 ── render: npx remotion render Ep01 out/R4GE-Code-Ep01.mp4 */}
     <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Ep01CoverColour" component={Ep01CoverColour} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />
