@@ -27,6 +27,9 @@ import {previews as bikes2} from './dev/bikes2.preview';
 import {previews as cast2} from './dev/cast2.preview';
 import {previews as env2} from './dev/env2.preview';
 import {previews as hud2} from './dev/hud2.preview';
+import {previews as env3} from './dev/env3.preview';
+import {previews as rider3} from './dev/rider3.preview';
+import {previews as edu3} from './dev/edu3.preview';
 
 ensureFonts();
 
@@ -56,7 +59,7 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, edu3};
 
 export const RemotionRoot: React.FC = () => (
   <>
