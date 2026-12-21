@@ -126,8 +126,10 @@ export const TitleCard3: React.FC<{
           </div>
         )}
         {tag && tagK > 0.001 && (
-          <div data-rc="title3-tag" style={{position: 'absolute', left: 0, width: 1080, top: tagTop, display: 'flex', justifyContent: 'center', opacity: tagK}}>
-            <SeriesTag size={26} ep={ep} />
+          <div style={{position: 'absolute', left: 0, width: 1080, top: tagTop, display: 'flex', justifyContent: 'center', opacity: tagK}}>
+            <div data-rc="title3-tag" style={{display: 'inline-flex'}}>
+              <SeriesTag size={26} ep={ep} />
+            </div>
           </div>
         )}
       </div>
