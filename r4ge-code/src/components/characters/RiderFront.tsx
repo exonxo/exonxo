@@ -10,6 +10,7 @@ import {HandFront, HandType} from './parts/HandFront';
 import {HelmetFront, HELMET_FRONT_NECK} from './parts/HelmetFront';
 import {CLIPBOARD, Clipboard, Dslr, HeldProp, HeldPropView} from './parts/props';
 import {ExtrasFrontBack, ExtrasFrontHelmet, ExtrasFrontLegs, ExtrasFrontTorso} from './parts/extras';
+import {TrainingCone} from './ep03/TrainingCone';
 
 export type ArmPose =
   // Episode 01
@@ -38,7 +39,13 @@ export type ArmPose =
   | 'slump' // exhausted: shoulders dropped, arms hanging, helmet drooped
   | 'chai' // holding a cutting-chai glass at chest height
   | 'table' // seated: forearms resting on the table, fists together
-  | 'tableLaugh'; // seated: helmet back, one hand slapping the table
+  | 'tableLaugh' // seated: helmet back, one hand slapping the table
+  // Episode 03 (no raised-fist cheer: a raised fist is the crew's STOP signal)
+  | 'cone' // holding a soft orange training cone in both hands at waist height
+  | 'calmDown' // both palms facing down, gently patting the air: "relax"
+  | 'clap' // applause: hands meet in front of the chest every ~0.3 s
+  | 'assess' // one hand shading the visor, looking ahead into the distance; other hand on the hip
+  | 'pointDown'; // pointing at the ground a few metres ahead (down and out to the viewer's right)
 
 type Props = {
   look: RiderLook;
@@ -147,6 +154,15 @@ const nodCycle = (frame: number) => {
 };
 /** "ha-ha-ha" shoulder bounce, 0..1 */
 const laughBounce = (frame: number) => Math.abs(Math.sin((frame * Math.PI) / 4.2));
+/** Ep03 clap: 0 = palms together (contact), 1 = fully apart. Contact on frames where (frame % CLAP_PERIOD) == 0. */
+export const CLAP_PERIOD = 9;
+const clapOpen = (frame: number) => {
+  const ph = (((frame % CLAP_PERIOD) + CLAP_PERIOD) % CLAP_PERIOD) / CLAP_PERIOD;
+  // quick close, slower open
+  return ph < 0.3 ? Math.sin((ph / 0.3) * (Math.PI / 2)) : Math.cos(((ph - 0.3) / 0.7) * (Math.PI / 2)) ** 0.6;
+};
+/** Ep03 clap: true on the frames the hands make contact (cue a clap SFX). */
+export const clapContact = (frame: number) => (((frame % CLAP_PERIOD) + CLAP_PERIOD) % CLAP_PERIOD) === 0;
 
 const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => PoseDef> = {
   idle: () => ({a: IDLE, b: IDLE}),
@@ -283,6 +299,48 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => Pose
       tilt: -4 + 3 * Math.sin(frame * 0.21) * e,
     };
   },
+  // ---------------------------------------------------------------- Episode 03
+  cone: () => ({
+    a: {u: 6, uf: 0.92, f: 0, to: [12.2, -103], hand: 'fist', hr: -18, z: 1},
+    b: {u: 6, uf: 0.92, f: 0, to: [12.2, -103], hand: 'fist', hr: -18, z: 1},
+    pitch: 0.16,
+    two: {z: 0, draw: () => <g transform="translate(0 -88) scale(1.12)"><TrainingCone plate={false} /></g>},
+  }),
+  calmDown: (frame, e) => {
+    // slow double pat: palms press down twice, then a beat (~1.3 s cycle)
+    const ph = ((frame % 40) + 40) % 40;
+    const pat = (ph < 24 ? Math.sin((ph / 12) * Math.PI) ** 2 : 0) * 3.2 * e;
+    return {
+      a: {u: 22, uf: 0.84, f: 0, to: [29, -106 + pat], hand: 'flat', habs: 62 - pat * 3, hs: 1.1, z: 1},
+      b: {u: 22, uf: 0.84, f: 0, to: [29, -106 + pat], hand: 'flat', habs: -62 + pat * 3, hs: 1.1, z: 1},
+      pitch: 0.1,
+      tilt: -3,
+    };
+  },
+  clap: (frame, e) => {
+    const g = clapOpen(frame) * e;
+    return {
+      a: {u: 12, uf: 0.86, f: 0, to: [6.8 + 9 * g, -121 - 1.2 * g], hand: 'flat', habs: 189 - 24 * g, hs: 1.02, z: 1},
+      b: {u: 12, uf: 0.86, f: 0, to: [6.8 + 9 * g, -121 - 1.2 * g], hand: 'flat', habs: 171 + 24 * g, hs: 1.02, z: 2},
+      pitch: -0.12,
+      shrug: 0.12,
+      tilt: 2 * Math.sin(frame * 0.17) * e,
+    };
+  },
+  assess: (frame, e) => ({
+    a: HIP_HAND,
+    b: {u: 100, uf: 0.8, f: 0, to: [18.5, -172.5], follow: 0.5, hand: 'flat', habs: 98, hs: 1.05, z: 2},
+    pitch: -0.1,
+    turn: 0.22 + 0.06 * Math.sin(frame / 26) * e,
+    tilt: -2,
+  }),
+  pointDown: () => ({
+    a: IDLE,
+    b: {u: 30, uf: 0.92, f: 52, ff: 0.95, hand: 'point', hr: 0, hs: 1.12, z: 2},
+    pitch: 0.42,
+    turn: 0.34,
+    tilt: 5,
+  }),
 };
 
 /** Interpolate angles along the shortest arc. */

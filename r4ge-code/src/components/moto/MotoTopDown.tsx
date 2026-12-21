@@ -362,7 +362,10 @@ export const MotoTopDown: React.FC<{
   headlight?: boolean;
   /** named paint scheme, e.g. 'halcyon-green' (classic), 'hanle-black' (himalayan) */
   livery?: string;
-}> = ({variant, look, frame, indicator = null, brakeLight = false, headlight = true, livery}) => {
+  /** deg, helmet yaw relative to the bike (+ = rider looks to his RIGHT, − = left), e.g. looking through a turn.
+   *  Rotates the helmet about its centre; ±70 is a full head turn. Default 0. */
+  headYaw?: number;
+}> = ({variant, look, frame, indicator = null, brakeLight = false, headlight = true, livery, headYaw = 0}) => {
   const spec = BIKE[variant];
   const t: TD = livery && LIVERY_TD[`${variant}:${livery}`] ? {...SPEC[variant], ...LIVERY_TD[`${variant}:${livery}`]} : SPEC[variant];
   const on = blinkOn(frame);
@@ -494,7 +497,7 @@ export const MotoTopDown: React.FC<{
             <path d={`M0 ${yShoulder + 4} L0 ${yHip}`} stroke={look.jacket.trim} strokeWidth={6} />
           </Panel>
           {/* helmet: shell, stripe, visor arc at the front */}
-          <g transform={`translate(0 ${yHead})`}>
+          <g transform={headYaw ? `translate(0 ${yHead}) rotate(${Math.max(-80, Math.min(80, headYaw))})` : `translate(0 ${yHead})`}>
             <ellipse cx={0} cy={0} rx={12.6} ry={15} fill={look.helmet.gradientId ? `url(#${look.helmet.gradientId})` : look.helmet.base} stroke={INK} strokeWidth={LW} />
             <path d="M-11.6 -5 Q0 -20 11.6 -5 Q0 -12 -11.6 -5 Z" fill={look.helmet.visor === 'iridescent' ? 'url(#visor-bro)' : 'url(#visor-dark)'} stroke={INK} strokeWidth={LD} />
             {look.helmet.style === 'adventure' ? <path d="M-8 -12 Q0 -22 8 -12 L6 -9 Q0 -15 -6 -9 Z" fill={look.helmet.accent} stroke={INK} strokeWidth={LD} /> : null}

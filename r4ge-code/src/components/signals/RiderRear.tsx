@@ -9,6 +9,7 @@ import {HandArt, HandArtKind} from './GloveHand';
 import {HelmetRear, HELMET_REAR_NECK} from './HelmetRear';
 import {R15Far, R15Near, R15Shadow, R15_TAIL_LAMP} from './R15Rear';
 import {RoninFar, RoninNear, RoninShadow} from './RoninRear';
+import {ClassicFar, ClassicNear, ClassicShadow, CLASSIC_TAIL_LAMP} from './ClassicRear';
 import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, rotZ, s3, smoothClosed, smoothOpen} from './cam';
 
 /**
@@ -21,6 +22,8 @@ import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, ro
  * View 'rear': square-on from behind.
  * `bike` (default 'ronin'): 'r15' swaps in the faired R15 (R15Rear.tsx) and re-poses the rider into a sport
  * tuck: low clip-on grips, rear-set pegs, upper body foreshortened / pitched forward, helmet tucked low.
+ * 'classic' swaps in Plan's Classic-350-style retro (ClassicRear.tsx, Halcyon green): upright seat, wide
+ * pulled-back chrome bar, pegs further forward and lower (pass look={PLAN} patch={false}).
  * `rider={false}` draws the bike alone (riderless chase plate).
  *
  * Right hand always stays on the throttle grip. The LEFT arm (viewer's left) signals, matching the MSF
@@ -65,7 +68,7 @@ export type RiderRearProps = {
   rider?: boolean;
 };
 
-export type RearBike = 'ronin' | 'r15';
+export type RearBike = 'ronin' | 'r15' | 'classic';
 
 export const RIDER_REAR_VIEWS = {rear34: {yaw: 11, pitch: 6}, rear: {yaw: 0, pitch: 6}} as const;
 
@@ -87,6 +90,8 @@ type Skel = {
   s: number;
   /** boots / pegs moved along z (rear-sets) */
   legDz: number;
+  /** boots / pegs moved along y (+ = lower), default 0 */
+  legDy?: number;
   tailLamp: P3;
 };
 
@@ -124,7 +129,24 @@ const R15_SK: Skel = {
   legDz: -9,
   tailLamp: R15_TAIL_LAMP,
 };
-const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK};
+// Classic 350 (side pose: hip (37…40, −87.5), upright 5–17° lean, wide pulled-back grips (89, −100), pegs (59, −30)):
+// upper body as the Ronin but sitting ~3 cm further back, grips wider / lower / further back, knees lower,
+// pegs 7 cm forward and 6.5 cm lower.
+const CLASSIC_MAP = {k: 1, dz: -3, s: 0};
+const CLASSIC_SK: Skel = {
+  SHOULDER: upperMap(CLASSIC_MAP)([19.6, -137.5, 62]),
+  HEAD: upperMap(CLASSIC_MAP)([0, -161.5, 69]),
+  HIP: [11.5, -88, 37],
+  KNEE: [21.5, -81, 78],
+  ANKLE: [18, -37.5, 64],
+  L_GRIP_WRIST: [-34.5, -101.6, 82],
+  R_GRIP_WRIST: [34.5, -101.6, 82],
+  ...CLASSIC_MAP,
+  legDz: 7,
+  legDy: 6.5,
+  tailLamp: CLASSIC_TAIL_LAMP,
+};
+const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK, classic: CLASSIC_SK};
 
 type ArmState = {u: P3; f: P3; hf: P3; palm: P3; kind: HandArtKind};
 
@@ -145,7 +167,7 @@ const gripsOf = (sk: Skel) => ({
   L: ik([-sk.SHOULDER[0], sk.SHOULDER[1], sk.SHOULDER[2]], sk.L_GRIP_WRIST, [-0.45, 1, -0.3]),
   R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45, 1, -0.3]),
 });
-const GRIPS: Record<RearBike, ReturnType<typeof gripsOf>> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK)};
+const GRIPS: Record<RearBike, ReturnType<typeof gripsOf>> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK)};
 
 /** slow-down swing: 0 = arm level, 1 = bottom of the stroke. Quick down-stroke, softer return. */
 const swingWave = (frame: number, period: number) => {
@@ -260,7 +282,7 @@ const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1}
 
 const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel}> = ({c, look, s, sk}) => {
   const P = (p: P3): P3 => [p[0] * s, p[1], p[2]];
-  const PL = (p: P3): P3 => [p[0] * s, p[1], p[2] + sk.legDz]; // boots + pegs follow the (rear-)sets
+  const PL = (p: P3): P3 => [p[0] * s, p[1] + (sk.legDy ?? 0), p[2] + sk.legDz]; // boots + pegs follow the (rear-)sets
   const H = c.p(P(sk.HIP));
   const K = c.p(P(sk.KNEE));
   const A = c.p(P(sk.ANKLE));
@@ -353,9 +375,9 @@ export const RiderRear: React.FC<RiderRearProps> = ({
 }) => {
   const uid = cleanId(useId());
   const {c, v, st, LSh, RSh, raise, lean, bob, sk} = rig({frame, pose, poseFrom, poseMix, view, swingPeriod, ride, bike});
-  const Far = bike === 'r15' ? R15Far : RoninFar;
-  const Near = bike === 'r15' ? R15Near : RoninNear;
-  const Shadow = bike === 'r15' ? R15Shadow : RoninShadow;
+  const Far = bike === 'r15' ? R15Far : bike === 'classic' ? ClassicFar : RoninFar;
+  const Near = bike === 'r15' ? R15Near : bike === 'classic' ? ClassicNear : RoninNear;
+  const Shadow = bike === 'r15' ? R15Shadow : bike === 'classic' ? ClassicShadow : RoninShadow;
   const gripR = GRIPS[bike].R;
   const U = upperMap(sk);
 
