@@ -453,7 +453,7 @@ export const TollPlazaBay: React.FC<TollPlazaBayProps> = ({frame, life = true, c
               {tiles(ri * 400, 1, per, ri * 97, 100).map(({k, x}) => {
                 const r = rnd(k * 3.7 + ri * 19);
                 const fill = r < 0.25 ? mix(C.water, C.haze, 0.3 - ri * 0.06) : mix(C.fields[Math.floor(rnd(k * 2.1 + ri) * C.fields.length)], C.haze, 0.35 - ri * 0.08);
-                return <rect key={k} x={x - 1} y={y0} width={per + 2} height={y1 - y0} fill={fill} />;
+                return <rect key={k} x={x - 1} y={y0} width={per + 2} height={Math.max(0, y1 - y0)} fill={fill} />;
               })}
               <rect x={0} y={y0} width={W} height={1.5} fill={mix('#CFC29C', C.haze, 0.3)} opacity={0.7} />
             </g>
