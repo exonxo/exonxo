@@ -44,9 +44,9 @@ export const Ep04Cover: React.FC = () => {
       <Halftone pitch={14} at="100% 0%" reach="120% 70%" />
       <AbsoluteFill style={{top: 1330, height: 590, background: POST.charcoal, overflow: 'hidden'}}><WordmarkWall /></AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute'}}>
-        <T x={64} y={352} t="EVERYONE CAN" size={96} face="head" anchor="start" maxW={690} fill={POST.ink} rc="cv-1" />
-        <T x={64} y={470} t="ACCELERATE." size={150} face="head" anchor="start" maxW={952} fill={POST.ink} rc="cv-2" />
-        <T x={64} y={612} t="CAN YOU" size={150} face="head" anchor="start" maxW={600} fill="#FFFFFF" rc="cv-3" />
+        <T x={64} y={402} t="EVERYONE CAN" size={96} face="head" anchor="start" maxW={690} fill={POST.ink} rc="cv-1" />
+        <T x={64} y={514} t="ACCELERATE." size={150} face="head" anchor="start" maxW={952} fill={POST.ink} rc="cv-2" />
+        <T x={64} y={634} t="CAN YOU" size={150} face="head" anchor="start" maxW={600} fill="#FFFFFF" rc="cv-3" />
         <T x={64} y={796} t="STOP?" size={240} face="head" anchor="start" maxW={690} fill="#FFFFFF" rc="cv-4" />
         <rect x={0} y={y} width={1080} height={10} fill="#F4F1EA" />
         <Place x={x} y={y} s={s}><RigBike variant="ronin" look={LOOK.CAPTAIN} frame={0} distCm={40} dive={5.4} load={0.5} brake pose={poseOf('CAPTAIN')} /></Place>
@@ -64,7 +64,7 @@ export const Ep04Cover: React.FC = () => {
           <T x={540} y={1614} t="EMERGENCY BRAKING 101" size={70} face="head" maxW={890} fill={POST.ink} rc="cv-5" />
         </g>
       </svg>
-      <div style={{position: 'absolute', top: 1716, left: 0, width: 1080, display: 'flex', justifyContent: 'center'}}><SeriesTag ep="EP. 04" ink="#FFFFFF" wordmark="red" size={34} /></div>
+      <div style={{position: 'absolute', top: 268, left: 64}}><SeriesTag ep="EP. 04" ink={POST.ink} wordmark="white" size={40} /></div>
     </AbsoluteFill>
   );
 };
