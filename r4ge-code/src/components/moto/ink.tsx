@@ -11,7 +11,9 @@ export const LD = 0.5; // inner detail (premium pass: was 0.9)
 export const RIM = '#F3EFE6'; // off-white rim highlight
 export type P = [number, number];
 
-const safeId = (s: string) => 'm' + s.replace(/[^a-zA-Z0-9]/g, '');
+// trailing '_' keeps derived ids (id + 's' / 'r' / 'c' in Panel) from colliding with another component's
+// plain id: React ids are base-32, so ':r1:' + 'c' used to equal the id made from ':r1c:'.
+const safeId = (s: string) => 'm' + s.replace(/[^a-zA-Z0-9]/g, '') + '_';
 export const useSafeId = () => safeId(useId());
 
 /**

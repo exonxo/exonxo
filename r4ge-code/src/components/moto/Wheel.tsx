@@ -1,8 +1,8 @@
 import React from 'react';
 import {INK, LD, LW, RIM, f, P} from './ink';
 
-export type WheelStyle = 'alloyY' | 'three' | 'wire' | 'alloy10' | 'split5';
-export type TreadStyle = 'dual' | 'road' | 'knobby';
+export type WheelStyle = 'alloyY' | 'three' | 'wire' | 'alloy10' | 'split5' | 'thin9';
+export type TreadStyle = 'dual' | 'road' | 'knobby' | 'block';
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const pol = (cx: number, cy: number, r: number, aDeg: number): P => [cx + r * Math.cos(rad(aDeg)), cy + r * Math.sin(rad(aDeg))];
@@ -36,6 +36,11 @@ export const Wheel: React.FC<{
   hubR?: number;
   /** see-through wheel (background shows between spokes). Default true. */
   hollow?: boolean;
+  /** rim tape colour: three lettering-like groups of blocks + thin ticks on the rim lip, turning with the
+   *  wheel (deliberately NOT readable letters). Default: none. */
+  rimTape?: string;
+  /** wavy "petal" outer edge on the brake disc. Default false (plain round disc). */
+  discPetal?: boolean;
 }> = ({
   cx,
   cy,
@@ -54,6 +59,8 @@ export const Wheel: React.FC<{
   caliperColor = '#1E1F22',
   hubR = 4.2,
   hollow = true,
+  rimTape,
+  discPetal = false,
 }) => {
   const sOp = 1 - blur * 0.8;
   const innerRim = rimR - 2.4;
@@ -62,10 +69,23 @@ export const Wheel: React.FC<{
 
   // --- tread marks around the tyre (rotate with spin)
   const treadMarks: React.ReactNode[] = [];
-  const n = tread === 'knobby' ? 30 : tread === 'dual' ? 36 : 24;
+  const n = tread === 'knobby' ? 30 : tread === 'dual' ? 36 : tread === 'block' ? 30 : 24;
   for (let i = 0; i < n; i++) {
     const a = (360 / n) * i;
-    if (tread === 'road') {
+    if (tread === 'block') {
+      // road-biased block pattern: the contour stays almost round (low flat blocks), the shoulder
+      // carries chevron grooves; no tall knobs.
+      const half = (360 / n) * 0.36;
+      const q1 = pol(0, 0, r - 0.5, a - half);
+      const q2 = pol(0, 0, r + 0.38, a - half + 0.8);
+      const q3 = pol(0, 0, r + 0.38, a + half - 0.8);
+      const q4 = pol(0, 0, r - 0.5, a + half);
+      treadMarks.push(<path key={i} d={`M${f(q1)} L${f(q2)} L${f(q3)} L${f(q4)} Z`} fill="#1B1B1D" stroke={INK} strokeWidth={0.55} strokeLinejoin="round" />);
+      const g0 = pol(0, 0, r - 0.7, a + 6);
+      const g1 = pol(0, 0, r - tyreW * 0.3, a + 3.2);
+      const g2 = pol(0, 0, r - tyreW * 0.56, a + 6.4);
+      treadMarks.push(<path key={'s' + i} d={`M${f(g0)} L${f(g1)} L${f(g2)}`} fill="none" stroke="#3A3B40" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />);
+    } else if (tread === 'road') {
       const p1 = pol(0, 0, r - 0.6, a);
       const p2 = pol(0, 0, r - tyreW * 0.45, a + 6);
       treadMarks.push(<path key={i} d={`M${f(p1)} L${f(p2)}`} stroke="#3A3B3F" strokeWidth={0.7} strokeLinecap="round" />);
@@ -132,6 +152,19 @@ export const Wheel: React.FC<{
       const t2 = pol(0, 0, innerRim + 0.5, a + 3.2);
       spokes.push(<path key={i} d={`M${f(b1)} L${f(t1)} L${f(t2)} L${f(b2)} Z`} fill={spokeColor} stroke={INK} strokeWidth={LD} strokeLinejoin="round" />);
     }
+  } else if (style === 'thin9') {
+    // nine slim, slightly swept single spokes (light cast alloy)
+    for (let i = 0; i < 9; i++) {
+      const a = i * 40;
+      const b1 = pol(0, 0, hub + 1, a - 7);
+      const b2 = pol(0, 0, hub + 1, a + 7);
+      const m1 = pol(0, 0, innerRim * 0.55, a + 3.2);
+      const m2 = pol(0, 0, innerRim * 0.55, a + 8.4);
+      const t1 = pol(0, 0, innerRim + 0.5, a + 7.4);
+      const t2 = pol(0, 0, innerRim + 0.5, a + 11.8);
+      spokes.push(<path key={i} d={`M${f(b1)} Q${f(m1)} ${f(t1)} L${f(t2)} Q${f(m2)} ${f(b2)} Z`} fill={spokeColor} stroke={INK} strokeWidth={LD} strokeLinejoin="round" />);
+      spokes.push(<path key={'h' + i} d={`M${f(pol(0, 0, hub + 3, a + 0.5))} Q${f(pol(0, 0, innerRim * 0.55, a + 4.4))} ${f(pol(0, 0, innerRim - 1, a + 8.4))}`} fill="none" stroke="#6E737B" strokeWidth={0.45} strokeLinecap="round" />);
+    }
   } else if (style === 'split5') {
     // five pairs of slim spokes (commuter / modern-classic cast wheels)
     for (let i = 0; i < 5; i++) {
@@ -159,7 +192,17 @@ export const Wheel: React.FC<{
   // --- brake disc
   const disc: React.ReactNode[] = [];
   if (discR > 0) {
-    disc.push(<circle key="d" r={discR} fill={discColor} stroke={INK} strokeWidth={LD} />);
+    if (discPetal) {
+      const lobes = 10;
+      const pts: string[] = [];
+      for (let i = 0; i < lobes * 8; i++) {
+        const a = (360 / (lobes * 8)) * i;
+        pts.push(f(pol(0, 0, discR - 0.3 + 0.38 * Math.cos(rad(a * lobes)), a)));
+      }
+      disc.push(<path key="d" d={`M${pts.join(' L')} Z`} fill={discColor} stroke={INK} strokeWidth={LD} strokeLinejoin="round" />);
+    } else {
+      disc.push(<circle key="d" r={discR} fill={discColor} stroke={INK} strokeWidth={LD} />);
+    }
     disc.push(<circle key="d2" r={discR - 2.6} fill="none" stroke="#6E7378" strokeWidth={0.6} />);
     const holes = 16;
     for (let i = 0; i < holes; i++) {
@@ -198,6 +241,22 @@ export const Wheel: React.FC<{
     });
   }
 
+  // --- rim tape (optional): 3 groups of 5 blocks + thin ticks between them, on the rim lip
+  const tape: React.ReactNode[] = [];
+  if (rimTape) {
+    const tr = rimR - 1.3;
+    const arc = (a0: number, a1: number) => `M${f(pol(0, 0, tr, a0))} A${tr} ${tr} 0 0 1 ${f(pol(0, 0, tr, a1))}`;
+    for (let g = 0; g < 3; g++) {
+      const a = g * 120 + 18;
+      for (let k = 0; k < 5; k++) {
+        const s = a - 15 + k * 6.2;
+        tape.push(<path key={`b${g}${k}`} d={arc(s, s + (k === 2 ? 3.4 : 4.6))} fill="none" stroke={rimTape} strokeWidth={1.5} />);
+      }
+      tape.push(<path key={`t${g}`} d={arc(a + 52, a + 68)} fill="none" stroke={rimTape} strokeWidth={0.4} strokeLinecap="round" />);
+      tape.push(<path key={`d${g}`} d={arc(a + 24, a + 25.6)} fill="none" stroke={rimTape} strokeWidth={0.9} />);
+    }
+  }
+
   const cal = pol(0, 0, discR > 0 ? discR - 2.4 : innerRim * 0.7, caliperAngle);
 
   return (
@@ -232,6 +291,14 @@ export const Wheel: React.FC<{
       <circle r={innerRim} fill={hollow ? 'none' : '#0F0F11'} stroke={INK} strokeWidth={LD} />
       {rimStripe ? <circle r={rimR - 1.2} fill="none" stroke={rimStripe} strokeWidth={0.8} /> : null}
       <path d={`M${f(pol(0, 0, rimR - 0.6, -115))} A${rimR - 0.6} ${rimR - 0.6} 0 0 1 ${f(pol(0, 0, rimR - 0.6, -30))}`} fill="none" stroke={RIM} strokeWidth={0.6} strokeLinecap="round" opacity={0.8} />
+      {rimTape ? (
+        <g>
+          {blur > 0.01 ? <circle r={rimR - 1.3} fill="none" stroke={rimTape} strokeWidth={1.1} opacity={blur * 0.3} /> : null}
+          <g transform={`rotate(${spin})`} opacity={1 - blur * 0.7}>
+            {tape}
+          </g>
+        </g>
+      ) : null}
       {/* rotating parts */}
       <g transform={`rotate(${spin})`}>
         <g opacity={sOp}>{spokes}</g>

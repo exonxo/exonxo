@@ -27,7 +27,7 @@ export const EP02_VARIANTS: BikeVariant[] = ['ronin', 'cb350rs', 'r15', 'himalay
  * `undefined` or an unknown id = the variant's default look.
  */
 export const LIVERIES: Partial<Record<BikeVariant, string[]>> = {
-  ronin: ['default', 'high-fender'],
+  ronin: ['default', 'high-fender', 'stock'],
   classic: ['default', 'halcyon-green'],
   himalayan: ['default', 'hanle-black'],
   cb350rs: ['default'],
