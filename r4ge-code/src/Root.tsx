@@ -13,6 +13,7 @@ import {Episode03b, EP03B_DEFAULTS} from './episodes/ep03b/Episode03b';
 import {EP03_DURATION as EP03B_DURATION} from './episodes/ep03b/timeline';
 import {Ep03Cover} from './episodes/ep03/Cover';
 import {Ep02Cover} from './episodes/ep02/Cover';
+import {Ep01HookCover} from './episodes/ep01/HookCover';
 import {Ep02HookCover} from './episodes/ep02/HookCover';
 import {Episode01 as Episode01V1, EP01_DEFAULTS as EP01V1_DEFAULTS} from './episodes/ep01v1/Episode01';
 import {Ep01Cover as Ep01V1Cover} from './episodes/ep01v1/Cover';
@@ -75,6 +76,7 @@ export const RemotionRoot: React.FC = () => (
     {/* ── Episode 01 ── render: npx remotion render Ep01 out/R4GE-Code-Ep01.mp4 */}
     <Composition id="Ep01" component={Episode01} durationInFrames={EP01_DURATION} defaultProps={EP01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01Cover" component={Ep01Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Ep01HookCover" component={Ep01HookCover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep01CoverColour" component={Ep01CoverColour} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 02 ── render: npx remotion render Ep02 out/R4GE-Code-Ep02.mp4 */}
     <Composition id="Ep02" component={Episode02} durationInFrames={EP02_DURATION} defaultProps={EP02_DEFAULTS} {...VIDEO} />

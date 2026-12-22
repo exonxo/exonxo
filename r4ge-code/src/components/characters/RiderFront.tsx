@@ -55,7 +55,8 @@ export type ArmPose =
   | 'calmDown' // both palms facing down, gently patting the air: "relax"
   | 'clap' // applause: hands meet in front of the chest every ~0.3 s
   | 'assess' // one hand shading the visor, looking ahead into the distance; other hand on the hip
-  | 'pointDown'; // pointing at the ground a few metres ahead (down and out to the viewer's right)
+  | 'pointDown' // pointing at the ground a few metres ahead (down and out to the viewer's right)
+  | 'stopL'; // the crew's STOP signal: his LEFT arm (viewer's right) out and up in an L, closed fist
 
 type Props = {
   look: RiderLook;
@@ -214,6 +215,7 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => Pose
   shrug: () => ({a: {u: 13, f: 96, ff: 0.8, hand: 'palmUp', hr: -22, hs: 1.12}, b: {u: 13, f: 96, ff: 0.8, hand: 'palmUp', hr: -22, hs: 1.12}, shrug: 0.9, tilt: -3}),
   facepalm: () => ({a: {u: 12, f: 6, hand: 'fist'}, b: {u: -24, uf: 0.74, f: -159, ff: 1.1, hand: 'flat', hr: 0, hs: 1.28, z: 2}, tilt: 6}),
   handsOnHips: () => ({a: HIP_HAND, b: HIP_HAND}),
+  stopL: () => ({a: IDLE, b: {u: 84, f: 178, ff: 0.98, hand: 'fist', habs: 180, hs: 1.2, z: 2}}),
   wave: (frame) => ({a: IDLE, b: {u: 74, f: 166 + 13 * Math.sin(frame * 0.42), hand: 'open', hr: 0, hs: 1.05}}),
   // ---------------------------------------------------------------- Episode 02
   watch: () => ({
