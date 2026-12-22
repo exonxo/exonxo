@@ -37,7 +37,7 @@ const YF = T.laneY.far;
 const SN = T.scaleAt(YN);
 const SF_ = T.scaleAt(YF);
 const PLAN_STOP_X = T.stopRearX(BIKE.classic.frontX, YN);
-const OPEN = 32; // local frame the story starts (after the cold open)
+const OPEN = TEASER.open; // local frame the story starts (after the cold open)
 const STOP_F = OPEN + 12; // Plan's Classic stops at the broken edge
 
 // the Creator's pass (k00) and the spot on the dirt where the ADV lies down

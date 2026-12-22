@@ -6,7 +6,7 @@ import {at, B, lWordOf} from '../timeline';
 const H = B.hesitation;
 const L = (l: number) => at('hesitation', l);
 const w = (id: string, word: string) => lWordOf('hesitation', id, word);
-const STOP_F = 44; // Plan's tyre stops on the broken edge
+const STOP_F = TEASER.open + 12; // Plan's tyre stops on the broken edge
 const K0 = H.e3_k00_bought.from;
 const C1 = H.e3_c01_skills.from;
 const LIFT0 = C1 + 8;
@@ -17,7 +17,7 @@ export const SFX_hesitation: SfxCue[] = [
   sfx('dry_percussion_hit', TEASER.tip, 0.55),
   sfx('deep_hit', TEASER.tip, 0.3, {duration: 16, fadeOut: 10}),
   // Plan rolls up, stops at the edge, foot down
-  sfx('engine_slow_roll_loop', L(30), 0.32, {duration: STOP_F - 30 + 4, loop: true, fadeOut: 6}),
+  sfx('engine_slow_roll_loop', L(TEASER.open - 2), 0.32, {duration: STOP_F - TEASER.open + 6, loop: true, fadeOut: 6}),
   sfx('boots_dry_ground', L(STOP_F + 2), 0.3, {duration: 14, fadeOut: 4}),
   sfx('bubble_pop', L(STOP_F + 3), 0.18), // sweat mark
   sfx('comedic_perc', L(w('e3_p01_notadv', 'ADV') + 12), 0.3),
