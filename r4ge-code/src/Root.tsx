@@ -52,6 +52,8 @@ import {previews as ride3v} from './dev/ride3v.preview';
 import {previews as edu3} from './dev/edu3.preview';
 import {previews as emote} from './dev/emote.preview';
 import {previews as ronin3} from './dev/ronin3.preview';
+import {previews as bikeviews} from './components/moto/sheet/previews';
+import {BikeSheet} from './components/moto/sheet/BikeSheet';
 
 ensureFonts();
 
@@ -81,7 +83,7 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, ride3v, edu3, emote, ronin3, char3};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, ride3v, edu3, emote, ronin3, char3, bikeviews};
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -119,6 +121,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
     <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="EpTemplate" component={EpisodeTemplate} durationInFrames={TEMPLATE_DURATION} {...VIDEO} />
+    {/* bike character sheets: frame 0 = the Captain's bike, frame 1 = the R15 rider's bike */}
+    <Composition id="BikeSheet" component={BikeSheet} durationInFrames={2} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (

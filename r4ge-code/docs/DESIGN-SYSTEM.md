@@ -50,6 +50,13 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 - Helmets never come off. **Never show eyes behind a visor**: mood is body language plus small icons at the head (`Emote`).
 - Full riding gear on everyone.
 
+### Bikes
+The Ronin and the R15 are drawn in full detail from every angle. `BikeSheet` (frame 0 Captain, frame 1 R15) shows them all.
+- `components/moto/cockpit`: `<Cockpit bike="r15"|"ronin">`, the rider's view with working instruments. Props include `speed` (60), `rpm`, `gear`, `abs`, `indicator`, `brakeSqueeze`, `clutchPull`. Speed on the dial must match the story. `RiderPOV` uses the R15 by default; with `bike="ronin"` its phone partly covers the car, so fix that before using it.
+- `components/moto/views`: `<BikeView variant view>`, one solid model per bike for front, three-quarter and rear, or any angle. Bike only, no rider.
+- Side and top views are separate drawings. Change a colour or marking in both places.
+- The R15 carries the green claw mark on both sides of the fairing.
+
 ## 5. Safety rules
 - **A raised fist bent in an L is this group's STOP signal.** Never use a fist as a cheer. Say it is the crew's own signal and that signals must be agreed before the ride.
 - No crashes, injuries, near misses, stunts or real skids. A diagram may show a locked wheel.
@@ -79,7 +86,7 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 5. Render picture and sound separately, set the level, join them. Measure the voice against the background. Voice files are 24-bit: read them with ffmpeg.
 6. Write `docs/SHORT03-PACKAGE.md`, update section 9 here, commit, push.
 
-Reusable shots: `RiderPOV` and `PromiseBand` (`short01/scenes/pov.tsx`), `ReactionTimeComparison`, `ControlledStopDemonstration`, lever/pedal/clutch close-ups, `ABSWheelAnimation` (`components/edu4`), rev-matching kit (`components/edu5`), hand signals (`components/signals`), formations (`components/formation`).
+Reusable shots: `Cockpit` and `BikeView` (section 4), `RiderPOV` and `PromiseBand` (`short01/scenes/pov.tsx`), `ReactionTimeComparison`, `ControlledStopDemonstration`, lever/pedal/clutch close-ups, `ABSWheelAnimation` (`components/edu4`), rev-matching kit (`components/edu5`), hand signals (`components/signals`), formations (`components/formation`).
 
 Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes inside two sound files, so limit it to text files; two still renders bundling at once clash, so share one bundle.
 

@@ -17,7 +17,10 @@ export type ArtProps = {
   frontWheel: React.ReactNode;
   /** paint scheme id (per-bike; unknown / undefined = the bike's default look) */
   livery?: string;
+  /** 'full' (default) draws bolts, seams, hoses…; 'low' = strong shapes only, for bikes smaller than ~1/4 of the frame width */
+  detail?: DetailLevel;
 };
+export type DetailLevel = 'full' | 'low';
 
 /** Small round indicator lamp (side view). */
 export const Indicator: React.FC<{x: number; y: number; on: boolean; r?: number; far?: boolean; stalkTo?: [number, number]; rx?: number}> = ({
@@ -230,5 +233,33 @@ export const Cable: React.FC<{d: string; c?: string}> = ({d, c = '#26272B'}) => 
   <g>
     <path d={d} fill="none" stroke={INK} strokeWidth={1.1} strokeLinecap="round" />
     <path d={d} fill="none" stroke={c} strokeWidth={0.5} strokeLinecap="round" />
+  </g>
+);
+
+/** A run of small fasteners drawn as ONE path (cheap): dark seat, bright head. */
+export const Bolts: React.FC<{at: P[]; r?: number; c?: string}> = ({at, r = 0.62, c = '#A6AAB0'}) => {
+  const d = at.map((p) => `M${f(p)} l0.01 0`).join(' ');
+  return (
+    <g fill="none" strokeLinecap="round">
+      <path d={d} stroke={INK} strokeWidth={r * 2 + 0.6} />
+      <path d={d} stroke={c} strokeWidth={r * 2 - 0.2} />
+    </g>
+  );
+};
+
+/** Panel seam: a dark groove with a thin lit lower edge. */
+export const Seam: React.FC<{d: string; w?: number; hi?: string}> = ({d, w = 0.6, hi = '#5A5E66'}) => (
+  <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} stroke={hi} strokeWidth={w * 0.6} transform="translate(0.25 0.55)" opacity={0.8} />
+    <path d={d} stroke="#050506" strokeWidth={w} />
+  </g>
+);
+
+/** Rubber brake hose: ink casing, satin core, one light line. */
+export const BrakeHose: React.FC<{d: string}> = ({d}) => (
+  <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} stroke={INK} strokeWidth={1.7} />
+    <path d={d} stroke="#26282C" strokeWidth={1} />
+    <path d={d} stroke="#6A6F77" strokeWidth={0.3} transform="translate(-0.2 -0.2)" />
   </g>
 );

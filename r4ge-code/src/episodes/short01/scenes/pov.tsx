@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C4, T} from '../../../components/edu4/kit';
 import {CHASE, ExpresswayChase} from '../../../components/env/ExpresswayChase';
+import {Cockpit, type CockpitBike, type CockpitProps} from '../../../components/moto/cockpit';
 
 /** Rear of a plain hatchback, origin = ground centre, 1 unit = 1 cm. No badge, blank plate. */
 export const CarRear: React.FC<{brake: number}> = ({brake}) => (
@@ -24,17 +25,8 @@ export const CarRear: React.FC<{brake: number}> = ({brake}) => (
   </g>
 );
 
-const Glove: React.FC<{x: number; flip?: boolean}> = ({x, flip}) => (
-  <g transform={`translate(${x} 1300) scale(${flip ? -1 : 1} 1)`}>
-    <path d="M -210 250 Q -190 60 -100 10 L 40 -8 Q 74 -4 70 40 L 60 120 Q 40 190 -20 250 Z" fill="#1D4FD8" stroke={C4.ink} strokeWidth={9} />
-    <path d="M -110 6 L 44 -14 Q 88 -14 86 34 Q 88 92 66 112 L -86 128 Q -128 70 -110 6 Z" fill="#1B1D21" stroke={C4.ink} strokeWidth={9} />
-    <path d="M -52 6 L -38 118 M -8 0 L 4 114 M 36 -6 L 44 110" stroke="#3B3E45" strokeWidth={6} strokeLinecap="round" />
-    <rect x={-104} y={34} width={56} height={40} rx={10} fill="#1D4FD8" stroke={C4.ink} strokeWidth={5} />
-  </g>
-);
-
 /** What the rider sees. focus 1 = eyes on the phone (road blurred), 0 = eyes on the road. */
-export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: number; focus: number; msg?: number; shakeY?: number; /** 0 = phone on the bar, 1 = put away */ away?: number; /** false = no phone or mount at all */ phone?: boolean}> = ({f, dist, gap, brake, focus, msg = 1, shakeY = 0, away = 0, phone = true}) => {
+export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: number; focus: number; msg?: number; shakeY?: number; /** 0 = phone on the bar, 1 = put away */ away?: number; /** false = no phone or mount at all */ phone?: boolean; /** whose cockpit (default the R15) */ bike?: CockpitBike; /** km/h on the instruments (default 60) */ speed?: number} & Omit<CockpitProps, 'frame' | 'dist' | 'speed'>> = ({f, dist, gap, brake, focus, msg = 1, shakeY = 0, away = 0, phone = true, bike = 'r15', speed = 60, ...hud}) => {
   const p = CHASE.project(0, gap);
   const b = 7 * focus;
   return (
@@ -43,14 +35,8 @@ export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: nu
         <ExpresswayChase frame={f} distance={dist}><g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${p.s.toFixed(3)})`}><CarRear brake={brake} /></g></ExpresswayChase>
       </AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, transform: `translateY(${(shakeY * 0.4).toFixed(1)}px)`}}>
-        {/* cockpit */}
-        <path d="M 250 1920 L 300 1420 Q 540 1340 780 1420 L 830 1920 Z" fill="#17191D" stroke={C4.ink} strokeWidth={10} />
-        <path d="M -40 1390 Q 260 1300 540 1330 Q 820 1300 1120 1390" stroke={C4.ink} strokeWidth={66} fill="none" />
-        <path d="M -40 1390 Q 260 1300 540 1330 Q 820 1300 1120 1390" stroke="#43474F" strokeWidth={46} fill="none" />
-        <path d="M 60 1290 Q 210 1218 330 1250 M 1020 1290 Q 870 1218 750 1250" stroke={C4.ink} strokeWidth={30} strokeLinecap="round" fill="none" />
-        <path d="M 60 1290 Q 210 1218 330 1250 M 1020 1290 Q 870 1218 750 1250" stroke="#B9BEC5" strokeWidth={16} strokeLinecap="round" fill="none" />
-        <Glove x={170} /><Glove x={910} flip />
-        {phone ? <g>
+        <Cockpit bike={bike} frame={f} dist={dist} speed={speed} {...hud} />
+        {phone ? <g transform={bike === 'ronin' ? 'translate(484 0)' : undefined}>
         {/* phone on its mount */}
         <rect x={273} y={1220} width={50} height={110} fill="#2A2C31" stroke={C4.ink} strokeWidth={8} />
         <g transform={`translate(${(298 - 60 * away).toFixed(1)} ${(1010 + 1150 * away).toFixed(1)}) rotate(${(-14 * away).toFixed(1)}) scale(${(1 + 0.03 * focus).toFixed(3)})`}>

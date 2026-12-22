@@ -2,7 +2,7 @@ import React from 'react';
 import {BIKE} from '../geometry';
 import {AMBER, AMBER_OFF, f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
 import {Wheel} from '../Wheel';
-import {ArtProps, Cable, ChainRun, Footpeg, forkFrame, arcBand, Mirror, PlateEdge, pol, Rod, TailGlow, tailFill} from './common';
+import {ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, arcBand, Mirror, PlateEdge, pol, Rod, TailGlow, Seam, tailFill} from './common';
 
 /**
  * The Captain's TVS-Ronin-225-style roadster, right side, facing right. No badges, no lettering.
@@ -81,8 +81,9 @@ const SlimInd: React.FC<{x: number; y: number; on: boolean; far?: boolean; len?:
   </g>
 );
 
-export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery}) => {
+export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery, detail = 'full'}) => {
   const stock = livery === 'stock';
+  const fine = detail === 'full' && !stock;
   const B = `translate(0 ${bob})`;
   const pivot: P = [48, -43 + bob];
   const axle: P = [0, -RR];
@@ -127,11 +128,23 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         rimW={[-0.4, 0.7]}
         rim="#4C5057"
       />
+      {fine ? (
+        <g>
+          {/* chain-adjuster marks, rear brake hose clipped to the arm, hugger bolts */}
+          <path d="M6 -33.4 L6 -30.4 M8 -33.6 L8 -31 M10 -33.8 L10 -30.8" stroke="#8C9095" strokeWidth={0.4} strokeLinecap="round" />
+          <BrakeHose d={`M3 ${-RR - 11} Q12 ${-RR - 14} 22 -39.4 L44 ${-45.4 + bob}`} />
+          <Bolts at={[[16, -54], [23.6, -49.6]]} r={0.55} />
+          <Line d={`M${f(pol(axle, RR + 1.2, -82))} A${RR + 1.2} ${RR + 1.2} 0 0 1 ${f(pol(axle, RR + 1.2, -42))}`} c="#5A5E66" w={0.45} />
+        </g>
+      ) : null}
       {/* side stand (folded) */}
       <path d={tube([62, -24 + bob], [40, -19.5], 2)} fill={SATIN} stroke={INK} strokeWidth={LD} />
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
+        {/* dark inner guard + exposed rear shock: no sky between the hugger, the seat and the side cover */}
+        <path d="M14 -69 L54 -70 L54 -46 L40 -45 L33 -49.6 L25 -59 Z" fill="#111214" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
+        {fine ? <CoilShock a={[29.6, -65]} b={[41, -46.6]} w={5} spring="#9AA0A8" body="#1B1C1F" coils={7} /> : null}
         {/* subframe rails + pillion peg hanger */}
         <Rod pts={[[52, -62], [22, -70], [6, -72]]} w={2.6} fill={SATIN} />
         <Rod pts={[[33, -62], [29.5, -50], [27, -40.5]]} w={2} fill={SATIN} hi="#565A61" />
@@ -174,6 +187,15 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
           <Panel d="M-11.5 -21 L11.5 -21 L11.8 -26.5 Q11 -29 7 -29 L-7 -29 Q-11 -29 -11.8 -26.5 Z" fill="#2A2C31" shade="#141517" sh={[1.2, -1.4]} rimW={[0, 0.6]} />
           <path d="M-10.8 -23.6 L10.8 -23.6 M-10.8 -26 L10.8 -26" stroke={FIN} strokeWidth={0.45} />
         </g>
+        {fine ? (
+          <g>
+            {/* head bolts, spark plug + lead, oil-cooler line */}
+            <Bolts at={[[80.6, -73.6], [97.4, -71.4], [81.6, -53], [95.6, -51.4]]} r={0.6} />
+            <path d="M90.4 -66.6 Q87 -70 88.4 -74.6" fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" />
+            <path d="M90.4 -66.6 Q87 -70 88.4 -74.6" fill="none" stroke="#B23A2C" strokeWidth={0.8} strokeLinecap="round" />
+            <circle cx={90.6} cy={-66.4} r={1.1} fill="#D9DCE0" stroke={INK} strokeWidth={0.4} />
+          </g>
+        ) : null}
         {/* crankcase + gearbox */}
         <Panel
           d="M54 -48 C57 -52 64 -52 70 -50 L96 -49 C101 -47 103 -40 102 -33 C101 -26 96 -22.5 88 -22.5 L66 -22.5 C58 -22.5 53.5 -27 53.5 -34 Z"
@@ -196,6 +218,17 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         <circle cx={93} cy={-37.6} r={1.5} fill="#191A1C" stroke={INK} strokeWidth={0.4} />
         <Panel d="M58 -46 Q63 -48 66.4 -44 L66.8 -33 Q64.6 -27.6 60 -28 Q55.4 -31 55.6 -38 Z" fill="#212327" shade={false} stroke={LD + 0.2} rim={false} />
         <Cable d="M98 -64 Q104 -74 104 -86" />
+        {fine ? (
+          <g>
+            {/* case split line, cover bolts, oil sight glass + drain plug, breather hose */}
+            <Seam d="M68 -48.6 L69.4 -45 M83.6 -30.4 Q84.6 -26 84 -23.4 M56 -27.8 Q70 -25.4 98 -26" w={0.5} hi="#454950" />
+            <Bolts at={[[90, -43.4], [96.6, -40], [96.4, -32], [90, -30.6], [57.6, -43], [64.6, -44], [64.8, -32]]} r={0.5} c={FIN} />
+            <circle cx={83.4} cy={-27.6} r={1.5} fill="#8A5A22" stroke={INK} strokeWidth={0.5} />
+            <path d="M82.6 -28.2 L83.6 -28.5" stroke="#F1DC93" strokeWidth={0.4} strokeLinecap="round" />
+            <BrakeHose d="M57 -47 Q55 -52 58 -56" />
+            <path d="M93 -39 L93 -36.2 M91.6 -37.6 L94.4 -37.6" stroke="#5E636A" strokeWidth={0.4} />
+          </g>
+        ) : null}
 
         {/* exposed copper header, glimpsed in front of / below the guard */}
         <Rod pts={[[93.5, -66], [101.6, -62], [106.6, -52], [106, -40], [101.6, -30]]} w={4.8} fill={COPPER} hi="#E7B48F" />
@@ -253,6 +286,13 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         {[0, 1, 2].map((i) =>
           [0, 1].map((j) => <rect key={`${i}${j}`} x={67 + i * 2.3} y={-64.8 + j * 1.9} width={1.5} height={1.1} rx={0.3} fill="#4A4E55" />),
         )}
+        {fine ? (
+          <g>
+            <Bolts at={[[65.8, -60], [74, -60.4], [69.8, -52]]} r={0.5} />
+            {/* brushed grain on the silver block */}
+            <path d="M65.6 -66 L75.4 -66.5 M65.4 -61.2 L74.8 -61.7" stroke="#8A8F96" strokeWidth={0.3} />
+          </g>
+        ) : null}
         {/* silver shoulder stripe over the side cover + satin strip under the tank */}
         <path d="M30 -70.4 L64.6 -72.2 L64.4 -68.6 L44 -68 Z" fill="#8F949B" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
         <path d="M64.6 -72.2 L100 -71.6 L99 -68.8 L76.6 -69 L74.6 -69.6 L64.4 -69 Z" fill="#17181A" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
@@ -266,6 +306,7 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         <path d="M31.8 -63.2 L56.4 -64.3" stroke={GLOSS} strokeWidth={0.6} />
         <path d="M28.6 -65.4 L51 -66.3" stroke="#8F949B" strokeWidth={0.4} />
 
+        {fine ? <Bolts at={[[28.4, -61.4], [60.6, -58.4], [38.6, -50.4]]} r={0.6} /> : null}
         {/* black shroud ahead of the tank */}
         <Panel d="M98 -87 Q104.8 -87.6 106.6 -83 L105.6 -74.6 Q104.2 -71.4 98 -71.6 Z" fill="#17181A" shade={false} rim="#4A4E55" rimW={[-0.5, 0.4]} stroke={LD + 0.2} />
         {/* tank: big rounded gloss hump */}
@@ -292,6 +333,14 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
             <path key={y} d={`M50 ${y} L75 ${y}`} stroke="#555960" strokeWidth={0.5} />
           ))}
         </Panel>
+        {fine ? (
+          <g>
+            {/* tank seam along the bottom edge, shroud bolts, knee-panel fasteners */}
+            <Seam d="M50.6 -77.2 C60 -74.4 72 -73.4 97 -73.4" w={0.55} />
+            <Bolts at={[[102.6, -83], [102, -75.4], [80.4, -78.6]]} r={0.55} />
+            <path d="M52.6 -81.4 C56 -86 62 -88.6 69 -88.8" fill="none" stroke="#3A3D43" strokeWidth={0.45} strokeLinecap="round" />
+          </g>
+        ) : null}
         {/* filler cap */}
         <rect x={82} y={-99.6} width={7.4} height={1.8} rx={0.9} fill={METAL} stroke={INK} strokeWidth={0.4} />
 
@@ -310,6 +359,9 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
           <path d="M22 -81.4 L40 -81.2" fill="none" stroke="#2F3136" strokeWidth={0.8} strokeLinecap="round" />
         </Panel>
 
+        {fine ? (
+          <path d="M23.4 -81 L23.8 -76 M29.4 -81 L29.8 -75.6 M35.4 -81 L35.6 -75 M-10 -88.8 L-9.6 -82.4 M-3.6 -88.6 L-3.2 -81.4 M2.8 -88 L3.2 -80.2" stroke="#2C2E33" strokeWidth={0.6} strokeLinecap="round" fill="none" />
+        ) : null}
         {/* luggage plate + pillion backrest on two posts + the tubular rail that carries them */}
         {!stock ? (
           <g>
@@ -338,7 +390,16 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
           <path d="M53 -43.4 L56.4 -43.8 L57 -40 L54 -39.2 Z" fill="#3A3D43" />
         </Panel>
         <Footpeg at={[52, -36.5]} len={9} />
-        <Line d="M55 -33 L66 -29.5" w={1.3} c={INK} />
+        <path d={tube([54.6, -33.2], [66, -29.4], 1.7, 1.4)} fill="#5B5F66" stroke={INK} strokeWidth={LD} />
+        <path d={tube([64.4, -30], [68.6, -28.8], 2.4, 2.4)} fill="#26282C" stroke={INK} strokeWidth={LD} />
+        {fine ? (
+          <g>
+            <Bolts at={[[52.2, -36.6], [58, -40]]} r={0.55} />
+            {/* rear master cylinder + brake-light switch behind the heel plate */}
+            <path d={tube([48.6, -46], [49.4, -39.6], 2.6, 2.2)} fill="#8E939A" stroke={INK} strokeWidth={LD} />
+            <path d="M48.2 -44.6 L48.6 -41" stroke="#E4E7EB" strokeWidth={0.4} strokeLinecap="round" />
+          </g>
+        ) : null}
 
         {/* ---- front end, sprung part ---- */}
         {/* HIGH fender: long thin gloss blade on the lower yoke, between the fork legs */}
@@ -380,6 +441,14 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         <path d={tube(fp(29.5), fp(32), 6.4, 6.4, false)} fill="#0E0E10" stroke={INK} strokeWidth={LD} />
         <Line d={`M${fp(30.6, -2.6).join(' ')} L${fp(30.6, 2.6).join(' ')}`} c="#7A7F86" w={0.45} />
 
+        {fine ? (
+          <g>
+            {/* yoke pinch bolts, brake hose down the leg with its P-clip */}
+            <Bolts at={[fp(57, 1.8), fp(57, -2.4), fp(74.5, 1.8), fp(74.5, -2.4)]} r={0.55} />
+            <BrakeHose d={`M${f(fp(72, 5))} Q${f(fp(52, 6.6))} ${f(fp(33, 4))} L${f(fp(17, 3))} Q${f(fp(12, 1))} ${f(fp(11, -5))}`} />
+            <rect x={fp(33, 4)[0] - 1.2} y={fp(33, 4)[1] - 0.8} width={2.4} height={1.6} rx={0.4} fill="#6A6F77" stroke={INK} strokeWidth={0.4} />
+          </g>
+        ) : null}
         {/* headlamp brackets, near indicator */}
         <Line d={`M${fp(64, 2.6).join(' ')} L${hl[0] - 5} ${hl[1] - 3}`} w={1.8} />
         <Line d={`M${fp(56, 2.6).join(' ')} L${hl[0] - 4} ${hl[1] + 5}`} w={1.8} />
@@ -417,6 +486,14 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         />
         <path d={`M${hl[0] + 2.4} ${hl[1] - 6.8} Q${hl[0] + 4.6} ${hl[1] - 7.4} ${hl[0] + 5.6} ${hl[1] - 5}`} stroke={RIM} strokeWidth={0.6} fill="none" strokeLinecap="round" />
 
+        {fine ? (
+          <g fill="none" strokeLinecap="round">
+            {/* bucket seam and screws, reflector ribs, cowl edge light */}
+            <path d={`M${hl[0] - 4.6} ${hl[1] - 9} Q${hl[0] - 1.8} ${hl[1]} ${hl[0] - 4.6} ${hl[1] + 9}`} stroke="#050506" strokeWidth={0.5} />
+            <path d={`M${hl[0] + 1.6} ${hl[1] + 3} L${hl[0] + 5.6} ${hl[1] + 3} M${hl[0] + 1.8} ${hl[1] + 5} L${hl[0] + 5} ${hl[1] + 5}`} stroke={lights.head ? '#D9C48A' : '#6D7986'} strokeWidth={0.4} />
+            <Bolts at={[[hl[0] - 8.4, hl[1]], [hl[0] - 1.6, hl[1] + 7.4]]} r={0.6} />
+          </g>
+        ) : null}
         {/* flat wide bar on risers, bar pad, phone mount, switchgear, grip, lever */}
         <path d={tube(fp(76, -1), fp(80, -1.4), 3.4, 3)} fill={SATIN} stroke={INK} strokeWidth={LD} />
         <Rod pts={[[fp(79, -2)[0], fp(79, -2)[1]], [102, -106.4], [grip[0] + 4, grip[1]]]} w={2.4} fill={SATIN} />
@@ -437,6 +514,15 @@ export const RoninArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel
         <path d={tube([grip[0] + 4, grip[1]], [grip[0] - 4, grip[1] + 0.3], 3.8, 3.8)} fill="#141416" stroke={INK} strokeWidth={LD} />
         <rect x={grip[0] + 3.4} y={grip[1] - 2.8} width={3.6} height={4.6} rx={1} fill={SATIN} stroke={INK} strokeWidth={LD} />
         <Line d={`M${grip[0] + 5} ${grip[1] + 0.6} Q${grip[0] + 9} ${grip[1] + 2.6} ${grip[0] + 12} ${grip[1] + 3.2}`} w={1.3} c="#4C4F55" />
+        {fine ? (
+          <g>
+            {/* grip ribs, bar-end weight, front brake reservoir, switch buttons */}
+            <path d={`M${grip[0] - 2.6} ${grip[1] - 1.3} v3 M${grip[0] - 1} ${grip[1] - 1.4} v3 M${grip[0] + 0.6} ${grip[1] - 1.5} v3 M${grip[0] + 2.2} ${grip[1] - 1.6} v3`} stroke="#3C3E43" strokeWidth={0.45} strokeLinecap="round" />
+            <path d={`M${grip[0] + 6.8} ${grip[1] - 2.4} l5 0.5 l-0.3 -3.4 l-4.5 -0.4 Z`} fill="#26282C" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
+            <path d={`M${grip[0] + 7.6} ${grip[1] - 4.8} l3.4 0.3`} stroke="#8C9095" strokeWidth={0.5} strokeLinecap="round" />
+            <circle cx={grip[0] + 5.2} cy={grip[1] - 0.8} r={0.6} fill="#C6392E" />
+          </g>
+        ) : null}
         <Cable d={`M${grip[0] + 6} ${grip[1] + 2} Q${grip[0] + 12} ${grip[1] + 12} ${fp(60, -4)[0]} ${fp(60, -4)[1]}`} />
         {/* near (right) mirror: tall, on a long stalk */}
         {stock ? <Mirror base={[grip[0] + 4.6, grip[1] - 1.4]} head={[grip[0] + 1.6, grip[1] - 18]} /> : <Mirror base={[grip[0] + 5, grip[1] - 1.4]} head={[grip[0] + 10.4, grip[1] - 30]} size={1.12} />}

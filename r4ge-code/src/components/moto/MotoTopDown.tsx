@@ -60,6 +60,79 @@ type TD = {
 
 const half = (v: BikeVariant) => (BIKE[v].rearX + BIKE[v].frontX) / 2;
 
+/** thin line helper for the overhead details */
+const Hair: React.FC<{d: string; c?: string; w?: number; dash?: string}> = ({d, c = '#4A4E55', w = 0.7, dash}) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeDasharray={dash} />;
+const Dots: React.FC<{at: [number, number][]; c?: string; r?: number}> = ({at, c = '#A6AAB0', r = 0.7}) => (
+  <g>
+    <path d={at.map(([x, y]) => `M${x} ${y} l0.01 0`).join(' ')} fill="none" stroke={INK} strokeWidth={r * 2 + 0.7} />
+    <path d={at.map(([x, y]) => `M${x} ${y} l0.01 0`).join(' ')} fill="none" stroke={c} strokeWidth={r * 2 - 0.2} />
+  </g>
+);
+
+/** Captain's bike from above: knee panels, stitching, yoke, round instrument, phone, levers, rack slots, can cap, plate. */
+const roninTopDetail = (Y: (x: number) => number) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 14.4} ${Y(84)} C${s * 14.6} ${Y(76)} ${s * 11.6} ${Y(66)} ${s * 9.8} ${Y(56)} C${s * 9.4} ${Y(66)} ${s * 9.8} ${Y(78)} ${s * 14.4} ${Y(84)} Z`} fill="#4D5158" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 11} ${Y(64)} L${s * 12.4} ${Y(66)} M${s * 11} ${Y(68)} L${s * 13} ${Y(70)} M${s * 11.4} ${Y(72)} L${s * 13.6} ${Y(74)}`} c="#1A1B1E" />
+        <Hair d={`M${s * 9.4} ${Y(46)} L${s * 9.6} ${Y(-6)}`} c="#C6392E" w={0.6} dash="1.4 1" />
+        {/* fork caps on the yoke, lever, switch pod */}
+        <circle cx={s * 8.6} cy={Y(105.6)} r={2.4} fill="#34373C" stroke={INK} strokeWidth={LD} />
+        <circle cx={s * 8.6} cy={Y(105.6)} r={0.9} fill="#A6AAB0" />
+        <path d={`M${s * 24} ${Y(97)} L${s * 36} ${Y(97.4)}`} stroke={INK} strokeWidth={2} fill="none" />
+        <path d={`M${s * 24} ${Y(97)} L${s * 36} ${Y(97.4)}`} stroke="#8C9095" strokeWidth={0.9} fill="none" />
+        <rect x={s * 25.4 - 2} y={Y(95)} width={4} height={4.4} rx={1} fill="#1E1F22" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 5} ${Y(-26)} L${s * 11.4} ${Y(-26)} M${s * 5} ${Y(-30)} L${s * 11.4} ${Y(-30)} M${s * 5} ${Y(-34)} L${s * 11.4} ${Y(-34)}`} c="#070708" w={1.5} />
+      </g>
+    ))}
+    <Hair d={`M-10.4 ${Y(12)} Q0 ${Y(8)} 10.4 ${Y(12)}`} c="#C6392E" w={0.6} dash="1.4 1" />
+    <Hair d={`M-9 ${Y(38)} L9 ${Y(38)} M-9.6 ${Y(28)} L9.6 ${Y(28)} M-9.6 ${Y(19)} L9.6 ${Y(19)}`} c="#2C2E33" w={0.8} />
+    <Hair d={`M7 ${Y(98)} C10.6 ${Y(94)} 11.4 ${Y(88)} 10.4 ${Y(80)}`} c="#7B818A" w={1.2} />
+    {/* round instrument left of centre, phone on the right */}
+    <circle cx={-11.5} cy={Y(89)} r={4.4} fill="#141517" stroke={INK} strokeWidth={LD + 0.2} />
+    <circle cx={-11.5} cy={Y(89)} r={3} fill="none" stroke="#FFF4DC" strokeWidth={0.7} strokeDasharray="12 7" />
+    <rect x={10} y={Y(90.4)} width={7.2} height={3} rx={0.8} fill="#2B3A45" stroke={INK} strokeWidth={LD} />
+    <Dots at={[[-1.2, Y(88.8)], [1.2, Y(91.2)], [-5, Y(140)], [5, Y(140)], [-9, Y(-18)], [9, Y(-18)]]} />
+    <Hair d={`M0 ${Y(112)} L0 ${Y(149)}`} c="#5A5E66" w={0.9} />
+    {/* can: clamp, carbon lines, end cap; rear blade + blank plate behind the rack */}
+    <Hair d={`M12.4 ${Y(23)} L23.6 ${Y(23)}`} c="#8C9095" w={1.4} />
+    <Hair d={`M14 ${Y(18)} L22 ${Y(12)} M14 ${Y(12)} L22 ${Y(6)} M14 ${Y(6)} L22 ${Y(0)} M14 ${Y(0)} L22 ${Y(-6)}`} c="#4A4E55" w={0.5} />
+    <Hair d={`M12.6 ${Y(-9)} L23.4 ${Y(-9)}`} c="#6A6F77" w={0.8} />
+    <rect x={-10} y={Y(-39.4)} width={20} height={3.4} rx={0.6} fill="#E9E7E0" stroke={INK} strokeWidth={LD} />
+  </g>
+);
+
+/** R15 from above: fairing creases, instrument, clip-ons, tank recesses, split seat, alloy can cap, blank plate. */
+const r15TopDetail = (Y: (x: number) => number) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <Hair d={`M${s * 4} ${Y(146)} C${s * 12} ${Y(138)} ${s * 18} ${Y(128)} ${s * 19} ${Y(107)}`} c="#07080A" w={0.9} />
+        <Hair d={`M${s * 8} ${Y(146)} C${s * 18} ${Y(137)} ${s * 23} ${Y(128)} ${s * 24} ${Y(118)}`} c="#1F5BFF" w={1.1} />
+        <Hair d={`M${s * 5} ${Y(104)} C${s * 11} ${Y(102)} ${s * 14.6} ${Y(94)} ${s * 13.6} ${Y(84)}`} c="#1F5BFF" w={1} />
+        <path d={`M${s * 15.6} ${Y(88)} C${s * 15} ${Y(80)} ${s * 12} ${Y(74)} ${s * 9.6} ${Y(66)} C${s * 8.6} ${Y(76)} ${s * 10} ${Y(84)} ${s * 15.6} ${Y(88)} Z`} fill="#26282C" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 7} ${Y(58)} L${s * 6.6} ${Y(34)}`} c="#5E636A" w={0.6} dash="1.4 1" />
+        <Hair d={`M${s * 8.6} ${Y(24)} Q${s * 6} ${Y(-4)} ${s * 1.6} ${Y(-24)}`} c="#1F5BFF" w={0.9} />
+        <circle cx={s * 8} cy={Y(104)} r={2.3} fill="#1F3F8F" stroke={INK} strokeWidth={LD} />
+        <path d={`M${s * 21} ${Y(103)} L${s * 31} ${Y(101)}`} stroke={INK} strokeWidth={2} fill="none" />
+        <path d={`M${s * 21} ${Y(103)} L${s * 31} ${Y(101)}`} stroke="#C9CDD2" strokeWidth={0.9} fill="none" />
+        <circle cx={s * (BIKE.r15.barHalf + 0.6)} cy={Y(BIKE.r15.pose.hand[0]) + 2} r={1.5} fill="#1F5BFF" stroke={INK} strokeWidth={0.5} />
+      </g>
+    ))}
+    {/* instrument behind the screen, screen light, filler cap, pillion pad seam */}
+    <rect x={-7.4} y={Y(111)} width={14.8} height={4} rx={1} fill="#0D1622" stroke={INK} strokeWidth={LD} />
+    <Hair d={`M-5.6 ${Y(109)} L1 ${Y(109)}`} c="#E9F4FF" w={1} />
+    <Hair d={`M-5 ${Y(117.4)} Q-2 ${Y(118.6)} 2 ${Y(118.4)}`} c="#F3EFE6" w={0.9} />
+    <circle cx={0} cy={Y(80)} r={3} fill="#34373C" stroke={INK} strokeWidth={LD} />
+    <Dots at={[[-1.6, Y(80)], [1.6, Y(80)], [0, Y(81.6)], [0, Y(78.4)]]} r={0.45} />
+    <path d={`M-6.4 ${Y(14)} Q0 ${Y(17)} 6.4 ${Y(14)} L4.8 ${Y(-7)} Q0 ${Y(-10)} -4.8 ${Y(-7)} Z`} fill="#1E1F22" stroke={INK} strokeWidth={LD} />
+    <Dots at={[[-16, Y(110)], [16, Y(110)], [-12, Y(130)], [12, Y(130)]]} />
+    <rect x={10} y={Y(0)} width={8.8} height={9} rx={2} fill="#C9CDD2" stroke={INK} strokeWidth={LD} />
+    <rect x={-9.6} y={Y(-34)} width={19.2} height={3} rx={0.6} fill="#E9E7E0" stroke={INK} strokeWidth={LD} />
+  </g>
+);
+
 /** `shape` picks the outline family; `v` supplies the dimensions. */
 const make = (v: BikeVariant, shape: BikeVariant = v): TD => {
   const m = half(v);
@@ -95,6 +168,7 @@ const make = (v: BikeVariant, shape: BikeVariant = v): TD => {
           <path d={`M-8.5 ${Y(95.5)} L8.5 ${Y(95.5)}`} stroke={INK} strokeWidth={5.4} />
           <path d={`M-8.5 ${Y(95.5)} L8.5 ${Y(95.5)}`} stroke="#F2C230" strokeWidth={3.6} />
           <path d={`M-6 ${Y(94)} L-4 ${Y(97)} M-1 ${Y(94)} L1 ${Y(97)} M4 ${Y(94)} L6 ${Y(97)}`} stroke="#141416" strokeWidth={1.2} />
+          {roninTopDetail(Y)}
         </g>
       ),
       tailY: Y(-18),
@@ -348,6 +422,8 @@ const SPEC: Record<BikeVariant, TD> = {
     stripe: '#1F5BFF',
     stripeW: 2.2,
     noseStripe: true,
+    exhaust: {x: 14.4, y0: half('r15') - 52, y1: half('r15') + 7, w: 9, fill: '#1C1D20'},
+    extra: r15TopDetail((x) => +(half('r15') - x).toFixed(2)),
   },
   xpulse210: {
     ...make('xpulse210', 'ktm390adv'),

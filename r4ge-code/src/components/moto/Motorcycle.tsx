@@ -7,7 +7,7 @@ import {RiderLook} from '../characters/looks';
 import type {RideActingProps} from '../characters/v3ride/acting';
 import type {RideEmote} from '../characters/v3ride/RiderSideV3';
 import {Wheel, WheelStyle, TreadStyle, spinDeg} from './Wheel';
-import {ArtProps, Lights} from './bikes/common';
+import {ArtProps, DetailLevel, Lights} from './bikes/common';
 import {RoninArt} from './bikes/Ronin';
 import {SportArt} from './bikes/Sport';
 import {AdventureArt} from './bikes/Adventure';
@@ -142,7 +142,19 @@ export type MotorcycleProps = {
   bob?: number;
   /** paint scheme id (see LIVERIES in geometry.ts); undefined = the variant's default look */
   livery?: string;
+  /** ronin and r15 only: 'low' drops bolts, seams and hoses for small bikes (default 'full') */
+  detail?: DetailLevel;
 };
+
+/** The dark patches right under the tyres that glue a bike to the road (ronin, r15). */
+const ContactShadow: React.FC<{variant: BikeVariant}> = ({variant}) =>
+  variant === 'ronin' || variant === 'r15' ? (
+    <g fill="#0D0D0D">
+      <ellipse cx={0} cy={0.3} rx={13} ry={1.5} opacity={0.5} />
+      <ellipse cx={BIKE[variant].wheelbase} cy={0.3} rx={12} ry={1.5} opacity={0.5} />
+      <ellipse cx={BIKE[variant].wheelbase / 2} cy={0.5} rx={44} ry={1.8} opacity={0.16} />
+    </g>
+  ) : null;
 
 /** Side-view motorcycle (cm, facing right, ground y=0, origin under rear axle). Returns <g>. */
 export const Motorcycle: React.FC<MotorcycleProps> = ({
@@ -156,8 +168,10 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
   shadow = true,
   bob,
   livery,
+  detail = 'full',
 }) => {
   const spec = BIKE[variant];
+  const fine = detail === 'full' && (variant === 'r15' || variant === 'ronin') && livery !== 'stock';
   const base = WHEELS[variant];
   const lw = livery ? WHEEL_LIVERY[`${variant}:${livery}`] : undefined;
   const w = lw ? {front: {...base.front, ...lw.front}, rear: {...base.rear, ...lw.rear}} : base;
@@ -187,6 +201,7 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
       caliperAngle={cfg.caliperAngle}
       caliperColor={cfg.caliperColor}
       discColor={cfg.discColor}
+      detail={fine}
     />
   );
   const Art = ART[variant];
@@ -195,11 +210,13 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
       {shadow ? (
         <ellipse cx={spec.wheelbase / 2} cy={0.4} rx={spec.length * 0.55} ry={3.2} fill="#0D0D0D" opacity={0.22} />
       ) : null}
+      {shadow ? <ContactShadow variant={variant} /> : null}
       <Art
         frame={frame}
         bob={b}
         lights={lights}
         livery={livery}
+        detail={detail}
         rearWheel={mkWheel(w.rear, 0, spec.rearR)}
         frontWheel={mkWheel(w.front, spec.wheelbase, spec.frontR)}
       />
@@ -228,6 +245,8 @@ export type MotoRiderProps = {
   act?: RideActingProps;
   /** ART-V3: an emotion mark beside the rider's helmet (follows the head): {kind, at, dur?, side?} */
   emote?: RideEmote;
+  /** see MotorcycleProps.detail */
+  detail?: DetailLevel;
 };
 
 /**
@@ -250,6 +269,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
   livery,
   act,
   emote,
+  detail,
 }) => {
   const spec = BIKE[variant];
   const bob = suspensionBob(variant, frame, speed);
@@ -258,6 +278,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
   return (
     <g>
       {shadow ? <ellipse cx={spec.wheelbase / 2} cy={0.4} rx={spec.length * 0.55} ry={3.2} fill="#0D0D0D" opacity={0.22} /> : null}
+      {shadow ? <ContactShadow variant={variant} /> : null}
       <g transform={`rotate(${lean} ${spec.wheelbase / 2} 0)`}>
         {look ? (
           <g transform={riderT}>
@@ -275,6 +296,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
           shadow={false}
           bob={bob}
           livery={livery}
+          detail={detail}
         />
         {look ? (
           <g transform={riderT}>

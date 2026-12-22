@@ -64,7 +64,7 @@ export const Grab: React.FC = () => {
   const s = shake(f, GRAB.SNAP + 2, 14, 8, 6);
   return (
     <AbsoluteFill>
-      <RiderPOV f={f} dist={SCENES.hook.dur * 50 + f * 44} gap={gapAt(g)} brake={1} focus={0} phone={false} shakeY={s.y} />
+      <RiderPOV f={f} dist={SCENES.hook.dur * 50 + f * 44} gap={gapAt(g)} brake={1} focus={0} phone={false} brakeSqueeze={snap} shakeY={s.y} />
       <FrameSvg>
         <Inset cx={540} cy={590} r={236} k={pk(f, 1, 8)} rim={C4.red} gauge={snap} gaugeColor={C4.red}><BrakeLeverCloseup look={LOOK.CHAPRII} throttle={0} reach={ramp(f, 2, GRAB.SNAP)} squeeze={snap} hot={f > GRAB.SNAP + 3} dial={false} /></Inset>
         <VerdictMark x={738} y={420} r={62} kind="bad" k={pk(f, bt('grab', 'c02_lock').from, 8)} />
