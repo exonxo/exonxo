@@ -1,0 +1,1336 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e5_r01_what",
+   "file": "audio/vo/e5_r01_what.wav",
+   "durationSec": 2.45,
+   "durationFrames": 74,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.04,
+     "endSec": 0.41
+    },
+    {
+     "text": "WHAT",
+     "startSec": 0.56,
+     "endSec": 0.821
+    },
+    {
+     "text": "EXACTLY",
+     "startSec": 0.821,
+     "endSec": 1.295
+    },
+    {
+     "text": "IS",
+     "startSec": 1.295,
+     "endSec": 1.63
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 1.63,
+     "endSec": 1.99
+    },
+    {
+     "text": "BRAKING?",
+     "startSec": 1.99,
+     "endSec": 2.41
+    }
+   ],
+   "whisperText": "Bro, what exactly is engine breaking?",
+   "matchScore": 0.983
+  },
+  {
+   "id": "e5_c01_smooth",
+   "file": "audio/vo/e5_c01_smooth.wav",
+   "durationSec": 3.24,
+   "durationFrames": 98,
+   "words": [
+    {
+     "text": "SMOOTH?",
+     "startSec": 0.02,
+     "endSec": 0.47
+    },
+    {
+     "text": "NOT",
+     "startSec": 0.73,
+     "endSec": 0.84
+    },
+    {
+     "text": "QUITE.",
+     "startSec": 0.84,
+     "endSec": 1.14
+    },
+    {
+     "text": "LET'S",
+     "startSec": 1.57,
+     "endSec": 1.65
+    },
+    {
+     "text": "UNDERSTAND",
+     "startSec": 1.65,
+     "endSec": 1.825
+    },
+    {
+     "text": "WHAT'S",
+     "startSec": 1.825,
+     "endSec": 2.125
+    },
+    {
+     "text": "HAPPENING",
+     "startSec": 2.125,
+     "endSec": 2.428
+    },
+    {
+     "text": "INSIDE",
+     "startSec": 2.428,
+     "endSec": 2.71
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.71,
+     "endSec": 2.95
+    },
+    {
+     "text": "BIKE.",
+     "startSec": 2.95,
+     "endSec": 3.19
+    }
+   ],
+   "whisperText": "Smooth? Not quite. Let's understand what's happening inside your bike.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c02_close",
+   "file": "audio/vo/e5_c02_close.wav",
+   "durationSec": 4.72,
+   "durationFrames": 142,
+   "words": [
+    {
+     "text": "CLOSE",
+     "startSec": 0.01,
+     "endSec": 0.198
+    },
+    {
+     "text": "THE",
+     "startSec": 0.198,
+     "endSec": 0.378
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 0.378,
+     "endSec": 0.727
+    },
+    {
+     "text": "WHILE",
+     "startSec": 0.727,
+     "endSec": 1.027
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 1.027,
+     "endSec": 1.327
+    },
+    {
+     "text": "IN",
+     "startSec": 1.327,
+     "endSec": 1.471
+    },
+    {
+     "text": "GEAR,",
+     "startSec": 1.471,
+     "endSec": 1.78
+    },
+    {
+     "text": "AND",
+     "startSec": 1.98,
+     "endSec": 2.06
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.06,
+     "endSec": 2.283
+    },
+    {
+     "text": "REAR",
+     "startSec": 2.283,
+     "endSec": 2.523
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 2.523,
+     "endSec": 2.823
+    },
+    {
+     "text": "DRIVES",
+     "startSec": 2.823,
+     "endSec": 3.183
+    },
+    {
+     "text": "THE",
+     "startSec": 3.183,
+     "endSec": 3.363
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 3.363,
+     "endSec": 3.646
+    },
+    {
+     "text": "THROUGH",
+     "startSec": 3.646,
+     "endSec": 4.066
+    },
+    {
+     "text": "THE",
+     "startSec": 4.066,
+     "endSec": 4.246,
+     "interpolated": true
+    },
+    {
+     "text": "TRANSMISSION.",
+     "startSec": 4.246,
+     "endSec": 4.67
+    }
+   ],
+   "whisperText": "Close the throttle while you are in there, and your rear wheel drives the engine through a transmission.",
+   "matchScore": 0.941
+  },
+  {
+   "id": "e5_c03_resist",
+   "file": "audio/vo/e5_c03_resist.wav",
+   "durationSec": 4.17,
+   "durationFrames": 126,
+   "words": [
+    {
+     "text": "RESISTANCE",
+     "startSec": 0.02,
+     "endSec": 0.423
+    },
+    {
+     "text": "INSIDE",
+     "startSec": 0.423,
+     "endSec": 0.902
+    },
+    {
+     "text": "THE",
+     "startSec": 0.902,
+     "endSec": 1.082
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 1.082,
+     "endSec": 1.442
+    },
+    {
+     "text": "SLOWS",
+     "startSec": 1.442,
+     "endSec": 1.951
+    },
+    {
+     "text": "THE",
+     "startSec": 1.951,
+     "endSec": 2.18
+    },
+    {
+     "text": "MOTORCYCLE.",
+     "startSec": 2.18,
+     "endSec": 2.63
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 2.89,
+     "endSec": 3.27
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 3.36,
+     "endSec": 3.686
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 3.686,
+     "endSec": 4.12
+    }
+   ],
+   "whisperText": "Resistance inside the engine slows the motorcycle, that's engine braking.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c04_when",
+   "file": "audio/vo/e5_c04_when.wav",
+   "durationSec": 4.77,
+   "durationFrames": 144,
+   "words": [
+    {
+     "text": "USE",
+     "startSec": 0.02,
+     "endSec": 0.185
+    },
+    {
+     "text": "IT",
+     "startSec": 0.185,
+     "endSec": 0.305
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.305,
+     "endSec": 0.428
+    },
+    {
+     "text": "APPROACHING",
+     "startSec": 0.428,
+     "endSec": 0.809
+    },
+    {
+     "text": "TRAFFIC",
+     "startSec": 0.809,
+     "endSec": 1.229
+    },
+    {
+     "text": "SIGNALS,",
+     "startSec": 1.229,
+     "endSec": 1.7
+    },
+    {
+     "text": "CONTROLLING",
+     "startSec": 1.98,
+     "endSec": 2.209
+    },
+    {
+     "text": "DOWNHILL",
+     "startSec": 2.209,
+     "endSec": 2.659
+    },
+    {
+     "text": "SPEED",
+     "startSec": 2.659,
+     "endSec": 2.959
+    },
+    {
+     "text": "OR",
+     "startSec": 2.959,
+     "endSec": 3.35
+    },
+    {
+     "text": "PREPARING",
+     "startSec": 3.55,
+     "endSec": 4.017
+    },
+    {
+     "text": "FOR",
+     "startSec": 4.017,
+     "endSec": 4.31
+    },
+    {
+     "text": "CORNERS.",
+     "startSec": 4.31,
+     "endSec": 4.73
+    }
+   ],
+   "whisperText": "Use it when approaching traffic signals, controlling downhill speed or preparing for corners.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c05_light",
+   "file": "audio/vo/e5_c05_light.wav",
+   "durationSec": 6.52,
+   "durationFrames": 196,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.02,
+     "endSec": 0.21
+    },
+    {
+     "text": "REMEMBER,",
+     "startSec": 0.21,
+     "endSec": 0.66
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 1.05,
+     "endSec": 1.258
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 1.258,
+     "endSec": 1.754
+    },
+    {
+     "text": "USUALLY",
+     "startSec": 1.754,
+     "endSec": 2.174
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 2.174,
+     "endSec": 3.028
+    },
+    {
+     "text": "ACTIVATE",
+     "startSec": 3.028,
+     "endSec": 3.5
+    },
+    {
+     "text": "YOUR",
+     "startSec": 3.5,
+     "endSec": 3.74
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 3.74,
+     "endSec": 4.04
+    },
+    {
+     "text": "LIGHT,",
+     "startSec": 4.04,
+     "endSec": 4.34
+    },
+    {
+     "text": "AND",
+     "startSec": 4.58,
+     "endSec": 4.943
+    },
+    {
+     "text": "IT'S",
+     "startSec": 4.943,
+     "endSec": 5.123
+    },
+    {
+     "text": "NOT",
+     "startSec": 5.123,
+     "endSec": 5.303
+    },
+    {
+     "text": "A",
+     "startSec": 5.303,
+     "endSec": 5.383
+    },
+    {
+     "text": "REPLACEMENT",
+     "startSec": 5.383,
+     "endSec": 5.759
+    },
+    {
+     "text": "FOR",
+     "startSec": 5.759,
+     "endSec": 5.939
+    },
+    {
+     "text": "YOUR",
+     "startSec": 5.939,
+     "endSec": 6.179
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 6.179,
+     "endSec": 6.47
+    }
+   ],
+   "whisperText": "But remember, engine braking usually does not activate your brake light and it's not a replacement for your brakes.",
+   "matchScore": 0.995
+  },
+  {
+   "id": "e5_c06_rpm",
+   "file": "audio/vo/e5_c06_rpm.wav",
+   "durationSec": 3.93,
+   "durationFrames": 118,
+   "words": [
+    {
+     "text": "AT",
+     "startSec": 0.03,
+     "endSec": 0.11
+    },
+    {
+     "text": "THE",
+     "startSec": 0.11,
+     "endSec": 0.263
+    },
+    {
+     "text": "SAME",
+     "startSec": 0.263,
+     "endSec": 0.498
+    },
+    {
+     "text": "ROAD",
+     "startSec": 0.498,
+     "endSec": 0.738
+    },
+    {
+     "text": "SPEED,",
+     "startSec": 0.738,
+     "endSec": 1.14
+    },
+    {
+     "text": "A",
+     "startSec": 1.46,
+     "endSec": 1.529
+    },
+    {
+     "text": "LOWER",
+     "startSec": 1.54,
+     "endSec": 1.827
+    },
+    {
+     "text": "GEAR",
+     "startSec": 1.827,
+     "endSec": 2.171
+    },
+    {
+     "text": "REQUIRES",
+     "startSec": 2.171,
+     "endSec": 2.698
+    },
+    {
+     "text": "HIGHER",
+     "startSec": 2.698,
+     "endSec": 3.133
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 3.133,
+     "endSec": 3.5
+    },
+    {
+     "text": "RPM.",
+     "startSec": 3.5,
+     "endSec": 3.89
+    }
+   ],
+   "whisperText": "At the same road speed, a lower gear requires higher engine RPM.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c07_mismatch",
+   "file": "audio/vo/e5_c07_mismatch.wav",
+   "durationSec": 6.51,
+   "durationFrames": 196,
+   "words": [
+    {
+     "text": "RELEASE",
+     "startSec": 0.04,
+     "endSec": 0.33
+    },
+    {
+     "text": "THE",
+     "startSec": 0.33,
+     "endSec": 0.51
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 0.51,
+     "endSec": 0.87
+    },
+    {
+     "text": "WITH",
+     "startSec": 1.14,
+     "endSec": 1.43
+    },
+    {
+     "text": "MISMATCHED",
+     "startSec": 1.59,
+     "endSec": 2.141
+    },
+    {
+     "text": "RPM,",
+     "startSec": 2.141,
+     "endSec": 2.477
+    },
+    {
+     "text": "AND",
+     "startSec": 2.477,
+     "endSec": 2.88
+    },
+    {
+     "text": "THE",
+     "startSec": 3.15,
+     "endSec": 3.319
+    },
+    {
+     "text": "REAR",
+     "startSec": 3.319,
+     "endSec": 3.586
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 3.586,
+     "endSec": 4.07
+    },
+    {
+     "text": "SUDDENLY",
+     "startSec": 4.21,
+     "endSec": 4.453
+    },
+    {
+     "text": "FORCES",
+     "startSec": 4.453,
+     "endSec": 4.813
+    },
+    {
+     "text": "THE",
+     "startSec": 4.813,
+     "endSec": 4.993
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 4.993,
+     "endSec": 5.301
+    },
+    {
+     "text": "TO",
+     "startSec": 5.301,
+     "endSec": 5.63
+    },
+    {
+     "text": "SPEED",
+     "startSec": 5.85,
+     "endSec": 6.186
+    },
+    {
+     "text": "UP.",
+     "startSec": 6.186,
+     "endSec": 6.47
+    }
+   ],
+   "whisperText": "Release the clutch with mismatched RPM and the rear wheel suddenly forces the engine to speed up.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c08_jerk",
+   "file": "audio/vo/e5_c08_jerk.wav",
+   "durationSec": 1.48,
+   "durationFrames": 45,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.01,
+     "endSec": 0.469
+    },
+    {
+     "text": "THE",
+     "startSec": 0.469,
+     "endSec": 0.678
+    },
+    {
+     "text": "JERK",
+     "startSec": 0.678,
+     "endSec": 0.95
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.95,
+     "endSec": 1.19
+    },
+    {
+     "text": "FEEL.",
+     "startSec": 1.19,
+     "endSec": 1.43
+    }
+   ],
+   "whisperText": "That's the jug you feel.",
+   "matchScore": 0.865
+  },
+  {
+   "id": "e5_c09_fix",
+   "file": "audio/vo/e5_c09_fix.wav",
+   "durationSec": 1.13,
+   "durationFrames": 34,
+   "words": [
+    {
+     "text": "HERE'S",
+     "startSec": 0.05,
+     "endSec": 0.4
+    },
+    {
+     "text": "HOW",
+     "startSec": 0.4,
+     "endSec": 0.58
+    },
+    {
+     "text": "TO",
+     "startSec": 0.58,
+     "endSec": 0.706
+    },
+    {
+     "text": "FIX",
+     "startSec": 0.706,
+     "endSec": 0.886
+    },
+    {
+     "text": "IT.",
+     "startSec": 0.886,
+     "endSec": 1.09
+    }
+   ],
+   "whisperText": "Here's how to fix it.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c10_steps",
+   "file": "audio/vo/e5_c10_steps.wav",
+   "durationSec": 8.64,
+   "durationFrames": 260,
+   "words": [
+    {
+     "text": "SLOW",
+     "startSec": 0.01,
+     "endSec": 0.375
+    },
+    {
+     "text": "TO",
+     "startSec": 0.375,
+     "endSec": 0.618
+    },
+    {
+     "text": "A",
+     "startSec": 0.618,
+     "endSec": 0.698
+    },
+    {
+     "text": "SUITABLE",
+     "startSec": 0.698,
+     "endSec": 0.982
+    },
+    {
+     "text": "SPEED.",
+     "startSec": 0.982,
+     "endSec": 1.57
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 1.86,
+     "endSec": 1.937
+    },
+    {
+     "text": "IN.",
+     "startSec": 1.937,
+     "endSec": 2.35
+    },
+    {
+     "text": "SELECT",
+     "startSec": 2.74,
+     "endSec": 3.056
+    },
+    {
+     "text": "THE",
+     "startSec": 3.056,
+     "endSec": 3.373
+    },
+    {
+     "text": "LOWER",
+     "startSec": 3.373,
+     "endSec": 3.689
+    },
+    {
+     "text": "GEAR.",
+     "startSec": 3.689,
+     "endSec": 4.09
+    },
+    {
+     "text": "GIVE",
+     "startSec": 4.59,
+     "endSec": 4.99
+    },
+    {
+     "text": "A",
+     "startSec": 4.99,
+     "endSec": 5.315
+    },
+    {
+     "text": "SMALL",
+     "startSec": 5.315,
+     "endSec": 5.79
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 5.79,
+     "endSec": 6.24
+    },
+    {
+     "text": "BLIP,",
+     "startSec": 6.33,
+     "endSec": 6.38
+    },
+    {
+     "text": "THEN",
+     "startSec": 6.78,
+     "endSec": 6.877
+    },
+    {
+     "text": "SMOOTHLY",
+     "startSec": 6.877,
+     "endSec": 7.576
+    },
+    {
+     "text": "RELEASE",
+     "startSec": 7.576,
+     "endSec": 8.035
+    },
+    {
+     "text": "THE",
+     "startSec": 8.035,
+     "endSec": 8.23
+    },
+    {
+     "text": "CLUTCH.",
+     "startSec": 8.23,
+     "endSec": 8.59
+    }
+   ],
+   "whisperText": "Slow to a suitable speed, clutch in, select the lower gear, give a small throttle blip, then smoothly release the clutch.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c11_noise",
+   "file": "audio/vo/e5_c11_noise.wav",
+   "durationSec": 2.58,
+   "durationFrames": 78,
+   "words": [
+    {
+     "text": "YOU'RE",
+     "startSec": 0.03,
+     "endSec": 0.33
+    },
+    {
+     "text": "MATCHING",
+     "startSec": 0.33,
+     "endSec": 0.78
+    },
+    {
+     "text": "RPM,",
+     "startSec": 0.78,
+     "endSec": 1.48
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.65,
+     "endSec": 1.88
+    },
+    {
+     "text": "MAKING",
+     "startSec": 1.88,
+     "endSec": 2.24
+    },
+    {
+     "text": "NOISE.",
+     "startSec": 2.24,
+     "endSec": 2.54
+    }
+   ],
+   "whisperText": "You are matching RPM, not making noise.",
+   "matchScore": 0.984
+  },
+  {
+   "id": "e5_c12_mistakes",
+   "file": "audio/vo/e5_c12_mistakes.wav",
+   "durationSec": 5.91,
+   "durationFrames": 178,
+   "words": [
+    {
+     "text": "TOO",
+     "startSec": 0.04,
+     "endSec": 0.12
+    },
+    {
+     "text": "MUCH",
+     "startSec": 0.12,
+     "endSec": 0.28
+    },
+    {
+     "text": "THROTTLE,",
+     "startSec": 0.28,
+     "endSec": 0.73
+    },
+    {
+     "text": "RELEASING",
+     "startSec": 0.95,
+     "endSec": 1.099
+    },
+    {
+     "text": "THE",
+     "startSec": 1.099,
+     "endSec": 1.279
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 1.279,
+     "endSec": 1.465
+    },
+    {
+     "text": "ABRUPTLY",
+     "startSec": 1.465,
+     "endSec": 1.898
+    },
+    {
+     "text": "OR",
+     "startSec": 1.898,
+     "endSec": 2.38
+    },
+    {
+     "text": "SELECTING",
+     "startSec": 2.69,
+     "endSec": 3.126
+    },
+    {
+     "text": "A",
+     "startSec": 3.126,
+     "endSec": 3.432
+    },
+    {
+     "text": "GEAR",
+     "startSec": 3.432,
+     "endSec": 3.694
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 3.694,
+     "endSec": 4.13
+    },
+    {
+     "text": "TOO",
+     "startSec": 4.23,
+     "endSec": 4.415
+    },
+    {
+     "text": "LOW",
+     "startSec": 4.415,
+     "endSec": 4.7
+    },
+    {
+     "text": "CAN",
+     "startSec": 4.95,
+     "endSec": 5.14
+    },
+    {
+     "text": "UPSET",
+     "startSec": 5.14,
+     "endSec": 5.44
+    },
+    {
+     "text": "THE",
+     "startSec": 5.44,
+     "endSec": 5.62
+    },
+    {
+     "text": "BIKE.",
+     "startSec": 5.62,
+     "endSec": 5.86
+    }
+   ],
+   "whisperText": "Too much throttle, releasing the clutch abruptly or selecting a gear that's too low can upset the bike.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c13_range",
+   "file": "audio/vo/e5_c13_range.wav",
+   "durationSec": 3.11,
+   "durationFrames": 94,
+   "words": [
+    {
+     "text": "NEVER",
+     "startSec": 0.02,
+     "endSec": 0.383
+    },
+    {
+     "text": "FORCE",
+     "startSec": 0.383,
+     "endSec": 0.688
+    },
+    {
+     "text": "THE",
+     "startSec": 0.688,
+     "endSec": 0.868
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 0.868,
+     "endSec": 1.214
+    },
+    {
+     "text": "BEYOND",
+     "startSec": 1.214,
+     "endSec": 1.684
+    },
+    {
+     "text": "ITS",
+     "startSec": 1.684,
+     "endSec": 1.918
+    },
+    {
+     "text": "SAFE",
+     "startSec": 1.918,
+     "endSec": 2.26
+    },
+    {
+     "text": "RPM",
+     "startSec": 2.26,
+     "endSec": 2.686
+    },
+    {
+     "text": "RANGE.",
+     "startSec": 2.686,
+     "endSec": 3.07
+    }
+   ],
+   "whisperText": "Never force the engine beyond its safe RPM range.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_c14_practice",
+   "file": "audio/vo/e5_c14_practice.wav",
+   "durationSec": 8.87,
+   "durationFrames": 267,
+   "words": [
+    {
+     "text": "PRACTICE",
+     "startSec": 0.05,
+     "endSec": 0.48
+    },
+    {
+     "text": "SINGLE",
+     "startSec": 0.65,
+     "endSec": 1.229
+    },
+    {
+     "text": "DOWNSHIFTS",
+     "startSec": 1.229,
+     "endSec": 1.708
+    },
+    {
+     "text": "AT",
+     "startSec": 1.708,
+     "endSec": 1.88
+    },
+    {
+     "text": "LOW",
+     "startSec": 1.88,
+     "endSec": 2.06
+    },
+    {
+     "text": "SPEEDS",
+     "startSec": 2.06,
+     "endSec": 2.42
+    },
+    {
+     "text": "IN",
+     "startSec": 2.42,
+     "endSec": 2.8
+    },
+    {
+     "text": "A",
+     "startSec": 2.89,
+     "endSec": 3.08
+    },
+    {
+     "text": "CLOSED",
+     "startSec": 3.21,
+     "endSec": 3.66
+    },
+    {
+     "text": "TRAINING",
+     "startSec": 3.77,
+     "endSec": 4.186
+    },
+    {
+     "text": "AREA,",
+     "startSec": 4.186,
+     "endSec": 4.57
+    },
+    {
+     "text": "UNDER",
+     "startSec": 4.83,
+     "endSec": 5.254
+    },
+    {
+     "text": "EXPERIENCED",
+     "startSec": 5.254,
+     "endSec": 5.81
+    },
+    {
+     "text": "SUPERVISION.",
+     "startSec": 5.81,
+     "endSec": 6.26
+    },
+    {
+     "text": "FOCUS",
+     "startSec": 6.48,
+     "endSec": 6.627
+    },
+    {
+     "text": "ON",
+     "startSec": 6.627,
+     "endSec": 7.004
+    },
+    {
+     "text": "SMOOTHNESS,",
+     "startSec": 7.004,
+     "endSec": 7.8
+    },
+    {
+     "text": "NOT",
+     "startSec": 7.99,
+     "endSec": 8.17
+    },
+    {
+     "text": "SPEED.",
+     "startSec": 8.17,
+     "endSec": 8.82
+    }
+   ],
+   "whisperText": "Practice single downshifts at low speeds in a closed training area under experienced supervision. Focus on smoothness, not speed.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_r02_arre",
+   "file": "audio/vo/e5_r02_arre.wav",
+   "durationSec": 1.61,
+   "durationFrames": 49,
+   "words": [
+    {
+     "text": "ARRE!",
+     "startSec": 0.04,
+     "endSec": 0.36
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 0.51,
+     "endSec": 0.75
+    },
+    {
+     "text": "ACTUALLY",
+     "startSec": 0.75,
+     "endSec": 1.2
+    },
+    {
+     "text": "SMOOTH.",
+     "startSec": 1.2,
+     "endSec": 1.56
+    }
+   ],
+   "whisperText": "Hooray, that's actually smooth.",
+   "matchScore": 0.833
+  },
+  {
+   "id": "e5_c15_congrats",
+   "file": "audio/vo/e5_c15_congrats.wav",
+   "durationSec": 2.48,
+   "durationFrames": 75,
+   "words": [
+    {
+     "text": "CONGRATULATIONS.",
+     "startSec": 0.03,
+     "endSec": 1.09
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 1.34,
+     "endSec": 1.776
+    },
+    {
+     "text": "REV",
+     "startSec": 1.776,
+     "endSec": 1.983
+    },
+    {
+     "text": "MATCHING.",
+     "startSec": 1.983,
+     "endSec": 2.44
+    }
+   ],
+   "whisperText": "Congratulations! That's rev-matching!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e5_r03_newrider",
+   "file": "audio/vo/e5_r03_newrider.wav",
+   "durationSec": 4.73,
+   "durationFrames": 142,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.05,
+     "endSec": 0.47
+    },
+    {
+     "text": "I'M",
+     "startSec": 0.62,
+     "endSec": 0.7
+    },
+    {
+     "text": "BRINGING",
+     "startSec": 0.7,
+     "endSec": 1.106
+    },
+    {
+     "text": "A",
+     "startSec": 1.106,
+     "endSec": 1.43
+    },
+    {
+     "text": "NEW",
+     "startSec": 1.52,
+     "endSec": 1.878
+    },
+    {
+     "text": "RIDER",
+     "startSec": 1.878,
+     "endSec": 2.192
+    },
+    {
+     "text": "NEXT",
+     "startSec": 2.192,
+     "endSec": 2.617
+    },
+    {
+     "text": "SUNDAY.",
+     "startSec": 2.617,
+     "endSec": 3.11
+    },
+    {
+     "text": "SHOULD",
+     "startSec": 3.45,
+     "endSec": 3.608
+    },
+    {
+     "text": "WE",
+     "startSec": 3.608,
+     "endSec": 3.782
+    },
+    {
+     "text": "PUT",
+     "startSec": 3.782,
+     "endSec": 3.962
+    },
+    {
+     "text": "HIM",
+     "startSec": 3.962,
+     "endSec": 4.142
+    },
+    {
+     "text": "AT",
+     "startSec": 4.142,
+     "endSec": 4.262
+    },
+    {
+     "text": "THE",
+     "startSec": 4.262,
+     "endSec": 4.442
+    },
+    {
+     "text": "BACK?",
+     "startSec": 4.442,
+     "endSec": 4.69
+    }
+   ],
+   "whisperText": "Bro, I am bringing a new rider next Sunday, should we put him at the back?",
+   "matchScore": 0.991
+  },
+  {
+   "id": "e5_c16_hardest",
+   "file": "audio/vo/e5_c16_hardest.wav",
+   "durationSec": 2.38,
+   "durationFrames": 72,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.04,
+     "endSec": 0.12
+    },
+    {
+     "text": "WANT",
+     "startSec": 0.12,
+     "endSec": 0.287
+    },
+    {
+     "text": "TO",
+     "startSec": 0.287,
+     "endSec": 0.407
+    },
+    {
+     "text": "GIVE",
+     "startSec": 0.407,
+     "endSec": 0.531
+    },
+    {
+     "text": "HIM",
+     "startSec": 0.531,
+     "endSec": 0.633
+    },
+    {
+     "text": "THE",
+     "startSec": 0.633,
+     "endSec": 0.757
+    },
+    {
+     "text": "HARDEST",
+     "startSec": 0.757,
+     "endSec": 1.087
+    },
+    {
+     "text": "JOB",
+     "startSec": 1.087,
+     "endSec": 1.335
+    },
+    {
+     "text": "ON",
+     "startSec": 1.335,
+     "endSec": 1.455
+    },
+    {
+     "text": "HIS",
+     "startSec": 1.455,
+     "endSec": 1.619
+    },
+    {
+     "text": "FIRST",
+     "startSec": 1.619,
+     "endSec": 1.8
+    },
+    {
+     "text": "GROUP",
+     "startSec": 1.8,
+     "endSec": 2.1
+    },
+    {
+     "text": "RIDE?",
+     "startSec": 2.1,
+     "endSec": 2.34
+    }
+   ],
+   "whisperText": "You want to give him the hardest job on his first group, right?",
+   "matchScore": 0.948
+  },
+  {
+   "id": "e5_c17_next",
+   "file": "audio/vo/e5_c17_next.wav",
+   "durationSec": 1.31,
+   "durationFrames": 40,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.04,
+     "endSec": 0.486
+    },
+    {
+     "text": "OUR",
+     "startSec": 0.486,
+     "endSec": 0.666
+    },
+    {
+     "text": "NEXT",
+     "startSec": 0.666,
+     "endSec": 0.968
+    },
+    {
+     "text": "REEL.",
+     "startSec": 0.968,
+     "endSec": 1.27
+    }
+   ],
+   "whisperText": "That's our next reel.",
+   "matchScore": 1.0
+  }
+ ]
+}

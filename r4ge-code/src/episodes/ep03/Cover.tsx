@@ -64,18 +64,14 @@ export const Ep03Cover: React.FC = () => {
         ))}
       </FrameSvg>
 
-      {/* series tag: only in the full 9:16 view (above the grid crop) */}
-      <div style={{position: 'absolute', left: 0, width: 1080, top: 120, display: 'flex', justifyContent: 'center'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '14px 30px', background: POST.ink, ...type, color: POST.white, fontSize: 30, letterSpacing: '0.14em'}}>
+      {/* header: series tag + episode, inside the profile grid crop */}
+      <div style={{position: 'absolute', left: 64, right: 64, top: 292, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '14px 30px', background: POST.ink, ...type, color: POST.white, fontSize: 36, letterSpacing: '0.14em'}}>
           <span>THE</span>
-          <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{height: 30, display: 'block'}} />
+          <Img src={staticFile('brand/r4ge-wordmark-red.png')} style={{height: 36, display: 'block'}} />
           <span style={{marginRight: '-0.14em'}}>CODE</span>
         </div>
-      </div>
-      {/* header: logo + episode */}
-      <div style={{position: 'absolute', left: 64, right: 64, top: 300, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <Img src={staticFile('brand/r4ge-logo-black.png')} style={{height: 70, display: 'block'}} />
-        <span style={{...type, fontSize: 30, letterSpacing: '0.14em', marginRight: '-0.14em'}}>EP. 03</span>
+        <span style={{...type, fontSize: 36, letterSpacing: '0.14em', marginRight: '-0.14em'}}>EP. 03</span>
       </div>
       {/* headline */}
       <div style={{position: 'absolute', left: 0, width: 1080, top: 388, textAlign: 'center'}}>
