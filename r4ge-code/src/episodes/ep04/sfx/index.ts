@@ -150,4 +150,6 @@ export const SFX_practice: SfxCue[] = [
   sfx('engine_stop_settle', g8(PR.STOP), 0.36),
   sfx('completion_chime', g8(PR.STOP + 5), 0.36),
   sfx('comedic_perc', g8(PR.YES + 14), 0.34),
+  sfx('ui_tick', g8(PR.TEASE + 4), 0.3),
+  sfx('ui_tick', g8(PR.TEASE + 10), 0.3),
 ];

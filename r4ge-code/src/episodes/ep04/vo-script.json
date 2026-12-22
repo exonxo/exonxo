@@ -269,6 +269,28 @@
    "highlight": [
     "YES."
    ]
+  },
+  {
+   "id": "e4_r03_engine",
+   "who": "CHAPRII",
+   "scene": 8,
+   "text": "Bro, one doubt. What is engine braking?",
+   "caption": "BRO, ONE DOUBT. WHAT IS ENGINE BRAKING?",
+   "highlight": [
+    "ENGINE",
+    "BRAKING?"
+   ]
+  },
+  {
+   "id": "e4_c21_next",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "Slowing down without touching the brakes. But that's our next reel.",
+   "caption": "SLOWING DOWN WITHOUT TOUCHING THE BRAKES. BUT THAT'S OUR NEXT REEL.",
+   "highlight": [
+    "NEXT",
+    "REEL."
+   ]
   }
  ]
 }

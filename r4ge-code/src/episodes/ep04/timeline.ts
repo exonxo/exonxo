@@ -95,7 +95,12 @@ const STEPS: Record<SceneKey, Step[]> = {
     {line: 'e4_r02_control', gap: 4},
     {beat: 'pause', len: 26},
     {line: 'e4_c20_yes', gap: 0},
-    {beat: 'freeze', len: 20},
+    {beat: 'smile', len: 16},
+    // teaser for the next reel: a question and a one-line hint, no technique
+    {line: 'e4_r03_engine', gap: 0},
+    {line: 'e4_c21_next', gap: 8},
+    {beat: 'tease', len: 26},
+    {beat: 'freeze', len: 14},
     {beat: 'end', len: END_LEN},
   ],
 };

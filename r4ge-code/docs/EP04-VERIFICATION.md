@@ -28,6 +28,22 @@ Checked December 2026 against official material. Nothing here replaces professio
 | ABS cannot create grip or guarantee a stop | Ontario: you should not expect the stopping distance to be shortened |
 | Leaning leaves less grip for braking; reduce lean first if safe | MSF: in a curve, straighten first if possible, otherwise brake smoothly and gradually and add pressure as lean reduces |
 
+## Second fact-check (22 December 2026)
+
+Every spoken line was compared again with the manual text, plus the Missouri handbook (dor.mo.gov form 2332, same MSF text). No spoken line needed a change. Points worth knowing:
+
+- "Pull in the clutch while braking" follows Ontario's emergency-braking instruction. The MSF text read here does not explain it in the straight-line braking section.
+- "Don't waste time changing gears" means braking comes first. Riders are still taught to be in first gear by the time they stop, ready to move away.
+- "Twice the speed doesn't mean twice the stopping distance" is correct: braking distance is about 4x, reaction distance 2x, so the total lands between the two.
+- ABS: Ontario says not to expect a shorter stop. The episode makes no claim either way beyond "cannot guarantee".
+
+### Engine-braking teaser
+
+- Line: "Slowing down without touching the brakes. But that's our next reel."
+- Basis: MSF text, "Shifting to a lower gear causes an effect similar to using the brakes. This is known as engine braking." Harley-Davidson: closing the throttle in gear lets engine drag slow the bike.
+- The line describes the effect only. It does not tell riders to use it in an emergency, where this episode says clutch in (which disconnects the engine from the rear wheel).
+- For the next episode: engine braking acts on the driven rear wheel; an abrupt downshift can make the rear tyre slip; the brake light may not come on.
+
 ## Deliberately left out
 
 - The handbooks quote a front-brake share (70% or more / three-quarters). The brief forbids universal ratios, so none is shown.

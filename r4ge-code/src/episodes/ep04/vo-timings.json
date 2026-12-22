@@ -1637,6 +1637,116 @@
    ],
    "whisperText": "This time, actually, yes.",
    "matchScore": 1.0
+  },
+  {
+   "id": "e4_r03_engine",
+   "file": "audio/vo/e4_r03_engine.wav",
+   "durationSec": 2.52,
+   "durationFrames": 76,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.05,
+     "endSec": 0.32
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.32,
+     "endSec": 0.54
+    },
+    {
+     "text": "DOUBT.",
+     "startSec": 0.54,
+     "endSec": 0.84
+    },
+    {
+     "text": "WHAT",
+     "startSec": 1.2,
+     "endSec": 1.446
+    },
+    {
+     "text": "IS",
+     "startSec": 1.446,
+     "endSec": 1.668
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 1.668,
+     "endSec": 2.06
+    },
+    {
+     "text": "BRAKING?",
+     "startSec": 2.06,
+     "endSec": 2.48
+    }
+   ],
+   "whisperText": "Bro one doubt, what is engine breaking?",
+   "matchScore": 0.984
+  },
+  {
+   "id": "e4_c21_next",
+   "file": "audio/vo/e4_c21_next.wav",
+   "durationSec": 3.69,
+   "durationFrames": 111,
+   "words": [
+    {
+     "text": "SLOWING",
+     "startSec": 0.02,
+     "endSec": 0.56
+    },
+    {
+     "text": "DOWN",
+     "startSec": 0.56,
+     "endSec": 0.8
+    },
+    {
+     "text": "WITHOUT",
+     "startSec": 0.8,
+     "endSec": 1.22
+    },
+    {
+     "text": "TOUCHING",
+     "startSec": 1.31,
+     "endSec": 1.62
+    },
+    {
+     "text": "THE",
+     "startSec": 1.62,
+     "endSec": 1.8
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 1.8,
+     "endSec": 2.13
+    },
+    {
+     "text": "BUT",
+     "startSec": 2.55,
+     "endSec": 2.675
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 2.675,
+     "endSec": 2.975
+    },
+    {
+     "text": "OUR",
+     "startSec": 2.975,
+     "endSec": 3.155
+    },
+    {
+     "text": "NEXT",
+     "startSec": 3.155,
+     "endSec": 3.378
+    },
+    {
+     "text": "REEL.",
+     "startSec": 3.378,
+     "endSec": 3.64
+    }
+   ],
+   "whisperText": "Slowing down without touching the bricks, but that's our next reel.",
+   "matchScore": 0.963
   }
  ]
 }

@@ -51,3 +51,8 @@ export const Episode04: React.FC<Ep04Props> = (props) => (
     <AudioManager sfx={sfxFor(props.bgm)} music={props.bgm ? MUSIC : MUSIC.filter((m) => m.kind === 'ambience')} vo={VO} bgm={props.bgm} />
   </AbsoluteFill>
 );
+
+/** Sound only (blank picture): renders the full mix in a minute or two, for alternative soundtracks. */
+export const Episode04Audio: React.FC<Ep04Props> = ({bgm}) => (
+  <AudioManager sfx={sfxFor(bgm)} music={bgm ? MUSIC : MUSIC.filter((m) => m.kind === 'ambience')} vo={VO} bgm={bgm} />
+);
