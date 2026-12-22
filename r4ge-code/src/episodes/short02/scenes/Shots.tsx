@@ -4,17 +4,18 @@ import {RiderFront} from '../../../components/characters';
 import {ABSWheelAnimation} from '../../../components/edu4/ABSWheelAnimation';
 import {BrakeLeverCloseup, ClutchLeverCloseup, RearBrakePedalCloseup} from '../../../components/edu4/Closeups';
 import {ControlledStopDemonstration, PRACTICE_RUN, STOP_RUN, STOP_VIEW, controls, poseOf} from '../../../components/edu4/ControlledStopDemonstration';
-import {C4, Pill, Stage, T, pk, pw} from '../../../components/edu4/kit';
+import {Arrow, C4, Pill, Stage, T, pk, pw} from '../../../components/edu4/kit';
 import {Wheel} from '../../../components/moto/Wheel';
 import {TechniqueLabel} from '../../../components/hud/ep03/TechniqueLabel';
 import {VerdictMark} from '../../../components/hud/ep03/common';
 import {EASE, ramp, shake} from '../../../lib/anim';
 import {Inset} from '../../ep03b/scenes/b_insets';
-import {L, PX, camPt, laneCam, mixCam, rigPt} from '../../ep03b/scenes/b_rig';
+import {L, PX, RigBike, camPt, laneCam, mixCam, rigPt} from '../../ep03b/scenes/b_rig';
 import {PromiseBand, RiderPOV} from '../../short01/scenes/pov';
 import {ALL, BD, FO, GRAB, HOOK, PR, ST, bt} from '../beats';
 import {SCENES} from '../timeline';
-import {FrameSvg, LOOK, Place, useSF} from './common';
+import {BIKE} from '../../../components/moto';
+import {BIKE_OF, FrameSvg, LOOK, Place, useSF} from './common';
 
 /** distance to the car ahead (cm), one curve across the hook and the grab shot; it never gets hit */
 const gapAt = (g: number) => 520 + 1100 * Math.exp(-g / 46);
@@ -47,15 +48,46 @@ const LockedWheel: React.FC<{f: number}> = ({f}) => {
   );
 };
 
+/** schematic: the R15 tips a little over its front wheel, then the camera moves in on the rider's arms */
+const Pitch: React.FC<{f: number}> = ({f}) => {
+  const body = f >= GRAB.BODY;
+  const s = 3.5;
+  const road = 1190;
+  const wb = BIKE.r15.wheelbase;
+  const x = 540 - (wb * s) / 2;
+  const deg = 8 * ramp(f, GRAB.LIFT - 2, GRAB.LIFT + 9, EASE.out) + 0.35 * Math.sin(f * 0.9) * ramp(f, GRAB.LIFT + 9, GRAB.LIFT + 14);
+  const load = Math.max(0.25 * ramp(f, GRAB.REAR, GRAB.REAR + 10), ramp(f, GRAB.THROWN - 3, GRAB.THROWN + 7, EASE.out));
+  const z = 1 + 0.42 * ramp(f, GRAB.BODY - 1, GRAB.BODY + 9, EASE.inOut);
+  const lift = wb * s * Math.sin((deg * Math.PI) / 180);
+  return (
+    <Stage roadY={road}>
+      <defs><clipPath id="s2-pitch"><rect x={0} y={470} width={1080} height={road - 470 + 8} /></clipPath></defs>
+      <g clipPath="url(#s2-pitch)">
+        <g transform={`translate(640 ${road}) scale(${z.toFixed(3)}) translate(-640 ${-road})`}>
+          {!body && deg > 1 ? <g opacity={ramp(f, GRAB.LIFT + 3, GRAB.LIFT + 9)}><rect x={x - 70} y={road - lift} width={140} height={lift} fill={C4.red} opacity={0.28} /></g> : null}
+          <g transform={`rotate(${deg.toFixed(2)} ${x + wb * s} ${road})`}>
+            <Place x={x} y={road} s={s}><RigBike variant="r15" livery={BIKE_OF.CHAPRII.livery} look={LOOK.CHAPRII} frame={f} distCm={0} dive={5 * ramp(f, GRAB.REAR, GRAB.REAR + 8, EASE.out)} load={load} brake pose={poseOf('CHAPRII')} headTilt={9 * load} shadow={false} /></Place>
+          </g>
+        </g>
+      </g>
+      {!body ? <Arrow a={[x - 96, road - 40]} b={[x - 96, road - 190]} w={18} color={C4.red} k={ramp(f, GRAB.LIFT + 2, GRAB.LIFT + 12)} /> : <Arrow a={[330, 560]} b={[600, 560]} w={22} color={C4.red} k={ramp(f, GRAB.THROWN - 2, GRAB.THROWN + 8)} />}
+      <T x={540} y={330} t={body ? 'ON ANY BIKE' : 'EVEN WITH ABS'} size={84} face="head" maxW={936} rc="gr-6" />
+      <T x={540} y={426} t={body ? 'WEIGHT ON YOUR ARMS' : 'REAR WHEEL CAN LIFT'} size={84} face="head" maxW={936} fill={C4.red} k={body ? ramp(f, GRAB.THROWN, GRAB.THROWN + 7, EASE.out) : ramp(f, GRAB.LIFT, GRAB.LIFT + 7, EASE.out)} rc="gr-7" />
+      <T x={1008} y={492} t="ILLUSTRATION" size={24} fill={C4.muted} anchor="end" rc="gr-8" />
+    </Stage>
+  );
+};
+
 /* 2 */
 export const Grab: React.FC = () => {
   const f = useSF();
   const snap = ramp(f, GRAB.SNAP, GRAB.SNAP + 3);
+  if (f >= GRAB.REAR) return <Pitch f={f} />;
   if (f >= GRAB.WHEEL) {
     return (
       <Stage roadY={1190} scroll={f * 22}>
         <LockedWheel f={f} />
-        <T x={540} y={330} t="GRABBED TOO HARD" size={84} face="head" maxW={936} rc="gr-3" />
+        <T x={540} y={330} t="NO ABS?" size={84} face="head" maxW={936} rc="gr-3" />
         <T x={540} y={426} t="FRONT WHEEL CAN LOCK" size={84} face="head" maxW={936} fill={C4.red} k={ramp(f, GRAB.LOCK, GRAB.LOCK + 7, EASE.out)} rc="gr-4" />
       </Stage>
     );

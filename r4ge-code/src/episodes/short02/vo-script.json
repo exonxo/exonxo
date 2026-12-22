@@ -48,10 +48,30 @@
    "id": "s2_c02_lock",
    "who": "CAPTAIN",
    "scene": 2,
-   "text": "No! Grab it, and your front wheel can lock.",
-   "caption": "NO! GRAB IT, AND YOUR FRONT WHEEL CAN LOCK.",
+   "text": "No! Without ABS, your front wheel can lock.",
+   "caption": "NO! WITHOUT ABS, YOUR FRONT WHEEL CAN LOCK.",
    "highlight": [
     "LOCK."
+   ]
+  },
+  {
+   "id": "s2_c02b_lift",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Even with ABS, your rear wheel can lift.",
+   "caption": "EVEN WITH ABS, YOUR REAR WHEEL CAN LIFT.",
+   "highlight": [
+    "LIFT."
+   ]
+  },
+  {
+   "id": "s2_c02c_weight",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "And your weight gets thrown forward.",
+   "caption": "AND YOUR WEIGHT GETS THROWN FORWARD.",
+   "highlight": [
+    "FORWARD."
    ]
   },
   {

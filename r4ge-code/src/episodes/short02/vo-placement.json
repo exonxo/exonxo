@@ -2,12 +2,14 @@
   "s2_c01_ahead": 2,
   "s2_r01_grab": 96,
   "s2_c02_lock": 152,
-  "s2_c03_throttle": 246,
-  "s2_c04_both": 310,
-  "s2_c05_clutch": 392,
-  "s2_c06_body": 447,
-  "s2_c07_follow": 544,
-  "s2_c08_watch": 648,
-  "s2_c09_practice": 762,
-  "s2_c10_save": 857
+  "s2_c02b_lift": 247,
+  "s2_c02c_weight": 341,
+  "s2_c03_throttle": 397,
+  "s2_c04_both": 461,
+  "s2_c05_clutch": 543,
+  "s2_c06_body": 598,
+  "s2_c07_follow": 695,
+  "s2_c08_watch": 799,
+  "s2_c09_practice": 913,
+  "s2_c10_save": 1008
 }

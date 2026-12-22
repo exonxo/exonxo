@@ -99,56 +99,141 @@
   {
    "id": "s2_c02_lock",
    "file": "audio/vo/s2_c02_lock.wav",
-   "durationSec": 2.74,
-   "durationFrames": 83,
+   "durationSec": 3.01,
+   "durationFrames": 91,
    "words": [
     {
      "text": "NO!",
-     "startSec": 0.01,
-     "endSec": 0.38
+     "startSec": 0.02,
+     "endSec": 0.5
     },
     {
-     "text": "GRAB",
-     "startSec": 0.58,
-     "endSec": 0.855
+     "text": "WITHOUT",
+     "startSec": 0.68,
+     "endSec": 0.995
     },
     {
-     "text": "IT,",
-     "startSec": 0.855,
-     "endSec": 1.16
-    },
-    {
-     "text": "AND",
-     "startSec": 1.35,
-     "endSec": 1.494
+     "text": "ABS,",
+     "startSec": 0.995,
+     "endSec": 1.54
     },
     {
      "text": "YOUR",
-     "startSec": 1.494,
-     "endSec": 1.734
+     "startSec": 1.72,
+     "endSec": 1.864
     },
     {
      "text": "FRONT",
-     "startSec": 1.734,
-     "endSec": 1.887
+     "startSec": 1.864,
+     "endSec": 2.165
     },
     {
      "text": "WHEEL",
-     "startSec": 1.887,
-     "endSec": 2.187
+     "startSec": 2.165,
+     "endSec": 2.465
     },
     {
      "text": "CAN",
-     "startSec": 2.187,
-     "endSec": 2.396
+     "startSec": 2.465,
+     "endSec": 2.706
     },
     {
      "text": "LOCK.",
-     "startSec": 2.396,
-     "endSec": 2.7
+     "startSec": 2.706,
+     "endSec": 2.97
     }
    ],
-   "whisperText": "No, grab it and your front wheel can lock.",
+   "whisperText": "No, without ABS, your front wheel can lock.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c02b_lift",
+   "file": "audio/vo/s2_c02b_lift.wav",
+   "durationSec": 2.98,
+   "durationFrames": 90,
+   "words": [
+    {
+     "text": "EVEN",
+     "startSec": 0.03,
+     "endSec": 0.21
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.21,
+     "endSec": 0.45
+    },
+    {
+     "text": "ABS,",
+     "startSec": 0.53,
+     "endSec": 1.27
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.45,
+     "endSec": 1.599
+    },
+    {
+     "text": "REAR",
+     "startSec": 1.599,
+     "endSec": 2.021
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 2.021,
+     "endSec": 2.369
+    },
+    {
+     "text": "CAN",
+     "startSec": 2.369,
+     "endSec": 2.642
+    },
+    {
+     "text": "LIFT.",
+     "startSec": 2.642,
+     "endSec": 2.94
+    }
+   ],
+   "whisperText": "Even with ABS, your rear wheel can lift.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c02c_weight",
+   "file": "audio/vo/s2_c02c_weight.wav",
+   "durationSec": 1.54,
+   "durationFrames": 47,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.02,
+     "endSec": 0.1
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.1,
+     "endSec": 0.268
+    },
+    {
+     "text": "WEIGHT",
+     "startSec": 0.268,
+     "endSec": 0.47
+    },
+    {
+     "text": "GETS",
+     "startSec": 0.47,
+     "endSec": 0.71
+    },
+    {
+     "text": "THROWN",
+     "startSec": 0.71,
+     "endSec": 1.07
+    },
+    {
+     "text": "FORWARD.",
+     "startSec": 1.07,
+     "endSec": 1.49
+    }
+   ],
+   "whisperText": "and your weight gets thrown forward.",
    "matchScore": 1.0
   },
   {

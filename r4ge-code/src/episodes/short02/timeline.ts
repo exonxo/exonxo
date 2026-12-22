@@ -36,7 +36,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 1. HOOK: the car ahead brakes, the hands do nothing yet
   hook: [{line: 's2_c01_ahead', gap: 2}, {beat: 'wait', len: 4}],
   // 2. the instinct, and why it is wrong
-  grab: [{line: 's2_r01_grab', gap: 2}, {line: 's2_c02_lock', gap: 3}, {beat: 'hold', len: 8}],
+  grab: [{line: 's2_r01_grab', gap: 2}, {line: 's2_c02_lock', gap: 3}, {line: 's2_c02b_lift', gap: 4}, {line: 's2_c02c_weight', gap: 4}, {beat: 'hold', len: 6}],
   // 3. hands and feet
   steps: [{line: 's2_c03_throttle', gap: 3}, {line: 's2_c04_both', gap: 5}, {line: 's2_c05_clutch', gap: 5}, {beat: 'hold', len: 5}],
   // 4. body

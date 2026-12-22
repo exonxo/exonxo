@@ -20,6 +20,8 @@ export const SFX_CUES: SfxCue[] = [
   sfx('whoosh_short', at('grab', 1), 0.2),
   sfx('bass_impact', at('grab', GRAB.SNAP), 0.22),
   sfx('error_soft', at('grab', GRAB.LOCK), 0.22),
+  sfx('whoosh_short', at('grab', GRAB.LIFT), 0.18),
+  sfx('bass_impact', at('grab', GRAB.THROWN), 0.18),
   sfx('whoosh_dir', at('steps', 1), 0.22),
   sfx('check_tick', at('steps', ST.THR + 12), 0.28),
   sfx('brake_squeeze', at('steps', ST.SQ), 0.26),

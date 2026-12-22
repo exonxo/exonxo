@@ -61,6 +61,7 @@ The Ronin and the R15 are drawn in full detail from every angle. `BikeSheet` (fr
 - **A raised fist bent in an L is this group's STOP signal.** Never use a fist as a cheer. Say it is the crew's own signal and that signals must be agreed before the ride.
 - No crashes, injuries, near misses, stunts or real skids. A diagram may show a locked wheel.
 - Check facts against rider manuals and record the sources in `docs/*-VERIFICATION.md` or the package. Label example numbers as examples.
+- **Match the danger to the bike shown.** The R15 has ABS: never show its wheel locking. Say "without ABS" for front wheel lock; with ABS the rear can still lift and weight is thrown forward.
 - No fixed front/rear brake ratio, no "ABS stops you shorter", no invented statistics ("most riders").
 - Practice advice always says slow, safe and traffic-free.
 - Checked lines: ABS works after you brake; 60 km/h is nearly 17 m a second; double the speed needs roughly four times the braking distance; clutch in during an emergency stop; engine braking usually does not turn on the brake light.
@@ -99,6 +100,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep04 | Emergency Braking 101 | 2:41 | Made; being split into short Reels |
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
-| Short02 | Stop fast. Don't crash. | 0:32 | Made |
+| Short02 | Stop fast. Don't crash. | 0:37 | Made |
 | Next | What ABS can't do (promised by Short02) | | Not started. Explain single-channel ABS here; confirm the real Ronin's variant first |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
