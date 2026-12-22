@@ -25,6 +25,27 @@ export type RiderLook = {
   pants: string;
   boots: {base: string; accent: string};
   gloves: {base: string; knuckle: string};
+  /** ART-V3 personality layer (optional: looks without it render exactly as before). See docs/ART-V3.md. */
+  traits?: RiderTraits;
+};
+
+/** How the eyes read through the visor. 'hidden' = mirrored/dark visor, the head does the acting. */
+export type EyeStyle = 'hidden' | 'steady' | 'glasses' | 'wide' | 'sleepy' | 'shades' | 'calm';
+export type Mood = 'neutral' | 'happy' | 'worried' | 'deadpan' | 'surprised' | 'proud' | 'sleepy' | 'focused';
+export type RiderTraits = {
+  /** Body build multipliers around 1 (silhouette test: each rider must be recognisable in black). */
+  build: {height: number; shoulders: number; torso: number; legs: number; belly?: number};
+  /** Standing posture: spine lean in degrees (+ = leans back), shoulder slump 0..1, chin lift in degrees. */
+  posture: {lean: number; slump: number; chin: number};
+  eyes: EyeStyle;
+  /** Default mood when a scene passes none. */
+  mood: Mood;
+  /** Signature items, drawn by every view that can show them. */
+  accessories: string[];
+  /** Named idle tic (a small looping habit) the standing rig plays when idle. */
+  idle: string;
+  /** Wear and personal detail keywords for the art (scuffs, stickers, dust…). */
+  detail: string[];
 };
 
 /** CAPTAIN: host. Black TVS-Ronin-style roadster with high-fender mod.
@@ -39,6 +60,7 @@ export const CAPTAIN: RiderLook = {
   pants: '#19191B',
   boots: {base: '#0D0D0D', accent: '#333336'},
   gloves: {base: '#121213', knuckle: '#2E2E32'},
+  traits: {build: {height: 1.04, shoulders: 1.08, torso: 1.0, legs: 1.03}, posture: {lean: 0, slump: 0, chin: 2}, eyes: 'hidden', mood: 'deadpan', accessories: ['comms-unit', 'r4ge-patch', 'red-glove-tab'], idle: 'slow-nod', detail: ['spotless', 'matte-black-armour', 'mirror-visor-reflection']},
 };
 
 /** BRO: overconfident but well-geared. Electric-blue faired sportbike (#07).
@@ -124,6 +146,7 @@ export const LATIF: RiderLook = {
   pants: '#2C3A52',
   boots: {base: '#5A3E28', accent: '#2E2016'},
   gloves: {base: '#3E3829', knuckle: '#5E5440'},
+  traits: {build: {height: 0.99, shoulders: 0.95, torso: 1.02, legs: 0.98}, posture: {lean: 4, slump: 0.7, chin: -6}, eyes: 'sleepy', mood: 'sleepy', accessories: ['hoodie-collar', 'one-strap-backpack', 'phone'], idle: 'yawn-stretch', detail: ['half-zipped', 'visor-cracked-open', 'creased-jacket', 'scuffed-helmet']},
 };
 
 /** THE CHAPRII — Yamaha-R15-style faired sportbike: mostly black, blue accents, ONE green claw mark
@@ -137,6 +160,7 @@ export const CHAPRII: RiderLook = {
   pants: '#121316',
   boots: {base: '#121316', accent: '#1F5BFF'},
   gloves: {base: '#121316', knuckle: '#1F5BFF'},
+  traits: {build: {height: 0.93, shoulders: 0.92, torso: 0.95, legs: 0.94}, posture: {lean: 6, slump: 0, chin: 8}, eyes: 'shades', mood: 'proud', accessories: ['helmet-fin', 'neon-piping', 'knee-sliders', 'claw-mark'], idle: 'swagger-bounce', detail: ['gloss-everything', 'iridescent-visor', 'too-many-stickers-generic']},
 };
 
 /** THE CONTENT CREATOR — Royal-Enfield-Himalayan-450-style ADV in Hanle Black. Responsible rider.
@@ -150,6 +174,7 @@ export const CREATOR: RiderLook = {
   pants: '#3E3F43',
   boots: {base: '#2A2A2A', accent: '#6F7074'},
   gloves: {base: '#2A2A2A', knuckle: '#C2AD86'},
+  traits: {build: {height: 1.06, shoulders: 0.94, torso: 0.98, legs: 1.08}, posture: {lean: -3, slump: 0.1, chin: 4}, eyes: 'wide', mood: 'happy', accessories: ['helmet-cam', 'chin-cam', 'camera-backpack', 'tripod', 'lav-mic'], idle: 'check-camera', detail: ['new-clean-gear', 'red-rec-light', 'cable-tidy']},
 };
 
 /** THE MAN WITH A PLAN — Royal-Enfield-Classic-350-style retro in dark green (Halcyon-like) with chrome.
@@ -163,6 +188,7 @@ export const PLAN: RiderLook = {
   pants: '#24262C',
   boots: {base: '#2A1B12', accent: '#140D08'},
   gloves: {base: '#2A1B12', knuckle: '#5A3A24'},
+  traits: {build: {height: 0.96, shoulders: 1.06, torso: 1.08, legs: 0.93, belly: 0.5}, posture: {lean: 0, slump: 0.15, chin: 0}, eyes: 'glasses', mood: 'worried', accessories: ['spectacles', 'first-aid-pouch', 'tool-roll', 'wrist-watch'], idle: 'adjust-glasses', detail: ['oiled-leather', 'brass-zips', 'neat-stitching', 'vintage-goggle-strap']},
 };
 
 /** THE NICOTINE NOMAD — Hero-Xpulse-210-style dual-sport in blue. Laid back, always last.
@@ -176,6 +202,7 @@ export const NOMAD: RiderLook = {
   pants: '#4A4E55',
   boots: {base: '#16181C', accent: '#1E4FA8'},
   gloves: {base: '#16181C', knuckle: '#5C6E86'},
+  traits: {build: {height: 1.02, shoulders: 1.12, torso: 1.06, legs: 1.0, belly: 0.25}, posture: {lean: 7, slump: 0.4, chin: -2}, eyes: 'calm', mood: 'neutral', accessories: ['neck-buff', 'lighter-pocket', 'bash-plate-dust'], idle: 'weight-shift', detail: ['dusty-boots', 'faded-jacket', 'mud-flecks', 'sun-bleached-peak']},
 };
 
 /** Ep02 cast in story order, with their bikes (variant ids drawn by components/moto). */
