@@ -41,7 +41,7 @@ Send this to the friend who replies while riding. Next in The R4GE Code: how to 
 ## Where viewers may leave
 - 2–6 s: the longest line. The counter keeps moving to hold it.
 - 13–14 s: a one-second pause without voice before the ABS joke, so the result can be read.
-- 20 s: the follow line. It sits here because only about 5% of Ep01 viewers reached the end.
+- 20 s: the follow line. It sits here because few viewers reach the end of a Reel.
 - 24.5 s: change of topic from "follow" to the fix.
 
 ## Safety basis

@@ -44,7 +44,9 @@ export const ControlledStopDemonstration: React.FC<{
   emote?: React.ReactNode;
   /** px from the resting front tyre to the cue board */
   cueDx?: number;
-}> = ({f, sim, run = STOP_RUN, who = 'CAPTAIN', view = STOP_VIEW, cueOn, insets = [0, 0, 0], steps = 0, extra, emote, cueDx = 210}) => {
+  /** false = no painted stop box (its line runs behind burned-in captions) */
+  stopBox?: boolean;
+}> = ({f, sim, run = STOP_RUN, who = 'CAPTAIN', view = STOP_VIEW, cueOn, insets = [0, 0, 0], steps = 0, extra, emote, cueDx = 210, stopBox = true}) => {
   const v = BIKE_OF[who].variant;
   const c = controls(run, sim);
   const {m} = c;
@@ -62,7 +64,7 @@ export const ControlledStopDemonstration: React.FC<{
   return (
     <AbsoluteFill>
       <Cam {...cam}>
-        <PracticeLane frame={f} surface="asphalt" scroll={scroll} cones={cones} markers={{stopBox: [FRONT_REST - 330, FRONT_REST + 60]}}>
+        <PracticeLane frame={f} surface="asphalt" scroll={scroll} cones={cones} markers={stopBox ? {stopBox: [FRONT_REST - 330, FRONT_REST + 60]} : undefined}>
           {extra?.(scroll)}
           <Place x={cue.x} y={cue.y} s={1.25}><CueBoard x={0} y={0} on={cueOn} /></Place>
           <LaneRigNode f={f} b={{who, x: bx, dist: m.x, dive: m.dive, load: 0.35 * m.load, speed: kmh(m.v) * 0.3, pose, headTilt: who === 'CAPTAIN' ? POSE_HEAD_TILT.seatedRelaxed : 0, brake: m.braking, farFoot: foot}}>{emote}</LaneRigNode>

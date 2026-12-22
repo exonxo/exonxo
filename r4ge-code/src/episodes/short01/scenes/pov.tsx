@@ -34,7 +34,7 @@ const Glove: React.FC<{x: number; flip?: boolean}> = ({x, flip}) => (
 );
 
 /** What the rider sees. focus 1 = eyes on the phone (road blurred), 0 = eyes on the road. */
-export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: number; focus: number; msg?: number; shakeY?: number; /** 0 = phone on the bar, 1 = put away */ away?: number}> = ({f, dist, gap, brake, focus, msg = 1, shakeY = 0, away = 0}) => {
+export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: number; focus: number; msg?: number; shakeY?: number; /** 0 = phone on the bar, 1 = put away */ away?: number; /** false = no phone or mount at all */ phone?: boolean}> = ({f, dist, gap, brake, focus, msg = 1, shakeY = 0, away = 0, phone = true}) => {
   const p = CHASE.project(0, gap);
   const b = 7 * focus;
   return (
@@ -50,6 +50,7 @@ export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: nu
         <path d="M 60 1290 Q 210 1218 330 1250 M 1020 1290 Q 870 1218 750 1250" stroke={C4.ink} strokeWidth={30} strokeLinecap="round" fill="none" />
         <path d="M 60 1290 Q 210 1218 330 1250 M 1020 1290 Q 870 1218 750 1250" stroke="#B9BEC5" strokeWidth={16} strokeLinecap="round" fill="none" />
         <Glove x={170} /><Glove x={910} flip />
+        {phone ? <g>
         {/* phone on its mount */}
         <rect x={273} y={1220} width={50} height={110} fill="#2A2C31" stroke={C4.ink} strokeWidth={8} />
         <g transform={`translate(${(298 - 60 * away).toFixed(1)} ${(1010 + 1150 * away).toFixed(1)}) rotate(${(-14 * away).toFixed(1)}) scale(${(1 + 0.03 * focus).toFixed(3)})`}>
@@ -69,17 +70,18 @@ export const RiderPOV: React.FC<{f: number; dist: number; gap: number; brake: nu
           <rect x={-130} y={48} width={260} height={60} rx={30} fill="#2E3A4E" /><T x={-104} y={89} t={'typing' + '.'.repeat(1 + (Math.floor(f / 6) % 3))} size={30} anchor="start" fill="#C9D3E2" rc="pov-t" />
           {[0, 1, 2].map((r) => Array.from({length: 7}, (_, i) => <rect key={`${r}${i}`} x={-132 + i * 38} y={126 + r * 37} width={32} height={30} rx={6} fill={(Math.floor(f / 4) * 5 + 3) % 21 === r * 7 + i ? '#FFFFFF' : '#3A475C'} />))}
         </g>
+        </g> : null}
       </svg>
     </AbsoluteFill>
   );
 };
 
 /** Red band that carries the promise from frame 1 (same look as the Ep01 opening). */
-export const PromiseBand: React.FC<{k?: number; out?: number}> = ({k = 1, out = 0}) => (
+export const PromiseBand: React.FC<{k?: number; out?: number; lines?: [string, string, string]}> = ({k = 1, out = 0, lines = ['1 SECOND', '= 17 METRES', 'AT 60 KM/H']}) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, transform: `translateY(${(-720 * out).toFixed(1)}px) scale(${k.toFixed(3)})`, transformOrigin: '540px 400px'}}>
     <rect x={-60} y={-60} width={1200} height={700} fill={C4.red} /><rect x={-60} y={632} width={1200} height={12} fill={C4.ink} />
-    <T x={540} y={380} t="1 SECOND" size={168} face="head" maxW={936} rc="pb-1" />
-    <T x={540} y={546} t="= 17 METRES" size={168} face="head" fill="#FFFFFF" maxW={936} rc="pb-2" />
-    <T x={540} y={606} t="AT 60 KM/H" size={38} rc="pb-3" />
+    <T x={540} y={380} t={lines[0]} size={168} face="head" maxW={936} rc="pb-1" />
+    <T x={540} y={546} t={lines[1]} size={168} face="head" fill="#FFFFFF" maxW={936} rc="pb-2" />
+    <T x={540} y={606} t={lines[2]} size={38} rc="pb-3" />
   </svg>
 );

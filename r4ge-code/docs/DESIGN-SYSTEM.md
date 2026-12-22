@@ -1,0 +1,97 @@
+# The R4GE Code: Reels design system and decisions
+
+Every decision made so far for the animated series, so a new session can carry on without asking again.
+"Client" means the R4GE owner. Where files disagree, the newest client decision here wins.
+Post layouts, colours, type and logo files are in the client's private "R4GE style sheet" design system, together with
+audience results and the posting plan. **This repository is public: never add account statistics, personal details, bike photos or number plates.**
+
+## 1. Format
+- 1080 × 1920, 30 fps, Remotion (React + TypeScript), everything drawn in code. Instagram only.
+- **One Reel = one problem and one lesson, 20–35 s.** Up to 60 s only when safety needs it. The long episodes (Ep03 to Ep05) are source material to split, not to post whole.
+- Deliver every time: video with music, video without music (for trending audio), cover, 3:4 grid crop, subtitles, posting package.
+- The posting package holds three hooks, timed script, animation notes, on-screen text, shorter and longer scripts, caption, five hashtags, thumbnail text, likely drop-off points, safety basis.
+
+## 2. Structure of a Reel
+| Part | Rule |
+|---|---|
+| Frame 1 | The problem is already moving, with a big promise on a red band. No greeting, logo or intro |
+| 0–2 s | A mistake, a dangerous moment or a question |
+| Middle | Something meaningful changes on screen every 1–3 s. Real demonstrations, never static info cards |
+| About 60% | Follow line, tied to the next lesson by name. Never a generic "follow for more" |
+| End | Save or send line spoken over live action. No logo card, no "that's it" line |
+- A follow line that promises "next" fixes the posting order. Check it before scheduling.
+- Humour: about 20%, one short exchange, usually the R15 rider being wrong and the Captain answering dry. Useful beats funny.
+- The client likes to approve or edit scripts for big changes. Trim rushed scenes; leave time to read.
+
+## 3. Look
+- Red `#FF3B2A`, ink `#161516`, charcoal `#1E1E1E`, white. Tokens: `src/brand/tokens.ts`.
+- **Headlines always in capitals.** The posts use Horizon from Canva, which can't be exported; Archivo at width 125 stands in. "GC Horizon" is a different font: don't use it. Labels Inter, handles Poppins.
+- The R4GE logo is always the PNG, never typed or redrawn. In speech it is "RAGE".
+- Intro and end graphics use the post look (red band, halftone, wordmark wall). Riding scenes stay illustrated in full colour with a clear blue sky and modern Indian roads (not vintage).
+- Teaching colours: red = danger, green = correct, amber = caution or reaction, light blue = clutch.
+- Premium and mature. Avoid busy end screens, comic bursts and anything that looks like generic AI.
+- Safe zone x 72–1008; the profile grid crop keeps y 240–1680. Captions sit at y 1340: nothing may run behind them (use `noLaneLine` on `HighwaySide`, `stopBox={false}` on `ControlledStopDemonstration`).
+
+### Covers
+Red band with the headline, series name "THE R4GE CODE" above it and inside the grid crop, the hook's own shot below, one short question. Colourful, large type, readable at grid size. Series tag uses `ep=""` on single-lesson Reels.
+
+## 4. Characters
+Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by the client.
+
+| Character | Role | Bike | Voice, pace |
+|---|---|---|---|
+| Captain | Calm leader, dry wit, teaches. A little shorter and stockier | Ronin, fully black including forks, high front fender | aditya, 1.15 |
+| The Chaprii ("R15 rider") | Overconfident, harmless. "I am a chapri" when introduced | R15, black and blue with a green claw mark, no sponsor logo | vijay, 1.2 |
+| Plan | Careful senior | Classic 350 | varun, 1.0 |
+| Creator | Always filming | Himalayan | sunny, 1.15 |
+| Latif | Always late | CB350RS | ashutosh, 0.9 |
+| Nomad | Laid-back | Xpulse | see `ep02/vo-script.json` |
+
+- Helmets never come off. **Never show eyes behind a visor**: mood is body language plus small icons at the head (`Emote`).
+- Full riding gear on everyone.
+
+## 5. Safety rules
+- **A raised fist bent in an L is this group's STOP signal.** Never use a fist as a cheer. Say it is the crew's own signal and that signals must be agreed before the ride.
+- No crashes, injuries, near misses, stunts or real skids. A diagram may show a locked wheel.
+- Check facts against rider manuals and record the sources in `docs/*-VERIFICATION.md` or the package. Label example numbers as examples.
+- No fixed front/rear brake ratio, no "ABS stops you shorter", no invented statistics ("most riders").
+- Practice advice always says slow, safe and traffic-free.
+- Checked lines: ABS works after you brake; 60 km/h is nearly 17 m a second; double the speed needs roughly four times the braking distance; clutch in during an emergency stop; engine braking usually does not turn on the brake light.
+- India rides on the left. No riding instructor has reviewed any episode; say so.
+
+## 6. Names, logos, licences
+- No real brand logos. Number plates blank. Never copy the client's bike photos into the repository.
+- The dhaba is "Aazad Hind Dhaba", with a petrol pump, spelling kept on purpose.
+- Sarvam needs a plan that allows commercial use. ElevenLabs' free plan does not, so it isn't used.
+- Handle on screen: `@r4ge.crew`.
+
+## 7. Sound
+- Voice first: every line at least 7 dB above everything else together. Loops for engine and road stay near 0.11–0.13.
+- Finished level −14 LUFS, peak at or below about −1.9 dBFS.
+- Music and effects are original (118 BPM groove from Ep04 onwards). No chime on the intro.
+- Listen for words that can be misheard: "seventeen" against "seventy". Use `scripts/align_vo.py` and re-record flagged lines. Key steps should not be rushed (about 170 words a minute).
+
+## 8. How to make the next Reel
+1. Copy `src/episodes/short02/` (`vo-script.json`, `timeline.ts`, `beats.ts`, `sound.ts`, `scenes/Shots.tsx`, `Cover.tsx`). Use a new line prefix such as `s3_`.
+2. `python3 scripts/gen_vo.py short03 --takes 3 --paces 1.15,1.25`, then `python3 scripts/align_vo.py short03`.
+3. Add the compositions to `src/Root.tsx`; make a `scripts/short03-docs.ts`; run it and `node scripts/make-subs.mjs short03`.
+4. `npx tsc --noEmit -p .`, then `node scripts/readcheck.mjs Short03 --rebundle --every 15 --range 0-<last> --concurrency 3 --out <file>.json`. It must pass. Look at stills too: it does not see lines behind captions or a covered face.
+5. Render picture and sound separately, set the level, join them. Measure the voice against the background. Voice files are 24-bit: read them with ffmpeg.
+6. Write `docs/SHORT03-PACKAGE.md`, update section 9 here, commit, push.
+
+Reusable shots: `RiderPOV` and `PromiseBand` (`short01/scenes/pov.tsx`), `ReactionTimeComparison`, `ControlledStopDemonstration`, lever/pedal/clutch close-ups, `ABSWheelAnimation` (`components/edu4`), rev-matching kit (`components/edu5`), hand signals (`components/signals`), formations (`components/formation`).
+
+Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes inside two sound files, so limit it to text files; two still renders bundling at once clash, so share one bundle.
+
+## 9. Episodes
+| Id | Title | Length | State |
+|---|---|---|---|
+| Ep01 | Group Riding 101 | 1:00 | Posted |
+| Ep02 | Every riding group has these 5 guys | 2:13 | Posted |
+| Ep03b | First off-road ride | 1:50 | Made; split before posting |
+| Ep04 | Emergency Braking 101 | 2:41 | Made; being split into short Reels |
+| Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
+| Short01 | 1 second = 17 metres | 0:31 | Made |
+| Short02 | Stop fast. Don't crash. | 0:32 | Made |
+| Next | What ABS can't do (promised by Short02) | | Not started. Explain single-channel ABS here; confirm the real Ronin's variant first |
+| Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
