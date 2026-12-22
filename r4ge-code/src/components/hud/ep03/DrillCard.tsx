@@ -73,7 +73,10 @@ export const DrillCard: React.FC<{
   const tA = takeaways.length && takeawayAt !== undefined ? takeawayAt : 1e9;
   const tB = takeaways.length > 1 && takeaway2At !== undefined ? takeaway2At : 1e9;
   const pA = ramp(f, tA, tA + 8, EASE.inOut);
-  const pB = ramp(f, tB, tB + 9, EASE.inOut);
+  const pB = ramp(f, tB, tB + 6, EASE.inOut);
+  // the title is fully gone BEFORE the takeaway slams in, and takeaway 2 waits for takeaway 1 to finish shrinking: never two big lines at once
+  const pOut = ramp(f, tA - 5, tA, EASE.in);
+  const B_DELAY = 5;
 
   // ---- layouts
   const tagSize = 50;
@@ -125,8 +128,8 @@ export const DrillCard: React.FC<{
         <div style={{position: 'absolute', left: 0, right: 0, bottom: -16, height: 16, background: POST.red}} />
         {/* content box in frame x (the slab is offset -100); counter-rotate so text stays level */}
         <div style={{position: 'absolute', left: 196, top: 0, width: W, height: H, transform: 'rotate(2deg)', transformOrigin: '50% 50%'}}>
-          {pA < 1 && (
-            <div style={{position: 'absolute', left: 0, top: PAD_T, width: W, opacity: 1 - pA, transform: `translateY(${(-pA * 40).toFixed(1)}px)`}}>
+          {pOut < 1 && (
+            <div style={{position: 'absolute', left: 0, top: PAD_T, width: W, opacity: 1 - pOut, transform: `translateY(${(-pA * 40).toFixed(1)}px)`}}>
               <div data-rc="drill-tag" style={{...HEAD, fontSize: tagSize, letterSpacing: '0.04em', color: POST.red, opacity: tagK, transform: `translateX(${((1 - tagK) * -30).toFixed(1)}px)`}}>
                 DRILL {no}
               </div>
@@ -154,9 +157,9 @@ export const DrillCard: React.FC<{
               >
                 <Item i={0} lt={f - tA} />
               </div>
-              {f >= tB && big[1] && (
+              {f >= tB + B_DELAY && big[1] && (
                 <div style={{position: 'absolute', left: 0, top: PAD_T + small0H + GAP}}>
-                  <Item i={1} lt={f - tB} />
+                  <Item i={1} lt={f - tB - B_DELAY} />
                 </div>
               )}
             </>
