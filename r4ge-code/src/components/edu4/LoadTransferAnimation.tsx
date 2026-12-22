@@ -35,7 +35,7 @@ export const LoadTransferAnimation: React.FC<{f: number; b: number; roll: number
   const load = (x: number, len: number, col: string) => <Arrow a={[x, Y + 10 + len]} b={[x, Y + 8]} w={18 + 10 * (len / 84)} color={col} outline="#FFFFFF" />;
   return (
     <g>
-      <Pill x={b < 0.3 ? 218 : 306} y={400} t={b < 0.3 ? 'A  STEADY SPEED' : 'B  CONTROLLED BRAKING'} size={34} bg={b < 0.3 ? C4.ink : C4.red} rc="lt-state" />
+      <Pill x={b < 0.3 ? 234 : 306} y={400} t={b < 0.3 ? 'A  STEADY SPEED' : 'B  CONTROLLED BRAKING'} size={34} bg={b < 0.3 ? C4.ink : C4.red} rc="lt-state" />
       <Place x={x0} y={Y} s={s}>
         <RigBike variant={V} look={LOOK.CAPTAIN} frame={f} distCm={roll} dive={4.6 * b} load={0.6 * b} brake={b > 0.05} pose={POSE} headlight={false} />
       </Place>
@@ -49,13 +49,13 @@ export const LoadTransferAnimation: React.FC<{f: number; b: number; roll: number
       <T x={1008} y={Y + 62} t="BRAKING FORCE" size={28} fill="#FF8A7E" anchor="end" rc="lt-force" k={ramp(b, 0.5, 1)} />
       <Arrow a={com} b={[com[0] + 60 + 120 * b, com[1]]} w={20} color={C4.amber} k={ramp(b, 0.1, 0.8)} />
       <CoM x={com[0]} y={com[1]} k={showCom} />
-      <T x={com[0] - 150} y={com[1] - 190} t="CENTRE OF MASS" size={28} rc="lt-com" k={showCom * (1 - ramp(b, 0, 0.4))} />
-      {showCom > 0 && b < 0.4 ? <path d={`M ${com[0] - 150} ${com[1] - 180} L ${com[0] - 22} ${com[1] - 20}`} stroke={C4.ink} strokeWidth={4} opacity={showCom * (1 - ramp(b, 0, 0.4))} /> : null}
+      <T x={352} y={704} anchor="end" t="CENTRE OF MASS" size={28} rc="lt-com" k={showCom * (1 - ramp(b, 0, 0.4))} />
+      {showCom > 0 && b < 0.4 ? <path d={`M 300 718 L ${com[0] - 22} ${com[1] - 20}`} stroke={C4.ink} strokeWidth={4} opacity={showCom * (1 - ramp(b, 0, 0.4))} /> : null}
       <g>
         <T x={820} y={500} t="MORE LOAD" size={46} face="head" fill="#12874A" rc="lt-more" k={pk(f, moreAt, 8)} maxW={330} />
         <T x={820} y={542} t="AT THE FRONT" size={34} rc="lt-more2" k={pk(f, moreAt + 2, 8)} />
-        <T x={228} y={500} t="LESS LOAD" size={46} face="head" fill={C4.muted} rc="lt-less" k={pk(f, lessAt, 8)} maxW={330} />
-        <T x={228} y={542} t="AT THE REAR" size={34} rc="lt-less2" k={pk(f, lessAt + 2, 8)} />
+        <T x={242} y={500} t="LESS LOAD" size={46} face="head" fill={C4.muted} rc="lt-less" k={pk(f, lessAt, 8)} maxW={330} />
+        <T x={242} y={542} t="AT THE REAR" size={34} rc="lt-less2" k={pk(f, lessAt + 2, 8)} />
       </g>
       {frontAt !== undefined && f >= frontAt ? <circle cx={xf} cy={Y - BIKE[V].frontR * s} r={(BIKE[V].frontR + 5) * s} fill="none" stroke={C4.good} strokeWidth={10} opacity={0.55 + 0.45 * Math.sin((f - frontAt) / 4)} /> : null}
     </g>

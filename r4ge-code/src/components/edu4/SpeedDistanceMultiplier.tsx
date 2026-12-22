@@ -34,7 +34,7 @@ export const SpeedDistanceMultiplier: React.FC<{f: number; brakeAt: number; stop
         {Array.from({length: n - 1}, (_, i) => (front > LINE + UNIT * (i + 1) ? <path key={i} d={`M ${LINE + UNIT * (i + 1)} ${y + 22} v 58`} stroke={C4.ink} strokeWidth={4} /> : null))}
         <DiagramBike f={f} who="CAPTAIN" run={r} sim={sim} frontX0={x0} y={y} s={1.12} rider />
         <T x={1008} y={y - 150} t={kmh} size={84} face="mono" anchor="end" rc={`${rc}-v`} />
-        <T x={1008} y={y - 110} t="KM/H" size={32} anchor="end" fill={C4.muted} rc={`${rc}-kmh`} />
+        <T x={1008} y={y - 90} t="KM/H" size={32} anchor="end" fill={C4.muted} rc={`${rc}-kmh`} />
         {done && n === 1 ? <Pill x={LINE + UNIT + 150} y={y + 52} t="1× DISTANCE" size={30} bg="#FFFFFF" fg={C4.ink} k={pk(f, stopAt, 8)} rc={`${rc}-one`} /> : null}
       </g>
     );

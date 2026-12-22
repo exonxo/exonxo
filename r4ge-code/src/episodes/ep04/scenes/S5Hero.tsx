@@ -49,8 +49,8 @@ export const S5Hero: React.FC = () => {
         {!list ? <OverlapTimeline f={f} at={HERO.TL + 2} playTo={HERO.GRAB - 14} /> : (
           <g>
             <Header f={f} at={HERO.GRAB - 6} t="AVOID" rc="s5-avoid" fill={C4.red} />
-            <Wrong f={f} at={HERO.GRAB} x={270} y={570} t="GRABBING THE FRONT" g={snap(HERO.GRAB)} rc="s5-w1"><BrakeLeverCloseup look={LOOK.CAPTAIN} throttle={0} reach={1} squeeze={snap(HERO.GRAB)} hot={f > HERO.GRAB + 8} dial={false} /></Wrong>
-            <Wrong f={f} at={HERO.STOMP} x={810} y={570} t="STOMPING ON THE REAR" g={snap(HERO.STOMP)} rc="s5-w2"><RearBrakePedalCloseup look={LOOK.CAPTAIN} reach={1} press={1.5 * snap(HERO.STOMP)} /></Wrong>
+            <Wrong f={f} at={HERO.GRAB} x={288} y={570} t="GRABBING THE FRONT" g={snap(HERO.GRAB)} rc="s5-w1"><BrakeLeverCloseup look={LOOK.CAPTAIN} throttle={0} reach={1} squeeze={snap(HERO.GRAB)} hot={f > HERO.GRAB + 8} dial={false} /></Wrong>
+            <Wrong f={f} at={HERO.STOMP} x={792} y={570} t="STOMPING ON THE REAR" g={snap(HERO.STOMP)} rc="s5-w2"><RearBrakePedalCloseup look={LOOK.CAPTAIN} reach={1} press={1.5 * snap(HERO.STOMP)} /></Wrong>
             <Wrong f={f} at={HERO.GEARS} x={540} y={960} t="WASTING TIME ON GEARS" g={0} rc="s5-w3">
               <rect x={-52} y={-74} width={104} height={148} rx={18} fill="#1B1C1F" stroke={C4.ink} strokeWidth={4} />
               {[0, 1, 2].map((i) => { const on = Math.floor(Math.max(0, f - HERO.GEARS - 4) / 9) === i; return <T key={i} x={0} y={-26 + i * 44} t={`${3 - i}`} size={40} face="mono" fill={on ? C4.amber : '#5B5F67'} rc={`s5-g${i}`} />; })}
@@ -81,15 +81,15 @@ export const S5Hero: React.FC = () => {
         <ControlledStopDemonstration f={frozen ? HERO.FREEZE : f} sim={sim} cueOn={cueOn} view={{bx: STOP_VIEW.bx, cam}} insets={[pop(THR - 16), pop(BOTH - 2), pop(CLU - 6)]} steps={steps} />
       </AbsoluteFill>
       <FrameSvg>
-        {!replay && f < c10.from ? <Pill x={540} y={322} t="CONTROLLED EMERGENCY STOP" size={44} face="head" rc="s5-title" k={ramp(f, c09.from, c09.from + 8) * (1 - ramp(f, c10.from - 6, c10.from - 1))} /> : null}
+        {!replay && f < c10.from ? <Pill x={540} y={322} t="CONTROLLED EMERGENCY STOP" size={42} face="head" rc="s5-title" k={ramp(f, c09.from, c09.from + 8) * (1 - ramp(f, c10.from - 6, c10.from - 1))} /> : null}
         <Pill x={540} y={frozen && f < c10.from ? 430 : 772} t={frozen && f < c10.from ? 'STOP CUE' : 'SLOW MOTION'} size={30} bg={frozen && f < c10.from ? C4.red : 'rgba(22,21,22,0.85)'} k={frozen && f < c10.from ? pk(f, HERO.FREEZE, 8) : slow && body < 0.05 && f >= THR - 8 ? 1 : 0} rc="s5-slow" />
       </FrameSvg>
       {body > 0.5 && !replay ? (
         <>
-          <TechniqueLabel frame={f} at={HERO.EYES} exitAt={HERO.TL - 8} anchor={at([pose.head[0] + 8, pose.head[1]])} label={[720, 330]} text="EYES UP" kind="good" size={44} />
+          <TechniqueLabel frame={f} at={HERO.EYES} exitAt={HERO.TL - 8} anchor={at([pose.head[0] + 8, pose.head[1]])} label={[706, 330]} text="EYES UP" kind="good" size={44} />
           <TechniqueLabel frame={f} at={HERO.KNEES} exitAt={HERO.TL - 8} anchor={at([pose.knee[0], pose.knee[1]])} label={[400, 980]} side="left" text="KNEES IN" kind="good" size={44} />
-          <TechniqueLabel frame={f} at={HERO.ARMS} exitAt={HERO.TL - 8} anchor={at([pose.elbow[0], pose.elbow[1]])} label={[630, 500]} text="ARMS RELAXED" kind="good" size={36} />
-          <TechniqueLabel frame={f} at={HERO.UP} exitAt={HERO.TL - 8} anchor={at([pose.hip[0], pose.hip[1] - 16])} label={[350, 610]} side="left" text="UPRIGHT" kind="good" size={44} />
+          <TechniqueLabel frame={f} at={HERO.ARMS} exitAt={HERO.TL - 8} anchor={at([pose.elbow[0], pose.elbow[1]])} label={[616, 500]} text="ARMS RELAXED" kind="good" size={36} />
+          <TechniqueLabel frame={f} at={HERO.UP} exitAt={HERO.TL - 8} anchor={at([pose.hip[0], pose.hip[1] - 16])} label={[392, 610]} side="left" text="UPRIGHT" kind="good" size={44} />
         </>
       ) : null}
       {replay ? <FrameSvg><VerdictMark x={830} y={1010} r={58} kind="good" k={pk(f, HERO.RP_STOP + 3, 9)} /></FrameSvg> : null}
