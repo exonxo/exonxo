@@ -1,317 +1,237 @@
 {
- "episode": "ep03",
- "title": "Off-Roading 101: Start With the Bike You Own",
- "voice": {
-  "provider": "sarvam",
-  "model": "bulbul:v3",
-  "speaker": "aditya",
-  "language": "en-IN",
-  "pace": 1.15,
-  "temperature": 0.7,
-  "sampleRate": 48000
- },
- "cast": {
-  "CAPTAIN": {
-   "speaker": "aditya",
-   "pace": 1.15,
-   "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+  "episode": "ep03",
+  "title": "Off-Roading 101: Start With the Bike You Own",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 1.1,
+    "temperature": 0.7,
+    "sampleRate": 48000
   },
-  "PLAN": {
-   "speaker": "varun",
-   "pace": 0.98,
-   "note": "protagonist: mature, measured, hesitant at first, relaxed and confident by the end"
+  "cast": {
+    "CAPTAIN": {
+      "speaker": "aditya",
+      "pace": 1.1,
+      "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+    },
+    "PLAN": {
+      "speaker": "varun",
+      "pace": 0.98,
+      "note": "protagonist: mature, measured, hesitant at first, relaxed and confident by the end"
+    },
+    "CREATOR": {
+      "speaker": "sunny",
+      "pace": 1.15,
+      "note": "enthusiastic, occasionally confused, photo-obsessed"
+    }
   },
-  "CREATOR": {
-   "speaker": "sunny",
-   "pace": 1.15,
-   "note": "enthusiastic, occasionally confused, photo-obsessed"
-  }
- },
- "delivery": "Teaching lines carry natural emphasis on the key words (look ahead, smooth, both brakes, firmer line). No slow cinematic narration.",
- "lines": [
-  {
-   "id": "e3_p01_notadv",
-   "who": "PLAN",
-   "scene": 1,
-   "text": "Bhai, this is not an ADV. I'm not taking it in there.",
-   "caption": "BHAI, THIS IS NOT AN ADV. I'M NOT TAKING IT IN THERE.",
-   "highlight": [
-    "ADV."
-   ]
-  },
-  {
-   "id": "e3_k00_bought",
-   "who": "CREATOR",
-   "scene": 1,
-   "text": "Should've bought an ADV, bhai!",
-   "caption": "SHOULD'VE BOUGHT AN ADV, BHAI!",
-   "highlight": [
-    "ADV,"
-   ]
-  },
-  {
-   "id": "e3_k01_heavy",
-   "who": "CREATOR",
-   "scene": 1,
-   "text": "Wait… why is it so heavy when it's slow?",
-   "caption": "WAIT… WHY IS IT SO HEAVY WHEN IT'S SLOW?",
-   "highlight": [
-    "HEAVY"
-   ]
-  },
-  {
-   "id": "e3_c01_skills",
-   "who": "CAPTAIN",
-   "scene": 1,
-   "text": "The ADV didn't come with the skills.",
-   "caption": "THE ADV DIDN'T COME WITH THE SKILLS.",
-   "highlight": [
-    "SKILLS."
-   ]
-  },
-  {
-   "id": "e3_p01b_point",
-   "who": "PLAN",
-   "scene": 1,
-   "text": "Okay, okay. Point taken.",
-   "caption": "OKAY, OKAY. POINT TAKEN.",
-   "highlight": [
-    "POINT",
-    "TAKEN."
-   ]
-  },
-  {
-   "id": "e3_c02_start",
-   "who": "CAPTAIN",
-   "scene": 1,
-   "text": "Let's start with the bike you've got.",
-   "caption": "LET'S START WITH THE BIKE YOU'VE GOT.",
-   "highlight": [
-    "YOU'VE",
-    "GOT."
-   ]
-  },
-  {
-   "id": "e3_p02_classic",
-   "who": "PLAN",
-   "scene": 2,
-   "text": "So… my Classic can actually do this?",
-   "caption": "SO… MY CLASSIC CAN ACTUALLY DO THIS?",
-   "highlight": [
-    "CLASSIC"
-   ]
-  },
-  {
-   "id": "e3_c03_know",
-   "who": "CAPTAIN",
-   "scene": 2,
-   "text": "On easy trails, yes. Just know your tyres, your ground clearance and your limits.",
-   "caption": "ON EASY TRAILS, YES. JUST KNOW YOUR TYRES, YOUR GROUND CLEARANCE AND YOUR LIMITS.",
-   "highlight": [
-    "TYRES,",
-    "CLEARANCE",
-    "LIMITS."
-   ]
-  },
-  {
-   "id": "e3_c04_gear",
-   "who": "CAPTAIN",
-   "scene": 2,
-   "text": "Wear full riding gear. Pick a safe place. Firm, flat ground.",
-   "caption": "WEAR FULL RIDING GEAR. PICK A SAFE PLACE. FIRM, FLAT GROUND.",
-   "highlight": [
-    "GEAR.",
-    "FIRM,",
-    "FLAT"
-   ]
-  },
-  {
-   "id": "e3_c05_loose",
-   "who": "CAPTAIN",
-   "scene": 3,
-   "text": "Arms loose. Eyes up, far ahead.",
-   "caption": "ARMS LOOSE. EYES UP, FAR AHEAD.",
-   "highlight": [
-    "LOOSE.",
-    "EYES",
-    "UP,"
-   ]
-  },
-  {
-   "id": "e3_p04_stand",
-   "who": "PLAN",
-   "scene": 3,
-   "text": "Do I stand up like him?",
-   "caption": "DO I STAND UP LIKE HIM?",
-   "highlight": [
-    "STAND"
-   ]
-  },
-  {
-   "id": "e3_c05_stand",
-   "who": "CAPTAIN",
-   "scene": 3,
-   "text": "Only if your bike allows it. Knees and elbows bent, they soak up the bumps.",
-   "caption": "ONLY IF YOUR BIKE ALLOWS IT. KNEES AND ELBOWS BENT, THEY SOAK UP THE BUMPS.",
-   "highlight": [
-    "KNEES",
-    "ELBOWS",
-    "BENT,"
-   ]
-  },
-  {
-   "id": "e3_c06_drill1",
-   "who": "CAPTAIN",
-   "scene": 4,
-   "text": "Drill one. A slow, straight line. Gentle throttle, feather the clutch.",
-   "caption": "DRILL ONE. A SLOW, STRAIGHT LINE. GENTLE THROTTLE, FEATHER THE CLUTCH.",
-   "highlight": [
-    "SLOW,",
-    "GENTLE",
-    "CLUTCH."
-   ]
-  },
-  {
-   "id": "e3_c06_relax",
-   "who": "CAPTAIN",
-   "scene": 4,
-   "text": "Relax. Smooth. No sudden inputs.",
-   "caption": "RELAX. SMOOTH. NO SUDDEN INPUTS.",
-   "highlight": [
-    "RELAX.",
-    "SMOOTH."
-   ]
-  },
-  {
-   "id": "e3_p05_easier",
-   "who": "PLAN",
-   "scene": 4,
-   "text": "Okay… that was easier.",
-   "caption": "OKAY… THAT WAS EASIER.",
-   "highlight": [
-    "EASIER."
-   ]
-  },
-  {
-   "id": "e3_c07_drill2",
-   "who": "CAPTAIN",
-   "scene": 5,
-   "text": "Drill two. Wide figure eights. Look through the turn, not at the cone.",
-   "caption": "DRILL TWO. WIDE FIGURE EIGHTS. LOOK THROUGH THE TURN, NOT AT THE CONE.",
-   "highlight": [
-    "LOOK",
-    "THROUGH",
-    "TURN,"
-   ]
-  },
-  {
-   "id": "e3_c08_located",
-   "who": "CAPTAIN",
-   "scene": 5,
-   "text": "Excellent. You've successfully located the cone.",
-   "caption": "EXCELLENT. YOU'VE SUCCESSFULLY LOCATED THE CONE.",
-   "highlight": [
-    "LOCATED"
-   ]
-  },
-  {
-   "id": "e3_k02_moved",
-   "who": "CREATOR",
-   "scene": 5,
-   "text": "The cone moved, bro.",
-   "caption": "THE CONE MOVED, BRO.",
-   "highlight": [
-    "MOVED,"
-   ]
-  },
-  {
-   "id": "e3_c09_drill3",
-   "who": "CAPTAIN",
-   "scene": 6,
-   "text": "Drill three. Both brakes. Squeeze, don't grab.",
-   "caption": "DRILL THREE. BOTH BRAKES. SQUEEZE, DON'T GRAB.",
-   "highlight": [
-    "BOTH",
-    "BRAKES.",
-    "SQUEEZE,"
-   ]
-  },
-  {
-   "id": "e3_p06_dirt",
-   "who": "PLAN",
-   "scene": 6,
-   "text": "Same on dirt?",
-   "caption": "SAME ON DIRT?",
-   "highlight": [
-    "DIRT?"
-   ]
-  },
-  {
-   "id": "e3_c09_room",
-   "who": "CAPTAIN",
-   "scene": 6,
-   "text": "Dirt grips less. Brake earlier, and give yourself room.",
-   "caption": "DIRT GRIPS LESS. BRAKE EARLIER, AND GIVE YOURSELF ROOM.",
-   "highlight": [
-    "LESS.",
-    "EARLIER,",
-    "ROOM."
-   ]
-  },
-  {
-   "id": "e3_c10_read",
-   "who": "CAPTAIN",
-   "scene": 7,
-   "text": "Read the road ahead. Loose gravel, ruts, potholes. Pick the firmer line.",
-   "caption": "READ THE ROAD AHEAD. LOOSE GRAVEL, RUTS, POTHOLES. PICK THE FIRMER LINE.",
-   "highlight": [
-    "AHEAD.",
-    "FIRMER",
-    "LINE."
-   ]
-  },
-  {
-   "id": "e3_c11_stop",
-   "who": "CAPTAIN",
-   "scene": 7,
-   "text": "Not sure? Stop and look. No good line, turn back.",
-   "caption": "NOT SURE? STOP AND LOOK. NO GOOD LINE, TURN BACK.",
-   "highlight": [
-    "STOP",
-    "TURN",
-    "BACK."
-   ]
-  },
-  {
-   "id": "e3_p03_arre",
-   "who": "PLAN",
-   "scene": 8,
-   "text": "Arre! That wasn't so difficult.",
-   "caption": "ARRE! THAT WASN'T SO DIFFICULT.",
-   "highlight": [
-    "ARRE!"
-   ]
-  },
-  {
-   "id": "e3_c12_better",
-   "who": "CAPTAIN",
-   "scene": 8,
-   "text": "Same motorcycle. Better rider.",
-   "caption": "SAME MOTORCYCLE. BETTER RIDER.",
-   "highlight": [
-    "BETTER",
-    "RIDER."
-   ]
-  },
-  {
-   "id": "e3_k03_hold",
-   "who": "CREATOR",
-   "scene": 8,
-   "text": "Hold that! One photo!",
-   "caption": "HOLD THAT! ONE PHOTO!",
-   "highlight": [
-    "PHOTO!"
-   ]
-  }
- ]
+  "delivery": "Teaching lines carry natural emphasis on the key words (look ahead, smooth, both brakes, firmer line). No slow cinematic narration.",
+  "lines": [
+    {
+      "id": "e3_p01_notadv",
+      "who": "PLAN",
+      "scene": 1,
+      "text": "Bhai, this is not an ADV. I'm not taking it in there.",
+      "caption": "BHAI, THIS IS NOT AN ADV. I'M NOT TAKING IT IN THERE.",
+      "highlight": [
+        "ADV."
+      ]
+    },
+    {
+      "id": "e3_k01_heavy",
+      "who": "CREATOR",
+      "scene": 1,
+      "text": "Wait… why is it so heavy when it's slow?",
+      "caption": "WAIT… WHY IS IT SO HEAVY WHEN IT'S SLOW?",
+      "highlight": [
+        "HEAVY"
+      ]
+    },
+    {
+      "id": "e3_c01_see",
+      "who": "CAPTAIN",
+      "scene": 1,
+      "text": "See that? Buying an adventure bike doesn't come with adventure riding skills.",
+      "caption": "SEE THAT? BUYING AN ADVENTURE BIKE DOESN'T COME WITH ADVENTURE RIDING SKILLS.",
+      "highlight": [
+        "SKILLS."
+      ]
+    },
+    {
+      "id": "e3_c02_start",
+      "who": "CAPTAIN",
+      "scene": 1,
+      "text": "Let's start with the bike you've got.",
+      "caption": "LET'S START WITH THE BIKE YOU'VE GOT.",
+      "highlight": [
+        "YOU'VE",
+        "GOT."
+      ]
+    },
+    {
+      "id": "e3_p02_classic",
+      "who": "PLAN",
+      "scene": 2,
+      "text": "So… my Classic can actually do this?",
+      "caption": "SO… MY CLASSIC CAN ACTUALLY DO THIS?",
+      "highlight": [
+        "CLASSIC"
+      ]
+    },
+    {
+      "id": "e3_c03_basics",
+      "who": "CAPTAIN",
+      "scene": 2,
+      "text": "You don't need modifications to learn the basics. But understand your tyres, ground clearance and your bike's limits.",
+      "caption": "YOU DON'T NEED MODIFICATIONS TO LEARN THE BASICS. BUT UNDERSTAND YOUR TYRES, GROUND CLEARANCE AND YOUR BIKE'S LIMITS.",
+      "highlight": [
+        "TYRES,",
+        "CLEARANCE",
+        "LIMITS."
+      ]
+    },
+    {
+      "id": "e3_c04_gearup",
+      "who": "CAPTAIN",
+      "scene": 2,
+      "text": "Wear your riding gear. Find a safe practice area. Start on firm, flat ground.",
+      "caption": "WEAR YOUR RIDING GEAR. FIND A SAFE PRACTICE AREA. START ON FIRM, FLAT GROUND.",
+      "highlight": [
+        "GEAR.",
+        "FIRM,",
+        "FLAT"
+      ]
+    },
+    {
+      "id": "e3_c05_body",
+      "who": "CAPTAIN",
+      "scene": 3,
+      "text": "Relax your arms and look ahead. Sit comfortably on smooth terrain. If your bike allows it, stand on the pegs over uneven ground, with your knees and elbows bent.",
+      "caption": "RELAX YOUR ARMS AND LOOK AHEAD. SIT COMFORTABLY ON SMOOTH TERRAIN. IF YOUR BIKE ALLOWS IT, STAND ON THE PEGS OVER UNEVEN GROUND, WITH YOUR KNEES AND ELBOWS BENT.",
+      "highlight": [
+        "RELAX",
+        "LOOK",
+        "AHEAD.",
+        "KNEES",
+        "ELBOWS",
+        "BENT."
+      ]
+    },
+    {
+      "id": "e3_c06_slow",
+      "who": "CAPTAIN",
+      "scene": 4,
+      "text": "First, ride slowly in a straight line. Use gentle throttle and the clutch's friction zone. No sudden inputs.",
+      "caption": "FIRST, RIDE SLOWLY IN A STRAIGHT LINE. USE GENTLE THROTTLE AND THE CLUTCH'S FRICTION ZONE. NO SUDDEN INPUTS.",
+      "highlight": [
+        "SLOWLY",
+        "FRICTION",
+        "ZONE.",
+        "SUDDEN"
+      ]
+    },
+    {
+      "id": "e3_c07_eights",
+      "who": "CAPTAIN",
+      "scene": 5,
+      "text": "Next, wide figure eights. Slow down before turning and look through the corner, not at the cone.",
+      "caption": "NEXT, WIDE FIGURE EIGHTS. SLOW DOWN BEFORE TURNING AND LOOK THROUGH THE CORNER, NOT AT THE CONE.",
+      "highlight": [
+        "FIGURE",
+        "EIGHTS.",
+        "LOOK",
+        "THROUGH"
+      ]
+    },
+    {
+      "id": "e3_c08_located",
+      "who": "CAPTAIN",
+      "scene": 5,
+      "text": "Excellent. You've successfully located the cone.",
+      "caption": "EXCELLENT. YOU'VE SUCCESSFULLY LOCATED THE CONE.",
+      "highlight": [
+        "LOCATED"
+      ]
+    },
+    {
+      "id": "e3_k02_moved",
+      "who": "CREATOR",
+      "scene": 5,
+      "text": "The cone moved, bro.",
+      "caption": "THE CONE MOVED, BRO.",
+      "highlight": [
+        "MOVED,"
+      ]
+    },
+    {
+      "id": "e3_c09_brake",
+      "who": "CAPTAIN",
+      "scene": 6,
+      "text": "Finally, practise controlled stops. Stay upright and apply both brakes progressively. Loose surfaces have less predictable grip, so avoid sudden braking.",
+      "caption": "FINALLY, PRACTISE CONTROLLED STOPS. STAY UPRIGHT AND APPLY BOTH BRAKES PROGRESSIVELY. LOOSE SURFACES HAVE LESS PREDICTABLE GRIP, SO AVOID SUDDEN BRAKING.",
+      "highlight": [
+        "BOTH",
+        "BRAKES",
+        "PROGRESSIVELY.",
+        "SUDDEN"
+      ]
+    },
+    {
+      "id": "e3_c10_read",
+      "who": "CAPTAIN",
+      "scene": 7,
+      "text": "Before entering a trail, look ahead. Spot loose rocks, ruts and deep patches. Pick the easier, firmer line instead of staring at the obstacle.",
+      "caption": "BEFORE ENTERING A TRAIL, LOOK AHEAD. SPOT LOOSE ROCKS, RUTS AND DEEP PATCHES. PICK THE EASIER, FIRMER LINE INSTEAD OF STARING AT THE OBSTACLE.",
+      "highlight": [
+        "LOOK",
+        "AHEAD.",
+        "FIRMER",
+        "LINE"
+      ]
+    },
+    {
+      "id": "e3_c11_unsure",
+      "who": "CAPTAIN",
+      "scene": 7,
+      "text": "If you're unsure, stop safely and assess it.",
+      "caption": "IF YOU'RE UNSURE, STOP SAFELY AND ASSESS IT.",
+      "highlight": [
+        "STOP",
+        "SAFELY"
+      ]
+    },
+    {
+      "id": "e3_p03_arre",
+      "who": "PLAN",
+      "scene": 8,
+      "text": "Arre! That wasn't so difficult.",
+      "caption": "ARRE! THAT WASN'T SO DIFFICULT.",
+      "highlight": [
+        "ARRE!"
+      ]
+    },
+    {
+      "id": "e3_c12_better",
+      "who": "CAPTAIN",
+      "scene": 8,
+      "text": "Same motorcycle. Better rider.",
+      "caption": "SAME MOTORCYCLE. BETTER RIDER.",
+      "highlight": [
+        "BETTER",
+        "RIDER."
+      ]
+    },
+    {
+      "id": "e3_k03_hold",
+      "who": "CREATOR",
+      "scene": 8,
+      "text": "Hold that! One photo!",
+      "caption": "HOLD THAT! ONE PHOTO!",
+      "highlight": [
+        "PHOTO!"
+      ]
+    }
+  ]
 }

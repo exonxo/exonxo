@@ -1,0 +1,1266 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e3_p01_notadv",
+   "file": "audio/vo/e3_p01_notadv.wav",
+   "durationSec": 4.74,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.01,
+     "endSec": 0.46
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.89,
+     "endSec": 1.159
+    },
+    {
+     "text": "IS",
+     "startSec": 1.159,
+     "endSec": 1.345
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.345,
+     "endSec": 1.614
+    },
+    {
+     "text": "AN",
+     "startSec": 1.614,
+     "endSec": 1.82
+    },
+    {
+     "text": "ADV.",
+     "startSec": 1.82,
+     "endSec": 2.42
+    },
+    {
+     "text": "I'M",
+     "startSec": 2.83,
+     "endSec": 3.173
+    },
+    {
+     "text": "NOT",
+     "startSec": 3.173,
+     "endSec": 3.44
+    },
+    {
+     "text": "TAKING",
+     "startSec": 3.55,
+     "endSec": 3.881
+    },
+    {
+     "text": "IT",
+     "startSec": 3.881,
+     "endSec": 4.135
+    },
+    {
+     "text": "IN",
+     "startSec": 4.135,
+     "endSec": 4.369
+    },
+    {
+     "text": "THERE.",
+     "startSec": 4.369,
+     "endSec": 4.7
+    }
+   ],
+   "whisperText": "Bye. This is not an ADV. I am not taking it in there.",
+   "matchScore": 0.921
+  },
+  {
+   "id": "e3_k00_bought",
+   "file": "audio/vo/e3_k00_bought.wav",
+   "durationSec": 1.6,
+   "durationFrames": 48,
+   "words": [
+    {
+     "text": "SHOULD'VE",
+     "startSec": 0.05,
+     "endSec": 0.333
+    },
+    {
+     "text": "BOUGHT",
+     "startSec": 0.333,
+     "endSec": 0.693
+    },
+    {
+     "text": "AN",
+     "startSec": 0.693,
+     "endSec": 0.886
+    },
+    {
+     "text": "ADV,",
+     "startSec": 0.886,
+     "endSec": 1.229
+    },
+    {
+     "text": "BHAI!",
+     "startSec": 1.229,
+     "endSec": 1.55
+    }
+   ],
+   "whisperText": "should have bought an ADV buy.",
+   "matchScore": 0.851
+  },
+  {
+   "id": "e3_k01_heavy",
+   "file": "audio/vo/e3_k01_heavy.wav",
+   "durationSec": 2.09,
+   "durationFrames": 63,
+   "words": [
+    {
+     "text": "WAIT\u2026",
+     "startSec": 0.04,
+     "endSec": 0.41
+    },
+    {
+     "text": "WHY",
+     "startSec": 0.64,
+     "endSec": 0.841
+    },
+    {
+     "text": "IS",
+     "startSec": 0.841,
+     "endSec": 0.961
+    },
+    {
+     "text": "IT",
+     "startSec": 0.961,
+     "endSec": 1.081
+    },
+    {
+     "text": "SO",
+     "startSec": 1.081,
+     "endSec": 1.194
+    },
+    {
+     "text": "HEAVY",
+     "startSec": 1.194,
+     "endSec": 1.38
+    },
+    {
+     "text": "WHEN",
+     "startSec": 1.38,
+     "endSec": 1.62
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.62,
+     "endSec": 1.8
+    },
+    {
+     "text": "SLOW?",
+     "startSec": 1.8,
+     "endSec": 2.04
+    }
+   ],
+   "whisperText": "Wait, why is it so heavy when it's slow?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c01_skills",
+   "file": "audio/vo/e3_c01_skills.wav",
+   "durationSec": 2.16,
+   "durationFrames": 65,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.254
+    },
+    {
+     "text": "ADV",
+     "startSec": 0.254,
+     "endSec": 0.598
+    },
+    {
+     "text": "DIDN'T",
+     "startSec": 0.598,
+     "endSec": 1.184
+    },
+    {
+     "text": "COME",
+     "startSec": 1.184,
+     "endSec": 1.424
+    },
+    {
+     "text": "WITH",
+     "startSec": 1.424,
+     "endSec": 1.664
+    },
+    {
+     "text": "THE",
+     "startSec": 1.664,
+     "endSec": 1.835
+    },
+    {
+     "text": "SKILLS.",
+     "startSec": 1.835,
+     "endSec": 2.12
+    }
+   ],
+   "whisperText": "The ADV did not come with the skills.",
+   "matchScore": 0.982
+  },
+  {
+   "id": "e3_p01b_point",
+   "file": "audio/vo/e3_p01b_point.wav",
+   "durationSec": 1.81,
+   "durationFrames": 55,
+   "words": [
+    {
+     "text": "OKAY,",
+     "startSec": 0.02,
+     "endSec": 0.344
+    },
+    {
+     "text": "OKAY.",
+     "startSec": 0.68,
+     "endSec": 0.92
+    },
+    {
+     "text": "POINT",
+     "startSec": 1.16,
+     "endSec": 1.266
+    },
+    {
+     "text": "TAKEN.",
+     "startSec": 1.266,
+     "endSec": 1.76
+    }
+   ],
+   "whisperText": "Okay, okay, point taken.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c02_start",
+   "file": "audio/vo/e3_c02_start.wav",
+   "durationSec": 1.59,
+   "durationFrames": 48,
+   "words": [
+    {
+     "text": "LET'S",
+     "startSec": 0.01,
+     "endSec": 0.123
+    },
+    {
+     "text": "START",
+     "startSec": 0.123,
+     "endSec": 0.423
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.423,
+     "endSec": 0.638
+    },
+    {
+     "text": "THE",
+     "startSec": 0.638,
+     "endSec": 0.818
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.818,
+     "endSec": 0.967
+    },
+    {
+     "text": "YOU'VE",
+     "startSec": 0.967,
+     "endSec": 1.3
+    },
+    {
+     "text": "GOT.",
+     "startSec": 1.3,
+     "endSec": 1.55
+    }
+   ],
+   "whisperText": "Let's start with the bite you have got.",
+   "matchScore": 0.931
+  },
+  {
+   "id": "e3_p02_classic",
+   "file": "audio/vo/e3_p02_classic.wav",
+   "durationSec": 2.13,
+   "durationFrames": 64,
+   "words": [
+    {
+     "text": "SO\u2026",
+     "startSec": 0.01,
+     "endSec": 0.186
+    },
+    {
+     "text": "MY",
+     "startSec": 0.186,
+     "endSec": 0.45
+    },
+    {
+     "text": "CLASSIC",
+     "startSec": 0.45,
+     "endSec": 0.877
+    },
+    {
+     "text": "CAN",
+     "startSec": 0.877,
+     "endSec": 1.057
+    },
+    {
+     "text": "ACTUALLY",
+     "startSec": 1.057,
+     "endSec": 1.507
+    },
+    {
+     "text": "DO",
+     "startSec": 1.507,
+     "endSec": 1.816
+    },
+    {
+     "text": "THIS?",
+     "startSec": 1.816,
+     "endSec": 2.08
+    }
+   ],
+   "whisperText": "So my classic can actually do this.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c03_know",
+   "file": "audio/vo/e3_c03_know.wav",
+   "durationSec": 5.21,
+   "durationFrames": 157,
+   "words": [
+    {
+     "text": "ON",
+     "startSec": 0.01,
+     "endSec": 0.248
+    },
+    {
+     "text": "EASY",
+     "startSec": 0.248,
+     "endSec": 0.58
+    },
+    {
+     "text": "TRAILS,",
+     "startSec": 0.58,
+     "endSec": 0.94
+    },
+    {
+     "text": "YES.",
+     "startSec": 1.26,
+     "endSec": 1.44
+    },
+    {
+     "text": "JUST",
+     "startSec": 1.89,
+     "endSec": 2.111
+    },
+    {
+     "text": "KNOW",
+     "startSec": 2.111,
+     "endSec": 2.357
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.357,
+     "endSec": 2.602
+    },
+    {
+     "text": "TYRES,",
+     "startSec": 2.602,
+     "endSec": 3.02
+    },
+    {
+     "text": "YOUR",
+     "startSec": 3.34,
+     "endSec": 3.39
+    },
+    {
+     "text": "GROUND",
+     "startSec": 3.42,
+     "endSec": 3.47
+    },
+    {
+     "text": "CLEARANCE",
+     "startSec": 3.467,
+     "endSec": 3.917
+    },
+    {
+     "text": "AND",
+     "startSec": 3.917,
+     "endSec": 4.29
+    },
+    {
+     "text": "YOUR",
+     "startSec": 4.44,
+     "endSec": 4.694
+    },
+    {
+     "text": "LIMITS.",
+     "startSec": 4.694,
+     "endSec": 5.16
+    }
+   ],
+   "whisperText": "On easy trails, yes, just know your tyres, your ground clearance and your limits.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c04_gear",
+   "file": "audio/vo/e3_c04_gear.wav",
+   "durationSec": 4.44,
+   "durationFrames": 134,
+   "words": [
+    {
+     "text": "WEAR",
+     "startSec": 0.02,
+     "endSec": 0.234
+    },
+    {
+     "text": "FULL",
+     "startSec": 0.234,
+     "endSec": 0.498
+    },
+    {
+     "text": "RIDING",
+     "startSec": 0.498,
+     "endSec": 0.858
+    },
+    {
+     "text": "GEAR.",
+     "startSec": 0.858,
+     "endSec": 1.17
+    },
+    {
+     "text": "PICK",
+     "startSec": 1.42,
+     "endSec": 1.593
+    },
+    {
+     "text": "A",
+     "startSec": 1.593,
+     "endSec": 1.679
+    },
+    {
+     "text": "SAFE",
+     "startSec": 1.679,
+     "endSec": 1.919
+    },
+    {
+     "text": "PLACE.",
+     "startSec": 1.919,
+     "endSec": 2.38
+    },
+    {
+     "text": "FIRM,",
+     "startSec": 2.71,
+     "endSec": 3.25
+    },
+    {
+     "text": "FLAT",
+     "startSec": 3.51,
+     "endSec": 3.813
+    },
+    {
+     "text": "GROUND.",
+     "startSec": 3.813,
+     "endSec": 4.39
+    }
+   ],
+   "whisperText": "Wear full riding gear, pick a safe place, firm, flat ground.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c05_loose",
+   "file": "audio/vo/e3_c05_loose.wav",
+   "durationSec": 2.37,
+   "durationFrames": 72,
+   "words": [
+    {
+     "text": "ARMS",
+     "startSec": 0.01,
+     "endSec": 0.358
+    },
+    {
+     "text": "LOOSE.",
+     "startSec": 0.358,
+     "endSec": 0.73
+    },
+    {
+     "text": "EYES",
+     "startSec": 1.04,
+     "endSec": 1.097
+    },
+    {
+     "text": "UP,",
+     "startSec": 1.085,
+     "endSec": 1.47
+    },
+    {
+     "text": "FAR",
+     "startSec": 1.77,
+     "endSec": 1.87
+    },
+    {
+     "text": "AHEAD.",
+     "startSec": 1.77,
+     "endSec": 2.33
+    }
+   ],
+   "whisperText": "Arms loose, eyes up, far ahead.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_p04_stand",
+   "file": "audio/vo/e3_p04_stand.wav",
+   "durationSec": 1.37,
+   "durationFrames": 42,
+   "words": [
+    {
+     "text": "DO",
+     "startSec": 0.02,
+     "endSec": 0.174
+    },
+    {
+     "text": "I",
+     "startSec": 0.174,
+     "endSec": 0.351
+    },
+    {
+     "text": "STAND",
+     "startSec": 0.351,
+     "endSec": 0.681
+    },
+    {
+     "text": "UP",
+     "startSec": 0.681,
+     "endSec": 0.86
+    },
+    {
+     "text": "LIKE",
+     "startSec": 0.86,
+     "endSec": 1.1
+    },
+    {
+     "text": "HIM?",
+     "startSec": 1.1,
+     "endSec": 1.32
+    }
+   ],
+   "whisperText": "Do I stand up like him?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c05_stand",
+   "file": "audio/vo/e3_c05_stand.wav",
+   "durationSec": 3.71,
+   "durationFrames": 112,
+   "words": [
+    {
+     "text": "ONLY",
+     "startSec": 0.01,
+     "endSec": 0.146
+    },
+    {
+     "text": "IF",
+     "startSec": 0.146,
+     "endSec": 0.266
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.266,
+     "endSec": 0.407
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.407,
+     "endSec": 0.495
+    },
+    {
+     "text": "ALLOWS",
+     "startSec": 0.495,
+     "endSec": 0.803
+    },
+    {
+     "text": "IT.",
+     "startSec": 0.803,
+     "endSec": 1.05
+    },
+    {
+     "text": "KNEES",
+     "startSec": 1.29,
+     "endSec": 1.37
+    },
+    {
+     "text": "AND",
+     "startSec": 1.37,
+     "endSec": 1.499
+    },
+    {
+     "text": "ELBOWS",
+     "startSec": 1.499,
+     "endSec": 1.859
+    },
+    {
+     "text": "BENT,",
+     "startSec": 1.859,
+     "endSec": 2.35
+    },
+    {
+     "text": "THEY",
+     "startSec": 2.59,
+     "endSec": 2.659
+    },
+    {
+     "text": "SOAK",
+     "startSec": 2.617,
+     "endSec": 2.974
+    },
+    {
+     "text": "UP",
+     "startSec": 2.974,
+     "endSec": 3.18
+    },
+    {
+     "text": "THE",
+     "startSec": 3.18,
+     "endSec": 3.36
+    },
+    {
+     "text": "BUMPS.",
+     "startSec": 3.36,
+     "endSec": 3.66
+    }
+   ],
+   "whisperText": "Only if your bike allows it. Knees and elbows bent, they soak up the bumps.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c06_drill1",
+   "file": "audio/vo/e3_c06_drill1.wav",
+   "durationSec": 4.75,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "DRILL",
+     "startSec": 0.0,
+     "endSec": 0.302
+    },
+    {
+     "text": "ONE.",
+     "startSec": 0.302,
+     "endSec": 0.56
+    },
+    {
+     "text": "A",
+     "startSec": 0.87,
+     "endSec": 0.985
+    },
+    {
+     "text": "SLOW,",
+     "startSec": 0.985,
+     "endSec": 1.225
+    },
+    {
+     "text": "STRAIGHT",
+     "startSec": 1.225,
+     "endSec": 1.675
+    },
+    {
+     "text": "LINE.",
+     "startSec": 1.675,
+     "endSec": 2.12
+    },
+    {
+     "text": "GENTLE",
+     "startSec": 2.49,
+     "endSec": 2.91
+    },
+    {
+     "text": "THROTTLE,",
+     "startSec": 2.91,
+     "endSec": 3.47
+    },
+    {
+     "text": "FEATHER",
+     "startSec": 3.83,
+     "endSec": 3.971
+    },
+    {
+     "text": "THE",
+     "startSec": 3.971,
+     "endSec": 4.35
+    },
+    {
+     "text": "CLUTCH.",
+     "startSec": 4.35,
+     "endSec": 4.71
+    }
+   ],
+   "whisperText": "Drill one. A slow straight line. Gem to throttle. Feather the clutch.",
+   "matchScore": 0.954
+  },
+  {
+   "id": "e3_c06_relax",
+   "file": "audio/vo/e3_c06_relax.wav",
+   "durationSec": 3.09,
+   "durationFrames": 93,
+   "words": [
+    {
+     "text": "RELAX.",
+     "startSec": 0.02,
+     "endSec": 0.58
+    },
+    {
+     "text": "SMOOTH.",
+     "startSec": 0.86,
+     "endSec": 1.35
+    },
+    {
+     "text": "NO",
+     "startSec": 1.87,
+     "endSec": 2.2
+    },
+    {
+     "text": "SUDDEN",
+     "startSec": 2.2,
+     "endSec": 2.602
+    },
+    {
+     "text": "INPUTS.",
+     "startSec": 2.602,
+     "endSec": 3.05
+    }
+   ],
+   "whisperText": "Relax. Smooth. No sudden inputs.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_p05_easier",
+   "file": "audio/vo/e3_p05_easier.wav",
+   "durationSec": 2.1,
+   "durationFrames": 63,
+   "words": [
+    {
+     "text": "OKAY\u2026",
+     "startSec": 0.04,
+     "endSec": 0.59
+    },
+    {
+     "text": "THAT",
+     "startSec": 1.17,
+     "endSec": 1.5
+    },
+    {
+     "text": "WAS",
+     "startSec": 1.5,
+     "endSec": 1.68
+    },
+    {
+     "text": "EASIER.",
+     "startSec": 1.68,
+     "endSec": 2.04
+    }
+   ],
+   "whisperText": "Okay, that was easier.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c07_drill2",
+   "file": "audio/vo/e3_c07_drill2.wav",
+   "durationSec": 4.86,
+   "durationFrames": 146,
+   "words": [
+    {
+     "text": "DRILL",
+     "startSec": 0.03,
+     "endSec": 0.33
+    },
+    {
+     "text": "TWO.",
+     "startSec": 0.42,
+     "endSec": 0.6
+    },
+    {
+     "text": "WIDE",
+     "startSec": 1.03,
+     "endSec": 1.135
+    },
+    {
+     "text": "FIGURE",
+     "startSec": 1.135,
+     "endSec": 1.605
+    },
+    {
+     "text": "EIGHTS.",
+     "startSec": 1.605,
+     "endSec": 2.39
+    },
+    {
+     "text": "LOOK",
+     "startSec": 2.81,
+     "endSec": 3.01
+    },
+    {
+     "text": "THROUGH",
+     "startSec": 3.11,
+     "endSec": 3.299
+    },
+    {
+     "text": "THE",
+     "startSec": 3.299,
+     "endSec": 3.479
+    },
+    {
+     "text": "TURN,",
+     "startSec": 3.479,
+     "endSec": 3.76
+    },
+    {
+     "text": "NOT",
+     "startSec": 4.0,
+     "endSec": 4.221
+    },
+    {
+     "text": "AT",
+     "startSec": 4.221,
+     "endSec": 4.385
+    },
+    {
+     "text": "THE",
+     "startSec": 4.385,
+     "endSec": 4.565
+    },
+    {
+     "text": "CONE.",
+     "startSec": 4.565,
+     "endSec": 4.81
+    }
+   ],
+   "whisperText": "Drill two, wide figure eights, look through the turn, not at the cone.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c08_located",
+   "file": "audio/vo/e3_c08_located.wav",
+   "durationSec": 2.88,
+   "durationFrames": 87,
+   "words": [
+    {
+     "text": "EXCELLENT.",
+     "startSec": 0.03,
+     "endSec": 0.47
+    },
+    {
+     "text": "YOU'VE",
+     "startSec": 0.97,
+     "endSec": 1.285
+    },
+    {
+     "text": "SUCCESSFULLY",
+     "startSec": 1.285,
+     "endSec": 1.735
+    },
+    {
+     "text": "LOCATED",
+     "startSec": 1.735,
+     "endSec": 2.39
+    },
+    {
+     "text": "THE",
+     "startSec": 2.39,
+     "endSec": 2.57
+    },
+    {
+     "text": "CONE.",
+     "startSec": 2.57,
+     "endSec": 2.81
+    }
+   ],
+   "whisperText": "Excellent. You have successfully located the cone.",
+   "matchScore": 0.976
+  },
+  {
+   "id": "e3_k02_moved",
+   "file": "audio/vo/e3_k02_moved.wav",
+   "durationSec": 1.41,
+   "durationFrames": 43,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.279
+    },
+    {
+     "text": "CONE",
+     "startSec": 0.279,
+     "endSec": 0.545
+    },
+    {
+     "text": "MOVED,",
+     "startSec": 0.545,
+     "endSec": 1.024
+    },
+    {
+     "text": "BRO.",
+     "startSec": 1.024,
+     "endSec": 1.37
+    }
+   ],
+   "whisperText": "The cone moved bro.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c09_drill3",
+   "file": "audio/vo/e3_c09_drill3.wav",
+   "durationSec": 4.006,
+   "durationFrames": 121,
+   "words": [
+    {
+     "text": "DRILL",
+     "startSec": 0.01,
+     "endSec": 0.21
+    },
+    {
+     "text": "THREE.",
+     "startSec": 0.21,
+     "endSec": 0.64,
+     "interpolated": true
+    },
+    {
+     "text": "BOTH",
+     "startSec": 0.93,
+     "endSec": 1.319
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 1.319,
+     "endSec": 1.78
+    },
+    {
+     "text": "SQUEEZE,",
+     "startSec": 1.97,
+     "endSec": 2.63
+    },
+    {
+     "text": "DON'T",
+     "startSec": 3.02,
+     "endSec": 3.509
+    },
+    {
+     "text": "GRAB.",
+     "startSec": 3.509,
+     "endSec": 3.97
+    }
+   ],
+   "whisperText": "Drill 3. Both brakes. Squeeze. Do not grab.",
+   "matchScore": 0.896
+  },
+  {
+   "id": "e3_p06_dirt",
+   "file": "audio/vo/e3_p06_dirt.wav",
+   "durationSec": 1.03,
+   "durationFrames": 31,
+   "words": [
+    {
+     "text": "SAME",
+     "startSec": 0.01,
+     "endSec": 0.383
+    },
+    {
+     "text": "ON",
+     "startSec": 0.383,
+     "endSec": 0.657
+    },
+    {
+     "text": "DIRT?",
+     "startSec": 0.657,
+     "endSec": 0.98
+    }
+   ],
+   "whisperText": "Same on dirt.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c09_room",
+   "file": "audio/vo/e3_c09_room.wav",
+   "durationSec": 3.57,
+   "durationFrames": 108,
+   "words": [
+    {
+     "text": "DIRT",
+     "startSec": 0.01,
+     "endSec": 0.317
+    },
+    {
+     "text": "GRIPS",
+     "startSec": 0.317,
+     "endSec": 0.625
+    },
+    {
+     "text": "LESS.",
+     "startSec": 0.625,
+     "endSec": 1.05
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 1.19,
+     "endSec": 1.338
+    },
+    {
+     "text": "EARLIER,",
+     "startSec": 1.338,
+     "endSec": 1.99
+    },
+    {
+     "text": "AND",
+     "startSec": 2.21,
+     "endSec": 2.52
+    },
+    {
+     "text": "GIVE",
+     "startSec": 2.52,
+     "endSec": 2.76
+    },
+    {
+     "text": "YOURSELF",
+     "startSec": 2.76,
+     "endSec": 3.21
+    },
+    {
+     "text": "ROOM.",
+     "startSec": 3.21,
+     "endSec": 3.52
+    }
+   ],
+   "whisperText": "Dirt grips less, break earlier and give yourself room.",
+   "matchScore": 0.977
+  },
+  {
+   "id": "e3_c10_read",
+   "file": "audio/vo/e3_c10_read.wav",
+   "durationSec": 4.97,
+   "durationFrames": 150,
+   "words": [
+    {
+     "text": "READ",
+     "startSec": 0.05,
+     "endSec": 0.199
+    },
+    {
+     "text": "THE",
+     "startSec": 0.199,
+     "endSec": 0.379
+    },
+    {
+     "text": "ROAD",
+     "startSec": 0.379,
+     "endSec": 0.619
+    },
+    {
+     "text": "AHEAD.",
+     "startSec": 0.619,
+     "endSec": 0.95
+    },
+    {
+     "text": "LOOSE",
+     "startSec": 1.31,
+     "endSec": 1.634
+    },
+    {
+     "text": "GRAVEL,",
+     "startSec": 1.634,
+     "endSec": 2.04
+    },
+    {
+     "text": "RUTS,",
+     "startSec": 2.33,
+     "endSec": 2.82
+    },
+    {
+     "text": "POTHOLES.",
+     "startSec": 2.9,
+     "endSec": 3.54
+    },
+    {
+     "text": "PICK",
+     "startSec": 4.01,
+     "endSec": 4.175
+    },
+    {
+     "text": "THE",
+     "startSec": 4.175,
+     "endSec": 4.355
+    },
+    {
+     "text": "FIRMER",
+     "startSec": 4.355,
+     "endSec": 4.674
+    },
+    {
+     "text": "LINE.",
+     "startSec": 4.674,
+     "endSec": 4.92
+    }
+   ],
+   "whisperText": "read the road ahead, loose gravel, ruts, potholes, pick the former line",
+   "matchScore": 0.982
+  },
+  {
+   "id": "e3_c11_stop",
+   "file": "audio/vo/e3_c11_stop.wav",
+   "durationSec": 3.57,
+   "durationFrames": 108,
+   "words": [
+    {
+     "text": "NOT",
+     "startSec": 0.01,
+     "endSec": 0.221
+    },
+    {
+     "text": "SURE?",
+     "startSec": 0.221,
+     "endSec": 0.55
+    },
+    {
+     "text": "STOP",
+     "startSec": 0.86,
+     "endSec": 0.946
+    },
+    {
+     "text": "AND",
+     "startSec": 0.894,
+     "endSec": 1.237
+    },
+    {
+     "text": "LOOK.",
+     "startSec": 1.237,
+     "endSec": 1.58
+    },
+    {
+     "text": "NO",
+     "startSec": 1.96,
+     "endSec": 2.247
+    },
+    {
+     "text": "GOOD",
+     "startSec": 2.247,
+     "endSec": 2.487
+    },
+    {
+     "text": "LINE,",
+     "startSec": 2.487,
+     "endSec": 2.83
+    },
+    {
+     "text": "TURN",
+     "startSec": 3.02,
+     "endSec": 3.39
+    },
+    {
+     "text": "BACK.",
+     "startSec": 3.47,
+     "endSec": 3.52
+    }
+   ],
+   "whisperText": "Not sure? Stop and look. No good line, turn back.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_p03_arre",
+   "file": "audio/vo/e3_p03_arre.wav",
+   "durationSec": 2.38,
+   "durationFrames": 72,
+   "words": [
+    {
+     "text": "ARRE!",
+     "startSec": 0.01,
+     "endSec": 0.43
+    },
+    {
+     "text": "THAT",
+     "startSec": 0.63,
+     "endSec": 0.993
+    },
+    {
+     "text": "WASN'T",
+     "startSec": 0.993,
+     "endSec": 1.64
+    },
+    {
+     "text": "SO",
+     "startSec": 1.64,
+     "endSec": 1.89
+    },
+    {
+     "text": "DIFFICULT.",
+     "startSec": 1.89,
+     "endSec": 2.34
+    }
+   ],
+   "whisperText": "Aye, that was not so difficult.",
+   "matchScore": 0.917
+  },
+  {
+   "id": "e3_c12_better",
+   "file": "audio/vo/e3_c12_better.wav",
+   "durationSec": 2.11,
+   "durationFrames": 64,
+   "words": [
+    {
+     "text": "SAME",
+     "startSec": 0.0,
+     "endSec": 0.371
+    },
+    {
+     "text": "MOTORCYCLE.",
+     "startSec": 0.371,
+     "endSec": 0.99
+    },
+    {
+     "text": "BETTER",
+     "startSec": 1.33,
+     "endSec": 1.639
+    },
+    {
+     "text": "RIDER.",
+     "startSec": 1.639,
+     "endSec": 2.06
+    }
+   ],
+   "whisperText": "Same motorcycle, better rider.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_k03_hold",
+   "file": "audio/vo/e3_k03_hold.wav",
+   "durationSec": 1.66,
+   "durationFrames": 50,
+   "words": [
+    {
+     "text": "HOLD",
+     "startSec": 0.04,
+     "endSec": 0.325
+    },
+    {
+     "text": "THAT!",
+     "startSec": 0.325,
+     "endSec": 0.67
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.93,
+     "endSec": 1.31
+    },
+    {
+     "text": "PHOTO!",
+     "startSec": 1.31,
+     "endSec": 1.61
+    }
+   ],
+   "whisperText": "Hold that one photo",
+   "matchScore": 1.0
+  }
+ ]
+}
