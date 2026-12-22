@@ -266,9 +266,11 @@ export const HighwaySide: React.FC<{
   milestoneRoad?: string;
   /** hide the NH milestones */
   noMilestones?: boolean;
+  /** no dashed lane line (it runs behind burned-in captions at y 1318-1334) */
+  noLaneLine?: boolean;
 }> = ({frame, scroll, time = 'morning', children, speedBlur = 1, milestoneKm = 42, hideForeground = false, dhabaSign = true,
   condition = 'highway', fogDensity, limitSign, limitSignX = 520, limitSignEvery = 0,
-  routeSign, routeSignX = 700, routeSignEvery = 0, routeSignRows, milestonePlace = 'KOLKATA', milestoneRoad = 'NH 16', noMilestones = false}) => {
+  routeSign, routeSignX = 700, routeSignEvery = 0, routeSignRows, milestonePlace = 'KOLKATA', milestoneRoad = 'NH 16', noMilestones = false, noLaneLine = false}) => {
   const p = PAL[time];
   const id = useSvgId('hw');
   const golden = time === 'golden';
@@ -661,12 +663,12 @@ export const HighwaySide: React.FC<{
         {/* far edge line (white, continuous) */}
         <rect x={0} y={roadTop + 28} width={W} height={9} fill={p.line} />
         {/* lane line dashes */}
-        {Array.from({length: 3}).map((_, i) => {
+        {noLaneLine ? null : Array.from({length: 3}).map((_, i) => {
           const x = i * dashPeriod - dashOff;
           return <path key={i} d={`M ${tok(x)} 1318 L ${tok(x + dashLen)} 1318 L ${tok(x + dashLen - 10)} 1334 L ${tok(x - 10)} 1334 Z`} fill={p.line} />;
         })}
         {/* road studs (cat's eyes) */}
-        {Array.from({length: 8}).map((_, i) => {
+        {noLaneLine ? null : Array.from({length: 8}).map((_, i) => {
           const x = i * 300 - wrap(scroll, 300);
           return (
             <g key={i}>

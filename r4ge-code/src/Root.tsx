@@ -17,6 +17,9 @@ import {Ep04Cover} from './episodes/ep04/Cover';
 import {Episode05, Episode05Audio, EP05_DEFAULTS} from './episodes/ep05/Episode05';
 import {EP05_DURATION} from './episodes/ep05/timeline';
 import {Ep05Cover} from './episodes/ep05/Cover';
+import {Short01, Short01Audio, SHORT01_DEFAULTS} from './episodes/short01/Short01';
+import {Short01Cover} from './episodes/short01/Cover';
+import {SHORT01_DURATION} from './episodes/short01/timeline';
 import {Ep03Cover} from './episodes/ep03/Cover';
 import {Ep02Cover} from './episodes/ep02/Cover';
 import {Ep01HookCover} from './episodes/ep01/HookCover';
@@ -100,6 +103,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep05" component={Episode05} durationInFrames={EP05_DURATION} defaultProps={EP05_DEFAULTS} {...VIDEO} />
     <Composition id="Ep05Audio" component={Episode05Audio} durationInFrames={EP05_DURATION} defaultProps={EP05_DEFAULTS} {...VIDEO} />
     <Composition id="Ep05Cover" component={Ep05Cover} durationInFrames={1} {...VIDEO} />
+    {/* Short 01 "1 second = 17 metres" (single-lesson Reel): npx remotion render Short01 out/R4GE-Code-Short01.mp4 */}
+    <Composition id="Short01" component={Short01} durationInFrames={SHORT01_DURATION} defaultProps={SHORT01_DEFAULTS} {...VIDEO} />
+    <Composition id="Short01Cover" component={Short01Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Short01Audio" component={Short01Audio} durationInFrames={SHORT01_DURATION} defaultProps={SHORT01_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
