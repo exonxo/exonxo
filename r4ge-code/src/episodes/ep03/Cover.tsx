@@ -22,10 +22,10 @@ import {BIKE_OF, FrameSvg, LOOK, Place} from './scenes/common';
 const SET_DY = 70;
 /** slanted top edge of the window (left y, right y) */
 const EDGE = {l: 958, r: 884};
-type CoverRider = {who: 'CAPTAIN' | 'PLAN'; x: number; y: number; s: number; pose: 'crossed' | 'thumbsUp'; turn: number; tilt: number; bx: number; by: number; bs: number};
+type CoverRider = {who: 'CAPTAIN' | 'PLAN'; x: number; y: number; s: number; pose: 'crossed' | 'handsOnHips'; turn: number; tilt: number; bx: number; by: number; bs: number};
 const RIDERS: CoverRider[] = [
-  {who: 'CAPTAIN', x: 320, y: 1418, s: 3.0, pose: 'crossed', turn: 0.1, tilt: -3, bx: 75, by: 1478, bs: 2.7},
-  {who: 'PLAN', x: 775, y: 1520, s: 3.1, pose: 'thumbsUp', turn: -0.1, tilt: 4, bx: 480, by: 1628, bs: 2.9},
+  {who: 'CAPTAIN', x: 345, y: 1418, s: 3.0, pose: 'crossed', turn: 0.1, tilt: -3, bx: 112, by: 1478, bs: 2.6},
+  {who: 'PLAN', x: 795, y: 1520, s: 3.1, pose: 'handsOnHips', turn: -0.1, tilt: 4, bx: 500, by: 1628, bs: 2.9},
 ];
 
 export const Ep03Cover: React.FC = () => {
