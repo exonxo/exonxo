@@ -135,6 +135,23 @@ const ThrottleArc: React.FC<{x: number; y: number; r: number; v: number; k: numb
   );
 };
 
+/** Riding shots: the gauge floats ahead of the rider, tied to his hand by a leader (never over his body). */
+const GAUGE_DX = 150;
+const GAUGE_DY = -205;
+const FloatGauge: React.FC<{grip: number[]; v: number; bad?: boolean; mark: number}> = ({grip, v, bad = false, mark}) => {
+  const x = grip[0] + GAUGE_DX;
+  const y = grip[1] + GAUGE_DY;
+  return (
+    <g>
+      <path d={`M ${x} ${y} L ${grip[0]} ${grip[1]}`} stroke="#161516" strokeWidth={9} strokeLinecap="round" />
+      <path d={`M ${x} ${y} L ${grip[0]} ${grip[1]}`} stroke="#F4F1EA" strokeWidth={4} strokeLinecap="round" />
+      <circle cx={grip[0]} cy={grip[1]} r={9} fill="#F4F1EA" stroke="#161516" strokeWidth={4} />
+      <ThrottleArc x={x} y={y} r={120} v={v} k={1} bad={bad} w={16} />
+      <VerdictMark x={x} y={y + 6} r={46} kind={bad ? 'bad' : 'good'} k={mark} />
+    </g>
+  );
+};
+
 const HAND_CAM: CamSpec = {s: 2.4, fx: 560, fy: 1153};
 const ShotThrottle: React.FC<{f: number}> = ({f}) => {
   const t = f - THROTTLE_IN;
@@ -241,7 +258,6 @@ const ShotTense: React.FC<{f: number}> = ({f}) => {
   const c = laneCam(1.14, 540);
   const grip = camPt(c, rigPt(V, bx, L.laneY, PX, STIFF.hand, dive));
   const head = STIFF.head;
-  const mark = camPt(c, [bx + 250, L.laneY - 330]);
   return (
     <AbsoluteFill>
       <Cam {...c}>
@@ -254,8 +270,7 @@ const ShotTense: React.FC<{f: number}> = ({f}) => {
       </Cam>
       <AbsoluteFill>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-          <ThrottleArc x={grip[0]} y={grip[1]} r={120} v={0.08 + 0.8 * Math.pow(surge(i + 2), 3)} k={1} bad w={16} />
-          <VerdictMark x={mark[0]} y={mark[1]} r={60} kind="bad" k={popK(f, BAD_AT, 9)} />
+          <FloatGauge grip={grip} v={0.08 + 0.8 * Math.pow(surge(i + 2), 3)} bad mark={popK(f, BAD_AT, 9)} />
         </svg>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -292,7 +307,6 @@ const ShotRepeat: React.FC<{f: number}> = ({f}) => {
   const scroll = repWx(f) - bx;
   const c = laneCam(1.14 + 0.05 * ramp(f, REPEAT_IN, DIRT_IN, EASE.inOut), 540);
   const grip = camPt(c, rigPt(V, bx, L.laneY, PX, RELAXED.hand));
-  const mark = camPt(c, [bx + 250, L.laneY - 330]);
   return (
     <AbsoluteFill>
       <Cam {...c}>
@@ -303,8 +317,7 @@ const ShotRepeat: React.FC<{f: number}> = ({f}) => {
       </Cam>
       <AbsoluteFill>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-          <ThrottleArc x={grip[0]} y={grip[1]} r={120} v={0.2 + 0.015 * Math.sin(f / 6)} k={1} w={16} />
-          <VerdictMark x={mark[0]} y={mark[1]} r={60} kind="good" k={popK(f, GOOD_AT, 9)} />
+          <FloatGauge grip={grip} v={0.2 + 0.015 * Math.sin(f / 6)} mark={popK(f, GOOD_AT, 9)} />
         </svg>
       </AbsoluteFill>
     </AbsoluteFill>

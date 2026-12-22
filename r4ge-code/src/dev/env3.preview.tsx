@@ -7,6 +7,7 @@ import {PRACTICE, PracticeGround, type PracticeFocus} from '../components/env/ep
 import {PRACTICE_LANE, PracticeLane} from '../components/env/ep03/PracticeLane';
 import {EASY_TRAIL, EasyTrail} from '../components/env/ep03/EasyTrail';
 import {TRAIL_CHASE, TrailChase} from '../components/env/ep03/TrailChase';
+import {ROUGH_ROAD, RoughRoadShowcase} from '../components/env/ep03/RoughRoadShowcase';
 import {RiderRear} from '../components/signals/RiderRear';
 import {CONE, ConeFallen, ConeKnock, ConeSide, ConeTop} from '../components/env/ep03/Cones';
 
@@ -119,7 +120,7 @@ const Practice: React.FC<{focus?: PracticeFocus; guides?: boolean; empty?: boole
 
 /* ------------------------------------------------------------------ PracticeLane */
 
-const Lane: React.FC<{surface: 'paved' | 'dirt'; guides?: boolean; knock?: boolean}> = ({surface, guides = true, knock}) => {
+const Lane: React.FC<{surface: 'paved' | 'dirt' | 'gravel'; guides?: boolean; knock?: boolean; rough?: number}> = ({surface, guides = true, knock, rough}) => {
   const f = useCurrentFrame();
   const L = PRACTICE_LANE;
   // walking pace ≈ 6 km/h ≈ 5.6 cm/frame → 13 px/frame at 2.4 px/cm; the bike stays centred
@@ -130,6 +131,7 @@ const Lane: React.FC<{surface: 'paved' | 'dirt'; guides?: boolean; knock?: boole
       <PracticeLane
         frame={f}
         surface={surface}
+        rough={rough}
         scroll={scroll}
         markers={{start: 200, brakeZone: [1400, 1900], stopBox: [2000, 2260]}}
         cones={[
@@ -148,18 +150,25 @@ const Lane: React.FC<{surface: 'paved' | 'dirt'; guides?: boolean; knock?: boole
 
 /* ------------------------------------------------------------------ EasyTrail */
 
-const Trail: React.FC<{guides?: boolean}> = ({guides = true}) => {
+const Trail: React.FC<{guides?: boolean; hazards?: boolean; empty?: boolean}> = ({guides = true, hazards, empty}) => {
   const f = useCurrentFrame();
   const T = EASY_TRAIL;
   const scroll = f * 22; // ~10 km/h
-  const bumps = [{x: 900, h: 6}];
-  const riders = [
-    {v: 'ronin' as const, look: CAPTAIN, sx: 560},
-    {v: 'classic' as const, look: PLAN, livery: 'halcyon-green', sx: 60},
-  ];
+  const bumps = empty ? [{x: 900, h: 6}, {x: 1900, h: 9, w: 260}] : [{x: 900, h: 6}];
+  const riders = empty
+    ? []
+    : [
+        {v: 'ronin' as const, look: CAPTAIN, sx: 560, livery: undefined},
+        {v: 'classic' as const, look: PLAN, livery: 'halcyon-green', sx: 60},
+      ];
   return (
     <AbsoluteFill>
-      <EasyTrail frame={f} scroll={scroll} bumps={bumps}>
+      <EasyTrail
+        frame={f}
+        scroll={scroll}
+        bumps={bumps}
+        hazards={hazards ? [{x: 1500, kind: 'pothole'}, {x: 2300, kind: 'rocks'}, {x: 3300, kind: 'rut'}, {x: 4300, kind: 'gravel'}, {x: 5200, kind: 'washboard'}] : undefined}
+      >
         {riders.map((r, i) => {
           const wx = r.sx + scroll;
           const p = T.bikeOn(wx, BIKE[r.v].wheelbase, bumps);
@@ -177,7 +186,7 @@ const Trail: React.FC<{guides?: boolean}> = ({guides = true}) => {
 
 /* ------------------------------------------------------------------ TrailChase */
 
-const Chase: React.FC<{guides?: boolean; curve?: number}> = ({guides = true, curve = 1}) => {
+const Chase: React.FC<{guides?: boolean; curve?: number; hazards?: boolean}> = ({guides = true, curve = 1, hazards}) => {
   const f = useCurrentFrame();
   const C = TRAIL_CHASE;
   const dist = C.distance(f + 300, 12);
@@ -186,7 +195,12 @@ const Chase: React.FC<{guides?: boolean; curve?: number}> = ({guides = true, cur
   const fol = at(C.riders.follow.Z, C.riders.follow.off);
   return (
     <AbsoluteFill>
-      <TrailChase frame={f + 300} distance={dist} curve={curve}>
+      <TrailChase
+        frame={f + 300}
+        distance={dist}
+        curve={curve}
+        hazards={hazards ? [{Z: 420, off: 70, kind: 'pothole'}, {Z: 520, off: -78, kind: 'rocks'}, {Z: 1250, off: 62, kind: 'rut', w: 700}, {Z: 330, off: -30, kind: 'gravel'}, {Z: 900, off: -10, kind: 'washboard', w: 260}, {Z: 2000, off: -60, kind: 'sand'}] : undefined}
+      >
         <Place x={lead.x} y={lead.y} s={lead.s}>
           <RiderRear frame={f} pose="grip" look={CAPTAIN} bike="ronin" />
         </Place>
@@ -195,6 +209,40 @@ const Chase: React.FC<{guides?: boolean; curve?: number}> = ({guides = true, cur
         </Place>
       </TrailChase>
       {guides && <Guides lines={[{y: C.vanishingPoint.y, label: 'vanishing y'}]} />}
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------------ RoughRoadShowcase */
+
+const Showcase: React.FC<{notYet?: number; still?: number; guides?: boolean}> = ({notYet = 0, still, guides}) => {
+  const f = useCurrentFrame();
+  const R = ROUGH_ROAD;
+  // pan through all six zones; `still` pins the scroll on one zone index
+  const scroll = still !== undefined ? R.scrollFor(R.order[still]) : -300 + f * 20;
+  const bx = 330;
+  return (
+    <AbsoluteFill>
+      <RoughRoadShowcase frame={f} scroll={scroll} notYet={notYet} notYetAmount={still !== undefined ? 1 : Math.min(1, f / 30)}>
+        {still === undefined && (
+          <Place x={bx} y={R.laneY} s={R.pxPerCm}>
+            <MotoRider variant="classic" livery="halcyon-green" look={PLAN} frame={f} speed={8} />
+          </Place>
+        )}
+      </RoughRoadShowcase>
+      <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+        {guides !== false &&
+          R.zones.map((z) => {
+            const x0 = z.x0 - scroll;
+            if (x0 > 1100 || z.x1 - scroll < -20) return null;
+            return (
+              <g key={z.id}>
+                <line x1={x0} x2={x0} y1={1180} y2={1420} stroke="#FF3B2A" strokeWidth={3} strokeDasharray="8 8" />
+                <text x={x0 + 14} y={1176} fontFamily="Inter" fontWeight={800} fontSize={26} fill="#161516">{z.index + 1} {z.label}</text>
+              </g>
+            );
+          })}
+      </svg>
     </AbsoluteFill>
   );
 };
@@ -248,10 +296,20 @@ export const previews: {id: string; component: React.FC; durationInFrames: numbe
   {id: 'practice-pan', component: () => <Practice guides={false} panAnim />, durationInFrames: 120},
   {id: 'lane-paved', component: () => <Lane surface="paved" guides={false} />, durationInFrames: 150},
   {id: 'lane-dirt', component: () => <Lane surface="dirt" guides={false} knock />, durationInFrames: 150},
+  {id: 'lane-gravel', component: () => <Lane surface="gravel" guides={false} />, durationInFrames: 150},
+  {id: 'lane-paved-rough', component: () => <Lane surface="paved" guides={false} rough={1} />, durationInFrames: 150},
+  {id: 'lane-dirt-smooth', component: () => <Lane surface="dirt" guides={false} rough={0} />, durationInFrames: 150},
   {id: 'lane-guides', component: () => <Lane surface="paved" />, durationInFrames: 150},
   {id: 'trail', component: () => <Trail guides={false} />, durationInFrames: 150},
+  {id: 'trail-hazards', component: () => <Trail guides={false} hazards />, durationInFrames: 240},
+  {id: 'trail-bump', component: () => <Trail guides={false} empty />, durationInFrames: 150},
   {id: 'trail-guides', component: () => <Trail />, durationInFrames: 150},
   {id: 'chase', component: () => <Chase guides={false} />, durationInFrames: 150},
   {id: 'chase-straight', component: () => <Chase guides={false} curve={0} />, durationInFrames: 150},
+  {id: 'chase-hazards', component: () => <Chase guides={false} hazards />, durationInFrames: 150},
+  {id: 'showcase', component: () => <Showcase />, durationInFrames: 300},
+  {id: 'showcase-notyet', component: () => <Showcase notYet={2} />, durationInFrames: 300},
+  ...[0, 1, 2, 3, 4, 5].map((i) => ({id: `showcase-z${i + 1}`, component: () => <Showcase still={i} guides={false} />, durationInFrames: 30})),
+  {id: 'showcase-notyet-z5', component: () => <Showcase still={4} notYet={2} guides={false} />, durationInFrames: 30},
   {id: 'cones', component: () => <Cones />, durationInFrames: 60},
 ];

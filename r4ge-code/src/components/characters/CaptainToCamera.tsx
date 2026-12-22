@@ -3,7 +3,9 @@ import {AbsoluteFill} from 'remotion';
 import {COLORS, FONTS} from '../../brand/tokens';
 import {EASE, ramp} from '../../lib/anim';
 import {CAPTAIN, RiderLook} from './looks';
-import {ArmPose, RiderFront} from './RiderFront';
+import {ArmPose, RiderFront, frontAnchors} from './RiderFront';
+import {Mood} from './looks';
+import {EmoteKind} from './v3/Emote';
 import {cleanId} from './parts/geom';
 
 export type ToCameraVariant = 'deadpan' | 'done' | 'exhausted';
@@ -34,6 +36,10 @@ type Props = {
   caption?: string;
   /** push-in amount (default 0.085 = +8.5 % over the shot) */
   push?: number;
+  /** ART-V3: one emotion mark beside the helmet (`at` = local frame it pops in). See v3/Emote.tsx */
+  emote?: {kind: EmoteKind; at: number; dur?: number; side?: -1 | 0 | 1; size?: number};
+  /** ART-V3: mood body language on top of the variant's own acting (default: none, the variant is the acting) */
+  mood?: Mood;
 };
 
 /**
@@ -56,6 +62,8 @@ export const CaptainToCamera: React.FC<Props> = ({
   liftAt = 8,
   caption,
   push = 0.085,
+  emote,
+  mood,
 }) => {
   const uid = cleanId(useId());
   const dark = background === 'dark';
@@ -97,6 +105,8 @@ export const CaptainToCamera: React.FC<Props> = ({
   }
 
   const cx = 540;
+  // frame on THIS rider's helmet: V3 riders differ in height and carry their head differently
+  const head = frontAnchors(look).head;
   // the slump sits ~9 cm lower: re-frame so the helmet stays at the same height
   const cy = 780 - 10 * p - (variant === 'exhausted' ? 9 * k : 0);
   const capIn = caption ? ramp(frame, 6, 14, EASE.out) : 0;
@@ -119,7 +129,7 @@ export const CaptainToCamera: React.FC<Props> = ({
           </mask>
         </defs>
         {!clear && <rect width={1080} height={1920} fill={`url(#${uid}-glow)`} />}
-        <g transform={`translate(${cx} ${cy}) scale(${k}) translate(0 164)`}>
+        <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-head[0]} ${-head[1]})`}>
           <RiderFront
             look={look}
             frame={frame}
@@ -130,6 +140,9 @@ export const CaptainToCamera: React.FC<Props> = ({
             shrug={shrug}
             lighting={dark ? 'rim-red' : 'day'}
             rimKey={0.82}
+            tic={false}
+            mood={mood}
+            emote={emote ? {size: 0.62, ...emote} : undefined}
           />
         </g>
         {!clear && <rect width={1080} height={1920} fill={dark ? COLORS.bg : COLORS.paperShade} mask={`url(#${uid}-vm)`} opacity={dark ? 0.55 : 0.35} />}

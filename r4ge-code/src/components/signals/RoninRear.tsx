@@ -181,6 +181,9 @@ export const RoninFar: React.FC<RoninRearProps & {part: 'front' | 'mid' | 'rear'
     };
     return (
       <g>
+        {/* solid core: engine block + under-seat body (airbox, battery box, frame), so no background shows through the bike */}
+        <Vol c={c} fill="#1A1B1E" pts={[[-12, -20, 60], [12, -20, 60], [-13, -52, 56], [13, -52, 56], [-12, -20, 98], [12, -20, 98], [-11, -84, 100], [11, -84, 100], [-12, -84, 56], [12, -84, 56]].map(B)} />
+        <Vol c={c} fill="#141518" pts={[[-11, -84, 2], [11, -84, 2], [-12, -84, 58], [12, -84, 58], [-11, -46, 36], [11, -46, 36], [-12, -40, 58], [12, -40, 58], [-10, -66, 4], [10, -66, 4]].map(B)} />
         <Tube3 c={c} a={[10, -RR, 1]} b={B([10, -44, 47])} w={5.6} fill={BLACK} />
         {/* engine: crankcase + cylinder (left face) */}
         <Face c={c} smooth w={LW} fill={METAL} pts={[[-13, -50, 57], [-13, -54, 70], [-13, -52, 90], [-13, -40, 100], [-13, -24, 96], [-13, -19.5, 80], [-13, -20, 63], [-13, -32, 54]].map(B)} />
@@ -225,7 +228,21 @@ export const RoninFar: React.FC<RoninRearProps & {part: 'front' | 'mid' | 'rear'
   ].map(B);
   return (
     <g>
+      {/* inner body behind the tyre: closes the gap between seat, side panels and wheel */}
+      <Vol c={c} fill="#121316" pts={[[-10.4, -83, -8], [10.4, -83, -8], [-12, -83, 30], [12, -83, 30], [-10.4, -58, 14], [10.4, -58, 14], [-11, -44, 38], [11, -44, 38]].map(B)} />
       <Wheel c={c} z={0} r={RR} hw={7.8} rim={21.6} blocks />
+      {/* hugger over the top of the tyre + side covers down to it */}
+      <Vol
+        c={c}
+        fill="#1B1C1F"
+        pts={[100, 112, 124, 136, 148].flatMap((a) => {
+          const t = (a * Math.PI) / 180;
+          const r = RR + 3.4;
+          return [-8.8, 8.8].map((x) => [x, -RR - r * Math.sin(t), r * Math.cos(t) + 6] as P3);
+        })}
+      />
+      <Vol c={c} fill={BLACK} pts={[[-10, -82, -12], [10, -82, -12], [-11.4, -82, 26], [11.4, -82, 26], [-9, -65.4, -8], [9, -65.4, -8], [-10.4, -62, 22], [10.4, -62, 22]].map(B)} />
+      <Ln c={c} pts={[[-10.6, -78, -9], [-11.8, -77, 22]].map(B)} col={HI} w={0.8} o={0.8} />
       {/* gold rear caliper + short fat carbon can on the right, slightly upswept */}
       <Vol c={c} w={LD} fill={GOLD} pts={[[8.4, -44.6, -7], [11.4, -44.6, -7], [8.4, -38.6, -8.4], [11.4, -38.6, -8.4], [8.4, -44, -1], [11.4, -44, -1]]} />
       <Tube3 c={c} a={B([15, -22, 62])} b={B([17.6, -22.6, 38])} w={5.2} fill="#1A1B1E" />
@@ -291,6 +308,8 @@ export const RoninNear: React.FC<RoninRearProps> = ({c, brake = false, bob = 0})
       <Face c={c} w={LW} fill="#E9E7E0" pts={[plate(-10, 0), plate(10, 0), plate(10, 1), plate(-10, 1)]} />
       <Ln c={c} pts={[plate(-9.2, 0.1), plate(9.2, 0.1), plate(9.2, 0.9), plate(-9.2, 0.9), plate(-9.2, 0.1)]} col="#B9B5AA" w={0.45} />
       <Vol c={c} w={LD} fill={SATIN} pts={[B([-2.4, -66.4, -28]), B([2.4, -66.4, -28]), B([-2.4, -64.6, -28.8]), B([2.4, -64.6, -28.8])]} />
+      {/* solid under-tail: joins the tail unit to the fender */}
+      <Vol c={c} fill="#141518" pts={[[-9, -79, -16], [9, -79, -16], [-10.4, -79, 6], [10.4, -79, 6], [-7, -71.6, -17], [7, -71.6, -17], [-8, -70, 5], [8, -70, 5]].map(B)} />
       {/* tail unit + wide LED strip tail lamp */}
       <Vol c={c} pts={tail} fill={BLACK} />
       <path d={smoothClosed(lamp)} fill={brake ? TAIL_ON : TAIL_OFF} {...st} strokeWidth={LD} />

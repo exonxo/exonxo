@@ -3,12 +3,15 @@ import {AbsoluteFill} from 'remotion';
 import {hash} from '../../../lib/anim';
 import {PlainsHorizon} from '../kit2';
 import {useSvgId} from '../common';
-import {Banyan, BambooClump, CoconutPalm, H, KilnChimney, Neem, P3, PlainsSky, PowerPole, Shrub, Tuft, W, f1, mix, rnd} from './kit3';
+import {Banyan, BambooClump, CoconutPalm, H, KilnChimney, Neem, P3, PlainsSky, PowerPole, Shrub, W, f1, mix, rnd} from './kit3';
+import {GMap, GravelPaths, Gravel3, Hazard, HazardKind, Pothole, R3, RockPaths, RockSpec, Washboard, XY, blob, pebbleD, polyD, rocksD, tileSpec, tuftsD, TuftPaths, washboardD} from './rough';
 
 /**
  * TRAIL CHASE — third-person rear chase camera on the easy trail (Ep03 §8, "the first trail").
- * A dry, well-defined light-brown dirt path (~2.6 m wide) with two lighter compacted lines,
- * light gravel and grassy edges, winding very gently through flat paddy country (stubble +
+ * v3 ("more bad roads"): a dry, rough-but-rideable village track (~2.6 m wide): a gravel bed with
+ * two worn wheel tracks and a dry grass crown, washboard patches, embedded stones and the odd small
+ * pothole at the edges, dusty shoulders and grassy edges; optional scene-placed `hazards`
+ * (pothole / rocks / rut / gravel / washboard / sand). It winds very gently through flat paddy country (stubble +
  * green plots, bunds), with lantana bushes, palms, neem, bamboo, a banyan and a power line
  * streaming past; far tree lines and the brick-kiln chimney on the horizon. Walking-to-cycling
  * pace by default (12 km/h).
@@ -53,6 +56,30 @@ export const TRAIL_CHASE = {
   riders: {lead: {Z: 1150, off: 35}, follow: {Z: 520, off: -25}},
 } as const;
 
+export type ChaseHazard = {
+  /** cm ahead of the camera (screen-fixed, like the rider placements). Give this OR `d`. */
+  Z?: number;
+  /** world distance along the path, cm (the hazard then comes toward the camera as it travels) */
+  d?: number;
+  /** cm right of the path centre */
+  off: number;
+  kind: HazardKind;
+  /** size along the path, cm (defaults per kind) */
+  w?: number;
+  seed?: number;
+};
+
+/** ground-surface scatter of one 200 cm stretch of path (computed once, cached): [u 0..1 along, b cm, r cm, tone, variant] */
+const GT = 200;
+const gravelSpec = (k: number) =>
+  Array.from({length: 90}, (_, i) => {
+    const s0 = k * 7.31 + i * 2.17;
+    const edge = rnd(s0 * 1.3) < 0.55;
+    // denser along the edges and the centre crown, sparse in the wheel tracks
+    const b = edge ? (rnd(s0 * 2.1) < 0.5 ? -1 : 1) * (72 + rnd(s0 * 3.3) * 52) : (rnd(s0 * 2.1) * 2 - 1) * (rnd(s0 * 4.7) < 0.6 ? 26 : HALF_W - 10);
+    return {u: rnd(s0), b, r: 0.8 + rnd(s0 * 5.9) ** 2 * 1.9, t: rnd(s0 * 6.3), v: rnd(s0 * 8.1)};
+  });
+
 export const TrailChase: React.FC<{
   frame: number;
   /** km/h when `distance` is not given (default 12: easy trail pace) */
@@ -63,8 +90,12 @@ export const TrailChase: React.FC<{
   curve?: number;
   /** 0..1 subtle handheld bob (default 0.5) */
   sway?: number;
+  /** hazards on the path, for "pick your line" beats (drawn under the riders) */
+  hazards?: ChaseHazard[];
+  /** 0..1 amount of the set's own surface roughness (stones, washboard, edge potholes); default 0.5 */
+  rough?: number;
   children?: React.ReactNode;
-}> = ({frame, speed = 12, distance: distProp, curve = 1, sway = 0.5, children}) => {
+}> = ({frame, speed = 12, distance: distProp, curve = 1, sway = 0.5, hazards = [], rough = 0.5, children}) => {
   const id = useSvgId('tc');
   const dist = distProp ?? distance(frame, speed);
   const cx = (Z: number) => centerX(Z, dist, curve);
@@ -122,10 +153,19 @@ export const TrailChase: React.FC<{
 
   type Obj = {z: number; node: React.ReactNode};
   const objs: Obj[] = [];
-  const put = (key: string, X: number, z: number, node: React.ReactNode) => {
+  // `sw` = width (cm) of the object's flat cut shadow on the ground (falls to the left)
+  const put = (key: string, X: number, z: number, node: React.ReactNode, sw = 0) => {
     const q = project(cx(z) + X, z);
     if (q.x < -900 || q.x > W + 900) return;
-    objs.push({z, node: <g key={key} transform={`translate(${f1(q.x)} ${f1(q.y)}) scale(${q.s.toFixed(4)})`}>{node}</g>});
+    objs.push({
+      z,
+      node: (
+        <g key={key} transform={`translate(${f1(q.x)} ${f1(q.y)}) scale(${q.s.toFixed(4)})`}>
+          {sw > 0 && z < 9000 && <ellipse cx={f1(-sw * 0.32)} cy={0} rx={f1(sw * 0.5)} ry={f1(Math.max(2, (sw * 0.5 * CAM_H) / z))} fill={R3.cut} opacity={0.2} />}
+          {node}
+        </g>
+      ),
+    });
   };
   // trees / palms / bamboo both sides
   items(1700, 300, NEAR + 200, 30000).forEach(({k, z}) => {
@@ -139,19 +179,19 @@ export const TrailChase: React.FC<{
         r < 0.45 ? <Neem x={0} y={0} size={850 + r2 * 300} seed={k * 5 + side} /> :
         r < 0.56 ? <BambooClump x={0} y={0} s={700 + r2 * 300} seed={k * 9 + side} /> :
         r < 0.64 ? <Banyan x={0} y={0} size={1300 + r2 * 300} seed={k * 3 + side} /> : null;
-      if (node) put(`t${k}${side}`, X, z, node);
+      if (node) put(`t${k}${side}`, X, z, node, r < 0.3 ? 420 : r < 0.45 ? 800 : r < 0.56 ? 560 : 1200);
     });
   });
   // lantana bushes close to the trail
   items(520, 130, NEAR + 40, 12000).forEach(({k, z}) => {
     [-1, 1].forEach((side) => {
       if (rnd(k * 2.9 + side) > 0.55) return;
-      put(`s${k}${side}`, side * (HALF_W + 120 + rnd(k * 4.4 + side) * 220), z, <Shrub x={0} y={0} w={110 + rnd(k + side) * 90} seed={k * 11 + side} flowers={rnd(k * 6.1 + side) > 0.4} />);
+      put(`s${k}${side}`, side * (HALF_W + 120 + rnd(k * 4.4 + side) * 220), z, <Shrub x={0} y={0} w={110 + rnd(k + side) * 90} seed={k * 11 + side} flowers={rnd(k * 6.1 + side) > 0.4} />, 150);
     });
   });
   // power line on the right, a field away
   const poleItems = items(3600, 1800, NEAR + 300, 30000);
-  poleItems.forEach(({k, z}) => put(`p${k}`, 900, z, <PowerPole x={0} y={0} h={900} />));
+  poleItems.forEach(({k, z}) => put(`p${k}`, 900, z, <PowerPole x={0} y={0} h={900} />, 380));
   const wires = poleItems.slice(0, -1).map(({k, z}, i) => {
     const z2 = poleItems[i + 1].z;
     return [-0.85, 0, 0.85].map((t) => {
@@ -164,45 +204,94 @@ export const TrailChase: React.FC<{
   });
   objs.sort((a, b) => b.z - a.z);
 
-  // edge tufts + gravel + stones on the path (near range only)
-  const tufts: React.ReactNode[] = [];
+  // ---- path surface (near range only): everything batched into a few paths ----
+  /** ground map: a = WORLD distance along the path (cm), b = cm right of its centre */
+  const G: GMap = (a, b) => project(cx(Math.max(NEAR, a - dist)) + b, Math.max(NEAR, a - dist));
+  const tuftList: {x: number; y: number; h: number; seed: number}[][] = [[], []];
   items(70, 0, NEAR + 5, 4000).forEach(({k, z}) => {
     [-1, 1].forEach((side) => {
       const w = HALF_W + 10 * Math.sin((dist + z) / 310 + side) + 6 * Math.sin((dist + z) / 97 + side * 2);
-      const X = cx(z) + side * (w + hash(k * 3.3 + side) * 14);
-      const q = project(X, z);
-      tufts.push(
-        <g key={`tf${k}${side}`} transform={`translate(${f1(q.x)} ${f1(q.y)}) scale(${q.s.toFixed(4)})`}>
-          <Tuft x={0} y={0} h={18 + rnd(k * 2.1 + side) * 20} seed={k * 7 + side} dry={rnd(k * 5.7 + side) > 0.6} />
-        </g>,
-      );
+      const q = project(cx(z) + side * (w + hash(k * 3.3 + side) * 14), z);
+      tuftList[rnd(k * 5.7 + side) > 0.6 ? 1 : 0].push({x: q.x, y: q.y, h: (18 + rnd(k * 2.1 + side) * 20) * q.s, seed: k * 7 + side});
     });
   });
-  const gravel: React.ReactNode[] = [];
-  items(16, 0, NEAR + 2, 2500).forEach(({k, z}) => {
-    for (let j = 0; j < 3; j++) {
-      const X = cx(z) + (rnd(k * 1.3 + j * 7.1) * 2 - 1) * (HALF_W - 8);
-      const q = project(X, z + j * 5);
-      const r = (0.8 + rnd(k * 3.7 + j) * 1.6) * q.s;
-      if (r < 0.35) continue;
-      const dark = rnd(k * 9.1 + j) > 0.55;
-      gravel.push(<ellipse key={`g${k}-${j}`} cx={f1(q.x)} cy={f1(q.y)} rx={f1(r * 1.4)} ry={f1(r * 0.6)} fill={dark ? P3.gravelDark : P3.gravelLight} opacity={(dark ? 0.5 : 0.85) * (q.s > 1.2 ? 0.65 : 1)} />);
+  // dry grass crown tufts down the middle, in places
+  items(90, 30, NEAR + 60, 3200).forEach(({k, z}) => {
+    if (rnd(k * 1.9) > 0.5 || Math.sin(k / 5) < -0.2) return;
+    const q = project(cx(z) + hash(k * 2.7) * 12, z);
+    tuftList[rnd(k * 4.3) > 0.3 ? 1 : 0].push({x: q.x, y: q.y, h: (7 + rnd(k * 3.1) * 8) * q.s, seed: k * 3});
+  });
+  // gravel bed
+  const gParts: [string[], string[], string[]] = [[], [], []];
+  items(GT, 0, NEAR - GT, 3000).forEach(({k, z}) => {
+    for (const g of tileSpec('tc-gravel', k, gravelSpec)) {
+      const Z = z + g.u * GT;
+      if (Z < NEAR + 60) continue;
+      const q = project(cx(Z) + g.b, Z);
+      const r = Math.min(9 * (0.55 + 0.45 * g.v), g.r * q.s);
+      if (r < 0.45) continue;
+      gParts[g.t < 0.3 ? 0 : g.t < 0.68 ? 1 : 2].push(pebbleD(q.x, q.y, r * 1.4, r * 0.62, g.v));
     }
   });
-  items(260, 40, NEAR + 10, 3000).forEach(({k, z}) => {
-    if (rnd(k * 2.2) > 0.5) return;
-    const side = rnd(k * 4.9) > 0.5 ? 1 : -1;
-    const X = cx(z) + side * (HALF_W - 25 - rnd(k) * 30);
-    const q = project(X, z);
-    const r = (3 + rnd(k * 6.6) * 4) * q.s;
-    gravel.push(
-      <g key={`st${k}`}>
-        <ellipse cx={f1(q.x - r * 0.4)} cy={f1(q.y + r * 0.3)} rx={f1(r * 1.7)} ry={f1(r * 0.45)} fill={P3.shadow} opacity={0.2} />
-        <ellipse cx={f1(q.x)} cy={f1(q.y)} rx={f1(r * 1.3)} ry={f1(r * 0.75)} fill="#B9A68C" />
-        <ellipse cx={f1(q.x + r * 0.3)} cy={f1(q.y - r * 0.25)} rx={f1(r * 0.7)} ry={f1(r * 0.38)} fill="#DCCDB6" />
-      </g>,
-    );
+  const gravel: Gravel3 = [gParts[0].join(' '), gParts[1].join(' '), gParts[2].join(' ')];
+  // stones: along the edges and the crown, never in the wheel tracks
+  const stones: RockSpec[] = [];
+  const nearStones: RockSpec[] = [];
+  items(150, 40, NEAR + 70, 3400).forEach(({k, z}) => {
+    if (rnd(k * 2.2) > 0.35 + rough * 0.5) return;
+    const lane = rnd(k * 4.9);
+    const X = lane < 0.4 ? -(HALF_W - 14 - rnd(k) * 26) : lane < 0.8 ? HALF_W - 14 - rnd(k) * 26 : hash(k * 1.3) * 14;
+    const q = project(cx(z) + X, z);
+    (q.s > 2.4 ? nearStones : stones).push({x: q.x, y: q.y, r: (3 + rnd(k * 6.6) * 4.5) * q.s, seed: k * 1.7});
   });
+  // washboard patches + small potholes at the edges (world-anchored)
+  const surface: React.ReactNode[] = [];
+  items(1500, 420, NEAR + 260, 5200).forEach(({k, z}) => {
+    if (rnd(k * 3.7) > 0.3 + rough * 0.6) return;
+    const a = dist + z;
+    surface.push(<Washboard key={`wb${k}`} d={washboardD(G, a - 90, a + 90, -HALF_W + 16, HALF_W - 16, 17, k)} opacity={0.55} />);
+  });
+  items(1900, 1150, NEAR + 200, 4200).forEach(({k, z}) => {
+    if (rnd(k * 5.3) > 0.2 + rough * 0.7) return;
+    surface.push(<Pothole key={`ph${k}`} G={G} a={dist + z} b={(rnd(k * 2.9) > 0.5 ? 1 : -1) * (88 + rnd(k) * 14)} w={34 + rnd(k * 7.1) * 14} d={42} seed={k} />);
+  });
+  const hazardNodes = hazards.map((h, i) => {
+    const Z = h.d !== undefined ? h.d - dist : h.Z ?? 800;
+    const span = (h.w ?? 320) / 2 + 40;
+    if (Z - (h.kind === 'rut' || h.kind === 'washboard' ? span : 60) < NEAR + 40 || Z > 9000) return null;
+    return <Hazard key={`hz${i}`} G={G} kind={h.kind} a={dist + Z} b={h.off} w={h.w} seed={h.seed ?? i * 3.7 + 1} />;
+  });
+  // wheel tracks wander and breathe a little (world-anchored), unlike a painted line
+  const track = (off: number, w: number, sd: number) => {
+    const a: XY[] = [];
+    const b: XY[] = [];
+    for (const Z of zs) {
+      const d = dist + Z;
+      const o = off + 4 * Math.sin(d / 170 + sd) + 2.5 * Math.sin(d / 61 + sd * 2);
+      const ww = w * (0.82 + 0.22 * Math.sin(d / 83 + sd * 3) + 0.1 * Math.sin(d / 29 + sd));
+      a.push(project(cx(Z) + o - ww, Z));
+      b.push(project(cx(Z) + o + ww, Z));
+    }
+    return polyD([...a, ...b.reverse()]);
+  };
+  // packed / loose tone patches
+  const tones: React.ReactNode[] = [];
+  items(430, 90, NEAR + 260, 5200).forEach(({k, z}) => {
+    const lit = rnd(k * 3.1) > 0.5;
+    tones.push(<path key={`tn${k}`} d={polyD(blob(G, dist + z, hash(k * 1.7) * 80, 150 + rnd(k) * 120, 22 + rnd(k * 2.3) * 22, k, 14, 0.2))} fill={lit ? R3.hardLight : R3.hardShade} opacity={lit ? 0.4 : 0.2} />);
+  });
+  // dusty shoulders between the grass and the path
+  const shoulder = (side: -1 | 1) => {
+    const inner: XY[] = [];
+    const outer: XY[] = [];
+    for (const Z of zs) {
+      if (Z > 9000) break;
+      const w = HALF_W + 10 * Math.sin((dist + Z) / 310 + side) + 6 * Math.sin((dist + Z) / 97 + side * 2);
+      inner.push(project(cx(Z) + side * (w - 6), Z));
+      outer.push(project(cx(Z) + side * (w + 26 + 12 * Math.sin((dist + Z) / 170 + side * 3)), Z));
+    }
+    return polyD([...inner, ...outer.reverse()]);
+  };
 
   return (
     <AbsoluteFill>
@@ -234,15 +323,27 @@ export const TrailChase: React.FC<{
             const r = edge(1, 70);
             return `M ${l.map((p) => `${f1(p.x)} ${f1(p.y)}`).join(' L ')} L ${r.slice().reverse().map((p) => `${f1(p.x)} ${f1(p.y)}`).join(' L ')} Z`;
           })()} fill="#7CA84C" />
-          {/* THE PATH */}
+          {/* dusty shoulders, then THE PATH */}
+          <path d={shoulder(-1)} fill="#CDB58A" opacity={0.9} />
+          <path d={shoulder(1)} fill="#CDB58A" opacity={0.9} />
           <path d={trailPath} fill={`url(#${id}-dirt)`} />
-          <g filter={`url(#${id}-soft)`}>
-            <path d={line(-48, 16)} fill="#E6CDA4" opacity={0.6} />
-            <path d={line(48, 16)} fill="#E6CDA4" opacity={0.6} />
-            <path d={line(0, 22)} fill={P3.soilShade} opacity={0.14} />
-          </g>
-          {gravel}
-          {tufts}
+          {/* two worn wheel tracks (packed, slightly sunk: shaded right wall, lit left lip) + a paler crown */}
+          <path d={track(0, 20, 5)} fill="#E6D2AA" opacity={0.35} />
+          {tones}
+          {[-48, 48].map((o) => (
+            <g key={o}>
+              <path d={track(o, 17, o)} fill={R3.hardShade} opacity={0.26} />
+              <path d={track(o + 14.5, 2.4, o)} fill={R3.hardDeep} opacity={0.3} />
+              <path d={track(o - 16, 1.7, o)} fill="#F1DDB6" opacity={0.5} />
+            </g>
+          ))}
+          {surface}
+          <GravelPaths d={gravel} />
+          {hazardNodes}
+          <RockPaths d={rocksD(stones)} />
+          <RockPaths d={rocksD(nearStones)} line={1} />
+          <TuftPaths d={tuftsD(tuftList[0])} />
+          <TuftPaths d={tuftsD(tuftList[1])} dry />
           {objs.map((o) => o.node)}
           {wires}
           {/* distance haze */}

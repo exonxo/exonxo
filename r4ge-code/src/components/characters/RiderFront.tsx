@@ -11,6 +11,16 @@ import {HelmetFront, HELMET_FRONT_NECK} from './parts/HelmetFront';
 import {CLIPBOARD, Clipboard, Dslr, HeldProp, HeldPropView} from './parts/props';
 import {ExtrasFrontBack, ExtrasFrontHelmet, ExtrasFrontLegs, ExtrasFrontTorso} from './parts/extras';
 import {TrainingCone} from './ep03/TrainingCone';
+import {Mood} from './looks';
+import {SKEL0, Skel, frontAnchors as baseFrontAnchors, gearAnchors as baseGearAnchors, skelOf, warpY} from './v3/build';
+import {Act, Gaze, NO_ACT, addAct, gazeXY, idleTic, moodAct, restArms} from './v3/acting';
+import {kitOf, hasTrait} from './v3/kit';
+import {HelmetFrontV3} from './v3/HelmetFrontV3';
+import {TorsoV3, torsoGeo} from './v3/TorsoV3';
+import {LegsV3} from './v3/LegsV3';
+import {ForearmV3, UpperArmV3} from './v3/ArmsV3';
+import {BackV3, OverV3} from './v3/AccessoriesV3';
+import {Emote, EmoteKind} from './v3/Emote';
 
 export type ArmPose =
   // Episode 01
@@ -74,6 +84,26 @@ type Props = {
   extras?: boolean;
   /** DSLR flash 0..1 (camera pose only) */
   flash?: number;
+  /**
+   * ART-V3 (looks with `traits` only). Helmets stay on and visors are opaque, so a mood is BODY
+   * LANGUAGE: helmet tilt/nod, shoulders, spine, and (in the idle pose) the hands.
+   * Omitted = the character's own resting attitude. See v3/acting.ts for what each mood does.
+   */
+  mood?: Mood;
+  /** 0..1 how strongly the explicit `mood` shows (ramp it to ease in/out). Default 1. */
+  moodAmount?: number;
+  /** where the helmet points: [x, y] or {x, y}, each −1..1 (+x = viewer's right, +y = down). Added to headTurn / headPitch. */
+  gaze?: Gaze;
+  /**
+   * the character's idle habit (slow nod, watch check, camera check, yawn, swagger, weight shift).
+   * Default: plays only in the 'idle' pose. false = never; true / a number = body part of the habit
+   * at that amplitude in any pose (the hands still only join in while idle).
+   */
+  tic?: boolean | number;
+  /** one manga-style emotion mark popping beside THIS rider's helmet (see v3/Emote.tsx). `at` = frame it pops in. */
+  emote?: {kind: EmoteKind; at: number; dur?: number; side?: -1 | 0 | 1; size?: number};
+  /** V3: tight contact shadow under each boot (default true; off when seated or rim-lit). */
+  contactShadow?: boolean;
   /** @internal used by SeatedFront */
   seat?: {tableY: number; depth: number};
 };
@@ -91,6 +121,8 @@ const KNEE: V = [12, -51];
 const ANKLE: V = [14.6, -14];
 /** Seated: the whole upper body sits this many cm lower than standing. */
 const SEAT_DY = 38;
+/** V3 builds have different leg lengths: seated, every hip lands on the same bench. */
+const seatDyOf = (sk: Skel) => SEAT_DY + (SKEL0.hipY - sk.hipY);
 /** Seated, the clipboard is held this much higher so it clears the table edge. */
 const CLIPBOARD_SEAT_LIFT = 9;
 
@@ -127,8 +159,14 @@ type ArmDef = {
   behind?: boolean;
   /** hand hidden in the trouser pocket */
   pocket?: boolean;
+  /** V3: which garment the pocket belongs to (default trousers) */
+  pocketFill?: 'jacket' | 'pants';
+  /** V3: `to` is already in THIS rider's own coordinates (no build warp) */
+  abs?: boolean;
+  /** V3: solve the elbow with two-bone IK (elbow out), ignoring `u` */
+  ik?: boolean;
 };
-type TwoCtx = {frame: number; look: RiderLook; sy: number; hy: number; ra: ArmRig; rb: ArmRig; flash: number};
+type TwoCtx = {frame: number; look: RiderLook; sy: number; hy: number; ra: ArmRig; rb: ArmRig; flash: number; sk: Skel; dyAt: (y: number) => number};
 type PoseDef = {
   a: ArmDef; // viewer-left arm
   b: ArmDef; // viewer-right arm
@@ -207,14 +245,14 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => Pose
       a: {u: 13, uf: 0.95, f: 0, to: [12.4, -117 + L], hand: 'fist', z: -0.5},
       b: {u: 13, uf: 0.95, f: 0, to: [12.4, -117 + L], hand: 'fist', z: -0.5},
       pitch: 0.12,
-      two: {z: 0, draw: (c) => <ClipboardHeld c={c} dy={L} />},
+      two: {z: 0, draw: (c) => <ClipboardHeld c={c} dy={L + c.dyAt(-117 + L)} />},
     };
   },
   camera: () => ({
     a: {u: 30, uf: 0.62, f: 0, to: [10.5, -158], follow: 1, hand: 'fist', z: 2},
     b: {u: 28, uf: 0.62, f: 0, to: [4, -153], follow: 1, hand: 'palmUp', hr: 0, z: 0},
     tilt: -3,
-    two: {z: 1, draw: (c) => <g transform={`translate(-0.6 ${HEAD_Y + 1 + c.hy})`}><Dslr frame={c.frame} flash={c.flash} /></g>},
+    two: {z: 1, draw: (c) => <g transform={`translate(-0.6 ${c.sk.headY + 1 + c.hy})`}><Dslr frame={c.frame} flash={c.flash} /></g>},
   }),
   bottle: () => ({
     a: IDLE,
@@ -304,7 +342,7 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => Pose
     a: {u: 6, uf: 0.92, f: 0, to: [12.2, -103], hand: 'fist', hr: -18, z: 1},
     b: {u: 6, uf: 0.92, f: 0, to: [12.2, -103], hand: 'fist', hr: -18, z: 1},
     pitch: 0.16,
-    two: {z: 0, draw: () => <g transform="translate(0 -88) scale(1.12)"><TrainingCone plate={false} /></g>},
+    two: {z: 0, draw: (c) => <g transform={`translate(0 ${-88 + c.dyAt(-103)}) scale(1.12)`}><TrainingCone plate={false} /></g>},
   }),
   calmDown: (frame, e) => {
     // slow double pat: palms press down twice, then a beat (~1.3 s cycle)
@@ -363,25 +401,52 @@ const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
   prop: pick(p.prop, q.prop, t),
   behind: pick(p.behind, q.behind, t),
   pocket: pick(p.pocket, q.pocket, t),
+  pocketFill: pick(p.pocketFill, q.pocketFill, t),
 });
 
 const dir = (angle: number, s: number): V => [Math.sin(rad(angle)) * s, Math.cos(rad(angle))];
 
 /** Solve forearm angle/length from a wrist target. */
-const resolveArm = (d: ArmDef, s: number, sy: number): ArmDef => {
+const resolveArm = (d: ArmDef, s: number, sy: number, sk: Skel = SKEL0, seated = false): ArmDef => {
   if (!d.to) return d;
-  const S: V = [s * SHOULDER_X, SHOULDER_Y + sy];
-  const E = add(S, mul(dir(d.u, s), UPPER * (d.uf ?? 1)));
-  const T: V = [s * d.to[0], d.to[1] + sy * (d.follow ?? 0)];
-  const v = sub(T, E);
-  return {...d, f: deg(Math.atan2(v[0] * s, v[1])), ff: len(v) / FORE, to: undefined};
+  const S: V = [s * sk.shoulderX, sk.shoulderY + sy];
+  // targets are written for the shared Ep01/Ep02 body: warpY carries them onto this rider's build
+  const T: V = [s * d.to[0], (d.abs ? d.to[1] : warpY(sk, d.to[1], seated)) + sy * (d.follow ?? 0)];
+  let u = d.u;
+  let E = add(S, mul(dir(u, s), sk.upper * (d.uf ?? 1)));
+  let v = sub(T, E);
+  let ff = len(v) / sk.fore;
+  if (sk.v3) {
+    // a different build must not stretch the forearm like rubber: outside a small tolerance the
+    // elbow is re-solved (two-bone IK) on the same side the pose put it
+    // (a SHORT forearm is fine: that is foreshortening, the hand coming toward the camera)
+    const lo = d.ik ? 1 : 0;
+    const hi = d.ik ? 1 : 1.14;
+    if (d.ik || ff < lo || ff > hi) {
+      const L1 = sk.upper * (d.uf ?? 1);
+      const L2 = sk.fore * Math.max(lo, Math.min(hi, ff));
+      const st = sub(T, S);
+      const D = Math.max(Math.abs(L1 - L2) + 0.05, Math.min(L1 + L2 - 0.05, len(st)));
+      const th = deg(Math.atan2(st[0] * s, st[1]));
+      const al = deg(Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D)))));
+      const d1 = Math.abs((((th + al - d.u) % 360) + 540) % 360 - 180);
+      const d2 = Math.abs((((th - al - d.u) % 360) + 540) % 360 - 180);
+      u = d.ik || d1 <= d2 ? th + al : th - al;
+      // keep the angle on the same turn as the authored one so pose blends take the short way
+      while (u - d.u > 180) u -= 360;
+      while (u - d.u < -180) u += 360;
+      E = add(S, mul(dir(u, s), L1));
+      v = sub(T, E);
+      ff = L2 / sk.fore;
+    }
+  }
+  return {...d, u, f: deg(Math.atan2(v[0] * s, v[1])), ff, to: undefined};
 };
-
 type ArmRig = {s: number; S: V; E: V; W: V; def: ArmDef};
-const rigArm = (def: ArmDef, s: number, sy: number): ArmRig => {
-  const S: V = [s * SHOULDER_X, SHOULDER_Y + sy];
-  const E = add(S, mul(dir(def.u, s), UPPER * (def.uf ?? 1)));
-  const W = add(E, mul(dir(def.f, s), FORE * (def.ff ?? 1)));
+const rigArm = (def: ArmDef, s: number, sy: number, sk: Skel = SKEL0): ArmRig => {
+  const S: V = [s * sk.shoulderX, sk.shoulderY + sy];
+  const E = add(S, mul(dir(def.u, s), sk.upper * (def.uf ?? 1)));
+  const W = add(E, mul(dir(def.f, s), sk.fore * (def.ff ?? 1)));
   return {s, S, E, W, def};
 };
 
@@ -424,10 +489,13 @@ const ClipboardHeld: React.FC<{c: TwoCtx; dy: number}> = ({c, dy}) => {
  * `translate(x y) scale(scale)` (x,y = the rider's origin in px). Use for the itinerary overlay.
  * Pass `seated: true` for SeatedFront. Valid for pose 'clipboard' (any breathing is ≤ 0.5 cm).
  */
-export const clipboardRect = (opts: {x?: number; y?: number; scale?: number; seated?: boolean; which?: 'paper' | 'board'} = {}) => {
-  const {x = 0, y = 0, scale = 1, seated = false, which = 'paper'} = opts;
+export const clipboardRect = (opts: {x?: number; y?: number; scale?: number; seated?: boolean; which?: 'paper' | 'board'; look?: RiderLook} = {}) => {
+  const {x = 0, y = 0, scale = 1, seated = false, which = 'paper', look} = opts;
   const r = CLIPBOARD[which];
-  const dy = seated ? SEAT_DY - CLIPBOARD_SEAT_LIFT : 0;
+  // V3: pass `look` so the rect follows that rider's build (the clipboard rides with their hands)
+  const sk = look ? skelOf(look) : SKEL0;
+  const at = -117 - (seated ? CLIPBOARD_SEAT_LIFT : 0);
+  const dy = (seated ? seatDyOf(sk) - CLIPBOARD_SEAT_LIFT : 0) + (warpY(sk, at, seated) - at);
   return {x: x + r.x * scale, y: y + (r.y + dy) * scale, w: r.w * scale, h: r.h * scale};
 };
 
@@ -612,9 +680,24 @@ const Torso: React.FC<{look: RiderLook; sy: number; uid: string}> = ({look, sy, 
   );
 };
 
+const clampN = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/** V3 blend of two RESOLVED arms: like the pose blend, but a pocketed hand only "pockets" at the ends. */
+const blendArm = (p: ArmDef, q: ArmDef, w: number, s: number): ArmDef => {
+  const t = clampN(w, 0, 1);
+  if (t <= 0) return p;
+  return {...mixArm(p, q, t), habs: lerpAngle(handRotOf(p, s), handRotOf(q, s), t), pocket: t < 0.14 ? p.pocket : t > 0.86 ? q.pocket : false};
+};
+
 /**
- * Standing rider, front view, ~178 cm, origin on the ground between the feet. Returns a <g>.
- * Emotes only through posture, helmet tilt/turn/pitch, shoulders and hands (helmet always on).
+ * Standing rider, front view, origin on the ground between the feet. Returns a <g>.
+ * Emotes only through posture, helmet tilt/turn/pitch, shoulders and hands (helmet always on, visor
+ * always opaque).
+ *
+ * Looks WITHOUT `traits` (Ep01 crowd) draw the original shared ~178 cm body, unchanged.
+ * Looks WITH `traits` draw the ART-V3 rider: their own build and posture, kit, signature items,
+ * resting stance, idle habit and mood body language. Use frontAnchors(look) / gearAnchors(look) /
+ * emoteAnchor(look) for label positions: V3 heads and hands are not where FRONT says.
  */
 export const RiderFront: React.FC<Props> = ({
   look,
@@ -632,75 +715,162 @@ export const RiderFront: React.FC<Props> = ({
   energy = 1,
   extras = true,
   flash = 0,
+  mood,
+  moodAmount = 1,
+  gaze,
+  tic,
+  emote,
+  contactShadow = true,
   seat,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
+  const sk = skelOf(look);
+  const v3 = sk.v3;
   const seatMap = (p: ArmPose): ArmPose => (seated && p === 'laugh' ? 'tableLaugh' : p);
-  const to = POSES[seatMap(pose)](frame, energy, seated);
-  const from = POSES[seatMap(poseFrom ?? pose)](frame, energy, seated);
+  const pTo = seatMap(pose);
+  const pFrom = seatMap(poseFrom ?? pose);
+  const to = POSES[pTo](frame, energy, seated);
+  const from = POSES[pFrom](frame, energy, seated);
   const t = poseFrom ? Math.max(0, Math.min(1, poseMix)) : 1;
   const poseShrug = lerp(from.shrug ?? 0, to.shrug ?? 0, t);
   const poseTilt = lerp(from.tilt ?? 0, to.tilt ?? 0, t);
   const posePitch = lerp(from.pitch ?? 0, to.pitch ?? 0, t);
   const poseTurn = lerp(from.turn ?? 0, to.turn ?? 0, t);
   const poseDrop = lerp(from.drop ?? 0, to.drop ?? 0, t);
-  const sh = Math.max(-0.8, Math.min(1.2, shrug + poseShrug));
+
+  // ── V3 acting: idle habit + mood body language + gaze (all zero for looks without traits)
+  let act: Act = NO_ACT();
+  let ticArms: Pick<Act, 'a' | 'b'> = {};
+  let moodArms: Pick<Act, 'a' | 'b'> = {};
+  let armK = 0;
+  let moodK = 0;
+  if (v3 && look.traits) {
+    const idleW = (pFrom === 'idle' ? 1 - t : 0) + (pTo === 'idle' ? t : 0);
+    const amp = tic === undefined ? idleW : tic === false ? 0 : tic === true ? 1 : Math.max(0, tic);
+    const ticAct = idleTic(look, frame, amp * energy);
+    const explicit = mood !== undefined;
+    moodK = explicit ? clampN(moodAmount, 0, 1) : 0.3;
+    const mAct = moodAct(look, mood ?? look.traits.mood, frame, explicit, explicit ? energy : 0);
+    ticArms = {a: ticAct.a, b: ticAct.b};
+    moodArms = explicit ? {a: mAct.a, b: mAct.b} : {};
+    armK = Math.min(1, amp);
+    act = addAct({...ticAct, a: undefined, b: undefined}, {...mAct, a: undefined, b: undefined}, moodK);
+    const gz = gazeXY(gaze);
+    act.turn += gz[0] * 0.42;
+    act.pitch += gz[1] * 0.34;
+    // the built-in posture attitude gives way when the pose has its own strong head acting
+    act.pitch += sk.basePitch * (1 - Math.min(1, Math.abs(posePitch) * 1.3));
+    act.tilt += sk.baseTilt * (1 - Math.min(1, Math.abs(poseTilt) / 9));
+  }
+
+  const sh = Math.max(-0.8, Math.min(1.2, shrug + poseShrug + act.shrug));
   const br = breathe ? Math.sin((frame / 30) * ((Math.PI * 2) / 3.6)) : 0;
   const sy = -sh * 6 - br * 0.45;
-  const pitch = Math.max(-1, Math.min(1, headPitch + posePitch));
-  const hy = -sh * 1.6 - br * 0.25 + poseDrop + Math.max(0, pitch) * 1.4;
-  const fa = resolveArm(from.a, -1, sy);
-  const ta = resolveArm(to.a, -1, sy);
-  const fb = resolveArm(from.b, 1, sy);
-  const tb = resolveArm(to.b, 1, sy);
-  const a = {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
-  const b = {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
-  const ra = rigArm(a, -1, sy);
-  const rb = rigArm(b, 1, sy);
+  const pitch = Math.max(-1, Math.min(1, headPitch + posePitch + act.pitch));
+  const hy = -sh * 1.6 - br * 0.25 + poseDrop + Math.max(0, pitch) * 1.4 + act.drop;
+
+  /** One arm of one pose, resolved on this rider's skeleton (V3 idle = resting stance + habit + mood hands). */
+  const armOf = (p: ArmPose, def: PoseDef, side: 'a' | 'b', s: number): ArmDef => {
+    if (!v3 || p !== 'idle' || seated) return resolveArm(def[side], s, sy, sk, seated);
+    let d = resolveArm(restArms(look, frame * (energy > 0 ? 1 : 0))[side], s, sy, sk, seated);
+    const m = moodArms[side];
+    if (m) d = blendArm(d, resolveArm(m.def, s, sy, sk, seated), m.w * moodK, s);
+    const g = ticArms[side];
+    if (g && g.w > 0.001) d = blendArm(d, resolveArm(g.def, s, sy, sk, seated), g.w * armK, s);
+    return d;
+  };
+  const fa = armOf(pFrom, from, 'a', -1);
+  const ta = armOf(pTo, to, 'a', -1);
+  const fb = armOf(pFrom, from, 'b', 1);
+  const tb = armOf(pTo, to, 'b', 1);
+  const a = v3 ? blendArm(fa, ta, t, -1) : {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
+  const b = v3 ? blendArm(fb, tb, t, 1) : {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
+  const ra = rigArm(a, -1, sy, sk);
+  const rb = rigArm(b, 1, sy, sk);
   const behind = [ra, rb].filter((r) => r.def.behind);
   const fore = [ra, rb].filter((r) => !r.def.behind).sort((p, q) => (p.def.z ?? 0) - (q.def.z ?? 0));
   const back = fore.filter((r) => (r.def.z ?? 0) < 0);
   const front = fore.filter((r) => (r.def.z ?? 0) >= 0);
-  const tilt = headTilt + poseTilt;
-  const turn = Math.max(-1, Math.min(1, headTurn + poseTurn));
+  const tilt = headTilt + poseTilt + act.tilt;
+  const turn = Math.max(-1, Math.min(1, headTurn + poseTurn + act.turn));
   const two = t < 0.5 ? from.two : to.two;
-  const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash};
+  const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash, sk, dyAt: (y: number) => warpY(sk, y, seated) - y};
+  const kit = kitOf(look);
+  const drawForearm = (r: ArmRig) =>
+    v3 ? <ForearmV3 key={r.s} look={look} kit={kit} sk={sk} r={r} frame={frame} handRot={handRotOf(r.def, r.s)} extras={extras} /> : <Forearm key={r.s} look={look} r={r} frame={frame} />;
   // front layer: forearms (z >= 0) and the two-handed prop, sorted by z
-  const frontItems: {z: number; node: React.ReactNode}[] = front.map((r) => ({z: r.def.z ?? 0, node: <Forearm key={r.s} look={look} r={r} frame={frame} />}));
+  const frontItems: {z: number; node: React.ReactNode}[] = front.map((r) => ({z: r.def.z ?? 0, node: drawForearm(r)}));
   if (two) frontItems.push({z: two.z, node: <g key="two">{two.draw(ctx)}</g>});
   frontItems.sort((p, q) => p.z - q.z);
 
-  const torsoLayer = (
-    <g>
-      {extras && <ExtrasFrontBack look={look} sy={sy} />}
-      {!seated && <Legs look={look} />}
-      {!seated && extras && <ExtrasFrontLegs look={look} />}
-      {behind.map((r) => (
-        <Forearm key={r.s} look={look} r={r} frame={frame} />
-      ))}
-      <Torso look={look} sy={sy} uid={uid} />
-      {extras && <ExtrasFrontTorso look={look} sy={sy} />}
-    </g>
-  );
-  const armsLayer = (
-    <g>
-      {back.map((r) => (
-        <Forearm key={r.s} look={look} r={r} frame={frame} />
-      ))}
-      <UpperArm look={look} r={ra} />
-      <UpperArm look={look} r={rb} />
-      <g transform={`translate(0 ${HEAD_Y + hy}) rotate(${tilt} ${HELMET_FRONT_NECK[0]} ${HELMET_FRONT_NECK[1]}) translate(0 ${HELMET_FRONT_NECK[1]}) scale(${HELMET_SCALE}) translate(0 ${-HELMET_FRONT_NECK[1]})`}>
-        <HelmetFront look={look} turn={turn} pitch={pitch} />
-        {extras && <ExtrasFrontHelmet look={look} turn={turn} />}
-      </g>
-      {frontItems.map((it) => it.node)}
-    </g>
-  );
+  // V3: hips can shift (weight on one leg, swagger), knees can give, the spine follows
+  const px = v3 && !seated ? sk.hipShift + act.hipShift + act.px : 0;
+  const py = v3 && !seated ? act.py : 0;
+  const spine = v3 && !seated ? sk.spine + act.spine : 0;
+  const ub = v3 ? `translate(${px.toFixed(3)} ${py.toFixed(3)}) rotate(${spine.toFixed(3)} 0 ${sk.hipY})` : undefined;
+  const helmetXf = `translate(0 ${sk.headY + hy}) rotate(${tilt} ${HELMET_FRONT_NECK[0]} ${HELMET_FRONT_NECK[1]}) translate(0 ${HELMET_FRONT_NECK[1]}) scale(${sk.helmetScale}) translate(0 ${-HELMET_FRONT_NECK[1]})`;
 
+  let torsoLayer: React.ReactNode;
+  let armsLayer: React.ReactNode;
+  if (v3) {
+    const geo = torsoGeo(sk, kit, sy);
+    const common = {look, kit, sk, g: geo, frame};
+    torsoLayer = (
+      <g>
+        {extras && (
+          <g transform={ub}>
+            <BackV3 {...common} />
+          </g>
+        )}
+        {!seated && <LegsV3 look={look} kit={kit} sk={sk} px={px} py={py} uid={uid} extras={extras} contact={contactShadow && lighting === 'day'} />}
+        <g transform={ub}>
+          {behind.map(drawForearm)}
+          <TorsoV3 {...common} uid={uid} extras={extras} />
+          {extras && <OverV3 {...common} />}
+        </g>
+      </g>
+    );
+    armsLayer = (
+      <g transform={ub}>
+        {back.map(drawForearm)}
+        <UpperArmV3 look={look} kit={kit} sk={sk} r={ra} />
+        <UpperArmV3 look={look} kit={kit} sk={sk} r={rb} />
+        <g transform={helmetXf}>
+          <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} />
+        </g>
+        {frontItems.map((it) => it.node)}
+      </g>
+    );
+  } else {
+    torsoLayer = (
+      <g>
+        {extras && <ExtrasFrontBack look={look} sy={sy} />}
+        {!seated && <Legs look={look} />}
+        {!seated && extras && <ExtrasFrontLegs look={look} />}
+        {behind.map(drawForearm)}
+        <Torso look={look} sy={sy} uid={uid} />
+        {extras && <ExtrasFrontTorso look={look} sy={sy} />}
+      </g>
+    );
+    armsLayer = (
+      <g>
+        {back.map(drawForearm)}
+        <UpperArm look={look} r={ra} />
+        <UpperArm look={look} r={rb} />
+        <g transform={helmetXf}>
+          <HelmetFront look={look} turn={turn} pitch={pitch} />
+          {extras && <ExtrasFrontHelmet look={look} turn={turn} />}
+        </g>
+        {frontItems.map((it) => it.node)}
+      </g>
+    );
+  }
+
+  const seatDy = seatDyOf(sk);
   let body: React.ReactNode;
   if (seat) {
-    // seated: upper body lowered by SEAT_DY; torso clipped at the table's back edge, arms at its front edge
+    // seated: upper body lowered onto the bench; torso clipped at the table's back edge, arms at its front edge
     body = (
       <g>
         <defs>
@@ -712,10 +882,10 @@ export const RiderFront: React.FC<Props> = ({
           </clipPath>
         </defs>
         <g clipPath={`url(#${uid}-tb)`}>
-          <g transform={`translate(0 ${SEAT_DY})`}>{torsoLayer}</g>
+          <g transform={`translate(0 ${seatDy})`}>{torsoLayer}</g>
         </g>
         <g clipPath={`url(#${uid}-ta)`}>
-          <g transform={`translate(0 ${SEAT_DY})`}>{armsLayer}</g>
+          <g transform={`translate(0 ${seatDy})`}>{armsLayer}</g>
         </g>
       </g>
     );
@@ -726,6 +896,17 @@ export const RiderFront: React.FC<Props> = ({
         {armsLayer}
       </g>
     );
+  }
+
+  // emotion mark beside THIS rider's helmet: follows the live head (build, slump, tics, weight shift)
+  let emoteNode: React.ReactNode = null;
+  if (emote) {
+    const side: -1 | 0 | 1 = emote.side ?? (hasTrait(look, 'tripod') ? -1 : 1);
+    const r = 16.2 * sk.helmetScale;
+    const lean = ((spine + tilt * 0.5) * Math.PI) / 180;
+    const ex = px + side * r * 0.5 + Math.sin(lean) * (sk.hipY - sk.headY) * (spine ? 1 : 0.2);
+    const ey = sk.headY + hy + py - r + 3.4 + (seated ? seatDy : 0);
+    emoteNode = <Emote kind={emote.kind} frame={frame} at={emote.at} dur={emote.dur} x={ex} y={ey} side={side} size={emote.size ?? 0.9} />;
   }
 
   if (lighting === 'rim-red') {
@@ -755,6 +936,15 @@ export const RiderFront: React.FC<Props> = ({
           </filter>
         </defs>
         <g filter={`url(#${uid}-rim)`}>{body}</g>
+        {emoteNode}
+      </g>
+    );
+  }
+  if (emoteNode) {
+    return (
+      <g>
+        {body}
+        {emoteNode}
       </g>
     );
   }
@@ -770,6 +960,46 @@ export const SEATED = {
   shoulderY: SHOULDER_Y + SEAT_DY,
   headY: HEAD_Y + SEAT_DY,
 } as const;
+
+// ART-V3 helpers for scene code (per-look anchors: V3 riders differ in height, width and stance)
+export {emoteAnchor, skelOf} from './v3/build';
+
+/** Where a V3 rider's gloves really are in their own resting stance (clasped, on the pouch, in a pocket...). */
+const restHands = (look: RiderLook): {a: V; b: V; aPocket: boolean; bPocket: boolean} | null => {
+  const sk = skelOf(look);
+  if (!sk.v3) return null;
+  const r = restArms(look, 0);
+  const lean = rad(sk.spine);
+  const at = (d: ArmDef, s: number): V => {
+    const rig = rigArm(resolveArm(d, s, 0, sk), s, 0, sk);
+    const p = add(rig.W, mul(norm(sub(rig.W, rig.E)), d.pocket ? 0 : 4.6));
+    // upper-body lean: rotate about the hips, then the hip shift
+    const x = p[0];
+    const y = p[1] - sk.hipY;
+    return [sk.hipShift + x * Math.cos(lean) - y * Math.sin(lean), sk.hipY + x * Math.sin(lean) + y * Math.cos(lean)];
+  };
+  return {a: at(r.a, -1), b: at(r.b, 1), aPocket: !!r.a.pocket, bPocket: !!r.b.pocket};
+};
+
+/**
+ * Per-look body anchors for the standing (or seated) front rider, in rig cm. For V3 riders the heads,
+ * shoulders and hands are NOT where the shared FRONT constants say: use this for labels and framing.
+ * handL / handR = glove centres in the rider's own resting stance (the 'idle' pose).
+ */
+export const frontAnchors = (look: RiderLook, opts: {seated?: boolean} = {}) => {
+  const a = baseFrontAnchors(look, opts);
+  const h = opts.seated ? null : restHands(look);
+  return h ? {...a, handL: h.a, handR: h.b} : a;
+};
+
+/** Per-look replacement for hud/ep03 GEAR_ANCHORS (same keys; 'gloves' = a glove you can actually see in the idle stance). */
+export const gearAnchors = (look: RiderLook) => {
+  const h = restHands(look);
+  return baseGearAnchors(look, h ? (h.bPocket && !h.aPocket ? h.a : h.b) : undefined);
+};
+export type {GearKey} from './v3/build';
+export type {Gaze} from './v3/acting';
+export type {EmoteKind} from './v3/Emote';
 
 /**
  * Rider seated on a bench BEHIND a table, front view. Draws only above the table line: the torso
