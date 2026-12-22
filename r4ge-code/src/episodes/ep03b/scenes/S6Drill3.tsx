@@ -10,6 +10,7 @@ import {EASE, ramp, shake} from '../../../lib/anim';
 import {lWordOf} from '../timeline';
 import {BIKE_OF, Cam, LOOK, Place, bt, useSF} from './common';
 import {brakeRun, runAt, type BrakeRun} from './b_motion';
+import {Pebbles, Tufts} from '../../../components/env/kit2';
 import {BrakeDust, GhostFilter, L, LaneRigNode, PX, RigBike, camPt, contactPx, frontPx, kmh, laneCam, mixCam, rigPt, type CamSpec} from './b_rig';
 import {Inset, LeverArt, PedalArt, TyreArt} from './b_insets';
 
@@ -297,6 +298,17 @@ const ShotStack: React.FC<{f: number}> = ({f}) => {
       </Panel>
       <AbsoluteFill>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+          {/* the lane set is shorter than this panel: carry its dirt down to the frame's bottom edge */}
+          <defs>
+            <linearGradient id={`${uid}gnd`} gradientUnits="userSpaceOnUse" x1="0" y1="1610" x2="0" y2="1920">
+              <stop offset="0" stopColor="#D2A979" stopOpacity="0" />
+              <stop offset="0.22" stopColor="#D2A979" stopOpacity="1" />
+              <stop offset="1" stopColor="#BE9364" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <rect x={0} y={1610} width={1080} height={310} fill={`url(#${uid}gnd)`} />
+          <Pebbles y0={1650} y1={1900} n={52} seed={31} light="#EBD3AC" dark="#94714A" s0={1.6} s1={6} />
+          <Tufts y={1932} n={13} seed={12} h={64} color="#6F9A4C" hi="#A5C77C" />
           {/* divider */}
           <rect x={0} y={SPLIT_Y - 7} width={1080} height={14} fill="#161516" />
           <rect x={0} y={SPLIT_Y - 1.5} width={1080} height={3} fill="#F4F1EA" opacity={0.5} />

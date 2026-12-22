@@ -71,7 +71,7 @@ const ShotIntro: React.FC<{f: number}> = ({f}) => {
   const wx = 150 + dist;
   const bx = 110 + 150 * ramp(f, 0, 70, EASE.inOut);
   const scroll = wx - bx;
-  const c = laneCam(1.0 + 0.16 * ramp(f, 0, THROTTLE_IN, EASE.inOut), 540);
+  const c = laneCam(1.06 + 0.12 * ramp(f, 0, THROTTLE_IN, EASE.inOut), 540) /* ≥1.06: below that the ground ends above the frame's bottom edge */;
   const lineK = ramp(f, D1.straight - 2, D1.straight + 12, EASE.out);
   const fx = bx + frontPx(V) + 10;
   // the Captain lowers the cone, straightens up and watches Plan go by
