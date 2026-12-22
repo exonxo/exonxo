@@ -1,6 +1,6 @@
 import React, {useId} from 'react';
 import {staticFile} from 'remotion';
-import {CAPTAIN, RiderLook} from '../characters/looks';
+import {CAPTAIN, Mood, RiderLook} from '../characters/looks';
 import {cleanId} from '../characters/parts/geom';
 import {CONTOUR, DETAIL, INK, RIM} from '../characters/parts/ink';
 import {isDark, lightOf, shadowOf} from '../characters/parts/color';
@@ -10,6 +10,11 @@ import {HelmetRear, HELMET_REAR_NECK} from './HelmetRear';
 import {R15Far, R15Near, R15Shadow, R15_TAIL_LAMP} from './R15Rear';
 import {RoninFar, RoninNear, RoninShadow} from './RoninRear';
 import {ClassicFar, ClassicNear, ClassicShadow, CLASSIC_TAIL_LAMP} from './ClassicRear';
+import {Emote} from '../characters/v3/Emote';
+import {gearOf} from '../characters/v3ride/gear';
+import {has} from '../characters/v3ride/kit';
+import type {RideEmote} from '../characters/v3ride/RiderSideV3';
+import {RearBackArt, RearBuild, RearGear, RearHelmetExtras, RearNeck, RearToolRoll, rearBuild, rearIdle} from '../characters/v3ride/RearV3';
 import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, rotZ, s3, smoothClosed, smoothOpen} from './cam';
 
 /**
@@ -66,6 +71,18 @@ export type RiderRearProps = {
   bike?: RearBike;
   /** draw the rider (default true); false = bike only */
   rider?: boolean;
+  /** ART-V3 (looks with traits): body language. worried = shoulders up, proud = head high, sleepy = head droops */
+  mood?: Mood;
+  /** ART-V3: where the helmet points, [yaw −1..1 (+ = rider's right), pitch −1..1 (+ = down)]; adds to headTurn */
+  gaze?: [number, number];
+  /** ART-V3: an emotion mark popping beside the helmet (v3/Emote): {kind, at, dur?, side?} */
+  emote?: RideEmote;
+  /** ART-V3: road dust on the lower back 0..1 */
+  dust?: number;
+  /** ART-V3: character idle (helmet habits) 0 = off, default 1 */
+  idle?: number;
+  /** ART-V3: seat luggage (Plan's tool roll on the Classic), default true */
+  luggage?: boolean;
 };
 
 export type RearBike = 'ronin' | 'r15' | 'classic';
@@ -163,11 +180,31 @@ const ik = (S: P3, W: P3, pole: P3): {u: P3; f: P3} => {
   return {u: n3(s3(E, S)), f: n3(s3(Wd, E))};
 };
 
-const gripsOf = (sk: Skel) => ({
-  L: ik([-sk.SHOULDER[0], sk.SHOULDER[1], sk.SHOULDER[2]], sk.L_GRIP_WRIST, [-0.45, 1, -0.3]),
-  R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45, 1, -0.3]),
+const gripsOf = (sk: Skel, out = 0, dropL = 0) => ({
+  L: ik([-sk.SHOULDER[0], sk.SHOULDER[1] + dropL, sk.SHOULDER[2]], sk.L_GRIP_WRIST, [-0.45 - 0.5 * out, 1, -0.3]),
+  R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45 + 0.5 * out, 1, -0.3]),
 });
-const GRIPS: Record<RearBike, ReturnType<typeof gripsOf>> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK)};
+type Grips = ReturnType<typeof gripsOf>;
+const GRIPS: Record<RearBike, Grips> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK)};
+
+/**
+ * ART-V3: the skeleton re-built for a look with traits (shoulder width, torso height, posture). The grips
+ * and pegs never move, so gloves stay on the bars and boots on the pegs; arms are re-solved with IK.
+ * Looks without traits get the stock skeleton back untouched.
+ */
+const skelFor = (bike: RearBike, look: RiderLook | undefined, mood?: Mood): {sk: Skel; grips: Grips; rb: RearBuild | null} => {
+  const base = SKEL[bike];
+  if (!look || !look.traits) return {sk: base, grips: GRIPS[bike], rb: null};
+  const rb = rearBuild(look, mood);
+  const up = (y: number) => HIP_Y + (y - HIP_Y) * rb.tk;
+  const sk: Skel = {
+    ...base,
+    SHOULDER: [base.SHOULDER[0] * rb.sK, up(base.SHOULDER[1]) - rb.shrug, base.SHOULDER[2] + rb.round - rb.back],
+    HEAD: [base.HEAD[0], up(base.HEAD[1]) - rb.headUp - rb.shrug * 0.3, base.HEAD[2] + rb.headFwd - rb.back * 0.9],
+    KNEE: [base.KNEE[0] + rb.kneeOut, base.KNEE[1], base.KNEE[2]],
+  };
+  return {sk, grips: gripsOf(sk, rb.elbowOut, rb.drop), rb};
+};
 
 /** slow-down swing: 0 = arm level, 1 = bottom of the stroke. Quick down-stroke, softer return. */
 const swingWave = (frame: number, period: number) => {
@@ -176,8 +213,7 @@ const swingWave = (frame: number, period: number) => {
   return ph < 0.42 ? e(ph / 0.42) : 1 - e((ph - 0.42) / 0.58);
 };
 
-const leftArm = (pose: SignalPose, frame: number, period: number, bike: RearBike = 'ronin'): ArmState => {
-  const gripL = GRIPS[bike].L;
+const leftArm = (pose: SignalPose, frame: number, period: number, gripL: Grips['L']): ArmState => {
   switch (pose) {
     case 'grip':
       return {u: gripL.u, f: gripL.f, hf: n3([-0.1, 0.12, 1]), palm: n3([0.42, 0.86, 0.3]), kind: 'fist'};
@@ -243,7 +279,10 @@ const handMatrix = (c: Cam, W: P3, hf: P3, palm: P3, kind: HandArtKind, mirror =
   return `matrix(${X[0].toFixed(4)} ${X[1].toFixed(4)} ${Y[0].toFixed(4)} ${Y[1].toFixed(4)} ${O[0].toFixed(3)} ${O[1].toFixed(3)})`;
 };
 
-const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1}> = ({c, look, S, st, side}) => {
+const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1; rb?: RearBuild | null}> = ({c, look, S, st, side, rb = null}) => {
+  const k = rb ? rb.limb : 1;
+  const padK = rb ? rb.pad : 1;
+  const cut = rb ? gearOf(look).cut : null;
   const E = a3(S, m3(st.u, UPPER));
   const W = a3(E, m3(st.f, FORE));
   const S2 = c.p(S);
@@ -262,25 +301,52 @@ const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1}
   );
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
-      <Limb pts={[S2, E2]} w={11.6} fill={j.base} />
-      <Limb pts={[E2, C2]} w={9.8} fill={j.base} />
-      {/* elbow armour */}
+      <Limb pts={[S2, E2]} w={11.6 * k} fill={j.base} />
+      <Limb pts={[E2, C2]} w={9.8 * k} fill={j.base} />
+      {/* elbow armour (V3: a stitched patch on leather / worn textile, nothing on a hoodie sleeve) */}
       <g transform={`translate(${E2[0]} ${E2[1]}) rotate(${ua})`}>
-        <ellipse cx={0} cy={0} rx={4.2} ry={4.8} fill={j.trim} stroke={INK} strokeWidth={CONTOUR} />
-        <path d="M -1.6 -3.4 C 0 -4 1.6 -4 2.8 -2.8" fill="none" stroke={lightOf(j.trim, 0.45)} strokeWidth={0.6} />
+        {cut === 'hoodie' ? (
+          <path d={`M -3 ${-3.6 * k} C -1 -1 -1 1 -3 ${3.6 * k} M 0.4 ${-4 * k} C 2 -1 2 1 0.4 ${4 * k}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.6} />
+        ) : cut === 'boxy' || cut === 'loose' ? (
+          <>
+            <ellipse cx={0} cy={0} rx={4.6 * k} ry={4.9 * k} fill={cut === 'boxy' ? shadowOf(j.base) : j.trim} stroke={INK} strokeWidth={CONTOUR} />
+            <ellipse cx={0} cy={0} rx={3.4 * k} ry={3.7 * k} fill="none" stroke={lightOf(j.base, 0.3)} strokeWidth={0.3} strokeDasharray="1 0.8" />
+          </>
+        ) : (
+          <>
+            <ellipse cx={0} cy={0} rx={4.2 * k} ry={4.8 * k} fill={j.trim} stroke={INK} strokeWidth={CONTOUR} />
+            <path d="M -1.6 -3.4 C 0 -4 1.6 -4 2.8 -2.8" fill="none" stroke={lightOf(j.trim, 0.45)} strokeWidth={0.6} />
+          </>
+        )}
       </g>
       {/* shoulder armour cap */}
-      <g transform={`translate(${S2[0] + (E2[0] - S2[0]) * 0.12} ${S2[1] + (E2[1] - S2[1]) * 0.12}) rotate(${ua - 90}) scale(${side * 0.82} 0.82)`}>
-        <path d="M -8.2 -3.2 C -8.4 -8.4 7.6 -9.4 8.4 -3.4 C 9.2 2.2 6.8 7.2 0 8 C -6.8 7.2 -8.6 2.6 -8.2 -3.2 Z" fill={j.panel} stroke={INK} strokeWidth={CONTOUR / 0.82} />
-        <path d="M -7.6 0.8 C -3 2.8 3 2.8 8.2 0.4 M -6.8 4.4 C -3 6.2 3 6.2 7.2 4" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
-        <path d="M 2 -7.4 C 6 -6.8 8 -4.8 8.2 -2" fill="none" stroke={rimC} strokeWidth={0.8} />
-      </g>
+      {cut === 'hoodie' ? (
+        <g transform={`translate(${S2[0] + (E2[0] - S2[0]) * 0.12} ${S2[1] + (E2[1] - S2[1]) * 0.12}) rotate(${ua - 90}) scale(${side * 0.82} 0.82)`}>
+          <path d="M -7.2 3.4 C -3 5.6 3 5.6 7.4 3" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.75} />
+          <path d="M -6.8 5 C -3 7 3 7 7 4.6" fill="none" stroke={lightOf(j.base, 0.3)} strokeWidth={0.3} strokeDasharray="1 0.8" />
+        </g>
+      ) : (
+        <g transform={`translate(${S2[0] + (E2[0] - S2[0]) * 0.12} ${S2[1] + (E2[1] - S2[1]) * 0.12}) rotate(${ua - 90}) scale(${side * 0.82 * padK} ${0.82 * padK})`}>
+          <path d="M -8.2 -3.2 C -8.4 -8.4 7.6 -9.4 8.4 -3.4 C 9.2 2.2 6.8 7.2 0 8 C -6.8 7.2 -8.6 2.6 -8.2 -3.2 Z" fill={cut === 'boxy' ? shadowOf(j.panel) : j.panel} stroke={INK} strokeWidth={CONTOUR / 0.82} />
+          {cut === 'boxy' ? (
+            <path d="M -7 -4 L 1 7 M -3 -7.6 L 6 5 M 2 -8.4 L 8.6 0.6 M -7.6 2 L 3 -8.6 M -4 6.6 L 8 -5.6 M 1.6 7.6 L 8.8 0" fill="none" stroke={lightOf(j.panel, 0.25)} strokeWidth={0.35} opacity={0.9} />
+          ) : cut === 'race' ? (
+            <>
+              <path d="M -5 -4.6 C -3 -7.4 4.4 -7.8 5.6 -4 C 6 -0.6 3.6 2.8 0 3.2 C -3.6 2.8 -5.6 -0.4 -5 -4.6 Z" fill="#C9CDD2" stroke={INK} strokeWidth={DETAIL} />
+              <path d="M -3 -5.4 C 0 -6.8 3.4 -6.4 4.6 -4" fill="none" stroke="#FFFFFF" strokeWidth={0.6} />
+            </>
+          ) : (
+            <path d="M -7.6 0.8 C -3 2.8 3 2.8 8.2 0.4 M -6.8 4.4 C -3 6.2 3 6.2 7.2 4" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
+          )}
+          <path d="M 2 -7.4 C 6 -6.8 8 -4.8 8.2 -2" fill="none" stroke={rimC} strokeWidth={0.8} />
+        </g>
+      )}
       {hand}
     </g>
   );
 };
 
-const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel}> = ({c, look, s, sk}) => {
+const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel; k?: number; dust?: number}> = ({c, look, s, sk, k = 1, dust = 0}) => {
   const P = (p: P3): P3 => [p[0] * s, p[1], p[2]];
   const PL = (p: P3): P3 => [p[0] * s, p[1] + (sk.legDy ?? 0), p[2] + sk.legDz]; // boots + pegs follow the (rear-)sets
   const H = c.p(P(sk.HIP));
@@ -300,8 +366,8 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel}> = ({c, look,
   const boot = `M ${top[0] - w0} ${top[1]} L ${top[0] + w0} ${top[1]} C ${top[0] + w0 + 0.3} ${top[1] + 8} ${heel[0] + w1 + 0.4} ${heel[1] - 6} ${heel[0] + w1} ${heel[1] + 1.2} C ${heel[0] + w1 - 0.6} ${heel[1] + 3.6} ${heel[0] - w1 + 0.6} ${heel[1] + 3.6} ${heel[0] - w1} ${heel[1] + 1.2} C ${heel[0] - w1 - 0.4} ${heel[1] - 6} ${top[0] - w0 - 0.3} ${top[1] + 8} ${top[0] - w0} ${top[1]} Z`;
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
-      <Limb pts={[H, K]} w={15.6} fill={look.pants} />
-      <Limb pts={[K, A]} w={13} fill={look.pants} />
+      <Limb pts={[H, K]} w={15.6 * k} fill={look.pants} />
+      <Limb pts={[K, A]} w={13 * k} fill={look.pants} />
       {/* footpeg */}
       <line x1={peg0[0]} y1={peg0[1]} x2={peg1[0]} y2={peg1[1]} stroke={INK} strokeWidth={3 + CONTOUR * 2} />
       <line x1={peg0[0]} y1={peg0[1]} x2={peg1[0]} y2={peg1[1]} stroke="#34373C" strokeWidth={3} />
@@ -315,41 +381,47 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel}> = ({c, look,
       <path d={`M ${heel[0] - w1 + 1} ${heel[1] - 3.4} C ${heel[0] - 2} ${heel[1] - 4.6} ${heel[0] + 2} ${heel[1] - 4.6} ${heel[0] + w1 - 1} ${heel[1] - 3.4}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
       <path d={`M ${heel[0] - w1 + 0.4} ${heel[1] + 2.4} C ${heel[0] - 2} ${heel[1] + 3.6} ${heel[0] + 2} ${heel[1] + 3.6} ${heel[0] + w1 - 0.4} ${heel[1] + 2.4}`} fill="none" stroke={INK} strokeWidth={2.2} />
       <path d={`M ${top[0] + w0 - 1.4} ${top[1] + 3.4} L ${heel[0] + w1 - 1} ${heel[1] - 4}`} stroke={rimB} strokeWidth={0.7} opacity={0.8} />
+      {dust > 0 && <path d={boot} fill="#B99C74" opacity={0.42 * dust} />}
     </g>
   );
 };
 
 // ------------------------------------------------------------------ rig
-type RigIn = Pick<RiderRearProps, 'frame' | 'pose' | 'poseFrom' | 'poseMix' | 'view' | 'swingPeriod' | 'ride' | 'bike'>;
-const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod = 24, ride = true, bike = 'ronin'}: RigIn) => {
-  const sk = SKEL[bike];
+type RigIn = Pick<RiderRearProps, 'frame' | 'pose' | 'poseFrom' | 'poseMix' | 'view' | 'swingPeriod' | 'ride' | 'bike' | 'look' | 'mood'>;
+const rig = ({frame, pose, poseFrom, poseMix = 1, view = 'rear34', swingPeriod = 24, ride = true, bike = 'ronin', look = CAPTAIN, mood}: RigIn) => {
+  const {sk, grips, rb} = skelFor(bike, look, mood);
   const SHOULDER = sk.SHOULDER;
   const v = RIDER_REAR_VIEWS[view];
   const c = makeCam(v.yaw, v.pitch);
   const t = poseFrom ? Math.max(0, Math.min(1, poseMix)) : 1;
-  const st = mixArm(leftArm(poseFrom ?? pose, frame, swingPeriod, bike), leftArm(pose, frame, swingPeriod, bike), t);
+  const st = mixArm(leftArm(poseFrom ?? pose, frame, swingPeriod, grips.L), leftArm(pose, frame, swingPeriod, grips.L), t);
   const br = ride ? Math.sin((frame / 30) * ((Math.PI * 2) / 3.2)) : 0;
   const bob = ride ? Math.sin((frame / 30) * Math.PI * 2 * 1.3) * 0.18 : 0;
   // shoulder rises with the arm (scapular elevation) and tucks in a touch
   const raise = Math.max(0, Math.min(1, (-st.u[1] + 0.15) / 1.1));
-  const LSh: P3 = [-SHOULDER[0] + raise * 1.2, SHOULDER[1] - raise * 3.4 - br * 0.3 + bob, SHOULDER[2]];
+  const LSh: P3 = [-SHOULDER[0] + raise * 1.2, SHOULDER[1] - raise * 3.4 - br * 0.3 + bob + (rb ? rb.drop * (1 - raise) : 0), SHOULDER[2]];
   const RSh: P3 = [SHOULDER[0], SHOULDER[1] - br * 0.3 + bob, SHOULDER[2]];
   const lean = raise * 1.2; // torso leans a hair to the right to balance the raised arm
-  return {c, v, st, LSh, RSh, raise, lean, bob, sk};
+  return {c, v, st, LSh, RSh, raise, lean, bob, sk, grips, rb};
 };
+
+/** how far above the helmet centre an emote sits (cm), per look */
+const helmetTopDy = (look: RiderLook) => 19 + (has(look, 'helmet-cam') ? 8 : 0) + (has(look, 'helmet-fin') ? 7 : 0);
 
 /**
  * Screen anchors (same units / origin as the RiderRear <g>) for callouts and insets:
  * leftHand = centre of the signalling glove, leftShoulder, helmet = helmet centre, tailLamp.
  */
-export const riderRearAnchors = (p: RigIn): {leftHand: V; leftShoulder: V; helmet: V; tailLamp: V} => {
+export const riderRearAnchors = (p: RigIn): {leftHand: V; leftShoulder: V; helmet: V; helmetTop: V; tailLamp: V} => {
   const {c, st, LSh, raise, lean, bob, sk} = rig(p);
+  const hc = c.p([sk.HEAD[0] + lean * 0.4, sk.HEAD[1] - raise * 0.4 + bob, sk.HEAD[2]]);
   const E = a3(LSh, m3(st.u, UPPER));
   const W = a3(E, m3(st.f, FORE));
   return {
     leftHand: c.p(a3(W, m3(st.hf, 8))),
     leftShoulder: c.p(LSh),
-    helmet: c.p([sk.HEAD[0] + lean * 0.4, sk.HEAD[1] - raise * 0.4 + bob, sk.HEAD[2]]),
+    helmet: hc,
+    helmetTop: [hc[0], hc[1] - helmetTopDy(p.look ?? CAPTAIN)],
     tailLamp: c.p([sk.tailLamp[0], sk.tailLamp[1] + bob, sk.tailLamp[2]]),
   };
 };
@@ -372,13 +444,24 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   rim,
   bike = 'ronin',
   rider = true,
+  mood,
+  gaze,
+  emote,
+  dust = 0,
+  idle = 1,
+  luggage = true,
 }) => {
   const uid = cleanId(useId());
-  const {c, v, st, LSh, RSh, raise, lean, bob, sk} = rig({frame, pose, poseFrom, poseMix, view, swingPeriod, ride, bike});
+  const {c, v, st, LSh, RSh, raise, lean, bob, sk, grips, rb} = rig({frame, pose, poseFrom, poseMix, view, swingPeriod, ride, bike, look, mood});
+  const v3 = !!rb;
+  const limbK = rb ? rb.limb : 1;
+  const hab = rb && idle > 0 ? rearIdle(look, frame, mood) : {turn: 0, tilt: 0, bob: 0};
+  const turnV3 = Math.max(-1, Math.min(1, headTurn + (gaze ? gaze[0] : 0) + hab.turn * idle));
+  const tiltV3 = headTilt + (rb ? rb.headTilt : 0) + hab.tilt * idle;
   const Far = bike === 'r15' ? R15Far : bike === 'classic' ? ClassicFar : RoninFar;
   const Near = bike === 'r15' ? R15Near : bike === 'classic' ? ClassicNear : RoninNear;
   const Shadow = bike === 'r15' ? R15Shadow : bike === 'classic' ? ClassicShadow : RoninShadow;
-  const gripR = GRIPS[bike].R;
+  const gripR = grips.R;
   const U = upperMap(sk);
 
   const j = look.jacket;
@@ -387,7 +470,16 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   const Yraw = (p: P3): P3 => [p[0] + ((-p[1] - 90) / 50) * lean, p[1] + bob, p[2]];
   const Y = (p: P3): P3 => Yraw(U(p));
   // back surface: z follows the forward lean of the spine
-  const back = (x: number, y: number): P3 => Y([x, y, 40 + (-97 - y) * 0.52]);
+  const back0 = (x: number, y: number): P3 => Y([x, y, 40 + (-97 - y) * 0.52]);
+  // ART-V3 build: width = waist → shoulders, height stretched about the hip, upper back rounded / leaned
+  const back = !rb
+    ? back0
+    : (x: number, y: number): P3 => {
+        const t = Math.max(0, Math.min(1, (-97 - y) / 35));
+        const yy = HIP_Y + (y - HIP_Y) * rb.tk - rb.shrug * t;
+        const q = Y([x * (rb.wK + (rb.sK - rb.wK) * t), yy, 40 + (-97 - y) * 0.52 * rb.tk + (rb.round - rb.back) * t]);
+        return q;
+      };
   const sL = c.p(LSh);
   const sR = c.p(RSh);
   const neckL = c.p(back(-7.2, -146.6 - raise * 0.8));
@@ -409,6 +501,17 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   ];
   const torso = smoothClosed(torsoPts, 0.9);
   const helmetC = c.p(Yraw([sk.HEAD[0] + lean * 0.4, sk.HEAD[1] - raise * 0.4, sk.HEAD[2]]));
+  // standard back frame for the V3 art: local (x cm, legacy y) → screen
+  const fO = c.p(back(0, -97));
+  const fX0 = c.p(back0(0, -115));
+  const fX1 = c.p(back0(1, -115));
+  const fY = c.p(back(0, -137));
+  const bX: V = [fX1[0] - fX0[0], fX1[1] - fX0[1]];
+  const bY: V = [(fY[0] - fO[0]) / -40, (fY[1] - fO[1]) / -40];
+  const backM = `matrix(${bX[0].toFixed(4)} ${bX[1].toFixed(4)} ${bY[0].toFixed(4)} ${bY[1].toFixed(4)} ${(fO[0] + bY[0] * 97).toFixed(3)} ${(fO[1] + bY[1] * 97).toFixed(3)})`;
+  const hwS = 20.6 * (rb ? rb.sK : 1);
+  const hwW = 16.4 * (rb ? rb.wK : 1);
+  const top = helmetTopDy(look);
   const side = v.yaw / 24; // how much of the helmet's left flank shows
   const collarL = c.p(back(-8.2, -145.4));
   const collarR = c.p(back(8.2, -145.4));
@@ -423,14 +526,14 @@ export const RiderRear: React.FC<RiderRearProps> = ({
     <g strokeLinejoin="round" strokeLinecap="round">
       <Far c={c} part="front" bob={bob} />
       {/* right (throttle) arm, mostly hidden behind the torso */}
-      <Arm c={c} look={look} S={RSh} st={{u: gripR.u, f: gripR.f, hf: n3([0.1, 0.12, 1]), palm: n3([-0.42, 0.86, 0.3]), kind: 'fist'}} side={1} />
+      <Arm c={c} look={look} S={RSh} st={{u: gripR.u, f: gripR.f, hf: n3([0.1, 0.12, 1]), palm: n3([-0.42, 0.86, 0.3]), kind: 'fist'}} side={1} rb={rb} />
       <Far c={c} part="mid" bob={bob} />
-      <Leg c={c} look={look} s={1} sk={sk} />
+      <Leg c={c} look={look} s={1} sk={sk} k={limbK} dust={dust} />
       <Far c={c} part="rear" bob={bob} />
       {/* seat contact: rider's backside */}
       <path d={smoothClosed([[-17.4, -84.2], [-18.8, -92], [-16.2, -99.4], [16.2, -99.4], [18.8, -92], [17.4, -84.2], [0, -82.8]].map(([x, y]) => c.p(Yraw([x, y, sk.HIP[2] - 4]))))} fill={look.pants} stroke={INK} strokeWidth={CONTOUR} />
       <path d={smoothOpen([c.p(Yraw([0, -96, sk.HIP[2] - 5])), c.p(Yraw([0.4, -86, sk.HIP[2] - 5.4]))])} stroke={INK} strokeWidth={DETAIL} fill="none" />
-      <Leg c={c} look={look} s={-1} sk={sk} />
+      <Leg c={c} look={look} s={-1} sk={sk} k={limbK} dust={dust} />
 
       {/* ---------------- jacket back ---------------- */}
       <defs>
@@ -440,6 +543,12 @@ export const RiderRear: React.FC<RiderRearProps> = ({
       </defs>
       <path d={torso} fill={j.base} stroke={INK} strokeWidth={CONTOUR * 2} />
       <g clipPath={`url(#${uid}-t)`}>
+        {v3 ? (
+          <g transform={backM}>
+            <RearBackArt look={look} frame={frame} hwS={hwS} hwW={hwW} dust={dust} />
+          </g>
+        ) : (
+          <>
         {/* side panels */}
         {[-1, 1].map((s) => (
           <path key={s} d={smoothClosed([back(s * 26, -132), back(s * 19.2, -129), back(s * 14.4, -112), back(s * 13.8, -94), back(s * 26, -94)].map(c.p), 0.6)} fill={j.panel} />
@@ -465,6 +574,8 @@ export const RiderRear: React.FC<RiderRearProps> = ({
         {/* rim on the lit right shoulder / flank */}
         <path d={smoothOpen([[sR[0] - 10, sR[1] - 5.6], [sR[0] - 1, sR[1] - 4.6], [sR[0] + 1.4, sR[1] - 2]])} fill="none" stroke={rimC} strokeWidth={1} opacity={0.9} />
         <path d={smoothOpen([back(20.4, -124), back(18.6, -114), back(17.8, -104)].map(c.p))} fill="none" stroke={rimC} strokeWidth={0.8} opacity={0.6} />
+          </>
+        )}
         {patch && (
           <g transform={frameMatrix(c, patchO, [1, 0, 0], n3([0, 1, -0.52]))}>
             {/* the R4GE letters are always the supplied artwork, never typeset */}
@@ -476,15 +587,30 @@ export const RiderRear: React.FC<RiderRearProps> = ({
       {/* stand-up collar */}
       <path d={smoothClosed([collarL, collarT, collarR, c.p(back(7.2, -143.2)), c.p(back(-7.2, -143.2))], 0.7)} fill={j.trim} stroke={INK} strokeWidth={CONTOUR} />
 
+      {v3 && (
+        <g transform={backM}>
+          <RearNeck look={look} frame={frame} />
+        </g>
+      )}
       {/* helmet */}
-      <g transform={`translate(${f2(helmetC)}) rotate(${headTilt + lean * 0.8} ${HELMET_REAR_NECK[0]} ${HELMET_REAR_NECK[1]})`}>
-        <HelmetRear look={look} turn={headTurn} side={side} />
+      <g transform={`translate(${f2(helmetC)}) rotate(${(v3 ? tiltV3 : headTilt) + lean * 0.8} ${HELMET_REAR_NECK[0]} ${HELMET_REAR_NECK[1]})`}>
+        <HelmetRear look={look} turn={v3 ? turnV3 : headTurn} side={side} />
+        {v3 && <RearHelmetExtras look={look} frame={frame} turn={turnV3 - side} />}
       </g>
+      {v3 && (
+        <g transform={backM}>
+          <RearGear look={look} frame={frame} hwS={hwS} hwW={hwW} />
+        </g>
+      )}
+      {v3 && luggage && bike === 'classic' && has(look, 'tool-roll') && (
+        <RearToolRoll a={c.p([-15, -89.5 + bob, sk.HIP[2] - 24])} b={c.p([15, -89.5 + bob, sk.HIP[2] - 24])} r={5.2} />
+      )}
 
       <Near c={c} brake={brake} bob={bob} />
 
       {/* signalling (left) arm — nearest to the viewer */}
-      <Arm c={c} look={look} S={LSh} st={st} side={-1} />
+      <Arm c={c} look={look} S={LSh} st={st} side={-1} rb={rb} />
+      {v3 && emote && <Emote kind={emote.kind} frame={frame} at={emote.at} dur={emote.dur} x={helmetC[0]} y={helmetC[1] - top} side={emote.side ?? 1} size={emote.size ?? 1} />}
     </g>
   );
   const bikeOnly = (

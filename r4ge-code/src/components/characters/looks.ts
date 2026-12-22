@@ -34,9 +34,30 @@ export type EyeStyle = 'hidden' | 'steady' | 'glasses' | 'wide' | 'sleepy' | 'sh
 export type Mood = 'neutral' | 'happy' | 'worried' | 'deadpan' | 'surprised' | 'proud' | 'sleepy' | 'focused';
 export type RiderTraits = {
   /** Body build multipliers around 1 (silhouette test: each rider must be recognisable in black). */
-  build: {height: number; shoulders: number; torso: number; legs: number; belly?: number};
+  build: {
+    height: number;
+    shoulders: number;
+    torso: number;
+    legs: number;
+    belly?: number;
+    /** optional (default 1): waist width multiplier (V-shape < 1 < barrel) */
+    waist?: number;
+    /** optional (default 1): arm and leg thickness multiplier */
+    limbs?: number;
+    /** optional (default 0): extra neck length in cm (+ = long neck, − = head sunk into the shoulders) */
+    neck?: number;
+  };
   /** Standing posture: spine lean in degrees (+ = leans back), shoulder slump 0..1, chin lift in degrees. */
-  posture: {lean: number; slump: number; chin: number};
+  posture: {
+    lean: number;
+    slump: number;
+    chin: number;
+    /** optional (default 0): cm the viewer-right hip drops (weight on the other leg) */
+    hipDrop?: number;
+    /** optional: half the distance between the feet in cm (default 14.6) and how far the toes turn out in cm (default 1.2) */
+    feet?: number;
+    toeOut?: number;
+  };
   eyes: EyeStyle;
   /** Default mood when a scene passes none. */
   mood: Mood;
@@ -60,7 +81,7 @@ export const CAPTAIN: RiderLook = {
   pants: '#19191B',
   boots: {base: '#0D0D0D', accent: '#333336'},
   gloves: {base: '#121213', knuckle: '#2E2E32'},
-  traits: {build: {height: 1.04, shoulders: 1.08, torso: 1.0, legs: 1.03}, posture: {lean: 0, slump: 0, chin: 2}, eyes: 'hidden', mood: 'deadpan', accessories: ['comms-unit', 'r4ge-patch', 'red-glove-tab'], idle: 'slow-nod', detail: ['spotless', 'matte-black-armour', 'mirror-visor-reflection']},
+  traits: {build: {height: 1.06, shoulders: 1.17, torso: 1.0, legs: 1.06, waist: 0.9, limbs: 1.04}, posture: {lean: 0, slump: 0, chin: 2, feet: 15.6, toeOut: 1.2}, eyes: 'hidden', mood: 'deadpan', accessories: ['comms-unit', 'r4ge-patch', 'red-glove-tab'], idle: 'slow-nod', detail: ['spotless', 'matte-black-armour', 'mirror-visor-reflection']},
 };
 
 /** BRO: overconfident but well-geared. Electric-blue faired sportbike (#07).
@@ -146,7 +167,7 @@ export const LATIF: RiderLook = {
   pants: '#2C3A52',
   boots: {base: '#5A3E28', accent: '#2E2016'},
   gloves: {base: '#3E3829', knuckle: '#5E5440'},
-  traits: {build: {height: 0.99, shoulders: 0.95, torso: 1.02, legs: 0.98}, posture: {lean: 4, slump: 0.7, chin: -6}, eyes: 'sleepy', mood: 'sleepy', accessories: ['hoodie-collar', 'one-strap-backpack', 'phone'], idle: 'yawn-stretch', detail: ['half-zipped', 'visor-cracked-open', 'creased-jacket', 'scuffed-helmet']},
+  traits: {build: {height: 1.0, shoulders: 0.9, torso: 1.0, legs: 1.0, waist: 1.04, limbs: 0.94, neck: -2.5}, posture: {lean: 4, slump: 1, chin: -6, hipDrop: 2.6, feet: 12.4, toeOut: 0.4}, eyes: 'hidden', mood: 'sleepy', accessories: ['hoodie-collar', 'one-strap-backpack', 'phone'], idle: 'yawn-stretch', detail: ['half-zipped', 'visor-cracked-open', 'creased-jacket', 'scuffed-helmet']},
 };
 
 /** THE CHAPRII — Yamaha-R15-style faired sportbike: mostly black, blue accents, ONE green claw mark
@@ -160,7 +181,7 @@ export const CHAPRII: RiderLook = {
   pants: '#121316',
   boots: {base: '#121316', accent: '#1F5BFF'},
   gloves: {base: '#121316', knuckle: '#1F5BFF'},
-  traits: {build: {height: 0.93, shoulders: 0.92, torso: 0.95, legs: 0.94}, posture: {lean: 6, slump: 0, chin: 8}, eyes: 'shades', mood: 'proud', accessories: ['helmet-fin', 'neon-piping', 'knee-sliders', 'claw-mark'], idle: 'swagger-bounce', detail: ['gloss-everything', 'iridescent-visor', 'too-many-stickers-generic']},
+  traits: {build: {height: 0.88, shoulders: 0.88, torso: 0.93, legs: 0.92, waist: 0.78, limbs: 0.78, neck: 1}, posture: {lean: 6, slump: 0, chin: 8, feet: 18.4, toeOut: 3}, eyes: 'hidden', mood: 'proud', accessories: ['helmet-fin', 'neon-piping', 'knee-sliders', 'claw-mark'], idle: 'swagger-bounce', detail: ['gloss-everything', 'iridescent-visor', 'too-many-stickers-generic']},
 };
 
 /** THE CONTENT CREATOR — Royal-Enfield-Himalayan-450-style ADV in Hanle Black. Responsible rider.
@@ -174,7 +195,7 @@ export const CREATOR: RiderLook = {
   pants: '#3E3F43',
   boots: {base: '#2A2A2A', accent: '#6F7074'},
   gloves: {base: '#2A2A2A', knuckle: '#C2AD86'},
-  traits: {build: {height: 1.06, shoulders: 0.94, torso: 0.98, legs: 1.08}, posture: {lean: -3, slump: 0.1, chin: 4}, eyes: 'wide', mood: 'happy', accessories: ['helmet-cam', 'chin-cam', 'camera-backpack', 'tripod', 'lav-mic'], idle: 'check-camera', detail: ['new-clean-gear', 'red-rec-light', 'cable-tidy']},
+  traits: {build: {height: 1.0, shoulders: 0.82, torso: 0.98, legs: 1.12, waist: 0.86, limbs: 0.8, neck: 3.2}, posture: {lean: -3, slump: 0.3, chin: 4, feet: 11.6, toeOut: 0.8}, eyes: 'hidden', mood: 'happy', accessories: ['helmet-cam', 'chin-cam', 'camera-backpack', 'tripod', 'lav-mic'], idle: 'check-camera', detail: ['new-clean-gear', 'red-rec-light', 'cable-tidy']},
 };
 
 /** THE MAN WITH A PLAN — Royal-Enfield-Classic-350-style retro in dark green (Halcyon-like) with chrome.
@@ -188,7 +209,7 @@ export const PLAN: RiderLook = {
   pants: '#24262C',
   boots: {base: '#2A1B12', accent: '#140D08'},
   gloves: {base: '#2A1B12', knuckle: '#5A3A24'},
-  traits: {build: {height: 0.96, shoulders: 1.06, torso: 1.08, legs: 0.93, belly: 0.5}, posture: {lean: 0, slump: 0.15, chin: 0}, eyes: 'glasses', mood: 'worried', accessories: ['spectacles', 'first-aid-pouch', 'tool-roll', 'wrist-watch'], idle: 'adjust-glasses', detail: ['oiled-leather', 'brass-zips', 'neat-stitching', 'vintage-goggle-strap']},
+  traits: {build: {height: 0.92, shoulders: 1.1, torso: 1.1, legs: 0.86, belly: 0.9, waist: 1.08, limbs: 1.12, neck: -2}, posture: {lean: 0, slump: 0.15, chin: 0, feet: 17, toeOut: 3.4}, eyes: 'hidden', mood: 'worried', accessories: ['retro-goggles', 'first-aid-pouch', 'tool-roll', 'wrist-watch'], idle: 'check-watch', detail: ['oiled-leather', 'brass-zips', 'neat-stitching', 'vintage-goggle-strap']},
 };
 
 /** THE NICOTINE NOMAD — Hero-Xpulse-210-style dual-sport in blue. Laid back, always last.
@@ -202,7 +223,7 @@ export const NOMAD: RiderLook = {
   pants: '#4A4E55',
   boots: {base: '#16181C', accent: '#1E4FA8'},
   gloves: {base: '#16181C', knuckle: '#5C6E86'},
-  traits: {build: {height: 1.02, shoulders: 1.12, torso: 1.06, legs: 1.0, belly: 0.25}, posture: {lean: 7, slump: 0.4, chin: -2}, eyes: 'calm', mood: 'neutral', accessories: ['neck-buff', 'lighter-pocket', 'bash-plate-dust'], idle: 'weight-shift', detail: ['dusty-boots', 'faded-jacket', 'mud-flecks', 'sun-bleached-peak']},
+  traits: {build: {height: 1.05, shoulders: 1.28, torso: 1.08, legs: 0.98, belly: 0.45, waist: 1.14, limbs: 1.24, neck: -1}, posture: {lean: 7, slump: 0.4, chin: -2, hipDrop: -3.4, feet: 16.2, toeOut: 2}, eyes: 'hidden', mood: 'neutral', accessories: ['neck-buff', 'lighter-pocket', 'bash-plate-dust'], idle: 'weight-shift', detail: ['dusty-boots', 'faded-jacket', 'mud-flecks', 'sun-bleached-peak']},
 };
 
 /** Ep02 cast in story order, with their bikes (variant ids drawn by components/moto). */

@@ -1,6 +1,7 @@
 import React from 'react';
 import {COLORS} from '../../brand/tokens';
 import {RiderLook} from '../characters/looks';
+import {RiderTopV3} from '../characters/v3ride/TopV3';
 import {BIKE, BikeVariant} from './geometry';
 import {AMBER, AMBER_OFF, blinkOn, Glow, INK, LD, LW, Panel, RIM, TAIL_OFF, TAIL_RED} from './ink';
 
@@ -53,6 +54,8 @@ type TD = {
   noseStripe?: boolean;
   /** right-side silencer: x centre, y range, width */
   exhaust?: {x: number; y0: number; y1: number; w: number; fill: string};
+  /** small overhead details drawn above the handlebar (ronin: bar pad, tank sticker, backrest) */
+  extra?: React.ReactNode;
 };
 
 const half = (v: BikeVariant) => (BIKE[v].rearX + BIKE[v].frontX) / 2;
@@ -74,11 +77,30 @@ const make = (v: BikeVariant, shape: BikeVariant = v): TD => {
       front: `M0 ${Y(131)} C7 ${Y(131)} 10 ${Y(127)} 10 ${Y(121)} C10 ${Y(116)} 7 ${Y(113)} 0 ${Y(113)} C-7 ${Y(113)} -10 ${Y(116)} -10 ${Y(121)} C-10 ${Y(127)} -7 ${Y(131)} 0 ${Y(131)} Z`,
       frontFill: '#1E1F22',
       lens: `M-7 ${Y(128)} Q0 ${Y(132.5)} 7 ${Y(128)}`,
-      fender: rr(-6, Y(160), 12, 46, 5),
-      tailY: Y(-28),
-      tailW: 6,
+      // v3 (the real bike): long HIGH fender blade from behind the fork to short of the tyre's front edge
+      fender: `M0 ${Y(153)} C3.4 ${Y(152)} 5.6 ${Y(146)} 6.4 ${Y(136)} L6.8 ${Y(112)} Q6.6 ${Y(107)} 0 ${Y(107)} Q-6.6 ${Y(107)} -6.8 ${Y(112)} L-6.4 ${Y(136)} C-5.6 ${Y(146)} -3.4 ${Y(152)} 0 ${Y(153)} Z`,
+      // flat luggage plate behind the seat, engine-guard hoops, short fat can on the right
+      rack: {y0: Y(-16), y1: Y(-39), half: 14},
+      bars: `M11 ${Y(99)} L22 ${Y(99)} Q24 ${Y(99)} 24 ${Y(97)} L24 ${Y(95)} M-11 ${Y(99)} L-22 ${Y(99)} Q-24 ${Y(99)} -24 ${Y(97)} L-24 ${Y(95)}`,
+      exhaust: {x: 18, y0: Y(34), y1: Y(-17), w: 12.5, fill: '#1B1C1F'},
+      extra: (
+        <g>
+          {/* pillion backrest pad on the plate */}
+          <path d={rr(-12.5, Y(-15), 25, 7, 3)} fill="#18191B" stroke={INK} strokeWidth={LW} />
+          <path d={`M-9 ${Y(-16.6)} L9 ${Y(-16.6)}`} stroke="#C6392E" strokeWidth={0.5} strokeDasharray="1.2 0.9" />
+          {/* red club sticker on the tank top (too small to read here: plain red block) + filler cap */}
+          <rect x={-4.4} y={Y(84)} width={8.8} height={4.8} rx={0.8} fill={COLORS.red} stroke={INK} strokeWidth={LD} />
+          <circle cx={0} cy={Y(90)} r={2.6} fill="#34373C" stroke={INK} strokeWidth={LD} />
+          {/* yellow / black bar pad on the cross-brace (blank) */}
+          <path d={`M-8.5 ${Y(95.5)} L8.5 ${Y(95.5)}`} stroke={INK} strokeWidth={5.4} />
+          <path d={`M-8.5 ${Y(95.5)} L8.5 ${Y(95.5)}`} stroke="#F2C230" strokeWidth={3.6} />
+          <path d={`M-6 ${Y(94)} L-4 ${Y(97)} M-1 ${Y(94)} L1 ${Y(97)} M4 ${Y(94)} L6 ${Y(97)}`} stroke="#141416" strokeWidth={1.2} />
+        </g>
+      ),
+      tailY: Y(-18),
+      tailW: 16,
       indFront: [13, Y(116)],
-      indRear: [11, Y(-19)],
+      indRear: [17, Y(-27)],
       stripe: '#2A2B2F', // v2: full black, no red stripe
       stripeW: 1.2,
       stripeFrom: Y(102),
@@ -342,6 +364,8 @@ SPEC.sport.noseStripe = true;
 
 /** paint overrides for named liveries (see LIVERIES in geometry.ts) */
 const LIVERY_TD: Record<string, Partial<TD>> = {
+  // old-episode Ronin: no plate / guard / bar pad, short fender
+  'ronin:stock': {fender: rr(-6, half('ronin') - 160, 12, 30, 5), rack: undefined, bars: undefined, extra: undefined, tailW: 6},
   'classic:halcyon-green': {bodyFill: '#2F4A3A', bodyShade: '#18261E', frontFill: '#2F4A3A', fenderFill: '#2F4A3A', stripe: '#E8DDB8'},
   'himalayan:hanle-black': {bodyFill: '#1C1D20', bodyShade: '#08080A', frontFill: '#1C1D20', stripe: '#3A3C41'},
 };
@@ -456,6 +480,7 @@ export const MotoTopDown: React.FC<{
           <path d={`M${s * (bh - 4)} ${mirrorY - 8} L${s * (bh + 2)} ${mirrorY - 8}`} stroke={RIM} strokeWidth={0.6} opacity={0.7} />
         </g>
       ))}
+      {t.extra ?? null}
 
       {/* indicators + tail/brake light */}
       <Lamp x={-t.indFront[0]} y={t.indFront[1]} on={L} />
@@ -465,8 +490,10 @@ export const MotoTopDown: React.FC<{
       {brakeLight ? <Glow cx={0} cy={t.tailY + 3} r={18} color={TAIL_RED} o={0.95} /> : null}
       <rect x={-t.tailW / 2} y={t.tailY - 2} width={t.tailW} height={4} rx={1.6} fill={brakeLight ? TAIL_RED : TAIL_OFF} stroke={INK} strokeWidth={LD} />
 
-      {/* rider from above */}
-      {look ? (
+      {/* rider from above (ART-V3: looks with traits get their own build, posture and gear) */}
+      {look && look.traits ? (
+        <RiderTopV3 look={look} frame={frame} yHip={yHip} yKnee={yKnee} yShoulder={yShoulder} yBar={yBar} yHead={yHead} bh={bh} headYaw={headYaw} />
+      ) : look ? (
         <g>
           {/* thighs + knees out beside the tank */}
           {[-1, 1].map((s) => (

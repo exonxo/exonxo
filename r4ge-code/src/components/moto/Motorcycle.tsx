@@ -4,6 +4,8 @@ import {blinkOn} from './ink';
 import {BIKE, BikePose, BikeVariant} from './geometry';
 import {RiderSide} from '../characters/RiderSide';
 import {RiderLook} from '../characters/looks';
+import type {RideActingProps} from '../characters/v3ride/acting';
+import type {RideEmote} from '../characters/v3ride/RiderSideV3';
 import {Wheel, WheelStyle, TreadStyle, spinDeg} from './Wheel';
 import {ArtProps, Lights} from './bikes/common';
 import {RoninArt} from './bikes/Ronin';
@@ -222,6 +224,10 @@ export type MotoRiderProps = {
   pose?: BikePose;
   /** paint scheme id (see LIVERIES in geometry.ts); undefined = the variant's default look */
   livery?: string;
+  /** ART-V3 rider acting (looks with traits only): mood / gaze / dust / stop / idle / luggage, see v3ride/acting */
+  act?: RideActingProps;
+  /** ART-V3: an emotion mark beside the rider's helmet (follows the head): {kind, at, dur?, side?} */
+  emote?: RideEmote;
 };
 
 /**
@@ -242,6 +248,8 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
   shadow = true,
   pose,
   livery,
+  act,
+  emote,
 }) => {
   const spec = BIKE[variant];
   const bob = suspensionBob(variant, frame, speed);
@@ -253,7 +261,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
       <g transform={`rotate(${lean} ${spec.wheelbase / 2} 0)`}>
         {look ? (
           <g transform={riderT}>
-            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="far" />
+            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="far" {...act} />
           </g>
         ) : null}
         <Motorcycle
@@ -270,8 +278,8 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
         />
         {look ? (
           <g transform={riderT}>
-            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="body" />
-            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="near" />
+            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="body" {...act} />
+            <RiderSide look={look} pose={p} frame={frame} headTilt={headTilt} part="near" {...act} emote={emote} />
           </g>
         ) : null}
       </g>

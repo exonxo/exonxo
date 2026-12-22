@@ -34,7 +34,10 @@ import {previews as env2} from './dev/env2.preview';
 import {previews as hud2} from './dev/hud2.preview';
 import {previews as env3} from './dev/env3.preview';
 import {previews as rider3} from './dev/rider3.preview';
+import {previews as ride3v} from './dev/ride3v.preview';
 import {previews as edu3} from './dev/edu3.preview';
+import {previews as emote} from './dev/emote.preview';
+import {previews as ronin3} from './dev/ronin3.preview';
 
 ensureFonts();
 
@@ -64,7 +67,7 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, edu3};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, ride3v, edu3, emote, ronin3};
 
 export const RemotionRoot: React.FC = () => (
   <>

@@ -3,6 +3,8 @@ import {BIKE, BikePose, BikeVariant, bend} from '../../moto/geometry';
 import {Motorcycle, suspensionBob} from '../../moto/Motorcycle';
 import {RiderSide} from '../RiderSide';
 import {RiderLook} from '../looks';
+import type {RideActingProps} from '../v3ride/acting';
+import type {RideEmote} from '../v3ride/RiderSideV3';
 
 type V2 = [number, number];
 
@@ -33,6 +35,10 @@ export type MotoRiderAbsorbProps = {
   brakeLight?: boolean;
   indicator?: 'left' | 'right' | null;
   shadow?: boolean;
+  /** ART-V3 rider acting (mood / gaze / dust / idle), see v3ride/acting */
+  act?: RideActingProps;
+  /** ART-V3: an emotion mark beside the helmet (follows the head as the bike pitches) */
+  emote?: RideEmote;
 };
 
 /**
@@ -58,6 +64,8 @@ export const MotoRiderAbsorb: React.FC<MotoRiderAbsorbProps> = ({
   brakeLight = false,
   indicator = null,
   shadow = true,
+  act,
+  emote,
 }) => {
   const spec = BIKE[variant];
   const bob = suspensionBob(variant, frame, speed) + compress;
@@ -109,7 +117,7 @@ export const MotoRiderAbsorb: React.FC<MotoRiderAbsorbProps> = ({
   return (
     <g>
       {shadow ? <ellipse cx={cx} cy={0.4} rx={spec.length * 0.55 * (1 - bikeLift / 200)} ry={3.2} fill="#0D0D0D" opacity={0.22 * (1 - bikeLift / 60)} /> : null}
-      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="far" />
+      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="far" {...act} />
       <g transform={bikeT}>
         <Motorcycle
           variant={variant}
@@ -123,8 +131,8 @@ export const MotoRiderAbsorb: React.FC<MotoRiderAbsorbProps> = ({
           livery={livery}
         />
       </g>
-      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="body" />
-      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="near" />
+      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="body" {...act} />
+      <RiderSide look={look} pose={world} frame={frame} headTilt={tilt} part="near" {...act} emote={emote} />
     </g>
   );
 };

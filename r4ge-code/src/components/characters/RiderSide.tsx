@@ -9,6 +9,8 @@ import {HelmetSide, HELMET_SIDE_NECK} from './parts/HelmetSide';
 import {GloveSide} from './parts/GloveSide';
 import {BootSide, ankleFor} from './parts/BootSide';
 import {ExtrasSideArm, ExtrasSideBack, ExtrasSideHelmet, ExtrasSideHip, ExtrasSideKnee, ExtrasSideTorso} from './parts/extras';
+import {RideActingProps} from './v3ride/acting';
+import {RideEmote, RiderSideV3} from './v3ride/RiderSideV3';
 
 export type SidePose = {
   // all cm, same space as the bike (rear-axle origin, y up = negative)
@@ -21,7 +23,7 @@ export type SidePose = {
   foot: [number, number];
 };
 
-type Props = {
+type Props = RideActingProps & {
   look: RiderLook;
   pose: SidePose;
   frame: number;
@@ -34,6 +36,8 @@ type Props = {
   /** draw the look's accessories (Creator backpack + tripod + helmet cam, Plan first-aid pouch,
    *  Chaprii knee slider + claw patch, Latif hoodie). Default true. */
   extras?: boolean;
+  /** ART-V3 (looks with `traits` only): an emotion mark popping beside the helmet, see v3/Emote. */
+  emote?: RideEmote;
 };
 
 /** Darkened copy of a look for the far-side limb. */
@@ -162,8 +166,15 @@ const TorsoSide: React.FC<{look: RiderLook; hip: V; shoulder: V; frame: number; 
 /**
  * Seated rider, side view, facing right, in the bike's cm space (rear-axle origin). Driven by SidePose.
  * Use `part` to interleave with the bike: far → (bike) → body → near.
+ *
+ * ART-V3: a look that carries `traits` is drawn by the personality rig (v3ride/RiderSideV3): own build,
+ * riding posture, gear cut and accessories, with the gloves still exactly on `pose.hand` and the boots on
+ * `pose.foot`. The optional acting props (`mood`, `gaze`, `dust`, `stop`, `idle`, `luggage`, `emote`) only
+ * apply there. Looks WITHOUT traits (Ep01 crowd riders) take the legacy path below, unchanged.
  */
-export const RiderSide: React.FC<Props> = ({look, pose, frame, headTilt = 0, part = 'all', helmetScale = 1, extras = true}) => {
+export const RiderSide: React.FC<Props> = (props) => (props.look.traits ? <RiderSideV3 {...props} /> : <RiderSideLegacy {...props} />);
+
+const RiderSideLegacy: React.FC<Props> = ({look, pose, frame, headTilt = 0, part = 'all', helmetScale = 1, extras = true}) => {
   const uid = cleanId(useId());
   const hip = pose.hip as V;
   const shoulder = pose.shoulder as V;
