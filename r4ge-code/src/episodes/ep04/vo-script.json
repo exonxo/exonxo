@@ -36,13 +36,14 @@
    ]
   },
   {
-   "id": "e4_c01_visor",
+   "id": "e4_c01_wake",
    "who": "CAPTAIN",
    "scene": 1,
-   "text": "Wonderful. Your helmet has a visor. Doesn't automatically mean you can see.",
-   "caption": "WONDERFUL. YOUR HELMET HAS A VISOR. DOESN'T AUTOMATICALLY MEAN YOU CAN SEE.",
+   "text": "Nice. ABS works after you brake. Who's going to wake you up before that?",
+   "caption": "NICE. ABS WORKS AFTER YOU BRAKE. WHO'S GOING TO WAKE YOU UP BEFORE THAT?",
    "highlight": [
-    "VISOR."
+    "AFTER",
+    "WAKE"
    ]
   },
   {

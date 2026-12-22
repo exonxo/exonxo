@@ -16,7 +16,7 @@ const g1 = on('reality');
 /** 1. Reality check: ambience, two bikes, late reaction, record scratch. */
 export const SFX_reality: SfxCue[] = [
   sfx('engine_idle_single', g1(0), 0.13, {duration: REAL.EX, loop: true, fadeOut: 6}),
-  sfx('comedic_perc', g1(B.reality.e4_c01_visor.from + 74), 0.32),
+  sfx('comedic_perc', g1(REAL.EX - 4), 0.32),
   sfx('whoosh_short', g1(REAL.EX), 0.26),
   sfx('engine_slow_roll_loop', g1(REAL.EX), 0.3, {duration: REAL.C_STOP - REAL.EX, loop: true, fadeOut: 14}),
   sfx('tyre_roll_loop', g1(REAL.EX), 0.3, {duration: REAL.FREEZE - REAL.EX, loop: true, fadeOut: 10}),

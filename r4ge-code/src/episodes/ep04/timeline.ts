@@ -36,7 +36,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 1. THE REALITY CHECK
   reality: [
     {line: 'e4_r01_easy', gap: 8},
-    {line: 'e4_c01_visor', gap: 7},
+    {line: 'e4_c01_wake', gap: 7},
     {beat: 'exercise', len: 112}, // both get the cue: the Captain stops, the R15 rider reacts late and uneven
     {beat: 'freeze', len: 16}, // record scratch
     {line: 'e4_c02_right', gap: 0},

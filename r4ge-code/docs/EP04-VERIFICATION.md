@@ -30,6 +30,8 @@ Checked December 2026 against official material. Nothing here replaces professio
 
 ## Second fact-check (22 December 2026)
 
+(The opening joke was replaced later: "ABS works after you brake" is correct, since ABS only acts on brake pressure the rider has applied.)
+
 Every spoken line was compared again with the manual text, plus the Missouri handbook (dor.mo.gov form 2332, same MSF text). No spoken line needed a change. Points worth knowing:
 
 - "Pull in the clutch while braking" follows Ontario's emergency-braking instruction. The MSF text read here does not explain it in the straight-line braking section.

@@ -15,7 +15,7 @@ import {Cam, Flash, FrameSvg, LOOK, Place, bt, useSF, wd} from './common';
 import {PadPair} from './PadPair';
 
 const r01 = bt('reality', 'r01_easy');
-const c01 = bt('reality', 'c01_visor');
+const c01 = bt('reality', 'c01_wake');
 const ex = bt('reality', 'exercise');
 const fr = bt('reality', 'freeze');
 const c02 = bt('reality', 'c02_right');
@@ -66,12 +66,11 @@ export const S1Reality: React.FC = () => {
     const onR = laneCam(1.62, 250, 1262);
     const onC = laneCam(1.62, 830, 1262);
     const cam = cap ? mixCam(onC, laneCam(1.72, 830, 1270), ramp(f, c01.from, ex.from)) : mixCam(wide, onR, ramp(f, 0, r01.from + 46, EASE.inOut));
-    const wVis = wd('reality', 'c01_visor', 'VISOR');
-    const wNot = wd('reality', 'c01_visor', 'AUTOMATICALLY');
+    const wNot = wd('reality', 'c01_wake', 'WHO');
     return (
       <PadPair f={f} cam={cam}
         chap={{pose: f < wEasy - 6 ? 'thumbsUp' : 'shrug', poseFrom: f < wEasy - 6 ? 'handsOnHips' : 'thumbsUp', mix: f < wEasy - 6 ? ramp(f, r01.from + 20, r01.from + 32, EASE.inOut) : ramp(f, wEasy - 6, wEasy + 4, EASE.inOut), turn: 0.35, tilt: -4, mood: 'proud', emote: {kind: 'sparkle', at: r01.from + 26, dur: 40, side: -1, size: 1.1}}}
-        cap={{pose: f >= wVis - 10 && f < wNot + 40 ? 'tap' : 'crossed', poseFrom: 'crossed', mix: ramp(f, wVis - 10, wVis, EASE.inOut) * (1 - ramp(f, wNot + 28, wNot + 40, EASE.inOut)), turn: -0.45 + 0.45 * ramp(f, wNot, wNot + 12, EASE.inOut), tilt: 4 * ramp(f, wNot, wNot + 12), mood: 'deadpan'}} />
+        cap={{pose: f >= wNot - 4 ? 'scold' : 'crossed', poseFrom: 'crossed', mix: ramp(f, wNot - 4, wNot + 8, EASE.inOut), turn: -0.45, tilt: 4 * ramp(f, wNot, wNot + 12), mood: 'deadpan'}} />
     );
   }
   const t = Math.min(f, REAL.FREEZE) - ex.from;

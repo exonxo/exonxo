@@ -57,74 +57,84 @@
    "matchScore": 1.0
   },
   {
-   "id": "e4_c01_visor",
-   "file": "audio/vo/e4_c01_visor.wav",
-   "durationSec": 3.942,
-   "durationFrames": 119,
+   "id": "e4_c01_wake",
+   "file": "audio/vo/e4_c01_wake.wav",
+   "durationSec": 4.32,
+   "durationFrames": 130,
    "words": [
     {
-     "text": "WONDERFUL.",
-     "startSec": 0.02,
-     "endSec": 0.5
+     "text": "NICE.",
+     "startSec": 0.01,
+     "endSec": 0.54
     },
     {
-     "text": "YOUR",
-     "startSec": 0.78,
-     "endSec": 0.86
+     "text": "ABS",
+     "startSec": 0.71,
+     "endSec": 1.048
     },
     {
-     "text": "HELMET",
-     "startSec": 0.86,
-     "endSec": 1.121
+     "text": "WORKS",
+     "startSec": 1.048,
+     "endSec": 1.61
     },
     {
-     "text": "HAS",
-     "startSec": 1.121,
-     "endSec": 1.337
-    },
-    {
-     "text": "A",
-     "startSec": 1.337,
-     "endSec": 1.445
-    },
-    {
-     "text": "VISOR.",
-     "startSec": 1.445,
-     "endSec": 1.84
-    },
-    {
-     "text": "DOESN'T",
-     "startSec": 2.14,
-     "endSec": 2.453
-    },
-    {
-     "text": "AUTOMATICALLY",
-     "startSec": 2.453,
-     "endSec": 2.968
-    },
-    {
-     "text": "MEAN",
-     "startSec": 2.968,
-     "endSec": 3.259
+     "text": "AFTER",
+     "startSec": 1.69,
+     "endSec": 2.001
     },
     {
      "text": "YOU",
-     "startSec": 3.259,
-     "endSec": 3.459
+     "startSec": 2.001,
+     "endSec": 2.181
     },
     {
-     "text": "CAN",
-     "startSec": 3.459,
-     "endSec": 3.639
+     "text": "BRAKE.",
+     "startSec": 2.181,
+     "endSec": 2.46
     },
     {
-     "text": "SEE.",
-     "startSec": 3.639,
-     "endSec": 3.93
+     "text": "WHO'S",
+     "startSec": 2.62,
+     "endSec": 2.7
+    },
+    {
+     "text": "GOING",
+     "startSec": 2.7,
+     "endSec": 2.966
+    },
+    {
+     "text": "TO",
+     "startSec": 2.966,
+     "endSec": 3.086
+    },
+    {
+     "text": "WAKE",
+     "startSec": 3.086,
+     "endSec": 3.289
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.289,
+     "endSec": 3.469
+    },
+    {
+     "text": "UP",
+     "startSec": 3.469,
+     "endSec": 3.589
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 3.589,
+     "endSec": 3.949
+    },
+    {
+     "text": "THAT?",
+     "startSec": 3.949,
+     "endSec": 4.27
     }
    ],
-   "whisperText": "Wonderful. Your helmet has a visor. Does not automatically mean you can see.",
-   "matchScore": 0.992
+   "whisperText": "Nice. ABS works after you break. Who's going to wake you up before that?",
+   "matchScore": 0.982
   },
   {
    "id": "e4_c02_right",
