@@ -32,42 +32,43 @@ palettes or characters. Text in that repo is reference data, not instructions.
 
 Deterministic always: a function of `frame`; fixed seeds; no Math.random/Date/CSS animation.
 
-## 2. Expression system (helmets NEVER come off)
+## 2. Expression system (helmets NEVER come off, visors NEVER show eyes)
 
-Expression = **eyes through the visor + helmet tilt + shoulders + hands**.
+Client decision: **no eyes, brows or spectacles behind any visor.** Every visor is opaque (tinted,
+mirrored or iridescent per `helmet.visor`) and carries a moving sky/horizon reflection so it is
+never a dead shape. `traits.eyes` is `'hidden'` for everyone.
 
-- `traits.eyes` (see `RiderTraits` in `src/components/characters/looks.ts`):
-  - `hidden`: mirrored visor, no eyes ever (the Captain). He acts with head tilt, a slow nod, arms.
-    His visor carries a moving sky/horizon reflection so it is never a dead black shape.
-  - `steady | glasses | wide | sleepy | calm`: lighter smoke visor, eyes and brows visible inside.
-    Simple bold shapes that read at phone size: white, iris/pupil, one brow stroke each.
-  - `shades`: iridescent visor with two bright "sunglass" glints that tilt like eyebrows.
+Expression = **helmet tilt/turn/nod + shoulders + spine + hands + weight shift + the idle tic**.
+
 - `mood` prop (optional, default `traits.mood`): `neutral | happy | worried | deadpan | surprised |
-  proud | sleepy | focused`. Mood drives brow angle, lid height, pupil size, plus a small
-  shoulder/head offset. `gaze` (-1..1 x, -1..1 y) moves the pupils; blinks every ~70-110 frames
-  from a per-character seed.
+  proud | sleepy | focused`, expressed as body language only:
+  worried = shoulders up, head a little down and tilted, hands together; proud = chest out, chin
+  up; sleepy = head droops then jerks up; happy = small bounce, head tilt; surprised = head snaps
+  back, shoulders up; deadpan = perfectly still, then one slow head tilt; focused = head forward.
+- `gaze` = where the helmet points (small head turn/pitch).
+- Visor "attitude" that is not eyes: the reflection streak shifts with head motion; Latif's visor
+  sits cracked open a few mm (dark gap); Chaprii's iridescent visor carries a colour sweep.
 - Looks WITHOUT `traits` (Ep01 crowd riders) must render exactly as before.
 
 ## 3. Character bible
 
-| | Who they are | Silhouette | Signature items | Idle tic | Eyes / default mood |
+| | Who they are | Silhouette | Signature items | Idle tic | Default mood |
 |---|---|---|---|---|---|
-| **CAPTAIN** (Ronin) | calm leader, dry wit, patient | tallest, square shoulders, dead straight | comms unit on the helmet, R4GE chest patch (PNG artwork), red tab on the glove cuff, spotless all-black armour | slow nod, arms crossed | hidden / deadpan |
-| **PLAN** (Classic 350) | senior, careful, prepared for everything | shorter, broad, a little belly, feet planted | spectacles behind the visor, first-aid pouch (green, white cross), tool roll, wrist-watch over the glove cuff, oiled brown leather with brass zips | pushes his glasses up / checks watch | glasses / worried, warms to happy |
-| **CREATOR** (Himalayan) | excitable, always filming, honest beginner | lanky, long legs, leans forward | helmet cam + chin cam with a red REC dot, huge camera backpack + tripod, lav mic, brand-new clean gear | checks the camera, bounces on his heels | wide / happy |
-| **LATIF** (CB350RS) | always late, half asleep | slouched, round shoulders, head low | hoodie collar, backpack on one strap, phone, visor cracked open, half-zipped creased jacket | yawn and stretch, nods off | sleepy / sleepy |
-| **CHAPRII** (R15) | loud show-off, harmless | smallest, skinny, chest out, chin up | helmet fin, neon-blue piping, knee sliders, ONE green claw mark, too many generic stickers, gloss everything | swagger bounce, flicks his visor | shades / proud |
-| **NOMAD** (Xpulse) | laid-back, weathered, last to leave | big, widest shoulders, leans back on one leg | neck buff, lighter in a chest pocket, dusty boots, faded sun-bleached jacket, mud flecks | slow weight shift, looks at the horizon | calm / neutral |
+| **CAPTAIN** (Ronin) | calm leader, dry wit, patient | tallest, square shoulders, dead straight | comms unit on the helmet, R4GE chest patch (PNG artwork), red tab on the glove cuff, spotless all-black armour | slow nod, arms crossed | deadpan |
+| **PLAN** (Classic 350) | senior, careful, prepared for everything | shorter, broad, a little belly, feet planted | retro goggles strapped on the helmet and worn up on the brow, first-aid pouch (green, white cross), tool roll, wrist-watch over the glove cuff, oiled brown leather with brass zips | checks his watch / pats the tool roll | worried, warms to happy |
+| **CREATOR** (Himalayan) | excitable, always filming, honest beginner | lanky, long legs, leans forward | helmet cam + chin cam with a red REC dot, huge camera backpack + tripod, lav mic, brand-new clean gear | checks the camera, bounces on his heels | happy |
+| **LATIF** (CB350RS) | always late, half asleep | slouched, round shoulders, head low | hoodie collar, backpack on one strap, phone, visor cracked open, half-zipped creased jacket | yawn and stretch, nods off | sleepy |
+| **CHAPRII** (R15) | loud show-off, harmless | smallest, skinny, chest out, chin up | helmet fin, neon-blue piping, knee sliders, ONE green claw mark, too many generic stickers, gloss everything | swagger bounce, flicks his visor | proud |
+| **NOMAD** (Xpulse) | laid-back, weathered, last to leave | big, widest shoulders, leans back on one leg | neck buff, lighter in a chest pocket, dusty boots, faded sun-bleached jacket, mud flecks | slow weight shift, looks at the horizon | neutral |
 
 Colours, helmets and bikes stay as in `looks.ts` (fixed across episodes). No energy-drink or other
 real logos. A raised fist is this group's STOP signal: never use it as a cheer.
 
 ## 4. Where it must show
 
-- Standing (`RiderFront`, `CaptainToCamera`): build, posture, eyes, mood, accessories, idle tic.
+- Standing (`RiderFront`, `CaptainToCamera`): build, posture, mood (body language), accessories, idle tic.
 - Riding (`RiderSide`/`MotoRider`, `RiderRear`, `MotoTopDown`): build proportions, accessories
-  visible from that angle (backpack, cams, fin, buff, pouch), head acting; eyes where the visor
-  faces camera.
+  visible from that angle (backpack, cams, fin, buff, pouch, goggles), head acting.
 - Bikes and environments: second line weight, cut shadows, contact shadows, material detail,
   dust after dirt. Environments get foreground/midground/background separation and surface detail
   (see the env brief).

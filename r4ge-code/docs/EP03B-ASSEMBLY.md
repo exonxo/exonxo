@@ -31,10 +31,10 @@ Render with composition id **`Ep03b`** (`node scripts/stills.mjs Ep03b name:fram
    and CB350RS stay parked on the firmest patch.
 5. **Faster**: 110 s. No silent title/drill cards: cards slam in OVER action for ~1 s.
 
-Characters: the rigs are being redesigned in parallel (builds, eyes through visors, accessories).
+Characters: the rigs are being redesigned in parallel (builds, posture, accessories; visors stay opaque: NO eyes are ever shown, acting is helmet tilt + body language).
 Optional `mood` / `gaze` props are coming on RiderFront / CaptainToCamera / MotoRider; if they
 exist when you reach a beat, use them (Plan worried → curious → happy; Creator proud → surprised →
-sheepish; Captain never shows eyes, he tilts his head). If not yet there, list in your report
+sheepish; the Captain stays still and tilts his head). If not yet there, list in your report
 where each mood belongs: a later pass adds them.
 
 ## Beat table (LOCAL frames; lines are VO)
