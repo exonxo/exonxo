@@ -18,6 +18,8 @@ import {
  *  surface 'paved' : an old, worn strip of village tarmac laid over the dirt: crumbling edges with
  *                    bites out of them, patch repairs, cracks, a pothole or two off the riding
  *                    line, gravel washed over the edges, faded/chipped paint lines.
+ *  surface 'asphalt': (Ep04) a clean, dry, closed training pad: flat fresh asphalt edge to edge, crisp
+ *                    paint, no gravel, stones, cracks or weeds.
  *  surface 'dirt'  : firm, dry hard-packed dirt: gravel, tread marks, dry cracks, small stones,
  *                    tufts; markers are rough lime-powder lines (what you would chalk on dirt).
  *  surface 'gravel': loose gravel over the hardpack: a swept riding line with gravel windrows
@@ -63,7 +65,7 @@ export const PRACTICE_LANE = {
   depthK,
 } as const;
 
-export type LaneSurface = 'paved' | 'dirt' | 'gravel';
+export type LaneSurface = 'paved' | 'dirt' | 'gravel' | 'asphalt';
 
 export type LaneCone = {
   /** world x (px on the lane line) */
@@ -113,7 +115,7 @@ const span = (a: number, b: number, step: number) => {
   return Array.from({length: n + 1}, (_, i) => a + ((b - a) * i) / n);
 };
 
-const SEED: Record<LaneSurface, number> = {paved: 1, dirt: 31, gravel: 61};
+const SEED: Record<LaneSurface, number> = {paved: 1, dirt: 31, gravel: 61, asphalt: 91};
 
 /**
  * Flat ground detail of a stretch a0..a1 (world cm) of one surface, drawn through G. Shared with
@@ -147,7 +149,20 @@ export const laneGround = (surface: LaneSurface, rough: number, a0: number, a1: 
     }
   };
 
-  if (surface === 'paved') {
+  if (surface === 'asphalt') {
+    // paving seams, faint tone changes and fine aggregate; crisp continuous edge paint
+    cur = out;
+    band('t1', () => -150, () => -62, '#4A4D53', 0.35, 200);
+    band('t2', () => -14, () => 10, '#3B3E44', 0.35, 200);
+    const seam = (b: number) => lineD([G(a0 - 0.5, b), G(a1 + 0.5, b)]);
+    out.push(<path key="sm" d={`${seam(-62)} ${seam(150)}`} stroke="#2C2E33" strokeWidth={2} opacity={0.55} fill="none" />);
+    out.push(<path key="sj" d={lineD([G(a0 + 3, B_FAR), G(a0 + 3, B_NEAR)])} stroke="#2C2E33" strokeWidth={2} opacity={0.35} fill="none" />);
+    out.push(<g key="ag" opacity={0.4}><GravelPaths d={gravelD(G, a0, a1, 0, 0, cnt(420), sd + 3, 0.25, 0.6, 0.5, {maxPx: 2.4, bAt: rowsB(BACK_Y + 10, H + 30)})} fills={['#6A6E75', '#2E3035', '#5A5D64']} /></g>);
+    if (lines) {
+      band('l1', () => B_LT - 2.4, () => B_LT + 2.4, '#F2EFE4', 0.92, 200);
+      band('l2', () => bOf(1486) - 2.4, () => bOf(1486) + 2.4, '#F2EFE4', 0.92, 200);
+    }
+  } else if (surface === 'paved') {
     // dirt shoulders (the strip sits on the hardpack)
     tones('sh', 4, B_FAR + 30, B_NEAR - 60, [R3.hardShade, R3.hardLight], [0.2, 0.4]);
     // the tarmac strip: near side face (thickness) + top
@@ -256,6 +271,7 @@ type Upright = {a: number; b: number; r: number; seed: number; kind: 0 | 1 | 2};
 const tileUprights = (surface: LaneSurface, rough: number) => (n: number): Upright[] => {
   const sd = n * 5.71 + SEED[surface] * 3;
   const out: Upright[] = [];
+  if (surface === 'asphalt') return out;
   const paved = surface === 'paved';
   const nStones = Math.round((surface === 'gravel' ? 5 : 3) + rough * 6);
   for (let i = 0; i < nStones; i++) {
@@ -286,7 +302,8 @@ export const PracticeLane: React.FC<{
   children?: React.ReactNode;
 }> = ({frame, surface, scroll, cones = [], markers = {}, rough = 0.5, children}) => {
   const id = useSvgId('pl');
-  const paved = surface === 'paved';
+  const clean = surface === 'asphalt';
+  const paved = surface === 'paved' || clean;
   const rq = Math.round(Math.max(0, Math.min(1, rough)) * 4) / 4;
   const G = sideMap(HORIZON, LANE_Y, PX, VPX, scroll);
   const zoneQuad = (x0: number, x1: number, y0: number, y1: number) => {
@@ -298,7 +315,7 @@ export const PracticeLane: React.FC<{
   };
   const paint = paved ? R3.paintWorn : R3.lime;
   const accent = paved ? P3.paintYellow : R3.lime;
-  const wear = paved ? 0.3 : 0.45;
+  const wear = clean ? 0.02 : paved ? 0.3 : 0.45;
   // a marker line across the lane at world px x, between ground rows y0..y1 (chipped paint / powder)
   const cross = (key: string, wx: number, w: number, y0: number, y1: number, color: string, opacity = 0.92) => (
     <WornPaint key={key} d={wornCrossD(G, wx / PX, bOf(y0), bOf(y1), w, wx * 0.013 + key.length, paved ? 11 : 8, wear)} color={color} opacity={opacity} />
@@ -340,9 +357,9 @@ export const PracticeLane: React.FC<{
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{display: 'block'}}>
         <defs>
           <linearGradient id={`${id}-ground`} x1={0} y1={BACK_Y} x2={0} y2={H} gradientUnits="userSpaceOnUse">
-            <stop offset={0} stopColor={mix(R3.hardLight, P3.haze, 0.22)} />
-            <stop offset={0.3} stopColor={R3.hardLight} />
-            <stop offset={1} stopColor={R3.hardpack} />
+            <stop offset={0} stopColor={clean ? '#6B6F76' : mix(R3.hardLight, P3.haze, 0.22)} />
+            <stop offset={0.3} stopColor={clean ? '#50535A' : R3.hardLight} />
+            <stop offset={1} stopColor={clean ? '#3C3F45' : R3.hardpack} />
           </linearGradient>
           <linearGradient id={`${id}-air`} x1={0} y1={BACK_Y} x2={0} y2={H} gradientUnits="userSpaceOnUse">
             <stop offset={0} stopColor="#EAF2F8" stopOpacity={0.3} />
@@ -407,7 +424,7 @@ export const PracticeLane: React.FC<{
             );
           })()}
           {scatter(scroll, 0.9, 60, 91, 100).map(({k, x, r}) => (
-            <Tuft key={`gt${k}`} x={x} y={BACK_Y - 2 + r * 4} h={10 + r * 10} seed={k} dry={r > 0.45} />
+            clean && r > 0.35 ? null : <Tuft key={`gt${k}`} x={x} y={BACK_Y - 2 + r * 4} h={10 + r * 10} seed={k} dry={r > 0.45} />
           ))}
         </g>
 
@@ -456,11 +473,11 @@ export const PracticeLane: React.FC<{
         {frontCones.map(coneNode)}
 
         {/* soft out-of-focus grass at the very bottom (well below the caption band) */}
-        <g filter={`url(#${id}-fg)`} opacity={0.95}>
+        {!clean && <g filter={`url(#${id}-fg)`} opacity={0.95}>
           {scatter(scroll, 1.6, 150, 7, 300).map(({k, x, r}) =>
             r < (paved ? 0.4 : 0.55) ? <Tuft key={k} x={x} y={H + 30} h={120 + r * 120} seed={k * 5 + 200} color="#5E8A3C" hi="#8DB65A" dry={r > 0.3} /> : null,
           )}
-        </g>
+        </g>}
       </svg>
     </AbsoluteFill>
   );

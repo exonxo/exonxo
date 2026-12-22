@@ -367,6 +367,208 @@
   "resolveFrame": 125.22,
   "notes": "Starts on a downbeat (no pickup); same tempo/key as ep03_groove and ep03_build, so it can follow either on a bar line. Fingerpicked melody lands on D5 with the hit; ring-out faded by the end."
  },
+ "ep04_groove": {
+  "file": "audio/music/ep04_groove.wav",
+  "durationSec": 100.227,
+  "energyPeakSec": 32.585,
+  "peakDb": -1.5,
+  "rmsDb": -14.72,
+  "description": "Original energetic motorsport hip-hop instrumental for Ep04, 118 BPM, A minor: punchy kick/snare/clap, hats, 808-style bass, distorted palm-muted guitar-like riff (Karplus-Strong + amp) doubled by a saw synth, sparse synth hook; 48 bars from a downbeat at 0, final hit on bar 49",
+  "loudnessLufs": -14.6,
+  "episode": "ep04",
+  "bpm": 118.0,
+  "beatSec": 0.508475,
+  "barSec": 2.033898,
+  "beatFrames": 15.2542,
+  "barFrames": 61.0169,
+  "key": "A minor (A: A5 A5 F5 G5 / B: F5 G5 A5 C5 / break: A F G E / C: A5 A5 F5 E5, 1 bar each)",
+  "firstHitSec": 0.0,
+  "downbeatSec": 0.0,
+  "downbeatFrame": 0.0,
+  "hitSec": 97.6271,
+  "hitFrame": 2928.81,
+  "bars": 48,
+  "swingSec": 0.006,
+  "sections": [
+   {
+    "name": "intro",
+    "bar": 1,
+    "bars": "1-4",
+    "startSec": 0.0,
+    "startFrame": 0.0
+   },
+   {
+    "name": "A",
+    "bar": 5,
+    "bars": "5-12",
+    "startSec": 8.1356,
+    "startFrame": 244.07
+   },
+   {
+    "name": "B",
+    "bar": 13,
+    "bars": "13-20",
+    "startSec": 24.4068,
+    "startFrame": 732.2
+   },
+   {
+    "name": "break",
+    "bar": 21,
+    "bars": "21-24",
+    "startSec": 40.678,
+    "startFrame": 1220.34
+   },
+   {
+    "name": "C-halftime",
+    "bar": 25,
+    "bars": "25-32",
+    "startSec": 48.8136,
+    "startFrame": 1464.41
+   },
+   {
+    "name": "A2",
+    "bar": 33,
+    "bars": "33-40",
+    "startSec": 65.0847,
+    "startFrame": 1952.54
+   },
+   {
+    "name": "B2",
+    "bar": 41,
+    "bars": "41-48",
+    "startSec": 81.3559,
+    "startFrame": 2440.68
+   },
+   {
+    "name": "final hit (A5) + ring-out",
+    "bar": 49,
+    "startSec": 97.6271,
+    "startFrame": 2928.81
+   }
+  ],
+  "voiceBand": "1-4 kHz kept clear: tonal bus -7 dB bell @2 kHz, drums -4 dB, 808 LP 900 Hz, guitar cab LP 3 kHz, pad LP 900 Hz",
+  "notes": "No pickup: bar 1 beat 1 is file time 0. Bar k starts at (k-1)*barSec. Same bars, chords and bass roots as ep04_tech, so crossfade between the two at the same file time on any bar line. For hard cuts on a bar line use a 1-2 frame crossfade."
+ },
+ "ep04_resolve": {
+  "file": "audio/music/ep04_resolve.wav",
+  "durationSec": 8.0,
+  "energyPeakSec": 0.035,
+  "peakDb": -1.5,
+  "rmsDb": -16.16,
+  "description": "Final phrase for Ep04 (118 BPM, A minor): two groove bars F5 -> G5 with a snare pickup, then the RESOLVE hit on A5 (kick, crash, 808, ringing guitar-like chord) for the logo",
+  "loudnessLufs": -14.6,
+  "episode": "ep04",
+  "bpm": 118.0,
+  "beatSec": 0.508475,
+  "barSec": 2.033898,
+  "beatFrames": 15.2542,
+  "barFrames": 61.0169,
+  "key": "A minor (F5 | G5 | A5)",
+  "downbeatSec": 0.0,
+  "downbeatFrame": 0.0,
+  "hits": [
+   {
+    "name": "bar 1 (F5)",
+    "sec": 0.0,
+    "frame": 0.0
+   },
+   {
+    "name": "bar 2 (G5)",
+    "sec": 2.0339,
+    "frame": 61.02
+   },
+   {
+    "name": "RESOLVE hit (A5: kick, snare, crash, 808, let-ring chord)",
+    "sec": 4.0678,
+    "frame": 122.03
+   }
+  ],
+  "resolveSec": 4.0678,
+  "resolveFrame": 122.03,
+  "notes": "Starts on a downbeat (no pickup); follows ep04_groove or ep04_tech on any bar line. Land the logo on resolveFrame. Ring-out faded by the end."
+ },
+ "ep04_tech": {
+  "file": "audio/music/ep04_tech.wav",
+  "durationSec": 100.227,
+  "energyPeakSec": 22.415,
+  "peakDb": -3.49,
+  "rmsDb": -17.95,
+  "description": "Sparse low-energy version of ep04_groove for technical explanations (118 BPM, A minor): soft kick pulse, gentle 808, low-passed synth 8ths, quiet pad, rim and light offbeat hats; no snare, no guitar",
+  "loudnessLufs": -18.1,
+  "episode": "ep04",
+  "bpm": 118.0,
+  "beatSec": 0.508475,
+  "barSec": 2.033898,
+  "beatFrames": 15.2542,
+  "barFrames": 61.0169,
+  "key": "A minor (same chord per bar as ep04_groove)",
+  "firstHitSec": 0.0,
+  "downbeatSec": 0.0,
+  "downbeatFrame": 0.0,
+  "hitSec": 97.6271,
+  "hitFrame": 2928.81,
+  "bars": 48,
+  "swingSec": 0.006,
+  "sections": [
+   {
+    "name": "intro",
+    "bar": 1,
+    "bars": "1-4",
+    "startSec": 0.0,
+    "startFrame": 0.0
+   },
+   {
+    "name": "A",
+    "bar": 5,
+    "bars": "5-12",
+    "startSec": 8.1356,
+    "startFrame": 244.07
+   },
+   {
+    "name": "B",
+    "bar": 13,
+    "bars": "13-20",
+    "startSec": 24.4068,
+    "startFrame": 732.2
+   },
+   {
+    "name": "break",
+    "bar": 21,
+    "bars": "21-24",
+    "startSec": 40.678,
+    "startFrame": 1220.34
+   },
+   {
+    "name": "C-halftime",
+    "bar": 25,
+    "bars": "25-32",
+    "startSec": 48.8136,
+    "startFrame": 1464.41
+   },
+   {
+    "name": "A2",
+    "bar": 33,
+    "bars": "33-40",
+    "startSec": 65.0847,
+    "startFrame": 1952.54
+   },
+   {
+    "name": "B2",
+    "bar": 41,
+    "bars": "41-48",
+    "startSec": 81.3559,
+    "startFrame": 2440.68
+   },
+   {
+    "name": "final hit (A5) + ring-out",
+    "bar": 49,
+    "startSec": 97.6271,
+    "startFrame": 2928.81
+   }
+  ],
+  "voiceBand": "1-4 kHz almost empty: no guitar or snare; kick/pulse/pad low-passed under 1 kHz, only a soft rim and light hats above",
+  "notes": "Bar grid, chords and sections identical to ep04_groove: play both from the same start frame and crossfade on any bar line. Deliberately ~3.5 LU quieter than the groove: use the SAME volume multiplier on both."
+ },
  "groove_bed": {
   "file": "audio/music/groove_bed.wav",
   "durationSec": 60.467,

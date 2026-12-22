@@ -11,6 +11,9 @@ import {Episode03, EP03_DEFAULTS} from './episodes/ep03/Episode03';
 import {EP03_DURATION} from './episodes/ep03/timeline';
 import {Episode03b, EP03B_DEFAULTS} from './episodes/ep03b/Episode03b';
 import {EP03_DURATION as EP03B_DURATION} from './episodes/ep03b/timeline';
+import {Episode04, EP04_DEFAULTS} from './episodes/ep04/Episode04';
+import {EP04_DURATION} from './episodes/ep04/timeline';
+import {Ep04Cover} from './episodes/ep04/Cover';
 import {Ep03Cover} from './episodes/ep03/Cover';
 import {Ep02Cover} from './episodes/ep02/Cover';
 import {Ep01HookCover} from './episodes/ep01/HookCover';
@@ -86,6 +89,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep03" component={Episode03} durationInFrames={EP03_DURATION} defaultProps={EP03_DEFAULTS} {...VIDEO} />
     {/* Ep03 v2 (faster cut, ART-V3): npx remotion render Ep03b out/R4GE-Code-Ep03-v2.mp4 */}
     <Composition id="Ep03b" component={Episode03b} durationInFrames={EP03B_DURATION} defaultProps={EP03B_DEFAULTS} {...VIDEO} />
+    {/* Ep04 emergency braking: npx remotion render Ep04 out/R4GE-Code-Ep04.mp4 */}
+    <Composition id="Ep04" component={Episode04} durationInFrames={EP04_DURATION} defaultProps={EP04_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep04Cover" component={Ep04Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />

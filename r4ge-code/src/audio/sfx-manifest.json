@@ -1,4 +1,15 @@
 {
+ "abs_modulate": {
+  "file": "audio/sfx/abs_modulate.wav",
+  "durationSec": 1.324,
+  "energyPeakSec": 0.425,
+  "peakDb": -3.0,
+  "rmsDb": -17.31,
+  "peakSec": 0.0011,
+  "description": "ABS working: 14 soft rounded hydraulic pulses at 12 per second (0.00-1.08 s) over a faint fluid hiss, easing off at the end; sync = first pulse",
+  "category": "foley",
+  "episode": "ep04"
+ },
  "achievement_ok": {
   "file": "audio/sfx/achievement_ok.wav",
   "durationSec": 1.355,
@@ -71,6 +82,17 @@
   "description": "Three boot steps on dry soil (heel thud + gritty crunch) at 0.00 / 0.56 / 1.10 s; sync = first heel",
   "category": "foley",
   "episode": "ep03"
+ },
+ "brake_squeeze": {
+  "file": "audio/sfx/brake_squeeze.wav",
+  "durationSec": 0.881,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -20.37,
+  "peakSec": 0.2,
+  "description": "Front brake squeeze: soft lever take-up click at 0.02 s, then a gentle pad-on-disc hiss that is fully on at 0.20 s (sync) and fades by 0.8 s; no squeal, no tonal ring",
+  "category": "foley",
+  "episode": "ep04"
  },
  "bubble_pop": {
   "file": "audio/sfx/bubble_pop.wav",
@@ -147,6 +169,17 @@
   "category": "foley",
   "episode": "ep02",
   "loop": true
+ },
+ "clutch_click": {
+  "file": "audio/sfx/clutch_click.wav",
+  "durationSec": 0.175,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -26.3,
+  "peakSec": 0.0007,
+  "description": "Small mechanical clutch-lever click (sync) with a tiny pivot settle at +45 ms",
+  "category": "foley",
+  "episode": "ep04"
  },
  "collective_sigh": {
   "file": "audio/sfx/collective_sigh.wav",
@@ -295,6 +328,17 @@
   "episode": "ep03",
   "loop": true
  },
+ "distance_grow": {
+  "file": "audio/sfx/distance_grow.wav",
+  "durationSec": 1.578,
+  "energyPeakSec": 0.905,
+  "peakDb": -6.0,
+  "rmsDb": -17.23,
+  "peakSec": 1.05,
+  "description": "Soft rising tone A3 -> A4 for a growing stopping-distance bar: starts at 0.00 s, reaches full length at 1.05 s (sync), short release",
+  "category": "riser",
+  "episode": "ep04"
+ },
  "drone_hum": {
   "file": "audio/sfx/drone_hum.wav",
   "durationSec": 4.0,
@@ -415,6 +459,17 @@
   "description": "Subtle 'not quite' tone: two soft notes falling a (slightly flat) minor third E5 -> C#5 (0.00 / 0.14 s); not a buzzer",
   "category": "ui",
   "episode": "ep03"
+ },
+ "fork_compress": {
+  "file": "audio/sfx/fork_compress.wav",
+  "durationSec": 0.599,
+  "energyPeakSec": 0.155,
+  "peakDb": -3.0,
+  "rmsDb": -18.99,
+  "peakSec": 0.16,
+  "description": "Oil-damped fork dive: damping-oil 'shff' swells as the fork compresses, soft low thump at full compression 0.16 s (sync), settles by 0.5 s; no spring noise",
+  "category": "foley",
+  "episode": "ep04"
  },
  "game_damage": {
   "file": "audio/sfx/game_damage.wav",
@@ -684,6 +739,17 @@
   "category": "ui",
   "episode": "ep02"
  },
+ "sensor_tick": {
+  "file": "audio/sfx/sensor_tick.wav",
+  "durationSec": 0.081,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -14.61,
+  "peakSec": 0.0011,
+  "description": "Tiny clean electronic blip (2.35 kHz sine, ~20 ms, dry) for wheel-speed sensor readings",
+  "category": "ui",
+  "episode": "ep04"
+ },
  "signal_tick_1": {
   "file": "audio/sfx/signal_tick_1.wav",
   "durationSec": 0.42,
@@ -737,6 +803,28 @@
   "sources": [
    "Lachkonserve_1.ogg (public domain, Sleepytomcat)"
   ]
+ },
+ "slowmo_in": {
+  "file": "audio/sfx/slowmo_in.wav",
+  "durationSec": 1.166,
+  "energyPeakSec": 0.425,
+  "peakDb": -3.0,
+  "rmsDb": -19.0,
+  "peakSec": 0.45,
+  "description": "Subtle slow-motion entry: soft air and a low tone sinking over 0.45 s; sync 0.45 s = time is fully slowed",
+  "category": "transition",
+  "episode": "ep04"
+ },
+ "slowmo_out": {
+  "file": "audio/sfx/slowmo_out.wav",
+  "durationSec": 1.147,
+  "energyPeakSec": 0.445,
+  "peakDb": -3.0,
+  "rmsDb": -20.64,
+  "peakSec": 0.45,
+  "description": "Subtle return from slow motion: soft air and a low tone rising over 0.45 s; sync 0.45 s = back at normal speed",
+  "category": "transition",
+  "episode": "ep04"
  },
  "soft_chime": {
   "file": "audio/sfx/soft_chime.wav",
@@ -844,6 +932,17 @@
   "category": "transition",
   "episode": "ep03"
  },
+ "throttle_rolloff": {
+  "file": "audio/sfx/throttle_rolloff.wav",
+  "durationSec": 1.232,
+  "energyPeakSec": 0.175,
+  "peakDb": -3.0,
+  "rmsDb": -21.26,
+  "peakSec": 0.15,
+  "description": "Calm ~225 cc single-cylinder easing off: steady ~4200 rpm, throttle closes at 0.15 s (sync), pitch and brightness fall to ~2100 rpm and fade by ~1 s; no revving",
+  "category": "engine",
+  "episode": "ep04"
+ },
  "tick_typing": {
   "file": "audio/sfx/tick_typing.wav",
   "durationSec": 1.237,
@@ -853,6 +952,17 @@
   "peakSec": 0.0002,
   "description": "HUD readout ticks (~16 tiny clicks over 1.2 s); sync = first tick",
   "category": "ui"
+ },
+ "timer_tick": {
+  "file": "audio/sfx/timer_tick.wav",
+  "durationSec": 0.151,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -25.92,
+  "peakSec": 0.0004,
+  "description": "Clean single stopwatch tick: small dry escapement click with a little case body (1 file = 1 tick; repeat it for a count)",
+  "category": "ui",
+  "episode": "ep04"
  },
  "toolkit_open": {
   "file": "audio/sfx/toolkit_open.wav",
@@ -875,6 +985,18 @@
   "description": "Tripod: three telescoping leg slides each ending in a flip-lock snap (0.20, 0.68, 1.11 s) + leg-spread clacks (1.45 s); sync = first lock",
   "category": "foley",
   "episode": "ep02"
+ },
+ "tyre_roll_loop": {
+  "file": "audio/sfx/tyre_roll_loop.wav",
+  "durationSec": 6.0,
+  "energyPeakSec": 1.125,
+  "peakDb": -7.6,
+  "rmsDb": -21.08,
+  "peakSec": 0.0,
+  "description": "6 s seamless loop: gentle tyre roll on smooth asphalt (steady low-mid hush, faint grit, slow sway); no tread whine, no skid",
+  "category": "foley",
+  "episode": "ep04",
+  "loop": true
  },
  "ui_tick": {
   "file": "audio/sfx/ui_tick.wav",
