@@ -81,7 +81,7 @@ export const CAPTAIN: RiderLook = {
   pants: '#19191B',
   boots: {base: '#0D0D0D', accent: '#333336'},
   gloves: {base: '#121213', knuckle: '#2E2E32'},
-  traits: {build: {height: 1.06, shoulders: 1.17, torso: 1.0, legs: 1.06, waist: 0.9, limbs: 1.04}, posture: {lean: 0, slump: 0, chin: 2, feet: 15.6, toeOut: 1.2}, eyes: 'hidden', mood: 'deadpan', accessories: ['comms-unit', 'r4ge-patch', 'red-glove-tab'], idle: 'slow-nod', detail: ['spotless', 'matte-black-armour', 'mirror-visor-reflection']},
+  traits: {build: {height: 1.0, shoulders: 1.17, torso: 1.03, legs: 0.97, belly: 0.75, waist: 1.12, limbs: 1.16}, posture: {lean: 0, slump: 0, chin: 2, feet: 15.6, toeOut: 1.2}, eyes: 'hidden', mood: 'deadpan', accessories: ['comms-unit', 'r4ge-patch', 'red-glove-tab'], idle: 'slow-nod', detail: ['spotless', 'matte-black-armour', 'mirror-visor-reflection']},
 };
 
 /** BRO: overconfident but well-geared. Electric-blue faired sportbike (#07).

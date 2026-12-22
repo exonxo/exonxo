@@ -20,7 +20,7 @@ const PAPER = '#E9E4D8';
 const GROUND = '#CFC6B2';
 
 const CAST: {look: RiderLook; name: string; tag: string; notes: string[]}[] = [
-  {look: CAPTAIN, name: 'CAPTAIN', tag: 'calm · in charge', notes: ['tall V-shape', 'race-cut textile', 'comms unit']},
+  {look: CAPTAIN, name: 'CAPTAIN', tag: 'calm · in charge', notes: ['broad + stocky', 'race-cut textile', 'comms unit']},
   {look: PLAN, name: 'PLAN', tag: 'over-prepared', notes: ['barrel + belly', 'boxy leather', 'goggles · pouch']},
   {look: CREATOR, name: 'CREATOR', tag: 'always filming', notes: ['tall + thin', 'long ADV jacket', 'pack · tripod']},
   {look: LATIF, name: 'LATIF', tag: 'always late', notes: ['slumped', 'hoodie + jeans', 'one-strap bag']},
@@ -58,7 +58,7 @@ const Black: React.FC<{id: string; children: React.ReactNode; color?: string}> =
   </>
 );
 
-const Row: React.FC<{y: number; s: number; frame: number; old?: boolean; x0?: number; x1?: number; shadow?: boolean; tic?: boolean}> = ({y, s, frame, old = false, x0 = 96, x1 = 984, shadow = true, tic = false}) => (
+const Row: React.FC<{y: number; s: number; frame: number; old?: boolean; x0?: number; x1?: number; shadow?: boolean; tic?: boolean}> = ({y, s, frame, old = false, x0 = 96, x1 = 968, shadow = true, tic = false}) => (
   <>
     {CAST.map((c, i) => {
       const x = x0 + ((x1 - x0) * i) / (CAST.length - 1);
@@ -92,7 +92,7 @@ const Sheet: React.FC = () => {
       <line x1={0} y1={gy} x2={1080} y2={gy} stroke={COLORS.ink} strokeWidth={2} opacity={0.5} />
       <Row y={gy} s={s} frame={frame} />
       {CAST.map((c, i) => (
-        <Txt key={c.name} x={96 + (888 * i) / 5} y={gy + 36} text={c.name} size={19} weight={800} />
+        <Txt key={c.name} x={96 + (872 * i) / 5} y={gy + 36} text={c.name} size={19} weight={800} />
       ))}
       {/* close-ups */}
       {CAST.map((c, i) => {
@@ -136,7 +136,7 @@ const Silhouette: React.FC = () => {
         <Row y={800} s={2.3} frame={frame} shadow={false} />
       </Black>
       {CAST.map((c, i) => (
-        <Txt key={c.name} x={96 + (888 * i) / 5} y={842} text={c.name} size={19} weight={800} />
+        <Txt key={c.name} x={96 + (872 * i) / 5} y={842} text={c.name} size={19} weight={800} />
       ))}
       <Txt x={60} y={960} text="AT 150 PX (phone-feed size)" size={24} weight={800} anchor="start" />
       <line x1={0} y1={1160} x2={1080} y2={1160} stroke={COLORS.ink} strokeWidth={2} opacity={0.4} />

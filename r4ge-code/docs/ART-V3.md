@@ -54,7 +54,7 @@ Expression = **helmet tilt/turn/nod + shoulders + spine + hands + weight shift +
 
 | | Who they are | Silhouette | Signature items | Idle tic | Default mood |
 |---|---|---|---|---|---|
-| **CAPTAIN** (Ronin) | calm leader, dry wit, patient | tallest, square shoulders, dead straight | comms unit on the helmet, R4GE chest patch (PNG artwork), red tab on the glove cuff, spotless all-black armour | slow nod, arms crossed | deadpan |
+| **CAPTAIN** (Ronin) | calm leader, dry wit, patient | average height (~183 cm), broad and stocky with a bit of belly, square shoulders, dead straight | comms unit on the helmet, R4GE chest patch (PNG artwork), red tab on the glove cuff, spotless all-black armour | slow nod, arms crossed | deadpan |
 | **PLAN** (Classic 350) | senior, careful, prepared for everything | shorter, broad, a little belly, feet planted | retro goggles strapped on the helmet and worn up on the brow, first-aid pouch (green, white cross), tool roll, wrist-watch over the glove cuff, oiled brown leather with brass zips | checks his watch / pats the tool roll | worried, warms to happy |
 | **CREATOR** (Himalayan) | excitable, always filming, honest beginner | lanky, long legs, leans forward | helmet cam + chin cam with a red REC dot, huge camera backpack + tripod, lav mic, brand-new clean gear | checks the camera, bounces on his heels | happy |
 | **LATIF** (CB350RS) | always late, half asleep | slouched, round shoulders, head low | hoodie collar, backpack on one strap, phone, visor cracked open, half-zipped creased jacket | yawn and stretch, nods off | sleepy |
