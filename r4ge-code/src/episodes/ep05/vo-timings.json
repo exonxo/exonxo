@@ -104,98 +104,97 @@
   {
    "id": "e5_c02_close",
    "file": "audio/vo/e5_c02_close.wav",
-   "durationSec": 4.72,
-   "durationFrames": 142,
+   "durationSec": 5.76,
+   "durationFrames": 173,
    "words": [
     {
      "text": "CLOSE",
-     "startSec": 0.01,
-     "endSec": 0.198
+     "startSec": 0.03,
+     "endSec": 0.171
     },
     {
      "text": "THE",
-     "startSec": 0.198,
-     "endSec": 0.378
+     "startSec": 0.171,
+     "endSec": 0.351
     },
     {
      "text": "THROTTLE",
-     "startSec": 0.378,
-     "endSec": 0.727
+     "startSec": 0.351,
+     "endSec": 0.722
     },
     {
      "text": "WHILE",
-     "startSec": 0.727,
-     "endSec": 1.027
+     "startSec": 0.722,
+     "endSec": 1.09
     },
     {
      "text": "YOU'RE",
-     "startSec": 1.027,
-     "endSec": 1.327
+     "startSec": 1.09,
+     "endSec": 1.39
     },
     {
      "text": "IN",
-     "startSec": 1.327,
-     "endSec": 1.471
+     "startSec": 1.39,
+     "endSec": 1.51
     },
     {
      "text": "GEAR,",
-     "startSec": 1.471,
-     "endSec": 1.78
+     "startSec": 1.51,
+     "endSec": 1.735
     },
     {
      "text": "AND",
-     "startSec": 1.98,
-     "endSec": 2.06
+     "startSec": 1.735,
+     "endSec": 2.25
     },
     {
      "text": "YOUR",
-     "startSec": 2.06,
-     "endSec": 2.283
+     "startSec": 2.64,
+     "endSec": 2.844
     },
     {
      "text": "REAR",
-     "startSec": 2.283,
-     "endSec": 2.523
+     "startSec": 2.844,
+     "endSec": 3.206
     },
     {
      "text": "WHEEL",
-     "startSec": 2.523,
-     "endSec": 2.823
+     "startSec": 3.206,
+     "endSec": 3.636
     },
     {
      "text": "DRIVES",
-     "startSec": 2.823,
-     "endSec": 3.183
+     "startSec": 3.636,
+     "endSec": 4.089
     },
     {
      "text": "THE",
-     "startSec": 3.183,
-     "endSec": 3.363
+     "startSec": 4.089,
+     "endSec": 4.31
     },
     {
      "text": "ENGINE",
-     "startSec": 3.363,
-     "endSec": 3.646
+     "startSec": 4.31,
+     "endSec": 4.67
     },
     {
      "text": "THROUGH",
-     "startSec": 3.646,
-     "endSec": 4.066
+     "startSec": 4.67,
+     "endSec": 5.09
     },
     {
      "text": "THE",
-     "startSec": 4.066,
-     "endSec": 4.246,
-     "interpolated": true
+     "startSec": 5.09,
+     "endSec": 5.27
     },
     {
      "text": "TRANSMISSION.",
-     "startSec": 4.246,
-     "endSec": 4.67
+     "startSec": 5.27,
+     "endSec": 5.72
     }
    ],
-   "whisperText": "Close the throttle while you are in there, and your rear wheel drives the engine through a transmission.",
-   "matchScore": 0.941
+   "whisperText": "Close the throttle while you are in gear and your rear wheel drives the engine through the transmission.",
+   "matchScore": 0.994
   },
   {
    "id": "e5_c03_resist",
@@ -600,37 +599,37 @@
   {
    "id": "e5_c08_jerk",
    "file": "audio/vo/e5_c08_jerk.wav",
-   "durationSec": 1.48,
-   "durationFrames": 45,
+   "durationSec": 1.75,
+   "durationFrames": 53,
    "words": [
     {
      "text": "THAT'S",
-     "startSec": 0.01,
-     "endSec": 0.469
+     "startSec": 0.04,
+     "endSec": 0.52
     },
     {
      "text": "THE",
-     "startSec": 0.469,
-     "endSec": 0.678
+     "startSec": 0.52,
+     "endSec": 0.75
     },
     {
      "text": "JERK",
-     "startSec": 0.678,
-     "endSec": 0.95
+     "startSec": 0.75,
+     "endSec": 1.084
     },
     {
      "text": "YOU",
-     "startSec": 0.95,
-     "endSec": 1.19
+     "startSec": 1.084,
+     "endSec": 1.292
     },
     {
      "text": "FEEL.",
-     "startSec": 1.19,
-     "endSec": 1.43
+     "startSec": 1.292,
+     "endSec": 1.71
     }
    ],
-   "whisperText": "That's the jug you feel.",
-   "matchScore": 0.865
+   "whisperText": "That's the jerk you feel.",
+   "matchScore": 1.0
   },
   {
    "id": "e5_c09_fix",
@@ -1085,32 +1084,32 @@
   {
    "id": "e5_r02_arre",
    "file": "audio/vo/e5_r02_arre.wav",
-   "durationSec": 1.61,
-   "durationFrames": 49,
+   "durationSec": 1.46,
+   "durationFrames": 44,
    "words": [
     {
      "text": "ARRE!",
      "startSec": 0.04,
-     "endSec": 0.36
+     "endSec": 0.32
     },
     {
      "text": "THAT'S",
-     "startSec": 0.51,
-     "endSec": 0.75
+     "startSec": 0.5,
+     "endSec": 0.61
     },
     {
      "text": "ACTUALLY",
-     "startSec": 0.75,
-     "endSec": 1.2
+     "startSec": 0.61,
+     "endSec": 1.06
     },
     {
      "text": "SMOOTH.",
-     "startSec": 1.2,
-     "endSec": 1.56
+     "startSec": 1.06,
+     "endSec": 1.42
     }
    ],
-   "whisperText": "Hooray, that's actually smooth.",
-   "matchScore": 0.833
+   "whisperText": "array, that's actually smooth.",
+   "matchScore": 0.936
   },
   {
    "id": "e5_c15_congrats",

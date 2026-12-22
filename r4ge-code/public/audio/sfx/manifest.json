@@ -339,6 +339,17 @@
   "category": "riser",
   "episode": "ep04"
  },
+ "drivetrain_clunk": {
+  "file": "audio/sfx/drivetrain_clunk.wav",
+  "durationSec": 0.5,
+  "energyPeakSec": 0.045,
+  "peakDb": -3.0,
+  "rmsDb": -21.34,
+  "peakSec": 0.0317,
+  "description": "abrupt clutch engagement: drivetrain slack taken up with a dull clunk",
+  "category": "foley",
+  "episode": "ep05"
+ },
  "drone_hum": {
   "file": "audio/sfx/drone_hum.wav",
   "durationSec": 4.0,
@@ -449,6 +460,17 @@
   "category": "engine",
   "episode": "ep03"
  },
+ "ep05_engine": {
+  "file": "audio/sfx/ep05_engine.wav",
+  "durationSec": 115.633,
+  "energyPeakSec": 4.595,
+  "peakDb": -3.0,
+  "rmsDb": -21.04,
+  "peakSec": 0,
+  "description": "engine pitch/load for the whole of Ep05, generated from the animated rpm",
+  "category": "engine",
+  "episode": "ep05"
+ },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",
   "durationSec": 0.827,
@@ -480,6 +502,17 @@
   "peakSec": 0.0,
   "description": "8-bit crunch hit for -1000 AURA (square drop + periodic noise + punch)",
   "category": "game"
+ },
+ "gear_click": {
+  "file": "audio/sfx/gear_click.wav",
+  "durationSec": 0.274,
+  "energyPeakSec": 0.055,
+  "peakDb": -3.0,
+  "rmsDb": -25.59,
+  "peakSec": 0.055,
+  "description": "foot gear lever: light contact, then the click as the gear engages",
+  "category": "foley",
+  "episode": "ep05"
  },
  "gravel_roll_loop": {
   "file": "audio/sfx/gravel_roll_loop.wav",

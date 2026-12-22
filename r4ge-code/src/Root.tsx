@@ -14,6 +14,9 @@ import {EP03_DURATION as EP03B_DURATION} from './episodes/ep03b/timeline';
 import {Episode04, Episode04Audio, EP04_DEFAULTS} from './episodes/ep04/Episode04';
 import {EP04_DURATION} from './episodes/ep04/timeline';
 import {Ep04Cover} from './episodes/ep04/Cover';
+import {Episode05, Episode05Audio, EP05_DEFAULTS} from './episodes/ep05/Episode05';
+import {EP05_DURATION} from './episodes/ep05/timeline';
+import {Ep05Cover} from './episodes/ep05/Cover';
 import {Ep03Cover} from './episodes/ep03/Cover';
 import {Ep02Cover} from './episodes/ep02/Cover';
 import {Ep01HookCover} from './episodes/ep01/HookCover';
@@ -93,6 +96,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep04" component={Episode04} durationInFrames={EP04_DURATION} defaultProps={EP04_DEFAULTS} {...VIDEO} />
     <Composition id="Ep04Audio" component={Episode04Audio} durationInFrames={EP04_DURATION} defaultProps={EP04_DEFAULTS} {...VIDEO} />
     <Composition id="Ep04Cover" component={Ep04Cover} durationInFrames={1} {...VIDEO} />
+    {/* Ep05 engine braking & rev matching: npx remotion render Ep05 out/R4GE-Code-Ep05.mp4 */}
+    <Composition id="Ep05" component={Episode05} durationInFrames={EP05_DURATION} defaultProps={EP05_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep05Audio" component={Episode05Audio} durationInFrames={EP05_DURATION} defaultProps={EP05_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep05Cover" component={Ep05Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
     <Composition id="Ep01V1" component={Episode01V1} durationInFrames={EP01V1_DURATION} defaultProps={EP01V1_DEFAULTS} {...VIDEO} />
