@@ -23,10 +23,11 @@ export const Ep03Overlays: React.FC<{captions: boolean; grain: boolean}> = ({cap
         <EndCard3
           frame={f - END.card}
           beats={END_BEATS}
+          backdropHard
           backdrop={
             <AbsoluteFill>
               <TrailFreeze />
-              <AbsoluteFill style={{background: 'rgba(22,21,22,0.62)'}} />
+              <AbsoluteFill style={{background: `rgba(22,21,22,${(0.62 * Math.min(1, (f - END.card) / 8)).toFixed(3)})`}} />
             </AbsoluteFill>
           }
         />

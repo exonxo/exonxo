@@ -27,17 +27,26 @@ export const HandFront: React.FC<{look: RiderLook; type: HandType}> = ({look, ty
   const cuffLine = <line x1={-6.2} y1={-3.4} x2={6.2} y2={-3.4} stroke={INK} strokeWidth={DETAIL} />;
 
   if (type === 'thumb') {
+    // Thumbs-up: a SHORT, FAT thumb with a wide base and a tip that bends back, over a side-on fist of four
+    // stacked finger rolls. (A thin straight digit over the fist reads as a raised finger, never do that.)
+    const thumb = 'M -7 -8 C -7.4 -12.4 -7 -14.4 -6.6 -16 C -6.4 -17.4 -7.6 -18.6 -7.8 -20 C -8 -22.8 -3.4 -24 -1.6 -21.2 C -0.2 -18.8 0.4 -16.2 2.2 -14.2 C 3.6 -12.8 4.4 -11.4 4.4 -8 Z';
     return (
       <g>
         <path d="M -5.6 -1 L 5.6 -1 L 6.4 6 L -6.4 6 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
-        {finger(-3.2, -11, -3.2, -19.5, 4.2)}
-        <path d="M -6.2 -12 C -6.8 -6 -6 -1.6 -4 -0.6 L 4.6 -0.6 C 7.2 -1.6 7.6 -6 7 -12 C 6.6 -14.2 -5.6 -14.2 -6.2 -12 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
-        <path d="M -6.2 -12 C -6.8 -6 -6 -1.6 -4 -0.6 L -1 -0.6 L -1.4 -13.4 C -3.6 -13.4 -5.8 -13 -6.2 -12 Z" fill={sh} />
-        <rect x={2.6} y={-12.8} width={3.8} height={11.6} rx={1.6} fill={g.knuckle} {...s} strokeWidth={DETAIL} />
-        {[-9.6, -6.8, -4].map((y) => (
-          <line key={y} x1={-5.6} y1={y} x2={2.4} y2={y} stroke={INK} strokeWidth={DETAIL} />
+        {/* back of the hand */}
+        <path d="M -7.2 -10.6 C -8 -6 -7.2 -1.4 -4.8 0.4 L 4 0.4 L 4 -12 L -4 -12 C -6 -12 -7 -11.6 -7.2 -10.6 Z" fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d={thumb} fill={g.base} {...s} strokeWidth={CONTOUR} />
+        <path d="M -7 -8 C -7.4 -12.4 -7 -14.4 -6.6 -16 C -6.4 -17.4 -7.6 -18.6 -7.8 -20 C -7.6 -21 -7 -21.8 -6 -22.2 C -5.4 -18 -4.6 -13 -4.2 0 L -4.8 0.4 C -7.2 -1.4 -7.8 -5 -7 -8 Z" fill={sh} />
+        {/* thumb joint crease + lit edge */}
+        <path d="M -5.2 -15.8 C -3.8 -16.6 -2.4 -16.6 -1.2 -16" fill="none" stroke={INK} strokeWidth={DETAIL} strokeLinecap="round" />
+        <path d="M -2.6 -20.8 C -1.6 -18.6 -0.8 -16.4 0.8 -14.4" fill="none" stroke={rim} strokeWidth={0.9} strokeLinecap="round" />
+        {/* four curled fingers, stacked, tips tucked into the palm */}
+        {[-11.8, -8.7, -5.6, -2.6].map((y, i) => (
+          <g key={y}>
+            <rect x={-2.6 + i * 0.25} y={y} width={10.4 - i * 0.6} height={3.5} rx={1.75} fill={g.base} {...s} strokeWidth={DETAIL + 0.35} />
+            <rect x={4.4 - i * 0.2} y={y + 0.7} width={2.2} height={2.1} rx={0.8} fill={g.knuckle} />
+          </g>
         ))}
-        <line x1={-1.9} y1={-18.6} x2={-1.9} y2={-13} stroke={rim} strokeWidth={0.8} />
       </g>
     );
   }

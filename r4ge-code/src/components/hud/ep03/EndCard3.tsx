@@ -36,9 +36,11 @@ export const EndCard3: React.FC<{
   duration?: number;
   /** art shown behind the slogan only (e.g. the crew photo freeze, pre-dimmed) */
   backdrop?: React.ReactNode;
+  /** the backdrop is already on screen when the card starts: no fade-in from the charcoal */
+  backdropHard?: boolean;
   handle?: string;
   tagline?: string;
-}> = ({frame: f, beats, lines = ['CONTROL', 'BEFORE', 'SPEED.'], backdrop, handle = R4GE_HANDLE, tagline = 'We grow together, RAGE together.'}) => {
+}> = ({frame: f, beats, lines = ['CONTROL', 'BEFORE', 'SPEED.'], backdrop, backdropHard = false, handle = R4GE_HANDLE, tagline = 'We grow together, RAGE together.'}) => {
   const b = {...END3_BEATS, ...beats};
   const outK = ramp(f, b.outAt, b.outAt + 8, EASE.in);
   const sh = shake(f, b.bAt, 10, 3, 2);
@@ -55,7 +57,7 @@ export const EndCard3: React.FC<{
       <AbsoluteFill style={{background: POST.charcoal, overflow: 'hidden'}}>
         <WordmarkWall />
       </AbsoluteFill>
-      {backdrop && outK < 1 ? <AbsoluteFill style={{opacity: ramp(f, 0, 8, EASE.out) * (1 - outK)}}>{backdrop}</AbsoluteFill> : null}
+      {backdrop && outK < 1 ? <AbsoluteFill style={{opacity: (backdropHard ? 1 : ramp(f, 0, 8, EASE.out)) * (1 - outK)}}>{backdrop}</AbsoluteFill> : null}
       {lf >= 0 && (
         <>
           <div style={{position: 'absolute', left: 0, width: 1080, top: logoCy - logoH / 2 - 46 - 58, height: 46, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: logoK, ...HEAD, fontSize: 26, letterSpacing: '0.14em', color: POST.white, lineHeight: 1}}>

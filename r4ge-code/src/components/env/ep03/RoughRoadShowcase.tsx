@@ -264,10 +264,10 @@ export const RoughRoadShowcase: React.FC<{
   stones.sort((p, q) => p.y - q.y);
   chaosRocks.sort((p, q) => p.y - q.y);
 
-  // the "not yet" shade: one flat cool shape from the boundary on, with a ragged leading edge
+  // the "not yet" shade: one flat cool shape from the boundary on, with a soft wandering leading edge (like the edge of a cloud shadow)
   let shade = '';
   if (amt > 0) {
-    const lead: XY[] = span(B_FAR, B_NEAR, 24).map((b, i) => G(nyA + (i % 2 ? 10 : -10) + 6 * hash(i * 1.7), b));
+    const lead: XY[] = span(B_FAR, B_NEAR, 6).map((b, i) => G(nyA + 5 * Math.sin(i * 0.9), b));
     const endA = (scroll + (W + 900) / 0.6) / PX;
     shade = polyD([...lead, G(endA, B_NEAR), G(endA, B_FAR)]);
   }

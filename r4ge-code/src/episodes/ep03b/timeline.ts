@@ -40,7 +40,7 @@ const lineLen = (id: string) => {
 const STEPS: Record<SceneKey, Step[]> = {
   // 1. THE HESITATION — cold open on the Creator's slow tip-over, rewind, then the story.
   hesitation: [
-    {beat: 'teaser', len: 32}, // cold open: the ADV tips over at walking pace. "THIS IS HOW NOT TO START."
+    {beat: 'teaser', len: 44}, // cold open: the ADV tips over at walking pace. "THIS IS HOW NOT TO START."
     {beat: 'open', len: 16}, // rewind → Plan brakes to a stop at the broken edge of the road
     {line: 'e3_p01_notadv', gap: 0},
     {line: 'e3_k00_bought', gap: 6}, // Creator rolls past on the ADV, smug
@@ -57,14 +57,14 @@ const STEPS: Record<SceneKey, Step[]> = {
     {line: 'e3_p02_classic', gap: 0},
     {line: 'e3_c03_know', gap: 8}, // tyres → ground clearance → limits, shown ON the Classic vs the Himalayan
     {line: 'e3_c04_gear', gap: 10}, // gear ticks on Plan → the practice ground
-    {beat: 'check', len: 24},
+    {beat: 'check', len: 34},
   ],
   // 3. BODY POSITION
   body: [
     {line: 'e3_c05_loose', gap: 10}, // stiff ✗ → loose ✓ on Plan
     {line: 'e3_p04_stand', gap: 10}, // Plan points at the Creator standing on his pegs
     {line: 'e3_c05_stand', gap: 6}, // Himalayan can, Classic stays seated; knees + elbows soak up the bump
-    {beat: 'bump', len: 36},
+    {beat: 'bump', len: 46},
   ],
   // 4. DRILL 01 — SLOW-SPEED CONTROL (the card slams in over the action, no silent card)
   drill1: [
@@ -81,7 +81,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {line: 'e3_c08_located', gap: 8},
     {line: 'e3_k02_moved', gap: 10},
     {beat: 'look', len: 20},
-    {beat: 'planTurn', len: 44}, // Plan: wide, controlled, looking through
+    {beat: 'planTurn', len: 58}, // Plan: wide, controlled, looking through
   ],
   // 6. DRILL 03 — CONTROLLED BRAKING (side-on, lever + pedal insets, pavement vs dirt)
   drill3: [
@@ -89,7 +89,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {beat: 'demo', len: 40}, // Captain: both brakes, smooth squeeze, forks dip, stops in the box
     {line: 'e3_p06_dirt', gap: 4},
     {line: 'e3_c09_room', gap: 8}, // dirt: same brake point, needs more room; a grab locks the tyre (inset ✗)
-    {beat: 'dirt', len: 50}, // Plan repeats on dirt, brakes earlier, stops in the box
+    {beat: 'dirt', len: 60}, // Plan repeats on dirt, brakes earlier, stops in the box
   ],
   // 7. READ THE ROAD
   terrain: [
@@ -97,7 +97,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {line: 'e3_c10_read', gap: 0}, // gravel → ruts → potholes on the real road, then the firmer line
     {beat: 'choose', len: 30},
     {line: 'e3_c11_stop', gap: 8}, // stop and look; no good line → turn back
-    {beat: 'hold', len: 20},
+    {beat: 'hold', len: 32},
   ],
   // 8. THE FIRST TRAIL — callback: the exact broken edge Plan refused in the hook
   trail: [
@@ -105,7 +105,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {beat: 'stop', len: 20},
     {line: 'e3_p03_arre', gap: 0},
     {line: 'e3_c12_better', gap: 12},
-    {beat: 'cheer', len: 26},
+    {beat: 'cheer', len: 32},
     {line: 'e3_k03_hold', gap: 0},
     {beat: 'snap', len: 22},
     {beat: 'end', len: END_LEN},
