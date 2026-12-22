@@ -78,9 +78,11 @@ const STEPS: Record<SceneKey, Step[]> = {
   drill2: [
     {line: 'e3_c07_drill2', gap: 12},
     {beat: 'fixate', len: 50}, // Creator stares at the cone… and finds it
-    {line: 'e3_c08_located', gap: 8},
-    {line: 'e3_k02_moved', gap: 10},
-    {beat: 'look', len: 20},
+    {line: 'e3_c08_looking', gap: 5},
+    {line: 'e3_k02_cone', gap: 5},
+    {line: 'e3_c08b_hit', gap: 0},
+    {beat: 'realise', len: 32}, // the pause IS the joke: he works it out
+    {line: 'e3_k02b_cone', gap: 20},
     {beat: 'planTurn', len: 58}, // Plan: wide, controlled, looking through
   ],
   // 6. DRILL 03 — CONTROLLED BRAKING (side-on, lever + pedal insets, pavement vs dirt)

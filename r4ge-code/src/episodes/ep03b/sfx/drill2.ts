@@ -20,9 +20,9 @@ export const SFX_drill2: SfxCue[] = [
   // D: walking-pace nudge: the soft cone tips over (landing = sync), then the comic beat in the gap
   sfx('cone_fall', g(KNOCK + 10), 0.82),
   sfx('engine_idle_single', g(KNOCK + 4), 0.16, {duration: D2.k02.from - KNOCK - 4, loop: true, fadeOut: 10}),
-  sfx('comedic_perc', g(D2.c08.from - 5), 0.4),
-  // G: the look (no VO): restrained ba-dum
-  sfx('comedic_perc', g(D2.lookB.from + 5), 0.5),
+  // realise: dead silence, one small pop for the dots; ba-dum only AFTER "…The cone."
+  sfx('bubble_pop', g(D2.realise.from + 3), 0.18),
+  sfx('comedic_perc', g(D2.k02b.from + D2.k02b.len - 17), 0.5),
   // H: Plan's wide turn + takeaways
   sfx('engine_slow_roll_loop', g(D2.planTurn.from), 0.4, {duration: D2.planTurn.len, loop: true, fadeOut: 6}),
   sfx('whoosh_dir', g(D2.planTurn.from + 1), 0.34),

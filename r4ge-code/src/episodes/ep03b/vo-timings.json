@@ -842,73 +842,113 @@
    "matchScore": 1.0
   },
   {
-   "id": "e3_c08_located",
-   "file": "audio/vo/e3_c08_located.wav",
-   "durationSec": 2.88,
-   "durationFrames": 87,
+   "id": "e3_c08_looking",
+   "file": "audio/vo/e3_c08_looking.wav",
+   "durationSec": 1.26,
+   "durationFrames": 38,
    "words": [
     {
-     "text": "EXCELLENT.",
-     "startSec": 0.03,
-     "endSec": 0.47
+     "text": "WHAT",
+     "startSec": 0.02,
+     "endSec": 0.1
     },
     {
-     "text": "YOU'VE",
-     "startSec": 0.97,
+     "text": "WERE",
+     "startSec": 0.1,
+     "endSec": 0.334
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.334,
+     "endSec": 0.514
+    },
+    {
+     "text": "LOOKING",
+     "startSec": 0.514,
+     "endSec": 0.934
+    },
+    {
+     "text": "AT?",
+     "startSec": 0.934,
+     "endSec": 1.21
+    }
+   ],
+   "whisperText": "What were you looking at?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_k02_cone",
+   "file": "audio/vo/e3_k02_cone.wav",
+   "durationSec": 0.74,
+   "durationFrames": 23,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.01,
+     "endSec": 0.23
+    },
+    {
+     "text": "CONE!",
+     "startSec": 0.23,
+     "endSec": 0.67
+    }
+   ],
+   "whisperText": "The cone?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c08b_hit",
+   "file": "audio/vo/e3_c08b_hit.wav",
+   "durationSec": 1.93,
+   "durationFrames": 58,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.04,
+     "endSec": 0.25
+    },
+    {
+     "text": "WHAT",
+     "startSec": 0.25,
+     "endSec": 0.7
+    },
+    {
+     "text": "DID",
+     "startSec": 1.02,
      "endSec": 1.285
     },
     {
-     "text": "SUCCESSFULLY",
+     "text": "YOU",
      "startSec": 1.285,
-     "endSec": 1.735
+     "endSec": 1.516
     },
     {
-     "text": "LOCATED",
-     "startSec": 1.735,
-     "endSec": 2.39
-    },
+     "text": "HIT?",
+     "startSec": 1.516,
+     "endSec": 1.88
+    }
+   ],
+   "whisperText": "And what did you hit?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_k02b_cone",
+   "file": "audio/vo/e3_k02b_cone.wav",
+   "durationSec": 0.92,
+   "durationFrames": 28,
+   "words": [
     {
-     "text": "THE",
-     "startSec": 2.39,
-     "endSec": 2.57
+     "text": "...THE",
+     "startSec": 0.01,
+     "endSec": 0.252
     },
     {
      "text": "CONE.",
-     "startSec": 2.57,
-     "endSec": 2.81
+     "startSec": 0.252,
+     "endSec": 0.87
     }
    ],
-   "whisperText": "Excellent. You have successfully located the cone.",
-   "matchScore": 0.976
-  },
-  {
-   "id": "e3_k02_moved",
-   "file": "audio/vo/e3_k02_moved.wav",
-   "durationSec": 1.41,
-   "durationFrames": 43,
-   "words": [
-    {
-     "text": "THE",
-     "startSec": 0.04,
-     "endSec": 0.279
-    },
-    {
-     "text": "CONE",
-     "startSec": 0.279,
-     "endSec": 0.545
-    },
-    {
-     "text": "MOVED,",
-     "startSec": 0.545,
-     "endSec": 1.024
-    },
-    {
-     "text": "BRO.",
-     "startSec": 1.024,
-     "endSec": 1.37
-    }
-   ],
-   "whisperText": "The cone moved bro.",
+   "whisperText": "The Cone",
    "matchScore": 1.0
   },
   {

@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {BIKE} from '../../../components/moto';
 import {POSE_HEAD_TILT, seatedRelaxed} from '../../../components/moto/poses';
 import {RiderFront, type ArmPose} from '../../../components/characters';
+import {ConeSide} from '../../../components/env/ep03/Cones';
 import {frontAnchors} from '../../../components/characters/RiderFront';
 import type {Mood} from '../../../components/characters/looks';
 import {RiderRear} from '../../../components/signals/RiderRear';
@@ -171,6 +172,7 @@ const SideRide: React.FC<{f: number}> = ({f}) => {
     <CamAt c={camIn(c)}>
       <EasyTrail frame={f} scroll={scroll} bumps={HUMP} hazards={SIDE_HZ}>
         <Place x={PARK + 890 - scroll} y={1236} s={2.06}>
+          <PackCone />
           <RiderFront look={LOOK.CREATOR} frame={f} pose={f < D8.stop + 6 ? 'camera' : 'thumbsUp'} poseFrom="camera" poseMix={f < D8.stop + 6 ? 1 : ramp(f, D8.stop + 6, D8.stop + 14, EASE.inOut)} headTurn={-0.5} mood="happy" />
         </Place>
         <ActRig who="CAPTAIN" x={cwx - scroll} y={cb.y + FAR_DY} s={FAR_S} rot={cb.rot} frame={f + 5} dist={cm.x} dive={cm.dive} load={cm.load} speed={kmhOf(cm.v)} brake={cm.braking} pose={seatedRelaxed('ronin')} headTilt={POSE_HEAD_TILT.seatedRelaxed} farFoot={ramp(f, D8.stop - 3, D8.stop + 5, EASE.inOut)} act={{dust: 0.4}} dusty={0.5} />
@@ -272,6 +274,13 @@ const Viewfinder: React.FC<{f: number}> = ({f}) => {
   );
 };
 
+/** Running gag: since Drill 02 the Creator carries THE cone, strapped to his backpack. Rider cm, drawn behind him. */
+const PackCone: React.FC = () => (
+  <g transform="translate(-19 -163) rotate(-11)">
+    <ConeSide shadow={false} scale={0.9} />
+  </g>
+);
+
 /* ================================================================== G: the Creator, medium shot */
 const CreatorMedium: React.FC<{f: number}> = ({f}) => {
   const t = f - D8.creator;
@@ -288,7 +297,8 @@ const CreatorMedium: React.FC<{f: number}> = ({f}) => {
       </Blurred>
       <Over>
         <g transform={`translate(${(540 - head[0] * s).toFixed(1)} ${(640 - head[1] * s + hop).toFixed(1)}) scale(${s.toFixed(3)})`}>
-          <RiderFront look={LOOK.CREATOR} frame={t} pose={up > 0 ? 'camera' : 'wave'} poseFrom="wave" poseMix={up > 0 ? up : 1} mood="happy" headTilt={-4 * (1 - up)} tic={false} emote={{kind: 'exclaim', at: 1, dur: 24, side: -1, size: 0.9}} />
+          <PackCone />
+          <RiderFront look={LOOK.CREATOR} frame={t} pose={up > 0 ? 'camera' : 'wave'} poseFrom="wave" poseMix={up > 0 ? up : 1} mood="happy" headTilt={-4 * (1 - up)} tic={false} emote={{kind: 'exclaim', at: 1, dur: 24, side: 0, size: 0.9}} />
         </g>
       </Over>
     </AbsoluteFill>

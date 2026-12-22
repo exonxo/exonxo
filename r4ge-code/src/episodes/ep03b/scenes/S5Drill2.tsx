@@ -1,6 +1,7 @@
 import React, {useId} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {CaptainToCamera, RiderFront} from '../../../components/characters';
+import {frontAnchors} from '../../../components/characters/RiderFront';
 import {Emote} from '../../../components/characters/v3/Emote';
 import {BIKE, MotoTopDown} from '../../../components/moto';
 import {footDab, seatedRelaxed} from '../../../components/moto/poses';
@@ -24,9 +25,11 @@ import {L, LaneRigNode, PX, kmh, laneCam} from './b_rig';
  *                with a green gaze cone; LOOK THROUGH THE TURN on LOOK, ✗ NOT AT THE CONE on NOT
  *  C  fixate     drone: the Creator's helmet swings onto the cone (gaze goes red), his line bends to it…
  *  D             …side view, walking pace: he rolls into the soft cone; it tips over
- *  E  c08        Captain beyond the lane, arms crossed, deadpan: "Excellent. You've successfully located the cone."
- *  F  k02        Creator to camera, shrug: "The cone moved, bro."
- *  G  look       Captain to camera: the look
+ *  E  c08        Captain beyond the lane, arms crossed: "What were you looking at?"
+ *  F  k02        Creator to camera, cheerful: "The cone!"
+ *  G  c08b       Captain to camera, deadpan: "And what did you hit?"
+ *     realise    Creator: a full second of nothing (dots), the helmet sinks toward the cone…
+ *     k02b       …"The cone."  You hit what you stare at: the joke is the lesson.
  *  H  planTurn   drone: Plan's wide, controlled turn, looking through it ✓; START WIDE. / LOOK THROUGH THE TURN.
  */
 const S = 'drill2' as const;
@@ -38,11 +41,12 @@ export const D2 = {
   not: W('NOT'),
   cone: W('CONE'),
   fixate: bt(S, 'fixate'),
-  c08: bt(S, 'c08_located'),
-  located: lWordOf(S, 'e3_c08_located', 'LOCATED'),
-  k02: bt(S, 'k02_moved'),
-  moved: lWordOf(S, 'e3_k02_moved', 'MOVED'),
-  lookB: bt(S, 'look'),
+  c08: bt(S, 'c08_looking'),
+  looking: lWordOf(S, 'e3_c08_looking', 'LOOKING'),
+  k02: bt(S, 'k02_cone'),
+  c08b: bt(S, 'c08b_hit'),
+  realise: bt(S, 'realise'),
+  k02b: bt(S, 'k02b_cone'),
   planTurn: bt(S, 'planTurn'),
 };
 const FIG_IN = D2.wide - 6; // cut to the figure-8
@@ -309,15 +313,15 @@ const ShotKnock: React.FC<{f: number}> = ({f}) => {
 };
 const ShotLocated: React.FC<{f: number}> = ({f}) => {
   const scroll = knockX(KNOCK - 5) - 160;
-  // wide two-shot, then a slow push onto the Captain as he says "located"
-  const k = 0.8 * ramp(f, LOCATED_IN + 8, D2.located + 6, EASE.inOut) + 0.2 * ramp(f, D2.located + 6, D2.k02.from, (x) => x);
+  // wide two-shot, then a slow push onto the Captain as he asks
+  const k = 0.8 * ramp(f, LOCATED_IN + 4, D2.looking + 6, EASE.inOut) + 0.2 * ramp(f, D2.looking + 6, D2.k02.from, (x) => x);
   const cap = L.toScreen(CAPT_WX, scroll, CAPT_Y);
   const wide = laneCam(1.18, 640);
   const tight = {s: 1.75, fx: cap.x, fy: (1290 - CAPT_Y * 1.75) / (1 - 1.75)};
   const c = {s: wide.s + (tight.s - wide.s) * k, fx: wide.fx + (tight.fx - wide.fx) * k, fy: wide.fy + (tight.fy - wide.fy) * k};
-  const tilt = 7 * ramp(f, D2.located + 8, D2.located + 18, EASE.inOut);
+  const tilt = 7 * ramp(f, D2.looking + 8, D2.looking + 18, EASE.inOut);
   // the Creator looks from the cone up to the Captain as the line lands
-  const look = ramp(f, D2.located, D2.located + 12, EASE.inOut);
+  const look = ramp(f, D2.looking, D2.looking + 12, EASE.inOut);
   return <SideScene f={f} c={c} scroll={scroll} captain emotes dab={1} headTilt={14 - 18 * look} capTilt={tilt} />;
 };
 
@@ -327,6 +331,40 @@ const LaneBlur: React.FC<{f: number}> = ({f}) => (
     <SideScene f={f} c={laneCam(1.3, 640)} scroll={knockX(KNOCK - 5) - 120} captain dab={1} headTilt={10} />
   </Blurred>
 );
+/** Creator to camera, both answers: chirpy "The cone!", then the slow realisation and "…The cone." */
+const CreatorClose: React.FC<{f: number}> = ({f}) => {
+  const late = f >= D2.realise.from;
+  const t0 = late ? D2.realise.from : D2.k02.from;
+  const end = late ? D2.planTurn.from : D2.c08b.from;
+  const s = 8.6 * (1 + (late ? 0.09 : 0.03) * ramp(f, t0, end, (x) => x));
+  const head = frontAnchors(LOOK.CREATOR).head;
+  // chirpy: a little bob up on the word. Late: still, a glance toward the cone (viewer's right), then the helmet sinks
+  const bob = late ? 0 : Math.sin(Math.PI * ramp(f, t0, t0 + 11));
+  const glance = late ? ramp(f, t0 + 11, t0 + 18, EASE.inOut) * (1 - ramp(f, D2.k02b.from - 7, D2.k02b.from, EASE.inOut)) : 0;
+  const sink = late ? ramp(f, D2.k02b.from + 4, D2.k02b.from + 22, EASE.inOut) : 0;
+  return (
+    <AbsoluteFill>
+      <LaneBlur f={f} />
+      <AbsoluteFill>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+          <g transform={`translate(${(540 - head[0] * s).toFixed(1)} ${(700 - head[1] * s - 16 * bob + 26 * sink).toFixed(1)}) scale(${s.toFixed(3)})`}>
+            <RiderFront
+              look={LOOK.CREATOR}
+              frame={f - t0}
+              pose={late ? 'idle' : 'thumbsUp'}
+              headTilt={late ? 5 * glance - 3 * sink : -5}
+              headTurn={0.75 * glance}
+              headPitch={late ? 0.35 * glance + 0.9 * sink : -0.2 * bob}
+              shrug={0.35 * (late ? 1 - sink : 0)}
+              tic={false}
+              emote={late ? (f < D2.k02b.from ? {kind: 'dots', at: 3, dur: D2.realise.len - 5, side: 1, size: 1} : {kind: 'sweat', at: D2.k02b.from - t0 + 6, dur: 40, side: -1, size: 1}) : {kind: 'sparkle', at: 1, dur: 22, side: -1, size: 0.9}}
+            />
+          </g>
+        </svg>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 const GroundPlate: React.FC = () => (
   <Blurred blur={10} dim={0.38}>
     <AbsoluteFill>
@@ -355,29 +393,16 @@ export const S5Drill2: React.FC = () => {
   } else if (f < SIDE_IN) shot = <ShotFixDrone f={f} />;
   else if (f < LOCATED_IN) shot = <ShotKnock f={f} />;
   else if (f < D2.k02.from) shot = <ShotLocated f={f} />;
-  else if (f < D2.lookB.from) {
-    const t = f - D2.k02.from;
+  else if (f < D2.c08b.from) shot = <CreatorClose f={f} />;
+  else if (f < D2.realise.from) {
     shot = (
       <AbsoluteFill>
         <LaneBlur f={f} />
-        <CaptainToCamera frame={t} duration={D2.k02.len} look={LOOK.CREATOR} pose="shrug" variant="deadpan" tiltAt={10} background="transparent" push={0.05} />
-        <AbsoluteFill>
-          <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-            <g transform="translate(250 560) scale(6)">
-              <Emote kind="sweat" frame={f} at={D2.k02.from + 4} dur={34} side={-1} size={1} />
-            </g>
-          </svg>
-        </AbsoluteFill>
+        <CaptainToCamera frame={f - D2.c08b.from + 6} duration={D2.c08b.len + 10} variant="deadpan" tiltAt={16} background="transparent" push={0.1} />
       </AbsoluteFill>
     );
-  } else if (f < D2.planTurn.from) {
-    shot = (
-      <AbsoluteFill>
-        <LaneBlur f={f} />
-        <CaptainToCamera frame={f - D2.lookB.from + 6} duration={D2.lookB.len + 10} variant="deadpan" tiltAt={10} background="transparent" push={0.1} />
-      </AbsoluteFill>
-    );
-  } else shot = <ShotPlanTurn f={f} />;
+  } else if (f < D2.planTurn.from) shot = <CreatorClose f={f} />;
+  else shot = <ShotPlanTurn f={f} />;
 
   if (f < FIG_IN + 2) over = <DrillCard frame={f} no="02" title="FIGURE EIGHTS" at={0} exitAt={FIG_IN - 10} y={440} />;
   if (f >= D2.planTurn.from) {

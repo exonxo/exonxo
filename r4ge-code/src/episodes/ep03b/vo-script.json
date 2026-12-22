@@ -205,23 +205,41 @@
    ]
   },
   {
-   "id": "e3_c08_located",
+   "id": "e3_c08_looking",
    "who": "CAPTAIN",
    "scene": 5,
-   "text": "Excellent. You've successfully located the cone.",
-   "caption": "EXCELLENT. YOU'VE SUCCESSFULLY LOCATED THE CONE.",
+   "text": "What were you looking at?",
+   "caption": "WHAT WERE YOU LOOKING AT?",
    "highlight": [
-    "LOCATED"
+    "LOOKING"
    ]
   },
   {
-   "id": "e3_k02_moved",
+   "id": "e3_k02_cone",
    "who": "CREATOR",
    "scene": 5,
-   "text": "The cone moved, bro.",
-   "caption": "THE CONE MOVED, BRO.",
+   "text": "The cone!",
+   "caption": "THE CONE!",
+   "highlight": []
+  },
+  {
+   "id": "e3_c08b_hit",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "And what did you hit?",
+   "caption": "AND WHAT DID YOU HIT?",
    "highlight": [
-    "MOVED,"
+    "HIT?"
+   ]
+  },
+  {
+   "id": "e3_k02b_cone",
+   "who": "CREATOR",
+   "scene": 5,
+   "text": "...The cone.",
+   "caption": "...THE CONE.",
+   "highlight": [
+    "CONE."
    ]
   },
   {
