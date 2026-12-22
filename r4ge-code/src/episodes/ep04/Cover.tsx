@@ -36,7 +36,7 @@ export const Ep04Cover: React.FC = () => {
   const x = 120;
   const y = 1500;
   const s = 4.15;
-  const c: [number, number] = [806, 1004];
+  const c: [number, number] = [806, 1036];
   const hub = rigPt('ronin', x, y, s, [BIKE.ronin.wheelbase, -BIKE.ronin.frontR], 5.4);
   return (
     <AbsoluteFill style={{background: POST.red, overflow: 'hidden'}}>

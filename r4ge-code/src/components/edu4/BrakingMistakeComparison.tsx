@@ -71,14 +71,14 @@ export const GrabArt: React.FC<{f: number; at: number; grab: boolean}> = ({f, at
 /** Locked elbows vs relaxed arms, legs supporting. */
 export const RiderPostureComparison: React.FC<{f: number; stiff: boolean}> = ({f, stiff}) => (
   <g>
-  <Place x={330} y={520} s={2.55}>
+  <Place x={330} y={552} s={2.55}>
     <RigBike variant={V} look={LOOK.CAPTAIN} frame={f} distCm={f * 8} dive={3} load={stiff ? 1 : 0.2} brake pose={stiff ? seatedStiff(V) : POSE} headTilt={stiff ? STIFF_HEAD_TILT : POSE_HEAD_TILT.seatedRelaxed} headlight={false} />
   </Place>
   {(() => {
     // ring on the elbow: the thing to look at
     const p = stiff ? seatedStiff(V) : POSE;
-    const [ex, ey] = rigPt(V, 330, 520, 2.55, p.elbow, 3);
-    return <g><circle cx={ex} cy={ey} r={34} fill="none" stroke={stiff ? C4.red : C4.good} strokeWidth={9} /><path d={`M ${ex + 34} ${ey - 8} L 690 170`} stroke={stiff ? C4.red : C4.good} strokeWidth={6} /><T x={700} y={164} t={stiff ? 'LOCKED' : 'BENT'} size={40} face="head" anchor="start" fill={stiff ? C4.red : '#12874A'} rc={`ps-${stiff}`} maxW={210} /></g>;
+    const [ex, ey] = rigPt(V, 330, 552, 2.55, p.elbow, 3);
+    return <g><circle cx={ex} cy={ey} r={34} fill="none" stroke={stiff ? C4.red : C4.good} strokeWidth={9} /><path d={`M ${ex + 34} ${ey - 8} L 690 178`} stroke={stiff ? C4.red : C4.good} strokeWidth={6} /><T x={700} y={164} t={stiff ? 'LOCKED' : 'BENT'} size={40} face="head" anchor="start" fill={stiff ? C4.red : '#12874A'} rc={`ps-${stiff}`} maxW={210} /></g>;
   })()}
   </g>
 );
