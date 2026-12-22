@@ -462,10 +462,10 @@
  },
  "ep05_engine": {
   "file": "audio/sfx/ep05_engine.wav",
-  "durationSec": 115.633,
-  "energyPeakSec": 4.595,
+  "durationSec": 116.167,
+  "energyPeakSec": 95.075,
   "peakDb": -3.0,
-  "rmsDb": -21.04,
+  "rmsDb": -20.97,
   "peakSec": 0,
   "description": "engine pitch/load for the whole of Ep05, generated from the animated rpm",
   "category": "engine",

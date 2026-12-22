@@ -151,17 +151,17 @@ export const EngineCutaway: React.FC<{f: number; crankA: number; wheelA: number;
       {labels > 0.01 ? (
         <g opacity={labels}>
           <Tag x={478} y={536} t="THROTTLE BODY" to={[540, 600]} rc="dt-1" />
-          <Tag x={984} y={700} t="PISTON" to={[874, 742]} rc="dt-2" />
-          <Tag x={958} y={1140} t="CRANKSHAFT" to={[850, 1030]} rc="dt-3" />
-          <Tag x={686} y={1148} t="CLUTCH" to={[650, 1070]} rc="dt-4" hot={clutch > 0.5 ? C4.amber : undefined} />
-          <Tag x={510} y={1148} t="GEARBOX" to={[490, 1062]} rc="dt-5" />
+          <Tag x={948} y={700} t="PISTON" to={[874, 742]} rc="dt-2" />
+          <Tag x={896} y={1120} t="CRANKSHAFT" to={[850, 1030]} rc="dt-3" />
+          <Tag x={666} y={1160} t="CLUTCH" to={[650, 1070]} rc="dt-4" hot={clutch > 0.5 ? C4.amber : undefined} />
+          <Tag x={500} y={1160} t="GEARBOX" to={[490, 1062]} rc="dt-5" />
           <Tag x={376} y={850} t="CHAIN" to={[376, 922]} rc="dt-6" />
           {flow.k > 0.3 ? <T x={724} y={1216} t="ARROWS = TORQUE DIRECTION" size={27} rc="dt-8" /> : null}
           <Tag x={190} y={714} t="REAR WHEEL" to={[190, 790]} rc="dt-7" />
         </g>
       ) : null}
       {pump > 0.02 ? <g opacity={Math.min(1, pump)}><T x={300} y={436} t="RESTRICTED AIR" size={40} anchor="start" fill={C4.red} rc="dt-p1" /><T x={300} y={478} t="ENGINE PULLS AGAINST A VACUUM" size={26} anchor="start" rc="dt-p2" /></g> : null}
-      {friction > 0.02 ? <g opacity={Math.min(1, friction)}><path d={`M ${DT.crank[0] - 70} 700 v 130 M ${DT.crank[0] + 70} 700 v 130`} stroke={C4.red} strokeWidth={11} strokeDasharray="16 10" /><Tag x={968} y={812} t="FRICTION" to={[884, 792]} rc="dt-f" hot={C4.amber} /></g> : null}
+      {friction > 0.02 ? <g opacity={Math.min(1, friction)}><path d={`M ${DT.crank[0] - 70} 700 v 130 M ${DT.crank[0] + 70} 700 v 130`} stroke={C4.red} strokeWidth={11} strokeDasharray="16 10" /><Tag x={936} y={812} t="FRICTION" to={[884, 792]} rc="dt-f" hot={C4.amber} /></g> : null}
     </g>
   );
 };

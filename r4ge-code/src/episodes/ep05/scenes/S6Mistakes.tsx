@@ -33,7 +33,7 @@ const LowGear: React.FC<{gear: number; rpm: number; speed: number; bad?: boolean
   <g>
     <AnimatedGearIndicator x={180} y={226} s={1.35} gear={gear} since={since} rc={rc} />
     <T x={386} y={218} t={`${Math.round(speed)}`} size={92} face="mono" rc={`${rc}-v`} />
-    <T x={386} y={262} t="KM/H" size={32} rc={`${rc}-k`} />
+    <T x={386} y={280} t="KM/H" size={32} rc={`${rc}-k`} />
     <Tachometer cx={690} cy={240} r={122} rpm={rpm} tone={bad && rpm > REDLINE * 0.8 ? C4.red : bad ? C4.amber : C4.good} rc={`${rc}-t`} num={!bad || rpm < REDLINE} />
   </g>
 );
@@ -54,7 +54,7 @@ export const S6Mistakes: React.FC = () => {
       : f < MIS.C ? <M f={f} at={MIS.B} fixAt={MIS.B2} ground={false} n="02" title="ABRUPT RELEASE" wrong="CLUTCH DUMPED" right="RELEASE IT SMOOTHLY" bad={<Release t={misT.b(f)} spec={MISMATCH} bad rc="m2-a" />} good={<Release t={misT.b2(f)} spec={MATCHED} rc="m2-b" />} />
       : f < MIS.D ? <M f={f} at={MIS.C} fixAt={MIS.C2} ground={false} n="03" title="GEAR TOO LOW" wrong="PAST SAFE RPM" right="SLOW DOWN FIRST" bad={<LowGear gear={f < MIS.C + 12 ? 4 : 1} since={f - MIS.C - 12} rpm={lowGearRpm(f)} speed={60} bad rc="m3-a" />} good={<LowGear gear={f < MIS.C2 + 24 ? 4 : 3} since={f - MIS.C2 - 24} speed={okSpeed(f)} rpm={rpmFor(f < MIS.C2 + 24 ? 4 : 3, okSpeed(f))} rc="m3-b" />} />
       : <M f={f} at={MIS.D} fixAt={MIS.D2} n="04" title="ENGINE BRAKING ONLY" wrong="NEVER TOUCHING THE BRAKES" right="USE THE BRAKES WHEN NEEDED" bad={<Tail f={f} on={false} rc="m4-a" />} good={<Tail f={f} on rc="m4-b" />} />}
-      <Pill x={540} y={1330} t="SMOOTHNESS OVER AGGRESSION." size={43} face="head" bg={C4.red} k={pk(f, MIS.TAG, 9)} rc="m-tag" />
+      <Pill x={540} y={1330} t="SMOOTHNESS OVER AGGRESSION." size={39} face="head" bg={C4.red} k={pk(f, MIS.TAG, 9)} rc="m-tag" />
     </Stage>
   );
 };

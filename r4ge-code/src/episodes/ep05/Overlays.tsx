@@ -43,7 +43,7 @@ const Teaser: React.FC<{f: number}> = ({f}) => {
           <rect x={-150} y={-62} width={300} height={112} fill={POST.red} />
           <T x={0} y={22} t="EP06" size={82} face="head" fill="#FFFFFF" rc="te-0" />
         </g>
-        {L.map((t, i) => <g key={t} opacity={row(i)} transform={`translate(0 ${(26 * (1 - row(i))).toFixed(1)})`}><T x={540} y={816 + i * 108} t={t} size={92} face="head" fill={i === 2 ? POST.red : '#FFFFFF'} maxW={940} rc={`te-${i + 1}`} /></g>)}
+        {L.map((t, i) => <g key={t} opacity={row(i)} transform={`translate(0 ${(26 * (1 - row(i))).toFixed(1)})`}><T x={540} y={816 + i * 108} t={t} size={92} face="head" fill={i === 2 ? POST.red : '#FFFFFF'} maxW={900} rc={`te-${i + 1}`} /></g>)}
         <T x={540} y={1330} t="@r4ge.crew" size={46} fill="#FFFFFF" k={ramp(f, END_LOGO + 8, END_LOGO + 15)} rc="te-h" />
       </Svg>
       <div style={{position: 'absolute', top: 1190, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: ramp(f, END_LOGO, END_LOGO + 7)}}><SeriesTag ink="#FFFFFF" wordmark="red" size={52} ep="" /></div>

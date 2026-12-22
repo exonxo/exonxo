@@ -56,8 +56,8 @@ export const AnimatedGearIndicator: React.FC<{x: number; y: number; s?: number; 
   <g transform={`translate(${x} ${y}) scale(${(s * k * (1 + 0.14 * (1 - ramp(since, 0, 9, EASE.out)) * (since >= 0 ? 1 : 0))).toFixed(3)})`}>
     <rect x={-52} y={-62} width={104} height={124} rx={20} fill={C4.ink} />
     <rect x={-45} y={-55} width={90} height={110} rx={15} fill="#26282D" />
-    <T x={0} y={24} t={`${gear}`} size={78} face="mono" fill={since >= 0 && since < 14 ? C4.amber : '#FFFFFF'} rc={`${rc}-g`} />
-    <T x={0} y={47} t="GEAR" size={17} fill="#B8BCC2" rc={`${rc}-l`} />
+    <T x={0} y={9} t={`${gear}`} size={66} face="mono" fill={since >= 0 && since < 14 ? C4.amber : '#FFFFFF'} rc={`${rc}-g`} />
+    <T x={0} y={48} t="GEAR" size={18} fill="#B8BCC2" rc={`${rc}-l`} />
   </g>
 ));
 

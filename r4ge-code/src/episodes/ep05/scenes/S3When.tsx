@@ -60,7 +60,7 @@ export const S3When: React.FC = () => {
       <AbsoluteFill>
         {i === 0 ? <SideRoad t={t} f={f} signal brake={t > 34} /> : i === 1 ? <SideRoad t={t} f={f} tilt={5} brake={t > 24} /> : <Bend t={t} f={f} />}
         <FrameSvg>
-          <Pill x={540} y={322} t={['APPROACHING A SIGNAL', 'CONTROLLING DOWNHILL SPEED', 'BEFORE A CORNER'][i]} size={46} face="head" k={pk(f, a + 3, 9)} rc={`s3-t${i}`} />
+          <Pill x={540} y={322} t={['APPROACHING A SIGNAL', 'CONTROLLING DOWNHILL SPEED', 'BEFORE A CORNER'][i]} size={41} face="head" k={pk(f, a + 3, 9)} rc={`s3-t${i}`} />
           <Pill x={540} y={420} t="ENGINE BRAKING + LIGHT BRAKES" size={34} bg={C4.good} fg={C4.ink} k={pk(f, a + [34, 24, 14][i], 9)} rc={`s3-b${i}`} />
         </FrameSvg>
       </AbsoluteFill>
@@ -77,7 +77,7 @@ export const S3When: React.FC = () => {
       <g opacity={ramp(f, WHEN.LIGHT - 14, WHEN.LIGHT - 6)}><BrakeLightIndicator x={236} y={690} on={on ? 1 : 0} rc="s3-l" /></g>
       <T x={236} y={784} t="BRAKE LIGHT" size={34} rc="s3-bl" k={ramp(f, WHEN.LIGHT - 14, WHEN.LIGHT - 6)} />
       <T x={236} y={826} t={on ? 'WARNS THEM' : 'MAY STAY OFF'} size={30} fill={on ? '#12874A' : C4.red} rc={`s3-ms${on}`} k={ramp(f, WHEN.LIGHT, WHEN.LIGHT + 7)} maxW={320} />
-      <Pill x={540} y={422} t="ENGINE BRAKING SUPPLEMENTS YOUR BRAKES." size={38} bg={C4.red} k={pk(f, WHEN.NOT, 9)} rc="s3-sup" />
+      <Pill x={540} y={422} t="ENGINE BRAKING SUPPLEMENTS YOUR BRAKES." size={35} bg={C4.red} k={pk(f, WHEN.NOT, 9)} rc="s3-sup" />
     </Stage>
   );
 };

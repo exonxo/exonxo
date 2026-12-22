@@ -72,7 +72,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   ],
   // 6. COMMON MISTAKES
   mistakes: [
-    {line: 'e5_c12_mistakes', gap: 10},
+    {beat: 'lead', len: 26},
+    {line: 'e5_c12_mistakes', gap: 0},
     {line: 'e5_c13_range', gap: 6},
     {beat: 'brakes', len: 84}, // mistake 04 + SMOOTHNESS OVER AGGRESSION.
   ],

@@ -61,7 +61,7 @@ const br = bt('mistakes', 'brakes');
 const m = (p: string) => w('mistakes', 'c12_mistakes', p);
 export const MIS = {A: 2, A2: m('THROTTLE,') - 2, B: m('RELEASING') - 4, B2: m('ABRUPTLY') + 2, C: m('SELECTING') - 5, C2: w('mistakes', 'c13_range', 'NEVER') + 34, D: br.from - 2, D2: br.from + 26, TAG: br.from + 34};
 const at = (f: number, a: number, rate: number, t0: number) => t0 + Math.max(0, f - a) * rate;
-export const misT = {a: (f: number) => at(f, MIS.A, 0.024, 0.45), a2: (f: number) => at(f, MIS.A2, 0.024, 0.55), b: (f: number) => at(f, MIS.B, 0.02, 0.62), b2: (f: number) => at(f, MIS.B2, 0.02, 0.6)};
+export const misT = {a: (f: number) => at(f, MIS.A, 0.013, 0.5), a2: (f: number) => at(f, MIS.A2, 0.024, 0.55), b: (f: number) => at(f, MIS.B, 0.02, 0.62), b2: (f: number) => at(f, MIS.B2, 0.02, 0.6)};
 /** 60 km/h: first gear would need far beyond the redline; slowing down first makes third suitable */
 export const lowGearRpm = (f: number) => { const k = ramp(f, MIS.C + 12, MIS.C + 40, EASE.in); return rpmFor(4, 60) + (Math.min(9900, rpmFor(1, 60)) - rpmFor(4, 60)) * k; };
 export const okSpeed = (f: number) => 60 - 15 * ramp(f, MIS.C2 + 4, MIS.C2 + 22, EASE.inOut);
