@@ -91,7 +91,9 @@ Reusable shots: `Cockpit` and `BikeView` (section 4), `RiderPOV` and `PromiseBan
 
 Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes inside two sound files, so limit it to text files; two still renders bundling at once clash, so share one bundle.
 
-**Long episodes follow the Ep04/Ep05 script shape** (client, December 2026): R15 rider's overconfident opener, Captain's dry reply starting "Nice.", title, two or three "why" scenes, the hero demonstration, common mistakes, practice and redemption, then a teaser where the R15 rider asks a doubt and the Captain says "That's our next reel."
+**Long episodes from Ep06 on** (client's brief, December 2026): the mistake is visible within 3 seconds and the lesson starts within 7; the title sits in the opening shot, no title card; education before comedy; target 90–105 s without losing clarity; no next-episode teaser; no canned laughter, boings, buzzers or decorative reaction shots; a short silence before the Captain's dry lines is the comic timing; Captain brisk Indian English with restrained sarcasm. End line: RIDE WITH SKILL. NOT EGO. / Follow @r4ge.crew. Deliver dialogue, storyboard, timings, animation instructions, sound cues and caption plan, and wait for approval before recording.
+- Animation accuracy: speed, wheel rotation, lean, bar input, throttle, revs and brake light are driven from one motion track; a path changes only after a steering input; lean stays moderate (25° at most), no knee-down or racing lines; riders stay fully inside their lane; only projected arrows may cross a line; dial speeds are labelled as examples.
+- Earlier long episodes (Ep04, Ep05) used: R15 rider's overconfident opener, Captain's reply starting "Nice.", title card, why scenes, hero demonstration, common mistakes, practice and redemption, teaser.
 
 ## 9. Episodes
 | Id | Title | Length | State |
@@ -103,6 +105,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Ep06 | Cornering 101 (Captain and Latif; no R15 rider, client's choice: a heavy bike going wide is more believable) | about 2:00 | No next-episode teaser (client's choice). Detailed shooting script in `docs/SCRIPT-EP06-DRAFT.md` (every shot: camera, action, effects, sound); awaiting approval before recording |
+| Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | about 1:49 | Revision 3 of the shooting script in `docs/SCRIPT-EP06-DRAFT.md`, with safety check and caption plan. **Awaiting the client's approval; no voices, assets or renders before that** |
 | Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
