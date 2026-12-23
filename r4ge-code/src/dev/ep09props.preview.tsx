@@ -84,7 +84,7 @@ const PropsLargeService: React.FC<{f: number}> = ({f}) => {
       <Ground y={330} />
       <At x={120} y={270} k={k} label="cloth: folded" ly={96}><CleaningCloth shadow /></At>
       <At x={310} y={282} k={k} label="cloth: wiping" ly={84}><CleaningCloth state="wiping" frame={f} /></At>
-      <At x={490} y={130} k={k} label="cloth: hanging" ly={236}><CleaningCloth state="hanging" frame={f} /></At>
+      <At x={490} y={118} k={7.4} label="cloth: hanging" ly={248}><CleaningCloth state="hanging" frame={f} /></At>
       <At x={660} y={330} k={k} label="spray bottle" ly={36}><SprayBottle shadow spray={0.45} /></At>
       <At x={850} y={300} k={k} label="tissue pack" ly={66}><TissuePack shadow /></At>
       <At x={990} y={300} k={k} label="napkin" ly={66}><Napkin shadow /></At>
@@ -95,7 +95,7 @@ const PropsLargeService: React.FC<{f: number}> = ({f}) => {
       <At x={500} y={700} k={k} label="water bottle"><WaterBottle shadow /></At>
       <At x={630} y={700} k={k} label="cutting chai"><CuttingChai shadow frame={f} /></At>
       <At x={750} y={700} k={k} label="bowl"><SmallBowl shadow /></At>
-      <At x={940} y={690} k={k} label="parathas + butter" ly={44}><ParathaPlate shadow frame={f} /></At>
+      <At x={940} y={672} k={k} label="parathas + butter" ly={62}><ParathaPlate shadow frame={f} /></At>
 
       <Ground y={1060} h={110} />
       <At x={290} y={1080} k={k} label="serving tray (the whole service)" ly={120}><ServingTray shadow frame={f} /></At>
@@ -356,7 +356,13 @@ const SeatedSheet: React.FC = () => {
 /** working view: four poses a page, large. Frame n of the composition = page n. */
 const ZoomSheet: React.FC = () => {
   const f = useCurrentFrame();
-  const all = [...CELLS_A, ...CELLS_B];
+  const all: Cell[] = [
+    ...CELLS_A,
+    ...CELLS_B,
+    // blends through poseFrom / poseMix (30 % and 70 % of the way in)
+    {look: LATIF, who: 'Late Latif', pose: 'carryTray', from: 'idle', mix: [0.3, 0.7], mid: 0, note: 'from idle, poseMix 0.3 and 0.7'},
+    {look: PLAN, who: 'Classic rider', pose: 'slowClap', from: 'crossed', mix: [0.3, 0.7], mid: 0, note: 'from crossed, poseMix 0.3 and 0.7'},
+  ];
   const page = Math.min(Math.ceil(all.length / 2) - 1, Math.floor(f));
   return (
     <Page title={`EP09 POSES · CLOSE VIEW ${page + 1}`}>
@@ -372,6 +378,6 @@ export const previews: {id: string; component: React.FC; durationInFrames: numbe
   {id: 'props', component: PropsSheet, durationInFrames: 4},
   {id: 'poses-a', component: () => <PoseSheet cells={CELLS_A} title="EP09 POSES A · R15 RIDER, CREATOR" ys={[425, 830, 1235, 1815]} />, durationInFrames: 90},
   {id: 'seated', component: SeatedSheet, durationInFrames: 90},
-  {id: 'zoom', component: ZoomSheet, durationInFrames: 8},
+  {id: 'zoom', component: ZoomSheet, durationInFrames: 9},
   {id: 'poses-b', component: () => <PoseSheet cells={CELLS_B} title="EP09 POSES B · CREATOR, LATIF, CLASSIC" ys={[500, 940, 1380, 1820]} />, durationInFrames: 90},
 ];
