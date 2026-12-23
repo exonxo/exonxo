@@ -184,7 +184,7 @@ export const Volunteer: React.FC = () => {
     view = <Focus s={2.1} px={820} py={1140} cx={560} cy={920}><Meet f={f} acts={acts} top="HUNTER" /></Focus>;
   } else if (f < N.from - 6) {
     view = <Focus s={mix(3.1, 3.4, ramp(f, H.from, N.from))} px={meetX('HUNTER')} py={1096} cx={540} cy={860}><Meet f={f} acts={acts} top="HUNTER" /></Focus>;
-  } else if (f < R.from) {
+  } else if (f < K.from) {
     view = <Focus s={3.3} px={meetX('PLAN')} py={1096} cx={540} cy={860}><Meet f={f} acts={acts} top="PLAN" /></Focus>;
   } else if (f >= V.from - 3 && f < TURN) {
     view = <Focus s={2.7} px={800} py={1120} cx={540} cy={890}><Meet f={f} acts={acts} top="HUNTER" /></Focus>;
