@@ -173,7 +173,7 @@ export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Fast
   if (who === 'PRIYA') {
     // slim hydration pack, black with her neon: chevron and side piping (the same pack as in the drawn views)
     const neon = look.gloves.knuckle, pc = pack(11.6, 17.5, 5.6, -117 - up * 0.5, '#17181C', neon), N: P3 = [0, 0, -1], z = pc[2] - 5.7;
-    add({id: 'rPackNeon', bias: 6, at: pc, mesh: {v: [], f: [], smooth: false}, mat: cloth(neon), edge: 0, marks: [
+    add({id: 'rPackNeon', bias: 6, at: pc, mesh: blob([0, pc[1], pc[2] - 3], 2, 2, 2), mat: cloth('#17181C'), edge: 0, marks: [
       {pts: [[-6.4, pc[1] - 7, z], [0, pc[1] - 2.6, z - 0.2], [6.4, pc[1] - 7, z]], n: N, open: true, c: neon, w: 2.2},
       {pts: [[-9.6, pc[1] - 11, z + 1.2], [-10.2, pc[1] + 9, z + 1.2]], n: N, open: true, round: true, c: neon, w: 1.1},
       {pts: [[9.6, pc[1] - 11, z + 1.2], [10.2, pc[1] + 9, z + 1.2]], n: N, open: true, round: true, c: neon, w: 1.1},
