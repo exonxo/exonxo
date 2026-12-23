@@ -6,6 +6,7 @@ import {isDark, lightOf, mix} from '../parts/color';
 import {shellFill} from '../parts/visor';
 import {Flecks, MICRO, V3C, coolShadow, has, warmRim} from './kit';
 import {lookSeed} from './acting';
+import {HelmetX} from '../parts/HelmetX';
 
 /**
  * ART-V3 side helmet (facing RIGHT, origin = head centre, same size / neck pivot as parts/HelmetSide).
@@ -148,6 +149,7 @@ export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: numb
         {/* gloss */}
         <path d="M -7.5 -12.8 C -2 -15.4 5 -14.6 8.4 -11.6 C 3 -13 -2.5 -12.8 -7.5 -12.8 Z" fill="#FFFFFF" opacity={gloss ? 0.75 : 0.5} />
         {gloss && <path d="M -13.4 -6 C -12.6 -9 -10.6 -11.4 -8.4 -12.8 C -10 -10 -11.2 -7.6 -11.6 -4.6 Z" fill="#FFFFFF" opacity={0.4} />}
+        {has(look, 'helmet-x') && <HelmetX x={-8.2} y={-3.4} w={4.4} h={5.4} s={2.8} rotate={-8} shade={false} />}
         {has(look, 'scuffed-helmet') && (
           <g stroke={mix(h.base, '#000000', 0.38)} strokeWidth={0.35} fill="none" opacity={0.9}>
             <path d="M -13.6 -3.4 l 4.2 1.2 M -12.8 -1.6 l 3 0.9 M -9.8 -7.4 l 2.6 2 M -6 8.4 l 3.6 0.6" />

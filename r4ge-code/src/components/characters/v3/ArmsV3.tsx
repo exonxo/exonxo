@@ -55,6 +55,13 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
             <rect x={-w * 0.3} y={L * 0.62} width={w * 0.5} height={5} rx={0.6} fill={mix(base, '#000', 0.08)} strokeWidth={DETAIL * 0.8} />
           </g>
         )}
+        {kit.jacket === 'plain' && (
+          <g>
+            {/* piping down the sleeve, reflective band round it */}
+            <path d={`M ${w * 0.2} 6 L ${w * 0.2} ${L - 1}`} stroke={panel} strokeWidth={0.8} />
+            <rect x={-w * 0.5} y={L * 0.56} width={w} height={2.4} fill={far ? farOf(V3_COLORS.reflective) : V3_COLORS.reflective} strokeWidth={DETAIL * 0.7} />
+          </g>
+        )}
         {kit.jacket === 'open' && <path d={`M ${-w * 0.4} ${L * 0.52} c 2 1.2 4 1 ${w * 0.6} -0.6 M ${-w * 0.36} ${L * 0.72} c 2 1 3.6 0.8 ${w * 0.5} -0.4`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.55} />}
         {kit.jacket === 'leather' && <path d={`M ${-w * 0.42} ${L * 0.74} c 2 1.4 4.4 1.2 ${w * 0.7} -0.8 M ${-w * 0.4} ${L * 0.86} c 2 1.2 4 1 ${w * 0.6} -0.6`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />}
         {kit.jacket === 'worn' && <path d={`M ${-w * 0.5} 3 L ${w * 0.5} 3 L ${w * 0.5} ${L * 0.4} L ${-w * 0.5} ${L * 0.55} Z`} fill="#F3EBD8" opacity={0.16} stroke="none" />}
@@ -95,6 +102,15 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
             <Stitch d="M -6.8 -2.2 C -6.8 -6.2 6 -7 6.9 -2.6 C 7.4 1 5.6 4.2 0 5 C -5.6 4.2 -7 1.4 -6.8 -2.2 Z" on={panel} />
             <path d="M -5 0.6 c 3 1.6 6 1.4 9 -0.6" fill="none" strokeWidth={DETAIL * 0.8} opacity={0.5} />
             <path d="M 2 -7.2 C 5.6 -6.6 7.4 -4.8 7.6 -2.2" fill="none" stroke={rimOf(j.panel)} strokeWidth={0.8} />
+          </g>
+        )}
+        {kit.jacket === 'plain' && (
+          <g>
+            {/* soft textile shoulder, armour inside: a piped seam, no plate */}
+            <path d="M -8 -2.6 C -8.2 -7.8 7 -8.8 8 -3 C 8.6 1.8 6.4 6 0 6.8 C -6.6 6 -8.4 2 -8 -2.6 Z" fill={lightOf(base, 0.07)} strokeWidth={CONTOUR} />
+            <path d="M -7.4 1.4 C -3 4.4 3.4 4.2 7.6 0.4" fill="none" stroke={INK} strokeWidth={1.5} />
+            <path d="M -7.4 1.4 C -3 4.4 3.4 4.2 7.6 0.4" fill="none" stroke={panel} strokeWidth={0.8} />
+            <path d="M 2 -7.4 C 5.6 -6.8 7.2 -5 7.4 -2.4" fill="none" stroke={rimOf(j.base)} strokeWidth={0.8} />
           </g>
         )}
         {kit.jacket === 'tight' && (
@@ -211,7 +227,7 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
             <path d="M -1 -6 C 2.6 -6 4.8 -3.4 4.9 -0.4" fill="none" stroke={rimOf(j.panel)} strokeWidth={0.7} />
           </g>
         )}
-        {kit.jacket === 'open' && (
+        {(kit.jacket === 'open' || kit.jacket === 'plain') && (
           <g>
             <ellipse cx={0} cy={0} rx={5.2} ry={6.2} fill={mix(base, '#000', 0.1)} strokeWidth={DETAIL} />
             <path d="M -3.4 -2.6 c 2.4 1.4 4.6 1.2 6.8 -0.6 M -3.2 1 c 2.2 1.2 4.4 1 6.4 -0.6" fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />

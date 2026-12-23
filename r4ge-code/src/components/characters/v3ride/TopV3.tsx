@@ -5,6 +5,7 @@ import {lightOf, mix} from '../parts/color';
 import {EXTRA_COLORS} from '../parts/extras';
 import {lookSeed, useRideActing} from './acting';
 import {rideIdle} from './build';
+import {HelmetX} from '../parts/HelmetX';
 import {gearOf} from './gear';
 import {MICRO, Stitch, V3C, coolShadow, has, stitchOf, warmRim} from './kit';
 
@@ -41,6 +42,7 @@ const TOP: Record<string, TopPosture> = {
   latif: {head: -4, sh: -1, kneeOut: 1.4, elbowOut: 1.4, round: 1},
   chaprii: {head: -7, sh: -4, kneeOut: 6, elbowOut: 6.4, round: 0.3},
   nomad: {head: 5, sh: 4.4, kneeOut: 3, elbowOut: 2, round: 0},
+  hunter: {head: -1.6, sh: -0.6, kneeOut: -1.6, elbowOut: -1.6, round: 0.45},
 };
 const S = {strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 
@@ -101,7 +103,7 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           <path d={`M${s * 10} ${yHip} L${s * kx} ${yKnee}`} stroke={look.pants} strokeWidth={10 * limb} />
           <path d={`M${s * 10 - 2.2} ${yHip} L${s * kx - 2.2} ${yKnee}`} stroke={coolShadow(look.pants)} strokeWidth={3 * limb} opacity={0.8} />
           {/* knee armour */}
-          <ellipse cx={s * kx} cy={yKnee + 1.5} rx={4.6 * limb} ry={5 * limb} fill={gear.pants === 'jeans' ? lightOf(look.pants, 0.12) : look.jacket.trim} stroke={INK} strokeWidth={DETAIL} />
+          <ellipse cx={s * kx} cy={yKnee + 1.5} rx={4.6 * limb} ry={5 * limb} fill={gear.pants === 'jeans' || gear.pants === 'denim' ? lightOf(look.pants, 0.12) : look.jacket.trim} stroke={INK} strokeWidth={DETAIL} />
           {has(look, 'knee-sliders') && <rect x={s * (kx + 3.6) - 2} y={yKnee - 2} width={4} height={6.4} rx={1.4} fill={j.panel} stroke={INK} strokeWidth={DETAIL} />}
         </g>
       ))}
@@ -111,7 +113,8 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           <path d={arm(s)} stroke={INK} strokeWidth={aw + CONTOUR * 2.8} fill="none" />
           <path d={arm(s)} stroke={j.base} strokeWidth={aw} fill="none" />
           {s < 0 && <path d={arm(s)} stroke={sh} strokeWidth={aw} fill="none" opacity={0.6} />}
-          {cut !== 'boxy' && cut !== 'hoodie' && <path d={arm(s)} stroke={j.panel} strokeWidth={2.4 * limb} fill="none" strokeDasharray="12 60" strokeDashoffset={-6} />}
+          {cut === 'plain' && <path d={arm(s)} stroke="#E9EEF2" strokeWidth={aw} strokeLinecap="butt" fill="none" strokeDasharray="0 13 2 100" />}
+          {cut !== 'boxy' && cut !== 'hoodie' && cut !== 'plain' && <path d={arm(s)} stroke={j.panel} strokeWidth={2.4 * limb} fill="none" strokeDasharray="12 60" strokeDashoffset={-6} />}
           {has(look, 'neon-piping') && <path d={arm(s)} stroke={V3C.neon} strokeWidth={0.7} fill="none" />}
           {/* glove: gauntlet cuff or short */}
           {gear.glove === 'gauntlet' && <circle cx={s * (gx - 0.6)} cy={gy + 3.4} r={4.4 * limb} fill={look.gloves.base} stroke={INK} strokeWidth={DETAIL} />}
@@ -205,6 +208,13 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
             <rect x={-13} y={mid + 1} width={8} height={8.6} rx={1} fill={mix(j.base, '#8A6A4A', 0.5)} stroke={INK} strokeWidth={DETAIL} transform={`rotate(-6 -9 ${mid + 5})`} />
           </g>
         )}
+        {cut === 'plain' && (
+          <g>
+            <path d={`M -40 ${yS - 12} L 40 ${yS - 12} L 40 ${yS + 5} C 14 ${yS + 9} -14 ${yS + 9} -40 ${yS + 5} Z`} fill={lightOf(j.base, 0.07)} />
+            <path d={`M -40 ${yS + 5} C -14 ${yS + 9} 14 ${yS + 9} 40 ${yS + 5}`} fill="none" stroke={j.panel} strokeWidth={1} />
+            <path d={`M -40 ${mid + 6} C -14 ${mid + 8} 14 ${mid + 8} 40 ${mid + 6}`} fill="none" stroke="#E9EEF2" strokeWidth={2.4} />
+          </g>
+        )}
         {/* cool cut shadow: left half of the back + under the helmet */}
         <path d={`M -40 ${yS - 14} L ${-sw * 0.3} ${yS - 14} C ${-sw * 0.36} ${mid} ${-ww * 0.5} ${yHip} ${-ww * 0.5} ${yHip + 12} L -40 ${yHip + 12} Z`} fill={sh} opacity={0.72} />
         <ellipse cx={0} cy={yH + 12} rx={13} ry={7} fill={sh} opacity={0.6} />
@@ -215,11 +225,11 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
       {cut !== 'hoodie' &&
         [-1, 1].map((s) => (
           <g key={'p' + s}>
-            <ellipse cx={s * (sw - 4)} cy={yS - p.round * 2.4} rx={padR} ry={padR * 1.3} fill={cut === 'boxy' ? mix(j.base, j.panel, 0.55) : j.panel} stroke={INK} strokeWidth={CONTOUR} />
+            <ellipse cx={s * (sw - 4)} cy={yS - p.round * 2.4} rx={padR} ry={padR * 1.3} fill={cut === 'boxy' ? mix(j.base, j.panel, 0.55) : cut === 'plain' ? lightOf(j.base, 0.1) : j.panel} stroke={INK} strokeWidth={CONTOUR} />
             {cut === 'race' && <ellipse cx={s * (sw - 4)} cy={yS - p.round * 2.4} rx={padR * 0.55} ry={padR * 0.8} fill="#C9CDD2" stroke={INK} strokeWidth={DETAIL} />}
             {cut === 'boxy' && <path d={`M ${s * (sw - 4) - padR * 0.7} ${yS - 4} l ${padR * 1.4} ${padR} M ${s * (sw - 4) - padR * 0.7} ${yS + 3} l ${padR * 1.4} ${-padR}`} stroke={stitchOf(j.panel)} strokeWidth={MICRO} />}
             {(cut === 'fitted' || cut === 'adv' || cut === 'loose') && <path d={`M ${s * (sw - 4) - padR * 0.8} ${yS + 1} C ${s * (sw - 4)} ${yS + 3} ${s * (sw - 4)} ${yS + 3} ${s * (sw - 4) + padR * 0.8} ${yS + 1}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />}
-            {s > 0 && <path d={`M ${sw - 4 + padR * 0.2} ${yS - padR * 1.1} C ${sw - 4 + padR * 0.8} ${yS - padR * 0.7} ${sw - 4 + padR * 0.9} ${yS} ${sw - 4 + padR * 0.8} ${yS + padR * 0.5}`} fill="none" stroke={warmRim(j.panel)} strokeWidth={0.8} />}
+            {s > 0 && <path d={`M ${sw - 4 + padR * 0.2} ${yS - padR * 1.1} C ${sw - 4 + padR * 0.8} ${yS - padR * 0.7} ${sw - 4 + padR * 0.9} ${yS} ${sw - 4 + padR * 0.8} ${yS + padR * 0.5}`} fill="none" stroke={warmRim(cut === 'plain' ? j.base : j.panel)} strokeWidth={0.8} />}
           </g>
         ))}
       {/* ---- worn on the back */}
@@ -258,6 +268,13 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           <path d={`M -6 ${yS + 1} C -2 ${yS + 4} 2 ${yS + 4} 6 ${yS + 1}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.6} />
         </g>
       )}
+      {look.id === 'hunter' && (
+        // hood lying on his back
+        <g>
+          <path d={`M -11 ${yS - 5} C -13.6 ${yS + 4} -7 ${yS + 12} 0 ${yS + 12} C 7 ${yS + 12} 13.6 ${yS + 4} 11 ${yS - 5} C 5 ${yS - 2} -5 ${yS - 2} -11 ${yS - 5} Z`} fill={lightOf(j.base, 0.05)} stroke={INK} strokeWidth={CONTOUR} />
+          <path d={`M -9.4 ${yS - 1.6} C -8 ${yS + 5} -4 ${yS + 7} 0 ${yS + 7} C 4 ${yS + 7} 8 ${yS + 5} 9.4 ${yS - 1.6} C 5 ${yS + 0.6} -5 ${yS + 0.6} -9.4 ${yS - 1.6} Z`} fill={mix(j.panel, '#3A3F47', 0.45)} stroke={INK} strokeWidth={DETAIL} />
+        </g>
+      )}
       {look.id === 'chaprii' && (
         <g>
           <path d={`M 0 ${yS - 5} C 6 ${yS - 4} 7.4 ${yS + 4} 6 ${yS + 14} C 4 ${yS + 19} -4 ${yS + 19} -6 ${yS + 14} C -7.4 ${yS + 4} -6 ${yS - 4} 0 ${yS - 5} Z`} fill={j.base} stroke={INK} strokeWidth={CONTOUR * 1.2} />
@@ -285,12 +302,12 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
         <ellipse cx={0} cy={0} rx={12.6} ry={15} fill={h.gradientId ? `url(#${h.gradientId})` : h.base} stroke={INK} strokeWidth={CONTOUR * 1.6} />
         <path d="M -12.2 -2 C -12 8 -6 14.6 0 14.8 C -4 10 -6 2 -5 -14.4 C -9 -12 -12 -8 -12.2 -2 Z" fill={coolShadow(h.base)} opacity={0.7} />
         <path d="M-11.6 -5 Q0 -20 11.6 -5 Q0 -12 -11.6 -5 Z" fill={h.visor === 'iridescent' || has(look, 'iridescent-visor') ? 'url(#visor-bro)' : 'url(#visor-dark)'} stroke={INK} strokeWidth={DETAIL} />
-        <path d="M 0 -6 L 0 13" stroke={h.stripe ?? h.accent} strokeWidth={h.stripe ? 4 : 2.2} />
+        {has(look, 'helmet-x') ? <HelmetX y={1.6} w={5.6} h={6.4} s={3.2} /> : <path d="M 0 -6 L 0 13" stroke={h.stripe ?? h.accent} strokeWidth={h.stripe ? 4 : 2.2} />}
         {/* v4 (from above): rear spoiler lip with its exhaust slot, shell seam ring, one crown intake on the centre line */}
         <path d="M -7.4 11.6 C -3 14.6 3 14.6 7.4 11.6 L 6.4 10 C 2.6 12.4 -2.6 12.4 -6.4 10 Z" fill={coolShadow(h.base)} stroke={INK} strokeWidth={DETAIL} />
         <path d="M -4.6 11.9 C -1.6 13.2 1.6 13.2 4.6 11.9" fill="none" stroke="#0B0B0D" strokeWidth={0.9} />
         <path d="M -10.6 3 C -9 9 -4.6 12.4 0 12.6 C 4.6 12.4 9 9 10.6 3" fill="none" stroke={INK} strokeWidth={0.4} opacity={0.35} />
-        {!has(look, 'helmet-cam') && !has(look, 'helmet-fin') && <rect x={-1.5} y={-4.6} width={3} height={1.5} rx={0.5} fill="#0B0B0D" stroke={INK} strokeWidth={0.3} />}
+        {!has(look, 'helmet-cam') && !has(look, 'helmet-fin') && !has(look, 'helmet-x') && <rect x={-1.5} y={-4.6} width={3} height={1.5} rx={0.5} fill="#0B0B0D" stroke={INK} strokeWidth={0.3} />}
         <path d="M 3 -11 C 7.6 -9 10.6 -5 11 0" stroke={warmRim(h.base)} strokeWidth={1.1} fill="none" opacity={0.9} />
         <path d="M -7 -2 Q -4 -8 2 -9" stroke="#FFFFFF" strokeWidth={1.1} fill="none" opacity={0.6} />
         {has(look, 'retro-goggles') && (

@@ -473,10 +473,10 @@
  },
  "ep06_engine": {
   "file": "audio/sfx/ep06_engine.wav",
-  "durationSec": 104.667,
+  "durationSec": 105.733,
   "energyPeakSec": 81.385,
   "peakDb": -3.0,
-  "rmsDb": -18.9,
+  "rmsDb": -19.01,
   "peakSec": 0,
   "description": "engine pitch/load for the whole of Ep06, generated from the animated rpm",
   "category": "engine",
@@ -547,6 +547,61 @@
   "description": "motif note 4 of 4 (ROLL)",
   "category": "ui",
   "episode": "ep06"
+ },
+ "ep07_engine": {
+  "file": "audio/sfx/ep07_engine.wav",
+  "durationSec": 89.067,
+  "energyPeakSec": 4.805,
+  "peakDb": -3.0,
+  "rmsDb": -16.16,
+  "peakSec": 0,
+  "description": "all six engines of Ep07, each with its own note, driven by the animated revs",
+  "category": "engine",
+  "episode": "ep07"
+ },
+ "ep07_rec": {
+  "file": "audio/sfx/ep07_rec.wav",
+  "durationSec": 0.25,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -8.04,
+  "peakSec": 0.0016,
+  "description": "camera starts recording: two short beeps",
+  "category": "ui",
+  "episode": "ep07"
+ },
+ "ep07_rewind": {
+  "file": "audio/sfx/ep07_rewind.wav",
+  "durationSec": 0.98,
+  "energyPeakSec": 0.855,
+  "peakDb": -3.0,
+  "rmsDb": -15.43,
+  "peakSec": 0.0,
+  "description": "tape-style rewind, 1 s, ends dry on the cut",
+  "category": "transition",
+  "episode": "ep07"
+ },
+ "ep07_slot": {
+  "file": "audio/sfx/ep07_slot.wav",
+  "durationSec": 0.218,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -23.46,
+  "peakSec": 0.0001,
+  "description": "a motorcycle clicks into its place in the line",
+  "category": "foley",
+  "episode": "ep07"
+ },
+ "ep07_tick": {
+  "file": "audio/sfx/ep07_tick.wav",
+  "durationSec": 0.09,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -20.55,
+  "peakSec": 0.0,
+  "description": "one digital tick: the gap has grown by another metre",
+  "category": "ui",
+  "episode": "ep07"
  },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",

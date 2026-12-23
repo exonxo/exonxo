@@ -27,6 +27,10 @@ const MIN_CUE_SEC = 0.8;
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
+/** Words under a censor beep (vo-script.json "beeps") are never printed. */
+let beeps = {};
+const censor = (id, caption, shown) => (beeps[id]?.word === caption ? shown.replace(/^[^\s'’.,?!]+/, '[beep]') : shown);
+
 /** Resolve {lineId: startFrame} from an argv value (inline JSON or a file), vo-placement.json, or targetStart. */
 export const resolvePlacement = (episode, script, fps, arg) => {
   let given = {};
@@ -101,6 +105,7 @@ const ts = (sec, sep) => {
 export const buildCues = (episode = 'ep01', placementArg) => {
   const dir = path.join(ROOT, 'src', 'episodes', episode);
   const script = readJson(path.join(dir, 'vo-script.json'));
+  beeps = script.beeps ?? {};
   const timings = readJson(path.join(dir, 'vo-timings.json'));
   const fps = timings.fps ?? 30;
   const placement = resolvePlacement(episode, script, fps, placementArg);
@@ -118,7 +123,7 @@ export const buildCues = (episode = 'ep01', placementArg) => {
     const capToks = line.caption.split(/\s+/);
     const useText = textToks.length === capToks.length && capToks.length === t.words.length;
     const words = t.words.map((w, i) => ({
-      text: (useText ? textToks[i] : w.text).replace(/\.\.\.$/, '…'),
+      text: censor(line.id, w.text, useText ? textToks[i] : w.text).replace(/\.\.\.$/, '…'),
       start: t0 + w.startSec,
       end: t0 + w.endSec,
     }));

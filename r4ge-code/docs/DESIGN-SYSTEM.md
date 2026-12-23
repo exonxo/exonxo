@@ -14,11 +14,19 @@ audience results and the posting plan. **This repository is public: never add ac
 ## 2. Structure of a Reel
 | Part | Rule |
 |---|---|
-| Frame 1 | The problem is already moving, with a big promise on a red band. No greeting, logo or intro |
+| Frame 1 | The problem is already moving, under the series intro band (below). No greeting, no logo, no separate title card |
 | 0–2 s | A mistake, a dangerous moment or a question |
 | Middle | Something meaningful changes on screen every 1–3 s. Real demonstrations, never static info cards |
 | About 60% | Follow line, tied to the next lesson by name. Never a generic "follow for more" |
-| End | Save or send line spoken over live action. No logo card, no "that's it" line |
+| End | The series outro (below): two closing lines, then Episode 1's logo page. No next-episode teaser |
+
+### The series intro and outro (client's decision, December 2026: the same in every episode)
+Both live in `src/components/hud/series`. Never build a separate version in an episode; change them there.
+- **Intro, `SeriesIntro {f, ep, title, out}`**: a red band over the running picture from frame 1. Tag THE R4GE CODE and the episode number at the top left, the title under it in one or two lines, white capitals. The band slides up when the first shot ends. The problem is already happening below it. No chime.
+- **Outro, `SeriesOutro {f, lines, backdrop}`**: **always Episode 1's outro**, 132 frames (4.4 s). Page 1: two closing lines (white, then red) over a dimmed black-and-white frame of the episode. Page 2: THE R4GE CODE, the logo with `r4ge_sting`, JOIN US., LINK IN BIO, @r4ge.crew, "We grow together, RAGE together." Only the two lines and the backdrop change.
+- Sound for the outro: `r4ge_sting` at `OUTRO.LOGO` (0.55), `ui_tick` at `OUTRO.LINK`.
+- In use from Ep06 on. Posted episodes stay as they are.
+
 - A follow line that promises "next" fixes the posting order. Check it before scheduling.
 - Humour: about 20%, one short exchange, usually the R15 rider being wrong and the Captain answering dry. Useful beats funny.
 - The client likes to approve or edit scripts for big changes. Trim rushed scenes; leave time to read.
@@ -46,7 +54,9 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 | Creator | Always filming | Himalayan | sunny, 1.15 |
 | Latif | Always late | CB350RS | ashutosh, 0.9 |
 | Nomad | Laid-back | Xpulse | see `ep02/vo-script.json` |
+| Newbie (`HUNTER`, look id `hunter`; Ep07) | New rider, a keen, nervous college kid | Hunter 350, red | dev, 1.15, temperature 0.85, then pitch lifted (`scripts/ep07_vo_fx.py`): high, shrill, college kid |
 
+- Newbie's outfit (client's choice): black full-face helmet with a plain painted white X (front, both sides, back and top; `helmet-x`), black short hooded jacket with light-grey piping and reflective strips, ordinary blue jeans, brown boots, blue gloves, slim build. No red on him, so he is never mistaken for the Captain. Sheet: `dev-bikeviews-newbie`, still `out/R4GE-character-new-rider.png`.
 - Helmets never come off. **Never show eyes behind a visor**: mood is body language plus small icons at the head (`Emote`).
 - Full riding gear on everyone.
 - Art pass v4 (gear detail). Three sizes of detail: the outline is a real drawn shape; a raised part (armour, strap, buckle, vent) gets one lit edge and one shadow edge; stitches and tread are thin lines drawn only where the shot is close enough to show them.
@@ -57,10 +67,11 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
   - Check sheets: `dev-art4-*` (`src/dev/art4.preview.tsx`).
 
 ### Bikes
-All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows them: frame 0 Captain (Ronin), 1 R15, 2 Latif (`cb350rs`), 3 Plan (`classic`, dark green), 4 Creator (`himalayan`, black), 5 Nomad (`xpulse210`). Stills are in `out/R4GE-bike-sheet-*.png`.
-- `components/moto/cockpit`: `<Cockpit bike=...>` for all six bikes, the rider's view with working instruments. Latif and Plan get a round dial with a small display, the Creator a round display under a tall screen, Nomad a slim upright display and hand guards. Props include `speed` (60), `rpm`, `gear`, `abs`, `indicator`, `brakeSqueeze`, `clutchPull`. Speed on the dial must match the story. `RiderPOV` uses the R15 by default; with `bike="ronin"` its phone partly covers the car, so fix that before using it.
+All seven cast bikes are drawn in full detail from every angle. `BikeSheet` shows them: frame 0 Captain (Ronin), 1 R15, 2 Latif (`cb350rs`), 3 Plan (`classic`, dark green), 4 Creator (`himalayan`, black), 5 Nomad (`xpulse210`), 6 Newbie (`hunter350`). Stills are in `out/R4GE-bike-sheet-*.png`.
+- Newbie's bike (`hunter350`): red teardrop tank over a black lower section, black engine, exhaust and side panels, stepped one-piece seat, short upswept silencer, black alloys, round dial with a small navigation pod. Built to the published sizes (wheelbase 137 cm, seat 79 cm, 17-inch wheels). Client asked for a 1:1 replica, so no added decoration; spoke pattern, fork gaiters and panel shapes were drawn by eye and still need the client's check. No badge or name, blank plate.
+- `components/moto/cockpit`: `<Cockpit bike=...>` for all seven bikes, the rider's view with working instruments. Latif and Plan get a round dial with a small display, the Creator a round display under a tall screen, Nomad a slim upright display and hand guards. Props include `speed` (60), `rpm`, `gear`, `abs`, `indicator`, `brakeSqueeze`, `clutchPull`. Speed on the dial must match the story. `RiderPOV` uses the R15 by default; with `bike="ronin"` its phone partly covers the car, so fix that before using it.
 - `components/moto/views`: `<BikeView variant view>`, one solid model per bike for front, three-quarter and rear, or any angle. Bike only, no rider.
-- Hand-signal scenes: `<RiderRear bike=...>` takes `ronin`, `r15`, `classic`, `cb350rs`, `himalayan`, `xpulse210`. The last three are drawn from the solid model (`signals/CrewRear.tsx`); the classic still uses its older hand-drawn rear rig.
+- Hand-signal scenes: `<RiderRear bike=...>` takes `ronin`, `r15`, `classic`, `cb350rs`, `himalayan`, `xpulse210`, `hunter350`. The last four are drawn from the solid model (`signals/CrewRear.tsx`); the classic still uses its older hand-drawn rear rig.
 - The solid models and cockpits of Plan's and the Creator's bikes are fixed to the paint they wear in the episodes (green, black). The side and top views still take `livery`.
 - Side and top views are separate drawings. Change a colour or marking in both places.
 - The R15 carries the green claw mark on both sides of the fairing.
@@ -86,6 +97,10 @@ All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows 
 - Voice first: every line at least 7 dB above everything else together. Loops for engine and road stay near 0.11–0.13.
 - Finished level −14 LUFS, peak at or below about −1.9 dBFS.
 - Music and effects are original (118 BPM groove from Ep04 onwards). No chime on the intro.
+- Swearing is written as a mild word and covered with a 1 kHz beep (`beeps` in `vo-script.json`); captions and subtitles print [BEEP].
+- Comedy comes from silence: the music is cut dead, not faded, before a stare or a punchline.
+- Group rides: `ep07_engine` holds six different engines driven by the same model that moves the bikes. Radio lines get the intercom filter in `scripts/ep07_vo_fx.py`.
+- Measure voice against the bed at 48 kHz: at 16 kHz the timing error makes high voices look too quiet.
 - Listen for words that can be misheard: "seventeen" against "seventy". Use `scripts/align_vo.py` and re-record flagged lines. Key steps should not be rushed (about 170 words a minute).
 
 ## 8. How to make the next Reel
@@ -97,10 +112,12 @@ All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows 
 6. Write `docs/SHORT03-PACKAGE.md`, update section 9 here, commit, push.
 
 Reusable shots: `Cockpit` and `BikeView` (section 4), `RiderPOV` and `PromiseBand` (`short01/scenes/pov.tsx`), `ReactionTimeComparison`, `ControlledStopDemonstration`, lever/pedal/clutch close-ups, `ABSWheelAnimation` (`components/edu4`), rev-matching kit (`components/edu5`), hand signals (`components/signals`), formations (`components/formation`).
+- Group riding on the road (`components/corner/road`): `GroupRoad` draws all six riders with their bikes from any side, sorted with the trees, with `time="day"` or `"sunset"`; `riderAnchors` gives the screen points for labels.
+- Cameras for it: `chaseCam` (behind), `leadCam` (ahead, looking back), `sideCam` (roadside), `droneCam` (above; `span` = metres of road that must fit). `ChaseRider` and `ChaseShot` stay as Ep06 uses them.
 
 Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes inside two sound files, so limit it to text files; two still renders bundling at once clash, so share one bundle.
 
-**Long episodes from Ep06 on** (client's brief, December 2026): the mistake is visible within 3 seconds and the lesson starts within 7; the title sits in the opening shot, no title card; education before comedy; target 90–105 s without losing clarity; no next-episode teaser; no canned laughter, boings, buzzers or decorative reaction shots; a short silence before the Captain's dry lines is the comic timing; Captain brisk Indian English with restrained sarcasm. End line: RIDE WITH SKILL. NOT EGO. / Follow @r4ge.crew. Deliver dialogue, storyboard, timings, animation instructions, sound cues and caption plan, and wait for approval before recording.
+**Long episodes from Ep06 on** (client's brief, December 2026): the mistake is visible within 3 seconds and the lesson starts within 7; the title sits in the opening shot, no title card; education before comedy; target 90–105 s without losing clarity; no next-episode teaser; no canned laughter, boings, buzzers or decorative reaction shots; a short silence before the Captain's dry lines is the comic timing; Captain brisk Indian English with restrained sarcasm. End: the series outro (section 2). Deliver dialogue, storyboard, timings, animation instructions, sound cues and caption plan, and wait for approval before recording.
 - Animation accuracy: speed, wheel rotation, lean, bar input, throttle, revs and brake light are driven from one motion track; a path changes only after a steering input; lean stays moderate (25° at most), no knee-down or racing lines; riders stay fully inside their lane; only projected arrows may cross a line; dial speeds are labelled as examples.
 - Earlier long episodes (Ep04, Ep05) used: R15 rider's overconfident opener, Captain's reply starting "Nice.", title card, why scenes, hero demonstration, common mistakes, practice and redemption, teaser.
 
@@ -114,6 +131,7 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | 1:45 | First cut rendered (`Episode06`, package in `docs/EP06-PACKAGE.md`). Built on one motion model (`src/components/corner/motion.ts`) that drives path, lean, bars, revs, brake light and the engine sound; road camera in `corner/road`, diagrams in `corner/diagram`. Not yet listened to by a person; awaiting the client's review |
+| Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | 1:45 | First cut rendered (`Episode06`, package in `docs/EP06-PACKAGE.md`). Built on one motion model (`src/components/corner/motion.ts`) that drives path, lean, bars, revs, brake light and the engine sound; road camera in `corner/road`, diagrams in `corner/diagram`. Second cut uses the series intro and outro. Not yet listened to by a person; awaiting the client's review |
+| Ep07 | The Worst Place for a New Rider (all five plus Newbie) | 1:29 | Made (`Episode07`, package in `docs/EP07-PACKAGE.md`, script in `docs/SCRIPT-EP07.md`). 65% comedy, 35% lesson, by the client's brief. One group model (`src/episodes/ep07/group.ts`) moves the six bikes and feeds the gap, speed and time readouts. Latif and the Creator never speak in it. Corner markers are deliberately not mentioned. The title also appears on the freeze frame, because the brief asked for it there |
 | Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |

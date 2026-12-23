@@ -12,6 +12,8 @@ export const HAND_LOOKS: Record<CockpitBike, HandLook> = {
   classic: {glove: '#2A1B12', gloveHi: '#4A3222', armour: '#3A2618', armourHi: '#5A3A24', accent: '#5A3A24', sleeve: '#5A3A24', sleeveHi: '#7A5236', panel: '#3E281A'},
   himalayan: {glove: '#2A2A2A', gloveHi: '#46474A', armour: '#34353A', armourHi: '#55575C', accent: '#C2AD86', sleeve: '#C2AD86', sleeveHi: '#D9C8A6', panel: '#6F7074'},
   xpulse210: {glove: '#16181C', gloveHi: '#34373D', armour: '#24272C', armourHi: '#444851', accent: '#5C6E86', sleeve: '#5C6E86', sleeveHi: '#7C8EA6', panel: '#1E4FA8'},
+  // Newbie: blue gloves, plain black jacket with light-grey piping
+  hunter350: {glove: '#2458A6', gloveHi: '#4F86D6', armour: '#1B3F78', armourHi: '#3F6FB8', accent: '#D5D9DE', sleeve: '#1C1D21', sleeveHi: '#3A3D44', panel: '#C9CED4'},
   r15: {glove: '#212429', gloveHi: '#3B4049', armour: '#26292F', armourHi: '#3B4048', accent: '#1A429F', sleeve: '#17191D', sleeveHi: '#272A30', panel: '#1F5BFF'},
   ronin: {glove: '#212225', gloveHi: '#3D3E43', armour: '#2A2B2F', armourHi: '#404247', accent: '#35363B', sleeve: '#161618', sleeveHi: '#27282B', panel: '#232326', tab: '#E3231F'},
 };

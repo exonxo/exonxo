@@ -10,7 +10,7 @@ import {capsule as tube} from '../../signals/GloveHand';
 /** Ankle position for a foot anchor (ball of the foot on the peg): same as parts/BootSide. */
 export const ankleOf = (foot: V): V => [foot[0] - 8, foot[1] - 8.5];
 
-const BOOT_H: Record<BootType, number> = {touring: 16.5, laced: 12.5, adv: 19.5, shoe: 6.5, race: 17, mx: 22};
+const BOOT_H: Record<BootType, number> = {touring: 16.5, laced: 12.5, adv: 19.5, shoe: 6.5, race: 17, mx: 22, pull: 9.5};
 export const bootHeight = (t: BootType) => BOOT_H[t];
 
 /**
@@ -44,7 +44,14 @@ export const BootV3: React.FC<{look: RiderLook; type: BootType; foot: V; knee: V
         <path d={shaft} fill={b.base} stroke={INK} strokeWidth={CONTOUR} />
         <path d={`M ${-7 * w} 2 L ${-6.6 * w} ${-H} L ${-2.2 * w} ${-H} L ${-2.4 * w} 2 Z`} fill={sh} />
         {/* top cuff */}
-        {type !== 'shoe' && <path d={`M ${-6.7 * w} ${-H} L ${6.8 * w} ${-H} L ${6.9 * w} ${-H + 3.2} L ${-6.8 * w} ${-H + 3.2} Z`} fill={b.accent} stroke={INK} strokeWidth={DETAIL} />}
+        {type === 'pull' && (
+          <g>
+            {/* elastic gusset, ankle strap with a buckle */}
+            <path d={`M ${-2.6 * w} ${-H + 1} L ${2.6 * w} ${-H + 1} L ${1.8 * w} -2.6 C ${0.8 * w} -1.4 ${-0.8 * w} -1.4 ${-1.8 * w} -2.6 Z`} fill={b.accent} stroke={INK} strokeWidth={DETAIL} />
+            <path d={`M ${-1 * w} ${-H + 1.6} L ${-0.7 * w} -2.6 M ${0.9 * w} ${-H + 1.6} L ${0.6 * w} -2.6`} stroke={INK} strokeWidth={MICRO} opacity={0.6} />
+          </g>
+        )}
+        {type !== 'shoe' && type !== 'pull' && <path d={`M ${-6.7 * w} ${-H} L ${6.8 * w} ${-H} L ${6.9 * w} ${-H + 3.2} L ${-6.8 * w} ${-H + 3.2} Z`} fill={b.accent} stroke={INK} strokeWidth={DETAIL} />}
         {type === 'shoe' && <path d={`M ${-6.7 * w} ${-H} L ${6.8 * w} ${-H} L ${6.9 * w} ${-H + 1.8} L ${-6.8 * w} ${-H + 1.8} Z`} fill={mix(b.base, '#000', 0.3)} stroke={INK} strokeWidth={DETAIL} />}
         {/* shin plate (hard boots) */}
         {(type === 'touring' || type === 'race' || type === 'adv' || type === 'mx') && (
@@ -99,9 +106,10 @@ export const BootV3: React.FC<{look: RiderLook; type: BootType; foot: V; knee: V
       </g>
       {/* ---------- foot */}
       <path d={footPath} fill={b.base} stroke={INK} strokeWidth={CONTOUR} />
-      <path d={`M ${p(3, -7.4)} C ${p(7, -6)} ${p(10, -4)} ${p(9.6, -4)} C ${p(11.6, -1.4)} ${p(10.8, 2.6)} ${p(6.5, 2.6)} L ${p(2, 2.6)} C ${p(1, -1)} ${p(1.4, -4.6)} ${p(3, -7.4)} Z`} fill={type === 'mx' ? V3C.steel : type === 'laced' || type === 'shoe' ? mix(b.base, '#000', 0.18) : b.accent} stroke={INK} strokeWidth={DETAIL} />
-      <path d={`M ${p(-14.5, -6)} C ${p(-15.6, -2)} ${p(-15.4, 1)} ${p(-14, 2.6)} L ${p(-9, 2.6)} C ${p(-9.6, -1)} ${p(-9.6, -4)} ${p(-9, -7.4)} Z`} fill={type === 'laced' || type === 'shoe' ? mix(b.base, '#000', 0.18) : b.accent} stroke={INK} strokeWidth={DETAIL} />
-      {(type === 'laced' || type === 'shoe') && <path d={`M ${p(2.2, -6.2)} C ${p(0.6, -3.4)} ${p(0.6, -0.6)} ${p(1.6, 1.8)}`} fill="none" stroke={st} strokeWidth={MICRO} strokeDasharray="0.9 0.8" strokeLinecap="butt" />}
+      <path d={`M ${p(3, -7.4)} C ${p(7, -6)} ${p(10, -4)} ${p(9.6, -4)} C ${p(11.6, -1.4)} ${p(10.8, 2.6)} ${p(6.5, 2.6)} L ${p(2, 2.6)} C ${p(1, -1)} ${p(1.4, -4.6)} ${p(3, -7.4)} Z`} fill={type === 'mx' ? V3C.steel : type === 'laced' || type === 'shoe' || type === 'pull' ? mix(b.base, '#000', 0.18) : b.accent} stroke={INK} strokeWidth={DETAIL} />
+      <path d={`M ${p(-14.5, -6)} C ${p(-15.6, -2)} ${p(-15.4, 1)} ${p(-14, 2.6)} L ${p(-9, 2.6)} C ${p(-9.6, -1)} ${p(-9.6, -4)} ${p(-9, -7.4)} Z`} fill={type === 'laced' || type === 'shoe' || type === 'pull' ? mix(b.base, '#000', 0.18) : b.accent} stroke={INK} strokeWidth={DETAIL} />
+      {type === 'pull' && <path d={`M ${p(-13.6, 1.2)} L ${p(8.2, 1.2)}`} stroke="#D9C29A" strokeWidth={0.7} />}
+      {(type === 'laced' || type === 'shoe' || type === 'pull') && <path d={`M ${p(2.2, -6.2)} C ${p(0.6, -3.4)} ${p(0.6, -0.6)} ${p(1.6, 1.8)}`} fill="none" stroke={st} strokeWidth={MICRO} strokeDasharray="0.9 0.8" strokeLinecap="butt" />}
       {type === 'shoe' &&
         [-4, -2, 0].map((x, i) => <path key={i} d={`M ${p(x - 1.2, -8.6 + i * 0.7)} L ${p(x + 1.2, -6.4 + i * 0.7)}`} stroke="#E9DDC0" strokeWidth={0.45} />)}
       {type === 'race' && <rect x={F[0] + 5.2} y={F[1] - 3.2} width={3.6} height={2.2} rx={0.6} fill={V3C.steel} stroke={INK} strokeWidth={0.3} transform={`rotate(28 ${F[0] + 7} ${F[1] - 2})`} />}

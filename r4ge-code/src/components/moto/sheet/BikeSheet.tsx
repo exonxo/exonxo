@@ -9,7 +9,7 @@ import {BikeView, ViewBike} from '../views/BikeView';
 
 /**
  * Character sheet of one bike: side, front, three-quarter, rear, top, rider's view and four close-ups.
- * Still: frame 0 = the Captain's bike, 1 = the R15, 2 = CB350RS, 3 = Classic, 4 = Himalayan, 5 = Xpulse (or pass `bike`).
+ * Still: frame 0 = the Captain's bike, 1 = the R15, 2 = CB350RS, 3 = Classic, 4 = Himalayan, 5 = Xpulse, 6 = Hunter 350 (or pass `bike`).
  * Everything on it is the live component, so the sheet always shows what the Reels use.
  */
 type Box = {x: number; y: number; w: number; h: number};
@@ -82,8 +82,14 @@ const SHEET: Record<ViewBike, Cfg> = {
     {label: 'EXHAUST', el: 'side', at: [10, -66], k: 4},
     {label: 'LAMP', el: 'front34', at: [44, -94], k: 4},
   ]},
+  hunter350: {name: ["NEWBIE'S", 'BIKE'], fs: 82, K: 3.5, cx: 63, S: 2.14, G: 316, q34: 210, top: [232, 2], foot: 'Red and black. Stepped seat, short silencer. Blank plate.', spots: [
+    {label: 'ENGINE', el: 'side', at: [80, -50], k: 4.4},
+    {label: 'FRONT BRAKE', el: 'side', at: [133, -32], k: 4.6},
+    {label: 'EXHAUST', el: 'side', at: [24, -38], k: 4.2},
+    {label: 'LAMP', el: 'front34', at: [44, -78], k: 4.4},
+  ]},
 };
-export const SHEET_ORDER: ViewBike[] = ['ronin', 'r15', 'cb350rs', 'classic', 'himalayan', 'xpulse210'];
+export const SHEET_ORDER: ViewBike[] = ['ronin', 'r15', 'cb350rs', 'classic', 'himalayan', 'xpulse210', 'hunter350'];
 
 export const BikeSheet: React.FC<{bike?: ViewBike}> = ({bike}) => {
   const frame = useCurrentFrame();

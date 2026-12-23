@@ -86,6 +86,8 @@ const POSTURE: Record<string, RidePosture> = {
   chaprii: {lean: 14, slump: 0.25, chin: -13, head: [3.4, 4.6], elbow: -0.1, hipDx: -3, energy: 0.9, idle: 'swagger'},
   // leaned right back and loose, long straight arms, chin up
   nomad: {lean: -13, slump: 0.25, chin: -5, head: [-2.6, 0.4], elbow: 0.09, hipDx: -5, energy: 0.8, idle: 'sway'},
+  // a touch hunched and forward, elbows close, scanning the road and the mirrors like he was told to
+  hunter: {lean: 3, slump: 0.36, chin: 2, head: [2.4, 1.4], elbow: -0.04, hipDx: 3, energy: 0.8, idle: 'careful'},
 };
 
 export const ridePosture = (look: RiderLook): RidePosture => {

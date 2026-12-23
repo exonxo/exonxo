@@ -20,6 +20,7 @@ import {Speed400Art} from './bikes/Speed400';
 import {Cb350rsArt} from './bikes/Cb350rs';
 import {R15Art} from './bikes/R15';
 import {Xpulse210Art} from './bikes/Xpulse210';
+import {Hunter350Art} from './bikes/Hunter350';
 
 export {BIKE, CREW_VARIANTS, EP02_VARIANTS, LIVERIES} from './geometry';
 export type {BikeVariant, BikePose, BikeSpec} from './geometry';
@@ -94,6 +95,11 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
     front: {rimR: IN21, style: 'wire', tread: 'knobby', rimColor: '#1E1F22', spokeColor: '#C9CDD2', discR: 14.5, caliperAngle: -150, caliperColor: '#2A2B2E'},
     rear: {rimR: IN18, style: 'wire', tread: 'knobby', rimColor: '#1E1F22', spokeColor: '#C9CDD2', discR: 12, caliperAngle: -35, caliperColor: '#2A2B2E'},
   },
+  // ---- Ep07 (300 / 270 mm discs)
+  hunter350: {
+    front: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1C1D20', spokeColor: '#2B2D31', discR: 15, caliperAngle: -150, caliperColor: '#26272A', discColor: '#A9ADB2'},
+    rear: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1C1D20', spokeColor: '#2B2D31', discR: 13.5, caliperAngle: -35, caliperColor: '#26272A', discColor: '#A9ADB2'},
+  },
 };
 
 /** Livery-specific wheel overrides, keyed `${variant}:${livery}`. */
@@ -115,13 +121,14 @@ const ART: Record<BikeVariant, React.FC<ArtProps>> = {
   cb350rs: Cb350rsArt,
   r15: R15Art,
   xpulse210: Xpulse210Art,
+  hunter350: Hunter350Art,
 };
 
 /** Suspension bob (cm, + = body down). Single-cylinder idle thump at rest, road texture at speed. */
 export const suspensionBob = (variant: BikeVariant, frame: number, speed: number) => {
-  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9, cb350rs: 10, r15: 11, xpulse210: 12}[variant];
+  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9, cb350rs: 10, r15: 11, xpulse210: 12, hunter350: 13}[variant];
   // big long-stroke singles thump a little more at idle (Classic, CB350RS, Ronin, Himalayan)
-  const thump = variant === 'ronin' || variant === 'classic' || variant === 'cb350rs' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
+  const thump = variant === 'ronin' || variant === 'classic' || variant === 'cb350rs' || variant === 'hunter350' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
   const idle = Math.sin(frame * 2.1 + seed) * thump;
   const k = Math.min(1, speed / 60);
   const road = (noise1(frame * 0.22, seed) * 0.55 + noise1(frame * 0.9, seed + 10) * 0.18) * k;
@@ -147,7 +154,7 @@ export type MotorcycleProps = {
 };
 
 /** The dark patches right under the tyres that glue a bike to the road (ronin, r15). */
-const DETAILED: Partial<Record<BikeVariant, true>> = {ronin: true, r15: true, cb350rs: true, classic: true, himalayan: true, xpulse210: true};
+const DETAILED: Partial<Record<BikeVariant, true>> = {ronin: true, r15: true, cb350rs: true, classic: true, himalayan: true, xpulse210: true, hunter350: true};
 const ContactShadow: React.FC<{variant: BikeVariant}> = ({variant}) =>
   DETAILED[variant] ? (
     <g fill="#0D0D0D">

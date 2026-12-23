@@ -21,7 +21,10 @@ import {Short01, Short01Audio, SHORT01_DEFAULTS} from './episodes/short01/Short0
 import {Short02, Short02Audio, SHORT02_DEFAULTS} from './episodes/short02/Short02';
 import {Short02Cover} from './episodes/short02/Cover';
 import {Episode06, Episode06Audio, EPISODE06_DEFAULTS} from './episodes/ep06/Episode06';
+import {Ep07Cover} from './episodes/ep07/Cover';
+import {Episode07, Episode07Audio, EPISODE07_DEFAULTS} from './episodes/ep07/Episode07';
 import {EP06_DURATION} from './episodes/ep06/timeline';
+import {EP07_DURATION} from './episodes/ep07/timeline';
 import {SHORT02_DURATION} from './episodes/short02/timeline';
 import {Short01Cover} from './episodes/short01/Cover';
 import {SHORT01_DURATION} from './episodes/short01/timeline';
@@ -119,8 +122,12 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Short02" component={Short02} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Short02Cover" component={Short02Cover} durationInFrames={1} {...VIDEO} />
     {/* Ep06 "Cornering 101": npx remotion render Episode06 out/R4GE-Code-Ep06.mp4 */}
+    {/* Ep07 "The Worst Place for a New Rider": npx remotion render Episode07 out/R4GE-Code-Ep07.mp4 */}
     <Composition id="Episode06" component={Episode06} durationInFrames={EP06_DURATION} defaultProps={EPISODE06_DEFAULTS} {...VIDEO} />
+    <Composition id="Episode07" component={Episode07} durationInFrames={EP07_DURATION} defaultProps={EPISODE07_DEFAULTS} {...VIDEO} />
     <Composition id="Episode06Audio" component={Episode06Audio} durationInFrames={EP06_DURATION} defaultProps={EPISODE06_DEFAULTS} {...VIDEO} />
+    <Composition id="Episode07Audio" component={Episode07Audio} durationInFrames={EP07_DURATION} defaultProps={EPISODE07_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep07Cover" component={Ep07Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
@@ -128,7 +135,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="EpTemplate" component={EpisodeTemplate} durationInFrames={TEMPLATE_DURATION} {...VIDEO} />
     {/* bike character sheets: frame 0 = the Captain's bike, frame 1 = the R15 rider's bike */}
-    <Composition id="BikeSheet" component={BikeSheet} durationInFrames={6} {...VIDEO} />
+    <Composition id="BikeSheet" component={BikeSheet} durationInFrames={7} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (

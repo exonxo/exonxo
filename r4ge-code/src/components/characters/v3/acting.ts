@@ -110,6 +110,11 @@ export const restArms = (look: RiderLook, frame = 0): {a: GestureArm; b: Gesture
         a: {u: 40, f: 0, to: [sk.waist * 0.66, hemY - 0.6], abs: true, ik: true, hand: 'fist', habs: 14, z: 1},
         b: {u: 40, f: 0, to: [sk.waist * 0.66, hemY - 0.6], abs: true, ik: true, hand: 'fist', habs: -14, z: 1},
       };
+    case 'nervous-fidget': // Newbie: arms held close, both hands fiddling together in front of the belt
+      return {
+        a: {u: 7, uf: 0.96, f: 0, to: [2.2, S + (H - S) * 0.86], abs: true, ik: true, hand: 'fist', habs: -56, z: 1},
+        b: {u: 7, uf: 0.96, f: 0, to: [2.8 + Math.sin(frame * 0.27) * 0.7, S + (H - S) * 0.81 + Math.cos(frame * 0.27) * 0.5], abs: true, ik: true, hand: 'fist', habs: 52, z: 2},
+      };
     case 'weight-shift': // Nomad: one arm hanging heavy, the other hand shoved in his trouser pocket
       return {a: hang(9, 2), b: {u: 15, uf: 0.95, f: 0, to: [sk.pelvis - 3.4, H + 1.2], abs: true, hand: 'fist', pocket: true}};
     default:
@@ -211,6 +216,17 @@ export const idleTic = (look: RiderLook, frame: number, amp = 1): Act => {
       act.tilt += 4.5 * bump(t, 128, 142);
       act.pitch = -0.1 * hold(t, 122, 130, 138, 150);
       act.visorPulse = bump(t, 129, 168);
+      break;
+    }
+    case 'nervous-fidget': {
+      const t = mod(f, 210);
+      // rocks on his feet, shoulders up; a quick look left, then right, then a keen little nod to himself
+      act.shrug = 0.16 + 0.05 * Math.sin(f / 9);
+      act.px = 0.7 * Math.sin(f / 21);
+      act.py = 0.6 * hold(t, 150, 156, 176, 184) * Math.abs(Math.sin((Math.PI * (t - 150)) / 13));
+      act.turn = -0.42 * hold(t, 24, 32, 48, 56) + 0.46 * hold(t, 58, 68, 90, 100);
+      act.tilt = 2.2 * Math.sin(f / 33) + 3 * hold(t, 60, 70, 88, 98);
+      act.pitch = 0.1 + 0.24 * bump(t, 152, 164) + 0.24 * bump(t, 166, 178);
       break;
     }
     case 'weight-shift': {

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {BrakeLeverCloseup, ClutchLeverCloseup, RearBrakePedalCloseup} from '../../../components/edu4/Closeups';
 import {poseOf} from '../../../components/edu4/ControlledStopDemonstration';
 import {C4, Pill, T, pk} from '../../../components/edu4/kit';
@@ -8,7 +8,7 @@ import {HighwaySide} from '../../../components/env/HighwaySide';
 import {MotoTopDown} from '../../../components/moto/MotoTopDown';
 import {VILLAGE} from '../../../components/roadkit/village';
 import {sampleRun} from '../../../components/corner/motion';
-import {EASE, ramp} from '../../../lib/anim';
+import {ramp} from '../../../lib/anim';
 import {Inset} from '../../ep03b/scenes/b_insets';
 import {RigBike, rigPt} from '../../ep03b/scenes/b_rig';
 import {PRACTICE, RUN_SLOW, SLOW} from '../beats';
@@ -107,20 +107,3 @@ export const Pad: React.FC<{f: number}> = ({f}) => {
     </AbsoluteFill>
   );
 };
-
-/** 9.4 end card: two lines, then the logo (PNG) and the handle */
-export const EndCard: React.FC<{f: number; line2: number; handle: number}> = ({f, line2, handle}) => (
-  <AbsoluteFill style={{background: '#0D0D0D', opacity: ramp(f, 0, 5, EASE.out)}}>
-    <FrameSvg>
-      <rect x={0} y={0} width={1080} height={1920} fill="#0D0D0D" />
-      <rect x={0} y={520} width={1080 * ramp(f, 2, 12, EASE.out)} height={18} fill={C4.red} />
-      <T x={540} y={690} t="RIDE WITH SKILL." size={104} face="head" maxW={940} fill="#FFFFFF" k={ramp(f, 4, 12, EASE.out)} rc="ec-1" />
-      <T x={540} y={820} t="NOT EGO." size={132} face="head" maxW={940} fill={C4.red} k={ramp(f, line2, line2 + 8, EASE.out)} rc="ec-2" />
-      <g opacity={ramp(f, handle, handle + 8)}>
-        <rect x={300} y={1168} width={480} height={84} rx={42} fill="none" stroke="#FFFFFF" strokeWidth={3} />
-        <T x={540} y={1224} t="Follow @r4ge.crew" size={42} fill="#FFFFFF" rc="ec-3" />
-      </g>
-    </FrameSvg>
-    <AbsoluteFill style={{alignItems: 'center', top: 930, height: 190, opacity: ramp(f, handle - 8, handle)}}><Img src={staticFile('brand/r4ge-logo-white.png')} style={{height: 150}} /></AbsoluteFill>
-  </AbsoluteFill>
-);

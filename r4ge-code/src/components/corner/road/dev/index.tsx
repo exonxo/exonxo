@@ -5,6 +5,7 @@ import type {RunDef} from '../../motion';
 import {ChaseShot} from '../ChaseShot';
 import type {ChaseShotProps} from '../ChaseShot';
 import {RiderViewRoad} from '../RiderViewRoad';
+import {GroupDev} from './group';
 
 /** where the title band and the captions will sit */
 const Bands: React.FC = () => (
@@ -27,6 +28,7 @@ const Root: React.FC = () => (
     <Composition id="Cap" component={Shot} defaultProps={{who: 'CAPTAIN' as const, run: RUN_CAPTAIN, bands: false}} {...C} durationInFrames={391} />
     <Composition id="CapMid" component={Shot} defaultProps={{who: 'CAPTAIN' as const, run: RUN_CAPTAIN_MIDCORNER, bands: false}} {...C} durationInFrames={241} />
     <Composition id="View" component={View} defaultProps={{run: RUN_CAPTAIN}} {...C} durationInFrames={391} />
+    <GroupDev />
   </>
 );
 registerRoot(Root);

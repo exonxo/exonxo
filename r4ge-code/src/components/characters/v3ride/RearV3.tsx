@@ -5,6 +5,7 @@ import {lightOf, mix} from '../parts/color';
 import {EXTRA_COLORS} from '../parts/extras';
 import {lookSeed, moodDelta} from './acting';
 import {rideIdle} from './build';
+import {HelmetX} from '../parts/HelmetX';
 import {gearOf} from './gear';
 import {Flecks, MICRO, Stitch, V3C, Zip, coolShadow, has, stitchOf, warmRim} from './kit';
 
@@ -48,6 +49,7 @@ const REAR_POSTURE: Record<string, Partial<RearBuild>> = {
   latif: {shrug: -2.4, drop: 2.2, round: 3, headUp: -6.5, headFwd: 4, headTilt: -7},
   chaprii: {kneeOut: 5.5, elbowOut: 1, headUp: -1.5},
   nomad: {back: 5, drop: -1.4, kneeOut: 2.5, elbowOut: 0.3, headUp: 0.6},
+  hunter: {shrug: 1.8, round: 1, headFwd: 2, kneeOut: -1.6, elbowOut: -0.3},
 };
 
 export const rearBuild = (look: RiderLook, mood?: Mood): RearBuild => {
@@ -216,6 +218,24 @@ export const RearBackArt: React.FC<ArtProps> = ({look, frame, hwS, hwW, dust = 0
           {has(look, 'mud-flecks') && <Flecks n={30} x={-hwW} y={-114} w={hwW * 2} h={18} seed={seed} color={V3C.dustDark} opacity={0.6} />}
         </g>
       )}
+      {cut === 'plain' && (
+        <g>
+          <path d={`M -34 -152 L 34 -152 L 34 -130 C 12 -125.6 -12 -125.6 -34 -130 Z`} fill={lightOf(j.base, 0.07)} />
+          <path d={`M -34 -130 C -12 -125.6 12 -125.6 34 -130`} fill="none" stroke={INK} strokeWidth={1.8} />
+          <path d={`M -34 -130 C -12 -125.6 12 -125.6 34 -130`} fill="none" stroke={j.panel} strokeWidth={1} />
+          {[-1, 1].map((s) => (
+            <g key={s}>
+              <path d={`M ${s * (hwS - 6.4)} -128.4 C ${s * (hwS - 8.4)} -119 ${s * (hwW - 5)} -110 ${s * (hwW - 4.6)} -100`} fill="none" stroke={INK} strokeWidth={1.6} />
+              <path d={`M ${s * (hwS - 6.4)} -128.4 C ${s * (hwS - 8.4)} -119 ${s * (hwW - 5)} -110 ${s * (hwW - 4.6)} -100`} fill="none" stroke={j.panel} strokeWidth={0.85} />
+            </g>
+          ))}
+          {/* reflective strip across the back */}
+          <path d={`M -34 -114.4 C -10 -112.8 10 -112.8 34 -114.4`} fill="none" stroke={INK} strokeWidth={4} />
+          <path d={`M -34 -114.4 C -10 -112.8 10 -112.8 34 -114.4`} fill="none" stroke="#E9EEF2" strokeWidth={3} />
+          <path d={`M -34 -114.4 C -10 -112.8 10 -112.8 34 -114.4`} fill="none" stroke="#A7AFB7" strokeWidth={0.4} strokeDasharray="0.8 0.8" strokeLinecap="butt" />
+          <path d={`M -34 -99.8 C -10 -98.6 10 -98.6 34 -99.8 L 34 -80 L -34 -80 Z`} fill={j.trim} stroke={INK} strokeWidth={DETAIL} />
+        </g>
+      )}
       {/* one flat cool cut shadow on the left (away from the sun) + hem shadow */}
       <path d={`M -36 -152 L ${-w(-140) * 0.62} -152 C ${-w(-124) * 0.6} -130 ${-w(-110) * 0.66} -112 ${-w(-97) * 0.66} -92 L -36 -92 Z`} fill={sh} opacity={0.78} />
       <path d={`M -36 -100 C -10 -98.8 10 -98.8 36 -100 L 36 -88 L -36 -88 Z`} fill={sh} opacity={0.45} />
@@ -327,6 +347,17 @@ export const RearGear: React.FC<ArtProps> = ({look, frame, hwS, hwW}) => {
       </g>
     );
   }
+  if (look.id === 'hunter') {
+    // Newbie's hood, down
+    return (
+      <g {...S}>
+        <path d={`M -10 -143 C -13.4 -138 -11.4 -129.6 -5.6 -126 C -2 -124 2 -124 5.6 -126 C 11.4 -129.6 13.4 -138 10 -143 C 5 -145 -5 -145 -10 -143 Z`} fill={lightOf(j.base, 0.05)} stroke={INK} strokeWidth={CONTOUR} />
+        <path d={`M -8.4 -142 C -7.6 -136.4 -4 -134 0 -134 C 4 -134 7.6 -136.4 8.4 -142 C 4 -143.6 -4 -143.6 -8.4 -142 Z`} fill={mix(j.panel, '#3A3F47', 0.45)} stroke={INK} strokeWidth={DETAIL} />
+        <path d={`M 0 -134 L 0 -125 M -8 -133 C -6.6 -130 -5 -128.4 -3 -127.4 M 8 -133 C 6.6 -130 5 -128.4 3 -127.4`} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.7} />
+        <path d={`M 9 -141 C 11 -137 10 -131 6.6 -127.6`} fill="none" stroke={warmRim(j.base)} strokeWidth={0.6} opacity={0.8} />
+      </g>
+    );
+  }
   if (look.id === 'chaprii') {
     return (
       <g {...S}>
@@ -380,6 +411,7 @@ export const RearHelmetExtras: React.FC<{look: RiderLook; frame: number; turn?: 
   const fx = -Math.max(-1, Math.min(1, turn)) * 7.5;
   return (
     <g {...S}>
+      {has(look, 'helmet-x') && <HelmetX x={fx} y={-1.6} w={6} h={6.6} s={3.2} />}
       {has(look, 'comms-unit') && (
         <g transform="translate(-14.6 6.4)">
           <rect x={-2.4} y={-3.4} width={4.4} height={7.6} rx={1.2} fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} />

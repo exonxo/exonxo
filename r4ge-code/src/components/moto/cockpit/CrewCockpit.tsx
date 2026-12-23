@@ -7,7 +7,7 @@ import {CockpitBike, REDLINE} from './types';
 
 /**
  * Rider's view of the four crew bikes that share an upright bar: Latif's roadster (cb350rs), Plan's classic (in his dark green),
- * the Creator's adventure bike (himalayan) and Nomad's dual-sport (xpulse210).
+ * the Creator's adventure bike (himalayan) and Nomad's dual-sport (xpulse210); plus Newbie's hunter350 (Ep07).
  * Same frame zones as R15Cockpit / RoninCockpit: instruments in y 1062–1285, only near-black shapes in the
  * caption strip (y 1290–1440), grips at the same place so RiderPOV scenes can swap bikes.
  */
@@ -27,6 +27,7 @@ const STYLE: Record<Crew, Style> = {
   classic: {tank: ['#101E17', '#2F4A3A', '#23382C', '#3A5A47', '#14241B'], tankW: 1, sheen: '#DCEBE1', cap: [596, '#D7DBE0'], yoke: '#2A2C30', forkCap: '#D7DBE0', bar: '#AEB3BA', barHi: '#F1F3F5', mirror: 'round', shell: '#C4C9CF', shellHi: '#FFFFFF', mirrorY: [1108, 1108], metal: '#9EA3A9', metalHi: '#E4E7EB', barEnd: '#D7DBE0'},
   himalayan: {tank: ['#08090A', '#1B1C1F', '#141517', '#2A2C30', '#0B0C0D'], tankW: 0.98, sheen: '#C9CDD2', cap: [540, '#2A2C30'], yoke: '#1B1C1F', forkCap: '#2A2C30', bar: '#1E2024', barHi: '#3A3E44', mirror: 'rect', shell: '#141518', shellHi: '#5A6069', mirrorY: [1100, 1100], metal: '#34373C', metalHi: '#7C828A', barEnd: '#26282C', brace: '#1E2024'},
   xpulse210: {tank: ['#0B1F45', '#1E4FA8', '#173F88', '#2A60C0', '#0D2450'], tankW: 0.8, sheen: '#DCE8FA', cap: [540, '#2A2C30'], yoke: '#1B1C1F', forkCap: '#2A2C30', bar: '#1E2024', barHi: '#3A3E44', mirror: 'rect', shell: '#141518', shellHi: '#5A6069', mirrorY: [1112, 1112], metal: '#34373C', metalHi: '#7C828A', barEnd: '#26282C', brace: '#1E2024'},
+  hunter350: {tank: ['#5E0A0C', '#D0211C', '#AE1916', '#E23A30', '#6E0C0E'], tankW: 1, sheen: '#FFE3DB', cap: [540, '#C9CDD2'], yoke: '#1B1C1F', forkCap: '#2A2C30', bar: '#1E2024', barHi: '#4A4E55', mirror: 'round', shell: '#1A1B1E', shellHi: '#6A6F77', mirrorY: [1112, 1112], metal: '#34373C', metalHi: '#7C828A', barEnd: '#26282C'},
 };
 
 const polar = (c: [number, number], r: number, a: number): string => `${(c[0] + r * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(c[1] + r * Math.sin((a * Math.PI) / 180)).toFixed(1)}`;
@@ -50,7 +51,7 @@ const LampRow: React.FC<{v: Resolved; x: number; y: number; k?: number}> = ({v, 
 };
 
 /** Round analogue speedometer (white on black, bright bezel) with a small display in its lower half. */
-const AnalogDial: React.FC<{v: Resolved; c: [number, number]; r: number; max: number; bezel: string; bezelHi: string; face?: string; ink?: string}> = ({v, c, r, max, bezel, bezelHi, face = '#101113', ink = '#F3EFE6'}) => {
+const AnalogDial: React.FC<{v: Resolved; c: [number, number]; r: number; max: number; bezel: string; bezelHi: string; face?: string; ink?: string; fig?: number}> = ({v, c, r, max, bezel, bezelHi, face = '#101113', ink = '#F3EFE6', fig = 17}) => {
   const a0 = 150, sweep = 240;
   const ang = (s: number) => a0 + (Math.max(0, Math.min(max, s)) / max) * sweep;
   const na = ang(v.speed);
@@ -66,7 +67,7 @@ const AnalogDial: React.FC<{v: Resolved; c: [number, number]; r: number; max: nu
       })}
       {Array.from({length: max / 20 + 1}, (_, i) => {
         const [x, y] = polar(c, r - 44, ang(i * 20)).split(' ').map(Number);
-        return <Lbl key={i} x={x} y={y + 6} t={String(i * 20)} s={17} c={ink} />;
+        return <Lbl key={i} x={x} y={y + 6} t={String(i * 20)} s={fig} c={ink} />;
       })}
       {/* display: speed in figures (so it reads on a phone), gear, fuel */}
       <rect x={c[0] - 62} y={c[1] + 14} width={124} height={54} rx={8} fill="#0A0F14" stroke={INK} strokeWidth={4} />
@@ -143,6 +144,28 @@ const RallyDisplay: React.FC<{v: Resolved}> = ({v}) => {
       <FuelIcon x={447} y={1226} c={v.fuel < 0.15 ? '#FFB81F' : '#8FA9C2'} s={0.7} />
       {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={458 + i * 8} y={1220} width={6} height={12} rx={1.2} fill={i < Math.ceil(v.fuel * 5 - 0.01) ? ON : '#1B2939'} />)}
       <LampRow v={v} x={466} y={1262} k={0.72} />
+    </g>
+  );
+};
+
+/** Newbie's clocks: analogue speedometer with a small display, and a separate round navigation pod to its right. */
+const HunterDials: React.FC<{v: Resolved}> = ({v}) => {
+  const n: [number, number] = [668, 1196];
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <path d="M444 1270 L462 1312 H520 L528 1270 Z M640 1250 L632 1308 H684 L692 1250 Z" fill="#17181B" stroke={INK} strokeWidth={7} />
+      <AnalogDial v={v} c={[478, 1176]} r={100} max={160} bezel="#26282C" bezelHi="#8C9197" fig={14} />
+      {/* lamps sit in a strip across the foot of the big dial's housing */}
+      <path d="M398 1262 H566 Q578 1262 578 1274 V1292 Q578 1304 566 1304 H398 Q386 1304 386 1292 V1274 Q386 1262 398 1262 Z" fill="#141518" stroke={INK} strokeWidth={6} />
+      <LampRow v={v} x={408} y={1283} k={0.72} />
+      <circle cx={n[0]} cy={n[1]} r={66} fill="#26282C" stroke={INK} strokeWidth={8} />
+      <path d={`M${polar(n, 61, 196)} A61 61 0 0 1 ${polar(n, 61, 300)}`} fill="none" stroke="#8C9197" strokeWidth={4} />
+      <circle cx={n[0]} cy={n[1]} r={51} fill="#0D2233" stroke={INK} strokeWidth={4} />
+      {/* turn arrow, distance bar and clock: a simple pointer, no words */}
+      <path d={`M${n[0] - 10} ${n[1] + 20} V${n[1] - 4} Q${n[0] - 10} ${n[1] - 16} ${n[0] + 2} ${n[1] - 16} H${n[0] + 10}`} fill="none" stroke="#EAF6FF" strokeWidth={9} />
+      <path d={`M${n[0] + 8} ${n[1] - 30} L${n[0] + 26} ${n[1] - 16} L${n[0] + 8} ${n[1] - 2} Z`} fill="#EAF6FF" />
+      <path d={`M${n[0] - 20} ${n[1] + 35} H${n[0] + 20}`} stroke="#1F4A66" strokeWidth={6} /><path d={`M${n[0] - 20} ${n[1] + 35} H${n[0] + 4}`} stroke="#58D6FF" strokeWidth={6} />
+      <path d={`M${polar(n, 45, 200)} A45 45 0 0 1 ${polar(n, 45, 262)} L${polar(n, 18, 235)} Z`} fill="#FFFFFF" opacity={0.07} />
     </g>
   );
 };
@@ -276,6 +299,8 @@ export const CrewCockpit: React.FC<{bike: Crew; v: Resolved}> = ({bike, v}) => {
               <BeamIcon x={678} y={1214} on={v.highBeam} s={0.62} />
               <path d="M612 1166 A46 46 0 0 1 668 1152" fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.25} />
             </g>
+          ) : bike === 'hunter350' ? (
+            <HunterDials v={v} />
           ) : bike === 'himalayan' ? (
             <g>
               <path d="M500 1250 L520 1310 H560 L580 1250 Z" fill="#17181B" stroke={INK} strokeWidth={7} />
@@ -289,8 +314,8 @@ export const CrewCockpit: React.FC<{bike: Crew; v: Resolved}> = ({bike, v}) => {
         {/* knees gripping the tank */}
         {[-1, 1].map((s) => (
           <g key={s} transform={s < 0 ? 'translate(1080 0) scale(-1 1)' : undefined}>
-            <path d="M770 1990 Q800 1790 900 1748 Q1010 1730 1120 1800 V1990 Z" fill="#15161A" stroke={INK} strokeWidth={9} />
-            <path d="M836 1850 Q900 1784 1000 1790" fill="none" stroke="#2F3238" strokeWidth={6} /><path d="M822 1900 Q900 1826 1040 1846" fill="none" stroke={INK} strokeWidth={4} />
+            <path d="M770 1990 Q800 1790 900 1748 Q1010 1730 1120 1800 V1990 Z" fill={bike === 'hunter350' ? '#33557F' : '#15161A'} stroke={INK} strokeWidth={9} />
+            <path d="M836 1850 Q900 1784 1000 1790" fill="none" stroke={bike === 'hunter350' ? '#5B86B8' : '#2F3238'} strokeWidth={6} /><path d="M822 1900 Q900 1826 1040 1846" fill="none" stroke={INK} strokeWidth={4} />
           </g>
         ))}
         {/* tank */}
@@ -310,6 +335,12 @@ export const CrewCockpit: React.FC<{bike: Crew; v: Resolved}> = ({bike, v}) => {
               </g>
             )) : null}
             {bike === 'xpulse210' ? [-1, 1].map((s) => <path key={s} transform={s < 0 ? 'translate(1080 0) scale(-1 1)' : undefined} d="M700 1520 Q880 1580 890 1700 L800 1660 Q760 1600 690 1560 Z" fill="#F2F2F0" stroke={INK} strokeWidth={4} />) : null}
+            {bike === 'hunter350' ? [-1, 1].map((s) => (
+              <g key={s} transform={s < 0 ? 'translate(1080 0) scale(-1 1)' : undefined}>
+                <path d="M742 1540 Q822 1600 838 1700 Q842 1760 800 1812 Q770 1860 764 1990 H900 V1540 Z" fill="#1B1C1F" stroke={INK} strokeWidth={4} />
+                <path d="M742 1540 Q822 1600 838 1700 Q842 1760 800 1812 Q770 1860 764 1990" fill="none" stroke="#EDEAE1" strokeWidth={5} />
+              </g>
+            )) : null}
             {bike === 'himalayan' ? <path d="M540 1730 V1990" stroke="#34373C" strokeWidth={5} /> : null}
           </g>
           <path d="M254 1710 Q276 1612 384 1560 Q340 1640 330 1740 Q328 1830 356 1920 H318 Q240 1820 254 1710 Z" fill={`url(#${id}sheen)`} />
@@ -317,7 +348,7 @@ export const CrewCockpit: React.FC<{bike: Crew; v: Resolved}> = ({bike, v}) => {
           <path d="M540 1506 V1542" stroke="#0D0D0D" strokeWidth={5} opacity={0.5} />
         </g>
         {/* filler cap */}
-        <circle cx={st.cap[0]} cy={1616} r={bike === 'classic' ? 58 : 66} fill={st.cap[1]} stroke={INK} strokeWidth={7} /><circle cx={st.cap[0]} cy={1616} r={bike === 'classic' ? 40 : 48} fill={bike === 'classic' || bike === 'cb350rs' ? '#EEF0F2' : '#3A3D43'} stroke={INK} strokeWidth={4} />
+        <circle cx={st.cap[0]} cy={1616} r={bike === 'classic' ? 58 : 66} fill={st.cap[1]} stroke={INK} strokeWidth={7} /><circle cx={st.cap[0]} cy={1616} r={bike === 'classic' ? 40 : 48} fill={bike === 'classic' || bike === 'cb350rs' || bike === 'hunter350' ? '#EEF0F2' : '#3A3D43'} stroke={INK} strokeWidth={4} />
         <path d={`M${st.cap[0] - 40} 1588 A48 48 0 0 1 ${st.cap[0] + 26} 1574`} fill="none" stroke="#FFFFFF" strokeWidth={5} opacity={0.6} />
         <rect x={st.cap[0] - 20} y={1600} width={40} height={32} rx={8} fill="#15161A" stroke={INK} strokeWidth={4} /><path d={`M${st.cap[0] - 12} 1610 H${st.cap[0] + 12}`} stroke="#4F545C" strokeWidth={3.4} />
         <g transform={turn}><Station side="right" bike={bike} v={v} st={st} guard={bike === 'xpulse210' ? '#17181B' : undefined} /></g>

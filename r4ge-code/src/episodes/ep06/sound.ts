@@ -1,4 +1,5 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
+import {OUTRO} from '../../components/hud/series';
 import {AGAIN, ENGINE_SEGS, OPEN, PRESS, SLOW, WHY} from './beats';
 import {EP06_DURATION, SCENES, VO_LINES, VO_TIMINGS, at, voStart} from './timeline';
 
@@ -16,6 +17,7 @@ const THIN = at('press', PRESS.LATIF) - 8;
 const FULL = at('press', PRESS.SPLIT) - 6;
 const LIFT = SCENES.practice.from - 4;
 const CARD = at('again', AGAIN.END);
+const LOGO = CARD + OUTRO.LOGO; // the shared outro: the music resolves on the logo, with the R4GE sting (as in Ep01)
 const off = (g: number) => BAR * 2 + (g - BACK); // one continuous bar grid from BACK onwards
 export const MUSIC: MusicCue[] = [
   {from: 0, to: CARD + 20, src: 'audio/sfx/outdoor_ambience_loop.wav', volume: 0.1, kind: 'ambience', loop: true, fadeIn: 2, fadeOut: 12},
@@ -24,8 +26,8 @@ export const MUSIC: MusicCue[] = [
   M('ep04_groove', BACK, THIN + 8, off(BACK), 14, 8),
   M('ep04_tech', THIN, FULL + 6, off(THIN), 8, 6, 0.34),
   M('ep04_groove', FULL, LIFT + 6, off(FULL), 6, 6),
-  M('ep04_groove', LIFT, CARD - 112, off(LIFT), 6, 8, 0.44),
-  M('ep04_resolve', CARD + 4 - 2 * BAR, EP06_DURATION, 0, 6, 10, 0.42),
+  M('ep04_groove', LIFT, LOGO - 2 * BAR + 10, off(LIFT), 6, 8, 0.44),
+  M('ep04_resolve', LOGO - 2 * BAR, EP06_DURATION, 0, 6, 10, 0.42),
 ];
 const tyre = ENGINE_SEGS.map((s) => { const a = SCENES[s.scene].from + s.from; const b = SCENES[s.scene].from + s.to; return sfx('tyre_roll_loop', a, 0.08, {duration: b - a, loop: true, fadeOut: 6}); });
 const note = (i: number, g: number, v = 0.3) => sfx(`ep06_step_${i + 1}` as 'ep06_step_1', g, v);
@@ -51,4 +53,6 @@ export const SFX_CUES: SfxCue[] = [
   note(2, at('again', AGAIN.PRESS), 0.22),
   note(3, at('again', AGAIN.ROLL), 0.16), // lands on Latif's "Arre!"
   sfx('rubber_stamp', at('again', AGAIN.STAMP), 0.34),
+  sfx('r4ge_sting', LOGO, 0.55),
+  sfx('ui_tick', CARD + OUTRO.LINK, 0.36),
 ];

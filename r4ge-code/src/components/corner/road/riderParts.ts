@@ -1,6 +1,6 @@
 import type {P3} from '../../signals/cam';
 import {a3, cross3, dot3, l3, m3, n3, s3} from '../../signals/cam';
-import {CAPTAIN, LATIF} from '../../characters/looks';
+import {CAPTAIN, CHAPRII, CREATOR, HUNTER, LATIF, PLAN} from '../../characters/looks';
 import type {RiderLook} from '../../characters/looks';
 import {gridMesh} from '../../moto/views/mesh';
 import type {Mesh} from '../../moto/views/mesh';
@@ -12,14 +12,25 @@ import type {Mark, Mat, Part, SteerAxis} from '../../moto/views/Model';
  * origin = rear tyre contact), so he is painted, sorted and leaned by the same renderer as the bike (moto/views/Model).
  * Helmet on, visor opaque, no eyes, full gear. No knee out: knees stay on the tank, body in line with the bike.
  */
-export type ChaseWho = 'LATIF' | 'CAPTAIN';
-export type ChaseBike = 'cb350rs' | 'ronin';
-export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {LATIF: {look: LATIF, bike: 'cb350rs'}, CAPTAIN: {look: CAPTAIN, bike: 'ronin'}};
+export type ChaseWho = 'LATIF' | 'CAPTAIN' | 'CHAPRII' | 'CREATOR' | 'PLAN' | 'HUNTER';
+export type ChaseBike = 'cb350rs' | 'ronin' | 'r15' | 'himalayan' | 'classic' | 'hunter350';
+export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {
+  LATIF: {look: LATIF, bike: 'cb350rs'},
+  CAPTAIN: {look: CAPTAIN, bike: 'ronin'},
+  CHAPRII: {look: CHAPRII, bike: 'r15'},
+  CREATOR: {look: CREATOR, bike: 'himalayan'},
+  PLAN: {look: PLAN, bike: 'classic'},
+  HUNTER: {look: HUNTER, bike: 'hunter350'},
+};
 
 /** where the rider meets each bike (cm) */
-export const SEATING: Record<ChaseBike, {hipY: number; hipZ: number; grip: P3; knee: P3; ankle: P3; tailLamp: P3; wheelbase: number}> = {
-  ronin: {hipY: -90, hipZ: 40, grip: [27.5, -106.6, 90.3], knee: [19.5, -88, 78], ankle: [17.5, -44, 57], tailLamp: [0, -78.7, -18.2], wheelbase: 136},
-  cb350rs: {hipY: -89, hipZ: 41, grip: [28.5, -108.6, 97.4], knee: [19.5, -86.5, 77], ankle: [17.5, -40.5, 59], tailLamp: [0, -79.1, -14.4], wheelbase: 144.1},
+export const SEATING: Record<ChaseBike, {hipY: number; hipZ: number; grip: P3; knee: P3; ankle: P3; tailLamp: P3; headLamp: P3; /** ankle with the ball of the foot on the peg (the all-round rider) */ foot: P3; wheelbase: number}> = {
+  ronin: {hipY: -90, hipZ: 40, grip: [27.5, -106.6, 90.3], knee: [19.5, -88, 78], ankle: [17.5, -44, 57], tailLamp: [0, -78.7, -18.2], headLamp: [0, -86, 129], foot: [17.5, -47, 48], wheelbase: 136},
+  cb350rs: {hipY: -89, hipZ: 41, grip: [28.5, -108.6, 97.4], knee: [19.5, -86.5, 77], ankle: [17.5, -40.5, 59], tailLamp: [0, -79.1, -14.4], headLamp: [0, -91.2, 133.4], foot: [17.5, -46.4, 50], wheelbase: 144.1},
+  r15: {hipY: -88.5, hipZ: 31, grip: [27, -93.8, 95.4], knee: [19.5, -84, 70], ankle: [16.5, -43.5, 46], tailLamp: [0, -98.4, -24.4], headLamp: [0, -72, 146], foot: [16.5, -47.4, 39], wheelbase: 132.5},
+  himalayan: {hipY: -89, hipZ: 43, grip: [38.5, -116.3, 99.6], knee: [20.5, -84, 82], ankle: [17.5, -46.5, 57], tailLamp: [0, -85.7, -26.8], headLamp: [0, -103, 140], foot: [18, -49.4, 50], wheelbase: 151},
+  classic: {hipY: -87.5, hipZ: 38, grip: [34.5, -100, 89.6], knee: [19.5, -82, 76], ankle: [17, -37.5, 62], tailLamp: [0, -61.6, -43.4], headLamp: [0, -90, 127.6], foot: [17.5, -40.4, 55], wheelbase: 139},
+  hunter350: {hipY: -88.5, hipZ: 39, grip: [30.5, -103.7, 91.6], knee: [19.5, -84.5, 77], ankle: [17, -43, 54], tailLamp: [0, -82.4, -17.8], headLamp: [0, -87.8, 128.6], foot: [17.5, -46.2, 46], wheelbase: 137},
 };
 
 export type RiderPose = {
@@ -35,38 +46,39 @@ export type RiderPose = {
   steer: number;
 };
 
-const rad = (d: number) => (d * Math.PI) / 180;
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const lerp3 = (a: P3, b: P3, t: number): P3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const shade = (c: string, k: number) => {
+export const rad = (d: number) => (d * Math.PI) / 180;
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const lerp3 = (a: P3, b: P3, t: number): P3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const shade = (c: string, k: number) => {
   const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
   const t = k < 0 ? 0 : 255, p = Math.abs(k);
   return '#' + v.map((x) => Math.round(x + (t - x) * p).toString(16).padStart(2, '0')).join('');
 };
-const cloth = (c: string): Mat => matte(shade(c, -0.22), c, shade(c, 0.16));
+export const cloth = (c: string): Mat => matte(shade(c, -0.22), c, shade(c, 0.16));
 /** same turn the Model gives the steering parts */
 export const turnAbout = (p: P3, ax: SteerAxis, deg: number): P3 => {
   const t = rad(deg), k = n3(ax.d), q = s3(p, ax.o);
   return a3(ax.o, a3(a3(m3(q, Math.cos(t)), m3(cross3(k, q), Math.sin(t))), m3(k, dot3(k, q) * (1 - Math.cos(t)))));
 };
 
-const spow = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
+export const spow = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
 /** horizontal ring (superellipse) at height y */
-const ring = (cx: number, y: number, cz: number, rx: number, rz: number, n = 2.4, m = 22): P3[] =>
+export const ring = (cx: number, y: number, cz: number, rx: number, rz: number, n = 2.4, m = 22): P3[] =>
   Array.from({length: m}, (_, j) => {
     const t = (j / m) * Math.PI * 2;
     return [cx + rx * spow(Math.cos(t), 2 / n), y, cz + rz * spow(Math.sin(t), 2 / n)] as P3;
   });
 /** rounded lump */
-const blob = (c: P3, rx: number, ry: number, rz: number, n = 2.3, rows = 9, m = 18): Mesh =>
+export const blob = (c: P3, rx: number, ry: number, rz: number, n = 2.3, rows = 9, m = 18): Mesh =>
   gridMesh(Array.from({length: rows}, (_, i) => {
     const v = -1 + (2 * (i + 0.5)) / rows;
     const k = Math.pow(1 - Math.pow(Math.abs(v), n), 1 / n);
     return ring(c[0], c[1] + v * ry, c[2], rx * k, rz * k, n, m);
   }));
 /** limb: a tube through points with a radius per point, corners rounded */
-const tube = (pts: P3[], radii: number[], m = 12): Mesh => {
+export const tube = (pts: P3[], radii: number[], m = 12): Mesh => gridMesh(tubeRows(pts, radii, m));
+export const tubeRows = (pts: P3[], radii: number[], m = 12): P3[][] => {
   // one Chaikin pass keeps the ends and rounds the joints
   const p: P3[] = [pts[0]], r: number[] = [radii[0]];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -76,7 +88,7 @@ const tube = (pts: P3[], radii: number[], m = 12): Mesh => {
   p.push(pts[pts.length - 1]);
   r.push(radii[radii.length - 1]);
   let up: P3 = [0, 1, 0];
-  const rows = p.map((q, i) => {
+  return p.map((q, i) => {
     const d = n3(s3(p[Math.min(p.length - 1, i + 1)], p[Math.max(0, i - 1)]));
     if (Math.abs(dot3(d, up)) > 0.95) up = Math.abs(d[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1];
     const u = n3(cross3(d, up));
@@ -87,11 +99,10 @@ const tube = (pts: P3[], radii: number[], m = 12): Mesh => {
       return a3(q, a3(m3(u, r[i] * Math.cos(a)), m3(w, r[i] * Math.sin(a))));
     });
   });
-  return gridMesh(rows);
 };
 const UPPER = 29, FORE = 26.5;
 /** elbow of a two-bone arm from shoulder S to wrist Wr, bending toward `pole` */
-const elbowOf = (S: P3, Wr: P3, pole: P3): P3 => {
+export const elbowOf = (S: P3, Wr: P3, pole: P3): P3 => {
   const d = s3(Wr, S);
   const dist = Math.min(l3(d), UPPER + FORE - 0.1);
   const ax = n3(d);

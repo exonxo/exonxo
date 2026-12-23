@@ -7,12 +7,13 @@ import {Model} from '../../moto/views/Model';
 import type {Sample} from '../motion';
 import {pathOf, project, projectPolygon, toCamera} from './camera';
 import type {RoadCam, WorldPoint} from './camera';
+import {riderBody} from './riderBody';
 import {riderParts, SEATING, WHO} from './riderParts';
 import type {ChaseWho} from './riderParts';
 
-export type ChaseSample = Pick<Sample, 'x' | 'y' | 'heading'> & Partial<Pick<Sample, 'lean' | 'brakeLight' | 'headYaw' | 'stiff' | 'press' | 'bar' | 'spinRear'>>;
+export type ChaseSample = Pick<Sample, 'x' | 'y' | 'heading'> & Partial<Pick<Sample, 'lean' | 'brakeLight' | 'headYaw' | 'stiff' | 'press' | 'bar' | 'spinRear' | 'spinFront' | 'speedKmh'>> & {/** suspension, cm, + = body down (bob, wheel spin and spoke blur from speedKmh: GroupRoad only) */ bob?: number};
 export type ChaseRiderProps = {
-  /** LATIF rides the CB350RS, CAPTAIN the black Ronin */
+  /** any of the six (WHO): each on their own bike */
   who: ChaseWho;
   /** a frame of a run (motion.ts). x / y = the point on the ground under the middle of the bike */
   sample: ChaseSample;
@@ -81,8 +82,10 @@ export const ChaseRider: React.FC<ChaseRiderProps> = ({who, sample, cam, shadow 
   const cosOff = tc[2] / Math.hypot(tc[0], tc[1], tc[2]);
   const k = cam.focal / dist / Math.pow(cosOff, 1.5);
 
+  // Ep06's two riders keep their Ep06 mesh from behind; everyone else, and any view from the front, gets the all-round body
+  const full = !(who === 'LATIF' || who === 'CAPTAIN') || eye[2] > seat.wheelbase / 2;
   const model = BIKE_MODELS[bike];
-  const parts = [...model.parts({brake: !!sample.brakeLight, headlight: false}), ...(rider ? riderParts(who, {headYaw: sample.headYaw ?? 0, lean, stiff: sample.stiff ?? 0, press: sample.press ?? 0, steer}, model.axis) : [])];
+  const parts = [...model.parts({brake: !!sample.brakeLight, headlight: eye[2] > seat.wheelbase / 2}), ...(rider ? (full ? riderBody : riderParts)(who, {headYaw: sample.headYaw ?? 0, lean, stiff: sample.stiff ?? 0, press: sample.press ?? 0, steer}, model.axis) : [])];
 
   // contact shadow, lying on the road
   const sh = (len: number, wid: number, side: number) => pathOf(projectPolygon(cam, Array.from({length: 30}, (_, i) => {

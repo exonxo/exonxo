@@ -4,9 +4,9 @@ import {RiderLook} from '../looks';
  * Per-person riding gear (ART-V3 character bible → drawing switches). Colours always come from the look;
  * this only picks the CUT of each garment so no two riders share a body.
  */
-export type JacketCut = 'fitted' | 'boxy' | 'adv' | 'hoodie' | 'race' | 'loose';
-export type BootType = 'touring' | 'laced' | 'adv' | 'shoe' | 'race' | 'mx';
-export type PantsType = 'textile' | 'leather' | 'cargo' | 'jeans' | 'race' | 'mx';
+export type JacketCut = 'fitted' | 'boxy' | 'adv' | 'hoodie' | 'race' | 'loose' | 'plain';
+export type BootType = 'touring' | 'laced' | 'adv' | 'shoe' | 'race' | 'mx' | 'pull';
+export type PantsType = 'textile' | 'leather' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim';
 export type GloveType = 'gauntlet' | 'short';
 
 export type Gear = {
@@ -34,6 +34,8 @@ const GEAR: Record<string, Gear> = {
   chaprii: {cut: 'race', boot: 'race', pants: 'race', glove: 'gauntlet', chest: 0.92, waist: 0.8, back: 0.9, hem: -1},
   // worn, patched, loose
   nomad: {cut: 'loose', boot: 'mx', pants: 'mx', glove: 'short', chest: 1.1, waist: 1.12, back: 1.12, hem: 3},
+  // Newbie: plain short hooded textile on a slim frame, ordinary jeans, pull-on boots
+  hunter: {cut: 'plain', boot: 'pull', pants: 'denim', glove: 'short', chest: 0.92, waist: 0.88, back: 0.94, hem: 0},
 };
 
 export const gearOf = (look: RiderLook): Gear => GEAR[look.id] ?? {cut: 'fitted', boot: 'touring', pants: 'textile', glove: 'gauntlet', chest: 1, waist: 1, back: 1, hem: 0};

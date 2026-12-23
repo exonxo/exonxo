@@ -42,10 +42,10 @@ export const POSE_HEAD_TILT = {
 export const STIFF_HEAD_TILT = POSE_HEAD_TILT.seatedStiff;
 
 /** Variants with tuned Ep03 presets. Any BikeVariant works (falls back to generic tuning). */
-export const POSE_VARIANTS: BikeVariant[] = ['ronin', 'classic', 'himalayan', 'xpulse210', 'cb350rs'];
+export const POSE_VARIANTS: BikeVariant[] = ['ronin', 'classic', 'himalayan', 'xpulse210', 'cb350rs', 'hunter350'];
 
 /** Bikes it makes sense to show standing on the pegs (dual-sport / ADV; the Ronin as an option).
- *  The Classic and CB350RS are NOT offered a standing pose. */
+ *  The Classic, CB350RS and Hunter 350 are NOT offered a standing pose. */
 export const canStand = (v: BikeVariant) => v === 'himalayan' || v === 'xpulse210' || v === 'ronin' || v === 'ktm390adv' || v === 'adventure';
 
 type Tune = {
@@ -64,6 +64,7 @@ const TUNE: Partial<Record<BikeVariant, Tune>> = {
   himalayan: {seatDx: 1, relaxArm: 0.86, standDx: -2, standLean: 0},
   xpulse210: {seatDx: 1, relaxArm: 0.86, standDx: -2, standLean: 0},
   cb350rs: {seatDx: 1, relaxArm: 0.86, standDx: -3, standLean: 0},
+  hunter350: {seatDx: 1, relaxArm: 0.86, standDx: -3, standLean: 0},
 };
 const tune = (v: BikeVariant): Tune => TUNE[v] ?? {seatDx: 0, relaxArm: 0.86, standDx: -3, standLean: 0};
 

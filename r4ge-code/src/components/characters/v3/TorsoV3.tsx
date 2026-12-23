@@ -399,6 +399,41 @@ const WornJacket: React.FC<P> = ({look, kit, g, uid, extras}) => {
   );
 };
 
+/** Newbie: plain short hooded textile, straight out of the shop. Thin light-grey piping, reflective strips, ribbed hem. */
+const PlainJacket: React.FC<P> = ({look, kit, g}) => {
+  const j = look.jacket;
+  const {Ys, T, cw, ww, hemY} = g;
+  const pipe = (d: string, w = 0.85) => (
+    <>
+      <path d={d} fill="none" stroke={INK} strokeWidth={w + 0.7} />
+      <path d={d} fill="none" stroke={j.panel} strokeWidth={w} />
+    </>
+  );
+  return (
+    <g>
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          {/* yoke: a lighter black, edged with piping that drops down the side seam */}
+          <path d={`M ${s * 6} ${Ys(-10)} L ${s * (cw + 6)} ${Ys(-10)} L ${s * (cw + 6)} ${Ys(6.4)} L ${s * cw * 0.66} ${Ys(8.4)} L ${s * 2} ${Ys(3.4)} Z`} fill={lightOf(j.base, 0.07)} stroke="none" />
+          {pipe(`M ${s * 2.2} ${Ys(3.4)} L ${s * cw * 0.66} ${Ys(8.4)} C ${s * ww * 0.86} ${T(0.46)} ${s * ww * 0.74} ${T(0.7)} ${s * ww * 0.8} ${hemY - 3}`)}
+          <Stitch d={`M ${s * 2.4} ${Ys(4.8)} L ${s * (cw * 0.66 - 1)} ${Ys(9.8)} C ${s * (ww * 0.86 - 1.3)} ${T(0.46)} ${s * (ww * 0.74 - 1.3)} ${T(0.7)} ${s * (ww * 0.8 - 1.3)} ${hemY - 3}`} on={j.base} />
+          {/* reflective strip low on the ribs */}
+          <path d={`M ${s * ww * 0.3} ${T(0.565)} L ${s * (cw + 8)} ${T(0.535)} L ${s * (cw + 8)} ${T(0.595)} L ${s * ww * 0.3} ${T(0.625)} Z`} fill={V3_COLORS.reflective} strokeWidth={DETAIL * 0.8} />
+          <path d={`M ${s * ww * 0.32} ${T(0.595)} L ${s * (cw + 8)} ${T(0.565)}`} stroke="#A7AFB7" strokeWidth={0.32} strokeDasharray="0.7 0.7" />
+          {/* slanted hand pocket */}
+          <Zip d={`M ${s * ww * 0.36} ${T(0.7)} L ${s * ww * 0.68} ${T(0.84)}`} metal={kit.metal} pull={[s * ww * 0.36, T(0.7)]} ang={s * 60} w={0.9} />
+          {/* a few soft folds: light cloth, slim body */}
+          <path d={`M ${s * 3} ${T(0.42)} C ${s * ww * 0.3} ${T(0.46)} ${s * ww * 0.42} ${T(0.44)} ${s * ww * 0.6} ${T(0.47)} M ${s * 3} ${T(0.88)} C ${s * ww * 0.24} ${T(0.85)} ${s * ww * 0.4} ${T(0.9)} ${s * ww * 0.62} ${T(0.88)}`} fill="none" stroke={lightOf(j.base, 0.2)} strokeWidth={0.5} opacity={0.7} />
+        </g>
+      ))}
+      <Zip d={`M 0 ${Ys(-7)} L 0 ${hemY - 2}`} metal={kit.metal} pull={[0, Ys(-3.4)]} w={1.2} />
+      {/* ribbed hem band */}
+      <path d={`M -40 ${hemY - 4.6} C -10 ${hemY - 2.6} 10 ${hemY - 2.6} 40 ${hemY - 4.6} L 40 ${hemY + 5} L -40 ${hemY + 5} Z`} fill={j.trim} strokeWidth={DETAIL} />
+      {Array.from({length: 15}).map((_, i) => <path key={i} d={`M ${-14 + i * 2} ${hemY - 2.2} l 0 4.4`} stroke={INK} strokeWidth={0.4} opacity={0.65} />)}
+    </g>
+  );
+};
+
 // ───────────────────────────────────────────────────────────── collars
 
 const Collar: React.FC<P> = ({look, kit, g, frame, extras}) => {
@@ -455,6 +490,29 @@ const Collar: React.FC<P> = ({look, kit, g, frame, extras}) => {
       </g>
     );
   }
+  if (kit.jacket === 'plain') {
+    // hood lying on the shoulders behind the neck (light-grey lining), two short cords
+    const lining = mix(j.panel, '#3A3F47', 0.45);
+    return (
+      <g>
+        {[-1, 1].map((s) => (
+          <g key={s}>
+            <path d={`M ${s * 5} ${Ys(-5)} C ${s * 10} ${Ys(-3.4)} ${s * 15.4} ${Ys(-5)} ${s * 16.6} ${Ys(-9.4)} C ${s * 17} ${Ys(-13.4)} ${s * 13.4} ${Ys(-16)} ${s * 8.4} ${Ys(-15)} Z`} fill={lightOf(j.base, 0.05)} strokeWidth={CONTOUR} />
+            <path d={`M ${s * 6} ${Ys(-7.2)} C ${s * 10} ${Ys(-6)} ${s * 13.6} ${Ys(-7.4)} ${s * 14.2} ${Ys(-10)} C ${s * 14.2} ${Ys(-12.6)} ${s * 11.6} ${Ys(-14)} ${s * 8.4} ${Ys(-13.4)} Z`} fill={s < 0 ? shadowOf(lining) : lining} strokeWidth={DETAIL} />
+          </g>
+        ))}
+        <path d={band} fill={j.trim} strokeWidth={CONTOUR} />
+        <path d={`M -8 ${Ys(-8.8)} C -4 ${Ys(-7.2)} 4 ${Ys(-7.2)} 8 ${Ys(-8.8)}`} fill="none" stroke={j.panel} strokeWidth={0.7} />
+        {[-1, 1].map((s) => (
+          <g key={'c' + s}>
+            <path d={`M ${s * 4.4} ${Ys(-6)} C ${s * 5} ${Ys(-2)} ${s * 4} ${Ys(1)} ${s * 4.6} ${Ys(s > 0 ? 5 : 3.6)}`} fill="none" stroke={INK} strokeWidth={1.6} />
+            <path d={`M ${s * 4.4} ${Ys(-6)} C ${s * 5} ${Ys(-2)} ${s * 4} ${Ys(1)} ${s * 4.6} ${Ys(s > 0 ? 5 : 3.6)}`} fill="none" stroke={j.panel} strokeWidth={0.8} />
+          </g>
+        ))}
+        <path d={`M 10 ${Ys(-15)} C 14 ${Ys(-15)} 16.2 ${Ys(-12.6)} 15.9 ${Ys(-9.2)}`} fill="none" stroke={rimOf(j.base)} strokeWidth={0.7} />
+      </g>
+    );
+  }
   const rec = (((frame % 30) + 30) % 30) < 19;
   return (
     <g>
@@ -508,6 +566,7 @@ export const TorsoV3: React.FC<P> = (p) => {
         {kit.jacket === 'open' && <OpenJacket {...p} />}
         {kit.jacket === 'tight' && <TightJacket {...p} />}
         {kit.jacket === 'worn' && <WornJacket {...p} />}
+        {kit.jacket === 'plain' && <PlainJacket {...p} />}
         {/* ONE cut shadow: the side away from the sun */}
         <path d={`M -70 ${Ys(-30)} L ${-cw * 0.56} ${Ys(-30)} C ${-cw * 0.46} ${T(0.3)} ${-ww * 0.52} ${T(0.7)} ${-hw * 0.3} ${hemY + 9} L -70 ${hemY + 9} Z`} fill={shade} opacity={dark ? 0.5 : 0.3} stroke="none" />
         {/* the helmet's shadow on the chest */}

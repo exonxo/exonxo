@@ -18,6 +18,8 @@ export type RoadCam = {
   pitch: number;
   /** focal length in pixels (1080 px wide frame) */
   focal: number;
+  /** extended scenes only: scenery nearer than this many metres fades out, so nothing stands between lens and riders */
+  near?: number;
 };
 export type WorldPoint = {x: number; y: number; z?: number};
 export type Projected = {x: number; y: number; /** pixels per metre at that depth */ scale: number; /** metres along the lens axis */ depth: number; visible: boolean};
@@ -101,4 +103,26 @@ export const ribbonPath = (cam: RoadCam, pts: WorldPoint[], width: number | ((i:
   if (pts.length < 2) return '';
   const {left, right} = stripEdges(pts, width);
   return pathOf(projectPolygon(cam, [...left, ...right.reverse()]));
+};
+
+/**
+ * closed world polygon -> SVG path, clipped to a generous view pyramid instead of clamped coordinates, so an edge keeps
+ * its true slope however the camera is turned (looking back, across, or straight down the road). `lim` = tan of the half angle.
+ */
+export const groundPath = (cam: RoadCam, pts: WorldPoint[], lim = 3): string => {
+  let c = pts.map((p) => toCamera(cam, p));
+  const side = [(q: C3) => q[2] - NEAR, (q: C3) => lim * q[2] - q[0], (q: C3) => lim * q[2] + q[0], (q: C3) => lim * q[2] - q[1], (q: C3) => lim * q[2] + q[1]];
+  for (const f of side) {
+    if (c.length < 3) return '';
+    const out: C3[] = [];
+    let a = c[c.length - 1], fa = f(a);
+    for (const b of c) {
+      const fb = f(b);
+      if (fa >= 0 !== fb >= 0) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); }
+      if (fb >= 0) out.push(b);
+      a = b; fa = fb;
+    }
+    c = out;
+  }
+  return c.length < 3 ? '' : pathOf(c.map((q) => toScreen(cam, q)));
 };

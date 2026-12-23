@@ -206,8 +206,6 @@ export const AGAIN = {
   STAMP: bt('again', 'l03_smooth').from + 25, // lands in the gap after "Arre!"
   LATIF: bt('again', 'l03_smooth').from,
   END: bt('again', 'end').from,
-  LINE2: bt('again', 'end').from + 26,
-  HANDLE: bt('again', 'end').from + 50,
 };
 
 /* ---------- engine: which run is heard on each global frame ---------- */

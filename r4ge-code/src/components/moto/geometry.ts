@@ -14,7 +14,9 @@ export type BikeVariant =
   // Ep02 crew bikes (real-model-inspired silhouettes, no badges)
   | 'cb350rs'
   | 'r15'
-  | 'xpulse210';
+  | 'xpulse210'
+  // Ep07: Newbie's bike
+  | 'hunter350';
 
 /** The crew's real-world-inspired bikes, in lineup order. */
 export const CREW_VARIANTS: BikeVariant[] = ['himalayan', 'ktm390adv', 'classic', 'xtreme125', 'speed400'];
@@ -33,6 +35,7 @@ export const LIVERIES: Partial<Record<BikeVariant, string[]>> = {
   cb350rs: ['default'],
   r15: ['default'],
   xpulse210: ['default'],
+  hunter350: ['default'],
 };
 
 /** Structurally identical to SidePose in characters/RiderSide.tsx (kept local so the bike art
@@ -320,5 +323,21 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
     color: '#1E4FA8',
     barHalf: 43,
     pose: seated({hip: [44, -91], lean: 8, hand: [92, -113], foot: [52, -41.5], torso: 53}),
+  }),
+
+  // ---------------------------------------------------------------- Ep07
+  // Hunter 350. 2,055 mm long, 1,370 mm wb, seat 790 mm, 1,070 mm tall, 25° head angle, 17" (110/70-17, 140/70-17).
+  // Compact roadster: slightly forward lean, flat bar, pegs a little further back than the classic's.
+  hunter350: mk({
+    wheelbase: 137,
+    frontR: 29.3,
+    rearR: 31.4,
+    rearX: -39.2,
+    frontX: 166.3,
+    rake: 25,
+    seatH: 79,
+    color: '#D0211C',
+    barHalf: 40,
+    pose: seated({hip: [38, -88], lean: 14, hand: [91, -103.4], foot: [50, -36]}),
   }),
 };

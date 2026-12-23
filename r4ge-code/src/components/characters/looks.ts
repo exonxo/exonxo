@@ -226,6 +226,20 @@ export const NOMAD: RiderLook = {
   traits: {build: {height: 1.05, shoulders: 1.28, torso: 1.08, legs: 0.98, belly: 0.45, waist: 1.14, limbs: 1.24, neck: -1}, posture: {lean: 7, slump: 0.4, chin: -2, hipDrop: -3.4, feet: 16.2, toeOut: 2}, eyes: 'hidden', mood: 'neutral', accessories: ['neck-buff', 'lighter-pocket', 'bash-plate-dust'], idle: 'weight-shift', detail: ['dusty-boots', 'faded-jacket', 'mud-flecks', 'sun-bleached-peak']},
 };
 
+/** NEWBIE (Ep07) — a college kid on his brand-new red Hunter 350. Excited, nervous, always does what he is told.
+ *  Black full-face helmet with a plain painted white X on the crown, sides and back, dark visor; plain short black
+ *  textile jacket with light-grey piping and reflective strips; ordinary blue jeans, brown boots, blue gloves. */
+export const HUNTER: RiderLook = {
+  id: 'hunter',
+  name: 'Newbie',
+  helmet: {style: 'street', base: '#1C1D20', accent: '#4A4F57', visor: 'dark'},
+  jacket: {base: '#1C1D21', panel: '#C9CED4', trim: '#2E3137'},
+  pants: '#3E6596',
+  boots: {base: '#7E4F2C', accent: '#5A3518'},
+  gloves: {base: '#2458A6', knuckle: '#1B3F78'},
+  traits: {build: {height: 0.95, shoulders: 0.84, torso: 0.96, legs: 1.02, waist: 0.86, limbs: 0.8, neck: 0.6}, posture: {lean: 1, slump: 0.42, chin: 1, feet: 11.4, toeOut: 0.2}, eyes: 'hidden', mood: 'worried', accessories: ['helmet-x'], idle: 'nervous-fidget', detail: ['brand-new', 'reflective-strips']},
+};
+
 /** Ep02 cast in story order, with their bikes (variant ids drawn by components/moto). */
 export const EP02_CAST = [
   {key: 'CAPTAIN', look: CAPTAIN, bike: 'ronin', bikeName: 'TVS Ronin 225'},
@@ -236,4 +250,4 @@ export const EP02_CAST = [
   {key: 'NOMAD', look: NOMAD, bike: 'xpulse210', bikeName: 'Xpulse 210'},
 ] as const;
 
-export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD};
+export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER};

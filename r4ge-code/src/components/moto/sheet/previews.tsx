@@ -5,8 +5,9 @@ import {RiderPOV} from '../../../episodes/short01/scenes/pov';
 import {BikeView, BIKE_VIEWS, BikeViewProps, ViewBike} from '../views/BikeView';
 import {Cockpit, CockpitProps} from '../cockpit';
 import {RiderRear, RearBike} from '../../signals/RiderRear';
-import {CREATOR, LATIF, NOMAD, PLAN} from '../../characters/looks';
+import {CREATOR, HUNTER, LATIF, NOMAD, PLAN} from '../../characters/looks';
 import type {RiderLook} from '../../characters/looks';
+import {newbiePreviews} from './newbie';
 
 /** Dev previews of the bikes' views: compositions "dev-bikeviews-<id>". */
 const pov = (p: Partial<React.ComponentProps<typeof RiderPOV>>): React.FC => () => {
@@ -66,6 +67,11 @@ export const previews: {id: string; component: React.FC; durationInFrames: numbe
   {id: 'cockpit-classic-busy', component: cockpit('classic', BUSY), durationInFrames: 60},
   {id: 'cockpit-himalayan-busy', component: cockpit('himalayan', BUSY), durationInFrames: 60},
   {id: 'cockpit-xpulse210-busy', component: cockpit('xpulse210', BUSY), durationInFrames: 60},
+  {id: 'views-hunter350', component: grid('hunter350'), durationInFrames: 1},
+  {id: 'views-hunter350-pose', component: grid('hunter350', {steer: 22, lean: 9, headlight: false, brakeLight: true, indicator: 'left'}), durationInFrames: 1},
+  {id: 'cockpit-hunter350-busy', component: cockpit('hunter350', BUSY), durationInFrames: 60},
+  {id: 'rear-hunter350', component: rear('hunter350', HUNTER), durationInFrames: 60},
+  ...newbiePreviews,
   {id: 'cockpit-r15', component: pov({}), durationInFrames: 60},
   {id: 'cockpit-ronin', component: pov({bike: 'ronin'}), durationInFrames: 60},
   {id: 'cockpit-r15-busy', component: pov({brakeSqueeze: 1, clutchPull: 1, speed: 88, rpm: 11400, indicator: 'left', highBeam: true, abs: true, neutral: true, fuel: 0.1, steer: 6}), durationInFrames: 60},

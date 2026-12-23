@@ -15,7 +15,7 @@ export const pair = (p: Part): Part[] => [{...p, id: p.id + 'R'}, mirrorPart(p, 
 
 export type WheelSpec = {
   id: string; z: number; r: number; hw: number; rim: number; seg: Seg; steer?: boolean;
-  spokes: 'thin9' | 'y5' | 'ten' | 'wire';
+  spokes: 'thin9' | 'y5' | 'ten' | 'wire' | 'split5';
   tread: 'block' | 'road' | 'knobby';
   /** wire wheels: spoke colour */
   wire?: string;
@@ -73,6 +73,7 @@ export const wheelParts = (s: WheelSpec): Part[] => {
   };
   if (s.spokes === 'thin9') for (let i = 0; i < 9; i++) sp.push(blade(i * 40, i * 40 + 9, 1.2, 0.95));
   else if (s.spokes === 'ten') for (let i = 0; i < 10; i++) sp.push(blade(i * 36, i * 36, 1.5, 0.8));
+  else if (s.spokes === 'split5') for (let i = 0; i < 5; i++) for (const k of [-1, 1]) sp.push(blade(i * 72 + k * 8, i * 72 + k * 11, 1.2, 0.85));
   else if (s.spokes === 'wire') sp.push(blade(0, 0, 0.01, 0.01, 0.01));
   else for (let i = 0; i < 5; i++) { sp.push(blade(i * 72 - 9, i * 72 - 17, 1.5, 1.1)); sp.push(blade(i * 72 + 9, i * 72 + 17, 1.5, 1.1)); }
   // wire wheel: 36 crossed spokes from the hub flanges to the rim well

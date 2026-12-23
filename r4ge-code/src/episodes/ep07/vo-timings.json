@@ -1,0 +1,1156 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e7_c01_who",
+   "file": "audio/vo/e7_c01_who.wav",
+   "durationSec": 1.69,
+   "durationFrames": 51,
+   "words": [
+    {
+     "text": "WHO'S",
+     "startSec": 0.04,
+     "endSec": 0.17
+    },
+    {
+     "text": "LOOKING",
+     "startSec": 0.17,
+     "endSec": 0.59
+    },
+    {
+     "text": "AFTER",
+     "startSec": 0.79,
+     "endSec": 1.118
+    },
+    {
+     "text": "THE",
+     "startSec": 1.118,
+     "endSec": 1.298
+    },
+    {
+     "text": "NEW",
+     "startSec": 1.298,
+     "endSec": 1.45
+    },
+    {
+     "text": "GUY?",
+     "startSec": 1.45,
+     "endSec": 1.63
+    }
+   ],
+   "whisperText": "Who's looking after the new guy?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_r01_leave",
+   "file": "audio/vo/e7_r01_leave.wav",
+   "durationSec": 2.47,
+   "durationFrames": 75,
+   "words": [
+    {
+     "text": "LEAVE",
+     "startSec": 0.04,
+     "endSec": 0.31
+    },
+    {
+     "text": "HIM",
+     "startSec": 0.31,
+     "endSec": 0.498
+    },
+    {
+     "text": "TO",
+     "startSec": 0.498,
+     "endSec": 0.664
+    },
+    {
+     "text": "ME,",
+     "startSec": 0.664,
+     "endSec": 0.872
+    },
+    {
+     "text": "BRO.",
+     "startSec": 0.872,
+     "endSec": 1.08
+    },
+    {
+     "text": "JUST",
+     "startSec": 1.34,
+     "endSec": 1.532
+    },
+    {
+     "text": "STAY",
+     "startSec": 1.532,
+     "endSec": 1.814
+    },
+    {
+     "text": "BEHIND",
+     "startSec": 1.814,
+     "endSec": 2.174
+    },
+    {
+     "text": "ME.",
+     "startSec": 2.174,
+     "endSec": 2.43
+    }
+   ],
+   "whisperText": "Leave him to me bro, just stay behind me.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_p01_sake",
+   "file": "audio/vo/e7_p01_sake.wav",
+   "durationSec": 1.62,
+   "durationFrames": 49,
+   "words": [
+    {
+     "text": "OH,",
+     "startSec": 0.05,
+     "endSec": 0.479
+    },
+    {
+     "text": "FOR",
+     "startSec": 0.68,
+     "endSec": 0.86
+    },
+    {
+     "text": "GOD'S",
+     "startSec": 0.86,
+     "endSec": 1.36
+    },
+    {
+     "text": "SAKE.",
+     "startSec": 1.45,
+     "endSec": 1.58
+    }
+   ],
+   "whisperText": "Oh, for God's sake.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_h01_slow",
+   "file": "audio/vo/e7_h01_slow.wav",
+   "durationSec": 1.36,
+   "durationFrames": 41,
+   "words": [
+    {
+     "text": "BHAI",
+     "startSec": 0.04,
+     "endSec": 0.263
+    },
+    {
+     "text": "AM",
+     "startSec": 0.263,
+     "endSec": 0.385
+    },
+    {
+     "text": "I",
+     "startSec": 0.385,
+     "endSec": 0.465
+    },
+    {
+     "text": "REALLY",
+     "startSec": 0.465,
+     "endSec": 0.751
+    },
+    {
+     "text": "THAT",
+     "startSec": 0.751,
+     "endSec": 1.036
+    },
+    {
+     "text": "SLOW?",
+     "startSec": 1.036,
+     "endSec": 1.32
+    }
+   ],
+   "whisperText": "Why am I really that slow?",
+   "matchScore": 0.878
+  },
+  {
+   "id": "e7_p02_no",
+   "file": "audio/vo/e7_p02_no.wav",
+   "durationSec": 6.06,
+   "durationFrames": 182,
+   "words": [
+    {
+     "text": "NO.",
+     "startSec": 0.01,
+     "endSec": 0.36
+    },
+    {
+     "text": "THAT",
+     "startSec": 0.66,
+     "endSec": 0.903
+    },
+    {
+     "text": "IDIOT",
+     "startSec": 0.903,
+     "endSec": 1.247
+    },
+    {
+     "text": "FORGOT",
+     "startSec": 1.247,
+     "endSec": 1.611
+    },
+    {
+     "text": "HE",
+     "startSec": 1.611,
+     "endSec": 1.794
+    },
+    {
+     "text": "WAS",
+     "startSec": 1.794,
+     "endSec": 1.974
+    },
+    {
+     "text": "SUPPOSED",
+     "startSec": 1.974,
+     "endSec": 2.339
+    },
+    {
+     "text": "TO",
+     "startSec": 2.339,
+     "endSec": 2.524
+    },
+    {
+     "text": "RIDE",
+     "startSec": 2.524,
+     "endSec": 2.764
+    },
+    {
+     "text": "WITH",
+     "startSec": 2.764,
+     "endSec": 3.007
+    },
+    {
+     "text": "YOU.",
+     "startSec": 3.007,
+     "endSec": 3.27
+    },
+    {
+     "text": "DON'T",
+     "startSec": 3.57,
+     "endSec": 3.966
+    },
+    {
+     "text": "CHASE",
+     "startSec": 3.966,
+     "endSec": 4.274
+    },
+    {
+     "text": "HIM.",
+     "startSec": 4.274,
+     "endSec": 4.56
+    },
+    {
+     "text": "I'M",
+     "startSec": 4.86,
+     "endSec": 5.078
+    },
+    {
+     "text": "RIGHT",
+     "startSec": 5.078,
+     "endSec": 5.378
+    },
+    {
+     "text": "BEHIND",
+     "startSec": 5.378,
+     "endSec": 5.751
+    },
+    {
+     "text": "YOU.",
+     "startSec": 5.751,
+     "endSec": 6.02
+    }
+   ],
+   "whisperText": "No. That idiot forgot he was supposed to ride with you. Do not chase him. I am right behind you.",
+   "matchScore": 0.986
+  },
+  {
+   "id": "e7_r02_fast",
+   "file": "audio/vo/e7_r02_fast.wav",
+   "durationSec": 2.06,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.04,
+     "endSec": 0.41
+    },
+    {
+     "text": "I",
+     "startSec": 0.58,
+     "endSec": 0.64
+    },
+    {
+     "text": "WASN'T",
+     "startSec": 0.628,
+     "endSec": 1.089
+    },
+    {
+     "text": "EVEN",
+     "startSec": 1.089,
+     "endSec": 1.329
+    },
+    {
+     "text": "GOING",
+     "startSec": 1.329,
+     "endSec": 1.629
+    },
+    {
+     "text": "FAST!",
+     "startSec": 1.629,
+     "endSec": 2.01
+    }
+   ],
+   "whisperText": "Bye. I was not even going fast.",
+   "matchScore": 0.87
+  },
+  {
+   "id": "e7_p03_attention",
+   "file": "audio/vo/e7_p03_attention.wav",
+   "durationSec": 3.157,
+   "durationFrames": 95,
+   "words": [
+    {
+     "text": "PAY",
+     "startSec": 0.03,
+     "endSec": 0.255
+    },
+    {
+     "text": "ATTENTION.",
+     "startSec": 0.255,
+     "endSec": 0.76
+    },
+    {
+     "text": "THIS",
+     "startSec": 1.14,
+     "endSec": 1.407
+    },
+    {
+     "text": "PART",
+     "startSec": 1.407,
+     "endSec": 1.673
+    },
+    {
+     "text": "IS",
+     "startSec": 1.673,
+     "endSec": 1.94
+    },
+    {
+     "text": "SPECIFICALLY",
+     "startSec": 2.03,
+     "endSec": 2.536
+    },
+    {
+     "text": "FOR",
+     "startSec": 2.536,
+     "endSec": 2.945
+    },
+    {
+     "text": "YOU.",
+     "startSec": 2.945,
+     "endSec": 3.14
+    }
+   ],
+   "whisperText": "Pay attention, this part is specifically for you.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c02_accordion",
+   "file": "audio/vo/e7_c02_accordion.wav",
+   "durationSec": 9.47,
+   "durationFrames": 285,
+   "words": [
+    {
+     "text": "EVERY",
+     "startSec": 0.03,
+     "endSec": 0.367
+    },
+    {
+     "text": "RIDER",
+     "startSec": 0.367,
+     "endSec": 0.704
+    },
+    {
+     "text": "EXITS",
+     "startSec": 0.704,
+     "endSec": 1.147
+    },
+    {
+     "text": "THE",
+     "startSec": 1.147,
+     "endSec": 1.37
+    },
+    {
+     "text": "BEND",
+     "startSec": 1.37,
+     "endSec": 1.61
+    },
+    {
+     "text": "AT",
+     "startSec": 1.84,
+     "endSec": 2.177
+    },
+    {
+     "text": "A",
+     "startSec": 2.177,
+     "endSec": 2.257
+    },
+    {
+     "text": "DIFFERENT",
+     "startSec": 2.257,
+     "endSec": 2.42
+    },
+    {
+     "text": "TIME.",
+     "startSec": 2.42,
+     "endSec": 2.66
+    },
+    {
+     "text": "THE",
+     "startSec": 2.96,
+     "endSec": 3.04
+    },
+    {
+     "text": "FRONT",
+     "startSec": 3.04,
+     "endSec": 3.318
+    },
+    {
+     "text": "ACCELERATES",
+     "startSec": 3.318,
+     "endSec": 4.079
+    },
+    {
+     "text": "FIRST,",
+     "startSec": 4.079,
+     "endSec": 4.46
+    },
+    {
+     "text": "THE",
+     "startSec": 4.76,
+     "endSec": 4.864
+    },
+    {
+     "text": "GAP",
+     "startSec": 4.864,
+     "endSec": 5.149
+    },
+    {
+     "text": "GROWS,",
+     "startSec": 5.149,
+     "endSec": 5.59
+    },
+    {
+     "text": "AND",
+     "startSec": 5.89,
+     "endSec": 6.026
+    },
+    {
+     "text": "RIDERS",
+     "startSec": 6.026,
+     "endSec": 6.386
+    },
+    {
+     "text": "BEHIND",
+     "startSec": 6.386,
+     "endSec": 6.705
+    },
+    {
+     "text": "FEEL",
+     "startSec": 6.705,
+     "endSec": 6.945
+    },
+    {
+     "text": "PRESSURED",
+     "startSec": 6.945,
+     "endSec": 7.289
+    },
+    {
+     "text": "TO",
+     "startSec": 7.289,
+     "endSec": 7.409
+    },
+    {
+     "text": "CATCH",
+     "startSec": 7.409,
+     "endSec": 7.664
+    },
+    {
+     "text": "UP.",
+     "startSec": 7.664,
+     "endSec": 7.84
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 8.13,
+     "endSec": 8.393
+    },
+    {
+     "text": "THE",
+     "startSec": 8.393,
+     "endSec": 8.598
+    },
+    {
+     "text": "ACCORDION",
+     "startSec": 8.598,
+     "endSec": 9.3
+    },
+    {
+     "text": "EFFECT.",
+     "startSec": 9.39,
+     "endSec": 9.44
+    }
+   ],
+   "whisperText": "Every rider exits the bend at a different time. The front accelerates first, the gap grows and riders behind feel pressure to catch up. That's the accordion effect.",
+   "matchScore": 0.996
+  },
+  {
+   "id": "e7_h02_sorry",
+   "file": "audio/vo/e7_h02_sorry.wav",
+   "durationSec": 2.06,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "SORRY,",
+     "startSec": 0.01,
+     "endSec": 0.26
+    },
+    {
+     "text": "BHAI.",
+     "startSec": 0.26,
+     "endSec": 0.5
+    },
+    {
+     "text": "I",
+     "startSec": 0.94,
+     "endSec": 1.02
+    },
+    {
+     "text": "SLOWED",
+     "startSec": 1.02,
+     "endSec": 1.306
+    },
+    {
+     "text": "EVERYONE",
+     "startSec": 1.306,
+     "endSec": 1.756
+    },
+    {
+     "text": "DOWN.",
+     "startSec": 1.756,
+     "endSec": 2.02
+    }
+   ],
+   "whisperText": "Sorry bye, I slowed everyone down.",
+   "matchScore": 0.909
+  },
+  {
+   "id": "e7_p04_nothing",
+   "file": "audio/vo/e7_p04_nothing.wav",
+   "durationSec": 2.88,
+   "durationFrames": 87,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.02,
+     "endSec": 0.161
+    },
+    {
+     "text": "DID",
+     "startSec": 0.161,
+     "endSec": 0.341
+    },
+    {
+     "text": "NOTHING",
+     "startSec": 0.341,
+     "endSec": 0.761
+    },
+    {
+     "text": "WRONG.",
+     "startSec": 0.761,
+     "endSec": 1.21
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.76,
+     "endSec": 2.047
+    },
+    {
+     "text": "A",
+     "startSec": 2.047,
+     "endSec": 2.127
+    },
+    {
+     "text": "GROUP",
+     "startSec": 2.127,
+     "endSec": 2.421
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 2.421,
+     "endSec": 2.84
+    }
+   ],
+   "whisperText": "You did nothing wrong. It's a group ride.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_p05_remember",
+   "file": "audio/vo/e7_p05_remember.wav",
+   "durationSec": 1.46,
+   "durationFrames": 44,
+   "words": [
+    {
+     "text": "REMEMBER",
+     "startSec": 0.06,
+     "endSec": 0.7
+    },
+    {
+     "text": "THE",
+     "startSec": 0.7,
+     "endSec": 0.88
+    },
+    {
+     "text": "GROUP",
+     "startSec": 0.88,
+     "endSec": 1.18
+    },
+    {
+     "text": "PART?",
+     "startSec": 1.18,
+     "endSec": 1.42
+    }
+   ],
+   "whisperText": "Remember the group part?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c03_order",
+   "file": "audio/vo/e7_c03_order.wav",
+   "durationSec": 4.3,
+   "durationFrames": 129,
+   "words": [
+    {
+     "text": "HUNTER,",
+     "startSec": 0.02,
+     "endSec": 0.168
+    },
+    {
+     "text": "BEHIND",
+     "startSec": 0.168,
+     "endSec": 0.528
+    },
+    {
+     "text": "ME.",
+     "startSec": 0.528,
+     "endSec": 0.84
+    },
+    {
+     "text": "CLASSIC,",
+     "startSec": 1.16,
+     "endSec": 1.63
+    },
+    {
+     "text": "LAST.",
+     "startSec": 1.89,
+     "endSec": 2.41
+    },
+    {
+     "text": "R15,",
+     "startSec": 2.58,
+     "endSec": 3.09
+    },
+    {
+     "text": "IN",
+     "startSec": 3.09,
+     "endSec": 3.41
+    },
+    {
+     "text": "THE",
+     "startSec": 3.76,
+     "endSec": 3.9
+    },
+    {
+     "text": "MIDDLE.",
+     "startSec": 3.9,
+     "endSec": 4.26
+    }
+   ],
+   "whisperText": "Hunter behind me, classic last R15 in the middle.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_r03_why",
+   "file": "audio/vo/e7_r03_why.wav",
+   "durationSec": 0.69,
+   "durationFrames": 21,
+   "words": [
+    {
+     "text": "WHY",
+     "startSec": 0.04,
+     "endSec": 0.345
+    },
+    {
+     "text": "ME?",
+     "startSec": 0.345,
+     "endSec": 0.65
+    }
+   ],
+   "whisperText": "Why me?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c04_super",
+   "file": "audio/vo/e7_c04_super.wav",
+   "durationSec": 2.2,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "BECAUSE",
+     "startSec": 0.01,
+     "endSec": 0.371
+    },
+    {
+     "text": "APPARENTLY,",
+     "startSec": 0.371,
+     "endSec": 0.87
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.18,
+     "endSec": 1.396
+    },
+    {
+     "text": "NEED",
+     "startSec": 1.396,
+     "endSec": 1.665
+    },
+    {
+     "text": "SUPERVISION.",
+     "startSec": 1.665,
+     "endSec": 2.15
+    }
+   ],
+   "whisperText": "Because apparently, you need supervision.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c05_front",
+   "file": "audio/vo/e7_c05_front.wav",
+   "durationSec": 4.1,
+   "durationFrames": 123,
+   "words": [
+    {
+     "text": "NEW",
+     "startSec": 0.01,
+     "endSec": 0.294
+    },
+    {
+     "text": "RIDERS",
+     "startSec": 0.294,
+     "endSec": 0.687
+    },
+    {
+     "text": "NEAR",
+     "startSec": 0.687,
+     "endSec": 1.124
+    },
+    {
+     "text": "THE",
+     "startSec": 1.124,
+     "endSec": 1.343
+    },
+    {
+     "text": "FRONT.",
+     "startSec": 1.343,
+     "endSec": 1.78
+    },
+    {
+     "text": "SET",
+     "startSec": 2.12,
+     "endSec": 2.723
+    },
+    {
+     "text": "THE",
+     "startSec": 2.723,
+     "endSec": 2.903
+    },
+    {
+     "text": "PACE",
+     "startSec": 2.903,
+     "endSec": 3.22
+    },
+    {
+     "text": "TO",
+     "startSec": 3.22,
+     "endSec": 3.34
+    },
+    {
+     "text": "THEIR",
+     "startSec": 3.34,
+     "endSec": 3.64
+    },
+    {
+     "text": "ABILITY.",
+     "startSec": 3.64,
+     "endSec": 4.06
+    }
+   ],
+   "whisperText": "New riders near the front set the pace to their ability.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c06_sweep",
+   "file": "audio/vo/e7_c06_sweep.wav",
+   "durationSec": 2.36,
+   "durationFrames": 71,
+   "words": [
+    {
+     "text": "KEEP",
+     "startSec": 0.02,
+     "endSec": 0.365
+    },
+    {
+     "text": "AN",
+     "startSec": 0.365,
+     "endSec": 0.71
+    },
+    {
+     "text": "EXPERIENCED",
+     "startSec": 0.8,
+     "endSec": 1.496
+    },
+    {
+     "text": "SWEEP",
+     "startSec": 1.496,
+     "endSec": 1.899
+    },
+    {
+     "text": "AT",
+     "startSec": 1.899,
+     "endSec": 2.03
+    },
+    {
+     "text": "THE",
+     "startSec": 2.03,
+     "endSec": 2.21
+    },
+    {
+     "text": "BACK.",
+     "startSec": 2.29,
+     "endSec": 2.34
+    }
+   ],
+   "whisperText": "Keep an experienced sweep at the back.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c07_single",
+   "file": "audio/vo/e7_c07_single.wav",
+   "durationSec": 3.08,
+   "durationFrames": 93,
+   "words": [
+    {
+     "text": "SINGLE",
+     "startSec": 0.01,
+     "endSec": 0.124
+    },
+    {
+     "text": "FILE",
+     "startSec": 0.124,
+     "endSec": 0.364
+    },
+    {
+     "text": "THROUGH",
+     "startSec": 0.364,
+     "endSec": 0.773
+    },
+    {
+     "text": "BENDS,",
+     "startSec": 0.773,
+     "endSec": 1.073
+    },
+    {
+     "text": "AT",
+     "startSec": 1.073,
+     "endSec": 1.46
+    },
+    {
+     "text": "LEAST",
+     "startSec": 1.7,
+     "endSec": 2.07
+    },
+    {
+     "text": "TWO",
+     "startSec": 2.19,
+     "endSec": 2.31,
+     "interpolated": true
+    },
+    {
+     "text": "SECONDS",
+     "startSec": 2.31,
+     "endSec": 2.73
+    },
+    {
+     "text": "APART.",
+     "startSec": 2.73,
+     "endSec": 3.03
+    }
+   ],
+   "whisperText": "single file through bends at least 2 seconds apart.",
+   "matchScore": 0.953
+  },
+  {
+   "id": "e7_c08_regroup",
+   "file": "audio/vo/e7_c08_regroup.wav",
+   "durationSec": 3.95,
+   "durationFrames": 119,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.03,
+     "endSec": 0.146
+    },
+    {
+     "text": "IF",
+     "startSec": 0.146,
+     "endSec": 0.266
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.266,
+     "endSec": 0.383
+    },
+    {
+     "text": "GET",
+     "startSec": 0.383,
+     "endSec": 0.563
+    },
+    {
+     "text": "SEPARATED,",
+     "startSec": 0.563,
+     "endSec": 1.03
+    },
+    {
+     "text": "DON'T",
+     "startSec": 1.25,
+     "endSec": 1.597
+    },
+    {
+     "text": "CHASE.",
+     "startSec": 1.597,
+     "endSec": 2.06
+    },
+    {
+     "text": "REGROUP",
+     "startSec": 2.34,
+     "endSec": 2.85
+    },
+    {
+     "text": "AT",
+     "startSec": 2.96,
+     "endSec": 3.154
+    },
+    {
+     "text": "THE",
+     "startSec": 3.154,
+     "endSec": 3.334
+    },
+    {
+     "text": "AGREED",
+     "startSec": 3.334,
+     "endSec": 3.651
+    },
+    {
+     "text": "STOP.",
+     "startSec": 3.651,
+     "endSec": 3.91
+    }
+   ],
+   "whisperText": "And if you get separated, do not chase, regroup at the agreed stop.",
+   "matchScore": 0.99
+  },
+  {
+   "id": "e7_c09_failed",
+   "file": "audio/vo/e7_c09_failed.wav",
+   "durationSec": 4.02,
+   "durationFrames": 121,
+   "words": [
+    {
+     "text": "IF",
+     "startSec": 0.03,
+     "endSec": 0.146
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.146,
+     "endSec": 0.386
+    },
+    {
+     "text": "NEWEST",
+     "startSec": 0.386,
+     "endSec": 0.746
+    },
+    {
+     "text": "RIDER",
+     "startSec": 0.746,
+     "endSec": 1.114
+    },
+    {
+     "text": "HAS",
+     "startSec": 1.114,
+     "endSec": 1.352
+    },
+    {
+     "text": "TO",
+     "startSec": 1.352,
+     "endSec": 1.472
+    },
+    {
+     "text": "CHASE",
+     "startSec": 1.472,
+     "endSec": 1.772
+    },
+    {
+     "text": "YOU,",
+     "startSec": 1.772,
+     "endSec": 2.14
+    },
+    {
+     "text": "YOU'VE",
+     "startSec": 2.49,
+     "endSec": 2.997
+    },
+    {
+     "text": "FAILED",
+     "startSec": 2.997,
+     "endSec": 3.378
+    },
+    {
+     "text": "AS",
+     "startSec": 3.378,
+     "endSec": 3.674
+    },
+    {
+     "text": "A",
+     "startSec": 3.674,
+     "endSec": 3.754
+    },
+    {
+     "text": "GROUP.",
+     "startSec": 3.754,
+     "endSec": 3.97
+    }
+   ],
+   "whisperText": "If your newest rider has to chase you, you have failed as a group.",
+   "matchScore": 0.98
+  },
+  {
+   "id": "e7_r04_faster",
+   "file": "audio/vo/e7_r04_faster.wav",
+   "durationSec": 1.94,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.04,
+     "endSec": 0.38
+    },
+    {
+     "text": "CAN",
+     "startSec": 0.55,
+     "endSec": 0.939
+    },
+    {
+     "text": "WE",
+     "startSec": 0.939,
+     "endSec": 1.123
+    },
+    {
+     "text": "GO",
+     "startSec": 1.123,
+     "endSec": 1.286
+    },
+    {
+     "text": "A",
+     "startSec": 1.286,
+     "endSec": 1.366
+    },
+    {
+     "text": "LITTLE",
+     "startSec": 1.366,
+     "endSec": 1.54
+    },
+    {
+     "text": "FASTER?",
+     "startSec": 1.54,
+     "endSec": 1.9
+    }
+   ],
+   "whisperText": "Why can we go a little faster?",
+   "matchScore": 0.894
+  },
+  {
+   "id": "e7_x01_shut",
+   "file": "audio/vo/e7_x01_shut.wav",
+   "durationSec": 0.72,
+   "durationFrames": 22,
+   "words": [
+    {
+     "text": "SHUT",
+     "startSec": 0.04,
+     "endSec": 0.388
+    },
+    {
+     "text": "UP!",
+     "startSec": 0.388,
+     "endSec": 0.59
+    }
+   ],
+   "whisperText": "Shut up!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_x02_shut",
+   "file": "audio/vo/e7_x02_shut.wav",
+   "durationSec": 0.73,
+   "durationFrames": 22,
+   "words": [
+    {
+     "text": "SHUT",
+     "startSec": 0.02,
+     "endSec": 0.56
+    },
+    {
+     "text": "UP!",
+     "startSec": 0.65,
+     "endSec": 0.7
+    }
+   ],
+   "whisperText": "Shut up!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_x03_shut",
+   "file": "audio/vo/e7_x03_shut.wav",
+   "durationSec": 0.39,
+   "durationFrames": 12,
+   "words": [
+    {
+     "text": "SHUT",
+     "startSec": 0.04,
+     "endSec": 0.212
+    },
+    {
+     "text": "UP!",
+     "startSec": 0.212,
+     "endSec": 0.35
+    }
+   ],
+   "whisperText": "Shut up.",
+   "matchScore": 1.0
+  }
+ ]
+}

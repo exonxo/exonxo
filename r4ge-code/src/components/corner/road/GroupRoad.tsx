@@ -1,0 +1,55 @@
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {useSafeId} from '../../moto/ink';
+import {project} from './camera';
+import type {Projected, RoadCam} from './camera';
+import {bikePoint} from './ChaseRider';
+import type {ChaseSample} from './ChaseRider';
+import {riderInFrame, riderShadow, riderSvg} from './GroupRider';
+import {DEFAULT_SUN_BEARING} from './light';
+import {RoadScene} from './RoadScene';
+import {SEATING, WHO} from './riderParts';
+import type {ChaseWho} from './riderParts';
+
+export type GroupRiderDef = {who: ChaseWho; sample: ChaseSample};
+export type GroupRoadProps = {
+  cam: RoadCam;
+  riders: GroupRiderDef[];
+  time?: 'day' | 'sunset';
+  /** sunset: where the sun stands, degrees in the same sense as `cam.yaw` (default 8 = ahead on the first straight). Near cam.yaw = in frame */
+  sunBearing?: number;
+  /** headlamps lit (default true) */
+  headlights?: boolean;
+  /** SVG drawn flat on the tarmac, under everything that stands up */
+  onRoad?: React.ReactNode;
+  /** SVG nodes in screen pixels (1080 x 1920), over the whole scene */
+  children?: React.ReactNode;
+};
+export type RiderAnchors = {helmetTop: Projected; bikeCentre: Projected; frontWheel: Projected; rearWheel: Projected; /** projected height of bike + rider, px */ height: number};
+/** Screen points of a rider for pinning labels. Each carries `visible` (false = behind the camera), `scale` (px per metre) and `depth`. */
+export const riderAnchors = (who: ChaseWho, sample: ChaseSample, cam: RoadCam): RiderAnchors => {
+  const seat = SEATING[WHO[who].bike];
+  const at = (q: [number, number, number]) => project(cam, bikePoint(who, sample, q));
+  const helmetTop = at([0, seat.hipY - 86, seat.hipZ + 29]);
+  return {helmetTop, bikeCentre: at([0, -62, seat.wheelbase / 2]), frontWheel: at([0, 0, seat.wheelbase]), rearWheel: at([0, 0, 0]), height: helmetTop.scale * 1.76};
+};
+/**
+ * The whole group on the one road, from any camera: every rider with shadow, lean, lamps and turning wheels, painted far
+ * to near together with the trees. A rider behind the lens or outside the frame costs next to nothing.
+ */
+export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', sunBearing = DEFAULT_SUN_BEARING, headlights = true, onRoad, children}) => {
+  const uid = useSafeId();
+  const light = {time, sunBearing, headlight: headlights};
+  const seen = riders.map((r, i) => ({...r, i})).filter((r) => riderInFrame(r.sample, cam));
+  return (
+    <AbsoluteFill>
+      <RoadScene
+        cam={cam} time={time} sunBearing={sunBearing} onRoad={onRoad} extended
+        flatSvg={seen.map((r) => riderShadow(r.who, r.sample, cam, light, `${uid}${r.i}`)).join('')}
+        sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light)}))}
+      >
+        {children}
+      </RoadScene>
+    </AbsoluteFill>
+  );
+};

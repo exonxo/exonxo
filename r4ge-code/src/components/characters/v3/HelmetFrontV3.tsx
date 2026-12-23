@@ -8,6 +8,7 @@ import {EXTRA_COLORS} from '../parts/extras';
 import {COOL, S, bevelOf, cutOf, rimOf} from './shade';
 import {VisorGlass, visorKindOf} from './Visor';
 import {hash01} from './build';
+import {HelmetX} from '../parts/HelmetX';
 
 /** Same frame as parts/HelmetFront: origin = helmet centre, shell ±14.4 wide, y −16.2 … +17.4, neck pivot (0, 16). */
 const SHELL =
@@ -132,18 +133,21 @@ export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: num
       {/* crown intakes + brow vent */}
       <g clipPath={`url(#${uid}-s)`}>
         <g transform={face}>
-          {!h.stripe && (
+          {!h.stripe && !has(look, 'helmet-x') && (
             <g>
               <rect x={-2.8} y={-14.8} width={5.6} height={3.4} rx={1.2} fill={h.accent} strokeWidth={DETAIL} />
               <path d="M -1.6 -13.8 L 1.6 -13.8 M -1.6 -12.6 L 1.6 -12.6" stroke={accentLit} strokeWidth={0.4} />
             </g>
           )}
-          {[-1, 1].map((s) => (
+          {!has(look, 'helmet-x') && [-1, 1].map((s) => (
             <g key={s}>
               <path d={`M ${s * 5} -13.6 L ${s * 8.2} -12 L ${s * 8} -10.6 L ${s * 4.8} -11.8 Z`} fill={h.accent} strokeWidth={DETAIL * 0.8} />
               <path d={`M ${s * 5.4} -12.6 L ${s * 7.6} -11.5`} stroke={accentLit} strokeWidth={0.35} />
             </g>
           ))}
+          {/* Newbie: painted X on the brow (the ones on the sides roll into view as the head turns) */}
+          {has(look, 'helmet-x') && <HelmetX y={-12.2} w={5.6} h={3.9} s={2.5} />}
+          {has(look, 'helmet-x') && ex > 0 && <HelmetX x={-sg * 14.2} y={-1} w={1.4 + ex * 1.8} h={4.2} s={2} />}
           {/* visor gasket */}
           <path d={VISOR} fill={INK} strokeWidth={2.8} />
         </g>

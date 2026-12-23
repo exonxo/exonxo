@@ -1,4 +1,4 @@
-export type CockpitBike = 'ronin' | 'r15' | 'cb350rs' | 'classic' | 'himalayan' | 'xpulse210';
+export type CockpitBike = 'ronin' | 'r15' | 'cb350rs' | 'classic' | 'himalayan' | 'xpulse210' | 'hunter350';
 
 /** Everything the rider's-view cockpit can show. All optional: the defaults read as a calm 60 km/h cruise. */
 export type CockpitProps = {
@@ -44,10 +44,12 @@ const RPM_PER_KMH: Record<CockpitBike, number[]> = {
   classic: [210, 136, 99, 78, 65],
   himalayan: [230, 152, 112, 90, 76, 66],
   xpulse210: [270, 176, 130, 104, 88, 77],
+  hunter350: [208, 134, 98, 77, 64],
 };
 export const REDLINE: Record<CockpitBike, {max: number; red: number}> = {
   ronin: {max: 10000, red: 9000}, r15: {max: 12000, red: 11000},
   cb350rs: {max: 7000, red: 6000}, classic: {max: 7000, red: 6000}, himalayan: {max: 9000, red: 8000}, xpulse210: {max: 10000, red: 9000},
+  hunter350: {max: 7000, red: 6000},
 };
 
 export const defaultGear = (bike: CockpitBike, speed: number): number | 'N' => {
@@ -56,7 +58,7 @@ export const defaultGear = (bike: CockpitBike, speed: number): number | 'N' => {
   return 1 + steps.filter((s) => speed >= s).length;
 };
 export const defaultRpm = (bike: CockpitBike, speed: number, gear: number | 'N') => {
-  const idle = bike === 'r15' ? 1500 : bike === 'cb350rs' || bike === 'classic' ? 1100 : 1400;
+  const idle = bike === 'r15' ? 1500 : bike === 'cb350rs' || bike === 'classic' || bike === 'hunter350' ? 1100 : 1400;
   if (gear === 'N') return idle;
   const t = RPM_PER_KMH[bike];
   return Math.min(REDLINE[bike].max, Math.max(idle, speed * t[Math.max(0, Math.min(t.length - 1, gear - 1))]));

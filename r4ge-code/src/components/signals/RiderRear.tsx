@@ -88,7 +88,7 @@ export type RiderRearProps = {
 
 /** 'cb350rs' (and the other crew bikes with a solid model) are drawn by CrewRear */
 export type RearBike = 'ronin' | 'r15' | 'classic' | CrewRearBike;
-type CrewRearBike = 'cb350rs' | 'himalayan' | 'xpulse210';
+type CrewRearBike = 'cb350rs' | 'himalayan' | 'xpulse210' | 'hunter350';
 
 export const RIDER_REAR_VIEWS = {rear34: {yaw: 11, pitch: 6}, rear: {yaw: 0, pitch: 6}} as const;
 
@@ -209,12 +209,28 @@ const XPULSE_SK: Skel = {
   legDy: -2,
   tailLamp: [0, -91.8, -30.8],
 };
-const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK, classic: CLASSIC_SK, cb350rs: CB350_SK, himalayan: HIMALAYAN_SK, xpulse210: XPULSE_SK};
+// Hunter 350 (hip (38, −88), 14° lean, grips (91, −103.4), pegs (50, −36)): lower bar than the CB350RS, a touch further back.
+const HUNTER_SK: Skel = {
+  ...RONIN_SK,
+  SHOULDER: [19.6, -137, 61],
+  HEAD: [0, -161, 68],
+  HIP: [11.5, -88, 38],
+  KNEE: [21, -85.5, 75],
+  ANKLE: [18, -40.5, 55],
+  L_GRIP_WRIST: [-35, -105.6, 85],
+  R_GRIP_WRIST: [35, -105.6, 85],
+  dz: -1,
+  legDz: -2,
+  legDy: 3.5,
+  tailLamp: [0, -82.4, -17.3],
+};
+const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK, classic: CLASSIC_SK, cb350rs: CB350_SK, himalayan: HIMALAYAN_SK, xpulse210: XPULSE_SK, hunter350: HUNTER_SK};
 type RearLayer = {c: Cam; brake?: boolean; bob?: number};
 const CREW_REAR: Record<CrewRearBike, {Far: React.FC<RearLayer & {part: 'front' | 'mid' | 'rear'}>; Near: React.FC<RearLayer>; Shadow: React.FC<{c: Cam; o?: number}>}> = {
   cb350rs: {Far: (p) => <CrewFar bike="cb350rs" {...p} />, Near: (p) => <CrewNear bike="cb350rs" {...p} />, Shadow: (p) => <CrewShadow bike="cb350rs" {...p} />},
   himalayan: {Far: (p) => <CrewFar bike="himalayan" {...p} />, Near: (p) => <CrewNear bike="himalayan" {...p} />, Shadow: (p) => <CrewShadow bike="himalayan" {...p} />},
   xpulse210: {Far: (p) => <CrewFar bike="xpulse210" {...p} />, Near: (p) => <CrewNear bike="xpulse210" {...p} />, Shadow: (p) => <CrewShadow bike="xpulse210" {...p} />},
+  hunter350: {Far: (p) => <CrewFar bike="hunter350" {...p} />, Near: (p) => <CrewNear bike="hunter350" {...p} />, Shadow: (p) => <CrewShadow bike="hunter350" {...p} />},
 };
 
 type ArmState = {u: P3; f: P3; hf: P3; palm: P3; kind: HandArtKind};
@@ -237,7 +253,7 @@ const gripsOf = (sk: Skel, out = 0, dropL = 0) => ({
   R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45 + 0.5 * out, 1, -0.3]),
 });
 type Grips = ReturnType<typeof gripsOf>;
-const GRIPS: Record<RearBike, Grips> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK), cb350rs: gripsOf(CB350_SK), himalayan: gripsOf(HIMALAYAN_SK), xpulse210: gripsOf(XPULSE_SK)};
+const GRIPS: Record<RearBike, Grips> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK), cb350rs: gripsOf(CB350_SK), himalayan: gripsOf(HIMALAYAN_SK), xpulse210: gripsOf(XPULSE_SK), hunter350: gripsOf(HUNTER_SK)};
 
 /**
  * ART-V3: the skeleton re-built for a look with traits (shoulder width, torso height, posture). The grips
@@ -357,7 +373,7 @@ const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1;
       <Limb pts={[E2, C2]} w={9.8 * k} fill={j.base} />
       {/* elbow armour (V3: a stitched patch on leather / worn textile, nothing on a hoodie sleeve) */}
       <g transform={`translate(${E2[0]} ${E2[1]}) rotate(${ua})`}>
-        {cut === 'hoodie' ? (
+        {cut === 'hoodie' || cut === 'plain' ? (
           <path d={`M -3 ${-3.6 * k} C -1 -1 -1 1 -3 ${3.6 * k} M 0.4 ${-4 * k} C 2 -1 2 1 0.4 ${4 * k}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.6} />
         ) : cut === 'boxy' || cut === 'loose' ? (
           <>
@@ -372,7 +388,17 @@ const Arm: React.FC<{c: Cam; look: RiderLook; S: P3; st: ArmState; side: -1 | 1;
         )}
       </g>
       {/* shoulder armour cap */}
-      {cut === 'hoodie' ? (
+      {cut === 'plain' ? (
+        // soft textile shoulder with one piped seam and a reflective band below it
+        <g transform={`translate(${S2[0] + (E2[0] - S2[0]) * 0.12} ${S2[1] + (E2[1] - S2[1]) * 0.12}) rotate(${ua - 90}) scale(${side * 0.82 * padK} ${0.82 * padK})`}>
+          <path d="M -8 -3.2 C -8.2 -8 7.2 -9 8 -3.4 C 8.6 1.6 6.4 5.6 0 6.4 C -6.6 5.6 -8.4 2 -8 -3.2 Z" fill={lightOf(j.base, 0.08)} stroke={INK} strokeWidth={CONTOUR} />
+          <path d="M -7.2 1.4 C -3 4 3 4 7.4 1" fill="none" stroke={INK} strokeWidth={1.8} />
+          <path d="M -7.2 1.4 C -3 4 3 4 7.4 1" fill="none" stroke={j.panel} strokeWidth={1} />
+          <path d="M 2 -7.4 C 6 -6.8 7.6 -4.8 7.8 -2" fill="none" stroke={rimC} strokeWidth={0.8} />
+          <path d="M -7 12.6 L 7 12.6" stroke={INK} strokeWidth={3.6} strokeLinecap="butt" />
+          <path d="M -7 12.6 L 7 12.6" stroke="#E9EEF2" strokeWidth={2.6} strokeLinecap="butt" />
+        </g>
+      ) : cut === 'hoodie' ? (
         <g transform={`translate(${S2[0] + (E2[0] - S2[0]) * 0.12} ${S2[1] + (E2[1] - S2[1]) * 0.12}) rotate(${ua - 90}) scale(${side * 0.82} 0.82)`}>
           <path d="M -7.2 3.4 C -3 5.6 3 5.6 7.4 3" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.75} />
           <path d="M -6.8 5 C -3 7 3 7 7 4.6" fill="none" stroke={lightOf(j.base, 0.3)} strokeWidth={0.3} strokeDasharray="1 0.8" />
@@ -433,6 +459,24 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel; k?: number; d
       <path d={`M ${heel[0] - w1 + 1} ${heel[1] - 3.4} C ${heel[0] - 2} ${heel[1] - 4.6} ${heel[0] + 2} ${heel[1] - 4.6} ${heel[0] + w1 - 1} ${heel[1] - 3.4}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
       <path d={`M ${heel[0] - w1 + 0.4} ${heel[1] + 2.4} C ${heel[0] - 2} ${heel[1] + 3.6} ${heel[0] + 2} ${heel[1] + 3.6} ${heel[0] + w1 - 0.4} ${heel[1] + 2.4}`} fill="none" stroke={INK} strokeWidth={2.2} />
       <path d={`M ${top[0] + w0 - 1.4} ${top[1] + 3.4} L ${heel[0] + w1 - 1} ${heel[1] - 4}`} stroke={rimB} strokeWidth={0.7} opacity={0.8} />
+      {gearOf(look).pants === 'denim' && (
+        // ordinary jeans fall over the boot: hem at the ankle, not a tall shaft
+        (() => {
+          const hx = top[0] + (heel[0] - top[0]) * 0.72;
+          const hy = top[1] + (heel[1] - top[1]) * 0.6;
+          const kx = top[0] + (K[0] - top[0]) * 0.18;
+          const ky = top[1] + (K[1] - top[1]) * 0.18;
+          return (
+            <g>
+              <path d={`M ${kx - 6.5 * k} ${ky} L ${hx - 6.7} ${hy} C ${hx - 2} ${hy + 1.6} ${hx + 2} ${hy + 1.6} ${hx + 6.7} ${hy} L ${kx + 6.5 * k} ${ky} Z`} fill={look.pants} />
+              <path d={`M ${kx - 6.5 * k} ${ky} L ${hx - 6.7} ${hy} L ${hx - 1.6} ${hy + 1.1} L ${kx - 2.4 * k} ${ky} Z`} fill={shadowOf(look.pants)} />
+              <path d={`M ${kx - 6.5 * k} ${ky} L ${hx - 6.7} ${hy} C ${hx - 2} ${hy + 1.6} ${hx + 2} ${hy + 1.6} ${hx + 6.7} ${hy} L ${kx + 6.5 * k} ${ky}`} fill="none" stroke={INK} strokeWidth={CONTOUR} />
+              <path d={`M ${hx - 6} ${hy - 1.5} C ${hx - 2} ${hy} ${hx + 2} ${hy} ${hx + 6} ${hy - 1.5}`} fill="none" stroke="#C98A3A" strokeWidth={0.35} strokeDasharray="1 0.8" strokeLinecap="butt" />
+              <path d={`M ${hx - 4.6} ${hy - 6} C ${hx - 1.6} ${hy - 4.6} ${hx + 1} ${hy - 4.6} ${hx + 3.4} ${hy - 5.8}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.6} />
+            </g>
+          );
+        })()
+      )}
       {dust > 0 && <path d={boot} fill="#B99C74" opacity={0.42 * dust} />}
     </g>
   );

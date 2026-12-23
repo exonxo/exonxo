@@ -1,3 +1,4 @@
+import {OUTRO} from '../../components/hud/series';
 import {sec} from '../../lib/time';
 import script from './vo-script.json';
 import timings from './vo-timings.json';
@@ -13,7 +14,7 @@ export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lin
 
 const FPS = 30;
 /** Last beat: the end card (RIDE WITH SKILL. NOT EGO.). */
-export const END_LEN = 100;
+export const END_LEN = OUTRO.LEN;
 
 export const SCENE_ORDER = ['open', 'why', 'slow', 'look', 'press', 'roll', 'save', 'practice', 'again'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];

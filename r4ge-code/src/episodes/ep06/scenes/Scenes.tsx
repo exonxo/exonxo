@@ -6,14 +6,14 @@ import {RUN_LATIF_BAD, RUN_LATIF_GOOD, sampleRun, type RunDef} from '../../../co
 import {ChaseShot, RiderViewRoad, bikePoint, cameraA, helmetPoint, lastInLaneFrame, project, type ChaseWho} from '../../../components/corner/road';
 import {C4, Stage, T, pk} from '../../../components/edu4/kit';
 import {ThrottleHandAnimation} from '../../../components/edu5/instruments';
-import {SeriesTag} from '../../../components/hud/ep02/common';
+import {SeriesIntro, SeriesOutro} from '../../../components/hud/series';
 import {Cockpit} from '../../../components/moto/cockpit';
 import {EASE, ramp} from '../../../lib/anim';
 import {Inset} from '../../ep03b/scenes/b_insets';
 import {AGAIN, LOOK, OPEN, PRESS, ROLL, RUN_BLIND, RUN_COUNTER, RUN_LATIF_SLOW, RUN_LOOK, RUN_MID, RUN_ROLL, RUN_SEE, RUN_SLOW, SAVE, SLOW, TRACTOR_S, WHY, armsFrame, pressDemo, slowReplayFrame} from '../beats';
 import {SCENES} from '../timeline';
 import {DialChip, FrameSvg, LOOKS, StepHead, useSF} from './common';
-import {EndCard, Pad, SideTrack} from './Own';
+import {Pad, SideTrack} from './Own';
 
 /** screen position of the helmet / a point on the bike in Camera A for this run frame */
 const pin = (who: ChaseWho, run: RunDef, frame: number) => {
@@ -40,11 +40,8 @@ export const Open: React.FC = () => {
     <AbsoluteFill>
       <ChaseShot who="LATIF" run={RUN_LATIF_BAD} frame={rf} projected="wide" eyeLine projectSeconds={4} reveal={0.45 + 0.55 * ramp(f, 0, 22, EASE.out)} />
       <AbsoluteFill style={{opacity: ramp(f, OPEN.FREEZE, OPEN.FREEZE + 3) * 0.22, background: '#0D0D0D'}} />
-      <AbsoluteFill style={{background: C4.red, height: 420, transform: 'none'}}>
-        <SeriesTag size={30} ink="#FFFFFF" wordmark="white" ep="EP. 06" style={{position: 'absolute', left: 72, top: 262}} />
-      </AbsoluteFill>
+      <SeriesIntro f={f} ep="EP. 06" title={['CORNERING 101']} />
       <FrameSvg>
-        <T x={72} y={384} t="CORNERING 101" size={78} face="head" anchor="start" fill="#FFFFFF" maxW={900} rc="op-t" />
         <DialChip x={868} y={520} kmh={p.s.speedKmh} gear={p.s.gear} k={pk(f, 6, 8)} />
         <MistakeTags k={[pk(f, OPEN.TAGS[0], 8), pk(f, OPEN.TAGS[1], 8), pk(f, OPEN.TAGS[2], 8)]} at={[[72, 500], [72, 600], [72, 700]]} to={[[730, 520], p.helmet, p.elbow]} pulse={named >= 0 ? {i: named, k: 0.5 + 0.5 * Math.sin((f - at) / 2.4) * (1 - ramp(f, at + 24, at + 34))} : undefined} />
         <Stamp text={'NEXT STOP:\nOTHER LANE'} color="red" k={ramp(f, OPEN.STAMP, OPEN.STAMP + 9)} y={900} x={650} size={84} maxW={700} />
@@ -259,7 +256,7 @@ export const Practice: React.FC = () => <Pad f={useSF()} />;
 /* ---------- 9. the same corner, the same camera ---------- */
 export const Again: React.FC = () => {
   const f = useSF();
-  if (f >= AGAIN.END) return <EndCard f={f - AGAIN.END} line2={AGAIN.LINE2 - AGAIN.END} handle={AGAIN.HANDLE - AGAIN.END} />;
+  if (f >= AGAIN.END) return <SeriesOutro f={f - AGAIN.END} lines={['RIDE WITH SKILL.', 'NOT EGO.']} backdrop={<ChaseShot who="LATIF" run={RUN_LATIF_GOOD} frame={AGAIN.END - 1} />} />;
   const p = pin('LATIF', RUN_LATIF_GOOD, f);
   return (
     <AbsoluteFill>

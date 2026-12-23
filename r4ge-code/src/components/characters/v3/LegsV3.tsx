@@ -24,7 +24,7 @@ export const legGeo = (sk: Skel, px: number, py: number) => {
 
 type BootP = {look: RiderLook; kit: Kit; sk: Skel; s: number; toe: number};
 
-/** One boot, drawn round the fixed ankle. Five real types: race, classic lace-up, ADV, short shoe, MX. */
+/** One boot, drawn round the fixed ankle. Six real types: race, classic lace-up, ADV, short shoe, MX, pull-on. */
 const Boot: React.FC<BootP> = ({look, kit, sk, s, toe}) => {
   const b = look.boots;
   const far = s < 0;
@@ -34,7 +34,7 @@ const Boot: React.FC<BootP> = ({look, kit, sk, s, toe}) => {
   const t = s * toe;
   const type = kit.boots;
   const hw = type === 'mx' ? 8.3 : type === 'short' ? 6.9 : 7.2 + (sk.limb - 1) * 3;
-  const top = type === 'mx' ? -42 : type === 'adv' ? -38 : type === 'race' ? -36 : type === 'classic' ? -31 : -22;
+  const top = type === 'mx' ? -42 : type === 'adv' ? -38 : type === 'race' ? -36 : type === 'classic' ? -31 : type === 'pull' ? -26 : -22;
   const cut = cutOf(base);
   const rim = rimOf(b.base);
   const metal = kit.metal;
@@ -118,16 +118,26 @@ const Boot: React.FC<BootP> = ({look, kit, sk, s, toe}) => {
           <circle cx={c + o * (hw - 2)} cy={-13.6} r={1.9} fill={mix(base, '#000', 0.2)} strokeWidth={DETAIL} />
         </g>
       )}
+      {type === 'pull' && (
+        <g>
+          {/* plain pull-on boot: elastic gusset on the outside, ankle strap with a buckle, creases over the instep */}
+          <path d={`M ${c + o * 1.6} ${top} L ${c + o * (hw - 1.2)} ${top} L ${c + o * (hw - 2)} -13 C ${c + o * 3.6} -11.6 ${c + o * 2.2} -12.6 ${c + o * 1.8} -15 Z`} fill={acc} strokeWidth={DETAIL} />
+          {[0, 1, 2].map((i) => <path key={i} d={`M ${c + o * (2.6 + i * 1.3)} ${top + 1} L ${c + o * (2.7 + i * 1.2)} -14`} stroke={INK} strokeWidth={0.35} opacity={0.6} />)}
+          {buckle(-14.4, 0)}
+          <path d={`M ${c - hw + 1} -11.6 C ${c - 2} -10 ${c + 2} -10 ${c + hw - 1} -11.6`} fill="none" strokeWidth={DETAIL} opacity={0.6} />
+        </g>
+      )}
       {/* foot */}
       <path d={foot} fill={base} strokeWidth={CONTOUR} />
       <path d={`M ${c - hw - 0.6} ${footTop} L ${c - hw * 0.3} ${footTop} L ${c - hw * 0.3 + t * 0.4} 0.6 L ${c - hw - 1.4 + t} 0.6 C ${c - hw - 2.4 + t} -2.6 ${c - hw - 2 + t} -7 ${c - hw - 0.6} ${footTop} Z`} fill={cut} stroke="none" />
       {/* toe cap */}
-      <path d={`M ${c - 5.4 + t} -6.4 C ${c - 3 + t} -8.6 ${c + 3 + t} -8.6 ${c + 5.4 + t} -6.4 L ${c + hw + 1.2 + t} -1.6 L ${c - hw - 1.2 + t} -1.6 Z`} fill={type === 'mx' ? '#8D9298' : acc} strokeWidth={DETAIL} />
-      {(type === 'classic' || type === 'short') && <Stitch d={`M ${c - 5 + t} -5.8 C ${c - 3 + t} -7.8 ${c + 3 + t} -7.8 ${c + 5 + t} -5.8`} on={acc} />}
+      <path d={`M ${c - 5.4 + t} -6.4 C ${c - 3 + t} -8.6 ${c + 3 + t} -8.6 ${c + 5.4 + t} -6.4 L ${c + hw + 1.2 + t} -1.6 L ${c - hw - 1.2 + t} -1.6 Z`} fill={type === 'mx' ? '#8D9298' : type === 'pull' ? mix(base, '#000', 0.12) : acc} strokeWidth={DETAIL} />
+      {(type === 'classic' || type === 'short' || type === 'pull') && <Stitch d={`M ${c - 5 + t} -5.8 C ${c - 3 + t} -7.8 ${c + 3 + t} -7.8 ${c + 5 + t} -5.8`} on={acc} />}
       {type === 'race' && <path d={`M ${c + o * (hw - 0.2) + t} -6.6 l ${o * 2.2} 1 l ${o * 0.2} 3.2 l ${-o * 2.6} 0.4 Z`} fill={metal} strokeWidth={0.4} />}
       {/* sole */}
       <rect x={c - hw - 1.6 + t} y={-2.4} width={2 * hw + 3.2} height={type === 'adv' || type === 'mx' ? 4 : 3.4} rx={1.2} fill={INK} stroke="none" />
       {(type === 'adv' || type === 'mx') && [-5, -2, 1, 4].map((x) => <rect key={x} x={c + x + t} y={0.2} width={1.3} height={1.6} fill="#3A3C40" stroke="none" />)}
+      {type === 'pull' && <path d={`M ${c - hw - 1.2 + t} -2.3 L ${c + hw + 1.2 + t} -2.3`} stroke="#D9C29A" strokeWidth={0.7} />}
       {type === 'classic' && <path d={`M ${c - hw - 1.2 + t} -2.3 L ${c + hw + 1.2 + t} -2.3`} stroke="#B48A5A" strokeWidth={0.5} />}
       {/* warm rim, sun side */}
       <path d={`M ${c + hw - 1.6} ${top + 1.6} L ${c + hw - 0.9} -12`} fill="none" stroke={rim} strokeWidth={0.8} opacity={far ? 0.6 : 0.95} />
@@ -182,6 +192,13 @@ const Knee: React.FC<KneeP> = ({look, kit, sk, s, at}) => {
           <path d="M -7.4 -4 L -9.4 -3.6 M 7.4 -4 L 9.4 -3.6" stroke={INK} strokeWidth={1.6} />
         </g>
       )}
+      {kit.pants === 'denim' && (
+        // ordinary jeans: no panel, no plate. The knee has faded and the cloth breaks in two soft folds
+        <g>
+          <ellipse cx={0.6} cy={-1} rx={4.6} ry={6.4} fill={lightOf(pant, 0.16)} opacity={0.7} stroke="none" />
+          <path d="M -6.4 5.4 C -2.4 7.6 2 7.4 5.8 5 M -5.4 8.4 C -2 9.8 1.4 9.6 4 8.2 M 6.6 -6 C 4.2 -5 2.6 -5.2 1 -6.2" fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />
+        </g>
+      )}
       {(kit.pants === 'classic' || kit.pants === 'jeans' || kit.pants === 'cargo') && (
         <g>
           {/* armour worn inside: only the stitched knee panel shows */}
@@ -205,14 +222,16 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
   const legs = legGeo(sk, px, py);
   const H = sk.hipY + py;
   const pw = sk.pelvis;
-  const thigh = (18 + sk.belly * 1.4) * sk.limb;
-  const shin = (kit.pants === 'jeans' ? 15.4 : kit.pants === 'mx' ? 15.6 : 14.6) * sk.limb;
+  const thigh = (18 + sk.belly * 1.4) * sk.limb + (kit.pants === 'denim' ? 0.8 : 0);
+  const denim = kit.pants === 'jeans' || kit.pants === 'denim';
+  const shin = (kit.pants === 'jeans' ? 15.4 : kit.pants === 'denim' ? 14.8 : kit.pants === 'mx' ? 15.6 : 14.6) * sk.limb;
   const tilt = -px * 0.42;
+  const rise = denim && kit.jacket === 'plain' ? 1.4 : 6; // a waist-length jacket: the jeans start under its hem band
   const pelvis =
-    `M ${px - pw} ${H - 6 - tilt} L ${px + pw} ${H - 6 + tilt} L ${px + pw} ${H + 5 + tilt} ` +
+    `M ${px - pw} ${H - rise - tilt} L ${px + pw} ${H - rise + tilt} L ${px + pw} ${H + 5 + tilt} ` +
     `C ${px + pw * 0.68} ${H + 7.4} ${px + pw * 0.28} ${H + 9} ${px} ${H + 10.4} C ${px - pw * 0.28} ${H + 9} ${px - pw * 0.68} ${H + 7.4} ${px - pw} ${H + 5 - tilt} Z`;
   const dark = isDark(p);
-  const seamAt = kit.pants === 'jeans' ? 0.62 : kit.pants === 'race' ? undefined : 0.55;
+  const seamAt = denim ? 0.62 : kit.pants === 'race' ? undefined : 0.55;
   const piping = kit.pants === 'race' && hasTrait(look, 'neon-piping') ? {color: '#9CC2FF', at: 0.55, w: 0.6, glow: true} : undefined;
   const belt = kit.jacket === 'tight' || kit.jacket === 'race';
   return (
@@ -255,7 +274,14 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
       </g>
       {/* fly, pockets, crotch tension folds */}
       <path d={`M ${px} ${H - 1} L ${px} ${H + 9.6}`} strokeWidth={DETAIL} />
-      {kit.pants === 'jeans' && <Stitch d={`M ${px + 1.3} ${H - 1} C ${px + 1.5} ${H + 4} ${px + 1} ${H + 6.4} ${px} ${H + 7.6}`} on="#6A4A10" />}
+      {denim && <Stitch d={`M ${px + 1.3} ${H - 1} C ${px + 1.5} ${H + 4} ${px + 1} ${H + 6.4} ${px} ${H + 7.6}`} on="#6A4A10" />}
+      {kit.pants === 'denim' && [-1, 1].map((s) => (
+        <g key={'dn' + s}>
+          {/* twin orange stitching on the front pockets, rivet, thigh fade */}
+          <Stitch d={`M ${px + s * pw * 0.9} ${H + 1 + s * tilt} C ${px + s * pw * 0.66} ${H + 1.8} ${px + s * pw * 0.48} ${H + 3.4} ${px + s * pw * 0.42} ${H + 5.6}`} on="#6A4A10" />
+          <circle cx={px + s * pw * 0.48} cy={H + 5.2} r={0.55} fill="#C98A3A" strokeWidth={0.25} />
+        </g>
+      ))}
       {[-1, 1].map((s) => (
         <g key={'pk' + s}>
           <path d={`M ${px + s * pw * 0.94} ${H - 0.6 + s * tilt} C ${px + s * pw * 0.7} ${H + 0.2} ${px + s * pw * 0.52} ${H + 2} ${px + s * pw * 0.48} ${H + 4.6}`} fill="none" strokeWidth={DETAIL} opacity={0.75} />
@@ -273,6 +299,12 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
             <path d={`M ${l.knee[0] - l.s * shin * 0.5} ${l.knee[1] - 10} c ${l.s * 2.4} 1 ${l.s * 3} 2.4 ${l.s * 3.4} 3.6`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />
             <path d={`M ${l.knee[0] - l.s * shin * 0.5} ${l.knee[1] + 11} c ${l.s * 2.2} -1 ${l.s * 3} -2 ${l.s * 3.6} -3.4`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />
             <path d={`M ${low[0] - shin * 0.42} ${low[1] + 6} c 2.4 1.2 4.4 1.2 ${shin * 0.6} 0.2`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.5} />
+            {kit.pants === 'denim' && (
+              <g>
+                <path d={`M ${mid[0] + 1} ${mid[1] - 9} C ${mid[0] + 3.4} ${mid[1] - 3} ${mid[0] + 3} ${mid[1] + 6} ${mid[0] + 1} ${mid[1] + 11} C ${mid[0] - 2} ${mid[1] + 5} ${mid[0] - 1.6} ${mid[1] - 4} ${mid[0] + 1} ${mid[1] - 9} Z`} fill={lightOf(base, 0.2)} opacity={0.6} stroke="none" />
+                <path d={`M ${low[0] - shin * 0.4} ${low[1] + 1} c 2.6 1.6 5 1.4 ${shin * 0.66} -0.4 M ${low[0] - shin * 0.36} ${low[1] - 5} c 2 1 3.6 1 ${shin * 0.4} 0`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.45} />
+              </g>
+            )}
             {kit.pants === 'cargo' && (
               <g transform={`translate(${mid[0] + l.s * thigh * 0.2} ${mid[1] + 1})`}>
                 {/* cargo pocket on the thigh */}
@@ -304,22 +336,31 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
         <Boot key={'b' + l.s} look={look} kit={kit} sk={sk} s={l.s} toe={l.toe} />
       ))}
       {/* trouser cuffs worn OVER the boot (riding jeans, classic trousers) */}
-      {(kit.pants === 'jeans' || kit.pants === 'classic') &&
+      {(denim || kit.pants === 'classic') &&
         legs.map((l) => {
           const far = l.s < 0;
           const base = far ? farOf(p) : p;
           const c = l.s * sk.feet;
           const w = shin * 0.5 + 1.1;
-          const y = kit.pants === 'jeans' ? -19 : -24;
+          const y = kit.pants === 'jeans' ? -19 : kit.pants === 'denim' ? -17.6 : -24;
           return (
             <g key={'cf' + l.s}>
+              {kit.pants === 'denim' && <path d={`M ${c - shin * 0.48} ${y - 12} L ${c + shin * 0.48} ${y - 12} L ${c + w} ${y} L ${c - w} ${y} Z`} fill={base} stroke="none" />}
               <path d={`M ${c - w + 1} ${y - 8} L ${c + w - 1} ${y - 8} L ${c + w} ${y} L ${c - w} ${y} Z`} fill={base} stroke="none" />
+              {kit.pants === 'denim' && <path d={`M ${c - shin * 0.48} ${y - 12} L ${c - shin * 0.12} ${y - 12} L ${c - w * 0.3} ${y + 0.6} L ${c - w + 0.4} ${y} Z`} fill={cutOf(base)} stroke="none" />}
               <path d={`M ${c - w + 1} ${y - 8} L ${c - w} ${y} M ${c + w - 1} ${y - 8} L ${c + w} ${y}`} strokeWidth={CONTOUR} />
               {kit.pants === 'jeans' ? (
                 <g>
                   {/* rolled cuff showing the lighter inside of the denim */}
                   <path d={`M ${c - w - 0.5} ${y - 3.2} L ${c + w + 0.5} ${y - 3.2} L ${c + w + 0.5} ${y + 0.6} L ${c - w - 0.5} ${y + 0.6} Z`} fill={lightOf(base, 0.28)} strokeWidth={CONTOUR} />
                   <Stitch d={`M ${c - w} ${y - 1.4} L ${c + w} ${y - 1.4}`} on="#6A4A10" />
+                </g>
+              ) : kit.pants === 'denim' ? (
+                <g>
+                  {/* plain hem, double orange stitch, not rolled */}
+                  <path d={`M ${c - w} ${y} C ${c - 2} ${y + 1.6} ${c + 2} ${y + 1.6} ${c + w} ${y}`} fill={base} strokeWidth={CONTOUR} />
+                  <Stitch d={`M ${c - w + 0.4} ${y - 1.4} C ${c - 2} ${y + 0.2} ${c + 2} ${y + 0.2} ${c + w - 0.4} ${y - 1.4}`} on="#6A4A10" />
+                  <path d={`M ${c - w + 1.4} ${y - 4.4} c 2.6 1.6 5.4 1.6 8 0.2`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.5} />
                 </g>
               ) : (
                 <g>

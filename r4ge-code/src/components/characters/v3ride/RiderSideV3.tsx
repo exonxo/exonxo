@@ -65,7 +65,15 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
       {!far && (
         <g>
           {/* sleeve panel on the lit side */}
-          {gear.cut !== 'boxy' && gear.cut !== 'hoodie' && (
+          {gear.cut === 'plain' && (
+            <>
+              {/* thin piping down the sleeve, reflective band round the upper arm */}
+              <path d={`${line(P(shoulder, lit, wU * 0.16, ud, 7), P(elbow, lit, wU * 0.16, ud, -2))} ${line(P(elbow, litF, wF * 0.16, fd, 2), P(wrist, litF, wF * 0.16, fd, -1))}`} stroke={panel} strokeWidth={0.9} />
+              <path d={line(P(shoulder, lit, wU * 0.5, ud, 15), P(shoulder, lit, -wU * 0.5, ud, 15))} stroke={INK} strokeWidth={3} strokeLinecap="butt" />
+              <path d={line(P(shoulder, lit, wU * 0.5, ud, 15), P(shoulder, lit, -wU * 0.5, ud, 15))} stroke="#E9EEF2" strokeWidth={2.1} strokeLinecap="butt" />
+            </>
+          )}
+          {gear.cut !== 'boxy' && gear.cut !== 'hoodie' && gear.cut !== 'plain' && (
             <>
               <path d={line(P(shoulder, lit, wU * 0.2, ud, 4), P(elbow, lit, wU * 0.2, ud, -3))} stroke={panel} strokeWidth={gear.cut === 'race' ? 3.2 * k : 4.2 * k} />
               <path d={line(P(elbow, litF, wF * 0.2, fd, 3), P(wrist, litF, wF * 0.2, fd, -1))} stroke={panel} strokeWidth={3 * k} />
@@ -95,7 +103,7 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
               opacity={(0.35 + 0.45 * cr) * (gear.cut === 'race' ? 0.6 : 1)}
             />
           ))}
-          {(gear.cut === 'loose' || gear.cut === 'hoodie' || gear.cut === 'boxy') &&
+          {(gear.cut === 'loose' || gear.cut === 'hoodie' || gear.cut === 'boxy' || gear.cut === 'plain') &&
             [5, 9].map((o, i) => (
               <path key={'w' + i} d={`M ${f(P(elbow, litF, wF * 0.42, fd, o)[0])} ${f(P(elbow, litF, wF * 0.42, fd, o)[1])} Q ${f(P(elbow, litF, 0, fd, o + 1.6)[0])} ${f(P(elbow, litF, 0, fd, o + 1.6)[1])} ${f(P(elbow, litF, -wF * 0.3, fd, o + 0.4)[0])} ${f(P(elbow, litF, -wF * 0.3, fd, o + 0.4)[1])}`} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.6} />
             ))}
@@ -109,7 +117,7 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
             <ellipse cx={0.6} cy={0.4} rx={5.4 * k} ry={4.6 * k} fill={tone(mix(j.base, '#000', 0.2))} stroke={INK} strokeWidth={DETAIL} />
             {!far && <ellipse cx={0.6} cy={0.4} rx={4.3 * k} ry={3.5 * k} fill="none" stroke={stitchOf(j.base)} strokeWidth={MICRO} strokeDasharray="1 0.8" strokeLinecap="butt" />}
           </g>
-        ) : gear.cut === 'hoodie' ? (
+        ) : gear.cut === 'hoodie' || gear.cut === 'plain' ? (
           !far && <path d={`M -4 ${-3 * k} C -1 ${-1 * k} -1 ${2 * k} -4 ${4 * k} M -1 ${-4 * k} C 2 ${-1 * k} 2 ${2 * k} -1 ${4.6 * k}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.6} />
         ) : gear.cut === 'loose' ? (
           // worn patch stitched over the elbow
@@ -132,7 +140,16 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
       </g>
       {/* ---- shoulder */}
       <g transform={`translate(${shoulderPad[0]} ${shoulderPad[1]}) rotate(${ua}) scale(${pad})`}>
-        {gear.cut === 'hoodie' ? (
+        {gear.cut === 'plain' ? (
+          // soft textile shoulder: armour inside, one piped seam
+          !far && (
+            <>
+              <path d="M 3.8 -6.6 C 6 -2.4 6 2.6 4 6.6" fill="none" stroke={INK} strokeWidth={1.6} />
+              <path d="M 3.8 -6.6 C 6 -2.4 6 2.6 4 6.6" fill="none" stroke={panel} strokeWidth={0.9} />
+              <path d="M -5.6 -5.8 C -1 -7.4 2 -6.8 3.4 -6" fill="none" stroke={rimC} strokeWidth={0.8} opacity={0.9} />
+            </>
+          )
+        ) : gear.cut === 'hoodie' ? (
           // soft dropped shoulder: just the seam
           !far && (
             <>
@@ -215,6 +232,7 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
   const sd = norm(sub(ankle, knee));
   const ka = angleOf(sd);
   const ta = angleOf(td);
+  const denim = gear.pants === 'jeans' || gear.pants === 'denim';
   const front = mul(shadowSide(knee, ankle), -1); // lit / front side of the shin
   const kp = add(knee, mul(front, 4.2 * k));
   const top = mul(shadowSide(hip, knee), -1); // top of the thigh
@@ -228,9 +246,13 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
   const bootTop = Math.min(shinLen - 4, bootHeight(gear.boot));
   return (
     <g {...S}>
-      <LimbV3 pts={[hip, knee, ankle]} w={[wT, wS]} fill={pants} />
+      <LimbV3 pts={[hip, knee, gear.pants === 'denim' ? add(ankle, mul(sd, -7)) : ankle]} w={[wT, wS]} fill={pants} />
+      {/* ordinary jeans: worn-in fade along the top of the thigh and down the shin */}
+      {gear.pants === 'denim' && (
+        <path d={`${L(P(hip, top, wT * 0.26, td, 12), P(knee, top, wT * 0.2, td, -5))} ${L(P(knee, front, wS * 0.2, sd, 8), P(knee, front, wS * 0.18, sd, shinLen * 0.55))}`} stroke={lightOf(pants, 0.2)} strokeWidth={3.4 * k} opacity={0.6} />
+      )}
       {/* outer seam */}
-      {gear.pants === 'jeans' ? (
+      {denim ? (
         <>
           <Stitch d={`${L(P(hip, top, wT * 0.1, td, 6), P(knee, top, wT * 0.1, td, -5))}`} on="#C98A3A" opacity={0.9} />
           <path d={L(P(hip, top, wT * 0.16, td, 6), P(knee, top, wT * 0.16, td, -5))} stroke="#D9A45A" strokeWidth={MICRO} strokeDasharray="1.1 0.9" strokeLinecap="butt" opacity={0.85} />
@@ -259,7 +281,7 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
       )}
       {gear.pants === 'leather' && <path d={L(P(hip, top, wT * 0.3, td, 8), P(knee, top, wT * 0.3, td, -9))} stroke={lightOf(pants, 0.22)} strokeWidth={1} opacity={0.7} />}
       {/* v4: the outer seam carries on down the shin; a zipped vent on textile thighs */}
-      {extras && gear.pants !== 'jeans' && <Stitch d={L(P(knee, front, -wS * 0.16, sd, 9 * k), P(ankle, front, -wS * 0.16, sd, -bootTop))} on={pants} opacity={0.75} />}
+      {extras && !denim && <Stitch d={L(P(knee, front, -wS * 0.16, sd, 9 * k), P(ankle, front, -wS * 0.16, sd, -bootTop))} on={pants} opacity={0.75} />}
       {extras && (gear.pants === 'textile' || gear.pants === 'race') && <Zip d={L(P(hip, top, wT * 0.27, td, thighLen * 0.3), P(hip, top, wT * 0.25, td, thighLen * 0.62))} pull={P(hip, top, wT * 0.25, td, thighLen * 0.62)} dir={ta} />}
       {/* creases: hip fold, behind the knee */}
       {[0, 1, 2].map((i) => (
@@ -268,13 +290,19 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
       {[0, 1].map((i) => (
         <path key={'k' + i} d={Q(P(knee, front, -wS * 0.5, sd, 1 + i * 2.4), P(knee, front, -wS * 0.12, sd, 2.4 + i * 2.6), P(knee, front, wS * 0.05, sd, 5 + i * 2.6))} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.7} />
       ))}
-      {(gear.pants === 'jeans' || gear.pants === 'mx' || gear.pants === 'cargo') &&
+      {(denim || gear.pants === 'mx' || gear.pants === 'cargo') &&
         [0.42, 0.62].map((t, i) => (
           <path key={'s' + i} d={Q(P(knee, front, wS * 0.4, sd, shinLen * t), P(knee, front, 0, sd, shinLen * t + 1.8), P(knee, front, -wS * 0.36, sd, shinLen * t + 0.6))} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.6} />
         ))}
       {/* ---- knee */}
       <g transform={`translate(${kp[0]} ${kp[1]}) rotate(${ka})`}>
-        {gear.pants === 'jeans' ? (
+        {gear.pants === 'denim' ? (
+          // nothing worn outside: faded cloth pulled over the bent knee
+          <g>
+            <ellipse cx={0.6 * k} cy={-1.4 * k} rx={5 * k} ry={2.4 * k} fill={lightOf(pants, 0.22)} opacity={0.75} />
+            <path d={`M ${-4.6 * k} ${-3.4 * k} C ${-1 * k} ${-5 * k} ${4 * k} ${-4.8 * k} ${7.4 * k} ${-3 * k} M ${-3.6 * k} ${1.6 * k} C ${0 * k} ${2.8 * k} ${3 * k} ${2.4 * k} ${6 * k} ${1 * k}`} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.65} />
+          </g>
+        ) : gear.pants === 'jeans' ? (
           // armour under the denim: a soft bulge + stretch seams
           <g>
             <path d={`M ${-4.6 * k} ${-3.6 * k} C ${-1 * k} ${-5.2 * k} ${4 * k} ${-5 * k} ${7.4 * k} ${-3 * k}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
@@ -338,6 +366,16 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
         </g>
       )}
       <BootV3 look={look} type={gear.boot} foot={foot} knee={knee} k={k} dust={dusty} pitch={pitch} seed={seed} />
+      {/* plain jeans hem, down over the top of the boot */}
+      {gear.pants === 'denim' && (
+        <g transform={`translate(${ankle[0]} ${ankle[1]}) rotate(${ka})`}>
+          <path d={`M -16 ${-wS * 0.5} L -4.6 ${-wS * 0.58} C -2.4 ${-wS * 0.2} -0.6 ${wS * 0.2} 0.6 ${wS * 0.68} L -16 ${wS * 0.5} Z`} fill={pants} />
+          <path d={`M -16 ${-wS * 0.08} L -3 ${-wS * 0.1} L -4.6 ${-wS * 0.58} L -16 ${-wS * 0.5} Z`} fill={coolShadow(pants)} />
+          <path d={`M -16 ${-wS * 0.5} L -4.6 ${-wS * 0.58} C -2.4 ${-wS * 0.2} -0.6 ${wS * 0.2} 0.6 ${wS * 0.68} L -16 ${wS * 0.5}`} fill="none" stroke={INK} strokeWidth={CONTOUR} />
+          <Stitch d={`M -5.9 ${-wS * 0.5} C -3.8 ${-wS * 0.2} -2 ${wS * 0.2} -0.9 ${wS * 0.58}`} on="#C98A3A" />
+          <path d={`M -9.4 ${wS * 0.38} C -8.4 ${wS * 0.1} -8.6 ${-wS * 0.1} -9.6 ${-wS * 0.28}`} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.6} />
+        </g>
+      )}
     </g>
   );
 };
@@ -451,6 +489,17 @@ const BackGear: React.FC<{look: RiderLook; g: TorsoGeo; frame: number}> = ({look
       </g>
     );
   }
+  if (look.id === 'hunter') {
+    // Newbie's hood, down on his back, light-grey lining showing
+    return (
+      <g {...S}>
+        <path d={`M 1 ${-T - 5} C -4 ${-T - 11.6} -13.6 ${-T - 11} -16.6 ${-T - 3} C -18.4 ${-T + 5} -15.4 ${-T + 12} -9.6 ${-T + 10} Z`} fill={lightOf(j.base, 0.05)} stroke={INK} strokeWidth={CONTOUR * 1.2} />
+        <path d={`M -1 ${-T - 7.4} C -6 ${-T - 9.6} -11.4 ${-T - 7.6} -12.6 ${-T - 3.4} C -10 ${-T - 5.4} -5.4 ${-T - 5.4} -2 ${-T - 3.6} Z`} fill={mix(j.panel, '#3A3F47', 0.45)} stroke={INK} strokeWidth={DETAIL} />
+        <path d={`M -12.8 ${-T - 1} C -14 ${-T + 3} -13 ${-T + 7} -10.4 ${-T + 8.6}`} fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.7} />
+        <path d={`M -4 ${-T - 9.6} C -9.6 ${-T - 11} -14.4 ${-T - 7.4} -15.8 ${-T - 1.4}`} fill="none" stroke={warmRim(j.base)} strokeWidth={0.6} opacity={0.8} />
+      </g>
+    );
+  }
   if (look.id === 'chaprii') {
     // aero hump on the race jacket
     return (
@@ -553,6 +602,16 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
             <rect x={xbMid + 4.3} y={-T * 0.5 + 0.9} width={5.6} height={6.8} rx={0.7} fill="none" stroke={stitchOf(j.base)} strokeWidth={MICRO} strokeDasharray="1 0.8" strokeLinecap="butt" transform={`rotate(-7 ${xbMid + 7} ${-T * 0.42})`} />
           </>
         )}
+        {cut === 'plain' && (
+          <>
+            {/* yoke a shade lighter, piped edge running down the side seam, reflective strip on the ribs */}
+            <path d={`M -30 ${-T - 10} L 30 ${-T - 10} L 30 ${-T + 12} C 14 ${-T + 13} -6 ${-T + 15} -30 ${-T + 14} Z`} fill={lightOf(j.base, 0.07)} />
+            <path d={`M 30 ${-T + 12} C 14 ${-T + 13} 8 ${-T + 13.4} 2 ${-T + 14} C 3.6 ${-T * 0.58} 3 -26 1.6 -9`} fill="none" stroke={INK} strokeWidth={1.7} />
+            <path d={`M 30 ${-T + 12} C 14 ${-T + 13} 8 ${-T + 13.4} 2 ${-T + 14} C 3.6 ${-T * 0.58} 3 -26 1.6 -9`} fill="none" stroke={j.panel} strokeWidth={0.95} />
+            <path d={`M -30 ${-T * 0.4} C -10 ${-T * 0.43} 8 ${-T * 0.43} 30 ${-T * 0.4}`} fill="none" stroke={INK} strokeWidth={3.2} />
+            <path d={`M -30 ${-T * 0.4} C -10 ${-T * 0.43} 8 ${-T * 0.43} 30 ${-T * 0.4}`} fill="none" stroke="#E9EEF2" strokeWidth={2.2} />
+          </>
+        )}
         {/* ---------- one flat COOL cut shadow: the back, away from the sun */}
         <path d={`M -34 14 L -34 ${-T - 10} C -12 ${-T - 2} ${xbMid + 5.4} ${-T * 0.6} ${xbLow + 5.6} -10 C ${xbLow + 5.6} -4 -7 4 -2 14 Z`} fill={sh} opacity={0.92} />
         {/* shadow the near arm throws on the ribs + under the chest / belly (volume) */}
@@ -562,7 +621,7 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
         {/* shadow under the chin bar */}
         <ellipse cx={5} cy={-T - 3.4} rx={9} ry={3.4} fill={sh} opacity={0.6} />
         {/* back protector ridge */}
-        {cut !== 'hoodie' && cut !== 'loose' && <path d={`M ${xbLow + 0.6} -16 C ${xbMid + 2.6} ${-T * 0.55} ${xbUp + 2} ${-T + 10} ${xbUp + 5} ${-T + 3}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.8} />}
+        {cut !== 'hoodie' && cut !== 'loose' && cut !== 'plain' && <path d={`M ${xbLow + 0.6} -16 C ${xbMid + 2.6} ${-T * 0.55} ${xbUp + 2} ${-T + 10} ${xbUp + 5} ${-T + 3}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.8} />}
         {cut === 'fitted' &&
           [0.82, 0.68, 0.54, 0.4].map((t) => <path key={t} d={`M ${xbMid - 2} ${-T * t} C ${xbMid + 3} ${-T * t - 1} ${xbMid + 4.6} ${-T * t + 3} ${xbMid + 3.4} ${-T * t + 6.4}`} fill="none" stroke={lightOf(j.base, 0.2)} strokeWidth={0.45} />)}
         {/* ---------- pants below the hem */}
@@ -637,6 +696,12 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
             )}
             <path d={`M 1 -22 L 9.6 -15.6`} stroke={INK} strokeWidth={1.3} />
             <Stitch d={`M 0.2 -20.8 L 8.8 -14.4`} on={j.base} />
+          </g>
+        )}
+        {cut === 'plain' && (
+          <g>
+            <Zip d="M 1.6 -21.4 L 8.6 -14.6" pull={[1.6, -21.4]} dir={60} />
+            <path d={`M ${xbMid + 6} ${-T * 0.54} C -3 ${-T * 0.5} 3 ${-T * 0.52} ${xcMid - 5} ${-T * 0.48} M ${xbLow + 5} -13.6 C -4 -12 2 -12.6 ${xWaist - 3} -11.6`} fill="none" stroke={lightOf(j.base, 0.2)} strokeWidth={0.45} opacity={0.8} />
           </g>
         )}
         {cut === 'race' && (
