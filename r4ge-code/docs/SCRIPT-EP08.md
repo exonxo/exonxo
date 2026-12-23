@@ -1,6 +1,6 @@
 # Ep08 "100% Coming, Bro.": dialogue, storyboard, open decisions
 
-State: storyboard approved by the client (December 2026) with these decisions; the build follows them.
+State: built and rendered to this storyboard, approved by the client in December 2026 with the decisions below. Lines as recorded, with times: `docs/EP08-PACKAGE.md`.
 A comedy sketch, not a lesson. One takeaway: "You don't have to join every ride. Just stop confirming every ride."
 
 ## Client's decisions
