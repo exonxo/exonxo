@@ -27,7 +27,11 @@ import {
   TissuePack,
   Tripod,
   WaterBottle,
+  HOLD,
 } from '../components/props/ep09';
+import {ArmPose, RiderFront, SEATED, SeatedFront} from '../components/characters/RiderFront';
+import {CAPTAIN, CHAPRII, CREATOR, LATIF, PLAN, RiderLook} from '../components/characters/looks';
+import type {Hold} from '../components/characters/ep09';
 
 /**
  * Episode 09 check sheets: "dev-ep09props-<id>".
@@ -176,12 +180,58 @@ const PropsLargeLuggage: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const PropsOverview: React.FC<{f: number}> = ({f}) => (
-  <Page title="EP09 PROPS · EVERYTHING AT SHOT SIZE" sub={`${SHOT} px/cm (a rider in a group shot)`}>
-    <Lab x={540} y={150} t="overview page is filled in with the riders (see poses)" />
-    <g opacity={0}>{f}</g>
-  </Page>
+/** a rider at shot size, standing on the row's ground line */
+const Shot: React.FC<{x: number; y: number; look: RiderLook; pose: ArmPose; f: number; hold?: Hold; flip?: boolean}> = ({x, y, look, pose, f, hold, flip}) => (
+  <g transform={`translate(${x} ${y}) scale(${SHOT})`}>
+    <RiderFront look={look} frame={f} pose={pose} hold={hold} poseFlip={flip} tic={false} />
+  </g>
 );
+
+const PropsOverview: React.FC<{f: number}> = ({f}) => {
+  const rows = [640, 1130, 1850];
+  const tops = [128, 712, 1204];
+  const on = (x: number, row: number, node: React.ReactNode, dy = 0) => (
+    <g transform={`translate(${x} ${rows[row] + dy}) scale(${SHOT})`}>{node}</g>
+  );
+  return (
+    <Page title="EP09 PROPS · SHOT SIZE, WITH THE RIDERS" sub={`${SHOT} px/cm: the size of a rider in a group shot (large views on frames 1 to 3)`}>
+      {rows.map((y, i) => (
+        <g key={i}>
+          <Ground y={y - 6} h={44} />
+          <text x={24} y={tops[i] + 22} fontFamily={FONTS.post} fontWeight={700} fontSize={17} fill={INKC}>
+            {['CLEANING · SERVICE · TISSUES', 'CAMERA KIT', 'LUGGAGE · CAMERA KIT IN USE'][i]}
+          </text>
+        </g>
+      ))}
+      {/* row 1 */}
+      <Shot x={130} y={rows[0]} look={CHAPRII} pose="wipe" f={f} hold={{off: HOLD.spray()}} />
+      {on(300, 0, <SprayBottle shadow />)}
+      {on(362, 0, <CleaningCloth shadow />)}
+      <Shot x={500} y={rows[0]} look={LATIF} pose="carryTray" f={f} />
+      {on(650, 0, <TissueBox shadow frame={f} />)}
+      {on(728, 0, <TissuePack anchor="base" shadow />)}
+      {on(782, 0, <Napkin shadow />)}
+      <Shot x={960} y={rows[0]} look={CHAPRII} pose="offer" f={f} flip hold={{main: HOLD.clothHanging(f)}} />
+      {/* row 2 */}
+      {on(170, 1, <Tripod state="open" mount={<CameraSide lens="tele" anchor="base" />} shadow />)}
+      {on(310, 1, <SpareLens kind="prime" shadow />)}
+      {on(400, 1, <Tripod state="half" mount={<LedPanel anchor="base" />} shadow />)}
+      {on(490, 1, <SpareLens kind="zoom" shadow />)}
+      {on(640, 1, <Reflector shadow />)}
+      {on(870, 1, <CameraBackpack open spill shadow />)}
+      {on(1010, 1, <Gimbal shadow />)}
+      {/* row 3 */}
+      <Shot x={120} y={rows[2]} look={PLAN} pose="armful" f={f} />
+      {on(292, 2, <TailBag shadow />)}
+      {on(428, 2, <RolledMat shadow />)}
+      {on(548, 2, <BungeeNet state="bunched" shadow />)}
+      {on(612, 2, <TieStrap shadow />)}
+      {on(652, 2, <TieStrap color="#C8352B" shadow />)}
+      <Shot x={770} y={rows[2]} look={CREATOR} pose="tripodCarry" f={f} />
+      <Shot x={975} y={rows[2]} look={CREATOR} pose="shootLow" f={f} />
+    </Page>
+  );
+};
 
 const PropsSheet: React.FC = () => {
   const f = useCurrentFrame();
@@ -192,5 +242,136 @@ const PropsSheet: React.FC = () => {
   return <PropsOverview f={12} />;
 };
 
+type Cell = {look: RiderLook; pose: ArmPose; who: string; note?: string; mid: number; hold?: (f: number) => Hold; flip?: boolean; from?: ArmPose; mix?: [number, number]; clapAt?: number};
+
+/** one pose, twice: at frame 0 and at a frame in the middle of its move */
+const PoseCell: React.FC<{c: Cell; x: number; y: number; k: number; f: number; w?: number}> = ({c, x, y, k, f, w = 540}) => (
+  <g>
+    <rect x={x + 8} y={y - 4} width={w - 16} height={30} fill={GROUND} />
+    {[0, c.mid].map((fr, i) => {
+      const ff = f + fr;
+      return (
+        <g key={i}>
+          <g transform={`translate(${x + w * (i ? 0.73 : 0.27)} ${y}) scale(${k})`}>
+            <RiderFront look={c.look} frame={ff} pose={c.pose} poseFrom={c.from} poseMix={c.mix ? c.mix[i] : undefined} hold={c.hold?.(ff)} poseFlip={c.flip} tic={false} clap={c.clapAt === undefined ? undefined : {at: c.clapAt}} />
+          </g>
+          <text x={x + w * (i ? 0.73 : 0.27)} y={y + 42} textAnchor="middle" fontFamily={FONTS.post} fontWeight={500} fontSize={15} fill="#4A4D52">
+            {`f${fr}`}
+          </text>
+        </g>
+      );
+    })}
+    <text x={x + w / 2} y={y + 66} textAnchor="middle" fontFamily={FONTS.post} fontWeight={800} fontSize={21} fill={INKC}>
+      {c.pose + (c.flip ? ' · poseFlip' : '')}
+    </text>
+    <text x={x + w / 2} y={y + 86} textAnchor="middle" fontFamily={FONTS.post} fontWeight={500} fontSize={15} fill="#4A4D52">
+      {c.who + (c.note ? ' · ' + c.note : '')}
+    </text>
+  </g>
+);
+
+const CELLS_A: Cell[] = [
+  {look: CHAPRII, who: 'R15 rider', pose: 'straighten', mid: 5, note: 'sees her'},
+  {look: CHAPRII, who: 'R15 rider', pose: 'wipe', mid: 9, note: 'cloth + spray', hold: () => ({off: HOLD.spray()})},
+  {look: CHAPRII, who: 'R15 rider', pose: 'offer', mid: 8, note: 'folded cloth', hold: () => ({main: HOLD.cloth()})},
+  {look: CHAPRII, who: 'R15 rider', pose: 'whisper', mid: 3, note: 'to his neighbour'},
+  {look: CHAPRII, who: 'R15 rider', pose: 'inspectBike', mid: 4},
+  {look: CHAPRII, who: 'R15 rider', pose: 'lookBusy', mid: 2, note: 'the boyfriend calls'},
+  {look: CREATOR, who: 'Creator', pose: 'shootLow', mid: 18},
+  {look: CREATOR, who: 'Creator', pose: 'shootHigh', mid: 12},
+];
+const CELLS_B: Cell[] = [
+  {look: CREATOR, who: 'Creator', pose: 'tripodCarry', mid: 7},
+  {look: CREATOR, who: 'Creator', pose: 'checkScreen', mid: 4},
+  {look: LATIF, who: 'Late Latif', pose: 'carryTray', mid: 6, note: 'the whole service'},
+  {look: LATIF, who: 'Late Latif', pose: 'offerBoth', mid: 8, note: 'tissue box', hold: (f) => ({both: HOLD.tissueBox(f)})},
+  {look: LATIF, who: 'Late Latif', pose: 'offer', mid: 8, flip: true, note: 'chai, other side', hold: (f) => ({main: HOLD.chai(f)})},
+  {look: CAPTAIN, who: 'Captain', pose: 'offer', mid: 8, note: 'water bottle', hold: () => ({main: HOLD.bottle()})},
+  {look: PLAN, who: 'Classic rider', pose: 'armful', mid: 8, note: 'everything he owns'},
+  {look: PLAN, who: 'Classic rider', pose: 'slowClap', mid: 30, clapAt: 30, note: 'apart, then the contact frame'},
+];
+
+const PoseSheet: React.FC<{cells: Cell[]; title: string; ys: number[]}> = ({cells, title, ys}) => {
+  const f = useCurrentFrame();
+  return (
+    <Page title={title} sub="each pose at frame 0 and at a frame inside its move">
+      {cells.map((c, i) => (
+        <PoseCell key={i} c={c} x={(i % 2) * 540} y={ys[Math.floor(i / 2)]} k={1.68} f={f} />
+      ))}
+    </Page>
+  );
+};
+
+type SeatCell = {look: RiderLook; pose: ArmPose; who: string; note?: string; mid: number; clapAt?: number; onTable?: 'chai' | 'tray'};
+const SEAT_CELLS: SeatCell[] = [
+  {look: LATIF, who: 'Late Latif', pose: 'seatServe', mid: 20, note: 'a glass across the table'},
+  {look: CHAPRII, who: 'R15 rider', pose: 'seatFreeze', mid: 20, note: 'the phone rings: nothing moves', onTable: 'chai'},
+  {look: PLAN, who: 'Classic rider', pose: 'seatSlowClap', mid: 30, clapAt: 30, note: 'apart, then the contact frame', onTable: 'chai'},
+  {look: PLAN, who: 'Classic rider', pose: 'seatSip', mid: 41, note: 'the glass goes to the chin bar'},
+];
+
+/** seated poses at a plain table: frame 0 and a frame inside the move */
+const SeatedSheet: React.FC = () => {
+  const f = useCurrentFrame();
+  const k = 3.6;
+  return (
+    <Page title="EP09 SEATED POSES" sub="at the table: frame 0 and a frame inside the move">
+      {SEAT_CELLS.map((c, i) => {
+        const gy = 640 + i * 440;
+        return (
+          <g key={i}>
+            <rect x={40} y={gy + (SEATED.tableY - SEATED.depth) * k} width={1000} height={SEATED.depth * k} fill="#8A6A45" stroke={INKC} strokeWidth={3} />
+            {[0, c.mid].map((fr, j) => {
+              const x = j ? 790 : 290;
+              return (
+                <g key={j}>
+                  <g transform={`translate(${x} ${gy}) scale(${k})`}>
+                    <SeatedFront look={c.look} frame={f + fr} pose={c.pose} tic={false} clap={c.clapAt === undefined ? undefined : {at: c.clapAt}} />
+                    {c.onTable === 'chai' && (
+                      <g transform={`translate(27 ${SEATED.tableY - 2.6})`}>
+                        <CuttingChai frame={f + fr} />
+                      </g>
+                    )}
+                  </g>
+                  <text x={j ? 1010 : 70} y={gy - 212} textAnchor="middle" fontFamily={FONTS.post} fontWeight={500} fontSize={15} fill="#4A4D52">
+                    {`f${fr}`}
+                  </text>
+                </g>
+              );
+            })}
+            <rect x={40} y={gy + SEATED.tableY * k} width={1000} height={24} fill="#6E5234" stroke={INKC} strokeWidth={3} />
+            <text x={540} y={gy - 216} textAnchor="middle" fontFamily={FONTS.post} fontWeight={800} fontSize={21} fill={INKC}>
+              {c.pose}
+            </text>
+            <text x={540} y={gy - 194} textAnchor="middle" fontFamily={FONTS.post} fontWeight={500} fontSize={15} fill="#4A4D52">
+              {c.who + (c.note ? ' · ' + c.note : '')}
+            </text>
+          </g>
+        );
+      })}
+    </Page>
+  );
+};
+
+/** working view: four poses a page, large. Frame n of the composition = page n. */
+const ZoomSheet: React.FC = () => {
+  const f = useCurrentFrame();
+  const all = [...CELLS_A, ...CELLS_B];
+  const page = Math.min(Math.ceil(all.length / 2) - 1, Math.floor(f));
+  return (
+    <Page title={`EP09 POSES · CLOSE VIEW ${page + 1}`}>
+      {all.slice(page * 2, page * 2 + 2).map((c, i) => (
+        <PoseCell key={i} c={c} x={0} y={900 + i * 900} k={c.pose === 'shootHigh' ? 3.1 : 3.7} f={0} w={1080} />
+      ))}
+    </Page>
+  );
+};
+
 /** Dev previews for the Episode 09 props and poses; each entry becomes composition "dev-ep09props-<id>" (1080x1920, 30 fps). */
-export const previews: {id: string; component: React.FC; durationInFrames: number}[] = [{id: 'props', component: PropsSheet, durationInFrames: 4}];
+export const previews: {id: string; component: React.FC; durationInFrames: number}[] = [
+  {id: 'props', component: PropsSheet, durationInFrames: 4},
+  {id: 'poses-a', component: () => <PoseSheet cells={CELLS_A} title="EP09 POSES A · R15 RIDER, CREATOR" ys={[425, 830, 1235, 1815]} />, durationInFrames: 90},
+  {id: 'seated', component: SeatedSheet, durationInFrames: 90},
+  {id: 'zoom', component: ZoomSheet, durationInFrames: 8},
+  {id: 'poses-b', component: () => <PoseSheet cells={CELLS_B} title="EP09 POSES B · CREATOR, LATIF, CLASSIC" ys={[500, 940, 1380, 1820]} />, durationInFrames: 90},
+];

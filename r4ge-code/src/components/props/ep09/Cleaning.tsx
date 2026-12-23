@@ -32,20 +32,30 @@ export const CleaningCloth: React.FC<{state?: 'folded' | 'wiping' | 'hanging'; c
     const sw2 = Math.sin(frame * 0.11 - 0.8) * 1.3;
     return (
       <g {...S}>
-        {shadow && <Contact w={12} y={24} />}
-        {/* back fold */}
-        <path d={`M 0 0 C 3.4 2 6.2 6 ${7.4 + sw} 12 C ${8.2 + sw2} 16 ${7.6 + sw2} 20 ${6 + sw2} 22.6 L ${1.8 + sw2} 20 C ${2.6 + sw} 14 2 6 0 0 Z`} fill={sh} strokeWidth={CONTOUR} />
-        {/* front fold */}
-        <path d={`M 0 0 C -2.6 2.4 -5.4 6.6 ${-6.6 + sw} 12 C ${-7.6 + sw2} 16.6 ${-7.4 + sw2} 20.6 ${-5.6 + sw2} 23.6 C ${-2.6 + sw2} 22.6 ${0.4 + sw2} 21.6 ${3 + sw2} 21.2 C ${3.8 + sw} 14 2.6 5.4 0 0 Z`} fill={color} strokeWidth={CONTOUR} />
-        <path d={`M 0 0 C -2.6 2.4 -5.4 6.6 ${-6.6 + sw} 12 C ${-7.6 + sw2} 16.6 ${-7.4 + sw2} 20.6 ${-5.6 + sw2} 23.6 C ${-4.4 + sw2} 23.2 ${-3.4 + sw2} 22.9 ${-2.4 + sw2} 22.6 C ${-3.4 + sw} 15 -2 6 0 0 Z`} fill={sh} stroke="none" opacity={0.7} />
-        {/* drape folds from the pinch */}
-        <path d={`M -0.2 1.4 C -1.4 7 ${-2.6 + sw} 14 ${-2.8 + sw2} 21 M 0.6 1.6 C 1.2 7 ${1.6 + sw} 13 ${1 + sw2} 20.4`} fill="none" strokeWidth={DETAIL} opacity={0.6} />
-        <Stitches d={`M ${-4.9 + sw2} 22.4 C ${-2.4 + sw2} 21.5 ${0.2 + sw2} 20.7 ${2.5 + sw2} 20.3`} color={edge} w={0.55} dash="0.9 0.7" />
-        <Stitches d={`M -1 1.6 C -3 4 -5 7.6 ${-5.9 + sw} 12 C ${-6.7 + sw2} 16.4 ${-6.6 + sw2} 20 ${-5.2 + sw2} 22.4`} color={edge} w={0.55} dash="0.9 0.7" />
-        <path d={`M 1.4 3 C 2.6 8 ${3 + sw} 14 ${2.4 + sw2} 20`} fill="none" stroke={lit} strokeWidth={0.6} opacity={0.9} />
-        {/* blank care tag */}
-        <path d={`M ${3 + sw2} 21.2 l 2.2 1.4 l -0.9 1.7 l -2.2 -1.4 Z`} fill="#F7F5EF" strokeWidth={0.35} />
-        {pile([[-3, 9], [-1, 14], [-4.6 + sw, 17], [0.6, 8], [-2.2, 19.6], [1.4, 17]])}
+        {shadow && <Contact w={14} y={28} />}
+        {/* a square held by one corner: the two side corners droop, the far corner hangs lowest */}
+        {(() => {
+          const L = [-8.8 + sw, 12.6];
+          const R = [8.2 + sw, 13.4];
+          const B = [-0.4 + sw2, 27.6];
+          const outline = `M 0 0 C -2.8 2.6 -6.6 7.4 ${L[0]} ${L[1]} C ${L[0] + 0.5} ${L[1] + 2.2} ${L[0] + 2} ${L[1] + 4} ${L[0] + 2.8} ${L[1] + 5.2} C -3.6 21.6 -1.8 24.6 ${B[0]} ${B[1]} C ${B[0] + 2} 24.4 4 21.4 ${R[0] - 2.4} ${R[1] + 4.8} C ${R[0] - 1.2} ${R[1] + 3.4} ${R[0] + 0.1} ${R[1] + 1.8} ${R[0]} ${R[1]} C 6.2 8 2.8 3 0 0 Z`;
+          return (
+            <g>
+              <path d={outline} fill={color} strokeWidth={CONTOUR} />
+              {/* the half that turns away from the light */}
+              <path d={`M 0 0 C 0.8 8 ${0.6 + sw} 18 ${B[0]} ${B[1]} C ${B[0] + 2} 24.4 4 21.4 ${R[0] - 2.4} ${R[1] + 4.8} C ${R[0] - 1.2} ${R[1] + 3.4} ${R[0] + 0.1} ${R[1] + 1.8} ${R[0]} ${R[1]} C 6.2 8 2.8 3 0 0 Z`} fill={sh} stroke="none" opacity={0.75} />
+              {/* drape folds fanning from the pinch */}
+              <path d={`M -0.4 1.6 C -2.2 7 ${-4.6 + sw} 13 ${-4.8 + sw} 18 M 0.2 2 C 0.6 9 ${0.4 + sw} 18 ${B[0] + 0.2} ${B[1] - 2.2} M 0.9 1.8 C 2.6 6.6 ${4.6 + sw} 12 ${4.6 + sw} 17.6`} fill="none" strokeWidth={DETAIL} opacity={0.6} />
+              <path d={`M -1.2 2.6 C -3.4 6 -5.8 9.6 ${L[0] + 1.6} ${L[1] + 0.6}`} fill="none" stroke={lit} strokeWidth={0.6} opacity={0.9} />
+              {/* stitched hem on the two lower edges */}
+              <Stitches d={`M ${L[0] + 1} ${L[1] + 1} C ${L[0] + 1.4} ${L[1] + 2.6} ${L[0] + 2.6} ${L[1] + 4.2} ${L[0] + 3.4} ${L[1] + 5} C -3 21 -1.4 23.8 ${B[0]} ${B[1] - 1.5}`} color={edge} w={0.55} dash="0.9 0.7" />
+              <Stitches d={`M ${B[0] + 0.3} ${B[1] - 1.5} C ${B[0] + 2} 23.6 3.6 20.8 ${R[0] - 3} ${R[1] + 4.4} C ${R[0] - 1.8} ${R[1] + 3.2} ${R[0] - 0.8} ${R[1] + 2} ${R[0] - 0.8} ${R[1] + 0.8}`} color={edge} w={0.55} dash="0.9 0.7" />
+              {/* blank care tag on the side corner */}
+              <path d={`M ${R[0] - 0.2} ${R[1] + 1.4} l 2.3 1.1 l -0.8 1.8 l -2.3 -1.1 Z`} fill="#F7F5EF" strokeWidth={0.35} />
+              {pile([[-3.6, 9], [-1.6, 14], [-4.4 + sw, 16.6], [-2.4, 20.6], [-1, 6]])}
+            </g>
+          );
+        })()}
       </g>
     );
   }
