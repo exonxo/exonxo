@@ -21,6 +21,11 @@ import {LegsV3} from './v3/LegsV3';
 import {ForearmV3, UpperArmV3} from './v3/ArmsV3';
 import {BackV3, OverV3} from './v3/AccessoriesV3';
 import {Emote, EmoteKind} from './v3/Emote';
+// Episode 09
+import {Held, HeldView, Hold, SlotDef, handFor, heldUnder, resolveHeld} from './ep09/hold';
+import {Carried} from './ep09/TwoHands';
+import {ClapTiming, slowClapOpen} from './ep09/timing';
+import {CameraBack, CameraFront, CameraSide, CleaningCloth, CuttingChai, LuggageArmful, ServingTray, TRAY, Tripod} from '../props/ep09';
 
 export type ArmPose =
   // Episode 01
@@ -56,7 +61,26 @@ export type ArmPose =
   | 'clap' // applause: hands meet in front of the chest every ~0.3 s
   | 'assess' // one hand shading the visor, looking ahead into the distance; other hand on the hip
   | 'pointDown' // pointing at the ground a few metres ahead (down and out to the viewer's right)
-  | 'stopL'; // the crew's STOP signal: his LEFT arm (viewer's right) out and up in an L, closed fist
+  | 'stopL' // the crew's STOP signal: his LEFT arm (viewer's right) out and up in an L, closed fist
+  // Episode 09 (hands that hold things take them from the `hold` prop; see ./ep09/hold. `poseFlip` mirrors any of these)
+  | 'offer' // one hand holds something out to the side at chest height (hold.main), the other relaxed
+  | 'offerBoth' // both hands hold something out in front (hold.both: the tissue box, the tray)
+  | 'carryTray' // waiter's carry: the tray level at the chest in both hands, a small walking bob
+  | 'wipe' // leaning in to the side, cloth under the palm, small circles (hold.off: the spray bottle)
+  | 'straighten' // tugging his own jacket straight with both hands, chest out, chin up
+  | 'whisper' // leaning sideways to a neighbour, the far hand flat beside the chin bar
+  | 'shootLow' // photographer in a half crouch, camera at the visor
+  | 'shootHigh' // reaching up on his toes, camera held over his head and tipped down
+  | 'tripodCarry' // folded tripod clamped under one arm, camera in the other hand
+  | 'checkScreen' // head down over the back of the camera, held at the chest in both hands
+  | 'armful' // both arms round a pile of luggage, struggling: it wobbles
+  | 'slowClap' // one slow, deliberate clap a second, everything else dead still (see ./ep09/timing)
+  | 'lookBusy' // suddenly very interested in his own phone, turned away
+  | 'inspectBike' // bent to the side, peering at an instrument cluster that is not there, one finger on it
+  | 'seatServe' // seated: setting a glass down on the table
+  | 'seatFreeze' // seated: both hands stopped in mid-air above the table
+  | 'seatSlowClap' // seated: the slow clap, elbows on the table
+  | 'seatSip'; // seated: the chai glass raised to the chin bar, helmet on
 
 type Props = {
   look: RiderLook;
@@ -107,6 +131,13 @@ type Props = {
   contactShadow?: boolean;
   /** @internal used by SeatedFront */
   seat?: {tableY: number; depth: number};
+  // ── Episode 09
+  /** what the hands hold in a pose that has a hand slot: {main, off, both}. See ./ep09/hold. Default: only the pose's own prop, if it has one. */
+  hold?: Hold;
+  /** mirror the pose left to right (the acting hand becomes the viewer's LEFT one, leans and turns reverse). The rider is not mirrored. */
+  poseFlip?: boolean;
+  /** 'slowClap' / 'seatSlowClap': the palms meet on frames `at + n × period` (defaults 0 and 30). See ./ep09/timing. */
+  clap?: ClapTiming;
 };
 
 // ------------------------------------------------------------------ skeleton (cm, origin between feet)
@@ -166,8 +197,14 @@ type ArmDef = {
   abs?: boolean;
   /** V3: solve the elbow with two-bone IK (elbow out), ignoring `u` */
   ik?: boolean;
+  /** Episode 09: this hand has a slot for a held item (filled from the `hold` prop) */
+  slot?: SlotDef;
+  /** Episode 09: @internal the resolved item of `slot` */
+  held?: Held;
 };
-type TwoCtx = {frame: number; look: RiderLook; sy: number; hy: number; ra: ArmRig; rb: ArmRig; flash: number; sk: Skel; dyAt: (y: number) => number};
+type TwoCtx = {frame: number; look: RiderLook; sy: number; hy: number; ra: ArmRig; rb: ArmRig; flash: number; sk: Skel; dyAt: (y: number) => number; hold?: Hold};
+/** Episode 09: what a pose may read besides the frame */
+type PoseX = {hold?: Hold; clap?: ClapTiming};
 type PoseDef = {
   a: ArmDef; // viewer-left arm
   b: ArmDef; // viewer-right arm
@@ -180,6 +217,10 @@ type PoseDef = {
   drop?: number;
   /** two-handed prop drawn among the front forearms, ordered by z */
   two?: {z: number; draw: (c: TwoCtx) => React.ReactNode};
+  /** Episode 09, V3 riders standing: upper body lean in degrees (+ = toward the viewer's right), hips sideways in cm, knees giving in cm */
+  lean?: number;
+  hip?: number;
+  crouch?: number;
 };
 
 const IDLE: ArmDef = {u: 9, f: 4, hand: 'fist'};
@@ -203,7 +244,7 @@ const clapOpen = (frame: number) => {
 /** Ep03 clap: true on the frames the hands make contact (cue a clap SFX). */
 export const clapContact = (frame: number) => (((frame % CLAP_PERIOD) + CLAP_PERIOD) % CLAP_PERIOD) === 0;
 
-const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => PoseDef> = {
+const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean, x: PoseX) => PoseDef> = {
   idle: () => ({a: IDLE, b: IDLE}),
   crossed: () => ({
     a: {u: 1, uf: 0.95, f: -107, ff: 0.96, hand: 'fist', hr: 10, z: 1},
@@ -381,6 +422,247 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean) => Pose
     turn: 0.34,
     tilt: 5,
   }),
+  // ---------------------------------------------------------------- Episode 09
+  // (a = viewer-left arm, b = viewer-right arm: the acting hand is b unless `poseFlip`.
+  //  No closed fist is ever raised above the shoulder: that is the crew's STOP signal.)
+  offer: (frame, e, _s, x) => {
+    const it = x.hold?.main;
+    const open = !it || it.grip === 'palm' || it.grip === undefined;
+    const push = Math.pow(Math.max(0, Math.sin(frame * 0.2)), 2) * 1.4 * e; // a small eager push, again and again
+    return {
+      a: {u: 11, f: 7, hand: 'fist'},
+      b: {u: 20, uf: 0.96, f: 0, to: [48 + push, (open ? -121 : -116) - push * 0.3], hand: 'palmUp', habs: open ? -104 : 192, hs: 1.06, z: 2, slot: {id: 'main', grip: 'palm'}},
+      lean: 5.5,
+      hip: -2.6,
+      tilt: 6,
+      turn: 0.52,
+      pitch: 0.06,
+      shrug: 0.14,
+    };
+  },
+  offerBoth: (frame, e, _s, x) => {
+    const w = (x.hold?.both?.w ?? 23) / 2;
+    const push = Math.pow(Math.max(0, Math.sin(frame * 0.2)), 2) * 1.2 * e;
+    return {
+      a: {u: 20, uf: 0.94, f: 0, to: [w - 0.6, -107 - push], hand: 'fist', habs: -8, z: 1},
+      b: {u: 20, uf: 0.94, f: 0, to: [w - 0.6, -107 - push], hand: 'fist', habs: 8, z: 1},
+      shrug: 0.22,
+      pitch: 0.1,
+      tilt: 4,
+      two: {z: 0, draw: (c) => (c.hold?.both ? <Carried a={c.ra.W} b={c.rb.W} look={c.look} node={c.hold.both.node} dx={c.hold.both.dx} dy={(c.hold.both.dy ?? 0) + 1.5} r={c.hold.both.r} s={c.hold.both.s} /> : null)},
+    };
+  },
+  carryTray: (frame, e, _s, x) => {
+    const it = x.hold?.both;
+    const w = (it?.w ?? TRAY.w) / 2;
+    const step = (frame * Math.PI) / 13; // one step every 13 frames
+    const bob = Math.abs(Math.sin(step)) * e;
+    const sway = Math.sin(step) * e;
+    return {
+      a: {u: 34, uf: 0.92, f: 0, to: [w - 1.4, -112 + sway * 0.5], hand: 'fist', habs: -4, z: 1},
+      b: {u: 34, uf: 0.92, f: 0, to: [w - 1.4, -112 - sway * 0.5], hand: 'fist', habs: 4, z: 1},
+      shrug: 0.16,
+      pitch: -0.16,
+      tilt: 1.6 * sway,
+      crouch: 1.1 * bob,
+      hip: 1.1 * sway,
+      two: {
+        z: 0,
+        draw: (c) => {
+          const node = it === null ? null : it?.node ?? <ServingTray frame={c.frame} sway={sway * 0.7} />;
+          return node ? <Carried a={c.ra.W} b={c.rb.W} look={c.look} node={node} dx={it?.dx} dy={(it?.dy ?? 0) + 2.2} r={it?.r} s={it?.s} level={0.6} /> : null;
+        },
+      },
+    };
+  },
+  wipe: (frame, e) => {
+    const ph = frame * 0.33; // a circle about every 19 frames
+    const cx = Math.cos(ph) * 3.4 * e;
+    const cy = Math.sin(ph) * 2.3 * e;
+    return {
+      a: {u: 16, uf: 0.92, f: 0, to: [17, -106], hand: 'fist', habs: 186, z: 1, slot: {id: 'off', grip: 'fist', mirror: true}},
+      b: {u: 30, f: 0, to: [39 + cx, -101 + cy], hand: 'flat', habs: -62 + cx * 2, hs: 1.04, z: 2, slot: {id: 'main', grip: 'under', y: 11.4, s: 1.5, item: {node: <CleaningCloth state="wiping" frame={frame} />, dy: 1.2}}},
+      lean: 9 + cx * 0.25,
+      hip: -3.4,
+      crouch: 3.2,
+      pitch: 0.5,
+      turn: 0.46,
+      tilt: 6,
+      shrug: 0.1 + 0.03 * cy,
+    };
+  },
+  straighten: (frame, e) => {
+    // two sharp tugs on the jacket front, then he holds the pose (a 1.5 s cycle)
+    const ph = ((frame % 46) + 46) % 46;
+    const tug = (ph < 18 ? Math.pow(Math.sin((ph / 9) * Math.PI), 2) : 0) * e;
+    return {
+      a: {u: 33, uf: 0.92, f: 0, to: [9.6, -113 + tug * 2.2], hand: 'fist', habs: -26, z: 1},
+      b: {u: 33, uf: 0.92, f: 0, to: [9.6, -113 + tug * 2.2], hand: 'fist', habs: 26, z: 1},
+      shrug: -0.3 + 0.34 * tug,
+      pitch: -0.3 + 0.08 * tug,
+      drop: -1,
+      tilt: -3,
+      crouch: -0.8,
+    };
+  },
+  whisper: (frame, e) => {
+    const talk = Math.sin(frame * 0.5) * e; // the helmet bobs as he talks
+    return {
+      a: {u: 34, uf: 0.7, f: 0, to: [12.8, -142.6], follow: 0.6, hand: 'flat', habs: 170, hs: 1.02, z: 2},
+      b: {u: 14, f: 10, hand: 'fist'},
+      lean: 8,
+      hip: -3.6,
+      tilt: 8 + 0.9 * talk,
+      turn: 0.62,
+      pitch: 0.12 + 0.04 * talk,
+      shrug: 0.3,
+    };
+  },
+  shootLow: (frame, e, _s, x) => {
+    const it = x.hold?.both;
+    const sway = Math.sin(frame * 0.09) * e;
+    return {
+      a: {u: 52, uf: 0.72, f: 0, to: [12.6, -151.6], follow: 1, hand: 'flat', habs: 176, z: 0},
+      b: {u: 34, uf: 0.66, f: 0, to: [13.4, -152.6], follow: 1, hand: 'palmUp', habs: 106, z: 2},
+      crouch: 9,
+      lean: -3 + sway,
+      hip: 2.4,
+      tilt: -6,
+      shrug: 0.2,
+      two: {z: 1, draw: (c) => (it === null ? null : <g transform={`translate(-0.6 ${c.sk.headY + 1.4 + c.hy})`}>{it?.node ?? <CameraFront flash={c.flash} rec />}</g>)},
+    };
+  },
+  shootHigh: (frame, e, _s, x) => {
+    const it = x.hold?.both;
+    const sway = Math.sin(frame * 0.13) * e;
+    return {
+      a: {u: 150, uf: 0.9, f: 0, to: [12.8, -193 + sway * 0.6], follow: 1, hand: 'flat', habs: 172, z: 0},
+      b: {u: 150, uf: 0.9, f: 0, to: [13.6, -194 + sway * 0.6], follow: 1, hand: 'flat', habs: 188, z: 0},
+      crouch: -1.6,
+      lean: 2.5 + sway * 0.8,
+      shrug: 1,
+      pitch: -0.62,
+      tilt: -3,
+      two: {z: 1, draw: (c) => (it === null ? null : <g transform={`translate(${(c.ra.W[0] + c.rb.W[0]) / 2} ${(c.ra.W[1] + c.rb.W[1]) / 2 - 9.4}) rotate(${-5 + sway * 2})`}>{it?.node ?? <CameraFront flash={c.flash} rec />}</g>)},
+    };
+  },
+  tripodCarry: (frame, e) => {
+    const bob = Math.abs(Math.sin((frame * Math.PI) / 14)) * e;
+    return {
+      a: {u: 17, uf: 0.95, f: 0, to: [24.5, -108], hand: 'fist', habs: 20, z: -1, slot: {id: 'off', grip: 'fist', r: 15, mirror: true, y: 6.4, item: {node: <Tripod state="folded" anchor="grip" />}}},
+      b: {u: 16, uf: 0.92, f: 0, to: [17, -106 + bob * 0.6], hand: 'fist', habs: 196, z: 2, slot: {id: 'main', grip: 'thumb', mirror: true, item: {node: <CameraSide lens="zoom" />}}},
+      hip: 2.2,
+      lean: -1.6,
+      tilt: 4,
+      pitch: -0.06,
+      crouch: 0.9 * bob,
+    };
+  },
+  checkScreen: (frame, e, _s, x) => {
+    const it = x.hold?.both;
+    const ph = ((frame % 40) + 40) % 40;
+    const press = (ph < 8 ? Math.sin((ph / 8) * Math.PI) : 0) * e; // thumbs through the shots
+    return {
+      a: {u: 17, uf: 0.94, f: 0, to: [12.4, -114], hand: 'fist', z: -0.5},
+      b: {u: 17, uf: 0.94, f: 0, to: [12.4, -114], hand: 'fist', z: -0.5},
+      pitch: 0.74 + 0.05 * press,
+      drop: 2.2,
+      shrug: 0.34,
+      tilt: 5,
+      two: {z: 0, draw: (c) => (it === null ? null : <Carried a={c.ra.W} b={c.rb.W} look={c.look} node={it?.node ?? <CameraBack press={press} />} dy={-5.2} thumbs thumbDy={-4.6} />)},
+    };
+  },
+  armful: (frame, e, _s, x) => {
+    const it = x.hold?.both;
+    const sw = Math.sin(frame * 0.19) * e;
+    const sw2 = Math.sin(frame * 0.19 - 0.7) * e;
+    return {
+      a: {u: -22, f: 0, to: [-9, -100.5 + sw2 * 0.8], hand: 'flat', hs: 1.04, z: 2},
+      b: {u: 14, f: 0, to: [-3, -124 - sw2 * 0.8], hand: 'flat', hs: 1.04, z: 2},
+      lean: 2.6 * sw,
+      hip: -1.8 * sw,
+      crouch: 2.4 + 0.8 * Math.abs(sw2),
+      shrug: 0.5 + 0.1 * sw2,
+      tilt: 9 - 2 * sw,
+      pitch: -0.2,
+      two: {z: 1, draw: (c) => (it === null ? null : <g transform={`translate(${-sw * 1.2 + (it?.dx ?? 0)} ${c.ra.W[1] + 4 + (it?.dy ?? 0)}) rotate(${-sw * 2.2 + (it?.r ?? 0)}) scale(${it?.s ?? 1})`}>{it?.node ?? <LuggageArmful frame={c.frame} wobble={e} />}</g>)},
+    };
+  },
+  slowClap: (frame, e, _s, x) => {
+    const g = 1 - (1 - slowClapOpen(frame, x.clap)) * Math.min(1, e);
+    // the viewer-left hand waits, the other one does the travelling
+    return {
+      a: {u: 12, uf: 0.86, f: 0, to: [5.4 + 3.4 * g, -120], hand: 'flat', habs: 194 - 10 * g, hs: 1.02, z: 1},
+      b: {u: 12, uf: 0.86, f: 0, to: [5.4 + 13 * g, -121.4 - 2.6 * g], hand: 'flat', habs: 168 + 30 * g, hs: 1.02, z: 2},
+      pitch: 0.05,
+      tilt: 4,
+    };
+  },
+  lookBusy: (frame, e) => {
+    const tap = Math.pow(Math.max(0, Math.sin(frame * 0.9)), 3) * 1.4 * e;
+    return {
+      a: {u: 30, uf: 0.8, f: 0, to: [5 - tap * 0.5, -131.6 + tap * 0.5], hand: 'point', habs: -112, hs: 0.95, z: 3},
+      b: {u: 6, uf: 0.86, f: 0, to: [9.6, -125.4], hand: 'fist', habs: 174, z: 2, prop: {kind: 'phone', y: 16}},
+      lean: -4.4,
+      hip: 2.4,
+      turn: -0.5,
+      pitch: 0.74,
+      tilt: -7,
+      shrug: 0.42,
+      drop: 1.6,
+    };
+  },
+  inspectBike: (frame, e) => {
+    const ph = ((frame % 52) + 52) % 52;
+    const tap = (ph < 14 ? Math.pow(Math.sin((ph / 7) * Math.PI), 2) : 0) * 1.6 * e; // taps the glass twice
+    return {
+      a: {u: 44, f: -50, ff: 0.96, hand: 'fist', hr: -10},
+      b: {u: 34, uf: 0.95, f: 0, to: [41 - tap * 0.4, -99 + tap], hand: 'point', habs: -52, hs: 1.02, z: 2},
+      lean: 10.5,
+      hip: -4,
+      crouch: 5.6,
+      pitch: 0.66,
+      turn: 0.6,
+      tilt: 8,
+    };
+  },
+  seatServe: (frame) => {
+    return {
+      a: TABLE_ARM,
+      b: {u: 38, uf: 0.92, f: 0, to: [33, -121.6], hand: 'fist', habs: 190, z: 2, slot: {id: 'main', grip: 'thumb', item: {node: <CuttingChai anchor="grip" frame={frame} />, dy: -3, s: 1.2}}},
+      pitch: 0.42,
+      turn: 0.36,
+      tilt: 5,
+      shrug: 0.08,
+    };
+  },
+  seatFreeze: () => ({
+    a: {u: 30, uf: 0.9, f: 0, to: [15, -127], hand: 'open', habs: 204, hs: 1.04, z: 1},
+    b: {u: 36, uf: 0.9, f: 0, to: [21, -122.6], hand: 'open', habs: 150, hs: 1.04, z: 1},
+    shrug: 0.55,
+    pitch: -0.12,
+    drop: -0.8,
+  }),
+  seatSlowClap: (frame, e, _s, x) => {
+    const g = 1 - (1 - slowClapOpen(frame, x.clap)) * Math.min(1, e);
+    return {
+      a: {u: 24, uf: 0.86, f: 0, to: [5.4 + 3.4 * g, -124], hand: 'flat', habs: 194 - 10 * g, hs: 1.02, z: 1},
+      b: {u: 24, uf: 0.86, f: 0, to: [5.4 + 13 * g, -125.4 - 2.6 * g], hand: 'flat', habs: 168 + 30 * g, hs: 1.02, z: 2},
+      pitch: 0.05,
+      tilt: 4,
+    };
+  },
+  seatSip: (frame, e) => {
+    // a slow sip every 3 s: the glass tips, the helmet goes back with it
+    const ph = ((frame % 90) + 90) % 90;
+    const sip = (ph > 20 && ph < 62 ? Math.pow(Math.sin(((ph - 20) / 42) * Math.PI), 0.7) : 0) * e;
+    return {
+      a: TABLE_ARM,
+      b: {u: 10, uf: 0.8, f: 0, to: [8.4, -137.6 - sip * 1.4], hand: 'fist', habs: 186 - sip * 16, z: 2, slot: {id: 'main', grip: 'thumb', r: -sip * 26, item: {node: <CuttingChai anchor="grip" steam={false} level={0.8} />, dy: -3.2, s: 1.2}}},
+      pitch: -0.14 - 0.3 * sip,
+      tilt: -3,
+    };
+  },
 };
 
 /** Interpolate angles along the shortest arc. */
@@ -404,6 +686,7 @@ const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
   behind: pick(p.behind, q.behind, t),
   pocket: pick(p.pocket, q.pocket, t),
   pocketFill: pick(p.pocketFill, q.pocketFill, t),
+  slot: pick(p.slot, q.slot, t),
 });
 
 const dir = (angle: number, s: number): V => [Math.sin(rad(angle)) * s, Math.cos(rad(angle))];
@@ -553,8 +836,10 @@ const Forearm: React.FC<{look: RiderLook; r: ArmRig; frame: number}> = ({look, r
       ) : (
         <g transform={`translate(${r.W[0]} ${r.W[1]}) rotate(${handRot}) scale(${hs * r.s} ${hs})`}>
           {prop && !d.prop?.over && prop}
+          {d.held && heldUnder(d.held) && <HeldView h={d.held} look={look} handRot={handRot} side={r.s} hs={hs} />}
           <HandFront look={look} type={d.hand} />
           {prop && d.prop?.over && prop}
+          {d.held && !heldUnder(d.held) && <HeldView h={d.held} look={look} handRot={handRot} side={r.s} hs={hs} />}
         </g>
       )}
     </g>
@@ -691,6 +976,10 @@ const blendArm = (p: ArmDef, q: ArmDef, w: number, s: number): ArmDef => {
   return {...mixArm(p, q, t), habs: lerpAngle(handRotOf(p, s), handRotOf(q, s), t), pocket: t < 0.14 ? p.pocket : t > 0.86 ? q.pocket : false};
 };
 
+/** Episode 09: mirror a pose left to right (`poseFlip`). Arms swap sides; absolute hand angles, leans and turns reverse. */
+const flipArm = (d: ArmDef): ArmDef => (d.habs === undefined ? d : {...d, habs: -d.habs});
+const flipPose = (d: PoseDef): PoseDef => ({...d, a: flipArm(d.b), b: flipArm(d.a), tilt: -(d.tilt ?? 0), turn: -(d.turn ?? 0), lean: -(d.lean ?? 0), hip: -(d.hip ?? 0)});
+
 /**
  * Standing rider, front view, origin on the ground between the feet. Returns a <g>.
  * Emotes only through posture, helmet tilt/turn/pitch, shoulders and hands (helmet always on, visor
@@ -724,6 +1013,9 @@ export const RiderFront: React.FC<Props> = ({
   emote,
   contactShadow = true,
   seat,
+  hold,
+  poseFlip = false,
+  clap,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -732,14 +1024,19 @@ export const RiderFront: React.FC<Props> = ({
   const seatMap = (p: ArmPose): ArmPose => (seated && p === 'laugh' ? 'tableLaugh' : p);
   const pTo = seatMap(pose);
   const pFrom = seatMap(poseFrom ?? pose);
-  const to = POSES[pTo](frame, energy, seated);
-  const from = POSES[pFrom](frame, energy, seated);
+  const x9: PoseX = {hold, clap};
+  const to = poseFlip ? flipPose(POSES[pTo](frame, energy, seated, x9)) : POSES[pTo](frame, energy, seated, x9);
+  const from = poseFlip ? flipPose(POSES[pFrom](frame, energy, seated, x9)) : POSES[pFrom](frame, energy, seated, x9);
   const t = poseFrom ? Math.max(0, Math.min(1, poseMix)) : 1;
   const poseShrug = lerp(from.shrug ?? 0, to.shrug ?? 0, t);
   const poseTilt = lerp(from.tilt ?? 0, to.tilt ?? 0, t);
   const posePitch = lerp(from.pitch ?? 0, to.pitch ?? 0, t);
   const poseTurn = lerp(from.turn ?? 0, to.turn ?? 0, t);
   const poseDrop = lerp(from.drop ?? 0, to.drop ?? 0, t);
+  // Episode 09: a pose can also lean the upper body, shift the hips and bend the knees (V3 riders, standing)
+  const poseLean = lerp(from.lean ?? 0, to.lean ?? 0, t);
+  const poseHip = lerp(from.hip ?? 0, to.hip ?? 0, t);
+  const poseCrouch = lerp(from.crouch ?? 0, to.crouch ?? 0, t);
 
   // ── V3 acting: idle habit + mood body language + gaze (all zero for looks without traits)
   let act: Act = NO_ACT();
@@ -788,8 +1085,13 @@ export const RiderFront: React.FC<Props> = ({
   const tb = armOf(pTo, to, 'b', 1);
   const a = v3 ? blendArm(fa, ta, t, -1) : {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
   const b = v3 ? blendArm(fb, tb, t, 1) : {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
-  const ra = rigArm(a, -1, sy, sk);
-  const rb = rigArm(b, 1, sy, sk);
+  // Episode 09: fill the pose's hand slots from `hold` (a hand that takes something becomes a fist or an open palm)
+  const withHeld = (d: ArmDef): ArmDef => {
+    const h = resolveHeld(d.slot, hold);
+    return h ? {...d, held: h, hand: handFor(h, d.hand)} : d;
+  };
+  const ra = rigArm(withHeld(a), -1, sy, sk);
+  const rb = rigArm(withHeld(b), 1, sy, sk);
   const behind = [ra, rb].filter((r) => r.def.behind);
   const fore = [ra, rb].filter((r) => !r.def.behind).sort((p, q) => (p.def.z ?? 0) - (q.def.z ?? 0));
   const back = fore.filter((r) => (r.def.z ?? 0) < 0);
@@ -797,7 +1099,7 @@ export const RiderFront: React.FC<Props> = ({
   const tilt = headTilt + poseTilt + act.tilt;
   const turn = Math.max(-1, Math.min(1, headTurn + poseTurn + act.turn));
   const two = t < 0.5 ? from.two : to.two;
-  const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash, sk, dyAt: (y: number) => warpY(sk, y, seated) - y};
+  const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash, sk, dyAt: (y: number) => warpY(sk, y, seated) - y, hold};
   const kit = kitOf(look);
   const drawForearm = (r: ArmRig) =>
     v3 ? <ForearmV3 key={r.s} look={look} kit={kit} sk={sk} r={r} frame={frame} handRot={handRotOf(r.def, r.s)} extras={extras} /> : <Forearm key={r.s} look={look} r={r} frame={frame} />;
@@ -807,9 +1109,9 @@ export const RiderFront: React.FC<Props> = ({
   frontItems.sort((p, q) => p.z - q.z);
 
   // V3: hips can shift (weight on one leg, swagger), knees can give, the spine follows
-  const px = v3 && !seated ? sk.hipShift + act.hipShift + act.px : 0;
-  const py = v3 && !seated ? act.py : 0;
-  const spine = v3 && !seated ? sk.spine + act.spine : 0;
+  const px = v3 && !seated ? sk.hipShift + act.hipShift + act.px + poseHip : 0;
+  const py = v3 && !seated ? act.py + poseCrouch : 0;
+  const spine = v3 && !seated ? sk.spine + act.spine + poseLean : 0;
   const ub = v3 ? `translate(${px.toFixed(3)} ${py.toFixed(3)}) rotate(${spine.toFixed(3)} 0 ${sk.hipY})` : undefined;
   const helmetXf = `translate(0 ${sk.headY + hy}) rotate(${tilt} ${HELMET_FRONT_NECK[0]} ${HELMET_FRONT_NECK[1]}) translate(0 ${HELMET_FRONT_NECK[1]}) scale(${sk.helmetScale}) translate(0 ${-HELMET_FRONT_NECK[1]})`;
 

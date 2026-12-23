@@ -11,13 +11,15 @@ import {LimbV3, Plate, S, Stitch, Tab, cutOf, farOf, rimOf, threadOf} from './sh
 import {Skel} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
 import {PriyaElbow, PriyaShoulder} from './Ep09Priya';
+// Episode 09: the generic hand slot
+import {Held, HeldView, heldUnder} from '../ep09/hold';
 
 export type ArmRigV3 = {
   s: number;
   S: V;
   E: V;
   W: V;
-  def: {hand: HandType; hs?: number; z?: number; prop?: HeldProp; pocket?: boolean; pocketFill?: 'jacket' | 'pants'; behind?: boolean};
+  def: {hand: HandType; hs?: number; z?: number; prop?: HeldProp; pocket?: boolean; pocketFill?: 'jacket' | 'pants'; behind?: boolean; held?: Held};
 };
 
 type P = {look: RiderLook; kit: Kit; sk: Skel; r: ArmRigV3};
@@ -285,6 +287,8 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
             </g>
           )}
           {prop && !d.prop?.over && prop}
+          {/* Episode 09: item held in this hand, behind the fingers */}
+          {d.held && heldUnder(d.held) && <HeldView h={d.held} look={look} handRot={handRot} side={r.s} hs={hs} />}
           <HandFront look={look} type={d.hand} />
           {/* hard knuckle guard */}
           {kit.knuckles && fist && (
@@ -319,6 +323,8 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
           )}
           {watch && <HeldPropView p={{kind: 'watch', y: -2.6, over: true}} frame={frame} />}
           {prop && d.prop?.over && prop}
+          {/* Episode 09: item held in this hand, in front of it */}
+          {d.held && !heldUnder(d.held) && <HeldView h={d.held} look={look} handRot={handRot} side={r.s} hs={hs} />}
         </g>
       )}
     </g>
