@@ -101,5 +101,5 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Next | What ABS can't do (promised by Short02) | | Not started. Explain single-channel ABS here; confirm the real Ronin's variant first |
+| Ep06 | 5 things ABS can't do (promised by Short02) | about 1:15 | Script drafted in `docs/SCRIPT-EP06-DRAFT.md`; awaiting approval before recording |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
