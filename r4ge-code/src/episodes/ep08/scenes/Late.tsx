@@ -22,7 +22,7 @@ export const REPLY_SENT = CANCELS.map((c) => c[3]);
 const MONTAGE: Msg[] = [{at: -200, kind: 'chip', text: 'SUNDAY, 6:25 AM'}, ...CANCELS.flatMap(([at, text, who, sent]): Msg[] => [{at, from: S[who], text}, {at: sent, from: S.CAP, text: REPLY}])];
 /** the riding order of the five: new rider behind the leader, the Classic rider last */
 export const ORDER8: Who[] = ['CAPTAIN', 'HUNTER', 'LATIF', 'CREATOR', 'PLAN'];
-export const CRUISE = 36;
+export const CRUISE = 22; // m/s, about 80 km/h: 20 m between riders is roughly one second
 export const FIVE: GroupRider[] = ORDER8.map((who, i) => ride(who, 10 - i * 20, [[0, CRUISE]], i % 2 ? -0.6 : 0.6, 22));
 /** montage clock (frame of FIVE) for a local frame of the `ride` beat: three shots of 35 frames */
 export const rideClock = (l: number) => (l < 35 ? 60 + l : 385 + l);
@@ -31,7 +31,7 @@ const RideMontage: React.FC<{l: number}> = ({l}) => {
   const c = rideClock(l);
   const rs = ridersAt(FIVE, c);
   let cam: RoadCam;
-  if (l < 35) cam = leadCam(sOf('CAPTAIN', c), {ahead: 20, side: 0.3, height: 7.5, aimBack: 26, focal: 2500});
+  if (l < 35) cam = leadCam(sOf('CAPTAIN', c), {ahead: 38, side: 0.2, height: 13, aimBack: 40, focal: 4300});
   else if (l < 70) cam = chaseCam(sOf('PLAN', c), {back: 9, side: 0.4, height: 3.2, aimAhead: 16, focal: 1900, tilt: 6});
   else cam = leadCam(sOf('CAPTAIN', c), {ahead: 15, side: 2.6, height: 2.5, aimBack: 5, focal: 3300});
   return <GroupRoad cam={cam} riders={rs} />;

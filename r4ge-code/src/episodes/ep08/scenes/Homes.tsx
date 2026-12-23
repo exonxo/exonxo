@@ -57,10 +57,11 @@ export const Canceller: React.FC = () => {
   if (f < BED_AT) {
     const l = f - BIKE_AT;
     return (
-      <AbsoluteFill>
-        <Cam s={mix(1.0, 1.05, ramp(l, 0, 30))} fx={520} fy={1300}><HomeFront f={f}><Parked who="CANCELLER" f={0} x={230} y={1530} s={3.7} /></HomeFront></Cam>
+      <AbsoluteFill style={{backgroundColor: '#B9B3A6'}}>
+        {/* the whole shot sits 220 px high, so the caption never covers the motorcycle */}
+        <Cam s={mix(1.0, 1.05, ramp(l, 0, 30))} fx={520} fy={1080}><AbsoluteFill style={{transform: 'translateY(-220px)'}}><HomeFront f={f}><Parked who="CANCELLER" f={0} x={230} y={1530} s={3.7} /></HomeFront></AbsoluteFill></Cam>
         <FrameSvg>
-          <Glint x={560} y={1150} f={l} at={6} /><Glint x={770} y={1380} f={l} at={12} /><Glint x={380} y={1300} f={l} at={18} />
+          <Glint x={560} y={930} f={l} at={6} /><Glint x={770} y={1160} f={l} at={12} /><Glint x={380} y={1080} f={l} at={18} />
           <NameTag k={pk(l, 2, 6)} name="THE SERIAL CANCELLER" sub="WHITE SCRAMBLER 400 X" />
           <g transform="rotate(-4 330 540)"><Pill x={330} y={540} t="BIKE: PERFECT" size={58} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 10, 5)} rc="ca-b" /></g>
         </FrameSvg>
@@ -115,16 +116,16 @@ export const Scientist: React.FC = () => {
     const l = f - W1.from;
     const late = f >= TNOT;
     return (
-      <AbsoluteFill>
-        <Cam s={late ? mix(1.4, 1.46, ramp(f, TNOT, RE.from)) : mix(1.12, 1.18, ramp(l, 0, T87 - W1.from))} fx={380} fy={late ? 1150 : 1330}>
-          <Courtyard f={f}>
+      <AbsoluteFill style={{backgroundColor: '#C2B8A6'}}>
+        <Cam s={late ? mix(1.4, 1.46, ramp(f, TNOT, RE.from)) : mix(1.12, 1.18, ramp(l, 0, T87 - W1.from))} fx={380} fy={late ? 950 : 1130}>
+          <AbsoluteFill style={{transform: 'translateY(-200px)'}}><Courtyard f={f}>
             <Parked who="SCIENTIST" f={0} x={420} y={1500} s={3.3} />
             <Stander who="SCIENTIST" f={f} x={300} y={1610} s={3.3} a={late ? {pose: 'crossed', turn: 0.25 * Math.sin((f - TNOT) / 4), tic: false} : {pose: f < W1.from + 60 ? 'phone' : 'point', from: 'phone', k: ramp(l, 60, 70), pitch: f < W1.from + 60 ? 0.45 : 0, tic: false}} />
-          </Courtyard>
+          </Courtyard></AbsoluteFill>
         </Cam>
         <FrameSvg>
           <NameTag k={pk(l, 2, 6) * (late ? 0 : 1)} name="THE WEATHER SCIENTIST" sub="BROWN GUERRILLA 450" />
-          {late ? null : <g><Pill x={610} y={640} t="ACTUAL SKY" size={64} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 34, 6)} rc="sc-s" /><Pill x={610} y={740} t="CLOUDS: 0" size={44} bg={C4.ink} k={pk(l, 42, 6)} rc="sc-c" /></g>}
+          {late ? null : <g><Pill x={610} y={520} t="ACTUAL SKY" size={64} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 34, 6)} rc="sc-s" /><Pill x={610} y={620} t="CLOUDS: 0" size={44} bg={C4.ink} k={pk(l, 42, 6)} rc="sc-c" /></g>}
         </FrameSvg>
       </AbsoluteFill>
     );

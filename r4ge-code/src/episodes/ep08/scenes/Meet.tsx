@@ -184,7 +184,7 @@ export const Code: React.FC = () => {
     PLAN: {pose: 'chai', turn: -0.5, pitch: Math.max(0, nod), tic: false},
   };
   return (
-    <Focus s={mix(1.5, 1.72, ramp(f, D.len, N.end, EASE.out))} px={(SX[2] + SX[3]) / 2} py={1100} cy={900}>
+    <Focus s={mix(1.1, 1.24, ramp(f, D.len, N.end, EASE.out))} px={560} py={1100} cy={900}>
       <DhabaTableBack frame={f}>
         {SEATS.map((who, i) => <Place key={who} x={SX[i]} y={DHABA_TABLE.floorY} s={DHABA_TABLE.pxPerCm}><SeatedFront look={LOOK[who]} frame={f + i * 5} pose={acts[who].pose ?? 'table'} headTurn={acts[who].turn} headPitch={acts[who].pitch} /></Place>)}
       </DhabaTableBack>

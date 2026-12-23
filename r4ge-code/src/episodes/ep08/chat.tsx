@@ -254,7 +254,7 @@ export const Composer: React.FC<{f: number; text: string; typed: number; y?: num
       {Math.floor(f / 8) % 2 === 0 && typed < 1 ? <rect x={CHAT.left + 40 + w} y={24} width={4} height={46} fill={COLORS.red} /> : null}
       <circle cx={CHAT.right - 46} cy={46} r={46 + 6 * flash} fill={COLORS.red} />
       <path d={`M ${CHAT.right - 62} 30 L ${CHAT.right - 26} 46 L ${CHAT.right - 62} 62 L ${CHAT.right - 54} 46 Z`} fill="#FFFFFF" />
-      {tag ? <g><rect x={CHAT.right - faceWidth(tag, 'label', 32) - 56} y={-80} width={faceWidth(tag, 'label', 32) + 56} height={62} rx={31} fill="#FFFFFF" /><T x={CHAT.right - 28} y={-37} t={tag} size={32} anchor="end" fill={C4.ink} rc="cp-tag" /></g> : null}
+      {tag ? <g><rect x={CHAT.right - faceWidth(tag, 'label', 32) - 56} y={108} width={faceWidth(tag, 'label', 32) + 56} height={62} rx={31} fill="#FFFFFF" /><T x={CHAT.right - 28} y={151} t={tag} size={32} anchor="end" fill={C4.ink} rc="cp-tag" /></g> : null}
     </g>
   );
 };

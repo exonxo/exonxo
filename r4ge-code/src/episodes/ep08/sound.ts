@@ -25,7 +25,7 @@ const TITLE = b('reality', 'title');
 export const MUSIC: MusicCue[] = [
   // birds wherever we are at the meetup or outside a house; the dhaba; crickets on Saturday night
   amb('morning_ambience', S.reality.from, C.bed, 0.42), amb('morning_ambience', C.reply, W.reply, 0.34), amb('morning_ambience', W.reply, S.pending.from, 0.34),
-  amb('morning_ambience', P.stare, E.ride, 0.34), amb('dhaba_ambience', S.code.from, end('code'), 0.4), amb('crickets', A.look, LOGO_AT, 0.3),
+  amb('morning_ambience', P.stare, E.ride, 0.34), amb('dhaba_ambience', S.code.from, end('code'), 0.4), amb('crickets', A.look, S.again.from + LOGO_AT, 0.3), amb('crickets', S.pending.from, P.sneak, 0.3),
   {from: 0, to: S.code.from + 10, src: 'audio/sfx/ep08_engine.wav', volume: 0.4, kind: 'ambience', duck: 0.4},
   funk(0, S.reality.from, 0, 0.44), // Saturday night; cut dead on the hard cut
   funk(TITLE, TITLE + 32, 8, 0.4), // the title, then an awkward stop
@@ -53,6 +53,8 @@ export const SFX_CUES: SfxCue[] = [
   // 5. permission pending
   sfx('ep08_pop_c', S.pending.from + 3, 0.4), sfx('dry_percussion_hit', S.pending.from, 0.4), sfx('ep08_latch', P.latch + 5, 0.5),
   sfx('ep08_door', P.close + 30, 0.55), sfx('ep08_strap', P.boots + 4, 0.5), sfx('ep08_strap', P.boots + 14, 0.5), sfx('boots_dry_ground', P.boots + 34, 0.3, {duration: 14}),
+  // the hallway clock is the only sound once the music is cut
+  ...Array.from({length: Math.ceil((P.boots - P.wife) / 30)}, (_, i) => sfx('timer_tick', P.wife + 6 + i * 30, 0.13)),
   sfx('ep08_pop_harsh', P.msg + 3, 0.42),
   // 6. more cancellations: every pop a little harsher; every reply the same swish
   ...CANCEL_POPS.map((f, i) => sfx(i < 2 ? POP[i] : 'ep08_pop_harsh', S.enough.from + f, 0.34 + 0.05 * i)), ...REPLY_SENT.map((f) => sfx('ep08_send', S.enough.from + f, 0.36)),
