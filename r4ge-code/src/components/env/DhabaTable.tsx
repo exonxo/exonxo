@@ -381,14 +381,15 @@ const Jug: React.FC<{k: number}> = ({k}) => (
 
 export const DhabaTableFront: React.FC<{
   frame: number;
-  /** 'full' (breakfast just served, steaming) or 'eaten' (plates cleared, empty glasses) */
-  food?: 'full' | 'eaten';
+  /** 'full' (breakfast just served, steaming), 'eaten' (plates cleared, empty glasses) or 'none' (a bare table top: the scene lays its own things on it) */
+  food?: 'full' | 'eaten' | 'none';
   /** steam on the chai (default true when full) */
   steam?: boolean;
 }> = ({frame, food = 'full', steam}) => {
   const id = useSvgId('dtf');
   const eaten = food === 'eaten';
-  const showSteam = steam ?? !eaten;
+  const bare = food === 'none';
+  const showSteam = steam ?? (!eaten && !bare);
   const T = DHABA_TABLE;
   // place a cm-unit prop lying on the table at (x, y)
   const at = (x: number, y: number, node: (k: number) => React.ReactNode, key: string) => {
@@ -422,6 +423,7 @@ export const DhabaTableFront: React.FC<{
   items.push(at(392, near + 52, (k) => <ClayCup k={k} empty={eaten} />, 'nc2'));
   items.push(at(690, near + 50, (k) => <ChaiGlass k={k} empty={eaten} />, 'ng2'));
 
+  if (bare) items.length = 0;
   const steamAt = (x: number, y: number, s: number, seed: number) => (
     <Steam key={`st${seed}`} x={x} y={y} frame={frame} h={20 * s} w={2.4 * s} n={2} seed={seed} sw={Math.max(5, s * 2.6)} opacity={0.38} />
   );
