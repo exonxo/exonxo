@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {COLORS} from '../../../brand/tokens';
-import {C4, T} from '../../../components/edu4/kit';
+import {C4, T, pk} from '../../../components/edu4/kit';
 import {ramp} from '../../../lib/anim';
 import {ChatGround, ChatHeader, Feed, type Msg} from '../../ep08/chat';
 import {S} from '../cast';
