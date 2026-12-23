@@ -60,7 +60,7 @@ The client's note on the first cut (1:24): "Video is too fast to understand". Th
 ## Checks run
 - Text legibility and overlap (`scripts/readcheck.mjs`): pass on the sampled frames.
 - Preview checked frame by frame for jumps: no one-frame flashes, no black frames, every cut on a planned beat.
-- In the finished files every voice sits at least 7.9 dB above its background (the lowest is the Captain's typed reply, over the typing ticks). Loudness −14.4 LUFS with music, −14.6 without; peaks at −2.5 dBFS or lower. 2,526 frames, 1:24.2, no black frames.
+- In the finished files of the second cut (3,138 frames, 1:44.6) every voice sits at least 7.6 dB above its background (the lowest is the Captain's typed reply, over the typing ticks). Loudness −14.5 LUFS with music, −14.8 without; peaks at −2.6 and −2.7 dBFS. No black frames, no one-frame flashes, every cut on a planned beat, shortest shot 1.2 s; the text check passes on 70 frames.
 - Opening three seconds readable with the sound off (title, the meetup post, four "coming" messages). The last frame is the logo over a dimmed shot and cuts straight to the first frame.
 - Speech recognition heard all 13 recorded lines correctly (90% word match or better).
 
