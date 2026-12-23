@@ -12,3 +12,4 @@ export {Tripod, TRIPOD_PLATE, LedPanel, Reflector, Gimbal, CameraBackpack} from 
 export {TissuePack, Napkin, TissueBox, TISSUE_BOX} from './Tissue';
 export {WaterBottle, CuttingChai, SmallBowl, ParathaPlate, SteelTray, ServingTray, TRAY} from './Tray';
 export {TailBag, RolledMat, BungeeNet, TieStrap, LuggageArmful, ARMFUL} from './Luggage';
+export {HOLD} from './hold';
