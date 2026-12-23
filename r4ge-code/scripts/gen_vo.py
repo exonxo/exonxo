@@ -56,6 +56,14 @@ TTS_RESPELL: dict[str, str] = {
     # to keep the contraction the brief wrote (captions follow whatever the take actually says).
     "e1_s7_regroup": "Lost the group? Dont chase. Ride at your own pace, and meet everyone at the planned regroup point.",
     "10_aura": "You know what actually gives you... aura?",
+    # ep09: contractions are expanded ("Do not worry, I will teach") unless written without the apostrophe;
+    # "Relax." alone at the start came back slurred, and "Dharma Priya" ran together.
+    "e9_r02_teach": "Dont worry. Ill teach you how we ride in formation.",
+    "e9_p03_chain": "He doesnt even clean his own chain.",
+    "e9_p07_rant": "Ive been riding with you idiots for years! Nobodys ever offered me a tissue!",
+    "e9_p02_auditions": "Relax... She is here for breakfast, not auditions.",
+    "e9_k01_million": "Bhaai... that's Dharma Preeya. One million followers!",
+    "e9_p01_ontime": "So this is what it takes, to get you here on time?",
 }
 
 

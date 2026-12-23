@@ -1,0 +1,273 @@
+{
+ "episode": "ep09",
+ "title": "When a Female Rider Joins the Group",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "ride leader: trying to run a normal briefing"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: deep, dry; calm, then irritated, one outburst, calm again"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "R15 rider: eager to impress, then awkward"
+  },
+  "CREATOR": {
+   "speaker": "sunny",
+   "pace": 1.15,
+   "note": "fast, excited, takes the photoshoot seriously"
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9,
+   "note": "eager, over-helpful"
+  },
+  "PRIYA": {
+   "speaker": "neha",
+   "pace": 1.0,
+   "note": "client's pick (voice test C): mature, confident, playful, dry"
+  }
+ },
+ "delivery": "Sketch. Nobody rushes; silences are part of the timing and are added in the timeline, not in the takes.",
+ "beeps": {
+  "e9_p07_rant": [
+   {
+    "word": "IDIOTS"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "e9_p01_ontime",
+   "who": "PLAN",
+   "scene": "meet",
+   "text": "So this is what it takes to get you here on time?",
+   "caption": "SO THIS IS WHAT IT TAKES TO GET YOU HERE ON TIME?",
+   "highlight": [
+    "ON TIME?"
+   ]
+  },
+  {
+   "id": "e9_y01_morning",
+   "who": "PRIYA",
+   "scene": "arrival",
+   "text": "Hey, guys! Good morning.",
+   "caption": "HEY, GUYS! GOOD MORNING.",
+   "highlight": []
+  },
+  {
+   "id": "e9_k01_million",
+   "who": "CREATOR",
+   "scene": "arrival",
+   "text": "Bhai... that's Dharma Priya. One million followers!",
+   "caption": "BHAI… THAT'S DHARMA PRIYA. ONE MILLION FOLLOWERS!",
+   "highlight": [
+    "ONE MILLION"
+   ]
+  },
+  {
+   "id": "e9_p02_auditions",
+   "who": "PLAN",
+   "scene": "arrival",
+   "text": "Relax. She's here for breakfast, not auditions.",
+   "caption": "RELAX. SHE'S HERE FOR BREAKFAST, NOT AUDITIONS.",
+   "highlight": [
+    "AUDITIONS."
+   ]
+  },
+  {
+   "id": "e9_r01_coincidence",
+   "who": "CHAPRII",
+   "scene": "connection",
+   "text": "You ride an R15 too? Crazy coincidence, right?",
+   "caption": "YOU RIDE AN R15 TOO? CRAZY COINCIDENCE, RIGHT?",
+   "highlight": [
+    "COINCIDENCE,"
+   ]
+  },
+  {
+   "id": "e9_y02_common",
+   "who": "PRIYA",
+   "scene": "connection",
+   "text": "Yeah. It's a pretty common bike.",
+   "caption": "YEAH. IT'S A PRETTY COMMON BIKE.",
+   "highlight": [
+    "COMMON"
+   ]
+  },
+  {
+   "id": "e9_p03_chain",
+   "who": "PLAN",
+   "scene": "connection",
+   "text": "He doesn't even clean his own chain.",
+   "caption": "HE DOESN'T EVEN CLEAN HIS OWN CHAIN.",
+   "highlight": [
+    "OWN CHAIN."
+   ]
+  },
+  {
+   "id": "e9_r02_teach",
+   "who": "CHAPRII",
+   "scene": "expert",
+   "text": "Don't worry. I'll teach you how we ride in formation.",
+   "caption": "DON'T WORRY. I'LL TEACH YOU HOW WE RIDE IN FORMATION.",
+   "highlight": [
+    "TEACH"
+   ]
+  },
+  {
+   "id": "e9_y03_formation",
+   "who": "PRIYA",
+   "scene": "expert",
+   "text": "Single file through bends, safe following distance, and no chasing if we get separated, right?",
+   "caption": "SINGLE FILE THROUGH BENDS, SAFE FOLLOWING DISTANCE, AND NO CHASING IF WE GET SEPARATED, RIGHT?",
+   "highlight": [
+    "SINGLE FILE",
+    "NO CHASING"
+   ]
+  },
+  {
+   "id": "e9_r03_exactly",
+   "who": "CHAPRII",
+   "scene": "expert",
+   "text": "Yeah... that's exactly what I was about to say.",
+   "caption": "YEAH… THAT'S EXACTLY WHAT I WAS ABOUT TO SAY.",
+   "highlight": [
+    "EXACTLY"
+   ]
+  },
+  {
+   "id": "e9_c01_briefing",
+   "who": "CAPTAIN",
+   "scene": "expert",
+   "text": "Guys, can we please finish the briefing?",
+   "caption": "GUYS, CAN WE PLEASE FINISH THE BRIEFING?",
+   "highlight": [
+    "BRIEFING?"
+   ]
+  },
+  {
+   "id": "e9_k02_pose",
+   "who": "CREATOR",
+   "scene": "shoot",
+   "text": "Stand next to the bike. Perfect. Now look away. Chin slightly up. Hold it!",
+   "caption": "STAND NEXT TO THE BIKE. PERFECT. NOW LOOK AWAY. CHIN SLIGHTLY UP. HOLD IT!",
+   "highlight": [
+    "HOLD IT!"
+   ]
+  },
+  {
+   "id": "e9_y04_breakfast",
+   "who": "PRIYA",
+   "scene": "shoot",
+   "text": "Wasn't this supposed to be a breakfast ride?",
+   "caption": "WASN'T THIS SUPPOSED TO BE A BREAKFAST RIDE?",
+   "highlight": [
+    "BREAKFAST"
+   ]
+  },
+  {
+   "id": "e9_p04_prewedding",
+   "who": "PLAN",
+   "scene": "shoot",
+   "text": "For us, yes. For him, apparently it's a pre-wedding shoot.",
+   "caption": "FOR US, YES. FOR HIM, APPARENTLY IT'S A PRE-WEDDING SHOOT.",
+   "highlight": [
+    "PRE-WEDDING"
+   ]
+  },
+  {
+   "id": "e9_l01_menu",
+   "who": "LATIF",
+   "scene": "concierge",
+   "text": "Water? Chai? Paratha? Anything else?",
+   "caption": "WATER? CHAI? PARATHA? ANYTHING ELSE?",
+   "highlight": [
+    "ANYTHING ELSE?"
+   ]
+  },
+  {
+   "id": "e9_y05_good",
+   "who": "PRIYA",
+   "scene": "concierge",
+   "text": "I'm good, thanks.",
+   "caption": "I'M GOOD, THANKS.",
+   "highlight": []
+  },
+  {
+   "id": "e9_p05_forty",
+   "who": "PLAN",
+   "scene": "concierge",
+   "text": "Last Sunday, I asked him to bring me a chai. Man disappeared for forty minutes.",
+   "caption": "LAST SUNDAY, I ASKED HIM TO BRING ME A CHAI. MAN DISAPPEARED FOR FORTY MINUTES.",
+   "highlight": [
+    "FORTY MINUTES."
+   ]
+  },
+  {
+   "id": "e9_p06_hand",
+   "who": "PLAN",
+   "scene": "breaking",
+   "text": "Someone give me a hand with this luggage.",
+   "caption": "SOMEONE GIVE ME A HAND WITH THIS LUGGAGE.",
+   "highlight": [
+    "LUGGAGE."
+   ]
+  },
+  {
+   "id": "e9_y06_tissue",
+   "who": "PRIYA",
+   "scene": "breaking",
+   "text": "Does anyone have a tissue?",
+   "caption": "DOES ANYONE HAVE A TISSUE?",
+   "highlight": [
+    "TISSUE?"
+   ]
+  },
+  {
+   "id": "e9_p07_rant",
+   "who": "PLAN",
+   "scene": "breaking",
+   "text": "I've been riding with you idiots for years! Nobody's ever offered me a tissue!",
+   "caption": "I'VE BEEN RIDING WITH YOU IDIOTS FOR YEARS! NOBODY'S EVER OFFERED ME A TISSUE!",
+   "highlight": [
+    "IDIOTS",
+    "TISSUE!"
+   ]
+  },
+  {
+   "id": "e9_y07_boyfriend",
+   "who": "PRIYA",
+   "scene": "twist",
+   "text": "Oh, my boyfriend's calling. One second, guys.",
+   "caption": "OH, MY BOYFRIEND'S CALLING. ONE SECOND, GUYS.",
+   "highlight": [
+    "BOYFRIEND'S"
+   ]
+  },
+  {
+   "id": "e9_y08_backpack",
+   "who": "PRIYA",
+   "scene": "support",
+   "text": "Guys, could someone help me with my backpack?",
+   "caption": "GUYS, COULD SOMEONE HELP ME WITH MY BACKPACK?",
+   "highlight": [
+    "BACKPACK?"
+   ]
+  }
+ ]
+}

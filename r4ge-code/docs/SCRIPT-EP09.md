@@ -1,0 +1,111 @@
+# Ep09 "When a Female Rider Joins the Group": dialogue, storyboard, open decisions
+
+State: voices recorded and measured; character, bike, props and environments being drawn; scenes not built yet.
+A comedy sketch, not a lesson. The joke is on the three men; never on Priya. No moral, no closing line.
+
+## Client's brief in short (December 2026)
+- Runtime unrestricted: record first, time the picture to the performances, let silences and reactions breathe, no dead time.
+- Priya is confident, skilled and unaware at first, then amused. She never plays along and never manipulates anyone.
+- The Classic rider's irritation is aimed only at the three. One censored outburst, then calm after the boyfriend call.
+- Romantic motif (original) each time one of the three tries to impress her; it never returns after the call.
+- Everything funny happens while parked or seated. On the road all six ride properly, left-hand traffic.
+- The men are embarrassing, never predatory, and never attach conditions to safety help.
+- Ending fixed: the boyfriend call, then her ignored request for help with the backpack. Hard cut to black, logo, @r4ge.crew.
+
+## Priya and her bike: where they come from
+- The client supplied screenshots of a real rider's gear and motorcycle as reference and stated that she has given permission (December 2026). The screenshots are kept outside this repository; her account is not named here.
+- Taken from the reference: the helmet's colours (black with fluorescent yellow-green panels, blue-violet mirror visor), the black zip top, the bike's paint (matt grey R15 with hot pink wheels and a pink-to-blue slash graphic).
+- Not taken: her face, hair, tattoos, voice, name, account or plate. The character has a fictional name (Dharma Priya), is always helmeted and has an opaque visor like everyone in the series.
+- Two points where the written brief and the reference differ, both to be chosen by the client from the design sheets: the bike (brief: pink fairings; reference: grey with pink wheels) and the pants (brief: tiger stripes; reference: leopard print).
+- Before posting: she should see the finished episode. Permission to use a look as reference is not the same as approval of a sketch in which her character has a boyfriend and three admirers.
+
+## Decisions taken so far
+- Priya's voice: test C, `neha`, pace 1.0 (the long formation line at 1.1 so she rattles it off).
+- Established voices unchanged: Captain aditya 1.15, Classic varun 1.0, R15 rider vijay 1.2, Creator sunny 1.15, Latif ashutosh 0.9.
+- No brand marks: the helmet takes only the shape of the real one, the R15 rider's bike stays black and blue with its green claw mark, no sponsor name.
+- The group chat is the series' own simplified chat (as in Ep08), not a copy of a real app.
+- The censored word is recorded as a mild placeholder and covered completely by the beep, as in Ep08.
+- Reading-time rule from Ep08 applies to every message and label.
+
+## Open decisions (client)
+1. Title: the series rule is one intro band from the first frame and no other title card; the brief asks for a title reveal after scene 2. Suggested: the band from frame 1 as always, plus the reveal as a second, short appearance of the same band after the Classic rider's stare, not a new card design.
+2. Ending: the series rule is Episode 1's outro; the brief asks for black, logo and @r4ge.crew with no closing words. Suggested: the outro's logo page alone, without the two closing lines.
+3. The profile the Creator looks up: suggested to show the name and "1M followers" without an @handle, because a handle that looks real may belong to somebody.
+4. Bike paint and pants pattern (above).
+5. Length: the storyboard below comes to about 3:30 to 4:00, the longest episode so far.
+
+## Cast
+| Rider | Motorcycle | Voice | In this episode |
+|---|---|---|---|
+| Dharma Priya (new) | R15, custom paint | neha 1.0 | the new rider; competent, amused |
+| R15 rider | black and blue R15 | vijay 1.2 | "special connection", volunteers for everything |
+| Creator | Himalayan | sunny 1.15 | turns the ride into her photoshoot |
+| Late Latif | CB350RS | ashutosh 0.9 | 30 minutes early; her personal waiter |
+| Man with a Plan ("Classic") | Classic 350 | varun 1.0 | watches, roasts, claps |
+| Captain | black Ronin | aditya 1.15 | tries to run a normal ride |
+
+Riding order: Captain, Priya, R15 rider, Creator, Latif, Classic (sweep).
+
+## Dialogue as recorded
+| # | Scene | Who | Line | Length |
+|---|---|---|---|---|
+| 1 | 1 | Classic | So this is what it takes to get you here on time? | 3.0 s |
+| 2 | 2 | Priya | Hey, guys! Good morning. | 2.3 s |
+| 3 | 2 | Creator (whisper) | Bhai... that's Dharma Priya. One million followers! | 3.4 s |
+| 4 | 2 | Classic | Relax. She's here for breakfast, not auditions. | 3.9 s |
+| 5 | 3 | R15 rider | You ride an R15 too? Crazy coincidence, right? | 2.9 s |
+| 6 | 3 | Priya | Yeah. It's a pretty common bike. | 2.4 s |
+| 7 | 3 | Classic | He doesn't even clean his own chain. | 1.9 s |
+| 8 | 4 | R15 rider | Don't worry. I'll teach you how we ride in formation. | 2.7 s |
+| 9 | 4 | Priya | Single file through bends, safe following distance, and no chasing if we get separated, right? | 7.0 s |
+| 10 | 4 | R15 rider | Yeah... that's exactly what I was about to say. | 3.0 s |
+| 11 | 4 | Captain | Guys, can we please finish the briefing? | 2.2 s |
+| 12 | 6 | Creator | Stand next to the bike. Perfect. Now look away. Chin slightly up. Hold it! | 4.5 s |
+| 13 | 6 | Priya | Wasn't this supposed to be a breakfast ride? | 2.7 s |
+| 14 | 6 | Classic | For us, yes. For him, apparently it's a pre-wedding shoot. | 5.0 s |
+| 15 | 7 | Latif | Water? Chai? Paratha? Anything else? | 3.6 s |
+| 16 | 7 | Priya | I'm good, thanks. | 2.1 s |
+| 17 | 7 | Classic | Last Sunday, I asked him to bring me a chai. Man disappeared for forty minutes. | 6.1 s |
+| 18 | 8 | Classic | Someone give me a hand with this luggage. | 2.2 s |
+| 19 | 8 | Priya | Does anyone have a tissue? | 1.9 s |
+| 20 | 8 | Classic | I've been riding with you [beep] for years! Nobody's ever offered me a tissue! | 5.1 s |
+| 21 | 9 | Priya | Oh, my boyfriend's calling. One second, guys. | 4.2 s |
+| 22 | 10 | Priya | Guys, could someone help me with my backpack? | 3.6 s |
+
+Speech in total: 76 s. Every line passed the word check after five re-takes.
+Her amused laugh in scene 6 is not recorded: synthetic laughter sounds false. It is played as a helmet tilt and shoulders, with one short breath of a laugh tried last and dropped if it sounds wrong.
+
+## Storyboard
+Times are plans from the recorded lengths plus the pauses the jokes need.
+
+**1. The chat miracle, then 5:30 AM (about 23 s).** Intro band from frame 1. The Captain's ride notice sits unanswered ("Seen by 42"). His second message lands inside the first two seconds: "Guys, a new rider is joining us tomorrow. Her name is Priya." A beat, then "Reporting time?" (R15 rider), "I'll be there early." (Latif), "Bringing my camera." (Creator), each held long enough to read, then the flood. Funk starts with the flood. Hard cut: dawn at the meetup point, "5:30 AM / REPORTING TIME: 6:00 AM", three riders waiting, bikes in a neat row. The Classic rolls in, engine off, he checks his watch, looks at Latif, checks again. Music stops. Line 1. Latif looks away; hold.
+
+**2. The arrival (about 30 s).** Her engine first, then six detail shots with the romantic motif: fairing, front wheel and headlight, boots on the pegs, the pants, the backpack, the helmet and gloves. She parks, stand down, line 2. Three helmets snap towards her. The Creator checks his phone: a profile card with one million followers. Line 3, whispered. The R15 rider tugs his jacket straight, Latif wipes his bike, the Creator lifts his camera. Music cuts. Line 4. The Classic's stare at the camera; hold. Title.
+
+**3. The special connection (about 22 s).** Two-shot of both R15s. Line 5 with the motif. She looks from one bike to the other. Line 6; the motif dies on it. Silence. He produces a cloth: mimes her visor, her backpack, her bike; she waves it off politely and carries on with her gloves. Cutaway: line 7. The Captain glances at the Classic.
+
+**4. The self-proclaimed expert (about 24 s).** Wide: the Captain gathers everyone. The R15 rider steps in front, line 8. She turns her helmet to him, line 9, counted off on her fingers. Pause. Slow push on him, line 10. The Classic nods to her. Behind them the Creator lays out equipment and Latif reaches for her backpack. Line 11. Everyone faces the Captain.
+
+**5. The ride (about 16 s).** Six leave in order. Rear three-quarter tracking on the highway; low side tracking; lead camera looking back at an even single file through the bends, her line as tidy as the Captain's; high wide view through the valley; close behind her through one bend. No dialogue, each engine its own sound, the main theme. At the stop the Classic gives her one nod.
+
+**6. The photoshoot (about 27 s).** The viewpoint. Line 12 over a fashion-shoot beat while he circles her and the bike: low angle, high angle, lens change, tripod, second camera. Wide: equipment everywhere, four riders waiting; the Captain looks at his watch, the Classic folds his arms. Line 13. Music cuts. Line 14. Her shoulders shake once. The Creator checks his screen, hearing nothing.
+
+**7. The personal concierge (about 27 s).** The dhaba. Line 15 with the motif. Line 16. He vanishes. A beat on the empty space. He is back with a tray: water, chai, parathas land one by one. The R15 rider squares up her gloves and bag on the bench; through the doorway the Creator photographs her bike. Cutaway: line 17. She looks down, shoulders moving. Latif studies the ceiling. The Captain eats.
+
+**8. The breaking point (about 27 s).** By his bike the Classic wrestles a tail bag, a mat and two straps. Line 18. Nobody turns. He lifts the bag towards them. Nothing. Line 19, quietly. Three fast cuts: a packet, a napkin, a whole box, held out in a row. He puts the luggage down, breathes, turns; the one big zoom of the episode. Line 20 with the beep. Wide: three frozen men holding tissues. She covers her visor with a glove. The Captain shakes his head. Hold.
+
+**9. The plot twist (about 22 s).** At the table, calm, low funk. Her phone rings. Line 21, said in passing. Record scratch; all music gone for good. The R15 rider frozen with her bag in his hands. Latif lowers the extra chai. The Creator begins, quietly, to fold his tripod. The Classic sets down his glass, looks at one, the next, the third, then at the camera, and claps, slowly. Nothing is said. Hold on the table.
+
+**10. Customer support unavailable (about 20 s).** She ends the call, lifts the backpack. Line 22. Silence. The R15 rider studies his instrument cluster. Latif scrolls his phone. The Creator zips a bag, eyes down. She looks at each in turn. The Captain shakes his head; the Classic sips his chai. Back to her, backpack still held out. Hold. Cut to black. Logo.
+
+## Sound
+- Main theme: original funk, about 114 BPM, bass-led. Romantic motif: one short original phrase (nylon guitar and strings), a little more over the top each time; last heard in scene 7; never after the call.
+- Photoshoot: an original runway-style beat that stops dead before line 14.
+- Silences: after lines 1, 4, 6, 9, 14, 20, and from the record scratch to the end only room sound, the clap and the dhaba.
+- Engines per bike as in earlier episodes; the two R15s share a sound, hers heard alone on the arrival.
+- Effects: notification pops, watch tick, side stand, cloth, shutter, lens click, tripod legs, tray, glasses, plates, running steps, ringtone (original), record scratch, slow claps on the picture.
+
+## Risks said plainly
+- Length. Nothing this long has been posted; the only long sketch so far lost most viewers early. The opening must give the "Priya" message inside two seconds.
+- Latif arriving early was also Ep08's opening joke.
+- Nobody listens to the mix: levels are measured, taste is not.
