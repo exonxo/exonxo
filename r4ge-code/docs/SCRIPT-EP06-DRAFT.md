@@ -6,7 +6,7 @@ Setting: a hill road with left-hand and blind bends, clear blue sky, then the tr
 India rides on the left: going wide in a left-hand bend means crossing the centre line.
 
 ## Who is in it
-The Captain on the Ronin and Latif on the CB350RS, for the whole episode. Latif is the rider who is always late, so the jokes are about lateness: his eyes are late into the corner, and at the end they arrive on time. The CB350 rider is not in this episode, because a light sport bike leans easily and a heavy bike going wide is more believable.
+The Captain on the Ronin and Latif on the CB350RS, for the whole episode. Latif is the rider who is always late, so the jokes are about lateness: his eyes are late into the corner, and at the end they arrive on time. The R15 rider is not in this episode, because a light sport bike leans easily and a heavy bike going wide is more believable.
 
 ## What makes it fun
 Four running jokes carry the two minutes, so the viewer is paid back for staying:
