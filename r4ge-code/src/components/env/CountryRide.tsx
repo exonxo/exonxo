@@ -220,8 +220,16 @@ const speedAt = (keys: Key[], t: number) => {
 };
 /** illustration gearing (km/h per 1000 rpm in top gear, idle); anyone not listed gets the middle of the road */
 const GEAR: Partial<Record<ChaseWho, [number, number]>> = {CAPTAIN: [17.6, 1400], LATIF: [21.4, 1200], CREATOR: [18.4, 1300], CHAPRII: [12.2, 1500], HUNTER: [20.3, 1150], PLAN: [21.2, 1050]};
-/** 1 on a straight, 0 in a bend: the stagger closes to single file a little before each bend and opens again after it */
-const staggerAt = (s: number) => { let m = 0; for (let d = -14; d <= 34; d += 8) m = Math.max(m, Math.abs(TRACK.curvature(s + d))); return 1 - smooth(m / 0.004); };
+/**
+ * 1 on a straight, 0 in a bend: the stagger closes to single file well before each bend and opens again after it.
+ * A table at 1 m steps, smoothed twice over 30 m, so a rider drifts across his lane over some 60 m and never darts.
+ */
+const STAG0 = -600, STAG = (() => {
+  const n = 2800, raw = Array.from({length: n}, (_, i) => { let m = 0; for (let d = -12; d <= 44; d += 4) m = Math.max(m, Math.abs(TRACK.curvature(STAG0 + i + d))); return m < 0.0005 ? 1 : 0; });
+  const box = (v: number[]) => { const out: number[] = []; let sum = 0; for (let i = 0; i < n; i++) { sum += v[i]; if (i >= 30) sum -= v[i - 30]; out.push(sum / Math.min(30, i + 1)); } return out; };
+  return box(box(raw));
+})();
+const staggerAt = (s: number) => { const t = Math.max(0, Math.min(STAG.length - 1.001, s - STAG0 + 29)), i = Math.floor(t); return STAG[i] + (STAG[i + 1] - STAG[i]) * (t - i); };
 /**
  * One rider along the country road, as an Ep07 `GroupRider` (so `sampleOf`, `find`, `gapM` and `ridersAt` all work).
  * `speed` = km/h over seconds; `side` = his track in the lane on a straight, metres (+ = right third, − = left third).
@@ -236,7 +244,7 @@ export const countryRide = (who: ChaseWho, s0: number, speed: Key[], side: numbe
     const acc = (speedAt(speed, t + 0.1) - speedAt(speed, t - 0.1)) / 3.6 / 0.2;
     const offset = side * staggerAt(s), p = TRACK.point(s, offset), k = TRACK.curvature(s);
     // a slight yaw while the stagger opens or closes, so nobody slides sideways
-    const slip = side ? deg(Math.atan(side * (staggerAt(s + 0.5) - staggerAt(s - 0.5)))) : 0;
+    const slip = side ? deg(Math.atan((side * (staggerAt(s + 3) - staggerAt(s - 3))) / 6)) : 0;
     const lean = Math.max(-25, Math.min(25, deg(Math.atan((v * v * k) / 9.81))));
     frames.push({
       x: p.x, y: p.y, heading: p.heading - slip, s, offset, kmh, acc, lean, bar: deg(k * 1.38),
