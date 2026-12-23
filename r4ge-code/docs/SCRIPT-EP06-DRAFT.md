@@ -1,8 +1,8 @@
 # The R4GE Code: Ep06 "Cornering 101" (detailed shooting script, for approval)
 
 Status: draft. Nothing is recorded or animated yet.
-Length about 2:10 (260 spoken words). 1080×1920, 30 fps. Same eight-scene shape as Ep04 and Ep05.
-Setting: a hill road with left-hand and blind bends, clear blue sky, then the training pad and Aazad Hind Dhaba.
+Length about 2:00 (235 spoken words). 1080×1920, 30 fps. Same shape as Ep04 and Ep05, without the next-episode teaser.
+Setting: a hill road with left-hand and blind bends, clear blue sky, then the training pad.
 India rides on the left: going wide in a left-hand bend means crossing the centre line.
 
 ## Who is in it
@@ -88,15 +88,13 @@ Four running jokes carry the two minutes, so the viewer is paid back for staying
 | 7.2 | 1:46–1:52 | Exactly the camera of shot 1.1: his view in the same left-hand hill bend, then the same snap-out to the top view | Arms relaxed this time. Dial reads 40. The path arrow stays green and hugs the lane. Top view: the arrow exits cleanly | CB350 rider: "Arre! It just turned by itself." | STAYED IN LANE (the stamp, now green) | His lazy sting returns, brighter and on the beat. Stamp thud. Sparkle icon over his helmet |
 | 7.3 | 1:52–1:57 | Two-shot at the lay-by, same framing as 1.3 | Captain nods once. CB350 rider's sparkle icon fizzles into a small sweat drop | Captain: "No. For once, your eyes arrived on time." | | Laugh effect. Music button |
 
-## 8. Next episode teaser (1:57–2:10)
+## 8. End card (1:57–2:01)
 
 | Shot | Time | Camera | Action | Lines | On screen | Effects and sound |
 |---|---|---|---|---|---|---|
-| 8.1 | 1:57–2:02 | Aazad Hind Dhaba, both bikes parked, medium two-shot | Chai glasses on the table. CB350 rider leans in | CB350 rider: "Bro, I'm bringing a new rider next Sunday. Should we put him at the back?" | | Dhaba ambience, steel glasses clink |
-| 8.2 | 2:02–2:06 | Slow push in on the Captain | He stops mid-sip and slowly turns his helmet towards him. Exclamation icon | Captain: "You want to give him the hardest job on his first group ride?" | | Music stops dead. One cricket |
-| 8.3 | 2:06–2:10 | End card | R4GE logo, one word at a time | Captain: "That's our next reel." | FOLLOW @r4ge.crew | Outro sting |
+| 8.1 | 1:57–2:01 | End card | R4GE logo, one word at a time | | SEND THIS TO THE FRIEND WHO GOES WIDE, then FOLLOW @r4ge.crew | Outro sting |
 
-This teaser is the one Ep05 already ends with. One of the two has to change before both are posted.
+No next-episode teaser (client's choice), so this episode promises nothing and can be posted in any order.
 
 ---
 
@@ -120,12 +118,9 @@ This teaser is the one Ep05 already ends with. One of the two has to change befo
 17. Captain: Practise at low speeds, on a quiet road you know well. Build smoothness before speed.
 18. CB350 rider: Arre! It just turned by itself.
 19. Captain: No. For once, your eyes arrived on time.
-20. CB350 rider: Bro, I'm bringing a new rider next Sunday. Should we put him at the back?
-21. Captain: You want to give him the hardest job on his first group ride?
-22. Captain: That's our next reel.
 
 ## Sound plan
-- **Music:** light, steady bed under the lessons. It cuts out on the stamp, the "huh?" and the teaser's silence, because silence makes the jokes land.
+- **Music:** light, steady bed under the lessons. It cuts out on the stamp and the "huh?", because silence makes the jokes land.
 - **Latif's sting:** slow and lazy on his first line, returns brighter and on the beat when he gets it right.
 - **The four-note tune:** one note per step in the demonstration, then all four as a quick phrase on the full-speed replay.
 - **Voice** stays clearly louder than everything else throughout.
@@ -140,7 +135,7 @@ This teaser is the one Ep05 already ends with. One of the two has to change befo
 - Both bikes leaning in a corner with their riders
 - CB350RS in full detail from every angle, with its own rider's view and dial (in progress)
 
-Reused: Ronin, both riders, icons, lever and throttle close-ups, lay-by, training pad, dhaba, title and end cards.
+Reused: Ronin, both riders, icons, lever and throttle close-ups, lay-by, training pad, title and end cards.
 
 ## Hook options
 1. As written (matches Ep04's opener, and blames the bike, which heavy-bike riders do).
@@ -166,7 +161,6 @@ WHY YOU GO WIDE (question below: "Where are your eyes?")
 - 0:03: the opener is a joke. The red arrow and the stamp are there so the problem is visible before the joke ends.
 - 0:28: start of the grip scene, the driest idea. The wallet joke is placed here on purpose.
 - 0:58: before the demonstration. The four empty tiles tell the viewer the useful part is starting.
-- 1:57: the lesson is over. The dead-silent pause is what holds people for the teaser.
 
 ## Safety basis (to verify fully before recording)
 - Slow, Look, Press, Roll is the Motorcycle Safety Foundation's cornering sequence. Some state programmes teach Roll before Press.
