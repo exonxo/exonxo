@@ -133,6 +133,136 @@ const r15TopDetail = (Y: (x: number) => number) => (
   </g>
 );
 
+/** Bits every crew bike shows from above: fork caps, levers, switch pods, bar ends, footpegs, blank plate. */
+const crewTopKit = (Y: (x: number) => number, o: {capZ: number; capX: number; cap: string; bh: number; gripZ: number; barEnd: string; pegZ: number; pilZ?: number; plateZ: number; lever?: string}) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 11} ${Y(o.pegZ)} L${s * 21} ${Y(o.pegZ)}`} stroke={INK} strokeWidth={4.2} /><path d={`M${s * 12} ${Y(o.pegZ)} L${s * 20.4} ${Y(o.pegZ)}`} stroke="#2B2D31" strokeWidth={2.4} strokeDasharray="1.2 0.9" />
+        {o.pilZ !== undefined ? <g><path d={`M${s * 10} ${Y(o.pilZ)} L${s * 17.6} ${Y(o.pilZ)}`} stroke={INK} strokeWidth={3.6} /><path d={`M${s * 11} ${Y(o.pilZ)} L${s * 17} ${Y(o.pilZ)}`} stroke="#2B2D31" strokeWidth={1.9} /></g> : null}
+        <circle cx={s * o.capX} cy={Y(o.capZ)} r={2.5} fill="#2A2C30" stroke={INK} strokeWidth={LD} /><circle cx={s * o.capX} cy={Y(o.capZ)} r={1.3} fill={o.cap} />
+        <path d={`M${s * (o.bh - 14)} ${Y(o.gripZ + 5.6)} Q${s * (o.bh - 6)} ${Y(o.gripZ + 7.4)} ${s * (o.bh - 1)} ${Y(o.gripZ + 5.4)}`} stroke={INK} strokeWidth={2} fill="none" />
+        <path d={`M${s * (o.bh - 14)} ${Y(o.gripZ + 5.6)} Q${s * (o.bh - 6)} ${Y(o.gripZ + 7.4)} ${s * (o.bh - 1)} ${Y(o.gripZ + 5.4)}`} stroke={o.lever ?? '#8C9095'} strokeWidth={0.9} fill="none" />
+        <rect x={s * (o.bh - 12.4) - 2.2} y={Y(o.gripZ + 3.4)} width={4.4} height={4.6} rx={1} fill="#1E1F22" stroke={INK} strokeWidth={LD} />
+        <path d={`M${s * (o.bh - 9.6)} ${Y(o.gripZ) + 1.2} L${s * (o.bh - 0.6)} ${Y(o.gripZ) + 2.2}`} stroke={INK} strokeWidth={4.4} /><path d={`M${s * (o.bh - 9.2)} ${Y(o.gripZ) + 1.2} L${s * (o.bh - 1)} ${Y(o.gripZ) + 2.1}`} stroke="#141416" strokeWidth={3} strokeDasharray="1 0.6" />
+        <circle cx={s * (o.bh + 0.8)} cy={Y(o.gripZ) + 2.2} r={1.6} fill={o.barEnd} stroke={INK} strokeWidth={0.5} />
+      </g>
+    ))}
+    <rect x={7} y={Y(o.gripZ + 9)} width={4.4} height={3.6} rx={0.8} fill="#26282C" stroke={INK} strokeWidth={LD} transform={`translate(${o.bh - 22} 0)`} />
+    <rect x={-10} y={Y(o.plateZ)} width={20} height={3.2} rx={0.6} fill="#E9E7E0" stroke={INK} strokeWidth={LD} />
+  </g>
+);
+
+/** Latif's roadster from above: yellow tank shoulders, bright cap, ribbed seat, grab rail, dial, megaphone with its heat shield. */
+const cbTopDetail = (Y: (x: number) => number) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 15.8} ${Y(93)} C${s * 15.6} ${Y(82)} ${s * 12.4} ${Y(72)} ${s * 10.2} ${Y(63)} C${s * 9} ${Y(74)} ${s * 9.4} ${Y(88)} ${s * 10.6} ${Y(102)} C${s * 13.4} ${Y(101)} ${s * 15.4} ${Y(98)} ${s * 15.8} ${Y(93)} Z`} fill="#F2C230" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 14.6} ${Y(92)} C${s * 14.4} ${Y(84)} ${s * 12} ${Y(74)} ${s * 10.8} ${Y(68)}`} c="#FFE68A" w={0.7} />
+        <Hair d={`M${s * 8.6} ${Y(50)} L${s * 8.8} ${Y(-6)}`} c="#55585F" w={0.6} dash="1.4 1" />
+      </g>
+    ))}
+    {[50, 44, 38, 32, 26, 20, 14, 8, 2, -4].map((z) => <Hair key={z} d={`M-8.4 ${Y(z)} Q0 ${Y(z + 1)} 8.4 ${Y(z)}`} c="#3A3C41" w={0.8} />)}
+    {/* grab rail round the seat end, small tail lamp, rear blade */}
+    <path d={`M-11.4 ${Y(16)} L-12 ${Y(-6)} Q-11 ${Y(-16)} 0 ${Y(-16.4)} Q11 ${Y(-16)} 12 ${Y(-6)} L11.4 ${Y(16)}`} fill="none" stroke={INK} strokeWidth={3} />
+    <path d={`M-11.4 ${Y(16)} L-12 ${Y(-6)} Q-11 ${Y(-16)} 0 ${Y(-16.4)} Q11 ${Y(-16)} 12 ${Y(-6)} L11.4 ${Y(16)}`} fill="none" stroke="#3A3D43" strokeWidth={1.4} />
+    <path d={`M-6 ${Y(-17)} L-4.4 ${Y(-36)} L4.4 ${Y(-36)} L6 ${Y(-17)} Z`} fill="#18191C" stroke={INK} strokeWidth={LD} />
+    {/* filler cap, dial left of centre, bar clamp */}
+    <circle cx={0} cy={Y(90)} r={3.4} fill="#D7DBE0" stroke={INK} strokeWidth={LD} /><circle cx={0} cy={Y(90)} r={1.5} fill="#3B3F45" />
+    <circle cx={-5.6} cy={Y(108)} r={5} fill="#D7DBE0" stroke={INK} strokeWidth={LD + 0.2} /><circle cx={-5.6} cy={Y(108)} r={4} fill="#111214" />
+    <Hair d={`M-5.6 ${Y(108)} L-8 ${Y(110)}`} c="#FF5A3C" w={0.7} />
+    <circle cx={-5.6} cy={Y(108)} r={3} fill="none" stroke="#F3EFE6" strokeWidth={0.5} strokeDasharray="0.5 1" />
+    <rect x={-6.6} y={Y(106.6)} width={13.2} height={3.2} rx={0.8} fill="#2A2C30" stroke={INK} strokeWidth={LD} transform="translate(0 4.6)" />
+    <Hair d={`M0 ${Y(122)} L0 ${Y(160)}`} c="#5A5E66" w={0.9} />
+    {/* megaphone: heat shield slots, band, outlet */}
+    <rect x={14.4} y={Y(40)} width={5.2} height={30} rx={1.6} fill="#2C2E32" stroke={INK} strokeWidth={LD} />
+    <Hair d={`M15.6 ${Y(34)} L18.4 ${Y(31)} M15.6 ${Y(28)} L18.4 ${Y(25)} M15.6 ${Y(22)} L18.4 ${Y(19)} M15.6 ${Y(16)} L18.4 ${Y(13)}`} c="#060607" w={1} />
+    <Hair d={`M12 ${Y(-9)} L21.4 ${Y(-9)}`} c="#6A6F77" w={0.8} />
+    {crewTopKit(Y, {capZ: 106.4, capX: 9.4, cap: '#D7DBE0', bh: BIKE.cb350rs.barHalf, gripZ: BIKE.cb350rs.pose.hand[0], barEnd: '#D7DBE0', pegZ: 54, pilZ: 13, plateZ: -39})}
+  </g>
+);
+
+/** Plan's classic from above: solo saddle on a pinstriped mudguard, knee pads, cap, dial in the nacelle, bright bar and silencer. */
+const classicTopDetail = (Y: (x: number) => number, paint: string, shade: string, stripe: string) => (
+  <g>
+    {/* the mudguard behind the solo saddle, bright grab rail, tail lamp */}
+    <path d={`M-8.4 ${Y(32)} L-8.8 ${Y(0)} Q-8 ${Y(-30)} -4 ${Y(-39)} L4 ${Y(-39)} Q8 ${Y(-30)} 8.8 ${Y(0)} L8.4 ${Y(32)} Z`} fill={paint} stroke={INK} strokeWidth={LD + 0.2} />
+    <path d={`M4.4 ${Y(30)} L4.8 ${Y(0)} Q4.4 ${Y(-28)} 2 ${Y(-37)} L4 ${Y(-39)} Q8 ${Y(-30)} 8.8 ${Y(0)} L8.4 ${Y(32)} Z`} fill={shade} opacity={0.7} />
+    {[-1, 1].map((s) => <Hair key={s} d={`M${s * 6.4} ${Y(30)} L${s * 6.6} ${Y(0)} Q${s * 6} ${Y(-26)} ${s * 3} ${Y(-36)}`} c={stripe} w={0.5} />)}
+    <path d={`M-11 ${Y(17)} L-11.4 ${Y(-6)} Q-10.6 ${Y(-30)} 0 ${Y(-32)} Q10.6 ${Y(-30)} 11.4 ${Y(-6)} L11 ${Y(17)}`} fill="none" stroke={INK} strokeWidth={2.8} />
+    <path d={`M-11 ${Y(17)} L-11.4 ${Y(-6)} Q-10.6 ${Y(-30)} 0 ${Y(-32)} Q10.6 ${Y(-30)} 11.4 ${Y(-6)} L11 ${Y(17)}`} fill="none" stroke="#DADDE1" strokeWidth={1.3} />
+    <rect x={-3} y={Y(-38)} width={6} height={5} rx={1.6} fill="#8E1712" stroke={INK} strokeWidth={LD} />
+    {/* saddle: seam and nose */}
+    <path d={`M-10.4 ${Y(40)} Q0 ${Y(35.4)} 10.4 ${Y(40)}`} fill="none" stroke="#6B4E38" strokeWidth={0.7} />
+    <path d={`M-9 ${Y(62)} C-11.6 ${Y(54)} -11.6 ${Y(46)} -8 ${Y(39)}`} fill="none" stroke="#6B4E38" strokeWidth={0.6} strokeDasharray="1.2 0.9" />
+    <path d={`M9 ${Y(62)} C11.6 ${Y(54)} 11.6 ${Y(46)} 8 ${Y(39)}`} fill="none" stroke="#6B4E38" strokeWidth={0.6} strokeDasharray="1.2 0.9" />
+    {/* tank: knee pads, pinstripe panels, bright cap */}
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 12.4} ${Y(77)} Q${s * 16} ${Y(72)} ${s * 14.6} ${Y(64)} L${s * 11} ${Y(61)} Q${s * 11.4} ${Y(70)} ${s * 12.4} ${Y(77)} Z`} fill="#1A1B1D" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 7} ${Y(100)} C${s * 12.6} ${Y(97)} ${s * 13.4} ${Y(88)} ${s * 11.4} ${Y(80)}`} c={stripe} w={0.55} />
+        <Hair d={`M${s * 5} ${Y(99)} C${s * 9.6} ${Y(96)} ${s * 10.4} ${Y(88)} ${s * 9} ${Y(80)}`} c={stripe} w={0.4} />
+      </g>
+    ))}
+    <circle cx={3.4} cy={Y(87)} r={3.2} fill="#DADDE1" stroke={INK} strokeWidth={LD} /><circle cx={3.4} cy={Y(87)} r={1.4} fill="#8E949B" />
+    {/* nacelle: dial, pilot lamps, peak */}
+    <circle cx={0} cy={Y(113)} r={5} fill="#DADDE1" stroke={INK} strokeWidth={LD + 0.2} /><circle cx={0} cy={Y(113)} r={4} fill="#F1ECDD" />
+    <circle cx={0} cy={Y(113)} r={3.1} fill="none" stroke="#26282C" strokeWidth={0.5} strokeDasharray="0.5 1" />
+    <Hair d={`M0 ${Y(113)} L-2.6 ${Y(114.6)}`} c="#C8352B" w={0.7} />
+    {[-1, 1].map((s) => <circle key={s} cx={s * 8.6} cy={Y(123.6)} r={1.7} fill="#DADDE1" stroke={INK} strokeWidth={0.5} />)}
+    {/* mudguard pinstripes, fork caps */}
+    {[-1, 1].map((s) => <Hair key={s} d={`M${s * 5} ${Y(132)} L${s * 5} ${Y(152)} Q${s * 4.4} ${Y(166)} ${s * 1.6} ${Y(173)}`} c={stripe} w={0.5} />)}
+    {/* silencer: bright line, clamp, outlet */}
+    <Hair d={`M11.4 ${Y(56)} L11.4 ${Y(-16)}`} c="#FFFFFF" w={0.9} />
+    <Hair d={`M9.4 ${Y(34)} L16.6 ${Y(34)}`} c="#6F757D" w={0.9} />
+    {crewTopKit(Y, {capZ: 103, capX: 9, cap: '#DADDE1', bh: BIKE.classic.barHalf, gripZ: BIKE.classic.pose.hand[0], barEnd: '#DADDE1', pegZ: 59, plateZ: -43, lever: '#DADDE1'})}
+  </g>
+);
+
+/** The Creator's adventure bike from above: tank guards, cap, round display under the screen, stepped seat, rack, silencer shield. */
+const himalayanTopDetail = (Y: (x: number) => number) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 15} ${Y(96)} L${s * 18.6} ${Y(116)} Q${s * 18} ${Y(128)} ${s * 13} ${Y(128.6)}`} fill="none" stroke={INK} strokeWidth={3} />
+        <path d={`M${s * 15} ${Y(96)} L${s * 18.6} ${Y(116)} Q${s * 18} ${Y(128)} ${s * 13} ${Y(128.6)}`} fill="none" stroke="#3A3D43" strokeWidth={1.4} />
+        <Hair d={`M${s * 9.6} ${Y(58)} L${s * 9.6} ${Y(28)}`} c="#3A3C41" w={0.6} dash="1.4 1" />
+      </g>
+    ))}
+    <circle cx={0} cy={Y(90)} r={3.8} fill="#34373C" stroke={INK} strokeWidth={LD} /><circle cx={0} cy={Y(90)} r={1.6} fill="#0C0D0F" />
+    <Hair d={`M0 ${Y(100)} L0 ${Y(74)}`} c="#5C6068" w={0.7} />
+    <Hair d={`M-11 ${Y(25)} Q0 ${Y(22)} 11 ${Y(25)}`} c="#34363B" w={1} />
+    <circle cx={0} cy={Y(121.6)} r={5.4} fill="#26282C" stroke={INK} strokeWidth={LD + 0.2} /><circle cx={0} cy={Y(121.6)} r={4.2} fill="#0C0D0F" />
+    <path d={`M-3.2 ${Y(120)} A3.4 3.4 0 0 1 3.2 ${Y(120)}`} fill="none" stroke="#3BC7F0" strokeWidth={0.7} />
+    {[8, -4, -16].map((z) => <Hair key={z} d={`M-9 ${Y(z)} L9 ${Y(z)}`} c="#4E5158" w={1} />)}
+    <rect x={14.4} y={Y(34)} width={5} height={22} rx={1.4} fill="#232528" stroke={INK} strokeWidth={LD} />
+    <Hair d={`M15.6 ${Y(30)} L18.2 ${Y(27.4)} M15.6 ${Y(25)} L18.2 ${Y(22.4)} M15.6 ${Y(20)} L18.2 ${Y(17.4)}`} c="#060607" w={0.9} />
+    {crewTopKit(Y, {capZ: 108, capX: 9.6, cap: '#3A3D43', bh: BIKE.himalayan.barHalf, gripZ: BIKE.himalayan.pose.hand[0], barEnd: '#8C9095', pegZ: 54, pilZ: 10, plateZ: -37})}
+  </g>
+);
+
+/** Nomad's dual-sport from above: white wings and hand guards, cap, slim display, seat seam, rack, silencer shield. */
+const xpulseTopDetail = (Y: (x: number) => number) => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M${s * 12.6} ${Y(80)} L${s * 15.6} ${Y(84)} L${s * 15.4} ${Y(101)} L${s * 12.4} ${Y(103.6)} Z`} fill="#F1F2F0" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 14.4} ${Y(88)} L${s * 14.2} ${Y(99)}`} c="#1E4FA8" w={1.2} />
+        <path d={`M${s * (BIKE.xpulse210.barHalf - 12)} ${Y(96.6)} Q${s * (BIKE.xpulse210.barHalf - 6)} ${Y(103)} ${s * (BIKE.xpulse210.barHalf + 1.4)} ${Y(98)} L${s * (BIKE.xpulse210.barHalf + 1.4)} ${Y(95)} Q${s * (BIKE.xpulse210.barHalf - 6)} ${Y(99.4)} ${s * (BIKE.xpulse210.barHalf - 11)} ${Y(94.6)} Z`} fill="#F1F2F0" stroke={INK} strokeWidth={LD} />
+        <Hair d={`M${s * 8.4} ${Y(56)} L${s * 8} ${Y(0)}`} c="#3A3C41" w={0.6} dash="1.4 1" />
+      </g>
+    ))}
+    <circle cx={0} cy={Y(86)} r={3.4} fill="#34373C" stroke={INK} strokeWidth={LD} /><circle cx={0} cy={Y(86)} r={1.4} fill="#0C0D0F" />
+    <rect x={-4.6} y={Y(107)} width={9.2} height={4.4} rx={1} fill="#26282C" stroke={INK} strokeWidth={LD} /><rect x={-3.4} y={Y(106.2)} width={6.8} height={2.6} rx={0.5} fill="#9DB7A8" />
+    {[2, -8, -20].map((z) => <Hair key={z} d={`M-8.6 ${Y(z)} L8.6 ${Y(z)}`} c="#4E5158" w={1} />)}
+    <rect x={13.4} y={Y(28)} width={5} height={30} rx={1.4} fill="#2C2E32" stroke={INK} strokeWidth={LD} />
+    <Hair d={`M14.6 ${Y(22)} L17.2 ${Y(19.4)} M14.6 ${Y(16)} L17.2 ${Y(13.4)} M14.6 ${Y(10)} L17.2 ${Y(7.4)}`} c="#060607" w={0.9} />
+    <Hair d={`M12.6 ${Y(-12)} L19.4 ${Y(-12)}`} c="#B4B8BE" w={1.4} />
+    {crewTopKit(Y, {capZ: 104, capX: 9.4, cap: '#3A3D43', bh: BIKE.xpulse210.barHalf, gripZ: BIKE.xpulse210.pose.hand[0], barEnd: '#8C9095', pegZ: 52, pilZ: 10, plateZ: -45})}
+  </g>
+);
+
 /** `shape` picks the outline family; `v` supplies the dimensions. */
 const make = (v: BikeVariant, shape: BikeVariant = v): TD => {
   const m = half(v);
@@ -393,9 +523,9 @@ const SPEC: Record<BikeVariant, TD> = {
   sport: make('sport'),
   adventure: make('adventure'),
   tourer: make('tourer'),
-  himalayan: make('himalayan'),
+  himalayan: {...make('himalayan'), extra: himalayanTopDetail((x) => +(half('himalayan') - x).toFixed(2))},
   ktm390adv: make('ktm390adv'),
-  classic: make('classic'),
+  classic: {...make('classic'), extra: classicTopDetail((x) => +(half('classic') - x).toFixed(2), '#6A1322', '#3D0912', '#C9A23A')},
   xtreme125: make('xtreme125'),
   speed400: make('speed400'),
   // ---- Ep02 crew bikes: nearest outline family, own dimensions + paint
@@ -407,8 +537,11 @@ const SPEC: Record<BikeVariant, TD> = {
     bodyShade: '#060607',
     frontFill: '#18191C',
     fenderFill: '#18191C',
-    forkFill: '#2A2C31',
-    stripe: '#F2C230',
+    forkFill: '#1E1F22',
+    stripe: '#2A2B2F',
+    stripeW: 1,
+    exhaust: {x: 16.6, y0: half('cb350rs') - 50, y1: half('cb350rs') + 13.4, w: 10.4, fill: '#1C1D20'},
+    extra: cbTopDetail((x) => +(half('cb350rs') - x).toFixed(2)),
   },
   r15: {
     ...make('r15', 'sport'),
@@ -429,6 +562,7 @@ const SPEC: Record<BikeVariant, TD> = {
     ...make('xpulse210', 'ktm390adv'),
     frontTyre: [9, 2 * BIKE.xpulse210.frontR],
     rearTyre: [12, 2 * BIKE.xpulse210.rearR],
+    extra: xpulseTopDetail((x) => +(half('xpulse210') - x).toFixed(2)),
     bodyFill: '#1E4FA8',
     bodyShade: '#12306A',
     frontFill: '#F2F2F0',
@@ -442,7 +576,7 @@ SPEC.sport.noseStripe = true;
 const LIVERY_TD: Record<string, Partial<TD>> = {
   // old-episode Ronin: no plate / guard / bar pad, short fender
   'ronin:stock': {fender: rr(-6, half('ronin') - 160, 12, 30, 5), rack: undefined, bars: undefined, extra: undefined, tailW: 6},
-  'classic:halcyon-green': {bodyFill: '#2F4A3A', bodyShade: '#18261E', frontFill: '#2F4A3A', fenderFill: '#2F4A3A', stripe: '#E8DDB8'},
+  'classic:halcyon-green': {bodyFill: '#2F4A3A', bodyShade: '#18261E', frontFill: '#2F4A3A', fenderFill: '#2F4A3A', stripe: '#E8DDB8', extra: classicTopDetail((x) => +(half('classic') - x).toFixed(2), '#2F4A3A', '#18261E', '#E8DDB8')},
   'himalayan:hanle-black': {bodyFill: '#1C1D20', bodyShade: '#08080A', frontFill: '#1C1D20', stripe: '#3A3C41'},
 };
 

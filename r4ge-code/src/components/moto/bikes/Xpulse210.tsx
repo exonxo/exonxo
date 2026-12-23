@@ -1,7 +1,7 @@
 import React from 'react';
 import {BIKE} from '../geometry';
-import {Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
-import {arcBand, ArtProps, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Gaiter, Indicator, Mirror, PlateEdge, Rod, TailGlow, tailFill} from './common';
+import {f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
+import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Gaiter, Indicator, Mirror, PlateEdge, Rod, Seam, TailGlow, tailFill} from './common';
 
 /**
  * Hero Xpulse 210 (tall dual-sport / rally-styled), right side, facing right. No badges / script.
@@ -18,6 +18,10 @@ import {arcBand, ArtProps, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Gaite
  *   flat tubular rack out to x≈−33 at ≈ −97; upswept muffler under the tail ≈ (−15, −80)→(35, −58)
  *   long slanted plate hanger to ≈ (−45, −55); alloy bash plate; long swingarm.
  * Livery 'default': blue (#1E4FA8) tank + tail with white shrouds / fender and a few blue graphics.
+ *
+ * v2 (detail pass, same anchors): petal discs with calipers and hoses, chain guard, pinch bolts, case bolts /
+ * seams / sight glass, slotted heat shield and bright end cap on the silencer, bash-plate slots, heel plate,
+ * seat stitching, rack welds, shroud fasteners, switchgear, bar ends. `detail='low'` drops the small stuff.
  */
 const S = BIKE.xpulse210;
 const WB = S.wheelbase;
@@ -39,7 +43,8 @@ const CHAMP = '#8E8466'; // champagne engine covers
 const CHAMP_SH = '#5C553F';
 const ALLOY = '#B4B8BE';
 
-export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel}) => {
+export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, detail = 'full'}) => {
+  const fine = detail === 'full';
   const B = `translate(0 ${bob})`;
   const pivot: P = [52, -44 + bob];
   const axle: P = [0, -RR];
@@ -68,6 +73,16 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
       <rect x={-3.4} y={-RR - 2.4} width={7} height={4.8} rx={1.2} fill={METAL} stroke={INK} strokeWidth={LD} />
       <circle cx={0} cy={-RR} r={1.5} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
       <Panel d={arcBand(axle, RR + 1.6, RR + 4, -140, -70, 0.6, 1.4)} fill={BLK} shade={BLK_SH} sh={[0.5, -1]} />
+      {/* chain guard, side stand */}
+      <Panel d={`M6 ${-RR - 12.4} L46 ${-51.4 + bob * 0.8} L47 ${-48.2 + bob * 0.8} L7 ${-RR - 9.2} Z`} fill="#17181B" shade={false} rim="#4A4E55" rimW={[-0.2, 0.5]} stroke={LD + 0.2} />
+      <path d={tube([62, -27 + bob], [40, -20.6], 2)} fill={SATIN} stroke={INK} strokeWidth={LD} />
+      {fine ? (
+        <g>
+          <path d={`M6 ${-RR - 1.4} v2.8 M8 ${-RR - 1.5} v2.6 M10 ${-RR - 1.6} v2.8`} stroke="#8C9095" strokeWidth={0.4} strokeLinecap="round" />
+          <BrakeHose d={`M9 ${-RR + 8} Q20 ${-RR + 3} 32 -39.6 L50 ${-42.6 + bob}`} />
+          <Bolts at={[[12, -RR - 11.4], [42, -49.6 + bob * 0.8]]} r={0.5} />
+        </g>
+      ) : null}
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
@@ -88,6 +103,12 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <Panel d="M-16 -83.6 L32 -66 Q40 -62.6 42 -58 L40.6 -53.4 Q36.4 -51 32 -53.6 L-14 -72.6 Q-17.6 -74.6 -17.6 -78 Q-17.4 -82.6 -16 -83.6 Z" fill="#1E1F22" shade={BLK_SH} sh={[0.8, -2]} />
         <path d="M-6 -78.6 L30 -64.6" stroke="#3A3C41" strokeWidth={0.7} strokeLinecap="round" />
         <Panel d="M-17.6 -82 L-11.6 -80 L-10.6 -72 L-17 -74 Z" fill={ALLOY} shade="#80858C" sh={[0.4, -0.8]} stroke={LD} />
+        <ellipse cx={-17.6} cy={-78} rx={0.7} ry={2.4} fill={INK} transform="rotate(-20 -17.6 -78)" />
+        {/* slotted heat shield + hanger */}
+        <Panel d="M-4 -77.6 L26 -66.4 Q27.4 -65.6 27 -64.2 L26.2 -61.4 Q25.6 -60.2 24 -60.8 L-5.4 -72 Q-6.6 -72.8 -6.2 -74.2 L-5.4 -76.8 Q-5 -78 -4 -77.6 Z" fill="#2C2E32" shade="#17181B" sh={[0.3, -0.9]} rim="#70757D" rimW={[-0.2, 0.5]} stroke={LD + 0.2} />
+        {[0, 6, 12, 18].map((x) => <path key={x} d={`M${x} ${-72.8 + x * 0.373} l4.2 -0.8`} stroke="#060607" strokeWidth={0.9} strokeLinecap="round" />)}
+        <Bolts at={[[-3.4, -75], [24.4, -63.4]]} r={0.5} />
+        <path d="M8 -74.6 L10 -82" stroke={INK} strokeWidth={2.2} strokeLinecap="round" /><path d="M8.1 -74.8 L10 -81.8" stroke="#5B5F66" strokeWidth={1.1} strokeLinecap="round" />
 
         {/* blue tail side panels + LED tail lamp */}
         <Panel d="M-30 -94.6 C-14 -92.6 4 -89.4 22 -85 C34 -82 44 -78 52 -73 L48 -68 C38 -71 28 -74 18 -76.6 C4 -80 -12 -83.6 -26 -86.6 Z" fill={BLUE} shade={BLUE_SH} sh={[0.8, -1.4]} rimW={[-0.4, 0.8]}>
@@ -111,9 +132,20 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
           <circle cx={80} cy={-38.4} r={3.6} fill={CHAMP_SH} />
         </Panel>
         <Panel d="M61 -48 Q66 -50 69 -46 L69 -36 Q66 -31 62 -32 Q59 -36 61 -48 Z" fill="#7C7458" shade={false} stroke={LD + 0.2} />
+        {fine ? (
+          <g>
+            {[20, 80, 140, 200, 260, 320].map((a) => <circle key={a} cx={80 + 6.8 * Math.cos((a * Math.PI) / 180)} cy={-38.4 + 6.5 * Math.sin((a * Math.PI) / 180)} r={0.55} fill="#5C553F" stroke={INK} strokeWidth={0.25} />)}
+            <Bolts at={[[62.4, -45], [67.4, -46.4], [63, -34], [92, -47], [97.6, -42], [97, -31], [90, -27.4]]} r={0.5} c="#CFC6A6" />
+            <Seam d="M90 -50.4 Q92 -40 90.4 -26" w={0.5} hi="#B9AF8E" />
+            <circle cx={93} cy={-34} r={1.5} fill="#8A5A22" stroke={INK} strokeWidth={0.5} />
+            <Bolts at={[[74, -66.4], [80, -67.6], [86, -66.6]].map(([x, y]) => [x + 2, y - 2] as P)} r={0.5} c="#8C9095" />
+            <path d="M86 -62 Q83.4 -66 85 -71" fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" /><path d="M86 -62 Q83.4 -66 85 -71" fill="none" stroke="#1F2023" strokeWidth={0.9} strokeLinecap="round" />
+          </g>
+        ) : null}
         {/* alloy bash plate */}
         <Panel d="M50 -27.4 L96 -27 Q101 -27.4 102.6 -31 L103.6 -28 Q102.4 -22.6 96 -22 L54 -22.2 Q48.6 -22.6 48 -25 Z" fill={ALLOY} shade="#7A7F86" sh={[0.6, -0.8]} rim="#F2F3F5" />
 
+        {fine ? <path d="M52 -26.8 h6 M62 -26.8 h6 M72 -26.8 h6 M82 -26.8 h6" stroke="#5A5F66" strokeWidth={0.8} strokeLinecap="round" /> : null}
         {/* slim tank: blue, sculpted */}
         <Panel
           d="M102 -88 C103 -95 101 -100 96 -101.6 C88 -103 78 -102.6 71 -100.6 C66 -96 62 -90 58 -84 L54 -74 C55 -68 57 -62 61 -58.6 Q63 -57 66 -57 L82 -57.6 L88 -76 L101 -80 Z"
@@ -132,6 +164,7 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
           <path d="M88 -90 L100 -90.6 L97 -72 L93 -64 Q89 -74 88 -90 Z" fill={BLUE} />
           <path d="M84 -92 L99 -92.6" stroke={BLK} strokeWidth={0.8} />
         </Panel>
+        {fine ? <g><Bolts at={[[83.4, -89.6], [101.4, -90.4], [95, -58.4]]} r={0.55} c="#3A3C41" /><Seam d="M58 -84 C62 -76 62 -68 64 -60" w={0.5} hi={BLUE_HI} /></g> : null}
 
         {/* long slim seat climbing onto the tank */}
         <Panel
@@ -145,10 +178,16 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         {/* flat tubular rack */}
         <Rod pts={[[4, -91.4], [-8, -94.4], [-33, -97.4], [-34, -94.4]]} w={1.8} fill={BLK} hi="#4E5158" />
         <path d="M-20 -96 L-20 -90 M-6 -94 L-6 -90.6" stroke={INK} strokeWidth={1.4} />
+        <path d="M-12 -90.8 C2 -88.6 18 -85 32 -82 C40 -80.6 48 -80.2 54 -81" fill="none" stroke="#45474C" strokeWidth={0.6} strokeLinecap="round" />
+        {fine ? <Bolts at={[[-8, -94.2], [-33, -97.2], [-20, -95.8]]} r={0.45} c="#6A6F77" /> : null}
 
         {/* rider peg + brake pedal */}
-        <Footpeg at={[52, -38]} hanger={[56, -44]} len={9} />
-        <Line d="M56 -34.6 L68 -30.6" w={1.3} c={INK} />
+        <Panel d="M49 -47 L57 -48 L58 -40 L54 -35 L49.4 -36 Z" fill="#2B2D32" shade="#17181B" sh={[0.7, -0.9]} stroke={LD + 0.25} rim="#6A6F77" rimW={[-0.3, 0.5]} />
+        <Footpeg at={[52, -38]} len={9} />
+        <path d={`M48.4 -39.6 h7.2`} stroke="#6A6F77" strokeWidth={0.5} strokeDasharray="0.7 0.7" />
+        <path d={tube([55, -34.8], [66.4, -31], 1.7, 1.4)} fill="#5B5F66" stroke={INK} strokeWidth={LD} />
+        <path d={tube([64.8, -31.6], [69, -30.4], 2.4, 2.4)} fill="#26282C" stroke={INK} strokeWidth={LD} />
+        {fine ? <Bolts at={[[51, -44.6], [56, -42]]} r={0.5} /> : null}
 
         {/* ---- front end, sprung ---- */}
         <Panel d={tube(fp(62), fp(85), 4.2, 4.2, false)} fill={SATIN} shade={false} rim="#4A4E55" rimW={[-0.5, -0.2]} />
@@ -165,6 +204,12 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
       <circle cx={FA[0]} cy={FA[1]} r={1.6} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
       <rect x={fp(24, 2.8)[0] - 0.8} y={fp(24, 2.8)[1] - 2.6} width={1.6} height={5.2} rx={0.6} fill="#E0892A" stroke={INK} strokeWidth={0.4} transform={`rotate(${S.rake} ${fp(24, 2.8)[0]} ${fp(24, 2.8)[1]})`} />
       <Cable d={`M${fp(12, -2.8).join(' ')} Q${fp(46, -7).join(' ')} ${fp(80, -6).join(' ')}`} />
+      {fine ? (
+        <g>
+          <Bolts at={[fp(0, 2.6), fp(4.6, 2.6), fp(63, 1.6), fp(84, 1.6)]} r={0.5} />
+          <BrakeHose d={`M${f(fp(72, 5.4))} Q${f(fp(52, 8))} ${f(fp(34, 5.4))} L${f(fp(18, 4))} Q${f(fp(12, 1))} ${f(fp(10, -5))}`} />
+        </g>
+      ) : null}
 
       <g transform={B}>
         <Gaiter a={fp(39 - bob * 0.1)} b={fp(62)} w={5.6} rings={8} />
@@ -178,6 +223,7 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <ellipse cx={hl[0] + 3.7} cy={hl[1]} rx={2.3} ry={5.8} fill={lights.head ? '#FFF7DD' : '#3A4049'} stroke={INK} strokeWidth={0.6} />
         <path d={`M${hl[0] + 2.8} ${hl[1] - 6.6} L${hl[0] + 4.6} ${hl[1] - 9.4}`} stroke={lights.head ? '#FFFFFF' : '#C9D2DC'} strokeWidth={0.9} strokeLinecap="round" />
         <Indicator x={hl[0] - 4} y={hl[1] + 12} on={lights.right} stalkTo={[hl[0] - 8, hl[1] + 9]} r={1.9} />
+        {fine ? <Bolts at={[[hl[0] - 6.6, hl[1] - 12], [hl[0] - 1, hl[1] - 9.6], [hl[0] - 9, hl[1] + 6.4]]} r={0.5} /> : null}
         {/* LCD behind the screen */}
         <g transform={`translate(${hl[0] - 14} ${hl[1] - 12}) rotate(-26)`}>
           <Panel d="M-4.4 2 L-4.4 -2.2 Q-4.4 -4.2 -2.4 -4.2 L2.4 -4.2 Q4.4 -4.2 4.4 -2.2 L4.4 2 Z" fill={SATIN} shade={false} rimW={[0.5, 0.5]} stroke={LD + 0.3} />
@@ -191,6 +237,13 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <rect x={grip[0] + 3.6} y={grip[1] - 2.8} width={3.8} height={4.8} rx={1} fill={SATIN} stroke={INK} strokeWidth={LD} />
         <Line d={`M${grip[0] + 5} ${grip[1] + 0.6} Q${grip[0] + 9} ${grip[1] + 2.4} ${grip[0] + 12} ${grip[1] + 2.6}`} w={1.3} c="#4C4F55" />
         <Cable d={`M${grip[0] + 6} ${grip[1] + 2} Q${grip[0] + 16} ${grip[1] + 16} ${fp(68, -6)[0]} ${fp(68, -6)[1]}`} />
+        <rect x={grip[0] - 5.6} y={grip[1] - 1.6} width={1.8} height={3.8} rx={0.6} fill="#8C9095" stroke={INK} strokeWidth={0.4} />
+        {fine ? (
+          <g>
+            <path d={`M${grip[0] - 2.6} ${grip[1] - 1.4} v3.2 M${grip[0] - 1} ${grip[1] - 1.4} v3.2 M${grip[0] + 0.6} ${grip[1] - 1.5} v3.2`} stroke="#3C3E43" strokeWidth={0.45} strokeLinecap="round" />
+            <Bolts at={[[grip[0] + 4, grip[1] - 3.6], [grip[0] + 10.4, grip[1] - 1]]} r={0.45} c="#3A3C41" />
+          </g>
+        ) : null}
         <Mirror base={[grip[0] + 5, grip[1] - 1.6]} head={[grip[0] + 4, grip[1] - 23]} shape="rect" />
       </g>
     </g>

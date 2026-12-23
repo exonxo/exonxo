@@ -51,9 +51,11 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 - Full riding gear on everyone.
 
 ### Bikes
-The Ronin and the R15 are drawn in full detail from every angle. `BikeSheet` (frame 0 Captain, frame 1 R15) shows them all.
-- `components/moto/cockpit`: `<Cockpit bike="r15"|"ronin">`, the rider's view with working instruments. Props include `speed` (60), `rpm`, `gear`, `abs`, `indicator`, `brakeSqueeze`, `clutchPull`. Speed on the dial must match the story. `RiderPOV` uses the R15 by default; with `bike="ronin"` its phone partly covers the car, so fix that before using it.
+All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows them: frame 0 Captain (Ronin), 1 R15, 2 Latif (`cb350rs`), 3 Plan (`classic`, dark green), 4 Creator (`himalayan`, black), 5 Nomad (`xpulse210`). Stills are in `out/R4GE-bike-sheet-*.png`.
+- `components/moto/cockpit`: `<Cockpit bike=...>` for all six bikes, the rider's view with working instruments. Latif and Plan get a round dial with a small display, the Creator a round display under a tall screen, Nomad a slim upright display and hand guards. Props include `speed` (60), `rpm`, `gear`, `abs`, `indicator`, `brakeSqueeze`, `clutchPull`. Speed on the dial must match the story. `RiderPOV` uses the R15 by default; with `bike="ronin"` its phone partly covers the car, so fix that before using it.
 - `components/moto/views`: `<BikeView variant view>`, one solid model per bike for front, three-quarter and rear, or any angle. Bike only, no rider.
+- Hand-signal scenes: `<RiderRear bike=...>` takes `ronin`, `r15`, `classic`, `cb350rs`, `himalayan`, `xpulse210`. The last three are drawn from the solid model (`signals/CrewRear.tsx`); the classic still uses its older hand-drawn rear rig.
+- The solid models and cockpits of Plan's and the Creator's bikes are fixed to the paint they wear in the episodes (green, black). The side and top views still take `livery`.
 - Side and top views are separate drawings. Change a colour or marking in both places.
 - The R15 carries the green claw mark on both sides of the fairing.
 

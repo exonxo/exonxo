@@ -122,7 +122,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep01V1Cover" component={Ep01V1Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="EpTemplate" component={EpisodeTemplate} durationInFrames={TEMPLATE_DURATION} {...VIDEO} />
     {/* bike character sheets: frame 0 = the Captain's bike, frame 1 = the R15 rider's bike */}
-    <Composition id="BikeSheet" component={BikeSheet} durationInFrames={2} {...VIDEO} />
+    <Composition id="BikeSheet" component={BikeSheet} durationInFrames={6} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (

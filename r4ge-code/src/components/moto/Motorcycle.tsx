@@ -142,13 +142,14 @@ export type MotorcycleProps = {
   bob?: number;
   /** paint scheme id (see LIVERIES in geometry.ts); undefined = the variant's default look */
   livery?: string;
-  /** ronin and r15 only: 'low' drops bolts, seams and hoses for small bikes (default 'full') */
+  /** the six cast bikes: 'low' drops bolts, seams and hoses for small bikes (default 'full') */
   detail?: DetailLevel;
 };
 
 /** The dark patches right under the tyres that glue a bike to the road (ronin, r15). */
+const DETAILED: Partial<Record<BikeVariant, true>> = {ronin: true, r15: true, cb350rs: true, classic: true, himalayan: true, xpulse210: true};
 const ContactShadow: React.FC<{variant: BikeVariant}> = ({variant}) =>
-  variant === 'ronin' || variant === 'r15' ? (
+  DETAILED[variant] ? (
     <g fill="#0D0D0D">
       <ellipse cx={0} cy={0.3} rx={13} ry={1.5} opacity={0.5} />
       <ellipse cx={BIKE[variant].wheelbase} cy={0.3} rx={12} ry={1.5} opacity={0.5} />
@@ -171,7 +172,7 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
   detail = 'full',
 }) => {
   const spec = BIKE[variant];
-  const fine = detail === 'full' && (variant === 'r15' || variant === 'ronin') && livery !== 'stock';
+  const fine = detail === 'full' && !!DETAILED[variant] && livery !== 'stock';
   const base = WHEELS[variant];
   const lw = livery ? WHEEL_LIVERY[`${variant}:${livery}`] : undefined;
   const w = lw ? {front: {...base.front, ...lw.front}, rear: {...base.rear, ...lw.rear}} : base;

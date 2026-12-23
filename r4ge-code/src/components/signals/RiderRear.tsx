@@ -10,6 +10,7 @@ import {HelmetRear, HELMET_REAR_NECK} from './HelmetRear';
 import {R15Far, R15Near, R15Shadow, R15_TAIL_LAMP} from './R15Rear';
 import {RoninFar, RoninNear, RoninShadow} from './RoninRear';
 import {ClassicFar, ClassicNear, ClassicShadow, CLASSIC_TAIL_LAMP} from './ClassicRear';
+import {CrewFar, CrewNear, CrewShadow} from './CrewRear';
 import {Emote} from '../characters/v3/Emote';
 import {gearOf} from '../characters/v3ride/gear';
 import {has} from '../characters/v3ride/kit';
@@ -85,7 +86,9 @@ export type RiderRearProps = {
   luggage?: boolean;
 };
 
-export type RearBike = 'ronin' | 'r15' | 'classic';
+/** 'cb350rs' (and the other crew bikes with a solid model) are drawn by CrewRear */
+export type RearBike = 'ronin' | 'r15' | 'classic' | CrewRearBike;
+type CrewRearBike = 'cb350rs' | 'himalayan' | 'xpulse210';
 
 export const RIDER_REAR_VIEWS = {rear34: {yaw: 11, pitch: 6}, rear: {yaw: 0, pitch: 6}} as const;
 
@@ -163,7 +166,56 @@ const CLASSIC_SK: Skel = {
   legDy: 6.5,
   tailLamp: CLASSIC_TAIL_LAMP,
 };
-const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK, classic: CLASSIC_SK};
+// CB350RS (side pose: hip (41, −89), 11° lean, wide grips (95, −107), pegs (54, −36)): the Ronin's upright seat,
+// grips a touch wider and further forward, pegs 2 cm forward and 3.5 cm lower.
+const CB350_SK: Skel = {
+  ...RONIN_SK,
+  HIP: [11.5, -89, 41],
+  KNEE: [21, -86.5, 78],
+  ANKLE: [18, -40.5, 59],
+  L_GRIP_WRIST: [-35, -109.4, 89],
+  R_GRIP_WRIST: [35, -109.4, 89],
+  legDz: 2,
+  legDy: 3.5,
+  tailLamp: [0, -79.1, -14.2],
+};
+// Himalayan (side pose: hip (44, −90.5), grips (99, −116) wide and high, pegs (54, −42.5)) and Xpulse
+// (hip (44, −91), grips (92, −113), pegs (52, −41.5)): the Ronin's upright seat, taller and wider bars.
+const HIMALAYAN_SK: Skel = {
+  ...RONIN_SK,
+  SHOULDER: [19.6, -137.5, 65],
+  HEAD: [0, -161.5, 72],
+  HIP: [11.5, -90.5, 44],
+  KNEE: [21, -88, 82],
+  ANKLE: [18, -47, 59],
+  L_GRIP_WRIST: [-39.6, -118, 93],
+  R_GRIP_WRIST: [39.6, -118, 93],
+  dz: 3,
+  legDz: 2,
+  legDy: -3,
+  tailLamp: [0, -85.8, -26.5],
+};
+const XPULSE_SK: Skel = {
+  ...RONIN_SK,
+  SHOULDER: [19.6, -137.5, 64],
+  HEAD: [0, -161.5, 71],
+  HIP: [11.5, -91, 44],
+  KNEE: [21, -88, 81],
+  ANKLE: [18, -46, 57],
+  L_GRIP_WRIST: [-37.6, -115, 86.6],
+  R_GRIP_WRIST: [37.6, -115, 86.6],
+  dz: 2,
+  legDz: 0,
+  legDy: -2,
+  tailLamp: [0, -91.8, -30.8],
+};
+const SKEL: Record<RearBike, Skel> = {ronin: RONIN_SK, r15: R15_SK, classic: CLASSIC_SK, cb350rs: CB350_SK, himalayan: HIMALAYAN_SK, xpulse210: XPULSE_SK};
+type RearLayer = {c: Cam; brake?: boolean; bob?: number};
+const CREW_REAR: Record<CrewRearBike, {Far: React.FC<RearLayer & {part: 'front' | 'mid' | 'rear'}>; Near: React.FC<RearLayer>; Shadow: React.FC<{c: Cam; o?: number}>}> = {
+  cb350rs: {Far: (p) => <CrewFar bike="cb350rs" {...p} />, Near: (p) => <CrewNear bike="cb350rs" {...p} />, Shadow: (p) => <CrewShadow bike="cb350rs" {...p} />},
+  himalayan: {Far: (p) => <CrewFar bike="himalayan" {...p} />, Near: (p) => <CrewNear bike="himalayan" {...p} />, Shadow: (p) => <CrewShadow bike="himalayan" {...p} />},
+  xpulse210: {Far: (p) => <CrewFar bike="xpulse210" {...p} />, Near: (p) => <CrewNear bike="xpulse210" {...p} />, Shadow: (p) => <CrewShadow bike="xpulse210" {...p} />},
+};
 
 type ArmState = {u: P3; f: P3; hf: P3; palm: P3; kind: HandArtKind};
 
@@ -185,7 +237,7 @@ const gripsOf = (sk: Skel, out = 0, dropL = 0) => ({
   R: ik(sk.SHOULDER, sk.R_GRIP_WRIST, [0.45 + 0.5 * out, 1, -0.3]),
 });
 type Grips = ReturnType<typeof gripsOf>;
-const GRIPS: Record<RearBike, Grips> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK)};
+const GRIPS: Record<RearBike, Grips> = {ronin: gripsOf(RONIN_SK), r15: gripsOf(R15_SK), classic: gripsOf(CLASSIC_SK), cb350rs: gripsOf(CB350_SK), himalayan: gripsOf(HIMALAYAN_SK), xpulse210: gripsOf(XPULSE_SK)};
 
 /**
  * ART-V3: the skeleton re-built for a look with traits (shoulder width, torso height, posture). The grips
@@ -458,9 +510,10 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   const hab = rb && idle > 0 ? rearIdle(look, frame, mood) : {turn: 0, tilt: 0, bob: 0};
   const turnV3 = Math.max(-1, Math.min(1, headTurn + (gaze ? gaze[0] : 0) + hab.turn * idle));
   const tiltV3 = headTilt + (rb ? rb.headTilt : 0) + hab.tilt * idle;
-  const Far = bike === 'r15' ? R15Far : bike === 'classic' ? ClassicFar : RoninFar;
-  const Near = bike === 'r15' ? R15Near : bike === 'classic' ? ClassicNear : RoninNear;
-  const Shadow = bike === 'r15' ? R15Shadow : bike === 'classic' ? ClassicShadow : RoninShadow;
+  const crew = bike === 'ronin' || bike === 'r15' || bike === 'classic' ? null : CREW_REAR[bike];
+  const Far = crew ? crew.Far : bike === 'r15' ? R15Far : bike === 'classic' ? ClassicFar : RoninFar;
+  const Near = crew ? crew.Near : bike === 'r15' ? R15Near : bike === 'classic' ? ClassicNear : RoninNear;
+  const Shadow = crew ? crew.Shadow : bike === 'r15' ? R15Shadow : bike === 'classic' ? ClassicShadow : RoninShadow;
   const gripR = grips.R;
   const U = upperMap(sk);
 

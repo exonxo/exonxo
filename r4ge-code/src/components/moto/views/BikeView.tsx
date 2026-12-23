@@ -6,8 +6,23 @@ import {useSafeId} from '../ink';
 import {Model, Seg} from './Model';
 import {RONIN_AXIS, roninParts} from './ronin3d';
 import {R15_AXIS, r15Parts} from './r153d';
+import {CB350_AXIS, cb350rsParts} from './cb350rs3d';
+import {CLASSIC_AXIS, classicParts} from './classic3d';
+import {HIMALAYAN_AXIS, himalayanParts} from './himalayan3d';
+import {XPULSE_AXIS, xpulseParts} from './xpulse3d';
+import type {BikeLights} from './ronin3d';
+import type {Part, SteerAxis} from './Model';
 
-export type ViewBike = 'ronin' | 'r15';
+export type ViewBike = 'ronin' | 'r15' | 'cb350rs' | 'classic' | 'himalayan' | 'xpulse210';
+/** the solid model of each bike: its parts and the steering axis */
+export const BIKE_MODELS: Record<ViewBike, {parts: (l?: BikeLights) => Part[]; axis: SteerAxis}> = {
+  ronin: {parts: roninParts, axis: RONIN_AXIS},
+  r15: {parts: r15Parts, axis: R15_AXIS},
+  cb350rs: {parts: cb350rsParts, axis: CB350_AXIS},
+  classic: {parts: classicParts, axis: CLASSIC_AXIS},
+  himalayan: {parts: himalayanParts, axis: HIMALAYAN_AXIS},
+  xpulse210: {parts: xpulseParts, axis: XPULSE_AXIS},
+};
 export const BIKE_VIEWS = {
   front: {yaw: 180, pitch: 5},
   front34: {yaw: 217, pitch: 8},
@@ -50,7 +65,7 @@ export const bikeViewPoint = (variant: ViewBike, view: BikeViewProps['view'], q:
 };
 
 /**
- * Front, front three-quarter (and any other) view of the Captain's Ronin or the R15, bike only.
+ * Front, front three-quarter (and any other) view of a crew bike, bike only.
  * 1 unit = 1 cm at the middle of the bike; origin = ground under the middle of the wheelbase.
  */
 export const BikeView: React.FC<BikeViewProps> = ({variant, view = 'front34', lean = 0, steer = 0, headlight = true, brakeLight = false, indicator = null, bob = 0, shadow = true, seg, cam: own}) => {
@@ -59,7 +74,7 @@ export const BikeView: React.FC<BikeViewProps> = ({variant, view = 'front34', le
   const WB = BIKE[variant].wheelbase;
   const o = own ? [0, 0] : cam.p([0, 0, WB / 2]);
   const sh = (rx: number, rz: number, cz: number) => smoothClosed(Array.from({length: 40}, (_, i) => { const t = (i / 40) * Math.PI * 2; return cam.p([rx * Math.cos(t), 0, cz + rz * Math.sin(t)]); }));
-  const parts = variant === 'ronin' ? roninParts({brake: brakeLight, headlight, indicator}) : r15Parts({brake: brakeLight, headlight, indicator});
+  const parts = BIKE_MODELS[variant].parts({brake: brakeLight, headlight, indicator});
   return (
     <g transform={`translate(${(-o[0]).toFixed(2)} ${(-o[1]).toFixed(2)})`}>
       {shadow ? (
@@ -68,7 +83,7 @@ export const BikeView: React.FC<BikeViewProps> = ({variant, view = 'front34', le
           <path d={sh(9, 16, 0)} opacity={0.4} /><path d={sh(8, 15, WB)} opacity={0.4} />
         </g>
       ) : null}
-      <Model cam={cam} parts={parts} axis={variant === 'ronin' ? RONIN_AXIS : R15_AXIS} pose={{lean, steer, bob}} seg={seg} uid={uid} />
+      <Model cam={cam} parts={parts} axis={BIKE_MODELS[variant].axis} pose={{lean, steer, bob}} seg={seg} uid={uid} />
     </g>
   );
 };

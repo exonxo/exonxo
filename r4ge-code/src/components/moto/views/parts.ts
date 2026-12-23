@@ -15,8 +15,10 @@ export const pair = (p: Part): Part[] => [{...p, id: p.id + 'R'}, mirrorPart(p, 
 
 export type WheelSpec = {
   id: string; z: number; r: number; hw: number; rim: number; seg: Seg; steer?: boolean;
-  spokes: 'thin9' | 'y5';
-  tread: 'block' | 'road';
+  spokes: 'thin9' | 'y5' | 'ten' | 'wire';
+  tread: 'block' | 'road' | 'knobby';
+  /** wire wheels: spoke colour */
+  wire?: string;
   rimMat: Mat; spokeMat: Mat;
   tape?: string; stripe?: string;
   /** brake disc: side (+1 right, −1 left), radius, petal edge */
@@ -34,7 +36,7 @@ export const wheelParts = (s: WheelSpec): Part[] => {
   const tyre = lathe(o, X, [[-hw * 0.72, rim - 0.4], [-hw * 0.96, rim + 1.6], [-hw * 1.04, rim + (r - rim) * 0.45], [-hw * 0.96, r - 2.6], [-hw * 0.66, r - 0.9], [-hw * 0.3, r - 0.12], [0, r], [hw * 0.3, r - 0.12], [hw * 0.66, r - 0.9], [hw * 0.96, r - 2.6], [hw * 1.04, rim + (r - rim) * 0.45], [hw * 0.96, rim + 1.6], [hw * 0.72, rim - 0.4]], 56, true);
   // ---- tread: grooves cut across the crown, sidewall ring and shoulder sipes
   const marks: Mark[] = [];
-  const n = s.tread === 'block' ? 30 : 22;
+  const n = s.tread === 'block' ? 30 : s.tread === 'knobby' ? 26 : 22;
   const rx = (x: number) => { const k = Math.abs(x) / hw; return r + 0.12 - (k > 0.3 ? (k - 0.3) * (k - 0.3) * 5.2 : 0) * (k > 0.66 ? 1.25 : 1); };
   for (let i = 0; i < n; i++) {
     const a = (360 / n) * i;
@@ -43,6 +45,13 @@ export const wheelParts = (s: WheelSpec): Part[] => {
       for (const q of [-1, 1]) {
         marks.push({pts: [[q * 0.4, 0], [q * hw * 0.34, 4], [q * hw * 0.62, 1.4], [q * hw * 0.98, 5]].map(([x, d]) => at(x, rx(x), a + d + (q > 0 ? 6 : 0))), n: nn, open: true, c: '#050506', w: 0.95});
         marks.push({pts: [at(q * hw * 1.0, r - 3, a + 5), at(q * hw * 1.06, rim + (r - rim) * 0.5, a + 7)], n: [q, 0, 0], open: true, c: '#303237', w: 0.7});
+      }
+    } else if (s.tread === 'knobby') {
+      // square knobs: a groove right across the crown, then a short one each side between the shoulder knobs
+      marks.push({pts: [-0.98, -0.6, -0.2, 0.2, 0.6, 0.98].map((k) => at(k * hw, rx(k * hw), a)), n: nn, open: true, c: '#050506', w: 1.5});
+      for (const q of [-1, 1]) {
+        marks.push({pts: [at(q * hw * 0.42, rx(q * hw * 0.42), a), at(q * hw * 0.42, rx(q * hw * 0.42), a + 360 / n)], n: nn, open: true, c: '#050506', w: 1.1});
+        marks.push({pts: [at(q * hw * 1.0, r - 3.4, a + 5), at(q * hw * 1.06, rim + (r - rim) * 0.5, a + 6)], n: [q, 0, 0], open: true, c: '#303237', w: 1});
       }
     } else {
       for (const q of [-1, 1]) marks.push({pts: [[q * 0.6, 0], [q * hw * 0.5, 5], [q * hw * 0.92, 12]].map(([x, d]) => at(x, rx(x), a + d + (q > 0 ? 8 : 0))), n: nn, open: true, round: true, c: '#050506', w: 0.8});
@@ -63,7 +72,14 @@ export const wheelParts = (s: WheelSpec): Part[] => {
     return prism([[c0[2] + nz * w0, c0[1] + ny * w0], [c1[2] + nz * w1, c1[1] + ny * w1], [c1[2] - nz * w1, c1[1] - ny * w1], [c0[2] - nz * w0, c0[1] - ny * w0]], -x, x);
   };
   if (s.spokes === 'thin9') for (let i = 0; i < 9; i++) sp.push(blade(i * 40, i * 40 + 9, 1.2, 0.95));
+  else if (s.spokes === 'ten') for (let i = 0; i < 10; i++) sp.push(blade(i * 36, i * 36, 1.5, 0.8));
+  else if (s.spokes === 'wire') sp.push(blade(0, 0, 0.01, 0.01, 0.01));
   else for (let i = 0; i < 5; i++) { sp.push(blade(i * 72 - 9, i * 72 - 17, 1.5, 1.1)); sp.push(blade(i * 72 + 9, i * 72 + 17, 1.5, 1.1)); }
+  // wire wheel: 36 crossed spokes from the hub flanges to the rim well
+  const wires = (q: number): Mark[] => s.spokes !== 'wire' ? [] : Array.from({length: 36}, (_, i): Mark => {
+    const a = i * 10, k = i % 2 ? 1 : -1, fl = i % 4 < 2 ? 1 : -1;
+    return {pts: [at(fl * 3.4, hub + 1, a + k * 34), at(0, rim - 2.6, a)], n: [q, 0, 0], open: true, c: s.wire ?? '#C9CDD2', w: 0.4};
+  });
   const holeR = rim - 0.4;
   const tapes = (x: number): Mark[] => {
     const out: Mark[] = [];
@@ -102,7 +118,7 @@ export const wheelParts = (s: WheelSpec): Part[] => {
     ...([1, -1] as const).flatMap((q): Part[] => [
       {...base, id: `${s.id}-rim${q}`, mesh: rimMesh, mat: s.rimMat, edge: 0.4, marks: tapes(q * hw * 0.78), at: o, bias: -0.2, through: inside(q), faceN: [q, 0, 0]},
       {...base, id: `${s.id}-sp${q}`, mesh: merge(sp), mat: s.spokeMat, edge: 0.4, at: o, bias: -0.1, through: inside(q), faceN: [q, 0, 0]},
-      {...base, id: `${s.id}-hub${q}`, mesh: lathe(o, X, [[-5.4, 0.1], [-5.4, 2.4], [-4.6, 3.6], [-2.6, hub], [2.6, hub], [4.6, 3.6], [5.4, 2.4], [5.4, 0.1]], 24), mat: SATIN, edge: 0.45, at: o, bias: -0.05, through: inside(q), faceN: [q, 0, 0]},
+      {...base, id: `${s.id}-hub${q}`, mesh: lathe(o, X, [[-5.4, 0.1], [-5.4, 2.4], [-4.6, 3.6], [-2.6, hub], [2.6, hub], [4.6, 3.6], [5.4, 2.4], [5.4, 0.1]], 24), mat: SATIN, edge: 0.45, at: o, bias: -0.05, through: inside(q), faceN: [q, 0, 0], marks: wires(q)},
     ]),
     // the disc sits outboard of the rim on its own side; from the other side it shows only through the wheel
     ...discParts,

@@ -1,11 +1,17 @@
 import React from 'react';
 import {INK} from '../ink';
+import type {CockpitBike} from './types';
 
 /** Control-side artwork, drawn for the RIGHT hand in a grip frame: x = along the bar outward, y = toward the rider,
  *  origin = middle of the grip, px at 1080 wide. The left side is the same art mirrored by the caller. */
 export type HandLook = {glove: string; gloveHi: string; armour: string; armourHi: string; accent: string; sleeve: string; sleeveHi: string; panel: string; /** Captain's red tab */ tab?: string};
 
-export const HAND_LOOKS: Record<'r15' | 'ronin', HandLook> = {
+export const HAND_LOOKS: Record<CockpitBike, HandLook> = {
+  // Latif: khaki jacket, brown gloves. Plan: oiled brown leather. Creator: sand ADV jacket. Nomad: faded blue-grey textile.
+  cb350rs: {glove: '#3E3829', gloveHi: '#5A5240', armour: '#4A4334', armourHi: '#6A6048', accent: '#5E5440', sleeve: '#8A7B5A', sleeveHi: '#A39470', panel: '#5E5440'},
+  classic: {glove: '#2A1B12', gloveHi: '#4A3222', armour: '#3A2618', armourHi: '#5A3A24', accent: '#5A3A24', sleeve: '#5A3A24', sleeveHi: '#7A5236', panel: '#3E281A'},
+  himalayan: {glove: '#2A2A2A', gloveHi: '#46474A', armour: '#34353A', armourHi: '#55575C', accent: '#C2AD86', sleeve: '#C2AD86', sleeveHi: '#D9C8A6', panel: '#6F7074'},
+  xpulse210: {glove: '#16181C', gloveHi: '#34373D', armour: '#24272C', armourHi: '#444851', accent: '#5C6E86', sleeve: '#5C6E86', sleeveHi: '#7C8EA6', panel: '#1E4FA8'},
   r15: {glove: '#212429', gloveHi: '#3B4049', armour: '#26292F', armourHi: '#3B4048', accent: '#1A429F', sleeve: '#17191D', sleeveHi: '#272A30', panel: '#1F5BFF'},
   ronin: {glove: '#212225', gloveHi: '#3D3E43', armour: '#2A2B2F', armourHi: '#404247', accent: '#35363B', sleeve: '#161618', sleeveHi: '#27282B', panel: '#232326', tab: '#E3231F'},
 };

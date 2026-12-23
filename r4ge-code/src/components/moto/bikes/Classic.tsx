@@ -1,7 +1,7 @@
 import React from 'react';
 import {BIKE} from '../geometry';
-import {Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
-import {arcBand, ArtProps, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Indicator, Mirror, pol, Rod, TailGlow, tailFill} from './common';
+import {f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
+import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Indicator, Mirror, PlateEdge, pol, Rod, Seam, TailGlow, tailFill} from './common';
 
 /**
  * Royal Enfield Classic 350 (J-series, 2021+), right side, facing right. No badges / script.
@@ -18,6 +18,11 @@ import {arcBand, ArtProps, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Indic
  *   long peashooter silencer ≈ (35, −22)→(−29, −28), header curling under the engine
  *   deep valanced front mudguard wrapping from behind the tyre (≈ 105, −18) to ≈ (160, −58).
  * Liveries: 'default' = maroon with gold pinstripes; 'halcyon-green' = dark green, cream pinstripes, chrome.
+ *
+ * v2 (detail pass, same anchors): drilled discs with calipers and hoses, chain guard, saddle springs and
+ * stitching, head bolts / plug lead / pushrod tunnel, timing-cover bolts, case seams, exhaust clamp and
+ * hanger, toolbox lock, fork pinch bolts, lamp rim and peak, switchgear, bar-end, blank plate under the
+ * tail lamp, mudguard stays and rivets. `detail='low'` drops the small stuff.
  */
 const S = BIKE.classic;
 const WB = S.wheelbase;
@@ -39,7 +44,8 @@ const SATIN = '#2A2C30';
 const METAL = '#34373C';
 const FIN = '#9EA3A9';
 
-export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery}) => {
+export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery, detail = 'full'}) => {
+  const fine = detail === 'full';
   const c = PAL[livery ?? 'default'] ?? PAL.default;
   const B = `translate(0 ${bob})`;
   const pivot: P = [48, -40 + bob];
@@ -71,6 +77,16 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
       <Rod pts={[pivot, [axle[0] + 2, axle[1]]]} w={4.6} fill={BLK} hi="#45484E" />
       <rect x={-3.4} y={-RR - 2.4} width={7} height={4.8} rx={1.2} fill={METAL} stroke={INK} strokeWidth={LD} />
       <circle cx={0} cy={-RR} r={1.5} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
+      {/* chain guard over the top run, side stand folded under */}
+      <Panel d={`M4 ${-RR - 12.6} L46 ${-47.4 + bob * 0.8} L46.6 ${-44.4 + bob * 0.8} L4 ${-RR - 9.4} Z`} fill="#17181B" shade={false} rim="#4A4E55" rimW={[-0.2, 0.5]} stroke={LD + 0.2} />
+      <path d={tube([66, -20 + bob], [44, -15.4], 1.9)} fill={SATIN} stroke={INK} strokeWidth={LD} />
+      {fine ? (
+        <g>
+          <path d={`M6 ${-RR - 1.4} v2.8 M8 ${-RR - 1.5} v2.6 M10 ${-RR - 1.6} v2.8`} stroke="#8C9095" strokeWidth={0.4} strokeLinecap="round" />
+          <BrakeHose d={`M9 ${-RR + 8} Q20 ${-RR + 3} 30 -37 L46 ${-39.6 + bob}`} />
+          <Bolts at={[[10, -RR - 11.6], [40, -46 + bob * 0.8]]} r={0.5} />
+        </g>
+      ) : null}
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
@@ -83,6 +99,10 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
         <TailGlow x={-42} y={-61.6} brake={lights.brake} r={2.4} />
         <ellipse cx={-41.6} cy={-61.6} rx={1.6} ry={3.6} fill={tailFill(lights.brake)} stroke={INK} strokeWidth={LD} />
         <rect x={-38.6} y={-57} width={3} height={1.6} fill="#FFF6D8" stroke={INK} strokeWidth={0.4} />
+        <path d="M-41.6 -64 L-41.6 -59.2" stroke={lights.brake ? '#FFC2B8' : '#D0544A'} strokeWidth={0.45} strokeLinecap="round" />
+        {/* blank plate under the lamp */}
+        <path d="M-37 -57 L-43 -55.6" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+        <PlateEdge x={-44.2} y={-49.6} h={13} tilt={15} />
         <Indicator x={-36} y={-52.5} on={lights.right} stalkTo={[-31, -54]} r={2} />
         {/* chrome grab rail around the mudguard + stay to the axle area */}
         <path d={`M${pol([0, -RR], RR + 10.8, -66).join(' ')} A${RR + 10.8} ${RR + 10.8} 0 0 0 ${pol([0, -RR], RR + 10.8, -138).join(' ')}`} fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
@@ -104,10 +124,14 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           <path d="M27 -62.6 L43.4 -63 L42.6 -46 L34 -47.6 Q27 -50 26 -56 Z" fill="none" stroke={c.stripe} strokeWidth={0.5} />
         </Panel>
         <circle cx={44} cy={-62} r={1.6} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
+        <path d="M43.4 -62 h1.2" stroke={INK} strokeWidth={0.4} />
+        {fine ? <Bolts at={[[25, -63.6], [45.4, -46]]} r={0.5} c={c.chrome} /> : null}
         <Panel d="M58 -70 A11 11.4 0 1 1 57.9 -70 Z" fill={BLK} shade={BLK_SH} sh={[1.4, -1.6]}>
           <circle cx={58} cy={-58.6} r={7.6} fill="#26272B" />
         </Panel>
         <circle cx={58} cy={-58.6} r={7.6} fill="none" stroke="#3A3C41" strokeWidth={0.6} />
+        <circle cx={58} cy={-58.6} r={1.3} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
+        {fine ? <path d="M53.6 -62 L62.4 -62 M52.6 -58.6 L55 -58.6 M61 -58.6 L63.4 -58.6 M53.6 -55.2 L62.4 -55.2" stroke="#3A3C41" strokeWidth={0.5} strokeLinecap="round" /> : null}
 
         {/* ---- long-stroke single: deep fins ---- */}
         <g transform="translate(84 -47) rotate(2)">
@@ -120,6 +144,17 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           ))}
           <Panel d="M-12.6 -23.4 L12.6 -23.4 L12.8 -27.4 Q12 -29.4 8 -29.4 L-8 -29.4 Q-12 -29.4 -12.8 -27.4 Z" fill="#2E3035" shade="#141517" sh={[1.2, -1.4]} rimW={[0, 0.6]} />
         </g>
+        {fine ? (
+          <g>
+            {/* head bolts, plug + lead, pushrod tunnel */}
+            <Bolts at={[[73, -74.6], [94.4, -74], [74, -49.4], [94.6, -48.6]]} r={0.6} />
+            <path d="M89 -66 Q86 -70 88 -76" fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" />
+            <path d="M89 -66 Q86 -70 88 -76" fill="none" stroke="#1F2023" strokeWidth={0.9} strokeLinecap="round" />
+            <circle cx={89.2} cy={-65.8} r={1.1} fill="#D9DCE0" stroke={INK} strokeWidth={0.4} />
+            <path d={tube([76.4, -49], [77.2, -72], 3, 3)} fill="#26282C" stroke={INK} strokeWidth={LD} />
+            <path d="M76 -52 L76.6 -70" stroke="#5A5E66" strokeWidth={0.5} strokeLinecap="round" />
+          </g>
+        ) : null}
         {/* crankcase + big oval timing cover */}
         <Panel
           d="M62 -48 C66 -51 72 -51 78 -49.4 L97 -48 C101 -46 103 -38 102 -30 C101 -22 95 -18.4 86 -18.4 L72 -18.4 C64 -18.4 60 -23 60 -30 L60.4 -42 Z"
@@ -131,6 +166,15 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           <path d="M72 -40 C78 -42.6 88 -42.6 91 -38" stroke={RIM} strokeWidth={0.6} fill="none" opacity={0.6} />
         </Panel>
         <Cable d="M96 -66 Q102 -74 104 -84" />
+        {fine ? (
+          <g>
+            <Bolts at={[[70, -40.6], [80, -44.4], [91, -41], [93.6, -32], [87, -25.6], [74, -25.4], [67.6, -31]]} r={0.55} c="#8C9095" />
+            <circle cx={81} cy={-34} r={3} fill="#2B2D32" stroke={INK} strokeWidth={0.5} /><path d="M79 -34 h4" stroke="#6A6F77" strokeWidth={0.5} />
+            <Seam d="M63 -44 Q62 -34 64 -24 M99 -44 Q100.6 -34 98 -24" w={0.5} hi="#4A4E55" />
+            <circle cx={66} cy={-22.6} r={1.4} fill="#8A5A22" stroke={INK} strokeWidth={0.5} />
+            <path d="M64 -47.4 L68 -52 L71 -52" fill="none" stroke={INK} strokeWidth={1.6} strokeLinecap="round" /><path d="M64 -47.4 L68 -52 L71 -52" fill="none" stroke="#8C9095" strokeWidth={0.7} strokeLinecap="round" />
+          </g>
+        ) : null}
 
         {/* chrome header + long peashooter silencer */}
         <Rod pts={[[92, -68], [100, -62], [103, -44], [101, -24], [94, -17], [70, -15.6], [40, -19]]} w={3.4} fill={c.chrome} hi="#FFFFFF" />
@@ -138,6 +182,11 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
         <path d="M30 -18.4 L30 -27.4" stroke={INK} strokeWidth={LD} />
         <path d="M-22 -29 L26 -26" stroke="#FFFFFF" strokeWidth={0.7} strokeLinecap="round" opacity={0.9} />
         <ellipse cx={-30} cy={-27.4} rx={1.2} ry={3.4} fill={c.chromeSh} stroke={INK} strokeWidth={LD} transform="rotate(6 -30 -27.4)" />
+        <ellipse cx={-30.2} cy={-27.4} rx={0.5} ry={1.8} fill={INK} transform="rotate(6 -30 -27.4)" />
+        {/* clamp at the joint, hanger strap to the frame, header nut */}
+        <path d="M33.4 -18 L33.4 -27.6" stroke={INK} strokeWidth={2} /><path d="M33.4 -18.6 L33.4 -27" stroke={c.chromeSh} strokeWidth={1} />
+        <path d="M6 -27 L9 -38" stroke={INK} strokeWidth={2.2} strokeLinecap="round" /><path d="M6.1 -27.2 L9 -37.8" stroke="#5B5F66" strokeWidth={1.1} strokeLinecap="round" />
+        {fine ? <g><path d="M90.6 -69.4 L94.4 -66.4" stroke={INK} strokeWidth={2.6} strokeLinecap="round" /><path d="M90.8 -69.2 L94.2 -66.6" stroke={c.chromeSh} strokeWidth={1.3} strokeLinecap="round" /><path d="M-24 -26.4 L24 -22.4" stroke={c.chromeSh} strokeWidth={0.5} strokeLinecap="round" opacity={0.8} /></g> : null}
 
         {/* teardrop tank with knee pad + pinstripes, blank badge area */}
         <Panel
@@ -156,6 +205,7 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           <path key={x} d={`M${x} -85 L${x} -78.8`} stroke="#323438" strokeWidth={0.5} />
         ))}
         <rect x={84} y={-94.2} width={7} height={1.8} rx={0.9} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
+        {fine ? <Seam d="M57 -77.4 C68 -75.2 84 -74.8 100 -76.4" w={0.5} hi={c.hi} /> : null}
 
         {/* single saddle */}
         <Panel
@@ -166,10 +216,19 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           rimW={[-0.5, 0.8]}
         />
         <path d="M22 -76 L52 -76.4" stroke={c.seatSh} strokeWidth={0.5} strokeDasharray="1 0.8" />
+        <path d="M22 -81.4 C28 -80 36 -79 44 -79.2 C50 -79.4 54 -80.4 56 -81" fill="none" stroke="#8A6A50" strokeWidth={0.6} strokeLinecap="round" opacity={0.8} />
+        {/* saddle springs */}
+        {[24.6, 29].map((x) => (
+          <g key={x}>
+            <rect x={x - 1.6} y={-74} width={3.2} height={4.6} rx={0.8} fill={c.chrome} stroke={INK} strokeWidth={0.45} />
+            <path d={`M${x - 1.6} -72.8 h3.2 M${x - 1.6} -71.6 h3.2 M${x - 1.6} -70.4 h3.2`} stroke={c.chromeSh} strokeWidth={0.4} />
+          </g>
+        ))}
 
         {/* rider peg + brake pedal */}
         <Footpeg at={[59, -30]} hanger={[62, -36]} len={9} />
-        <Line d="M62 -27 L74 -24.4" w={1.4} c={INK} />
+        <path d={tube([61.6, -27.2], [73, -24.6], 1.7, 1.4)} fill="#8C9095" stroke={INK} strokeWidth={LD} />
+        <path d={tube([71.4, -25], [75.6, -24], 2.4, 2.4)} fill="#26282C" stroke={INK} strokeWidth={LD} />
 
         {/* ---- front end, sprung: fork shrouds + casquette ---- */}
         <Panel d={tube(fp(34), fp(70), 5.6, 6, false)} fill={BLK} shade={BLK_SH} sh={[1.6, 0.6]} rim="#4A4E55" rimW={[-0.5, -0.2]} ht={false} />
@@ -186,6 +245,12 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
       <Rod pts={[pol(FA, FR + 3, -165), [FA[0] - 5, FA[1] - 3]]} w={1.4} fill={c.chrome} />
       <Rod pts={[pol(FA, FR + 3, -24), [FA[0] + 6, FA[1] - 4]]} w={1.4} fill={c.chrome} />
       <Cable d={`M${fp(10, -2.6).join(' ')} Q${fp(40, -7).join(' ')} ${fp(66, -6).join(' ')}`} />
+      {fine ? (
+        <g>
+          <Bolts at={[fp(1, 2.4), fp(5, 2.4), pol(FA, FR + 4.6, -165), pol(FA, FR + 4.6, -24)]} r={0.5} c={c.chrome} />
+          <BrakeHose d={`M${f(fp(60, 5))} Q${f(fp(44, 7))} ${f(fp(28, 4.4))} L${f(fp(16, 3.4))} Q${f(fp(11, 1))} ${f(fp(9, -5))}`} />
+        </g>
+      ) : null}
 
       <g transform={B}>
         {/* casquette nacelle with tiger-eye pilot lamp + speedo pod */}
@@ -202,6 +267,13 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
           <path d="M-3 -3.4 L3 -3.4" stroke="#4A4E55" strokeWidth={0.7} strokeLinecap="round" />
         </g>
         <Indicator x={hl[0] - 5} y={hl[1] + 11.6} on={lights.right} stalkTo={[hl[0] - 9, hl[1] + 8]} r={2} />
+        {fine ? (
+          <g fill="none" strokeLinecap="round">
+            <path d={`M${hl[0] - 14} ${hl[1] - 9} Q${hl[0] - 8} ${hl[1] - 11.6} ${hl[0] - 2} ${hl[1] - 11.4}`} stroke={c.hi} strokeWidth={0.8} opacity={0.85} />
+            <path d={`M${hl[0] - 12} ${hl[1] + 6.6} L${hl[0] - 2} ${hl[1] + 8.4}`} stroke={c.stripe} strokeWidth={0.45} />
+            <Bolts at={[fp(56, -3), fp(64, -3.6)]} r={0.5} c={c.chrome} />
+          </g>
+        ) : null}
 
         {/* pulled-back bar, grip, lever, round mirror */}
         <Rod pts={[[hl[0] - 18, hl[1] - 12], [grip[0] + 12, grip[1] - 6], [grip[0] + 4, grip[1]]]} w={2.4} fill={c.chrome} />
@@ -209,6 +281,14 @@ export const ClassicArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
         <rect x={grip[0] + 3.6} y={grip[1] - 2.8} width={3.6} height={4.6} rx={1} fill={SATIN} stroke={INK} strokeWidth={LD} />
         <Line d={`M${grip[0] + 5} ${grip[1] + 0.6} Q${grip[0] + 9} ${grip[1] + 2.6} ${grip[0] + 12} ${grip[1] + 2.8}`} w={1.3} c={c.chrome} />
         <Cable d={`M${grip[0] + 6} ${grip[1] + 2} Q${grip[0] + 14} ${grip[1] + 14} ${fp(58, -6)[0]} ${fp(58, -6)[1]}`} />
+        <rect x={grip[0] - 5.6} y={grip[1] - 1.4} width={1.8} height={3.8} rx={0.6} fill={c.chrome} stroke={INK} strokeWidth={0.4} />
+        {fine ? (
+          <g>
+            <path d={`M${grip[0] - 2.6} ${grip[1] - 1.2} v3.2 M${grip[0] - 1} ${grip[1] - 1.3} v3.2 M${grip[0] + 0.6} ${grip[1] - 1.4} v3.2 M${grip[0] + 2.2} ${grip[1] - 1.5} v3.2`} stroke="#3C3E43" strokeWidth={0.45} strokeLinecap="round" />
+            <path d={`M${grip[0] + 7.6} ${grip[1] - 2.6} l4.6 0.4 l-0.3 -3.2 l-4.2 -0.4 Z`} fill="#26282C" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
+            <circle cx={grip[0] + 5.4} cy={grip[1] - 0.6} r={0.6} fill="#C6392E" />
+          </g>
+        ) : null}
         <Mirror base={[grip[0] + 5, grip[1] - 1.6]} head={[grip[0] + 4, grip[1] - 24]} fill={c.chrome} stalk={c.chrome} />
       </g>
     </g>

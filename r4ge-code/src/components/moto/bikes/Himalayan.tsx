@@ -1,7 +1,7 @@
 import React from 'react';
 import {BIKE} from '../geometry';
-import {Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
-import {arcBand, ArtProps, Cable, ChainRun, Footpeg, forkFrame, Indicator, Mirror, PlateEdge, Rod, TailGlow, tailFill} from './common';
+import {f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
+import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, Footpeg, forkFrame, Indicator, Mirror, PlateEdge, Rod, Seam, TailGlow, tailFill} from './common';
 
 /**
  * Royal Enfield Himalayan 450 (2023+ "Sherpa 450" ADV), right side, facing right. No badges / script.
@@ -18,6 +18,11 @@ import {arcBand, ArtProps, Cable, ChainRun, Footpeg, forkFrame, Indicator, Mirro
  *   tank-guard tube looping round the tank front; radiator + shroud x 98–108
  *   fat angular silencer ≈ (3, −55)→(44, −30), silver; alloy bash plate under the engine.
  * Liveries: 'default' = Kaza brown tank over light-grey panels; 'hanle-black' = gloss black / dark grey.
+ *
+ * v2 (detail pass, same anchors): drilled discs with calipers and hoses, chain guard, fork guards and pinch
+ * bolts, case bolts / seams / sight glass, radiator cap and hose clamps, silencer heat shield and end cap,
+ * bash-plate slots, heel plate, seat stitching, rack welds, screen bolts, switchgear, bar ends, plate lamp.
+ * `detail='low'` drops the small stuff.
  */
 const S = BIKE.himalayan;
 const WB = S.wheelbase;
@@ -39,7 +44,8 @@ const METAL = '#34373C';
 const ENG = '#3A3C42';
 const ALLOY = '#A9AEB4';
 
-export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery}) => {
+export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWheel, livery, detail = 'full'}) => {
+  const fine = detail === 'full';
   const c = PAL[livery ?? 'default'] ?? PAL.default;
   const B = `translate(0 ${bob})`;
   const pivot: P = [48, -46 + bob];
@@ -71,6 +77,16 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
       <rect x={-3.6} y={-RR - 2.6} width={7.2} height={5.2} rx={1.2} fill={METAL} stroke={INK} strokeWidth={LD} />
       <circle cx={0} cy={-RR} r={1.5} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
       <Panel d={arcBand(axle, RR + 1.6, RR + 4.2, -150, -64, 0.6, 1.6)} fill={BLK} shade={BLK_SH} sh={[0.5, -1]} />
+      {/* chain guard, side stand */}
+      <Panel d={`M6 ${-RR - 12.8} L44 ${-53.4 + bob * 0.8} L45 ${-50.2 + bob * 0.8} L7 ${-RR - 9.6} Z`} fill="#17181B" shade={false} rim="#4A4E55" rimW={[-0.2, 0.5]} stroke={LD + 0.2} />
+      <path d={tube([64, -27 + bob], [42, -20.6], 2)} fill={SATIN} stroke={INK} strokeWidth={LD} />
+      {fine ? (
+        <g>
+          <path d={`M6 ${-RR - 1.4} v2.8 M8 ${-RR - 1.5} v2.6 M10 ${-RR - 1.6} v2.8`} stroke="#8C9095" strokeWidth={0.4} strokeLinecap="round" />
+          <BrakeHose d={`M9 ${-RR + 8} Q20 ${-RR + 3} 30 -40 L46 ${-44.6 + bob}`} />
+          <Bolts at={[[12, -RR - 11.8], [40, -51.6 + bob * 0.8]]} r={0.5} />
+        </g>
+      ) : null}
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
@@ -110,6 +126,16 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <Panel d="M76 -46 A8.4 8 0 1 1 75.9 -46 Z" fill="#33353A" shade="#17181B" sh={[1.2, -1.4]} stroke={LD + 0.3} />
         <circle cx={76} cy={-38} r={3.4} fill="#26282C" stroke={INK} strokeWidth={LD} />
         <Panel d="M60 -48 Q65 -50 68 -46 L68 -36 Q65 -31 61 -32 Q58 -36 60 -48 Z" fill="#27292D" shade={false} stroke={LD + 0.2} />
+        {fine ? (
+          <g>
+            {[20, 80, 140, 200, 260, 320].map((a) => <circle key={a} cx={76 + 6.6 * Math.cos((a * Math.PI) / 180)} cy={-38 + 6.3 * Math.sin((a * Math.PI) / 180)} r={0.55} fill="#8C9095" stroke={INK} strokeWidth={0.25} />)}
+            <Bolts at={[[61.4, -45], [66.4, -46.4], [62, -34], [90, -47], [99.6, -42], [99.4, -32], [92, -27.4]]} r={0.5} c="#8C9095" />
+            <Seam d="M86 -50.6 Q88.6 -40 86.4 -26" w={0.5} hi="#5A5E66" />
+            <circle cx={92} cy={-33} r={1.5} fill="#8A5A22" stroke={INK} strokeWidth={0.5} />
+            <circle cx={94} cy={-41.4} r={2} fill="#1C1D20" stroke={INK} strokeWidth={0.4} /><path d="M92.6 -41.4 h2.8" stroke="#6A6F77" strokeWidth={0.5} />
+            <path d="M88 -62 Q85.4 -66 87 -71" fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" /><path d="M88 -62 Q85.4 -66 87 -71" fill="none" stroke="#1F2023" strokeWidth={0.9} strokeLinecap="round" />
+          </g>
+        ) : null}
         {/* coolant hose + radiator with side shroud */}
         <Cable d="M92 -68 Q100 -72 103 -62" c="#1A1A1C" />
         <Panel d="M99 -76 L107 -76.4 Q109.6 -76 109.4 -73 L108.6 -42 Q108 -39 105 -39 L100.6 -39.4 Q98 -44 98 -58 Q98 -70 99 -76 Z" fill="#202125" shade={BLK_SH} sh={[1, -1.2]}>
@@ -117,6 +143,13 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
             <path key={y} d={`M97.6 ${y} L108 ${y - 0.2}`} stroke="#383A40" strokeWidth={0.6} />
           ))}
         </Panel>
+        {fine ? (
+          <g>
+            <rect x={101} y={-78.6} width={4.4} height={2.6} rx={0.8} fill="#8C9095" stroke={INK} strokeWidth={0.45} />
+            <path d="M93.4 -69.4 l1.6 2.4 M101.6 -66.4 l2.6 -0.6" stroke="#8C9095" strokeWidth={0.7} strokeLinecap="round" />
+            <Bolts at={[[100.4, -74], [107.4, -44]]} r={0.5} />
+          </g>
+        ) : null}
         {/* alloy bash plate */}
         <Panel d="M58 -27.4 L100 -27 Q104.6 -27.4 106 -31 L107 -28 Q106 -23 100 -22.4 L62 -22.6 Q57 -23 56 -25.4 Z" fill={ALLOY} shade="#6E737A" sh={[0.6, -0.8]} rim="#F2F3F5" />
 
@@ -126,6 +159,13 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <path d="M6 -53 L38 -38.6" stroke="#FFFFFF" strokeWidth={0.6} opacity={0.7} strokeLinecap="round" />
         <Panel d="M1 -54.6 L5 -56.2 L5.6 -45.4 L1.2 -46.6 Z" fill="#202125" shade={false} stroke={LD} />
         <ellipse cx={1.6} cy={-50.6} rx={0.7} ry={2.6} fill={INK} />
+        {/* heat shield, hanger strap, joint clamp */}
+        <Panel d="M11 -51.4 L34 -41 Q35.4 -40 35 -38.6 L34.2 -35.6 Q33.6 -34.4 32 -35 L10 -45 Q8.8 -45.8 9.2 -47.2 L9.8 -50.4 Q10.2 -51.6 11 -51.4 Z" fill="#232528" shade="#101113" sh={[0.3, -0.9]} rim="#6A6F77" rimW={[-0.2, 0.5]} stroke={LD + 0.2} />
+        {[14, 19, 24, 29].map((x) => <path key={x} d={`M${x} ${-46.6 + (x - 14) * 0.44} l3.6 -0.6`} stroke="#060607" strokeWidth={0.9} strokeLinecap="round" />)}
+        <Bolts at={[[11.6, -48.4], [32.6, -38.2]]} r={0.5} />
+        <path d="M18 -52 L21 -64" stroke={INK} strokeWidth={2.2} strokeLinecap="round" /><path d="M18.1 -52.2 L21 -63.8" stroke="#5B5F66" strokeWidth={1.1} strokeLinecap="round" />
+        <path d="M45.4 -35.4 L46.4 -27.6" stroke={INK} strokeWidth={2} /><path d="M45.5 -34.8 L46.3 -28.2" stroke="#8C9095" strokeWidth={0.9} />
+        {fine ? <path d="M60 -26.8 h6 M70 -26.8 h6 M80 -26.8 h6 M90 -26.8 h6" stroke="#5A5F66" strokeWidth={0.8} strokeLinecap="round" /> : null}
 
         {/* small side panel under the seat front, with vent */}
         <Panel d="M44 -73.6 L64 -76.6 Q67 -76.6 66.4 -73.6 L64.6 -66 Q63.6 -63.6 60.6 -63.8 L47 -64.4 Q43.4 -65 43 -68.6 Z" fill={c.panel} shade={c.panelSh} sh={[0.8, -1.2]}>
@@ -145,6 +185,7 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
           <path d="M76 -102 C86 -103.6 98 -103.6 105 -102.4" fill="none" stroke={c.tankHi} strokeWidth={1.6} strokeLinecap="round" />
         </Panel>
         <rect x={86} y={-106.2} width={8} height={2} rx={1} fill={METAL} stroke={INK} strokeWidth={0.4} />
+        {fine ? <g><Seam d="M70 -98 C74 -92.6 82 -91.4 108 -91.4" w={0.5} hi={c.tankHi} /><Bolts at={[[66, -82], [106, -80]]} r={0.5} c={c.accent} /></g> : null}
 
         {/* stepped seat: rider + pillion */}
         <Panel
@@ -159,10 +200,17 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <Rod pts={[[16, -86], [8, -94.8], [-10, -96.4], [-27, -97.4], [-28.4, -95]]} w={1.8} fill={BLK} hi="#4E5158" />
         <Rod pts={[[-27.6, -95.6], [-24, -88]]} w={1.6} fill={BLK} />
         <path d="M-4 -96.2 L-4 -92 M-14 -96.8 L-14 -90" stroke={INK} strokeWidth={1.4} />
+        <path d="M22.6 -86.4 C16 -85.6 6 -85.4 -2 -86" fill="none" stroke="#34363B" strokeWidth={0.5} strokeDasharray="1 0.8" />
+        <path d="M58 -83.4 C50 -81.4 40 -80.8 30 -82.6" fill="none" stroke="#3A3C41" strokeWidth={0.6} strokeLinecap="round" />
+        {fine ? <Bolts at={[[8, -94.6], [-27, -97.2], [-10, -96.2]]} r={0.45} c="#6A6F77" /> : null}
 
         {/* rider peg + brake lever */}
-        <Footpeg at={[54, -39]} hanger={[57, -46]} len={9} />
-        <Line d="M57 -35.6 L68 -32" w={1.3} c={INK} />
+        <Panel d="M51 -48 L59 -49 L60 -41 L56 -36 L51.4 -37 Z" fill="#2B2D32" shade="#17181B" sh={[0.7, -0.9]} stroke={LD + 0.25} rim="#6A6F77" rimW={[-0.3, 0.5]} />
+        <Footpeg at={[54, -39]} len={9} />
+        <path d={`M50.4 -40.6 h7.2`} stroke="#6A6F77" strokeWidth={0.5} strokeDasharray="0.7 0.7" />
+        <path d={tube([56.6, -35.8], [67, -32.4], 1.7, 1.4)} fill="#5B5F66" stroke={INK} strokeWidth={LD} />
+        <path d={tube([65.4, -33], [69.6, -31.8], 2.4, 2.4)} fill="#26282C" stroke={INK} strokeWidth={LD} />
+        {fine ? <Bolts at={[[53, -45.6], [58, -43]]} r={0.5} /> : null}
 
         {/* ---- front end, sprung ---- */}
         {/* USD fork outer tubes + yokes */}
@@ -181,6 +229,14 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
       <circle cx={FA[0]} cy={FA[1]} r={1.6} fill="#A6AAB0" stroke={INK} strokeWidth={0.6} />
       <Panel d={arcBand(FA, FR + 1.8, FR + 4.4, -150, -50, 0.6, 1.6)} fill={BLK} shade={BLK_SH} sh={[0.5, -1]} />
       <Cable d={`M${fp(14, -2.6).join(' ')} Q${fp(46, -7).join(' ')} ${fp(76, -6).join(' ')}`} />
+      {/* fork guard on the inner tube */}
+      <Panel d={tube(fp(9, 2.6), fp(36, 2.8), 3, 2.4, false)} fill="#1A1B1E" shade={false} rim="#4A4E55" rimW={[-0.3, -0.1]} stroke={LD + 0.2} />
+      {fine ? (
+        <g>
+          <Bolts at={[fp(0, 2.6), fp(4.6, 2.6), fp(63, 1.6), fp(85, 1.6)]} r={0.5} />
+          <BrakeHose d={`M${f(fp(72, 5.4))} Q${f(fp(50, 8))} ${f(fp(30, 5.4))} L${f(fp(18, 4))} Q${f(fp(12, 1))} ${f(fp(10, -5))}`} />
+        </g>
+      ) : null}
 
       <g transform={B}>
         <path d={tube(fp(39.5), fp(42), 6.6, 6.6, false)} fill="#0E0E10" stroke={INK} strokeWidth={LD} />
@@ -203,6 +259,13 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <ellipse cx={hl[0] + 4.3} cy={hl[1]} rx={2.8} ry={7.2} fill={lights.head ? '#FFF7DD' : '#3A4049'} stroke={INK} strokeWidth={0.6} />
         <path d={`M${hl[0] + 3.4} ${hl[1] - 7.6} A3 7.6 0 0 1 ${hl[0] + 3.4} ${hl[1] + 7.6}`} stroke={lights.head ? '#FFFFFF' : '#C9D2DC'} strokeWidth={0.8} fill="none" />
         <Indicator x={hl[0] - 6} y={hl[1] + 11.6} on={lights.right} stalkTo={[hl[0] - 10, hl[1] + 9]} r={1.9} />
+        {fine ? (
+          <g>
+            <Bolts at={[[hl[0] - 4.6, hl[1] - 11.6], [hl[0] + 1, hl[1] - 9.4], [hl[0] - 9.6, hl[1] + 6]]} r={0.5} />
+            <path d={`M${hl[0] - 10.6} ${hl[1] - 8.4} Q${hl[0] - 4} ${hl[1] - 9.6} ${hl[0] + 2.6} ${hl[1] - 9.4}`} fill="none" stroke={c.tankHi} strokeWidth={0.7} strokeLinecap="round" opacity={0.8} />
+            <path d={`M${hl[0] + 1.6} ${hl[1]} L${hl[0] + 6.4} ${hl[1]}`} stroke={lights.head ? '#FFFFFF' : '#C9D2DC'} strokeWidth={1.1} strokeLinecap="round" />
+          </g>
+        ) : null}
         {/* round TFT behind the screen */}
         <g transform={`translate(${hl[0] - 14} ${hl[1] - 13}) rotate(-24)`}>
           <Panel d="M-4.6 2 L-4.6 -2.6 Q-4.6 -4.8 -2.4 -4.8 L2.4 -4.8 Q4.6 -4.8 4.6 -2.6 L4.6 2 Z" fill={SATIN} shade={false} rimW={[0.5, 0.5]} stroke={LD + 0.3} />
@@ -215,6 +278,14 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <rect x={grip[0] + 3.6} y={grip[1] - 2.8} width={3.8} height={4.8} rx={1} fill={SATIN} stroke={INK} strokeWidth={LD} />
         <Line d={`M${grip[0] + 5} ${grip[1] + 0.6} Q${grip[0] + 9} ${grip[1] + 2.4} ${grip[0] + 12} ${grip[1] + 2.6}`} w={1.3} c="#4C4F55" />
         <Cable d={`M${grip[0] + 6} ${grip[1] + 2} Q${grip[0] + 16} ${grip[1] + 16} ${fp(70, -6)[0]} ${fp(70, -6)[1]}`} />
+        <rect x={grip[0] - 5.6} y={grip[1] - 1.6} width={1.8} height={3.8} rx={0.6} fill="#8C9095" stroke={INK} strokeWidth={0.4} />
+        {fine ? (
+          <g>
+            <path d={`M${grip[0] - 2.6} ${grip[1] - 1.4} v3.2 M${grip[0] - 1} ${grip[1] - 1.4} v3.2 M${grip[0] + 0.6} ${grip[1] - 1.5} v3.2 M${grip[0] + 2.2} ${grip[1] - 1.6} v3.2`} stroke="#3C3E43" strokeWidth={0.45} strokeLinecap="round" />
+            <path d={`M${grip[0] + 7.8} ${grip[1] - 2.6} l4.6 0.4 l-0.3 -3.2 l-4.2 -0.4 Z`} fill="#26282C" stroke={INK} strokeWidth={LD} strokeLinejoin="round" />
+            <circle cx={grip[0] + 5.4} cy={grip[1] - 0.6} r={0.6} fill="#C6392E" />
+          </g>
+        ) : null}
         <Mirror base={[grip[0] + 5, grip[1] - 1.6]} head={[grip[0] - 2, grip[1] - 24]} shape="rect" />
       </g>
     </g>
