@@ -107,6 +107,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | about 1:49 | Revision 3 of the shooting script in `docs/SCRIPT-EP06-DRAFT.md`, with safety check and caption plan. **Awaiting the client's approval; no voices, assets or renders before that** |
+| Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | 1:45 | First cut rendered (`Episode06`, package in `docs/EP06-PACKAGE.md`). Built on one motion model (`src/components/corner/motion.ts`) that drives path, lean, bars, revs, brake light and the engine sound; road camera in `corner/road`, diagrams in `corner/diagram`. Not yet listened to by a person; awaiting the client's review |
 | Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |

@@ -207,6 +207,13 @@ const simulate = (def: RunDef, extraSeconds = 0, from?: Sample): Sample[] => {
     spinF += deg((v * dt) / gearing.wheelR[0]);
     spinR += deg((v * dt) / gearing.wheelR[1]);
   }
+  // A rider's hands are smoother than a one-frame controller: average the bar inputs over about 0.7 s,
+  // so the handlebar shots show one clean press, not the tracking loop's ripple. The path is untouched.
+  const W = 11;
+  const avg = (k: 'bar' | 'press') => out.map((_, i) => { let a = 0; let c = 0; for (let j = Math.max(0, i - W); j <= Math.min(out.length - 1, i + W); j++) { a += out[j][k]; c++; } return a / c; });
+  const bars = avg('bar');
+  const presses = avg('press');
+  out.forEach((o, i) => { o.bar = bars[i]; o.press = presses[i]; });
   return out;
 };
 

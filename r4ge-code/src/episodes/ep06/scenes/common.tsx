@@ -22,8 +22,8 @@ export const DialChip: React.FC<{x: number; y: number; kmh: number; gear: number
   <g transform={`translate(${x} ${y}) scale(${Math.min(1, k).toFixed(3)})`} opacity={Math.min(1, k)}>
     <rect x={-150} y={-66} width={300} height={132} rx={24} fill={C4.ink} />
     <rect x={-142} y={-58} width={284} height={116} rx={18} fill="#26282D" />
-    <T x={-36} y={26} t={`${Math.round(kmh)}`} size={84} face="mono" fill="#FFFFFF" rc="dc-v" />
-    <T x={-36} y={50} t="KM/H · EXAMPLE" size={17} fill="#9AA0A8" rc="dc-u" />
+    <T x={-36} y={14} t={`${Math.round(kmh)}`} size={76} face="mono" fill="#FFFFFF" rc="dc-v" />
+    <T x={-36} y={48} t="KM/H · EXAMPLE" size={18} fill="#9AA0A8" rc="dc-u" />
     <rect x={62} y={-42} width={64} height={84} rx={12} fill="#15161A" />
     <T x={94} y={22} t={`${gear}`} size={58} face="mono" fill={C4.amber} rc="dc-g" />
   </g>
