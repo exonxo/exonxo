@@ -20,6 +20,8 @@ export type GroupRoadProps = {
   sunBearing?: number;
   /** headlamps lit (default true) */
   headlights?: boolean;
+  /** far drone views only: draw each bike this much larger about its own spot on the road, so it reads on a phone. Positions and gaps stay true. Say so in the package */
+  drawScale?: number;
   /** SVG drawn flat on the tarmac, under everything that stands up */
   onRoad?: React.ReactNode;
   /** SVG nodes in screen pixels (1080 x 1920), over the whole scene */
@@ -37,16 +39,21 @@ export const riderAnchors = (who: ChaseWho, sample: ChaseSample, cam: RoadCam): 
  * The whole group on the one road, from any camera: every rider with shadow, lean, lamps and turning wheels, painted far
  * to near together with the trees. A rider behind the lens or outside the frame costs next to nothing.
  */
-export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', sunBearing = DEFAULT_SUN_BEARING, headlights = true, onRoad, children}) => {
+export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', sunBearing = DEFAULT_SUN_BEARING, headlights = true, drawScale = 1, onRoad, children}) => {
   const uid = useSafeId();
   const light = {time, sunBearing, headlight: headlights};
   const seen = riders.map((r, i) => ({...r, i})).filter((r) => riderInFrame(r.sample, cam));
+  const grow = (r: GroupRiderDef, svg: string) => {
+    if (drawScale === 1) return svg;
+    const p = project(cam, r.sample);
+    return `<g transform="translate(${(p.x * (1 - drawScale)).toFixed(2)} ${(p.y * (1 - drawScale)).toFixed(2)}) scale(${drawScale})">${svg}</g>`;
+  };
   return (
     <AbsoluteFill>
       <RoadScene
         cam={cam} time={time} sunBearing={sunBearing} onRoad={onRoad} extended
-        flatSvg={seen.map((r) => riderShadow(r.who, r.sample, cam, light, `${uid}${r.i}`)).join('')}
-        sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light)}))}
+        flatSvg={seen.map((r) => grow(r, riderShadow(r.who, r.sample, cam, light, `${uid}${r.i}`))).join('')}
+        sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: grow(r, riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light))}))}
       >
         {children}
       </RoadScene>

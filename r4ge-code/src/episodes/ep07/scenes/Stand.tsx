@@ -161,7 +161,7 @@ export const Apology: React.FC = () => {
 /* ---------- 6a. fix the formation ---------- */
 const slotY = (i: number) => 322 + i * 192;
 const COL = 600;
-const START: Record<Who, [number, number, number]> = {CAPTAIN: [COL, slotY(0), 0], HUNTER: [970, 1210, -38], PLAN: [150, 1190, 34], CHAPRII: [975, 560, -30], LATIF: [330, 990, 28], CREATOR: [975, 880, -34]};
+const START: Record<Who, [number, number, number]> = {CAPTAIN: [COL, slotY(0), 0], HUNTER: [970, 1210, -38], PLAN: [150, 1190, 34], CHAPRII: [975, 655, -30], LATIF: [330, 990, 28], CREATOR: [975, 930, -34]};
 export const FIX_AT: Record<Who, number> = {
   CAPTAIN: 0, HUNTER: w('fix', 'c03_order', 'HUNTER') + 2, PLAN: w('fix', 'c03_order', 'CLASSIC') + 2, CHAPRII: w('fix', 'c03_order', 'R15') + 2, LATIF: w('fix', 'c03_order', 'IN') + 4, CREATOR: w('fix', 'c03_order', 'MIDDLE') - 4,
 };

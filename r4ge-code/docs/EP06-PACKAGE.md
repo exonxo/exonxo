@@ -1,4 +1,6 @@
-# Ep06: "Cornering 101" (1:44.7)
+# Ep06: "Cornering 101" (1:45.7)
+
+Second cut: opens with the series intro band and ends with Episode 1's outro (RIDE WITH SKILL. / NOT EGO., then the logo page).
 
 One problem (running wide in a bend), one lesson (SLOW, LOOK, PRESS, ROLL). Captain on the Ronin teaches; Late Latif on the CB350RS makes the mistake in the first three seconds and rides the same corner correctly at the end, from the same camera.
 

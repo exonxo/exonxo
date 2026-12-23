@@ -24,6 +24,8 @@ const TitleCard: React.FC<{k: number}> = ({k}) => (k <= 0 ? null : (
   </AbsoluteFill>
 ));
 
+/** bikes in the drone shots are drawn larger than life; their places on the road and the gaps are true */
+const DRONE = 1.9;
 /* ---------- 2. five kilometres later ---------- */
 export const Dropped: React.FC = () => {
   const f = useSF();
@@ -79,7 +81,7 @@ export const Dropped: React.FC = () => {
   const frozen = f >= FREEZE;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={frozen ? {filter: 'grayscale(1) contrast(1.18)'} : undefined}><GroupRoad cam={cam} riders={rs}>{over}</GroupRoad></AbsoluteFill>
+      <AbsoluteFill style={frozen ? {filter: 'grayscale(1) contrast(1.18)'} : undefined}><GroupRoad cam={cam} riders={rs} drawScale={f < PULL ? DRONE : 1}>{over}</GroupRoad></AbsoluteFill>
       {frozen ? <TitleCard k={(f - FREEZE + 1) / 6} /> : null}
       <Flash k={frozen ? 0.8 * (1 - ramp(f, FREEZE, FREEZE + 5)) : 0} />
     </AbsoluteFill>
@@ -102,7 +104,9 @@ export const Accordion: React.FC = () => {
   // from the whole group to the three that matter: the R15, Newbie, and the sweep who stays with him
   const front = sOf(FIRST, 'CAPTAIN', c) * (1 - zoom) + sR * zoom;
   const drift = ramp(f, COUNT_END, COUNT_END + 160);
-  const cam = fitDrone(front, sP, {top: 560 + 130 * zoom, bottom: 1360 + 20 * drift, back: 30 - 14 * zoom, height: 36 + 22 * zoom + 4 * drift, side: 3 * drift});
+  // zoomed in, the frame always holds the SAME 44 m behind the R15, so the gap is seen to grow: Newbie drops back down the picture
+  const rear = sP * (1 - zoom) + (sR - 44) * zoom;
+  const cam = fitDrone(front, rear, {top: 560 + 130 * zoom, bottom: 1360 - 80 * zoom, back: 30 - 13 * zoom, height: 36 - 4 * zoom + 3 * drift, side: 2 * drift});
   const gap = gapM(FIRST, 'CHAPRII', 'HUNTER', Math.min(c, accordionClock(COUNT_END)));
   const R = headOf(FIRST, 'CHAPRII', c, cam), N = headOf(FIRST, 'HUNTER', c, cam);
   const lane = (a: number, b: number, o: number) => Array.from({length: 13}, (_, i) => { const p = project(cam, roadPoint(a + ((b - a) * i) / 12, o)); return `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(' ');
@@ -113,7 +117,7 @@ export const Accordion: React.FC = () => {
   const beat = 0.5 + 0.5 * Math.sin((f - PRESSURE) / 3);
   return (
     <AbsoluteFill>
-      <GroupRoad cam={cam} riders={ridersAt(FIRST, c)}>
+      <GroupRoad cam={cam} riders={ridersAt(FIRST, c)} drawScale={DRONE}>
         {!rewinding && f < COUNT_F + 60 ? ORDER_BAD.map((who, i) => {
           if (showGap && (who === 'CHAPRII' || who === 'HUNTER')) return null; // they get their speed instead
           const out = sOf(FIRST, who, c) > BEND_END;
@@ -213,11 +217,11 @@ export const RulesRide: React.FC<{f: number}> = ({f}) => {
     head = <RuleHead n={1} t="NEW RIDER BEHIND THE LEADER" sub={f >= PACE_AT ? 'THE GROUP RIDES AT NEWBIE\'S PACE' : undefined} k={pk(f, 4, 8)} />;
   } else if (f < RULES.R3) {
     const s = sOf(G, 'PLAN', c);
-    cam = chaseCam(s, {back: 8, side: 0.4, height: 3, aimAhead: 16, focal: 1900});
-    over = <Pin p={headOf(G, 'PLAN', c, cam).helmetTop} t="SWEEP: SEES EVERYONE" size={36} bg={C4.good} k={pk(f, RULES.R2 + 6, 8)} dy={-330} rc="r2" />;
+    cam = chaseCam(s, {back: 9, side: 0.4, height: 3.2, aimAhead: 16, focal: 1900, tilt: 6});
+    over = <Pin p={headOf(G, 'PLAN', c, cam).helmetTop} t="SWEEP: SEES EVERYONE" size={36} bg={C4.good} k={pk(f, RULES.R2 + 6, 8)} dy={-250} rc="r2" />;
     head = <RuleHead n={2} t="EXPERIENCED SWEEP LAST" k={pk(f, RULES.R2 + 2, 8)} />;
   } else if (f < RULES.TWO) {
-    cam = fitDrone(sOf(G, 'CAPTAIN', c), sOf(G, 'PLAN', c), {top: 560, bottom: 1370, back: 30, height: 36});
+    cam = fitDrone(sOf(G, 'CAPTAIN', c), sOf(G, 'PLAN', c), {top: 580, bottom: 1230, back: 30, height: 36});
     over = <g>{ORDER_GOOD.map((who, i) => <Pin key={who} p={headOf(G, who, c, cam).helmetTop} t={`${i + 1}`} size={34} bg={who === 'HUNTER' ? C4.red : C4.ink} k={pk(f, RULES.R3 + 4 + i * 3, 7)} dy={-52} rc={`r3-${i}`} />)}</g>;
     head = <RuleHead n={3} t="SINGLE FILE IN BENDS" k={pk(f, RULES.R3 + 2, 8)} />;
   } else if (f < RULES.R4) {
@@ -247,7 +251,7 @@ export const RulesRide: React.FC<{f: number}> = ({f}) => {
     head = <RuleHead n={4} t="SEPARATED? NEVER CHASE." k={pk(f, RULES.R4 + 2, 8)} />;
     return <GroupRoad cam={cam} riders={two}>{over}{head}</GroupRoad>;
   }
-  return <GroupRoad cam={cam} riders={rs} onRoad={onRoad}>{over}{head}</GroupRoad>;
+  return <GroupRoad cam={cam} riders={rs} onRoad={onRoad} drawScale={f >= RULES.R3 && f < RULES.TWO ? DRONE : 1}>{over}{head}</GroupRoad>;
 };
 export {RuleHead};
 void GOOD_GAP;

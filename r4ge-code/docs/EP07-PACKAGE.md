@@ -55,6 +55,7 @@ Where does your group put its newest rider?
 - Nobody has listened to the audio. Voice levels were measured, delivery was not judged by ear.
 - No riding instructor has reviewed it.
 - The gap readout (20 m to 37 m in four seconds, 45 against 30 km/h) comes from the animation and is labelled as an illustration. After the count the picture almost stops, so it keeps matching the number.
+- In the drone shots the bikes are drawn larger than life so they read on a phone; their positions and gaps are true.
 - "Behind the leader" is the group's rule for a new rider; the sources checked say near the front, not the exact slot (see the safety table in the script).
 - Newbie's Hunter 350 has no badge or name (no real brand logos). Its spoke pattern, fork gaiters and panel shapes were drawn by eye.
 - Possible drop-off points: 0:31 to 0:40 (the accordion explanation is the longest line) and the four rules from 1:00.
