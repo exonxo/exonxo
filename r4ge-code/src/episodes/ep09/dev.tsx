@@ -43,7 +43,7 @@ const ScenicEmpty: React.FC<{light?: number}> = ({light = 0.6}) => <Viewpoint fr
 
 /** the whole photo shoot: hero at the rail, five bikes parked clear of it, far too much equipment, everyone in the frame */
 const Shoot: React.FC<{f: number; light?: number; full?: boolean; pan?: number}> = ({f, light = 0.6, full = true, pan}) => (
-  <Viewpoint frame={f} light={light} pan={pan}>
+  <Viewpoint frame={f} light={light} pan={pan} noMilestone={full}>
     {full ? (['CAPTAIN', 'PLAN'] as Who8[]).map((w, i) => <Bike key={w} who={w} at={V.shootSlots[i]} f={f} light={light} />) : null}
     <Prop at={V.gear.standL} h={210} light={light}><LightStand face={1} /></Prop>
     <Prop at={V.gear.standR} h={210} light={light}><LightStand face={-1} /></Prop>
@@ -65,7 +65,7 @@ const Shoot: React.FC<{f: number; light?: number; full?: boolean; pan?: number}>
         <Prop at={V.gear.cases[0]} h={48} w={54} light={light}><DroneOnCase frame={f} /></Prop>
         <Prop at={V.gear.cases[1]} h={44} w={130} light={light}><Slider at={0.5 + 0.4 * Math.sin(f / 40)} /></Prop>
         <Prop at={at(826, 1452)} h={50} light={light}><CameraBag /></Prop>
-        <Person who="CHAPRII" at={at(250, 1512)} f={f + 6} a={{pose: 'thumbsUp', turn: 0.5}} light={light} />
+        <Person who="CHAPRII" at={at(196, 1530)} f={f + 6} a={{pose: 'thumbsUp', turn: 0.5}} light={light} />
         <Person who="LATIF" at={at(914, 1500)} f={f + 12} a={{pose: 'chai', turn: -0.5}} light={light} />
         {(['CHAPRII', 'CREATOR', 'LATIF'] as Who8[]).map((w, i) => <Bike key={w} who={w} at={V.shootSlots[2 + i]} f={f} light={light} />)}
       </>
@@ -108,6 +108,26 @@ const MeetSix: React.FC<{riders: number}> = ({riders}) => {
   );
 };
 
+/**
+ * A layout that does fit: the six bikes in ONE angled line in the back of the road band (each shows its front end past
+ * the next one), the riders in front of it in two loose groups, so the middle of the line stays in view.
+ */
+export const MEET_LINE = {
+  /** far end first: draw in this order */
+  bikes: [0, 1, 2, 3, 4, 5].map((i) => { const y = 1250 + i * 20; return {x: 710 - i * 120, y, s: MEETPOINT.scaleAt(y)}; }),
+  riders: [{x: 96, y: 1530}, {x: 262, y: 1556}, {x: 700, y: 1556}, {x: 862, y: 1530}, {x: 1010, y: 1560}, {x: 480, y: 1570}].map((r) => ({...r, s: MEETPOINT.scaleAt(r.y)})),
+};
+const MeetLine: React.FC<{riders: number}> = ({riders}) => {
+  const f = useCurrentFrame();
+  const who: Who8[] = ['HUNTER', 'CREATOR', 'LATIF', 'CAPTAIN', 'PLAN', 'CHAPRII'];
+  return (
+    <KolkataMeetPoint frame={f} light={0.15} noTaxi>
+      {[...MEET_BIKES].reverse().map((w, i) => { const s = MEET_LINE.bikes[i]; return <Parked key={w} who={w} f={f} x={s.x} y={s.y} s={s.s} />; })}
+      {who.slice(0, riders).map((w, i) => { const s = MEET_LINE.riders[i]; return <Stander key={w} who={w} f={f + i * 7} x={s.x} y={s.y} s={s.s} a={{pose: i % 2 ? 'crossed' : 'idle'}} />; })}
+    </KolkataMeetPoint>
+  );
+};
+
 /* ---------- the country ride: six stand-in riders through the bends, one camera preset at a time ---------- */
 const GROUP = countryGroup();
 const sOf = (i: number, c: number) => sampleOf(GROUP[i], c).s;
@@ -144,5 +164,7 @@ export const previews: {id: string; component: React.FC; durationInFrames: numbe
   {id: 'ep09-ride-demo', component: RideDemo, durationInFrames: SHOTS.length * RIDE_SHOT_LEN},
   {id: 'ep09-ride-highway', component: RideHighway, durationInFrames: 420},
   {id: 'ep09-meet-six', component: () => <MeetSix riders={6} />, durationInFrames: 60},
+  {id: 'ep09-meet-line', component: () => <MeetLine riders={5} />, durationInFrames: 60},
+  {id: 'ep09-meet-line-bikes', component: () => <MeetLine riders={0} />, durationInFrames: 60},
   {id: 'ep09-meet-five', component: () => <MeetSix riders={5} />, durationInFrames: 60},
 ];

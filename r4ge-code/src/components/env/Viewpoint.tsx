@@ -62,8 +62,11 @@ export const VIEWPOINT = {
    * leave slots 1 and 4 empty and use `shootSlots`.
    */
   bikeSlots: [slot(52, 1262), slot(410, 1262), slot(768, 1262), slot(86, 1424), slot(440, 1424), slot(794, 1424)],
-  /** Five parked bikes that leave the hero spot and the ground in front of it clear: two beside the rail, three in the foreground. */
-  shootSlots: [slot(14, 1296), slot(846, 1296), slot(-70, 1600), slot(296, 1620), slot(662, 1640)],
+  /**
+   * Five parked bikes that leave the hero spot and the ground in front of it clear: two beside the rail, three in one
+   * row at the near edge, below the caption band (the first is half out of frame on the left, the last hides the milestone).
+   */
+  shootSlots: [slot(14, 1296), slot(846, 1296), slot(-190, 1700), slot(250, 1700), slot(690, 1700)],
   /** Six standing riders in a loose line across the middle of the lay-by (origin between the feet), left to right. */
   riderSlots: [130, 292, 454, 616, 778, 940].map((x, i) => slot(x, 1560 + (i % 2) * 26)),
   /** Waiting places for riders who are not in the shoot: beside the parked bikes, out of the photographer's way. */
