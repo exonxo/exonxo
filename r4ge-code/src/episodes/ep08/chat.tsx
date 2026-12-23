@@ -215,7 +215,9 @@ export const Feed: React.FC<{f: number; msgs: Msg[]; bottom?: number; top?: numb
     const {m, i, b} = live[j];
     const k = pk(f, m.at, 5);
     y -= b.h * Math.min(1, k);
-    if (y + b.h > top - 40) out.push(b.node(f, y, k, `m${i}`));
+    // a message leaves before it reaches the header, so nothing is ever half hidden under it
+    const vis = Math.max(0, Math.min(1, (y - top) / 36));
+    if (vis > 0) out.push(b.node(f, y, k * vis, `m${i}`));
     y -= GAP * Math.min(1, k);
   }
   return (

@@ -63,7 +63,7 @@ export const Canceller: React.FC = () => {
         <FrameSvg>
           <Glint x={560} y={930} f={l} at={6} /><Glint x={770} y={1160} f={l} at={12} /><Glint x={380} y={1080} f={l} at={18} />
           <NameTag k={pk(l, 2, 6)} name="THE SERIAL CANCELLER" sub="WHITE SCRAMBLER 400 X" />
-          <g transform="rotate(-4 330 540)"><Pill x={330} y={540} t="BIKE: PERFECT" size={58} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 10, 5)} rc="ca-b" /></g>
+          <g transform="rotate(-4 372 540)"><Pill x={372} y={540} t="BIKE: PERFECT" size={58} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 10, 5)} rc="ca-b" /></g>
         </FrameSvg>
       </AbsoluteFill>
     );
@@ -105,7 +105,7 @@ export const Scientist: React.FC = () => {
             <path d="M 540 880 L 340 680" stroke="#FFFFFF" strokeWidth={8} strokeDasharray="20 16" strokeDashoffset={-l * 2} />
             <Pill x={600} y={960} t="YOU" size={46} face="head" bg="#FFFFFF" fg={C4.ink} k={pk(l, 2, 5)} rc="sc-y" />
             <circle cx={300} cy={640} r={mix(120, 136, Math.abs(Math.sin(l / 5)))} fill="none" stroke="#FFFFFF" strokeWidth={10} />
-            <Pill x={690} y={640} t="87 KM AWAY" size={76} face="head" bg={COLORS.red} k={pk(l, 5, 5)} rc="sc-k" />
+            <Pill x={672} y={640} t="87 KM AWAY" size={72} face="head" bg={COLORS.red} k={pk(l, 5, 5)} rc="sc-k" />
           </g>
         </FrameSvg>
       </AbsoluteFill>
