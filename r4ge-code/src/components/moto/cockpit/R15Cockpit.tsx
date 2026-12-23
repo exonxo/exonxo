@@ -1,4 +1,5 @@
 import React from 'react';
+import {isR15Custom, R15_PAINT} from '../bikes/r15CustomPaint';
 import {INK, useSafeId} from '../ink';
 import {BeamIcon, FuelIcon, Lbl, Seg7, TurnArrow} from './lcd';
 import {Bolt, Hose, Ignition, MirrorView, Resolved, Station} from './shared';
@@ -97,16 +98,24 @@ const FairingMirror: React.FC<{side: 1 | -1; dist: number}> = ({side, dist}) => 
   );
 };
 
-export const R15Cockpit: React.FC<{v: Resolved}> = ({v}) => {
+export const R15Cockpit: React.FC<{v: Resolved; /** 'greypink' | 'pink' = the custom R15 of Episode 9 (default: the black bike) */ livery?: string}> = ({v, livery}) => {
   const id = useSafeId();
+  // paint seen from the saddle: tank, the lines on it, the fairing stripes, fork caps and bar ends
+  const c = isR15Custom(livery) ? R15_PAINT[livery] : null;
+  const tank = c ? [c.bodySh, c.body, c.bodyDeep, c.body, c.bodySh] : ['#08090A', '#1C1E23', '#131418', '#23262C', '#090A0B'];
+  const line = c ? c.accent : BLUE;
+  const capFill = c ? '#B8902C' : '#1B2A4E';
+  const capHi = c ? '#F4DE92' : '#3F5588';
+  const barEnd = c ? c.barEnd : '#1C3F9A';
   const turn = `rotate(${v.steer.toFixed(2)} 540 1390)`;
   return (
     <g>
       <defs>
         <linearGradient id={id + 'scr'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B9CCDD" stopOpacity={0.1} /><stop offset="1" stopColor="#1B232C" stopOpacity={0.55} /></linearGradient>
         <linearGradient id={id + 'tank'} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#08090A" /><stop offset="0.2" stopColor="#1C1E23" /><stop offset="0.5" stopColor="#131418" /><stop offset="0.8" stopColor="#23262C" /><stop offset="1" stopColor="#090A0B" />
+          <stop offset="0" stopColor={tank[0]} /><stop offset="0.2" stopColor={tank[1]} /><stop offset="0.5" stopColor={tank[2]} /><stop offset="0.8" stopColor={tank[3]} /><stop offset="1" stopColor={tank[4]} />
         </linearGradient>
+        {c ? <linearGradient id={id + 'tl'} gradientUnits="userSpaceOnUse" x1="0" y1="1990" x2="0" y2="1720"><stop offset="0" stopColor={c.tankLine[0]} /><stop offset="1" stopColor={c.tankLine[1]} /></linearGradient> : null}
         <linearGradient id={id + 'sheen'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A9C4DE" stopOpacity={0} /><stop offset="0.35" stopColor="#A9C4DE" stopOpacity={0.4} /><stop offset="1" stopColor="#A9C4DE" stopOpacity={0.03} /></linearGradient>
       </defs>
       <g strokeLinejoin="round" strokeLinecap="round">
@@ -122,7 +131,7 @@ export const R15Cockpit: React.FC<{v: Resolved}> = ({v}) => {
         <path d="M232 1290 L262 1212 Q280 1168 318 1152 L372 1124 H708 L762 1152 Q800 1168 818 1212 L848 1290 L900 1440 L980 1990 H100 L180 1440 Z" fill="#101114" stroke={INK} strokeWidth={8} />
         <path d="M250 1284 L276 1218 Q290 1180 326 1163 M830 1284 L804 1218 Q790 1180 754 1163" fill="none" stroke="#3A3E46" strokeWidth={4} />
         <path d="M206 1440 L246 1316 M874 1440 L834 1316" stroke="#22252A" strokeWidth={5} />
-        <path d="M208 1470 L178 1610 M872 1470 L902 1610" stroke={BLUE} strokeWidth={7} opacity={0.85} />
+        <path d="M208 1470 L178 1610 M872 1470 L902 1610" stroke={line} strokeWidth={7} opacity={0.85} />
         <Bolt x={262} y={1300} r={7} c="#24272C" /><Bolt x={818} y={1300} r={7} c="#24272C" />
         <Lamps v={v} />
         <g transform="translate(0 -11)"><Lcd v={v} /></g>
@@ -145,15 +154,15 @@ export const R15Cockpit: React.FC<{v: Resolved}> = ({v}) => {
           <path d="M396 1356 Q402 1346 418 1344 L474 1349 Q540 1364 606 1349 L660 1344" fill="none" stroke="#363A41" strokeWidth={4} />
           {[424, 656].map((x) => (
             <g key={x}>
-              <circle cx={x} cy={1384} r={30} fill="#141519" stroke={INK} strokeWidth={5} /><circle cx={x} cy={1384} r={21} fill="#1B2A4E" stroke={INK} strokeWidth={3} />
+              <circle cx={x} cy={1384} r={30} fill="#141519" stroke={INK} strokeWidth={5} /><circle cx={x} cy={1384} r={21} fill={capFill} stroke={INK} strokeWidth={3} />
               <path d={`M${x - 8} 1384 L${x - 4} 1377 H${x + 4} L${x + 8} 1384 L${x + 4} 1391 H${x - 4} Z`} fill="#0C0D0F" />
-              <path d={`M${x - 15} 1374 A18 18 0 0 1 ${x + 8} 1368`} fill="none" stroke="#3F5588" strokeWidth={3} />
+              <path d={`M${x - 15} 1374 A18 18 0 0 1 ${x + 8} 1368`} fill="none" stroke={capHi} strokeWidth={3} />
             </g>
           ))}
           <circle cx={540} cy={1394} r={24} fill="#26292E" stroke={INK} strokeWidth={5} /><path d="M528 1394 L534 1384 H546 L552 1394 L546 1404 H534 Z" fill="#101114" stroke="#3B3F46" strokeWidth={2.4} />
           <Bolt x={470} y={1376} r={6} c="#2A2D32" /><Bolt x={610} y={1376} r={6} c="#2A2D32" />
           <Ignition x={540} y={1462} />
-          <Station side="left" at={[912, 1336]} rot={6} bike="r15" v={v} metal="#8E949C" metalHi="#D8DDE3" barEnd="#1C3F9A" />
+          <Station side="left" at={[912, 1336]} rot={6} bike="r15" v={v} metal="#8E949C" metalHi="#D8DDE3" barEnd={barEnd} />
         </g>
         {/* knees gripping the tank */}
         {[-1, 1].map((s) => (
@@ -166,19 +175,30 @@ export const R15Cockpit: React.FC<{v: Resolved}> = ({v}) => {
         <path d="M386 1522 Q440 1494 540 1494 Q640 1494 694 1522 Q826 1560 862 1660 Q880 1740 818 1828 L784 1990 H296 L262 1828 Q200 1740 218 1660 Q254 1560 386 1522 Z" fill={`url(#${id}tank)`} stroke={INK} strokeWidth={10} />
         <path d="M266 1640 Q300 1566 404 1534 Q368 1600 356 1700 Q350 1800 372 1920 H322 Q250 1770 266 1640 Z" fill={`url(#${id}sheen)`} />
         <path d="M744 1560 Q800 1594 816 1656 Q824 1720 790 1786 Q800 1660 744 1560 Z" fill="#A9C4DE" opacity={0.2} />
-        <path d="M414 1534 Q376 1600 366 1700 Q362 1800 384 1990 M666 1534 Q704 1600 714 1700 Q718 1800 696 1990" fill="none" stroke={BLUE} strokeWidth={8} />
-        <path d="M426 1534 Q390 1602 380 1700 M654 1534 Q690 1602 700 1700" fill="none" stroke="#3A3E45" strokeWidth={3} />
+        {c ? null : <path d="M414 1534 Q376 1600 366 1700 Q362 1800 384 1990 M666 1534 Q704 1600 714 1700 Q718 1800 696 1990" fill="none" stroke={BLUE} strokeWidth={8} />}
+        <path d="M426 1534 Q390 1602 380 1700 M654 1534 Q690 1602 700 1700" fill="none" stroke={c ? c.bodySh : '#3A3E45'} strokeWidth={3} />
         <path d="M232 1690 Q300 1720 330 1812 M848 1690 Q780 1720 750 1812" fill="none" stroke="#2C2F36" strokeWidth={5} />
         {/* flush filler cap: ring of bolts, key flap */}
         <circle cx={540} cy={1630} r={74} fill="#1A1C20" stroke={INK} strokeWidth={7} /><circle cx={540} cy={1630} r={58} fill="#26292F" stroke={INK} strokeWidth={4} />
         <path d="M494 1598 A56 56 0 0 1 572 1584" fill="none" stroke="#878E98" strokeWidth={5} />
         {[15, 75, 135, 195, 255, 315].map((a) => <Bolt key={a} x={540 + 66 * Math.cos((a * Math.PI) / 180)} y={1630 + 66 * Math.sin((a * Math.PI) / 180)} r={5.5} c="#6A6F77" />)}
         <path d="M514 1622 Q514 1610 526 1610 H554 Q566 1610 566 1622 V1640 Q566 1652 554 1652 H526 Q514 1652 514 1640 Z" fill="#15171A" stroke={INK} strokeWidth={4} /><path d="M524 1620 H556" stroke="#4F545C" strokeWidth={3.4} />
-        {/* rubber tank pad */}
-        <path d="M486 1752 Q540 1734 594 1752 L604 1860 Q572 1920 540 1950 Q508 1920 476 1860 Z" fill="#0E0F11" stroke={INK} strokeWidth={5} />
-        <path d="M498 1768 L540 1786 L582 1768 M494 1800 L540 1820 L586 1800 M492 1832 L540 1854 L588 1832" fill="none" stroke="#2A2D32" strokeWidth={5} />
+        {c ? (
+          <g>
+            {/* custom bike: the dark panel on the tank with its coloured outline, in place of the rubber pad */}
+            <path d="M448 1742 Q540 1716 632 1742 L648 1990 H432 Z" fill={c.tankPanel} stroke={INK} strokeWidth={5} />
+            <path d="M448 1742 L432 1990 M632 1742 L648 1990" fill="none" stroke={`url(#${id}tl)`} strokeWidth={11} />
+            <path d="M448 1742 Q540 1716 632 1742" fill="none" stroke={c.tankLine[1]} strokeWidth={5} />
+          </g>
+        ) : (
+          <g>
+            {/* rubber tank pad */}
+            <path d="M486 1752 Q540 1734 594 1752 L604 1860 Q572 1920 540 1950 Q508 1920 476 1860 Z" fill="#0E0F11" stroke={INK} strokeWidth={5} />
+            <path d="M498 1768 L540 1786 L582 1768 M494 1800 L540 1820 L586 1800 M492 1832 L540 1854 L588 1832" fill="none" stroke="#2A2D32" strokeWidth={5} />
+          </g>
+        )}
         {/* right hand last: its forearm crosses the tank shoulder */}
-        <g transform={turn}><Station side="right" at={[912, 1336]} rot={6} bike="r15" v={v} metal="#8E949C" metalHi="#D8DDE3" barEnd="#1C3F9A" /></g>
+        <g transform={turn}><Station side="right" at={[912, 1336]} rot={6} bike="r15" v={v} metal="#8E949C" metalHi="#D8DDE3" barEnd={barEnd} /></g>
       </g>
     </g>
   );

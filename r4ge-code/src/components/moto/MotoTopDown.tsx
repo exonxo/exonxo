@@ -1,4 +1,5 @@
 import React from 'react';
+import {r15CustomTD} from './bikes/r15CustomTop';
 import {COLORS} from '../../brand/tokens';
 import {RiderLook} from '../characters/looks';
 import {RiderTopV3} from '../characters/v3ride/TopV3';
@@ -675,6 +676,9 @@ const LIVERY_TD: Record<string, Partial<TD>> = {
   'ronin:stock': {fender: rr(-6, half('ronin') - 160, 12, 30, 5), rack: undefined, bars: undefined, extra: undefined, tailW: 6},
   'classic:halcyon-green': {bodyFill: '#2F4A3A', bodyShade: '#18261E', frontFill: '#2F4A3A', fenderFill: '#2F4A3A', stripe: '#E8DDB8', extra: classicTopDetail((x) => +(half('classic') - x).toFixed(2), '#2F4A3A', '#18261E', '#E8DDB8')},
   'himalayan:hanle-black': {bodyFill: '#1C1D20', bodyShade: '#08080A', frontFill: '#1C1D20', stripe: '#3A3C41'},
+  // Episode 9, the custom R15 (bikes/r15CustomTop.tsx; colours in bikes/r15CustomPaint.ts)
+  'r15:greypink': r15CustomTD((x) => +(half('r15') - x).toFixed(2), 'greypink'),
+  'r15:pink': r15CustomTD((x) => +(half('r15') - x).toFixed(2), 'pink'),
 };
 
 const Lamp: React.FC<{x: number; y: number; on: boolean; rx?: number; ry?: number}> = ({x, y, on, rx = 3, ry = 2.4}) => (
