@@ -4,7 +4,11 @@ import {KolkataMeetPoint, MEETPOINT} from '../../components/env/KolkataMeetPoint
 import {Tripod} from '../../components/env/ScenicStop';
 import {CameraBag, DroneOnCase, GearCase, LightStand, Reflector, Slider, StepLadder} from '../../components/env/ShootGear';
 import {VIEWPOINT, Viewpoint, ViewpointShadow} from '../../components/env/Viewpoint';
-import {Focus, Parked, Place, Stander, type Act, type Who8} from '../ep08/scenes/common';
+import {COUNTRY, COUNTRY_CAMS, CountryRoad, countryGroup, type CountryCam} from '../../components/env/CountryRide';
+import {C4, Pill} from '../../components/edu4/kit';
+import {sampleOf} from '../ep07/group';
+import {ridersAt} from '../ep07/scenes/common';
+import {Focus, FrameSvg, Parked, Place, Stander, type Act, type Who8} from '../ep08/scenes/common';
 
 /**
  * Ep09 environment check sheets. The riders and bikes here are STAND-INS from earlier episodes (the new rider and her
@@ -104,12 +108,41 @@ const MeetSix: React.FC<{riders: number}> = ({riders}) => {
   );
 };
 
+/* ---------- the country ride: six stand-in riders through the bends, one camera preset at a time ---------- */
+const GROUP = countryGroup();
+const sOf = (i: number, c: number) => sampleOf(GROUP[i], c).s;
+/** each preset: the ride clock (frames) it starts on, and whose place on the road the camera follows */
+const SHOTS: {cam: CountryCam; label: string; from: number; s: (c: number) => number}[] = [
+  {cam: 'rearThreeQuarter', label: 'REAR THREE-QUARTER', from: 16 * 30, s: (c) => sOf(5, c)},
+  {cam: 'lowSide', label: 'LOW SIDE', from: 17 * 30, s: (c) => sOf(1, c)},
+  {cam: 'leadBack', label: 'LEAD, LOOKING BACK', from: 16 * 30, s: (c) => sOf(0, c)},
+  {cam: 'aerial', label: 'AERIAL', from: 21 * 30, s: (c) => (sOf(0, c) + sOf(5, c)) / 2},
+  {cam: 'closeChase', label: 'CLOSE CHASE', from: 19 * 30, s: (c) => sOf(1, c)},
+];
+export const RIDE_SHOT_LEN = 180;
+const RideShot: React.FC<{i: number; l: number; label?: boolean}> = ({i, l, label = true}) => {
+  const sh = SHOTS[i], c = sh.from + l;
+  return (
+    <AbsoluteFill>
+      <CountryRoad cam={COUNTRY_CAMS[sh.cam](sh.s(c))} riders={ridersAt(GROUP, c)} drawScale={sh.cam === 'aerial' ? 1.7 : 1} />
+      {label ? <FrameSvg><Pill x={540} y={300} t={sh.label} size={40} face="head" bg={C4.ink} k={1} rc={`rd-${i}`} /></FrameSvg> : null}
+    </AbsoluteFill>
+  );
+};
+/** 6 seconds from each of the five presets, back to back */
+const RideDemo: React.FC = () => { const f = useCurrentFrame(), i = Math.min(SHOTS.length - 1, Math.floor(f / RIDE_SHOT_LEN)); return <RideShot i={i} l={f - i * RIDE_SHOT_LEN} />; };
+/** the highway straight and the bridge, for a look at the avenue */
+const RideHighway: React.FC = () => { const f = useCurrentFrame(), c = 30 + f; return <CountryRoad cam={COUNTRY_CAMS.rearThreeQuarter(sOf(5, c))} riders={ridersAt(GROUP, c)} />; };
+void COUNTRY;
+
 export const previews: {id: string; component: React.FC; durationInFrames: number}[] = [
   {id: 'ep09-scenic-empty', component: () => <ScenicEmpty />, durationInFrames: 180},
   {id: 'ep09-scenic-sunrise', component: () => <ScenicEmpty light={0} />, durationInFrames: 180},
   {id: 'ep09-scenic-wide', component: ScenicWide, durationInFrames: 180},
   {id: 'ep09-scenic-close', component: ScenicClose, durationInFrames: 180},
   {id: 'ep09-scenic-parked', component: ScenicParked, durationInFrames: 180},
+  {id: 'ep09-ride-demo', component: RideDemo, durationInFrames: SHOTS.length * RIDE_SHOT_LEN},
+  {id: 'ep09-ride-highway', component: RideHighway, durationInFrames: 420},
   {id: 'ep09-meet-six', component: () => <MeetSix riders={6} />, durationInFrames: 60},
   {id: 'ep09-meet-five', component: () => <MeetSix riders={5} />, durationInFrames: 60},
 ];
