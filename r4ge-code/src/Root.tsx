@@ -64,6 +64,8 @@ import {previews as bikeviews} from './components/moto/sheet/previews';
 import {previews as art4} from './dev/art4.preview';
 import {ep08Previews as ep08} from './components/moto/sheet/ep08';
 import {BikeSheet} from './components/moto/sheet/BikeSheet';
+// Episode 09 props and poses (check sheets)
+import {previews as ep09props} from './dev/ep09props.preview';
 
 ensureFonts();
 
@@ -150,5 +152,9 @@ export const RemotionRoot: React.FC = () => (
         <Composition key={`${g}-${p.id}`} id={`dev-${g}-${p.id}`} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />
       )),
     )}
+    {/* Episode 09 props and poses: dev-ep09props-<id> */}
+    {ep09props.map((p) => (
+      <Composition key={`ep09props-${p.id}`} id={`dev-ep09props-${p.id}`} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />
+    ))}
   </>
 );
