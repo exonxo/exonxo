@@ -7,6 +7,7 @@ import {shellFill} from '../parts/visor';
 import {Flecks, MICRO, V3C, coolShadow, has, warmRim} from './kit';
 import {lookSeed} from './acting';
 import {HelmetX} from '../parts/HelmetX';
+import {HelmetSideEp08} from './HelmetSideEp08';
 
 /**
  * ART-V3 side helmet (facing RIGHT, origin = head centre, same size / neck pivot as parts/HelmetSide).
@@ -83,6 +84,8 @@ export const VisorPaint: React.FC<{kind: VisorKind; frame: number; seed: number;
 export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: number; turn?: number; dust?: number}> = ({look, frame, tilt = 0, turn = 0, dust = 0}) => {
   const uid = cleanId(useId());
   const h = look.helmet;
+  // the Ep08 shells (retro / motocross / sport) are their own drawings
+  if (h.style === 'retro' || h.style === 'motocross' || h.style === 'sport') return <HelmetSideEp08 look={look} frame={frame} tilt={tilt} turn={turn} />;
   const seed = lookSeed(look);
   const sh = coolShadow(h.base);
   const adv = h.style === 'adventure';

@@ -233,7 +233,7 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
   const dark = isDark(p);
   const seamAt = denim ? 0.62 : kit.pants === 'race' ? undefined : 0.55;
   const piping = kit.pants === 'race' && hasTrait(look, 'neon-piping') ? {color: '#9CC2FF', at: 0.55, w: 0.6, glow: true} : undefined;
-  const belt = kit.jacket === 'tight' || kit.jacket === 'race';
+  const belt = kit.jacket === 'tight' || kit.jacket === 'race' || kit.jacket === 'sport';
   return (
     <g {...S}>
       {/* contact shadows: nothing floats */}

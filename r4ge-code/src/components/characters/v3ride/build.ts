@@ -88,6 +88,12 @@ const POSTURE: Record<string, RidePosture> = {
   nomad: {lean: -13, slump: 0.25, chin: -5, head: [-2.6, 0.4], elbow: 0.09, hipDx: -5, energy: 0.8, idle: 'sway'},
   // a touch hunched and forward, elbows close, scanning the road and the mirrors like he was told to
   hunter: {lean: 3, slump: 0.36, chin: 2, head: [2.4, 1.4], elbow: -0.04, hipDx: 3, energy: 0.8, idle: 'careful'},
+  // Ep08. Canceller: sat back and easy, long arms, a tall man taking it slow
+  canceller: {lean: -8, slump: 0.2, chin: -2, head: [-1, 0.2], elbow: 0.06, hipDx: -2, energy: 0.4, idle: 'sway'},
+  // Scientist: bolt upright, chin level, elbows in: riding by the book
+  scientist: {lean: -9, slump: 0, chin: 0, head: [-0.6, -0.4], elbow: -0.08, hipDx: 2, energy: 0.3, idle: 'still'},
+  // Pending: forward over the wide bar, elbows out, chin up
+  pending: {lean: 6, slump: 0.05, chin: -8, head: [2.4, 0.6], elbow: 0.08, hipDx: 0, energy: 0.7, idle: 'still'},
 };
 
 export const ridePosture = (look: RiderLook): RidePosture => {

@@ -9,6 +9,7 @@ import {COOL, S, bevelOf, cutOf, rimOf} from './shade';
 import {VisorGlass, visorKindOf} from './Visor';
 import {hash01} from './build';
 import {HelmetX} from '../parts/HelmetX';
+import {HelmetFrontEp08, isEp08Helmet} from './HelmetFrontEp08';
 
 /** Same frame as parts/HelmetFront: origin = helmet centre, shell ±14.4 wide, y −16.2 … +17.4, neck pivot (0, 16). */
 const SHELL =
@@ -38,6 +39,8 @@ const has = (look: RiderLook, k: string) => !!look.traits && (look.traits.access
 export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: number; pitch?: number; extras?: boolean; pulse?: number}> = ({look, frame, turn = 0, pitch = 0, extras = true, pulse = 0}) => {
   const uid = cleanId(useId());
   const h = look.helmet;
+  // the Ep08 shells (retro / motocross / sport) are their own drawings
+  if (isEp08Helmet(h.style)) return <HelmetFrontEp08 look={look} frame={frame} turn={turn} pitch={pitch} pulse={pulse} />;
   const at = Math.min(1, Math.abs(turn));
   const sg = turn < 0 ? -1 : 1;
   const ex = Math.max(0, (at - 0.55) / 0.45);

@@ -324,6 +324,37 @@ const TightJacket: React.FC<P> = ({look, kit, g, extras}) => {
   );
 };
 
+/** Pending: short street-sport jacket. A chevron across the chest and piping in the theme colour, lighter side
+ *  panels, perforated chest, slim waistband. No emblem, no lettering. */
+const SportJacket: React.FC<P> = ({look, kit, g}) => {
+  const j = look.jacket;
+  const {Ys, T, cw, ww, hemY} = g;
+  return (
+    <g>
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <path d={`M ${s * (cw + 5)} ${T(0.28)} L ${s * cw * 0.74} ${T(0.36)} C ${s * ww * 0.9} ${T(0.52)} ${s * ww * 0.76} ${T(0.7)} ${s * ww * 0.8} ${hemY + 5} L ${s * (cw + 9)} ${hemY + 5} Z`} fill={j.trim} stroke="none" />
+          <path d={`M ${s * cw * 0.74} ${T(0.36)} C ${s * ww * 0.9} ${T(0.52)} ${s * ww * 0.76} ${T(0.7)} ${s * ww * 0.8} ${hemY + 5}`} fill="none" strokeWidth={DETAIL} />
+          {/* piping along the yoke */}
+          <path d={`M ${s * cw * 0.98} ${Ys(2.2)} C ${s * cw * 0.7} ${Ys(-0.4)} ${s * cw * 0.45} ${Ys(-3.4)} ${s * 7.4} ${Ys(-6.6)}`} fill="none" stroke={j.panel} strokeWidth={0.7} />
+          {/* the chevron: one broad blade and a hairline under it */}
+          <path d={`M ${s * cw * 0.88} ${T(0.17)} L ${s * 2.4} ${T(0.4)} L ${s * 2.4} ${T(0.475)} L ${s * cw * 0.84} ${T(0.255)} Z`} fill={j.panel} strokeWidth={DETAIL * 0.8} />
+          <path d={`M ${s * cw * 0.8} ${T(0.315)} L ${s * 2.4} ${T(0.515)}`} stroke={j.panel} strokeWidth={0.5} />
+          {/* perforated panel above the chevron */}
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2, 3].map((c) => <circle key={`${r}-${c}`} cx={s * (5.4 + c * 2.2 + r * 0.8)} cy={Ys(1.6 + r * 1.9) + c * 0.5} r={0.34} fill="#000" stroke="none" opacity={0.75} />),
+          )}
+          {/* hand pocket zip */}
+          <Zip d={`M ${s * ww * 0.3} ${T(0.66)} L ${s * ww * 0.64} ${T(0.8)}`} metal={kit.metal} pull={[s * ww * 0.64, T(0.8)]} ang={s * 60} w={0.8} />
+        </g>
+      ))}
+      <Zip d={`M 0 ${Ys(-7)} L 0 ${hemY + 2}`} metal={kit.metal} pull={[0, Ys(-4.6)]} w={1} />
+      <path d={`M -40 ${hemY - 3.2} C -10 ${hemY - 1.4} 10 ${hemY - 1.4} 40 ${hemY - 3.2} L 40 ${hemY + 4} L -40 ${hemY + 4} Z`} fill={j.trim} strokeWidth={DETAIL} />
+      <path d={`M -40 ${hemY - 1.4} C -10 ${hemY + 0.4} 10 ${hemY + 0.4} 40 ${hemY - 1.4}`} fill="none" stroke={j.panel} strokeWidth={0.8} />
+    </g>
+  );
+};
+
 /** Nomad: loose worn textile, sun-faded on top, patched, dusty at the hem, a lighter in the chest pocket. */
 const WornJacket: React.FC<P> = ({look, kit, g, uid, extras}) => {
   const j = look.jacket;
@@ -567,6 +598,7 @@ export const TorsoV3: React.FC<P> = (p) => {
         {kit.jacket === 'tight' && <TightJacket {...p} />}
         {kit.jacket === 'worn' && <WornJacket {...p} />}
         {kit.jacket === 'plain' && <PlainJacket {...p} />}
+        {kit.jacket === 'sport' && <SportJacket {...p} />}
         {/* ONE cut shadow: the side away from the sun */}
         <path d={`M -70 ${Ys(-30)} L ${-cw * 0.56} ${Ys(-30)} C ${-cw * 0.46} ${T(0.3)} ${-ww * 0.52} ${T(0.7)} ${-hw * 0.3} ${hemY + 9} L -70 ${hemY + 9} Z`} fill={shade} opacity={dark ? 0.5 : 0.3} stroke="none" />
         {/* the helmet's shadow on the chest */}
