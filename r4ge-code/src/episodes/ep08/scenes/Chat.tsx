@@ -11,9 +11,10 @@ import {FrameSvg, bt, useSF} from './common';
 const lerp = (a: number, b: number, k: number) => Math.round(a + (b - a) * k);
 export const POST_CARD: Msg = {at: -60, from: S.CAP, kind: 'post', title: 'SUNDAY BREAKFAST RIDE', lines: ['MEETUP: 6:00 AM SHARP', 'FULL GEAR. FULL TANK.']};
 /** Frames (local to scene 1) at which a reply pops in: the sound map reads these. */
-export const POPS = [12, 25, 38, 48, 57, 65, 71, 77, 82];
-export const POLL_AT = 88;
-export const STAMP_AT = 122;
+// the first three are the three we meet later, so they get time to be read; then the flood speeds up
+export const POPS = [16, 36, 56, 74, 90, 104, 116, 126, 134];
+export const POLL_AT = 142;
+export const STAMP_AT = 178;
 const OPEN: Msg[] = [
   {at: -100, kind: 'chip', text: 'SATURDAY, 11:30 PM'},
   POST_CARD,

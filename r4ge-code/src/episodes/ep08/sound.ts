@@ -1,5 +1,5 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
-import {AGAIN_POLL, AGAIN_POPS, CANCEL_POPS, LOGO_AT, REPLY_SENT} from './scenes/Late';
+import {AGAIN_POLL, AGAIN_POPS, AGAIN_STAMP, A_POST, CANCEL_POPS, LOGO_AT, REPLY_SENT} from './scenes/Late';
 import {POLL_AT, POPS, STAMP_AT} from './scenes/Chat';
 import {B, EP08_DURATION, SCENES, VO_LINES, VO_TIMINGS, at, voStart} from './timeline';
 
@@ -16,7 +16,7 @@ const amb = (src: string, from: number, to: number, volume: number): MusicCue =>
 const b = (s: keyof typeof SCENES, n: string) => at(s, B[s][n].from);
 const S = SCENES;
 const end = (s: keyof typeof SCENES) => S[s].from + S[s].dur;
-const C = {bike: b('canceller', 'e8_s01_bike') + 34, bed: b('canceller', 'e8_s01_bike') + 64, reply: b('canceller', 'e8_c02_noworries') - 3, pause: b('canceller', 'pause')};
+const C = {bike: b('canceller', 'e8_s01_bike') + 28, bed: b('canceller', 'sleep'), reply: b('canceller', 'e8_c02_noworries') - 3, pause: b('canceller', 'pause')};
 const W = {line: b('scientist', 'e8_w01_radar'), reply: b('scientist', 'reply'), pause: b('scientist', 'pause')};
 const P = {sneak: b('pending', 'sneak'), latch: b('pending', 'latch'), wife: b('pending', 'e8_f01_where'), close: b('pending', 'close'), boots: b('pending', 'boots'), msg: b('pending', 'msg'), stare: b('pending', 'stare')};
 const E = {watch: b('enough', 'watch'), pocket: b('enough', 'pocket'), start: b('enough', 'start'), ride: b('enough', 'ride')};
@@ -35,33 +35,33 @@ export const MUSIC: MusicCue[] = [
   {from: P.sneak, to: P.wife - 1, src: 'audio/music/ep08_spy.wav', volume: 0.5, fadeOut: 1, duck: 1}, // cut by the voice from the next room
   funk(S.enough.from, E.pocket, 24, 0.3, 4), // out as the phone goes away
   funk(E.start + 6, end('code'), 28, 0.46, 3, 14),
-  funk(S.again.from + 22, A.look, 36, 0.3, 2), // out for the look at the camera
+  funk(S.again.from + A_POST - 2, A.look, 36, 0.3, 2), // out for the look at the camera
 ];
 const POP = ['ep08_pop_a', 'ep08_pop_b', 'ep08_pop_c', 'ep08_pop_d'] as const;
 const pops = (base: number, frames: number[], vol: number, grow = 0): SfxCue[] => frames.map((f, i) => sfx(POP[i % 4], base + f, vol + grow * i));
 export const SFX_CUES: SfxCue[] = [
   // 1. the chat: pops come faster and a little louder; the poll ticks up
-  sfx('ep08_pop_a', 1, 0.3), ...pops(0, POPS, 0.3, 0.02), sfx('soft_chime', POLL_AT, 0.2), ...[6, 12, 18, 24, 29].map((k) => sfx('ui_tick', POLL_AT + k, 0.22)), sfx('rubber_stamp', STAMP_AT, 0.5),
+  sfx('ep08_pop_a', 1, 0.3), ...pops(0, POPS, 0.3, 0.02), sfx('soft_chime', POLL_AT, 0.2), ...[6, 12, 18, 24, 30].map((k) => sfx('ui_tick', POLL_AT + k, 0.22)), sfx('rubber_stamp', STAMP_AT, 0.5),
   // 2. Sunday
   sfx('timer_tick', b('reality', 'watch') + 4, 0.34), sfx('timer_tick', b('reality', 'watch') + 34, 0.34), sfx('timer_tick', b('reality', 'watch') + 40, 0.34),
-  sfx('rubber_stamp', b('reality', 'two') + 17, 0.45), sfx('dry_percussion_hit', b('reality', 'two') + 25, 0.4), sfx('r4ge_impact', TITLE, 0.5), sfx('music_stop', TITLE + 32, 0.4),
+  sfx('rubber_stamp', b('reality', 'two') + 17, 0.45), sfx('dry_percussion_hit', b('reality', 'two') + 26, 0.4), sfx('r4ge_impact', TITLE, 0.5), sfx('music_stop', TITLE + 32, 0.4),
   // 3. the Serial Canceller
-  sfx('ep08_pop_b', S.canceller.from + 2, 0.42), sfx('ui_tick', b('canceller', 'e8_s01_bike') - 1, 0.4), sfx('camera_shutter', C.bike, 0.26), sfx('soft_chime', C.bike + 10, 0.2),
-  sfx('ep08_snore', b('canceller', 'sleep') + 14, 0.55), sfx('tick_typing', b('canceller', 'e8_c02_noworries'), 0.3), sfx('tick_typing', b('canceller', 'e8_c02_noworries') + 22, 0.3), sfx('ep08_send', b('canceller', 'e8_c02_noworries') + B.canceller.e8_c02_noworries.len - 6, 0.4),
+  sfx('ep08_pop_b', S.canceller.from + 16, 0.42), sfx('ui_tick', b('canceller', 'e8_s01_bike') - 1, 0.4), sfx('camera_shutter', C.bike, 0.26), sfx('soft_chime', C.bike + 10, 0.2),
+  sfx('ep08_snore', b('canceller', 'sleep') + 38, 0.55), sfx('tick_typing', b('canceller', 'e8_c02_noworries'), 0.3), sfx('tick_typing', b('canceller', 'e8_c02_noworries') + 22, 0.3), sfx('ep08_send', b('canceller', 'e8_c02_noworries') + B.canceller.e8_c02_noworries.len - 6, 0.4),
   // 4. the Weather Scientist: seven pictures
-  ...pops(S.scientist.from, [4, 9, 14, 19, 24, 29, 34], 0.34, 0.015), sfx('ep08_pop_d', S.scientist.from + 38, 0.34), sfx('whoosh_short', b('scientist', 'reply') + 4, 0.2), sfx('ep08_send', b('scientist', 'reply') + 18, 0.4),
+  ...pops(S.scientist.from, [6, 14, 22, 30, 38, 46, 54], 0.34, 0.015), sfx('ep08_pop_d', S.scientist.from + 60, 0.34), sfx('whoosh_short', b('scientist', 'reply') + 7, 0.2), sfx('ep08_send', b('scientist', 'reply') + 26, 0.4),
   // 5. permission pending
   sfx('ep08_pop_c', S.pending.from + 3, 0.4), sfx('dry_percussion_hit', S.pending.from, 0.4), sfx('ep08_latch', P.latch + 5, 0.5),
-  sfx('ep08_door', P.close + 30, 0.55), sfx('ep08_strap', P.boots + 4, 0.5), sfx('ep08_strap', P.boots + 14, 0.5), sfx('boots_dry_ground', P.boots + 34, 0.3, {duration: 14}),
+  sfx('ep08_door', P.close + 30, 0.55), sfx('ep08_strap', P.boots + 5, 0.5), sfx('ep08_strap', P.boots + 18, 0.5), sfx('boots_dry_ground', P.boots + 42, 0.3, {duration: 14}),
   // the hallway clock is the only sound once the music is cut
   ...Array.from({length: Math.ceil((P.boots - P.wife) / 30)}, (_, i) => sfx('timer_tick', P.wife + 6 + i * 30, 0.13)),
   sfx('ep08_pop_harsh', P.msg + 3, 0.42),
   // 6. more cancellations: every pop a little harsher; every reply the same swish
   ...CANCEL_POPS.map((f, i) => sfx(i < 2 ? POP[i] : 'ep08_pop_harsh', S.enough.from + f, 0.34 + 0.05 * i)), ...REPLY_SENT.map((f) => sfx('ep08_send', S.enough.from + f, 0.36)),
-  sfx('tick_typing', S.enough.from + 7, 0.3), sfx('timer_tick', E.watch + 12, 0.32), sfx('timer_tick', E.watch + 20, 0.32), sfx('clutch_click', E.pocket + 8, 0.34),
+  sfx('tick_typing', S.enough.from + 16, 0.3), sfx('timer_tick', E.watch + 12, 0.32), sfx('timer_tick', E.watch + 20, 0.32), sfx('clutch_click', E.pocket + 8, 0.34),
   // 7 and 8
   sfx('tea_clink', S.code.from + B.code.dhaba.len + 4, 0.3), sfx('tea_clink', b('code', 'nod') + 10, 0.3),
-  sfx('dry_percussion_hit', S.again.from, 0.4), ...pops(S.again.from, AGAIN_POPS, 0.34, 0.03), sfx('soft_chime', S.again.from + AGAIN_POLL, 0.2), sfx('rubber_stamp', S.again.from + 88, 0.45),
+  sfx('dry_percussion_hit', S.again.from, 0.4), ...pops(S.again.from, AGAIN_POPS, 0.34, 0.03), sfx('soft_chime', S.again.from + AGAIN_POLL, 0.2), sfx('rubber_stamp', S.again.from + AGAIN_STAMP, 0.45),
   sfx('r4ge_sting', LOGO_AT + S.again.from, 0.5),
   // the phone starts again under the logo, so the cut back to the first frame continues it
   ...pops(S.again.from + LOGO_AT, [10, 17, 23, 28], 0.26, 0.03),

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {find, sampleOf} from '../src/episodes/ep07/group';
-import {FIVE, ORDER8, rideClock} from '../src/episodes/ep08/scenes/Late';
+import {FIVE, ORDER8, RIDE_SHOT, rideClock} from '../src/episodes/ep08/scenes/Late';
 import {B, EP08_DURATION, SCENES, SCENE_ORDER} from '../src/episodes/ep08/timeline';
 type W = (typeof ORDER8)[number];
 const IDLE: Record<string, number> = {CAPTAIN: 1400, LATIF: 1200, CREATOR: 1300, HUNTER: 1150, PLAN: 1050};
@@ -19,7 +19,7 @@ const at = (who: W, scene: string, f: number): V => {
   const b = (n: string) => B[scene as 'reality'][n];
   if (scene === 'reality') {
     if (who === 'LATIF') return rollIn(who, f - b('arrive').from, 38, 46);
-    if (who === 'HUNTER' || who === 'CREATOR') return rollIn(who, f - b('two').from, 40, 49);
+    if (who === 'HUNTER' || who === 'CREATOR') return rollIn(who, f - b('two').from, 42, b('two').len - 1);
     return off;
   }
   if (scene === 'enough') {
@@ -29,7 +29,7 @@ const at = (who: W, scene: string, f: number): V => {
     if (f < b('ride').from) { const k = cl((l - 4 - i * 6) / 30) ** 2; return [IDLE[who] + 2600 * k, 0.1 + 0.5 * k, 0.42 * cl((l - i * 2) / 6)]; }
     const r = f - b('ride').from;
     const s = sampleOf(find(FIVE, who), rideClock(r));
-    const vol = r < 35 ? 0.4 : r < 70 ? (who === 'PLAN' ? 0.7 : 0.22) : who === 'CAPTAIN' ? 0.62 : who === 'HUNTER' ? 0.4 : 0.14;
+    const vol = r < RIDE_SHOT ? 0.4 : r < 2 * RIDE_SHOT ? (who === 'PLAN' ? 0.7 : 0.22) : who === 'CAPTAIN' ? 0.62 : who === 'HUNTER' ? 0.4 : 0.14;
     return [s.rpm, s.thr, vol * cl((b('ride').len - r) / 8)];
   }
   return off;

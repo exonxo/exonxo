@@ -51,8 +51,9 @@ const Sleeper: React.FC<{f: number; down: number; snore: number}> = ({f, down, s
 export const Canceller: React.FC = () => {
   const f = useSF();
   const V = bt('canceller', 's01_bike'), SL = bt('canceller', 'sleep'), C2 = bt('canceller', 'c02_noworries'), PA = bt('canceller', 'pause'), P1 = bt('canceller', 'p01_owner');
-  const BIKE_AT = V.from + 34, BED_AT = V.from + 64, SENT = C2.end - 6;
-  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.CANC, text: '100% coming, bro!'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:10 AM'}, {at: -200, from: S.CAP, text: 'Where is everyone?'}, {at: 2, from: S.CANC, kind: 'voice', play: V.from, len: V.len}, {at: SENT, from: S.CAP, text: REPLY}];
+  // the bike holds for the rest of the voice note and a second more; then the bedroom
+  const BIKE_AT = V.from + 28, BED_AT = SL.from, Z = SL.from + 24, SENT = C2.end - 6;
+  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.CANC, text: '100% coming, bro!'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:10 AM'}, {at: -200, from: S.CAP, text: 'Where is everyone?'}, {at: 16, from: S.CANC, kind: 'voice', play: V.from, len: V.len}, {at: SENT, from: S.CAP, text: REPLY}];
   if (f < BIKE_AT) return <PhoneView f={f} msgs={msgs} sub="1 NEW VOICE MESSAGE" />;
   if (f < BED_AT) {
     const l = f - BIKE_AT;
@@ -70,16 +71,16 @@ export const Canceller: React.FC = () => {
   }
   if (f < C2.from - 3) {
     const l = f - BED_AT;
-    const down = ramp(f, SL.from + 6, SL.from + 18, EASE.inOut);
+    const down = ramp(f, Z + 6, Z + 18, EASE.inOut);
     return (
       <AbsoluteFill>
         <Cam s={mix(1.32, 1.45, ramp(l, 0, C2.from - BED_AT, EASE.out))} fx={ROOM.bed.headX + 110} fy={1130}>
           <LatifRoom frame={f} time="6:10" light={0.45} phoneLit={down < 0.5}>
             <Place x={ROOM.clock.cx + 108} y={1090} s={ROOM.wallPxPerCm * 0.95}><HelmetFrontV3 look={CANCELLER} frame={0} /></Place>
-            <Place x={ROOM.bed.x + 62} y={ROOM.bed.y} s={ROOM.bed.s * 1.04}><Sleeper f={f} down={down} snore={ramp(f, SL.from + 18, SL.from + 26)} /></Place>
+            <Place x={ROOM.bed.x + 62} y={ROOM.bed.y} s={ROOM.bed.s * 1.04}><Sleeper f={f} down={down} snore={ramp(f, Z + 18, Z + 26)} /></Place>
           </LatifRoom>
         </Cam>
-        <FrameSvg><NameTag k={pk(l, 2, 6) * (1 - ramp(f, SL.from, SL.from + 6))} name="THE OWNER" sub="ALSO PERFECT" /></FrameSvg>
+        <FrameSvg><NameTag k={pk(l, 2, 6) * (1 - ramp(f, C2.from - 8, C2.from - 2))} name="THE OWNER" sub="ALSO PERFECT" /></FrameSvg>
       </AbsoluteFill>
     );
   }
@@ -91,8 +92,8 @@ export const Canceller: React.FC = () => {
 export const Scientist: React.FC = () => {
   const f = useSF();
   const W1 = bt('scientist', 'w01_radar'), RE = bt('scientist', 'reply'), PA = bt('scientist', 'pause'), P2 = bt('scientist', 'p02_launch');
-  const T87 = w('scientist', 'w01_radar', '87') - 5, TNOT = w('scientist', 'w01_radar', 'NOT') - 4, SENT = RE.from + 18;
-  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.SCI, text: 'Weather looks good.'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:14 AM'}, {at: 2, from: S.SCI, kind: 'images', n: (g) => Math.max(0, Math.min(7, Math.floor((g - 4) / 5) + 1))}, {at: 38, from: S.SCI, text: 'Bro, look at this.'}, {at: SENT, from: S.CAP, text: REPLY}];
+  const T87 = w('scientist', 'w01_radar', '87') - 5, TNOT = w('scientist', 'w01_radar', 'NOT') - 4, SENT = RE.from + 26;
+  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.SCI, text: 'Weather looks good.'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:14 AM'}, {at: 2, from: S.SCI, kind: 'images', n: (g) => Math.max(0, Math.min(7, Math.floor((g - 6) / 8) + 1))}, {at: 60, from: S.SCI, text: 'Bro, look at this.'}, {at: SENT, from: S.CAP, text: REPLY}];
   if (f < W1.from) return <PhoneView f={f} msgs={msgs} sub="7 NEW PHOTOS" />;
   if (f >= T87 && f < TNOT) {
     // the radar picture itself: one small patch, a long way off
@@ -130,7 +131,7 @@ export const Scientist: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  if (f < PA.from) return <PhoneView f={f} msgs={msgs} sub="7 NEW PHOTOS" reply={f < SENT ? {text: REPLY, from: RE.from + 5, to: RE.from + 6, tag: 'PASTE'} : undefined} />;
+  if (f < PA.from) return <PhoneView f={f} msgs={msgs} sub="7 NEW PHOTOS" reply={f < SENT ? {text: REPLY, from: RE.from + 8, to: RE.from + 9, tag: 'PASTE'} : undefined} />;
   return <ClassicShot f={f} from={PA.from} line={P2.from} zoom={0.12} />;
 };
 
@@ -191,7 +192,7 @@ export const Pending: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  if (f >= BO.from && f < MS.from) return <Boot l={f - BO.from} />;
+  if (f >= BO.from && f < MS.from) return <Boot l={((f - BO.from) * 42) / BO.len} />;
   if (f >= MS.from && f < ST.from) return <PhoneView f={f} msgs={[{at: -200, kind: 'chip', text: 'SUNDAY, 6:21 AM'}, {at: MS.from + 3, from: S.PEND, text: 'Sorry boys. Family commitment.'}]} sub="20 OF 25 CANCELLED" />;
   if (f >= ST.from) return <ClassicShot f={f} from={ST.from} line={P3.from} zoom={0.5} phone angry />;
   // the hallway
