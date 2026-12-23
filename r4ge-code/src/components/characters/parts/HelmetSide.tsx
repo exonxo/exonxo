@@ -34,6 +34,10 @@ export const HelmetSide: React.FC<{look: RiderLook; dim?: number}> = ({look}) =>
           <path d={VISOR} />
         </clipPath>
       </defs>
+      {/* v4: neck roll and chin-strap tail under the shell */}
+      <path d="M -10.6 11.4 C -6.6 12.6 -2 12.2 1.6 13 C 4.6 13.7 8 13.7 11 13 C 10.4 14.8 8.4 15.6 5.6 15.5 C 1 15.3 -5 14.9 -8.6 13.9 C -9.8 13.4 -10.6 12.6 -10.6 11.4 Z" fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} strokeLinejoin="round" />
+      <path d="M -6.6 12.6 L -6.4 14.4 M -2.4 12.9 L -2.4 14.9 M 2 13.4 L 2 15.3 M 6.4 13.8 L 6.2 15.5" stroke={INK} strokeWidth={0.35} opacity={0.8} />
+      <path d="M 3.4 14.6 L 2.6 17 L 4.2 17.3 L 5 14.9 Z" fill="#26282C" stroke={INK} strokeWidth={0.3} />
       {/* rear spoiler (behind shell outline) */}
       <path d="M -13.2 -7.6 L -17.4 -4.6 L -16.6 -2.2 L -14.4 -2.8 Z" fill={h.accent} stroke={INK} strokeWidth={CONTOUR} strokeLinejoin="round" />
       {/* shell */}
@@ -76,6 +80,11 @@ export const HelmetSide: React.FC<{look: RiderLook; dim?: number}> = ({look}) =>
       <circle cx={-1.6} cy={-1.8} r={0.7} fill={lightOf(h.accent, 0.4)} />
       {/* panel seam */}
       <path d="M -9.8 9.8 C -11 4 -8.4 -1 -3.8 -1.8" fill="none" stroke={INK} strokeWidth={DETAIL * 0.8} opacity={0.5} strokeLinecap="round" />
+      {/* v4: crown vent with a lit lip, visor lift tab, rear exhaust slot */}
+      <path d="M 1.6 -15.3 C 3.6 -15.2 5.6 -14.6 7.2 -13.6 L 6.6 -12.6 C 5 -13.4 3.2 -13.9 1.5 -14 Z" fill="#0B0B0D" stroke={INK} strokeWidth={0.35} />
+      <path d="M 1.7 -13.7 C 3.2 -13.6 4.8 -13.2 6.3 -12.4" fill="none" stroke={lightOf(h.base, 0.5)} strokeWidth={0.35} opacity={0.85} />
+      <path d="M 10.4 2.9 L 12.6 2.7 L 12.4 4.3 L 10.6 4.4 Z" fill={mix(h.accent, '#000', 0.3)} stroke={INK} strokeWidth={0.3} />
+      <path d="M -14.6 -1.2 C -14.2 0.6 -13.4 2.4 -12.2 3.9 L -10.8 3.1 C -11.7 1.7 -12.3 0.2 -12.7 -1.4 Z" fill="#0B0B0D" stroke={INK} strokeWidth={0.3} />
       {/* shell contour */}
       <path d={SHELL} fill="none" stroke={INK} strokeWidth={CONTOUR} strokeLinejoin="round" />
       {/* rim highlight on top/front */}

@@ -258,6 +258,9 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
         <path d={L(P(hip, top, -wT * 0.2, td, thighLen * 0.3), P(knee, top, -wT * 0.2, td, -8))} stroke={mix(pants, look.jacket.panel, 0.55)} strokeWidth={3.2 * k} />
       )}
       {gear.pants === 'leather' && <path d={L(P(hip, top, wT * 0.3, td, 8), P(knee, top, wT * 0.3, td, -9))} stroke={lightOf(pants, 0.22)} strokeWidth={1} opacity={0.7} />}
+      {/* v4: the outer seam carries on down the shin; a zipped vent on textile thighs */}
+      {extras && gear.pants !== 'jeans' && <Stitch d={L(P(knee, front, -wS * 0.16, sd, 9 * k), P(ankle, front, -wS * 0.16, sd, -bootTop))} on={pants} opacity={0.75} />}
+      {extras && (gear.pants === 'textile' || gear.pants === 'race') && <Zip d={L(P(hip, top, wT * 0.27, td, thighLen * 0.3), P(hip, top, wT * 0.25, td, thighLen * 0.62))} pull={P(hip, top, wT * 0.25, td, thighLen * 0.62)} dir={ta} />}
       {/* creases: hip fold, behind the knee */}
       {[0, 1, 2].map((i) => (
         <path key={i} d={Q(P(hip, top, wT * 0.42, td, 3.5 + i * 2.6), P(hip, top, wT * 0.05, td, 5 + i * 3.2), P(hip, top, -wT * 0.24, td, 4 + i * 3))} fill="none" stroke={INK} strokeWidth={i === 0 ? DETAIL : MICRO} opacity={0.65} />
@@ -286,12 +289,28 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
             <path d={`M ${-5 * k} ${-3.6 * k} C ${0 * k} ${-5.6 * k} ${7 * k} ${-5.2 * k} ${11.4 * k} ${-3 * k}`} fill="none" stroke={warmRim(look.jacket.trim)} strokeWidth={0.7} />
           </g>
         ) : (
-          <g>
-            <ellipse cx={1.5 * k} cy={0} rx={7.6 * k} ry={4.7 * k} fill={gear.pants === 'leather' ? mix(pants, '#000', 0.2) : look.jacket.trim} stroke={INK} strokeWidth={CONTOUR} />
-            <path d={`M ${-3.4 * k} ${-1.4 * k} L ${6 * k} ${-1.4 * k} M ${-3.4 * k} ${1.6 * k} L ${6 * k} ${1.6 * k}`} stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
-            <path d={`M ${-4.6 * k} ${-3 * k} C ${-1 * k} ${-4.6 * k} ${3.6 * k} ${-4.6 * k} ${7 * k} ${-3 * k}`} fill="none" stroke={warmRim(look.jacket.trim)} strokeWidth={0.8} />
-            {gear.pants === 'leather' && <ellipse cx={1.5 * k} cy={0} rx={6.2 * k} ry={3.5 * k} fill="none" stroke={stitchOf(pants)} strokeWidth={MICRO} strokeDasharray="1 0.8" strokeLinecap="butt" />}
-          </g>
+          // v4: shaped knee armour: cup over the knee, hinged plate down the shin, two straps round the leg
+          (() => {
+            const ac = gear.pants === 'leather' ? mix(pants, '#000', 0.2) : look.jacket.trim;
+            const q = (v: number) => f(v * k);
+            return (
+              <g>
+                {[0.4, 8.2].map((x) => (
+                  <g key={x}>
+                    <path d={`M ${q(x)} ${q(2.6)} L ${q(x + 0.5)} ${q(10.3)}`} stroke={INK} strokeWidth={2.3 * k} strokeLinecap="butt" />
+                    <path d={`M ${q(x)} ${q(2.6)} L ${q(x + 0.5)} ${q(10.1)}`} stroke={mix(ac, '#000', 0.25)} strokeWidth={1.4 * k} strokeLinecap="butt" />
+                  </g>
+                ))}
+                <path d={`M ${q(3.6)} ${q(-5.4)} C ${q(7)} ${q(-5.2)} ${q(10)} ${q(-4.4)} ${q(12.4)} ${q(-3.2)} L ${q(12)} ${q(2.4)} C ${q(9)} ${q(3.4)} ${q(6)} ${q(3.8)} ${q(3)} ${q(3.8)} Z`} fill={mix(ac, '#000', 0.14)} stroke={INK} strokeWidth={DETAIL * 1.3} />
+                <path d={`M ${q(-6.6)} ${q(1.4)} C ${q(-7.2)} ${q(-3.2)} ${q(-3.8)} ${q(-6.2)} ${q(0.8)} ${q(-6.2)} C ${q(3.4)} ${q(-6.2)} ${q(5.4)} ${q(-5.4)} ${q(6)} ${q(-4.6)} L ${q(5.4)} ${q(3.4)} C ${q(2)} ${q(4.2)} ${q(-2.6)} ${q(4)} ${q(-5)} ${q(3.2)} C ${q(-6)} ${q(2.8)} ${q(-6.5)} ${q(2.2)} ${q(-6.6)} ${q(1.4)} Z`} fill={ac} stroke={INK} strokeWidth={CONTOUR} />
+                <path d={`M ${q(-5.6)} ${q(1.6)} C ${q(-2)} ${q(2.8)} ${q(2)} ${q(2.8)} ${q(5.2)} ${q(2)} L ${q(5.4)} ${q(3.4)} C ${q(2)} ${q(4.2)} ${q(-2.6)} ${q(4)} ${q(-5)} ${q(3.2)} Z`} fill={coolShadow(ac)} opacity={0.9} />
+                <path d={`M ${q(-5)} ${q(-2.6)} C ${q(-3)} ${q(-5)} ${q(1.6)} ${q(-5.4)} ${q(4.8)} ${q(-4.2)}`} fill="none" stroke={warmRim(ac)} strokeWidth={0.8} />
+                <path d={`M ${q(6.6)} ${q(-4.1)} C ${q(8.6)} ${q(-3.8)} ${q(10.4)} ${q(-3.2)} ${q(11.6)} ${q(-2.6)}`} fill="none" stroke={warmRim(ac)} strokeWidth={0.55} opacity={0.85} />
+                <path d={`M ${q(-2.4)} ${q(-2.2)} L ${q(-2.4)} ${q(0.4)} M ${q(0)} ${q(-2.6)} L ${q(0)} ${q(0.2)} M ${q(2.4)} ${q(-2.4)} L ${q(2.4)} ${q(0.4)}`} stroke={INK} strokeWidth={0.7 * k} opacity={0.7} />
+                {gear.pants === 'leather' && <path d={`M ${q(-5.2)} ${q(0.8)} C ${q(-5.4)} ${q(-2.6)} ${q(-2.6)} ${q(-4.8)} ${q(0.8)} ${q(-4.8)}`} fill="none" stroke={stitchOf(pants)} strokeWidth={MICRO} strokeDasharray="1 0.8" strokeLinecap="butt" />}
+              </g>
+            );
+          })()
         )}
         {extras && has(look, 'knee-sliders') && (
           <g>

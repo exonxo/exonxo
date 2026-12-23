@@ -92,6 +92,12 @@ export const Cb350rsArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontWhe
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
+        {/* v4: inner rear mudguard under the seat, battery box and backing behind the cylinder (no daylight there) */}
+        <Panel d={`M55 -67 L24 -74.6 L-8 -79 L-14 -77 L${f(pol([0, -RR], RR + 6.2, -112))} A${RR + 6.2} ${RR + 6.2} 0 0 1 ${f(pol([0, -RR], RR + 6.2, -24))} L55 -41 Z`} fill="#121316" shade={false} rim="#34373D" rimW={[0.5, 0.7]} stroke={LD + 0.2} />
+        <path d={`M${f(pol([0, -RR], RR + 8, -104))} A${RR + 8} ${RR + 8} 0 0 1 ${f(pol([0, -RR], RR + 8, -36))}`} fill="none" stroke="#2C2F34" strokeWidth={0.7} strokeLinecap="round" />
+        <path d="M55 -76 L78 -75 L78 -47 L55 -42 Z" fill="#121316" />
+        <Panel d="M32 -56 L52 -56 L51.6 -47.6 Q51 -45.6 49 -45.6 L35 -46 Q32.4 -46.4 32.2 -48.6 Z" fill="#24262A" shade="#0E0F11" sh={[0.8, -1]} rim="#565A61" rimW={[-0.3, 0.5]} stroke={LD + 0.2} />
+        <path d="M40 -56 L39.6 -46" stroke={INK} strokeWidth={1.9} /><path d="M40 -55.6 L39.6 -46.4" stroke="#3E4147" strokeWidth={1} />
         {/* subframe, grab rail, pillion peg */}
         <Rod pts={[[54, -66], [24, -74], [-8, -78.5]]} w={2.6} fill={SATIN} />
         <Rod pts={[[24, -73], [-9, -79.5], [-12, -82]]} w={1.8} fill="#202125" hi="#4E5158" />

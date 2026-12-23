@@ -1,7 +1,7 @@
 import React from 'react';
 import {BIKE} from '../geometry';
 import {f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
-import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, Footpeg, forkFrame, Indicator, Mirror, PlateEdge, Rod, Seam, TailGlow, tailFill} from './common';
+import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Indicator, Mirror, PlateEdge, pol, Rod, Seam, TailGlow, tailFill} from './common';
 
 /**
  * Royal Enfield Himalayan 450 (2023+ "Sherpa 450" ADV), right side, facing right. No badges / script.
@@ -37,6 +37,7 @@ const PAL: Record<string, Pal> = {
   'hanle-black': {tank: '#1B1C1F', tankSh: '#08080A', tankHi: '#5C6068', panel: '#3A3C41', panelSh: '#1E1F22', fender: '#26272B', fenderSh: '#0E0E10', accent: '#5C6068', can: '#3A3C40', canSh: '#1C1D20'},
 };
 
+const DEEP = '#121316'; // backing tone behind the mechanical parts
 const BLK = '#1E1F22';
 const BLK_SH = '#0B0B0C';
 const SATIN = '#2A2C30';
@@ -90,6 +91,51 @@ export const HimalayanArt: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
+        {/* ---- v4: the middle of the bike is packed, no daylight between frame, engine, seat and rear wheel ---- */}
+        {/* inner rear mudguard / undertray wrapped over the tyre, up to the tail */}
+        <Panel d={`M50 -79 L-10 -83.4 L-20 -80.6 L${f(pol([0, -RR], RR + 6.6, -118))} A${RR + 6.6} ${RR + 6.6} 0 0 1 ${f(pol([0, -RR], RR + 6.6, -28))} L50 -45 Z`} fill={DEEP} shade={false} rim="#34373D" rimW={[0.5, 0.7]} stroke={LD + 0.2} />
+        <path d={`M${f(pol([0, -RR], RR + 8.4, -112))} A${RR + 8.4} ${RR + 8.4} 0 0 1 ${f(pol([0, -RR], RR + 8.4, -38))}`} fill="none" stroke="#2C2F34" strokeWidth={0.7} strokeLinecap="round" />
+        {/* frame backbone, engine bay backing and the front downtube */}
+        <path d="M47 -80 L101 -78 L102 -47 L57 -45 L47 -47 Z" fill={DEEP} />
+        <Rod pts={[[109, -87], [104, -62], [102.4, -36], [98, -28]]} w={3.2} fill={SATIN} hi="#4E5158" />
+        <Rod pts={[[110, -90], [88, -81], [72, -80]]} w={3.4} fill={SATIN} />
+        {/* airbox under the seat with intake snorkel */}
+        <Panel d="M27 -79.4 L60 -77.4 L57.6 -59 Q57 -54.6 52.6 -54.4 L36 -55 Q31 -56 29.4 -60.4 Z" fill="#1C1D21" shade={BLK_SH} sh={[1, -1.4]} rim="#474B52" rimW={[-0.4, 0.6]} stroke={LD + 0.25}>
+          {[-72, -68.4, -64.8, -61.2].map((y) => <path key={y} d={`M30 ${y} L44 ${y + 0.8}`} stroke="#0B0B0D" strokeWidth={1} strokeLinecap="round" />)}
+          {[-72, -68.4, -64.8, -61.2].map((y) => <path key={y} d={`M30 ${y + 0.8} L44 ${y + 1.6}`} stroke="#3A3D43" strokeWidth={0.35} strokeLinecap="round" />)}
+        </Panel>
+        <Panel d="M29 -78 L37 -77.6 L36.6 -73.6 L29.6 -74 Z" fill="#111214" shade={false} rim="#4A4E55" rimW={[0, 0.5]} stroke={LD} />
+        {/* battery / ECU box below it, held by a strap */}
+        <Panel d="M31 -56 L46 -55.4 L45.4 -47.6 Q45 -46 43 -46 L33 -46.6 Q31 -47 31 -49 Z" fill="#24262A" shade="#0E0F11" sh={[0.8, -1]} rim="#565A61" rimW={[-0.3, 0.5]} stroke={LD + 0.2} />
+        <path d="M37.6 -56 L37.2 -46.4" stroke={INK} strokeWidth={1.9} /><path d="M37.6 -55.6 L37.2 -46.8" stroke="#3E4147" strokeWidth={1} />
+        {/* monoshock with remote reservoir, and the linkage plate at the pivot */}
+        <CoilShock a={[49, -74]} b={[47.6, -50]} w={4.6} spring="#7B8088" body="#25272B" coils={7} />
+        <path d={tube([41, -62], [42.4, -52], 3.4)} fill="#3A3D43" stroke={INK} strokeWidth={LD} /><path d="M40.4 -60 L41.6 -52.6" stroke="#8C9095" strokeWidth={0.5} strokeLinecap="round" /><path d="M39.4 -61.6 h3.4" stroke="#B5892E" strokeWidth={1.1} strokeLinecap="round" />
+        <Panel d="M43 -48.8 Q47 -50 49.8 -47.2 Q49.4 -43.4 46 -41.6 Q43 -44 43 -48.8 Z" fill={METAL} shade={false} rim="#6A6F77" rimW={[-0.3, 0.4]} stroke={LD + 0.2} />
+        {/* intake boot and throttle body into the back of the head, starter motor on the case */}
+        <path d={tube([59, -67.4], [69, -67], 6.6, 6, false)} fill="#151618" stroke={INK} strokeWidth={LD} />
+        <path d="M61 -70.4 V-64.2 M66.6 -70 V-64.2" stroke="#8C9095" strokeWidth={0.7} />
+        <Panel d="M68 -71.6 L75.6 -71 L75.6 -63 L68 -62.6 Z" fill="#383B41" shade="#1A1B1E" sh={[0.6, -0.8]} rim="#7A7F87" rimW={[-0.3, 0.4]} stroke={LD + 0.2} />
+        <circle cx={71.6} cy={-67} r={1.7} fill="#1A1B1E" stroke={INK} strokeWidth={0.4} /><circle cx={71.6} cy={-67} r={0.6} fill="#8C9095" />
+        <path d={tube([60.6, -57], [72, -58.4], 6.2, 6.2, false)} fill="#2B2D32" stroke={INK} strokeWidth={LD} />
+        <path d="M61 -59.2 L71.6 -60.6" stroke="#5E636A" strokeWidth={0.6} strokeLinecap="round" /><path d="M63 -60 L63.2 -54.2" stroke={INK} strokeWidth={0.5} />
+        {/* horn under the headstock, coolant bottle behind the radiator, lower radiator hose */}
+        <circle cx={104.4} cy={-83} r={3} fill="#1C1D20" stroke={INK} strokeWidth={LD} /><circle cx={104.4} cy={-83} r={1.5} fill="none" stroke="#4A4E55" strokeWidth={0.5} />
+        <Panel d="M93 -62 L98.4 -61.6 L98.4 -51 L93.6 -51 Z" fill="#3B4046" shade={false} rim="#8A9098" rimW={[-0.3, 0.4]} stroke={LD} opacity={0.95} />
+        <path d="M93.4 -55.6 h5" stroke="#9AD0A0" strokeWidth={0.5} opacity={0.7} />
+        <Rod pts={[[102, -42], [98, -37.4], [93, -36.4]]} w={2.6} fill="#141517" hi="#3E4147" />
+        {fine ? (
+          <g>
+            <Bolts at={[[33, -76], [56, -74.4], [33.6, -58], [55, -57.6], [44.4, -47.6], [48, -46.8], [45.6, -42.6]]} r={0.45} c="#7A7F87" />
+            {/* wiring loom clipped along the frame, rear brake reservoir with its hose */}
+            <Cable d="M96 -79 Q78 -78 66 -75.4 Q58 -72 54.6 -60" c="#2E3035" />
+            <path d="M80 -78.4 l0 1.6 M62 -74.4 l0.8 1.4" stroke="#8C9095" strokeWidth={0.6} strokeLinecap="round" />
+            <rect x={52.6} y={-64.6} width={3.6} height={4.6} rx={0.8} fill="#4A4F56" stroke={INK} strokeWidth={0.4} /><path d="M53.2 -62.4 h2.4" stroke="#C9CDD2" strokeWidth={0.4} />
+            <Cable d="M54.4 -60 Q55.4 -54 57.6 -49.4" c="#26282C" />
+            <Bolts at={[[94.6, -52.4]]} r={0.4} c="#7A7F87" />
+          </g>
+        ) : null}
+
         {/* subframe + pillion peg hanger */}
         <Rod pts={[[60, -70], [24, -79], [-14, -83]]} w={2.8} fill={SATIN} />
         <Rod pts={[[50, -52], [30, -66], [14, -80]]} w={2.4} fill={SATIN} />

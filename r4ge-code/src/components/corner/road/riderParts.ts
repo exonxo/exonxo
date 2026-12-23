@@ -202,6 +202,10 @@ export const riderParts = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Par
     // rear vent and the rim trim
     {pts: [shellPt(30, 180 - 22, 1.02), shellPt(30, 180 + 22, 1.02), shellPt(22, 180 + 26, 1.02), shellPt(22, 180 - 26, 1.02)].map(head), n: nrm(26, 180), fill: '#111214'},
     ...patch(-60, -50, 95, 265, '#1A1B1E', 10),
+    // v4: lit spoiler lip over the rear vent, three exhaust louvres at each flank, shell part line above the neck roll
+    ...patch(30.5, 34, 180 - 21, 180 + 21, shade(look.helmet.base, 0.42), 4),
+    ...[-1, 1].flatMap((sd) => [2, -8, -18].flatMap((e) => patch(e - 3.4, e, 180 + sd * 50, 180 + sd * 66, '#111214', 2))),
+    {pts: Array.from({length: 9}, (_, i) => head(shellPt(-40, 110 + i * 17.5, 1.02))), n: nrm(-40, 180), open: true, round: true, c: shade(look.helmet.base, -0.45), w: 0.6},
   ];
   if (cap) hm.push(...patch(-22, 4, 248, 276, '#1B1C1F', 3), {pts: [shellPt(-12, 262, 1.03), shellPt(-6, 262, 1.03)].map(head), n: nrm(-9, 262), open: true, c: '#FF3B2A', w: 1.1});
   P.push({...base, id: 'rNeck', mesh: tube([neck, a3(neck, [0, -9, 1.8])], [6.4, 5.8], 12), mat: cloth('#1C1D20'), edge: 0.5});
@@ -220,6 +224,10 @@ export const riderParts = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Par
     P.push({...base, id: 'rArmU' + s, mesh: tube([S, lerp3(S, E, 0.5), E], [6.6, 6, 5.3]), mat: sleeve, edge: 0.75, at: lerp3(S, E, 0.5)});
     P.push({...base, id: 'rArmF' + s, mesh: tube([E, lerp3(E, wrist, 0.55), wrist], [5.3, 4.8, 4.1]), mat: sleeve, edge: 0.75, at: lerp3(E, wrist, 0.5), marks: cap ? [] : []});
     P.push({...base, id: 'rGlove' + s, bias: 2, mesh: blob(a3(grip, [0, -1.6, -2]), 5.4, 4.8, 6.4, 2.6, 7, 14), mat: glove, edge: 0.6});
+    // v4: flared gauntlet cuff over the sleeve end and a hard knuckle pad on top of the fist
+    const fore = n3(s3(E, wrist));
+    P.push({...base, id: 'rCuff' + s, bias: 1, mesh: tube([a3(wrist, m3(fore, -1.5)), a3(wrist, m3(fore, 7))], [4.7, 5.9], 10), mat: cloth(shade(look.gloves.base, -0.12)), edge: 0.6});
+    P.push({...base, id: 'rKnuckle' + s, bias: 4, mesh: blob(a3(grip, [0, -5.6, 0.4]), 4.5, 1.5, 2.6, 2.6, 4, 10), mat: cloth(look.gloves.knuckle), edge: 0.5});
   });
 
   // ---------------------------------------------------------------- legs: knees on the tank, feet on the pegs
@@ -231,6 +239,10 @@ export const riderParts = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Par
     P.push({...base, id: 'rThigh' + s, mesh: tube([hip, lerp3(hip, knee, 0.5), knee], [9.6, 8.8, 7.4]), mat: pants, edge: 0.75, at: lerp3(hip, knee, 0.4)});
     P.push({...base, id: 'rShin' + s, mesh: tube([knee, lerp3(knee, ankle, 0.5), ankle], [7.2, 6.2, 5.2]), mat: pants, edge: 0.75, at: lerp3(knee, ankle, 0.5)});
     P.push({...base, id: 'rBoot' + s, bias: 1, mesh: blob([ankle[0] + s * 0.6, ankle[1] + 5.4, ankle[2] + 4], 5.2, 5.6, 11.5, 2.8, 7, 14), mat: boot, edge: 0.6, marks: [{pts: [[ankle[0] + s * 5.6, ankle[1] + 10.4, ankle[2] - 6], [ankle[0] + s * 5.6, ankle[1] + 10.4, ankle[2] + 14]], n: [s, 0, 0], open: true, c: look.boots.accent, w: 1}]});
+    // v4: boot shaft over the trouser leg, knee armour on the front of the knee, heel block under the ankle
+    P.push({...base, id: 'rShaft' + s, bias: 1, mesh: tube([lerp3(knee, ankle, 0.62), a3(ankle, [0, 2.5, 0])], [6.5, 5.6], 10), mat: cloth(shade(look.boots.base, -0.1)), edge: 0.6, at: lerp3(knee, ankle, 0.8)});
+    P.push({...base, id: 'rKnee' + s, bias: 3, mesh: blob(a3(knee, [s * 1.2, -1.5, 4.6]), 5.6, 6.4, 3.4, 2.6, 5, 10), mat: cloth(shade(look.jacket.trim, look.jacket.trim === look.pants ? 0.12 : 0)), edge: 0.6});
+    P.push({...base, id: 'rHeel' + s, mesh: blob([ankle[0] + s * 0.6, ankle[1] + 11.4, ankle[2] - 3.4], 4.4, 1.5, 3.4, 3, 3, 8), mat: cloth('#111214'), edge: 0.5});
   });
   void flat;
   return P;

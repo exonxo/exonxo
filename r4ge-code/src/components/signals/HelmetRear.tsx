@@ -63,12 +63,33 @@ export const HelmetRear: React.FC<{look: RiderLook; turn?: number; side?: number
         <path d="M -10.6 -6.2 C -5.4 -8.8 5.4 -8.8 10.6 -6.2 L 10.4 -4.4 C 5.4 -6.6 -5.4 -6.6 -10.4 -4.4 Z" fill={shellFill(look)} stroke={INK} strokeWidth={DETAIL * 1.4} />
         <path d="M -4.6 -5.9 C -1.6 -6.5 1.6 -6.5 4.6 -5.9" fill="none" stroke={h.accent} strokeWidth={0.9} />
         <path d="M -9 -7.2 C -4.6 -8.9 4.6 -8.9 9 -7.2" fill="none" stroke="#FFFFFF" strokeWidth={0.45} opacity={0.55} />
+        {/* v4: aero ridges, three exhaust louvres stacked at each flank edge (slats, lit lower lip), centre seam.
+            Never a pair of round or wide openings side by side: from behind those read as eyes. */}
+        <path d="M -11.6 -9.4 C -12.8 -4 -12.6 2 -11 7.4 M 11.6 -9.4 C 12.8 -4 12.6 2 11 7.4" fill="none" stroke={INK} strokeWidth={DETAIL * 0.8} opacity={0.4} />
+        {[-1, 1].map((sd) => (
+          <g key={sd} transform={`scale(${sd} 1)`}>
+            {[0, 1, 2].map((i) => (
+              <g key={i}>
+                <path d={`M 12.4 ${-1.6 + i * 2.5} L 14.6 ${-2.4 + i * 2.5} L 14.5 ${-1.3 + i * 2.5} L 12.5 ${-0.6 + i * 2.5} Z`} fill="#0B0B0D" stroke={INK} strokeWidth={0.25} />
+                <path d={`M 12.5 ${-0.3 + i * 2.5} L 14.5 ${-1 + i * 2.5}`} stroke={lightOf(h.base, 0.5)} strokeWidth={0.3} opacity={0.8} />
+              </g>
+            ))}
+          </g>
+        ))}
+        {!h.stripe && <path d="M 0 -3 L 0 9.4" stroke={INK} strokeWidth={DETAIL * 0.8} opacity={0.35} />}
         {/* shell parting line toward the neck roll */}
         <path d="M -12.6 8.8 C -6 10.6 6 10.6 12.6 8.8" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.45} />
       </g>
       {/* neck opening: rubber trim + liner */}
       <path d="M -11.2 14.6 C -7.2 17.0 7.2 17.0 11.2 14.6 C 7.4 15.4 -7.4 15.4 -11.2 14.6 Z" fill="#050505" />
       <path d="M -11.2 14.6 C -7.2 17.0 7.2 17.0 11.2 14.6" fill="none" stroke={INK} strokeWidth={2.2} />
+      {/* v4: padded neck roll with stitched segments, base trim, chin-strap tail with its D-ring */}
+      <path d="M -10.4 13.6 C -6.6 15.6 6.6 15.6 10.4 13.6 C 10.6 15 10 16.2 8.8 16.8 C 5 18.2 -5 18.2 -8.8 16.8 C -10 16.2 -10.6 15 -10.4 13.6 Z" fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} />
+      <path d="M -6.4 15 L -6.2 17.4 M -2.2 15.4 L -2.2 17.8 M 2.2 15.4 L 2.2 17.8 M 6.4 15 L 6.2 17.4" stroke={INK} strokeWidth={0.4} opacity={0.8} />
+      <path d="M -9.4 14.6 C -6 16.1 6 16.1 9.4 14.6" fill="none" stroke="#4A4D54" strokeWidth={0.4} opacity={0.9} />
+      <path d="M -12.4 11.6 C -7.6 13.6 7.6 13.6 12.4 11.6" fill="none" stroke={INK} strokeWidth={0.9} opacity={0.7} />
+      <path d="M -8.2 16.8 L -9.2 19.4 L -7.6 19.8 L -6.8 17.2 Z" fill="#26282C" stroke={INK} strokeWidth={0.35} />
+      <rect x={-9.5} y={19} width={2.2} height={1.3} rx={0.4} fill="#B9BEC5" stroke={INK} strokeWidth={0.25} />
       <path d={SHELL} fill="none" stroke={INK} strokeWidth={CONTOUR} />
       <path d="M 3 -15.9 C 9.4 -15 14 -10 14.6 -2.6" fill="none" stroke={RIM} strokeWidth={0.9} opacity={0.85} />
     </g>

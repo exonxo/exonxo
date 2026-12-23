@@ -119,6 +119,9 @@ export const cb350rsParts = ({brake = false, headlight = true, indicator = null}
   const r: {seg: Seg} = {seg: 'rear'};
   add(...wheelParts({id: 'rw', z: 0, r: RR, hw: 8.2, rim: 21.6, seg: 'rear', spokes: 'ten', tread: 'block', rimMat, spokeMat, disc: {side: 1, r: 12, x: 9}, caliper: {mat: matte('#1B1C1F', '#303236', '#5A5E66'), at: 35}, hubR: 5}));
   add({...r, id: 'inner', mesh: loft([{z: -6, t: -80, b: -68, w: 8.6, n: 4}, {z: 10, t: -79, b: -64, w: 9.4, n: 4}, {z: 30, t: -78, b: -50, w: 9.4, n: 4}, {z: 50, t: -78, b: -44, w: 9, n: 4}], 2, 20), mat: flat('#0F1012'), edge: 0.5, bias: -10});
+  // v4: undertray over the tyre and the battery box behind the side covers
+  add(arcFender({id: 'undertray', axle: [0, -RR, 0], R: RR + 6.2, a0: 24, a1: 112, w: 9, mat: matte('#0E0F11', '#1A1B1E', '#34373D'), seg: 'rear', bias: -4}));
+  add({...r, id: 'battery', bias: 0.6, mesh: box([-8.6, -56, 32], [8.6, -45.6, 52]), mat: matte('#17181B', '#282A2E', '#565A61'), edge: 0.5});
   add(arcFender({id: 'hugger', axle: [0, -RR, 0], R: RR + 1.4, a0: 52, a1: 128, w: 9, mat: PAINT, seg: 'rear', bias: 1}));
   add(...swingarm({poly: [[54, -45.2], [1, -34.9], [-3, -31.5], [1.5, -29.3], [53, -39]], x0: 9.8, x1: 12.6, mat: matte('#1D1F22', '#30333A', '#5A5F66'), RR, front: [60, -38], guard: [[6, -44.6], [44, -50.2], [45, -47], [7, -41.4]]}));
   add(...coilShock('shock', [13.6, -72, 18], [13.6, -40, 6], 'rear', CHROME, 2.7, 9).flatMap(pair));

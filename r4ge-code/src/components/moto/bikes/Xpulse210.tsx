@@ -1,7 +1,7 @@
 import React from 'react';
 import {BIKE} from '../geometry';
 import {f, Glow, INK, LD, Line, LW, P, Panel, RIM, tube} from '../ink';
-import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Gaiter, Indicator, Mirror, PlateEdge, Rod, Seam, TailGlow, tailFill} from './common';
+import {arcBand, ArtProps, Bolts, BrakeHose, Cable, ChainRun, CoilShock, Footpeg, forkFrame, Gaiter, Indicator, Mirror, PlateEdge, pol, Rod, Seam, TailGlow, tailFill} from './common';
 
 /**
  * Hero Xpulse 210 (tall dual-sport / rally-styled), right side, facing right. No badges / script.
@@ -86,6 +86,16 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
 
       {/* ================= sprung body ================= */}
       <g transform={B}>
+        {/* v4: inner rear mudguard, airbox and engine-bay backing, so nothing shows through the middle */}
+        <Panel d={`M57 -68 L26 -78 L-20 -86.4 L-27 -84 L${f(pol([0, -RR], RR + 6.4, -122))} A${RR + 6.4} ${RR + 6.4} 0 0 1 ${f(pol([0, -RR], RR + 6.4, -26))} L55 -43 Z`} fill="#121316" shade={false} rim="#34373D" rimW={[0.5, 0.7]} stroke={LD + 0.2} />
+        <path d={`M${f(pol([0, -RR], RR + 8.2, -114))} A${RR + 8.2} ${RR + 8.2} 0 0 1 ${f(pol([0, -RR], RR + 8.2, -38))}`} fill="none" stroke="#2C2F34" strokeWidth={0.7} strokeLinecap="round" />
+        <path d="M56 -72 L99 -78 L93 -52 L89 -33 L57 -43 Z" fill="#121316" />
+        <Panel d="M22 -77.4 L50 -69 L48.4 -57.6 Q47.6 -54.4 44 -54.6 L33 -56 Q28 -57 26 -61.6 Z" fill="#1C1D21" shade="#0B0B0C" sh={[1, -1.4]} rim="#474B52" rimW={[-0.4, 0.6]} stroke={LD + 0.25}>
+          {[-70, -66.6, -63.2, -59.8].map((y) => <path key={y} d={`M27 ${y} L40 ${y + 2.6}`} stroke="#0B0B0D" strokeWidth={1} strokeLinecap="round" />)}
+          {[-70, -66.6, -63.2, -59.8].map((y) => <path key={y} d={`M27 ${y + 0.8} L40 ${y + 3.4}`} stroke="#3A3D43" strokeWidth={0.35} strokeLinecap="round" />)}
+        </Panel>
+        <Panel d="M30 -55.4 L44 -54 L43.6 -47 Q43 -45.4 41 -45.6 L32 -46.4 Q30 -47 30 -49 Z" fill="#24262A" shade="#0E0F11" sh={[0.8, -1]} rim="#565A61" rimW={[-0.3, 0.5]} stroke={LD + 0.2} />
+        <path d="M36.6 -55 L36.2 -46" stroke={INK} strokeWidth={1.9} /><path d="M36.6 -54.6 L36.2 -46.4" stroke="#3E4147" strokeWidth={1} />
         {/* subframe tubes + monoshock (red spring) + pillion peg */}
         <Rod pts={[[62, -66], [26, -78], [-20, -86]]} w={2.6} fill={SATIN} />
         <Rod pts={[[54, -50], [30, -66], [10, -80]]} w={2.4} fill={SATIN} />
@@ -121,6 +131,11 @@ export const Xpulse210Art: React.FC<ArtProps> = ({bob, lights, rearWheel, frontW
         <Rod pts={[[104, -92], [98, -74], [92, -56], [88, -36]]} w={3} fill={SATIN} />
         <Rod pts={[[74, -78], [64, -62], [58, -44]]} w={3.4} fill={SATIN} hi="#4E5158" />
 
+        {/* intake boot + throttle body behind the head, starter motor on the case */}
+        <path d={tube([58, -64], [68, -65.4], 6, 5.6, false)} fill="#151618" stroke={INK} strokeWidth={LD} />
+        <path d="M60 -66.8 V-61.4 M65.6 -67.8 V-62.2" stroke="#8C9095" strokeWidth={0.7} />
+        <Panel d="M66.6 -69.6 L73 -70 L73.4 -62 L67 -61.4 Z" fill="#383B41" shade="#1A1B1E" sh={[0.6, -0.8]} rim="#7A7F87" rimW={[-0.3, 0.4]} stroke={LD + 0.2} />
+        <path d={tube([61, -55.6], [71, -57], 5.6, 5.6, false)} fill="#2B2D32" stroke={INK} strokeWidth={LD} /><path d="M61.4 -57.6 L70.6 -59" stroke="#5E636A" strokeWidth={0.6} strokeLinecap="round" />
         {/* liquid-cooled single with champagne covers */}
         <g transform="translate(80 -46) rotate(6)">
           <Panel d="M-10 0 L-10 -18 L10 -18 L10 0 Z" fill="#3A3C42" shade="#1A1B1E" sh={[1, -1]} rimW={[0, 0.5]} />

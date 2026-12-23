@@ -3,7 +3,7 @@ import {EASE, ramp} from '../../lib/anim';
 import {ClutchLeverCloseup, BrakeLeverCloseup} from '../edu4/Closeups';
 import {C4, T} from '../edu4/kit';
 import type {RiderLook} from '../characters/looks';
-import {PedalArt} from '../../episodes/ep03b/scenes/b_insets';
+import {PedalArt} from '../edu4/CloseupArt';
 import {REDLINE, revAt, type ShiftSpec} from './rev';
 
 export const BLUE = '#5B9BFF';

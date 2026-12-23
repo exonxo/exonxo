@@ -739,6 +739,10 @@ export const MotoTopDown: React.FC<{
             <path d="M-11.6 -5 Q0 -20 11.6 -5 Q0 -12 -11.6 -5 Z" fill={look.helmet.visor === 'iridescent' ? 'url(#visor-bro)' : 'url(#visor-dark)'} stroke={INK} strokeWidth={LD} />
             {look.helmet.style === 'adventure' ? <path d="M-8 -12 Q0 -22 8 -12 L6 -9 Q0 -15 -6 -9 Z" fill={look.helmet.accent} stroke={INK} strokeWidth={LD} /> : null}
             <path d="M0 -6 L0 13" stroke={look.helmet.stripe ?? look.helmet.accent} strokeWidth={look.helmet.stripe ? 4 : 2.2} />
+            {/* v4: rear spoiler lip with its exhaust slot, shell seam ring */}
+            <path d="M-7.4 11.6 C-3 14.6 3 14.6 7.4 11.6 L6.4 10 C2.6 12.4 -2.6 12.4 -6.4 10 Z" fill="#000000" fillOpacity={0.28} stroke={INK} strokeWidth={LD} />
+            <path d="M-4.6 11.9 C-1.6 13.2 1.6 13.2 4.6 11.9" fill="none" stroke="#0B0B0D" strokeWidth={0.9} />
+            <path d="M-10.6 3 C-9 9 -4.6 12.4 0 12.6 C4.6 12.4 9 9 10.6 3" fill="none" stroke={INK} strokeWidth={0.4} opacity={0.35} />
             <path d="M-7 -2 Q-4 -8 2 -9" stroke={RIM} strokeWidth={1.2} fill="none" opacity={0.85} />
           </g>
         </g>

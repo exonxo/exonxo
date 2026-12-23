@@ -78,6 +78,29 @@ export const himalayanParts = ({brake = false, headlight = true, indicator = nul
   const m: {seg: Seg} = {seg: 'mid'};
   add({...m, id: 'core', mesh: loft([{z: 48, t: -80, b: -44, w: 7, n: 4}, {z: 62, t: -78, b: -40, w: 8, n: 4}, {z: 86, t: -78, b: -44, w: 8, n: 4}, {z: 100, t: -78, b: -52, w: 6.4, n: 4}], 2, 20), mat: flat('#0E0F11'), edge: 0.4, bias: -14});
   add(...pair({...m, id: 'spar', bias: 2, mesh: pipe3([[9, -80, 72], [10.6, -70, 60], [11, -56, 52], [10.6, -46, 49]], 1.9, 3, 10), mat: SATIN, edge: 0.55}));
+  // v4: the middle is packed like the real machine (same numbers as the side view): undertray over the rear tyre,
+  // airbox and battery box under the seat, shock reservoir, linkage, throttle body, starter, downtubes, hoses, loom
+  const dark = matte('#131417', '#202226', '#3A3D43');
+  add(arcFender({id: 'undertray', axle: [0, -RR, 0], R: RR + 6.6, a0: 28, a1: 118, w: 9.2, mat: matte('#0E0F11', '#1A1B1E', '#34373D'), seg: 'rear', bias: -4}));
+  add({seg: 'rear', id: 'airbox', bias: 1, mesh: prism([[27, -79.4], [60, -77.4], [57.6, -59], [52.6, -54.4], [36, -55], [29.4, -60.4]], -9.8, 9.8, 1.2), mat: matte('#141518', '#24262A', '#474B52'), edge: 0.6, marks: ([1, -1] as const).flatMap((s) => [-72, -68.4, -64.8, -61.2].flatMap((y): Mark[] => [
+    {pts: [[s * 9.9, y, 30], [s * 9.9, y + 0.8, 44]], n: [s, 0, 0], open: true, c: '#08090A', w: 1},
+    {pts: [[s * 9.9, y + 0.8, 30], [s * 9.9, y + 1.6, 44]], n: [s, 0, 0], open: true, c: '#3A3D43', w: 0.35},
+  ]))});
+  add({seg: 'rear', id: 'battery', bias: 0.6, mesh: box([-8.6, -56, 31], [8.6, -46, 46]), mat: matte('#17181B', '#282A2E', '#565A61'), edge: 0.5, marks: ([1, -1] as const).map((s): Mark => ({pts: [[s * 8.7, -56, 37.6], [s * 8.7, -46, 37.2]], n: [s, 0, 0], open: true, c: '#3E4147', w: 1.2}))});
+  add({seg: 'rear', id: 'shockRes', bias: 3, mesh: pipe3([[8.6, -62, 41], [8.6, -52, 42.4]], 1.8, 1, 10), mat: metal('#26282C', '#4A4E55', '#A3A9B1'), edge: 0.45, marks: [{pts: ring3([8.6, -61.6, 41], [0, 1, 0.14], 1.9, 12), round: true, c: '#B5892E', w: 0.8}]});
+  add(...pair({seg: 'rear', id: 'linkage', bias: 2, mesh: prism([[43, -48.8], [47, -50], [49.8, -47.2], [49.4, -43.4], [46, -41.6], [43, -44]], 3.4, 4.4, 0.3), mat: IRON, edge: 0.45}));
+  add({...m, id: 'throttle', bias: 0.5, mesh: box([-4, -71.6, 59], [4, -62.6, 75.6]), mat: matte('#1A1B1E', '#383B41', '#7A7F87'), edge: 0.5, marks: ([1, -1] as const).flatMap((s): Mark[] => [
+    {pts: ring3([s * 4.1, -67, 71.6], [s, 0, 0], 1.7, 12), n: [s, 0, 0], round: true, fill: '#111214', c: INK, w: 0.3},
+    {pts: [[s * 4.1, -70.4, 61], [s * 4.1, -64.2, 61]], n: [s, 0, 0], open: true, c: '#8C9095', w: 0.7},
+    {pts: [[s * 4.1, -70, 66.6], [s * 4.1, -64.2, 66.6]], n: [s, 0, 0], open: true, c: '#8C9095', w: 0.7},
+  ])});
+  add({...m, id: 'starter', bias: 0.5, mesh: pipe3([[-9.6, -57.6, 66], [9.6, -57.6, 66]], 3.3, 1, 14), mat: matte('#1A1B1E', '#2E3035', '#5E636A'), edge: 0.5});
+  add(...pair({...m, id: 'downtube', bias: 1, mesh: pipe3([[4.5, -87, 107], [6, -62, 102.6], [8, -36, 101], [9, -28, 97]], 1.6, 3, 8), mat: SATIN, edge: 0.5}));
+  add({...m, id: 'bottle', bias: 2.5, mesh: box([9, -62, 93], [11.2, -51, 98.4]), mat: matte('#2A2E33', '#3B4046', '#8A9098'), edge: 0.4});
+  add({...m, id: 'hoseLow', bias: 3, mesh: pipe3([[8, -42, 102], [9.4, -37.4, 98], [9.6, -36.4, 93]], 1.3, 3, 8), mat: BLACK_PLASTIC, edge: 0.4});
+  add({...m, id: 'loom', bias: 4, mesh: pipe3([[9.4, -79, 96], [10.2, -78, 78], [11.6, -75.4, 66], [12, -64, 55.6]], 0.55, 3, 6), mat: dark, edge: 0.3});
+  add({...m, id: 'rearRes', bias: 9, mesh: box([12.2, -64.6, 52.6], [14, -60, 56.2]), mat: matte('#33373D', '#4A4F56', '#C9CDD2'), edge: 0.35});
+  add({...m, id: 'horn', bias: 1, mesh: lathe([0, -84, 104], [0, 0.2, 1], [[0, 3.2], [1.2, 3.4], [2, 2.2], [2.2, 0.2]], 16), mat: dark, edge: 0.4});
   // liquid-cooled single: cylinder canted forward, head with bolts
   const cyl = (u: number, v: number): [number, number] => [82 + u * Math.cos(0.21) - v * Math.sin(0.21), -46 + u * Math.sin(0.21) + v * Math.cos(0.21)];
   add({...m, id: 'cyl', bias: 0, mesh: prism([cyl(-10, 0), cyl(-10, -17), cyl(10, -17), cyl(10, 0)], -8.6, 8.6, 0.6), mat: matte('#202125', '#45484E', '#6A6F77'), edge: 0.6, marks: [-5, -10].flatMap((v): Mark[] => ([1, -1] as const).map((s) => ({pts: [[s * 8.7, cyl(-9, v)[1], cyl(-9, v)[0]], [s * 8.7, cyl(9, v)[1], cyl(9, v)[0]]] as P3[], n: [s, 0, 0] as P3, open: true, c: '#5C6067', w: 0.6})))});

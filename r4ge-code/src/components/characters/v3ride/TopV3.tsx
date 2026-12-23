@@ -117,6 +117,9 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           {gear.glove === 'gauntlet' && <circle cx={s * (gx - 0.6)} cy={gy + 3.4} r={4.4 * limb} fill={look.gloves.base} stroke={INK} strokeWidth={DETAIL} />}
           <circle cx={s * gx} cy={gy} r={4.3} fill={look.gloves.base} stroke={INK} strokeWidth={CONTOUR} />
           <path d={`M${s * gx - 2.4} ${gy - 1.6} L${s * gx + 2.4} ${gy - 1.6}`} stroke={look.gloves.knuckle} strokeWidth={2} />
+          {/* v4: finger gaps over the grip, wrist strap */}
+          <path d={`M${s * gx - 1.5} ${gy - 4} L${s * gx - 1.5} ${gy - 2.7} M${s * gx} ${gy - 4.2} L${s * gx} ${gy - 2.7} M${s * gx + 1.5} ${gy - 4} L${s * gx + 1.5} ${gy - 2.7}`} stroke={INK} strokeWidth={0.4} />
+          <path d={`M${s * gx - 3.4} ${gy + 2.2} L${s * gx + 3.4} ${gy + 2.2}`} stroke={INK} strokeWidth={0.45} opacity={0.75} />
           {s > 0 && has(look, 'red-glove-tab') && <rect x={gx - 1.2} y={gy + 2.2} width={2.4} height={1.6} rx={0.4} fill={V3C.redTab} />}
           {s < 0 && has(look, 'wrist-watch') && (
             <g>
@@ -283,6 +286,11 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
         <path d="M -12.2 -2 C -12 8 -6 14.6 0 14.8 C -4 10 -6 2 -5 -14.4 C -9 -12 -12 -8 -12.2 -2 Z" fill={coolShadow(h.base)} opacity={0.7} />
         <path d="M-11.6 -5 Q0 -20 11.6 -5 Q0 -12 -11.6 -5 Z" fill={h.visor === 'iridescent' || has(look, 'iridescent-visor') ? 'url(#visor-bro)' : 'url(#visor-dark)'} stroke={INK} strokeWidth={DETAIL} />
         <path d="M 0 -6 L 0 13" stroke={h.stripe ?? h.accent} strokeWidth={h.stripe ? 4 : 2.2} />
+        {/* v4 (from above): rear spoiler lip with its exhaust slot, shell seam ring, one crown intake on the centre line */}
+        <path d="M -7.4 11.6 C -3 14.6 3 14.6 7.4 11.6 L 6.4 10 C 2.6 12.4 -2.6 12.4 -6.4 10 Z" fill={coolShadow(h.base)} stroke={INK} strokeWidth={DETAIL} />
+        <path d="M -4.6 11.9 C -1.6 13.2 1.6 13.2 4.6 11.9" fill="none" stroke="#0B0B0D" strokeWidth={0.9} />
+        <path d="M -10.6 3 C -9 9 -4.6 12.4 0 12.6 C 4.6 12.4 9 9 10.6 3" fill="none" stroke={INK} strokeWidth={0.4} opacity={0.35} />
+        {!has(look, 'helmet-cam') && !has(look, 'helmet-fin') && <rect x={-1.5} y={-4.6} width={3} height={1.5} rx={0.5} fill="#0B0B0D" stroke={INK} strokeWidth={0.3} />}
         <path d="M 3 -11 C 7.6 -9 10.6 -5 11 0" stroke={warmRim(h.base)} strokeWidth={1.1} fill="none" opacity={0.9} />
         <path d="M -7 -2 Q -4 -8 2 -9" stroke="#FFFFFF" strokeWidth={1.1} fill="none" opacity={0.6} />
         {has(look, 'retro-goggles') && (

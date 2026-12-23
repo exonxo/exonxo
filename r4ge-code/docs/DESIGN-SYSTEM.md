@@ -49,6 +49,12 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 
 - Helmets never come off. **Never show eyes behind a visor**: mood is body language plus small icons at the head (`Emote`).
 - Full riding gear on everyone.
+- Art pass v4 (gear detail). Three sizes of detail: the outline is a real drawn shape; a raised part (armour, strap, buckle, vent) gets one lit edge and one shadow edge; stitches and tread are thin lines drawn only where the shot is close enough to show them.
+  - Gloves: separate fingers, a hard knuckle shell, a seam at the palm and cuff, a wrist strap with a buckle. Never a plain mitt.
+  - Legs and boots: shaped knee armour with straps, a seam down the leg, a boot shaft with straps and buckles, a toe box, a sole with a heel block, folds at the ankle.
+  - Helmets: neck roll, chin-strap tail, vents with a lit lip, part lines. On the back of a helmet never draw two round or wide openings side by side: they read as eyes. Rear vents are slats stacked at the edges.
+  - The close-ups of the controls (hand on lever, boot on pedal) are in `components/edu4/CloseupArt.tsx`. Ep03b keeps its own older drawing in `episodes/ep03b/scenes/b_insets.tsx`.
+  - Check sheets: `dev-art4-*` (`src/dev/art4.preview.tsx`).
 
 ### Bikes
 All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows them: frame 0 Captain (Ronin), 1 R15, 2 Latif (`cb350rs`), 3 Plan (`classic`, dark green), 4 Creator (`himalayan`, black), 5 Nomad (`xpulse210`). Stills are in `out/R4GE-bike-sheet-*.png`.
@@ -58,6 +64,7 @@ All six cast bikes are drawn in full detail from every angle. `BikeSheet` shows 
 - The solid models and cockpits of Plan's and the Creator's bikes are fixed to the paint they wear in the episodes (green, black). The side and top views still take `livery`.
 - Side and top views are separate drawings. Change a colour or marking in both places.
 - The R15 carries the green claw mark on both sides of the fairing.
+- No daylight through the middle of a bike. Behind the engine and under the seat there is always an inner rear mudguard, airbox, battery box and frame tubes, in the side view and in the solid model. Black parts are told apart by two or three near-black tones, a lit edge and a thin outline, not by colour.
 
 ## 5. Safety rules
 - **A raised fist bent in an L is this group's STOP signal.** Never use a fist as a cheer. Say it is the crew's own signal and that signals must be agreed before the ride.

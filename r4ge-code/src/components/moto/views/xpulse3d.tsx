@@ -98,6 +98,10 @@ export const xpulseParts = ({brake = false, headlight = true, indicator = null}:
   const r: {seg: Seg} = {seg: 'rear'};
   add(...wheelParts({id: 'rw', z: 0, r: RR, hw: 6.4, rim: 24, seg: 'rear', spokes: 'wire', wire: '#B9BDC3', tread: 'knobby', rimMat, spokeMat, disc: {side: 1, r: 12, x: 7.6, petal: true}, caliper: {mat: cal, at: 35}, hubR: 5}));
   add({...r, id: 'inner', mesh: loft([{z: -6, t: -84, b: -70, w: 7.6, n: 4}, {z: 10, t: -82, b: -64, w: 8.4, n: 4}, {z: 30, t: -78, b: -50, w: 8.6, n: 4}, {z: 52, t: -76, b: -44, w: 8.4, n: 4}], 2, 20), mat: flat('#0F1012'), edge: 0.5, bias: -10});
+  // v4: undertray over the tyre, airbox and battery box under the seat (same numbers as the side view)
+  add(arcFender({id: 'undertray', axle: [0, -RR, 0], R: RR + 6.4, a0: 26, a1: 122, w: 8.4, mat: matte('#0E0F11', '#1A1B1E', '#34373D'), seg: 'rear', bias: -4}));
+  add({...r, id: 'airbox', bias: 1, mesh: prism([[22, -77.4], [50, -69], [48.4, -57.6], [44, -54.6], [33, -56], [26, -61.6]], -9, 9, 1.2), mat: matte('#141518', '#24262A', '#474B52'), edge: 0.6, marks: ([1, -1] as const).flatMap((s) => [-70, -66.6, -63.2, -59.8].map((y): Mark => ({pts: [[s * 9.1, y, 27], [s * 9.1, y + 2.6, 40]], n: [s, 0, 0], open: true, c: '#08090A', w: 1})))});
+  add({...r, id: 'battery', bias: 0.6, mesh: box([-8, -55, 30], [8, -45.6, 44]), mat: matte('#17181B', '#282A2E', '#565A61'), edge: 0.5});
   add(arcFender({id: 'rhugger', axle: [0, -RR, 0], R: RR + 1.6, a0: 70, a1: 140, w: 7.4, mat: matte('#101113', '#1D1F22', '#3A3D43'), seg: 'rear', bias: 1}));
   add(...swingarm({poly: [[54, -47.2], [1, -35.3], [-3, -31.9], [1.5, -29.7], [53, -41]], x0: 8.6, x1: 11.2, mat: matte('#141517', '#26282C', '#4A4E55'), RR, sprR: 9.4, front: [60, -40], guard: [[6, -45], [46, -51.6], [47, -48.4], [7, -41.8]]}));
   add(...coilShock('shock', [0, -70, 54], [0, -46, 49], 'rear', metal('#8E1F17', '#D23A2E', '#F08A80'), 3, 7));

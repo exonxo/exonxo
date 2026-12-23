@@ -192,6 +192,22 @@ export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: numb
           {has(look, 'mud-flecks') && <Flecks n={9} x={12} y={6} w={8} h={6} seed={seed} color={V3C.dustDark} opacity={0.85} />}
         </g>
       )}
+      {/* v4: neck roll and chin-strap tail under the shell, rear exhaust vent, brow vent, shell part line, visor seal */}
+      <path d="M -10.6 11.4 C -6.6 12.6 -2 12.2 1.6 13 C 4.6 13.7 8 13.7 11 13 C 10.4 14.8 8.4 15.6 5.6 15.5 C 1 15.3 -5 14.9 -8.6 13.9 C -9.8 13.4 -10.6 12.6 -10.6 11.4 Z" fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} />
+      <path d="M -6.6 12.6 L -6.4 14.4 M -2.4 12.9 L -2.4 14.9 M 2 13.4 L 2 15.3 M 6.4 13.8 L 6.2 15.5" stroke={INK} strokeWidth={0.35} opacity={0.8} />
+      <path d="M -9.4 12.6 C -5 13.6 0 13.4 4 14.2" fill="none" stroke="#4A4D54" strokeWidth={0.35} />
+      <path d="M 3.4 14.6 L 2.6 17 L 4.2 17.3 L 5 14.9 Z" fill="#26282C" stroke={INK} strokeWidth={0.3} />
+      <rect x={2.2} y={16.6} width={2.2} height={1.2} rx={0.4} fill="#B9BEC5" stroke={INK} strokeWidth={0.22} transform="rotate(10 3.3 17.2)" />
+      {!retro && (
+        <g>
+          <path d="M -14.6 -1.2 C -14.2 0.6 -13.4 2.4 -12.2 3.9 L -10.6 3 C -11.6 1.6 -12.2 0.2 -12.6 -1.4 Z" fill="#0B0B0D" stroke={INK} strokeWidth={0.35} />
+          <path d="M -12.2 4.2 L -10.5 3.3" stroke={lightOf(h.base, 0.5)} strokeWidth={0.35} opacity={0.85} />
+          <path d="M 9.2 -11.2 C 10.6 -10.2 11.8 -8.9 12.6 -7.6 L 11.6 -7 C 10.8 -8.2 9.8 -9.3 8.6 -10.2 Z" fill="#0B0B0D" stroke={INK} strokeWidth={0.3} />
+          <path d="M 9.6 -10.4 L 11.6 -8.2" stroke={lightOf(h.accent, 0.5)} strokeWidth={0.3} />
+        </g>
+      )}
+      <path d="M -13.8 6.6 C -9 9.2 -3.6 9.6 1 9.2" fill="none" stroke={INK} strokeWidth={DETAIL * 0.7} opacity={0.4} />
+      <path d="M -5.4 -13.6 C -8.6 -11 -10.6 -7.4 -11 -3.4" fill="none" stroke={INK} strokeWidth={DETAIL * 0.7} opacity={0.35} />
       {/* panel seam + top vent */}
       <path d="M -9.8 9.8 C -11 4 -8.4 -1 -3.8 -1.8" fill="none" stroke={INK} strokeWidth={DETAIL * 0.8} opacity={0.5} />
       {!retro && (

@@ -5,6 +5,7 @@ import {CONTOUR, DETAIL, INK} from '../parts/ink';
 import {lightOf, mix} from '../parts/color';
 import {BootType, GloveType} from './gear';
 import {Flecks, MICRO, V3C, coolShadow, has, stitchOf, warmRim} from './kit';
+import {capsule as tube} from '../../signals/GloveHand';
 
 /** Ankle position for a foot anchor (ball of the foot on the peg): same as parts/BootSide. */
 export const ankleOf = (foot: V): V => [foot[0] - 8, foot[1] - 8.5];
@@ -109,6 +110,10 @@ export const BootV3: React.FC<{look: RiderLook; type: BootType; foot: V; knee: V
       <path d={`M ${p(-14.2, 1)} L ${p(8.8, 1)} C ${p(8.6, 2.4)} ${p(7.6, 3.2 + sole)} ${p(6.5, 3.4 + sole)} L ${p(-13.6, 3.4 + sole)} Z`} fill={INK} />
       {sole > 0.8 &&
         [-12, -9, -6, -3, 0, 3, 6].map((x) => <path key={x} d={`M ${p(x, 3.4 + sole)} l 0.5 0.9 l 1.3 0 l 0.5 -0.9`} fill={INK} stroke={INK} strokeWidth={0.2} />)}
+      {/* v4: heel block and arch, welt line, bevel on the toe box */}
+      <path d={`M ${p(-14, 3 + sole)} L ${p(-7.6, 3 + sole)} L ${p(-7.9, 5 + sole)} L ${p(-13.6, 5 + sole)} Z`} fill={INK} stroke={INK} strokeWidth={0.5} />
+      <path d={`M ${p(-13.6, 1.05)} L ${p(8, 1.05)}`} stroke={lightOf(b.base, 0.3)} strokeWidth={MICRO} opacity={0.7} />
+      <path d={`M ${p(4.4, -6.2)} C ${p(7, -5.2)} ${p(9, -3.6)} ${p(9.6, -1.6)}`} fill="none" stroke={rimC} strokeWidth={0.5} opacity={0.85} />
       {type === 'laced' && <path d={`M ${p(-13.6, 1.2)} L ${p(8.2, 1.2)}`} stroke={lightOf(V3C.goggleStrap, 0.35)} strokeWidth={MICRO} strokeDasharray="0.9 0.8" strokeLinecap="butt" />}
       {/* cut shadow under the arch + warm rim over the toe */}
       <path d={`M ${p(-8.6, -1.6)} L ${p(1, -1.6)} L ${p(1.4, 0.8)} L ${p(-8.8, 0.8)} Z`} fill={sh} opacity={0.85} />
@@ -137,7 +142,7 @@ export const GloveV3: React.FC<{look: RiderLook; type: GloveType; k?: number; to
   const sh = coolShadow(base);
   const rimC = warmRim(base);
   const s = 0.72 + 0.28 * k;
-  const fist = 'M -5.2 -4.8 C 0 -6.6 5.4 -6 6.6 -2.2 C 7.6 1.2 6.6 5.4 2.4 6 C -1.2 6.4 -4.4 5.4 -5.6 4 C -6.2 1 -6.2 -2 -5.2 -4.8 Z';
+  const PALM = 'M -5.4 -4.8 C -2 -6.4 2.4 -6.6 5 -5.2 C 6 -4.2 6 -2.6 5.2 -1.6 L 2.4 -1 C 1 0.6 0.6 3 0.8 4.8 C -1.4 5.8 -4.4 5.4 -5.6 4 C -6.2 1 -6.2 -2 -5.4 -4.8 Z';
   return (
     <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
       {type === 'gauntlet' ? (
@@ -160,18 +165,33 @@ export const GloveV3: React.FC<{look: RiderLook; type: GloveType; k?: number; to
           {detail && <rect x={-7.4} y={-1.6} width={3.4} height={3} rx={0.6} fill={kn} stroke={INK} strokeWidth={0.3} />}
         </g>
       )}
-      {/* fist */}
-      <path d={fist} fill={base} />
-      <path d="M -5.6 1.8 C -2 3.6 3 3.6 7 1.2 C 6.6 4.6 5 6 2.4 6 C -1.2 6.4 -4.4 5.4 -5.6 4 Z" fill={sh} />
-      <path d="M 4.4 -1 C 5.6 0.6 5.6 2.6 4.6 4.6" fill="none" stroke={INK} strokeWidth={DETAIL} />
-      <path d="M 1.8 -0.4 C 2.8 1.2 2.8 3.4 2 5.2" fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
-      <path d="M -0.8 0 C 0 1.6 0 3.6 -0.6 5.4" fill="none" stroke={INK} strokeWidth={MICRO} opacity={0.6} />
-      {/* hard knuckle protector with a bevel */}
-      <path d="M -2.6 -5.6 C 0.6 -7.6 4.8 -7 6.4 -3.8 L 4.6 -2.6 C 3 -4.6 0.4 -5 -2 -3.6 Z" fill={kn} stroke={INK} strokeWidth={DETAIL} />
-      {detail && <path d="M -1.4 -5.6 C 1 -6.8 3.8 -6.4 5.2 -4.4" fill="none" stroke={warmRim(kn)} strokeWidth={0.45} opacity={0.95} />}
-      {/* thumb over the top */}
-      <path d="M -4.4 -3.6 C -1.6 -4.6 1.6 -4 3.4 -2.6" fill="none" stroke={INK} strokeWidth={DETAIL} />
-      <path d={fist} fill="none" stroke={INK} strokeWidth={CONTOUR} />
+      {/* v4 fist: the hand wraps the grip. Back of the hand on top, the near finger curls down the front and tucks
+          under (three joints), the next finger shows behind it, the bar end sits in the middle of the grip */}
+      <path d={tube([5.5, -3.8], [7.6, 0.4], 3.2, 3)} fill={sh} stroke={INK} strokeWidth={DETAIL} />
+      <path d={tube([7.6, 0.4], [5.2, 4.9], 3, 2.8)} fill={sh} stroke={INK} strokeWidth={DETAIL} />
+      <path d={PALM} fill={base} stroke={INK} strokeWidth={CONTOUR} />
+      <path d="M -5.7 1.6 C -3 3 -0.4 3.2 1.4 2.6 L 0.6 5 C -1.4 5.8 -4.4 5.4 -5.6 4 Z" fill={sh} />
+      <circle cx={2.5} cy={1.3} r={2.2} fill="#141416" stroke={INK} strokeWidth={DETAIL} />
+      {detail && <path d="M 1.2 0 A 1.9 1.9 0 0 1 3.6 -0.3" fill="none" stroke="#6A6F77" strokeWidth={0.4} />}
+      <path d={tube([4.7, -4.2], [6.8, 0.2], 3.3, 3.1)} fill={base} stroke={INK} strokeWidth={DETAIL} />
+      <path d={tube([6.8, 0.2], [4.5, 4.5], 3.1, 2.9)} fill={base} stroke={INK} strokeWidth={DETAIL} />
+      <path d={tube([4.5, 4.5], [1.5, 4], 2.8, 2.4)} fill={base} stroke={INK} strokeWidth={DETAIL} />
+      <path d="M 5.2 -3.4 L 6.6 -0.2 L 5 3.6" fill="none" stroke={base} strokeWidth={1.9} />
+      {detail && (
+        <>
+          <path d="M 5.6 -4 L 7.4 -0.2" stroke={rimC} strokeWidth={0.45} opacity={0.9} />
+          <path d="M 5.4 -0.4 L 7.9 0.8 M 3.3 4.9 L 5.4 3.2" stroke={INK} strokeWidth={MICRO} opacity={0.75} />
+          {/* finger armour pad + stretch ribs on the back of the hand, palm seam at the wrist */}
+          <path d="M 5.2 -3.2 L 6.9 -3.7 L 7.7 -1.4 L 6 -0.9 Z" fill={kn} stroke={INK} strokeWidth={0.25} />
+          <path d="M -2.6 -5.2 L -2.2 -3 M -1.2 -5.6 L -0.8 -3.4 M 0.2 -5.8 L 0.6 -3.6" stroke={INK} strokeWidth={MICRO} opacity={0.6} />
+          <path d="M -4.4 -5 C -3.6 -2 -3.6 1.6 -4.5 4.6" fill="none" stroke={stitchOf(base)} strokeWidth={MICRO} strokeDasharray="0.9 0.8" strokeLinecap="butt" />
+        </>
+      )}
+      {/* hard knuckle shell: lit top edge, shadow lip */}
+      <path d="M -1.8 -5.9 C 1.2 -7.8 5 -7.4 6.6 -4.6 L 5 -3.4 C 3.6 -5 1 -5.2 -1.4 -4.2 Z" fill={kn} stroke={INK} strokeWidth={DETAIL} />
+      <path d="M -1 -4.5 C 1.2 -5.3 3.6 -5.1 5.2 -3.7" fill="none" stroke={coolShadow(kn)} strokeWidth={0.55} opacity={0.9} />
+      {detail && <path d="M -0.8 -6 C 1.4 -7 4 -6.8 5.4 -5" fill="none" stroke={warmRim(kn)} strokeWidth={0.45} opacity={0.95} />}
+      <path d="M -4.6 -5 C -1.6 -6.2 1 -6.4 3 -6" fill="none" stroke={rimC} strokeWidth={detail ? 0.5 : 0} opacity={0.8} />
       {detail && has(look, 'red-glove-tab') && (
         <g>
           <path d="M -12.9 -2 L -15.4 -1.4 L -15.2 1.6 L -12.9 1.4 Z" fill={V3C.redTab} stroke={INK} strokeWidth={0.3} />

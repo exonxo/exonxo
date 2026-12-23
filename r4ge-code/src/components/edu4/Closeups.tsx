@@ -1,5 +1,5 @@
 import React from 'react';
-import {LeverArt, PedalArt} from '../../episodes/ep03b/scenes/b_insets';
+import {LeverArt, PedalArt} from './CloseupArt';
 import type {RiderLook} from '../characters/looks';
 import {C4} from './kit';
 

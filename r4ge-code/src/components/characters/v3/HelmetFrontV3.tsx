@@ -70,6 +70,11 @@ export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: num
       </defs>
       {/* neck roll under the shell */}
       <path d="M -8.6 15.6 C -5 18.4 5 18.4 8.6 15.6 L 7.8 19 C 4.4 20.6 -4.4 20.6 -7.8 19 Z" fill="#131416" strokeWidth={DETAIL} />
+      {/* v4: neck roll padding seams with a lit top edge, chin strap with its buckle just under the chin bar */}
+      <path d="M -5 17.4 L -4.6 19.6 M -1.6 17.8 L -1.6 20.1 M 1.6 17.8 L 1.6 20.1 M 5 17.4 L 4.6 19.6" stroke="#34373C" strokeWidth={0.4} />
+      <path d="M -7.2 17.3 C -4 18.9 4 18.9 7.2 17.3" fill="none" stroke="#4A4D54" strokeWidth={0.4} />
+      <path d="M -5.6 19.6 C -2.6 21.4 2.6 21.4 5.6 19.6 L 5.2 21 C 2.4 22.5 -2.4 22.5 -5.2 21 Z" fill="#26282C" strokeWidth={0.4} />
+      <rect x={1.4} y={20.3} width={2.6} height={1.7} rx={0.4} fill="#B9BEC5" strokeWidth={0.3} />
       {/* Chaprii: fin on the crown (behind the shell edge) */}
       {extras && has(look, 'helmet-fin') && (
         <g transform={`translate(${turn * 3.4} ${pc * 1.6})`}>
