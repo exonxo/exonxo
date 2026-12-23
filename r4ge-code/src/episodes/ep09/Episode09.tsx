@@ -6,7 +6,9 @@ import {SvgDefs} from '../../components/fx/SvgDefs';
 import {Vignette} from '../../components/fx/Vignette';
 import {KineticCaptions} from '../../components/hud/KineticCaptions';
 import {ramp} from '../../lib/anim';
+import {AudioManager} from '../../audio/AudioManager';
 import {CAPTION_WORDS} from './captions';
+import {MUSIC, SFX_CUES, VO} from './sound';
 import {SCENES, SCENE_ORDER, VO_LINES, voEnd, voStart, type SceneKey} from './timeline';
 import {ChatOpen} from './scenes/Chat';
 import {RideShots} from './scenes/Ride';
@@ -23,12 +25,14 @@ const CaptionShade: React.FC<{f: number}> = ({f}) => {
 const Overlay: React.FC = () => { const f = useCurrentFrame(); return <><Vignette strength={0.16} inner={0.7} /><CaptionShade f={f} /><KineticCaptions frame={f} words={CAPTION_WORDS} y={1440} /><Grain frame={f} opacity={0.02} /></>; };
 
 /** Ep09 "When a Female Rider Joins the Group": a sketch. Cold open, title card after scene 2, the outro's logo page. */
-export const Episode09: React.FC<Episode09Props> = () => (
+export const Episode09Audio: React.FC<Episode09Props> = ({bgm}) => <AudioManager sfx={SFX_CUES} music={bgm ? MUSIC : MUSIC.filter((m) => m.kind === 'ambience')} vo={VO} bgm={bgm} />;
+export const Episode09: React.FC<Episode09Props> = ({bgm}) => (
   <AbsoluteFill style={{background: COLORS.bg}}>
     <SvgDefs />
     <AbsoluteFill style={{filter: 'contrast(1.04) saturate(1.05)'}}>
       {SCENE_ORDER.map((k) => { const C = SCENE_C[k]; return <Sequence key={k} name={k} from={SCENES[k].from} durationInFrames={SCENES[k].dur}><C /></Sequence>; })}
     </AbsoluteFill>
     <Overlay />
+    <Episode09Audio bgm={bgm} />
   </AbsoluteFill>
 );

@@ -201,7 +201,23 @@ def engine_track():
         y = e7.engine("CHAPRII" if who == "PRIYA" else who, np.array(tr, float)); L = L + y * (1 - max(0, pan[who])); R = R + y * (1 + min(0, pan[who]))
     y = np.stack([L, R]); y = np.tanh(y / 3.0); return (y / max(1e-6, np.abs(y).max()) * 10 ** (-3 / 20)).astype(np.float32)
 
+def censor_vo():
+    """The rant with its beeped word silenced (the beep itself is a cue in sound.ts): public/audio/vo/fx/e9_p07_rant.wav"""
+    import soundfile as sf
+    sc = json.loads((ROOT / "src/episodes/ep09/vo-script.json").read_text()); tm = {l["id"]: l for l in json.loads((ROOT / "src/episodes/ep09/vo-timings.json").read_text())["lines"]}
+    out = ROOT / "public/audio/vo/fx"; out.mkdir(exist_ok=True)
+    for lid, bs in sc.get("beeps", {}).items():
+        y, sr = sf.read(ROOT / f"public/audio/vo/{lid}.wav"); y = y.copy()
+        for b in bs:
+            w = next(w for w in tm[lid]["words"] if w["text"].strip(".,!?").upper() == b["word"].upper())
+            a, z, f = int((w["startSec"] - 0.03) * sr), int((w["endSec"] + 0.01) * sr), int(0.012 * sr)
+            env = np.ones(len(y)); env[a:z] = 0; env[a - f:a] = np.linspace(1, 0, f); env[z:z + f] = np.linspace(0, 1, f)
+            y = (y.T * env).T
+            print("censored", lid, b["word"], round(w["startSec"], 2), round(w["endSec"], 2))
+        sf.write(out / f"{lid}.wav", y, sr)
+
 if __name__ == "__main__":
+    censor_vo()
     up = {}
     for name, fn in (("ep09_ring", ring), ("ep09_slow_clap", slow_clap), ("ep09_lens", lens), ("ep09_cloth", cloth), ("ep09_tray", tray), ("ep09_plate", plate), ("ep09_steps", steps), ("ep09_stand", stand)):
         y, up[name] = e4.run_sfx(name, fn); g.write(g.SFX_DIR / f"{name}.wav", y); print(name, up[name]["peakSec"], up[name]["durationSec"])
