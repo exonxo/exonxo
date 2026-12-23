@@ -13,12 +13,12 @@ import {SCENES, SCENE_ORDER, VO_LINES, voEnd, voStart, type SceneKey} from './ti
 import {ChatOpen} from './scenes/Chat';
 import {ArrivalScene, ConnectionScene, ExpertScene, MeetScene} from './scenes/Meetup';
 import {RideShots} from './scenes/Ride';
-import {RideStop, ShootScene} from './scenes/Shoot';
+import {RideStart, RideStop, ShootScene} from './scenes/Shoot';
 import {BreakingScene, ConciergeScene, SupportScene, TwistScene} from './scenes/Dhaba9';
 
 export type Episode09Props = {bgm: boolean};
 export const EPISODE09_DEFAULTS: Episode09Props = {bgm: true};
-const RideScene: React.FC = () => <><RideShots /><RideStop /></>;
+const RideScene: React.FC = () => <><RideShots /><RideStart /><RideStop /></>;
 const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, meet: MeetScene, arrival: ArrivalScene, connection: ConnectionScene, expert: ExpertScene, ride: RideScene, shoot: ShootScene, concierge: ConciergeScene, breaking: BreakingScene, twist: TwistScene, support: SupportScene};
 /** a soft dark patch under the spoken words, so they read over any picture */
 const CaptionShade: React.FC<{f: number}> = ({f}) => {
