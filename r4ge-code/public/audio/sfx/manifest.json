@@ -725,6 +725,94 @@
   "category": "foley",
   "episode": "ep08"
  },
+ "ep09_cloth": {
+  "file": "audio/sfx/ep09_cloth.wav",
+  "durationSec": 0.619,
+  "energyPeakSec": 0.155,
+  "peakDb": -3.0,
+  "rmsDb": -19.74,
+  "peakSec": 0.1206,
+  "description": "a microfibre cloth: two quick wipes with a faint squeak",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_lens": {
+  "file": "audio/sfx/ep09_lens.wav",
+  "durationSec": 0.362,
+  "energyPeakSec": 0.305,
+  "peakDb": -3.0,
+  "rmsDb": -28.96,
+  "peakSec": 0.3001,
+  "description": "a lens twisted onto a camera: fine ratchet, then the lock click",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_plate": {
+  "file": "audio/sfx/ep09_plate.wav",
+  "durationSec": 0.4,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -23.96,
+  "peakSec": 0.0001,
+  "description": "a steel plate put down",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_ring": {
+  "file": "audio/sfx/ep09_ring.wav",
+  "durationSec": 3.207,
+  "energyPeakSec": 0.115,
+  "peakDb": -3.0,
+  "rmsDb": -16.17,
+  "peakSec": 0.0015,
+  "description": "an original phone ringtone, two rings, small speaker",
+  "category": "ui",
+  "episode": "ep09"
+ },
+ "ep09_slow_clap": {
+  "file": "audio/sfx/ep09_slow_clap.wav",
+  "durationSec": 0.389,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -25.85,
+  "peakSec": 0.0002,
+  "description": "one slow, cupped hand clap in a quiet room",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_stand": {
+  "file": "audio/sfx/ep09_stand.wav",
+  "durationSec": 0.3,
+  "energyPeakSec": 0.135,
+  "peakDb": -3.0,
+  "rmsDb": -18.26,
+  "peakSec": 0.131,
+  "description": "a side stand kicked down and the bike settling on it",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_steps": {
+  "file": "audio/sfx/ep09_steps.wav",
+  "durationSec": 1.017,
+  "energyPeakSec": 0.505,
+  "peakDb": -3.0,
+  "rmsDb": -20.24,
+  "peakSec": 0.0006,
+  "description": "three people hurrying over: a scramble of boot steps",
+  "category": "foley",
+  "episode": "ep09"
+ },
+ "ep09_tray": {
+  "file": "audio/sfx/ep09_tray.wav",
+  "durationSec": 0.7,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -22.89,
+  "peakSec": 0.0003,
+  "description": "a steel tray set down on a wooden table",
+  "category": "foley",
+  "episode": "ep09"
+ },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",
   "durationSec": 0.827,
