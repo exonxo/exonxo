@@ -15,6 +15,7 @@ import {Emote} from '../characters/v3/Emote';
 import {gearOf} from '../characters/v3ride/gear';
 import {has} from '../characters/v3ride/kit';
 import type {RideEmote} from '../characters/v3ride/RiderSideV3';
+import {PriyaBootRear, PriyaLegRearPrint} from '../characters/v3ride/Ep09PriyaRear';
 import {RearBackArt, RearBuild, RearGear, RearHelmetExtras, RearNeck, RearToolRoll, rearBuild, rearIdle} from '../characters/v3ride/RearV3';
 import {Cam, P3, V, a3, cross3, f2, frameMatrix, l3, m3, makeCam, n3, nlerp3, rotZ, s3, smoothClosed, smoothOpen} from './cam';
 
@@ -431,7 +432,9 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel; k?: number; d
   const K = c.p(P(sk.KNEE));
   const A = c.p(P(sk.ANKLE));
   const b = look.boots;
-  const top = c.p(PL([19.4, -62, 62.5])); // boot shaft top (mid-shin)
+  const top0 = c.p(PL([19.4, -62, 62.5])); // boot shaft top (mid-shin)
+  const tall = gearOf(look).boot === 'tall'; // Ep09: the shaft runs up to just under the knee
+  const top: [number, number] = tall ? [top0[0] + (K[0] - top0[0]) * 0.42, top0[1] + (K[1] - top0[1]) * 0.42] : top0;
   const heel = c.p(PL([18.2, -39.5, 53.5]));
   const toe = c.p(PL([18.6, -37.5, 72]));
   const peg0 = c.p(PL([14, -37, 55]));
@@ -446,6 +449,7 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel; k?: number; d
     <g strokeLinecap="round" strokeLinejoin="round">
       <Limb pts={[H, K]} w={15.6 * k} fill={look.pants} />
       <Limb pts={[K, A]} w={13 * k} fill={look.pants} />
+      {gearOf(look).pants === 'print' && <PriyaLegRearPrint look={look} H={H} K={K} A={A} k={k} s={s} />}
       {/* footpeg */}
       <line x1={peg0[0]} y1={peg0[1]} x2={peg1[0]} y2={peg1[1]} stroke={INK} strokeWidth={3 + CONTOUR * 2} />
       <line x1={peg0[0]} y1={peg0[1]} x2={peg1[0]} y2={peg1[1]} stroke="#34373C" strokeWidth={3} />
@@ -459,6 +463,7 @@ const Leg: React.FC<{c: Cam; look: RiderLook; s: -1 | 1; sk: Skel; k?: number; d
       <path d={`M ${heel[0] - w1 + 1} ${heel[1] - 3.4} C ${heel[0] - 2} ${heel[1] - 4.6} ${heel[0] + 2} ${heel[1] - 4.6} ${heel[0] + w1 - 1} ${heel[1] - 3.4}`} fill="none" stroke={INK} strokeWidth={DETAIL} opacity={0.7} />
       <path d={`M ${heel[0] - w1 + 0.4} ${heel[1] + 2.4} C ${heel[0] - 2} ${heel[1] + 3.6} ${heel[0] + 2} ${heel[1] + 3.6} ${heel[0] + w1 - 0.4} ${heel[1] + 2.4}`} fill="none" stroke={INK} strokeWidth={2.2} />
       <path d={`M ${top[0] + w0 - 1.4} ${top[1] + 3.4} L ${heel[0] + w1 - 1} ${heel[1] - 4}`} stroke={rimB} strokeWidth={0.7} opacity={0.8} />
+      {tall && <PriyaBootRear look={look} top={top} heel={heel} s={s} />}
       {gearOf(look).pants === 'denim' && (
         // ordinary jeans fall over the boot: hem at the ankle, not a tall shaft
         (() => {

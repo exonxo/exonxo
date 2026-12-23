@@ -8,6 +8,7 @@ import {Flecks, MICRO, V3C, coolShadow, has, warmRim} from './kit';
 import {lookSeed} from './acting';
 import {HelmetX} from '../parts/HelmetX';
 import {HelmetSideEp08} from './HelmetSideEp08';
+import {PriyaHelmetSide} from './Ep09PriyaSide';
 
 /**
  * ART-V3 side helmet (facing RIGHT, origin = head centre, same size / neck pivot as parts/HelmetSide).
@@ -86,6 +87,7 @@ export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: numb
   const h = look.helmet;
   // the Ep08 shells (retro / motocross / sport) are their own drawings
   if (h.style === 'retro' || h.style === 'motocross' || h.style === 'sport') return <HelmetSideEp08 look={look} frame={frame} tilt={tilt} turn={turn} />;
+  if (h.style === 'fighter') return <PriyaHelmetSide look={look} frame={frame} tilt={tilt} turn={turn} />; // Ep09
   const seed = lookSeed(look);
   const sh = coolShadow(h.base);
   const adv = h.style === 'adventure';

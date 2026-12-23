@@ -12,6 +12,7 @@ import {RideActingProps, lookSeed, useRideActing} from './acting';
 import {RideSidePose, bend2, rideBuild, rideHeadTilt, rideIdle, ridePose, rideSlump} from './build';
 import {Gear, gearOf} from './gear';
 import {HelmetSideV3} from './HelmetSideV3';
+import {PriyaLegPrintSide, PriyaPackSide, PriyaSeatSide, PriyaStrapsSide, PriyaTorsoSide} from './Ep09PriyaSide';
 import {Flecks, LimbV3, MICRO, Stitch, V3C, Zip, coolShadow, farTone, has, stitchOf, warmRim} from './kit';
 import {BootV3, CoverBrake, GloveV3, ankleOf, bootHeight} from './partsSide';
 
@@ -257,6 +258,7 @@ const LegV3: React.FC<{look: RiderLook; gear: Gear; hip: V; knee: V; foot: V; k:
   return (
     <g {...S}>
       <LimbV3 pts={[hip, knee, gear.pants === 'denim' ? add(ankle, mul(sd, -7)) : ankle]} w={[wT, wS]} fill={pants} />
+      {gear.pants === 'print' && <PriyaLegPrintSide look={look} hip={hip} knee={knee} ankle={ankle} wT={wT} wS={wS} />}
       {/* ordinary jeans: worn-in fade along the top of the thigh and down the shin */}
       {gear.pants === 'denim' && (
         <path d={`${L(P(hip, top, wT * 0.26, td, 12), P(knee, top, wT * 0.2, td, -5))} ${L(P(knee, front, wS * 0.2, sd, 8), P(knee, front, wS * 0.18, sd, shinLen * 0.55))}`} stroke={lightOf(pants, 0.2)} strokeWidth={3.4 * k} opacity={0.6} />
@@ -419,6 +421,7 @@ const torsoGeo = (T: number, gear: Gear, depth: number, belly: number, slump: nu
 const BackGear: React.FC<{look: RiderLook; g: TorsoGeo; frame: number}> = ({look, g, frame}) => {
   const {T} = g;
   const j = look.jacket;
+  if (has(look, 'hydration-pack')) return <PriyaPackSide look={look} g={g} />; // Ep09
   if (has(look, 'camera-backpack')) {
     const pack = look.helmet.accent;
     const pk = coolShadow(pack);
@@ -629,6 +632,7 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
             <path d={`M -30 ${-T * 0.4} C -10 ${-T * 0.43} 8 ${-T * 0.43} 30 ${-T * 0.4}`} fill="none" stroke="#E9EEF2" strokeWidth={2.2} />
           </>
         )}
+        {cut === 'ridetop' && <PriyaTorsoSide look={look} g={g} />}
         {/* ---------- one flat COOL cut shadow: the back, away from the sun */}
         <path d={`M -34 14 L -34 ${-T - 10} C -12 ${-T - 2} ${xbMid + 5.4} ${-T * 0.6} ${xbLow + 5.6} -10 C ${xbLow + 5.6} -4 -7 4 -2 14 Z`} fill={sh} opacity={0.92} />
         {/* shadow the near arm throws on the ribs + under the chest / belly (volume) */}
@@ -643,6 +647,7 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
           [0.82, 0.68, 0.54, 0.4].map((t) => <path key={t} d={`M ${xbMid - 2} ${-T * t} C ${xbMid + 3} ${-T * t - 1} ${xbMid + 4.6} ${-T * t + 3} ${xbMid + 3.4} ${-T * t + 6.4}`} fill="none" stroke={lightOf(j.base, 0.2)} strokeWidth={0.45} />)}
         {/* ---------- pants below the hem */}
         <path d={`M -26 ${-3.4 + hem} C -8 ${-5.4 + hem} 4 ${-6 + hem} 22 ${-7 + hem} L 22 22 L -26 22 Z`} fill={look.pants} />
+        {cut === 'ridetop' && <PriyaSeatSide look={look} hem={hem} clip={`${uid}-torso`} />}
         <path d={`M -26 ${-3.4 + hem} C -8 ${-5.4 + hem} 4 ${-6 + hem} 22 ${-7 + hem} L 22 ${-4.4 + hem} C 4 ${-3.4 + hem} -8 ${-2.8 + hem} -26 ${-0.8 + hem} Z`} fill={coolShadow(look.pants)} opacity={0.9} />
         <path d={`M -26 ${-3.4 + hem} C -8 ${-5.4 + hem} 4 ${-6 + hem} 22 ${-7 + hem}`} fill="none" stroke={INK} strokeWidth={CONTOUR} />
         {cut === 'hoodie' ? (
@@ -778,6 +783,7 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
         </>
       )}
       {/* ---------- straps and things worn over the jacket */}
+      {extras && has(look, 'hydration-pack') && <PriyaStrapsSide look={look} g={g} />}
       {extras && has(look, 'camera-backpack') && (
         <g>
           <path d={`M ${xbUp + 5} ${-T - 3} C -2 ${-T - 2} 4 ${-T * 0.7} 2 ${-T * 0.35} C 0 ${-T * 0.15} -6 -8 ${xbLow + 3} -6`} fill="none" stroke={INK} strokeWidth={5.4} />

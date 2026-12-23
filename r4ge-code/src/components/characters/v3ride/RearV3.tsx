@@ -1,4 +1,5 @@
 import React from 'react';
+import {PriyaRearBackArt, PriyaRearGear} from './Ep09PriyaRear';
 import {Mood, RiderLook} from '../looks';
 import {CONTOUR, DETAIL, INK} from '../parts/ink';
 import {lightOf, mix} from '../parts/color';
@@ -50,6 +51,7 @@ const REAR_POSTURE: Record<string, Partial<RearBuild>> = {
   chaprii: {kneeOut: 5.5, elbowOut: 1, headUp: -1.5},
   nomad: {back: 5, drop: -1.4, kneeOut: 2.5, elbowOut: 0.3, headUp: 0.6},
   hunter: {shrug: 1.8, round: 1, headFwd: 2, kneeOut: -1.6, elbowOut: -0.3},
+  priya: {kneeOut: -1.4, elbowOut: -0.2, headUp: 0.6}, // Ep09: tidy, knees on the tank, head up
 };
 
 export const rearBuild = (look: RiderLook, mood?: Mood): RearBuild => {
@@ -92,6 +94,7 @@ export const RearBackArt: React.FC<ArtProps> = ({look, frame, hwS, hwW, dust = 0
   const w = (y: number) => hwW + (hwS - hwW) * Math.max(0, Math.min(1, (-97 - y) / 35));
   return (
     <g {...S}>
+      {cut === 'ridetop' && <PriyaRearBackArt look={look} hwS={hwS} hwW={hwW} />}
       {cut === 'fitted' && (
         <g>
           {[-1, 1].map((s) => (
@@ -255,6 +258,7 @@ export const RearBackArt: React.FC<ArtProps> = ({look, frame, hwS, hwW, dust = 0
 export const RearGear: React.FC<ArtProps> = ({look, frame, hwS, hwW}) => {
   const j = look.jacket;
   const seed = lookSeed(look);
+  if (has(look, 'hydration-pack')) return <PriyaRearGear look={look} hwS={hwS} hwW={hwW} />; // Ep09
   if (has(look, 'camera-backpack')) {
     const pack = look.helmet.accent;
     const pk = coolShadow(pack);

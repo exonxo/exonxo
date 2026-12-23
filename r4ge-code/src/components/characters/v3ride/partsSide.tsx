@@ -6,11 +6,12 @@ import {lightOf, mix} from '../parts/color';
 import {BootType, GloveType} from './gear';
 import {Flecks, MICRO, V3C, coolShadow, has, stitchOf, warmRim} from './kit';
 import {capsule as tube} from '../../signals/GloveHand';
+import {PriyaBootSide} from './Ep09PriyaSide';
 
 /** Ankle position for a foot anchor (ball of the foot on the peg): same as parts/BootSide. */
 export const ankleOf = (foot: V): V => [foot[0] - 8, foot[1] - 8.5];
 
-const BOOT_H: Record<BootType, number> = {touring: 16.5, laced: 12.5, adv: 19.5, shoe: 6.5, race: 17, mx: 22, pull: 9.5};
+const BOOT_H: Record<BootType, number> = {touring: 16.5, laced: 12.5, adv: 19.5, shoe: 6.5, race: 17, mx: 22, pull: 9.5, tall: 25};
 export const bootHeight = (t: BootType) => BOOT_H[t];
 
 /**
@@ -20,6 +21,7 @@ export const bootHeight = (t: BootType) => BOOT_H[t];
  * `pitch` (deg) drops the toe about the ankle (a foot dangling off the peg). `dust` 0..1.
  */
 export const BootV3: React.FC<{look: RiderLook; type: BootType; foot: V; knee: V; k?: number; dust?: number; pitch?: number; seed?: number}> = ({look, type, foot, knee, k = 1, dust = 0, pitch = 0, seed = 1}) => {
+  if (type === 'tall') return <PriyaBootSide look={look} foot={foot} knee={knee} k={k} pitch={pitch} />; // Ep09
   const b = look.boots;
   const ankle = ankleOf(foot);
   const d = norm(sub(knee, ankle));
