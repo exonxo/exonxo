@@ -616,10 +616,10 @@
  },
  "ep08_engine": {
   "file": "audio/sfx/ep08_engine.wav",
-  "durationSec": 103.8,
-  "energyPeakSec": 80.975,
+  "durationSec": 104.6,
+  "energyPeakSec": 81.725,
   "peakDb": -3.0,
-  "rmsDb": -23.81,
+  "rmsDb": -24.0,
   "peakSec": 0,
   "description": "the five engines of Ep08, driven by the animated revs",
   "category": "engine",

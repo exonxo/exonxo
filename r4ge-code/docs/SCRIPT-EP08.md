@@ -8,11 +8,11 @@ A comedy sketch, not a lesson. One takeaway: "You don't have to join every ride.
 - Voices: Serial Canceller = test A (mani), Weather Scientist = test B (amit), the wife = test C (kavitha).
 - The Permission Pending Guy whispers one word, "...Nowhere.", before he closes the door.
 - The two silent riders who make it five: Newbie (Hunter) and the Creator (Himalayan). Riding order: Captain, Newbie, Latif, Creator, Classic.
-- Trims accepted: the chat opens for 5 s, the Classic rider's answer in scene 5 is the shorter one, the riding montage is 3.5 s.
+- Trims accepted at first: the chat opens for 5 s, the Classic rider's answer in scene 5 is the shorter one, the riding montage is 3.5 s. After the first cut only the shorter answer was kept: the chat now opens for 7.3 s and the montage runs 4.6 s.
 - No reference photos from the client: the three new bikes are checked against pictures found on the internet.
 
 ## Length
-84 s (2,526 frames) with the recorded voices. Timings below are the storyboard's estimates; the real ones are printed by `npx tsx scripts/ep08-docs.ts`.
+105 s (3,138 frames) in the second cut. The first cut was 84 s; the client found it too fast to understand, so every text beat was lengthened and the trims below were withdrawn. Timings below are the storyboard's estimates; the real ones are printed by `npx tsx scripts/ep08-docs.ts`.
 
 ## Cast
 | Rider | Motorcycle | Voice | In this episode |
