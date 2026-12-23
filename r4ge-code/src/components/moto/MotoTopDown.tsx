@@ -628,6 +628,44 @@ const SPEC: Record<BikeVariant, TD> = {
     exhaust: {x: 17, y0: half('hunter350') - 52, y1: half('hunter350') - 1, w: 13.4, fill: '#1C1D20'},
     extra: hunterTopDetail((x) => +(half('hunter350') - x).toFixed(2)),
   },
+  // ---- Ep08: placeholders on the roadster outline with the bike's own size and paint, so the type is complete.
+  // These three bikes are only seen parked from the side so far; their own top views are not drawn yet.
+  scrambler400x: {
+    ...make('scrambler400x', 'speed400'),
+    frontTyre: [10, 2 * BIKE.scrambler400x.frontR],
+    rearTyre: [14, 2 * BIKE.scrambler400x.rearR],
+    bodyFill: '#F1F1EC',
+    bodyShade: '#B9BCC0',
+    frontFill: '#1B1C1F',
+    fenderFill: '#F1F1EC',
+    forkFill: '#1E1F22',
+    stripe: '#1B1C1F',
+    stripeW: 1,
+  },
+  guerrilla450: {
+    ...make('guerrilla450', 'speed400'),
+    frontTyre: [12, 2 * BIKE.guerrilla450.frontR],
+    rearTyre: [16, 2 * BIKE.guerrilla450.rearR],
+    bodyFill: '#7A5A3C',
+    bodyShade: '#4A3420',
+    frontFill: '#1B1C1F',
+    fenderFill: '#1B1C1F',
+    forkFill: '#1E1F22',
+    stripe: '#C9CDD2',
+    stripeW: 0.8,
+  },
+  rtr310: {
+    ...make('rtr310', 'speed400'),
+    frontTyre: [11, 2 * BIKE.rtr310.frontR],
+    rearTyre: [15, 2 * BIKE.rtr310.rearR],
+    bodyFill: '#17181B',
+    bodyShade: '#060607',
+    frontFill: '#17181B',
+    fenderFill: '#17181B',
+    forkFill: '#C9A23A',
+    stripe: '#2A2C30',
+    stripeW: 1,
+  },
 };
 SPEC.sport.noseStripe = true;
 
