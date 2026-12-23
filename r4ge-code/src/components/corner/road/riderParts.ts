@@ -1,6 +1,6 @@
 import type {P3} from '../../signals/cam';
 import {a3, cross3, dot3, l3, m3, n3, s3} from '../../signals/cam';
-import {CAPTAIN, CHAPRII, CREATOR, HUNTER, LATIF, PLAN} from '../../characters/looks';
+import {CAPTAIN, CHAPRII, CREATOR, HUNTER, LATIF, PLAN, PRIYA} from '../../characters/looks';
 import type {RiderLook} from '../../characters/looks';
 import {gridMesh} from '../../moto/views/mesh';
 import type {Mesh} from '../../moto/views/mesh';
@@ -12,7 +12,7 @@ import type {Mark, Mat, Part, SteerAxis} from '../../moto/views/Model';
  * origin = rear tyre contact), so he is painted, sorted and leaned by the same renderer as the bike (moto/views/Model).
  * Helmet on, visor opaque, no eyes, full gear. No knee out: knees stay on the tank, body in line with the bike.
  */
-export type ChaseWho = 'LATIF' | 'CAPTAIN' | 'CHAPRII' | 'CREATOR' | 'PLAN' | 'HUNTER';
+export type ChaseWho = 'LATIF' | 'CAPTAIN' | 'CHAPRII' | 'CREATOR' | 'PLAN' | 'HUNTER' | 'PRIYA';
 export type ChaseBike = 'cb350rs' | 'ronin' | 'r15' | 'himalayan' | 'classic' | 'hunter350';
 export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {
   LATIF: {look: LATIF, bike: 'cb350rs'},
@@ -21,6 +21,7 @@ export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {
   CREATOR: {look: CREATOR, bike: 'himalayan'},
   PLAN: {look: PLAN, bike: 'classic'},
   HUNTER: {look: HUNTER, bike: 'hunter350'},
+  PRIYA: {look: PRIYA, bike: 'r15'}, // Ep09; her bike's paint is the `livery` of her GroupRiderDef
 };
 
 /** where the rider meets each bike (cm) */

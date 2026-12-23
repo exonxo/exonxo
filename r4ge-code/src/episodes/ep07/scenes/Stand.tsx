@@ -383,20 +383,20 @@ export const Fix: React.FC = () => {
         {Array.from({length: 14}, (_, i) => <path key={i} d={`M 0 ${i * 150} H 1080`} stroke="#B3B9C0" strokeWidth={4} />)}
         {Array.from({length: 8}, (_, i) => <path key={i} d={`M ${i * 150 + 30} 0 V 1920`} stroke="#B3B9C0" strokeWidth={4} />)}
         <rect x={COL - 92} y={slotY(0) - 106} width={184} height={192 * 6 + 20} rx={18} fill="#B7BDC4" />
-        {ORDER_GOOD.map((who, i) => { const in_ = f >= FIX_AT[who] + ROLL; return (
+        {ORDER_GOOD.map((who0, i) => { const who = who0 as Who; const in_ = f >= FIX_AT[who] + ROLL; return (
           <g key={who}>
             <rect x={COL - 76} y={slotY(i) - 91} width={152} height={182} rx={12} fill={in_ ? '#E4F3E8' : '#D7DBDF'} stroke={in_ ? C4.good : '#8D949C'} strokeWidth={6} strokeDasharray={in_ ? undefined : '18 12'} />
             <circle cx={COL - 124} cy={slotY(i)} r={34} fill={in_ ? C4.good : C4.ink} /><T x={COL - 124} y={slotY(i) + 16} t={`${i + 1}`} size={44} face="head" fill="#FFFFFF" rc={`f-${i}`} />
           </g>
         ); })}
-        {ORDER_GOOD.map((who, i) => {
+        {ORDER_GOOD.map((who0, i) => { const who = who0 as Who;
           const [x0, y0, r0] = START[who];
           const k = who === 'CAPTAIN' ? 1 : ramp(f, FIX_AT[who], FIX_AT[who] + ROLL, EASE.inOut);
           const x = mix(x0, COL, k), y = mix(y0, slotY(i), k * k * (3 - 2 * k)) ;
           const r = mix(r0, 0, ramp(k, 0.5, 1));
           return <g key={who} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(0.84)`}><ellipse cx={8} cy={4} rx={40} ry={106} fill="rgba(0,0,0,0.2)" /><MotoTopDown {...BIKE_OF[who]} look={who === 'CAPTAIN' ? null : LOOK[who]} frame={f} headlight={false} /></g>;
         })}
-        {ORDER_GOOD.map((who, i) => <Pill key={who} x={COL + 214} y={slotY(i)} t={who === 'HUNTER' ? 'HUNTER' : NAME[who]} size={32} face="head" bg={who === 'HUNTER' ? C4.red : C4.ink} k={pk(f, FIX_AT[who] + ROLL - 4, 7)} rc={`f-n${i}`} />)}
+        {ORDER_GOOD.map((who0, i) => { const who = who0 as Who; return <Pill key={who} x={COL + 214} y={slotY(i)} t={who === 'HUNTER' ? 'HUNTER' : NAME[who]} size={32} face="head" bg={who === 'HUNTER' ? C4.red : C4.ink} k={pk(f, FIX_AT[who] + ROLL - 4, 7)} rc={`f-n${i}`} />; })}
         <Inset cx={212} cy={540} r={172} k={pk(f, 0, 7)}>
           <rect x={-400} y={-400} width={800} height={800} fill="#E9D9B8" />
           <g transform="translate(0 350) scale(2.3)"><RiderFront look={LOOK.CAPTAIN} frame={f} pose={said} headTurn={0.55} tic={false} /></g>

@@ -313,7 +313,7 @@ export const PRIYA_PANTS = {
 } as const;
 export type PriyaPants = keyof typeof PRIYA_PANTS;
 export const PRIYA_NEON: string = PRIYA_NEONS.lime;
-export const PRIYA_PANTS_KIND: PriyaPants = 'tiger';
+export const PRIYA_PANTS_KIND: PriyaPants = 'leopard';
 /** the mirrored visor: blue shading to violet, fully opaque (trait `blue-mirror-visor`, painted by the Ep09 helmet
  *  drawings; the look's `visor` stays 'dark' for every generic fallback) */
 export const PRIYA_VISOR = {a: '#2438E8', b: '#7A2CE0', hi: '#7FB4FF'} as const;

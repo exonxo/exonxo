@@ -219,7 +219,7 @@ const speedAt = (keys: Key[], t: number) => {
   return keys[keys.length - 1][1];
 };
 /** illustration gearing (km/h per 1000 rpm in top gear, idle); anyone not listed gets the middle of the road */
-const GEAR: Partial<Record<ChaseWho, [number, number]>> = {CAPTAIN: [17.6, 1400], LATIF: [21.4, 1200], CREATOR: [18.4, 1300], CHAPRII: [12.2, 1500], HUNTER: [20.3, 1150], PLAN: [21.2, 1050]};
+const GEAR: Partial<Record<ChaseWho, [number, number]>> = {CAPTAIN: [17.6, 1400], LATIF: [21.4, 1200], CREATOR: [18.4, 1300], CHAPRII: [12.2, 1500], PRIYA: [12.2, 1500], HUNTER: [20.3, 1150], PLAN: [21.2, 1050]};
 /**
  * 1 on a straight, 0 in a bend: the stagger closes to single file well before each bend and opens again after it.
  * A table at 1 m steps, smoothed twice over 30 m, so a rider drifts across his lane over some 60 m and never darts.

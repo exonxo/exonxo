@@ -8,7 +8,7 @@ import {sampleOf, type GroupRider} from '../group';
 import {B, lWordOf, type SceneKey} from '../timeline';
 
 export {Cam, Place, FrameSvg} from '../../ep01/scenes/common';
-export type Who = ChaseWho;
+export type Who = Exclude<ChaseWho, 'PRIYA'>;
 export const LOOK: Record<Who, RiderLook> = {CAPTAIN, LATIF, CHAPRII, CREATOR, PLAN, HUNTER};
 export const BIKE_OF: Record<Who, {variant: BikeVariant; livery?: string}> = {
   CAPTAIN: {variant: 'ronin'}, LATIF: {variant: 'cb350rs'}, CHAPRII: {variant: 'r15'},
@@ -26,7 +26,7 @@ export const Flash: React.FC<{k: number; color?: string}> = ({k, color = '#FFFFF
 
 /** the group at one frame of its ride */
 export const ridersAt = (g: GroupRider[], clock: number): GroupRiderDef[] => g.map((r) => ({who: r.who, sample: sampleOf(r, clock)}));
-export const headOf = (g: GroupRider[], who: Who, clock: number, cam: RoadCam) => riderAnchors(who, sampleOf(g.find((r) => r.who === who)!, clock), cam);
+export const headOf = (g: GroupRider[], who: ChaseWho, clock: number, cam: RoadCam) => riderAnchors(who, sampleOf(g.find((r) => r.who === who)!, clock), cam);
 
 /** Label pinned above a rider's helmet with a short stem. */
 export const Pin: React.FC<{p: {x: number; y: number; visible?: boolean}; t: string; k?: number; size?: number; bg?: string; fg?: string; dx?: number; dy?: number; rc: string}> = ({p, t, k = 1, size = 34, bg = C4.ink, fg, dx = 0, dy = -74, rc}) => {

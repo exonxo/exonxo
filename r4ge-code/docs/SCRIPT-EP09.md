@@ -33,14 +33,14 @@ A comedy sketch, not a lesson. The joke is on the three men; never on Priya. No 
 - The profile on the Creator's phone shows the name, a tick and "1M followers". No @handle.
 - Length: aim for 3:00 to 3:30. Every line stays; the mime in scenes 3, 6 and 7 and the ride are kept tight.
 
-## Still open (client, from the design sheets)
-- Bike paint: pink fairings (brief) or matt grey with pink wheels (reference).
-- Pants: tiger stripes (brief) or leopard print (reference).
+## Client's choices from the design sheets (23 December 2026)
+- Bike: A, matt grey with hot pink wheels and the pink-to-blue slash (`r15`, livery `greypink`), true to the reference. The all-pink livery `pink` stays in the code, unused.
+- Rider: B, fluorescent yellow-green neon with leopard-print pants, as on the reference gear (the defaults of `PRIYA` in `looks.ts`). The client first chose tiger stripes (A), then changed to leopard the same day.
 
 ## Cast
 | Rider | Motorcycle | Voice | In this episode |
 |---|---|---|---|
-| Dharma Priya (new) | R15, custom paint | neha 1.0 | the new rider; competent, amused |
+| Dharma Priya (new) | R15, matt grey with pink wheels | neha 1.0 | the new rider; competent, amused |
 | R15 rider | black and blue R15 | vijay 1.2 | "special connection", volunteers for everything |
 | Creator | Himalayan | sunny 1.15 | turns the ride into her photoshoot |
 | Late Latif | CB350RS | ashutosh 0.9 | 30 minutes early; her personal waiter |

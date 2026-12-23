@@ -19,6 +19,7 @@ const GEARS: Record<ChaseWho, {k: number[]; idle: number; up: number}> = {
   LATIF: {k: [0, 8.2, 12.6, 17.0, 21.4], idle: 1200, up: 3300},
   CREATOR: {k: [0, 6.9, 10.7, 14.6, 18.4], idle: 1300, up: 4000},
   CHAPRII: {k: [0, 4.9, 7.4, 9.9, 12.2], idle: 1500, up: 6800},
+  PRIYA: {k: [0, 4.9, 7.4, 9.9, 12.2], idle: 1500, up: 6800},
   HUNTER: {k: [0, 7.7, 12.0, 16.2, 20.3], idle: 1150, up: 3300},
   PLAN: {k: [0, 8.0, 12.4, 16.8, 21.2], idle: 1050, up: 3000},
 };

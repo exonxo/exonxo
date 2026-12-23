@@ -28,6 +28,7 @@ const BODY: Record<ChaseWho, Body> = {
   CREATOR: {sh: 0.92, w: 0.92, d: 0.9, limb: 0.9, torso: 1.02, tilt: -11, slump: 0.2, neck: 1.6},
   PLAN: {sh: 1.05, w: 1.08, d: 1.1, limb: 1.06, torso: 0.99, tilt: -10, slump: 0.1, neck: -0.8},
   HUNTER: {sh: 0.98, w: 0.96, d: 0.94, limb: 0.96, torso: 0.99, tilt: -7, slump: 0, neck: 0.4},
+  PRIYA: {sh: 0.9, w: 0.9, d: 0.92, limb: 0.92, torso: 0.95, tilt: 16, slump: 0, neck: 0},
 };
 /** jacket rings from the seat up, about a hip at y −90, z 40 */
 const ROWS: [y: number, z: number, rx: number, rz: number, n: number, shoulder: boolean][] = [
@@ -169,6 +170,16 @@ export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Fast
     pack(13.4, 16.5, 7, -116 - up * 0.5, '#3B4A56', '#F2C230');
     strap('sR', 58, 70, '#2A353E'); strap('sL', 110, 122, '#2A353E');
   }
+  if (who === 'PRIYA') {
+    // slim hydration pack, black with her neon: chevron and side piping (the same pack as in the drawn views)
+    const neon = look.gloves.knuckle, pc = pack(11.6, 17.5, 5.6, -117 - up * 0.5, '#17181C', neon), N: P3 = [0, 0, -1], z = pc[2] - 5.7;
+    add({id: 'rPackNeon', bias: 6, at: pc, mesh: {v: [], f: [], smooth: false}, mat: cloth(neon), edge: 0, marks: [
+      {pts: [[-6.4, pc[1] - 7, z], [0, pc[1] - 2.6, z - 0.2], [6.4, pc[1] - 7, z]], n: N, open: true, c: neon, w: 2.2},
+      {pts: [[-9.6, pc[1] - 11, z + 1.2], [-10.2, pc[1] + 9, z + 1.2]], n: N, open: true, round: true, c: neon, w: 1.1},
+      {pts: [[9.6, pc[1] - 11, z + 1.2], [10.2, pc[1] + 9, z + 1.2]], n: N, open: true, round: true, c: neon, w: 1.1},
+    ]});
+    strap('sR', 58, 68, '#101114'); strap('sL', 112, 122, '#101114');
+  }
   if (who === 'HUNTER') {
     // hood, down, with its paler lining
     add({id: 'rHood', bias: 3, mesh: blob(T.map([0, -139 - up, 53.6 - back]), 11, 6.6, 5.4), mat: jacket, edge: 0.7});
@@ -225,7 +236,7 @@ export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Fast
   // visor: rubber rim, then one opaque curved pane. Taller in the middle, tapering to the hinges
   const vis = (e: number, drop: number) => (t: number) => e - drop * Math.pow(Math.abs(t) / 84, 2.4);
   piece('hRim', vis(30, 10), vis(-15, -5), -86, 86, black, 1.012, 0.3, 5);
-  const V = who === 'CHAPRII' ? VISOR.mirror : VISOR.dark;
+  const V = who === 'CHAPRII' ? VISOR.mirror : who === 'PRIYA' ? {pane: '#2438E8', lit: '#5A34E4', sky: '#7A2CE0', glint: '#7FB4FF'} : VISOR.dark;
   piece('hVisor', vis(27, 10), vis(-12, -5), -81, 81, matte(V.pane, V.lit), 1.03, 0.35, 7);
   piece('hSky', vis(25, 9.5), vis(17, 11), -74, 74, flat(V.sky), 1.034, 0, 2);
   piece('hGlint', vis(23, 9.5), vis(19.6, 10.5), 22, 58, flat(V.glint, 0.8), 1.038, 0, 1);
@@ -249,6 +260,12 @@ export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): Fast
     for (const s of [-1, 1]) piece('hSlash' + s, (t) => 4 + (Math.abs(t) - 100) * 0.35, (t) => -8 + (Math.abs(t) - 100) * 0.5, s * 100, s * 150, flatM(look.helmet.accent), 1.012, 0, 2);
     const pl: [number, number][] = [[0, -23.4], [-9, -24], [-16.4, -19.4], [-15.4, -15], [-11, -17], [-5, -21]];
     add({id: 'hFin', at: head([0, -22, -14]), bias: 3, mesh: mapMesh(prism(pl, -2.6, 2.6, 0.5), head), mat: flatM(look.helmet.accent), edge: 0.5});
+  }
+  if (who === 'PRIYA') {
+    // one neon panel sweeping back from each cheek, and a neon chevron on the back of the shell
+    const neon = flatM(look.helmet.stripe ?? '#D8F022');
+    for (const s of [-1, 1]) piece('hSweep' + s, (t) => -30 + (Math.abs(t) - 60) * 0.62, (t) => -46 + (Math.abs(t) - 60) * 0.5, s * 62, s * 150, neon, 1.014, 0, 2);
+    for (const d of [1, -1]) piece('hChev' + d, (t) => 12 - d * (t - 180) * 0.55 + 5, (t) => 12 - d * (t - 180) * 0.55 - 5, d > 0 ? 180 : 150, d > 0 ? 210 : 180, neon, 1.016, 0, 1);
   }
   if (who === 'HUNTER') {
     // painted white X: brow, sides, crown and back. The back one is much larger than the sides, so no two ever read as a pair of eyes

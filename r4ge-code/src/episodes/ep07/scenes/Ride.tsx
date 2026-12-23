@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Emote} from '../../../components/characters/v3/Emote';
-import {GroupRoad, chaseCam, leadCam, lookAt, project, sideCam, type RoadCam} from '../../../components/corner/road';
+import {GroupRoad, chaseCam, leadCam, lookAt, project, sideCam, type ChaseWho, type RoadCam} from '../../../components/corner/road';
 import {roadPoint} from '../../../components/corner/motion';
 import {fitDrone} from './cams';
 import {C4, Pill, T, pk} from '../../../components/edu4/kit';
@@ -13,7 +13,7 @@ import {ThrottleHandAnimation} from '../../../components/edu5/instruments';
 import {Cockpit} from '../../../components/moto/cockpit';
 import {Flash, FrameSvg, Intercom, LOOK, NAME, Note, Pin, bt, headOf, ridersAt, useSF, w, type Who} from './common';
 
-const sOf = (g: GroupRider[], who: Who, c: number) => sampleOf(find(g, who), c).s;
+const sOf = (g: GroupRider[], who: ChaseWho, c: number) => sampleOf(find(g, who), c).s;
 
 /** Red title card used for the freeze: same type and colours as the series intro band */
 const TitleCard: React.FC<{k: number}> = ({k}) => (k <= 0 ? null : (

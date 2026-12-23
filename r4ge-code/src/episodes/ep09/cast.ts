@@ -9,7 +9,7 @@ export const PRIYA = look('PRIYA', L.PENDING);
 export type Who9 = 'CAPTAIN' | 'PRIYA' | 'CHAPRII' | 'CREATOR' | 'LATIF' | 'PLAN';
 export const LOOK9: Record<Who9, RiderLook> = {CAPTAIN: L.CAPTAIN, PRIYA, CHAPRII: L.CHAPRII, CREATOR: L.CREATOR, LATIF: L.LATIF, PLAN: L.PLAN};
 /** Her R15's paint: the client chooses between the two liveries from the design sheet. */
-export const PRIYA_LIVERY: string | undefined = undefined;
+export const PRIYA_LIVERY: string | undefined = 'greypink';
 export const BIKE9: Record<Who9, {variant: BikeVariant; livery?: string}> = {
   CAPTAIN: {variant: 'ronin'}, PRIYA: {variant: 'r15', livery: PRIYA_LIVERY}, CHAPRII: {variant: 'r15'},
   CREATOR: {variant: 'himalayan', livery: 'hanle-black'}, LATIF: {variant: 'cb350rs'}, PLAN: {variant: 'classic', livery: 'halcyon-green'},
