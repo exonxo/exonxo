@@ -4,7 +4,8 @@ import type {RiderFront} from '../../../components/characters';
 import {priyaAmused, priyaListening, priyaNoticed} from '../../../components/characters/v3/Ep09PriyaActing';
 import {C4, Pill, pk} from '../../../components/edu4/kit';
 import {KolkataMeetPoint, MEETPOINT} from '../../../components/env/KolkataMeetPoint';
-import {MotoRider, Motorcycle} from '../../../components/moto';
+import {BIKE, MotoRider, Motorcycle} from '../../../components/moto';
+import type {BikePose} from '../../../components/moto/geometry';
 import {CameraSide, HOLD, Tripod} from '../../../components/props/ep09';
 import {EASE, ramp} from '../../../lib/anim';
 import {BIKE9, LOOK9, ORDER, type Who9} from '../cast';
@@ -145,47 +146,59 @@ const crew = (f: number, o: Over = {}, opt: {look?: number; still?: number; plan
 };
 
 /* ================================================================== 1b. 5:30 AM ================================================================== */
+/** Latif's bike for this scene: out in front of the line, with him asleep on it */
+const NAP: Pt = {x: 330, y: 1476};
+const UP: BikePose = {...BIKE.cb350rs.pose, knee: [66, -55], foot: [50, -3]};
+const DOWN: BikePose = {hip: [41, -89], shoulder: [86, -112], head: [103, -119], elbow: [80, -84], hand: [95, -107], knee: [66, -55], foot: [50, -3]};
+const v2 = (a: [number, number], b: [number, number], k: number): [number, number] => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+const poseMix = (a: BikePose, b: BikePose, k: number): BikePose => ({hip: v2(a.hip, b.hip, k), shoulder: v2(a.shoulder, b.shoulder, k), head: v2(a.head, b.head, k), elbow: v2(a.elbow, b.elbow, k), hand: v2(a.hand, b.hand, k), knee: v2(a.knee, b.knee, k), foot: v2(a.foot, b.foot, k)});
+/** local frame he jerks awake (for the sound map) */
+export const WAKE_AT = bt('meet', 'wake').from;
 export const MeetScene: React.FC = () => {
   const f = useSF();
-  const AR = bt('meet', 'arrive'), WA = bt('meet', 'watch'), P1 = bt('meet', 'p01_ontime'), AW = bt('meet', 'away');
-  const cardOut = 1 - ramp(f, AR.from + 38, AR.from + 44);
+  const AS = bt('meet', 'asleep'), P1 = bt('meet', 'p01_ontime'), P1B = bt('meet', 'p01b_night'), WK = bt('meet', 'wake');
+  const cardOut = 1 - ramp(f, 68, 74);
   const card = (
     <FrameSvg>
       <Pill x={540} y={330} t="5:30 AM" size={96} face="head" bg={C4.ink} k={pk(f, 3, 6) * cardOut} rc="m9-t" />
       <Pill x={540} y={452} t="REPORTING TIME: 6:00 AM" size={40} face="head" bg={C4.red} k={pk(f, 9, 6) * cardOut} rc="m9-r" />
     </FrameSvg>
   );
-  const CUT = P1.from + 48; // the pause before "GET YOU HERE": the wide of all five
+  // the sleeper: breathing, then bolt upright, then left, right: where is she?
+  const l = f - WK.from;
+  const up = l < 0 ? 0 : Math.min(1.12, pk(l, 0, 7));
+  const breath = Math.sin(f / 9) * (1 - Math.min(1, up));
+  const down: BikePose = {...DOWN, shoulder: [DOWN.shoulder[0], DOWN.shoulder[1] - breath * 1.2], head: [DOWN.head[0], DOWN.head[1] - breath * 0.8]};
+  const yaw = l < 9 ? 0 : l < 19 ? -ramp(l, 9, 13, EASE.out) : mix(-1, 1, ramp(l, 19, 24, EASE.inOut));
+  const TIME = w('meet', 'p01_ontime', 'TIME'), THIS = w('meet', 'p01_ontime', 'THIS'), LAST = w('meet', 'p01b_night', 'LAST');
+  const twitch = f >= TIME + 6 && f < TIME + 14 ? Math.sin(((f - TIME - 6) / 8) * Math.PI) : 0; // he almost hears it
+  const sleeper: Item = {y: NAP.y, key: 'nap', node: (
+    <Place x={NAP.x} y={NAP.y} s={sc(NAP.y)}>
+      <MotoRider {...BIKE9.LATIF} look={LOOK9.LATIF} frame={f} speed={0} headlight={false} pose={poseMix(down, UP, up)} headTilt={mix(58 - twitch * 8, -6 - 8 * Math.abs(yaw), Math.min(1, up))}
+        act={{idle: Math.min(1, up), gaze: [yaw, 0], stop: 1}}
+        emote={l < 0 ? {kind: 'zzz', at: 0, dur: WK.from, side: 1} : l < 14 ? {kind: 'exclaim', at: WK.from + 1, dur: 13} : {kind: 'question', at: WK.from + 14, dur: 30}} />
+    </Place>
+  )};
+  // the Classic rider stands at the nose of the bike; the Captain and the Creator on the other side; the R15 rider polishes
+  const say = ramp(f, THIS - 3, THIS + 4), tap = ramp(f, TIME - 12, TIME - 4), told = ramp(f, P1B.from - 4, P1B.from + 6, EASE.inOut), fp = ramp(f, LAST + 6, LAST + 14);
+  const plan: Act = f < TIME - 12 ? {pose: 'point', from: 'crossed', k: say, turn: -0.75, pitch: 0.25 * say, tic: false}
+    : f < P1B.from - 4 ? {pose: 'watchTap', from: 'point', k: tap, turn: -0.6, pitch: 0.2, tic: false}
+    : {pose: 'shrug', from: 'watchTap', k: told * (1 - 0.5 * ramp(f, LAST + 14, LAST + 22)), turn: mix(-0.6, -0.1, told), tilt: 4 * told, tic: false};
+  const people: Person[] = [
+    {who: 'PLAN', x: 935, y: 1506, a: plan, more: {poseFlip: f < P1B.from - 4}},
+    {who: 'CAPTAIN', x: 78, y: 1478, a: {pose: 'facepalm', from: 'clipboard', k: fp, turn: 0.5 * (1 - fp), pitch: 0.2, tic: false}},
+    {who: 'CREATOR', x: 168, y: 1538, a: {pose: 'phone', turn: 0.5, pitch: 0.1, tic: false}},
+    at('CHAPRII', {pose: 'wipe', turn: -0.5 * ramp(f, P1.from, P1.from + 8), tic: false}, {poseFlip: true, energy: 1 - 0.7 * ramp(f, P1.from, P1.from + 8), hold: {off: HOLD.spray()}}, POLISH),
+  ];
+  const world = <World f={f} light={0.1} bikes={['CAPTAIN', 'CHAPRII', 'CREATOR', 'PLAN']} people={people} items={[sleeper]} />;
+  const cx = NAP.x + 78 * sc(NAP.y), cyy = NAP.y - 105 * sc(NAP.y);
   let shot: React.ReactNode;
-  if (f < AR.from) {
-    // the line of bikes at dawn: five of six, one gap
-    shot = <Focus s={mix(1.3, 1.38, ramp(f, 0, AR.from))} px={540} py={1250} cy={1130}><World f={f} light={0.1} /></Focus>;
-  } else if (f < WA.from) {
-    // early for once: the R15 rider polishing, the Creator setting up a tripod
-    shot = <Focus s={mix(1.62, 1.72, ramp(f, AR.from, WA.from))} px={610} py={1175} cy={970}><World f={f} light={0.1} tripod people={crew(f)} /></Focus>;
-  } else if (f < CUT) {
-    // the Classic rider: his watch, Latif, his watch again; then the line
-    const l = f - WA.from;
-    const toLatif = Math.max(ramp(l, 16, 22, EASE.inOut) * (1 - ramp(l, 36, 42, EASE.inOut)), ramp(l, 56, 64, EASE.inOut));
-    const proud = ramp(l, 24, 34);
-    const o: Over = {
-      PLAN: {a: {pose: 'crossed', from: 'watch', k: toLatif, pitch: 0.1 * (1 - toLatif), turn: mix(-0.3, 0.8, toLatif), tilt: f >= w('meet', 'p01_ontime', 'ON') ? 4 : 0}},
-      LATIF: {a: {pose: 'handsOnHips', from: 'watch', k: proud, pitch: 0.5 * (1 - proud), turn: f >= P1.from ? mix(0.2, -0.6, ramp(f, P1.from + 4, P1.from + 12)) : 0.2 * proud, mood: 'proud'}},
-    };
-    shot = <Focus s={mix(1.8, 1.92, ramp(f, WA.from, CUT))} px={215} py={1165} cy={970}><World f={f} light={0.1} tripod people={crew(f, o)} /></Focus>;
-  } else {
-    // all five, every one of them early; then nobody has heard anything
-    const away = ramp(f, AW.from + 2, AW.from + 12, EASE.inOut);
-    const o: Over = {
-      PLAN: {a: {pose: 'crossed', turn: mix(0.8, 0.1, ramp(f, AW.from + 14, AW.from + 26, EASE.inOut)), tilt: 4 * (1 - away), emote: f >= AW.from + 16 ? {kind: 'dots', at: AW.from + 16, dur: 30} : undefined}},
-      LATIF: {a: {pose: 'watch', from: 'handsOnHips', k: away, pitch: 0.5 * away, turn: mix(-0.6, 0.5, away)}},
-      CREATOR: {a: {pose: 'checkScreen', from: 'inspectBike', k: away, turn: 0.3 * away}, more: {poseFlip: away < 0.5}},
-      CAPTAIN: {a: {pose: 'clipboard', pitch: 0.3 + 0.25 * away}},
-      CHAPRII: {more: {poseFlip: true, energy: 1 + 0.5 * away, hold: {off: HOLD.spray(away > 0.9 ? 0.5 + 0.5 * Math.sin(f) : 0)}}},
-    };
-    shot = <Focus s={mix(1.25, 1.3, ramp(f, CUT, AW.end))} px={430} py={1200} cy={1080}><World f={f} light={0.1} tripod people={crew(f, o)} /></Focus>;
-  }
-  return <AbsoluteFill>{shot}{f < AR.from + 46 ? card : null}</AbsoluteFill>;
+  if (f < AS.from) shot = <Focus s={mix(1.0, 1.05, ramp(f, 0, AS.from))} px={540} py={1250} cy={1230}>{world}</Focus>;
+  else if (f < P1.from) shot = <Focus s={mix(1.75, 1.9, ramp(f, AS.from, P1.from))} px={cx} py={cyy} cy={1000}>{world}</Focus>;
+  else if (f < P1B.from - 4) shot = <Focus s={mix(1.3, 1.4, ramp(f, P1.from, P1B.from))} px={640} py={1235} cy={1020}>{world}</Focus>;
+  else if (f < WK.from) shot = <Focus s={mix(1.0, 1.06, ramp(f, P1B.from - 4, WK.from))} px={540} py={1250} cy={1230}>{world}</Focus>;
+  else shot = <Focus s={mix(1.7, 1.62, ramp(f, WK.from, WK.from + 8, EASE.out))} px={cx - 20} py={cyy - 30} cy={1000}>{world}</Focus>;
+  return <AbsoluteFill>{shot}{f < 76 ? card : null}</AbsoluteFill>;
 };
 
 /* ================================================================== 2. The arrival ================================================================== */
@@ -208,50 +221,40 @@ const Detail: React.FC<{f: number; l: number; n: number; p: [number, number]; s:
 };
 /** where she stands beside the front wheel just after she has parked */
 const STEP: Pt = {x: 905, y: 1352};
-export const PROFILE_AT = bt('arrival', 'phone').from;
+/** local frame the profile card comes up (the Creator's phone is out 12 frames into the beat) */
+export const PROFILE_AT = bt('arrival', 'phone').from + 12;
 export const TITLE_AT = bt('arrival', 'title').from;
 export const ArrivalScene: React.FC = () => {
   const f = useSF();
-  const DE = bt('arrival', 'details'), PA = bt('arrival', 'park'), Y1 = bt('arrival', 'y01_morning'), SN = bt('arrival', 'snap'), PH_ = bt('arrival', 'phone'), K1 = bt('arrival', 'k01_million');
-  const PR = bt('arrival', 'preen'), CU = bt('arrival', 'cut'), P2 = bt('arrival', 'p02_auditions'), ST = bt('arrival', 'stare'), TI = bt('arrival', 'title');
+  const DE = bt('arrival', 'details'), PA = bt('arrival', 'park'), Y1 = bt('arrival', 'y01_morning'), SN = bt('arrival', 'snap'), K1 = bt('arrival', 'k01_million');
+  const R4 = bt('arrival', 'r04_million'), P8 = bt('arrival', 'p08_unread'), PR = bt('arrival', 'preen'), P2 = bt('arrival', 'p02_auditions'), ST = bt('arrival', 'stare'), TI = bt('arrival', 'title');
   const L = 0.2;
   if (f >= TI.from) return <TitleCard f={f - TI.from} />;
   if (f < DE.from) {
     // an engine nobody knows: five helmets come round, one by one
-    const t = (d: number) => -0.85 * ramp(f, 6 + d, 14 + d, EASE.inOut);
-    const still = ramp(f, 8, 16);
+    const t = (d: number) => -0.85 * ramp(f, 4 + d, 11 + d, EASE.inOut);
+    const still = ramp(f, 6, 13);
     const o: Over = {
       CAPTAIN: {a: {pose: 'clipboard', turn: t(0), pitch: 0.3 * (1 - still)}},
-      PLAN: {a: {pose: 'crossed', turn: mix(0.55, -0.85, ramp(f, 8, 18, EASE.inOut))}},
-      LATIF: {a: {pose: 'watch', turn: t(3), pitch: 0.5 * (1 - still)}},
-      CREATOR: {a: {pose: 'inspectBike', turn: -t(7), pitch: -0.4 * still}, more: {poseFlip: true, energy: 1 - still}},
-      CHAPRII: {a: {pose: 'wipe', turn: -t(11), pitch: -0.4 * still, emote: {kind: 'exclaim', at: 22, dur: 18}}, more: {poseFlip: true, energy: 1 - still, hold: {off: HOLD.spray()}}},
+      PLAN: {a: {pose: 'crossed', turn: mix(0.55, -0.85, ramp(f, 6, 15, EASE.inOut))}},
+      LATIF: {a: {pose: 'watch', turn: t(2), pitch: 0.5 * (1 - still), emote: {kind: 'exclaim', at: 8, dur: 18}}},
+      CREATOR: {a: {pose: 'inspectBike', turn: -t(5), pitch: -0.4 * still}, more: {poseFlip: true, energy: 1 - still}},
+      CHAPRII: {a: {pose: 'wipe', turn: -t(8), pitch: -0.4 * still, emote: {kind: 'exclaim', at: 16, dur: 16}}, more: {poseFlip: true, energy: 1 - still, hold: {off: HOLD.spray()}}},
     };
     return <Focus s={mix(1.5, 1.58, ramp(f, 0, DE.from))} px={560} py={1185} cy={990}><World f={f} light={L} tripod people={crew(f, o, {drop: ['CAPTAIN']})} /></Focus>;
   }
   if (f < PA.from) {
     const l = f - DE.from;
     // the pink front wheel, the slash on the fairing, the helmet
-    if (l < 32) return <Detail f={f} l={l} n={32} p={[132.5, -31]} s={3.5} x0={-110} x1={330} speed={9} />;
-    if (l < 64) return <Detail f={f} l={l - 32} n={32} p={[122, -60]} s={3.5} x0={0} x1={380} speed={8} />;
-    if (l < 98) return <Detail f={f} l={l - 64} n={34} p={[80, -140]} s={4.4} x0={200} x1={500} speed={7} bikes={MEN} />;
-    if (l < 130) {
-      // the men, stopped in the middle of whatever they were doing; five helmets follow her along the road
-      const k = (l - 98) / 32, lk = mix(-0.55, 0.75, EASE.inOut(k));
-      return (
-        <Strip>
-          <Focus s={1.3} px={430} py={1210} cy={960}>
-            <World f={f} light={L} tripod people={crew(f, {PLAN: {a: {turn: 0.45}}}, {look: lk, still: 1})} />
-          </Focus>
-        </Strip>
-      );
-    }
-    // her boots on the road beside the pink wheel, side stand down
-    const m = l - 130;
+    if (l < 30) return <Detail f={f} l={l} n={30} p={[132.5, -31]} s={3.5} x0={-110} x1={330} speed={9} />;
+    if (l < 60) return <Detail f={f} l={l - 30} n={30} p={[122, -60]} s={3.5} x0={0} x1={380} speed={8} />;
+    if (l < 94) return <Detail f={f} l={l - 60} n={34} p={[80, -140]} s={4.4} x0={200} x1={500} speed={7} bikes={MEN} />;
+    // the men, stopped in the middle of whatever they were doing; five helmets follow her along the road
+    const k = (l - 94) / 36, lk = mix(-0.55, 0.75, EASE.inOut(k));
     return (
       <Strip>
-        <Focus s={5.2 + 0.15 * (m / 32)} px={868} py={STEP.y - 15 * sc(STEP.y)} cy={960}>
-          <World f={f} light={L} bikes={['CAPTAIN']} her="parked" people={[{who: 'PRIYA', ...STEP, a: {pose: 'idle', tic: false}}]} />
+        <Focus s={mix(1.3, 1.36, k)} px={430} py={1210} cy={960}>
+          <World f={f} light={L} tripod people={crew(f, {PLAN: {a: {turn: 0.45}}, CHAPRII: {more: {poseFlip: true, energy: 0, hold: {off: HOLD.spray(l > 110 && l < 116 ? 0.9 : 0)}}}}, {look: lk, still: 1})} />
         </Focus>
       </Strip>
     );
@@ -260,10 +263,10 @@ export const ArrivalScene: React.FC = () => {
   const menFrozen = (lk: number, o: Over = {}) => crew(f, {CHAPRII: {p: MARK.CHAPRII, a: {pose: 'idle', turn: lk, pitch: 0}, more: {}}, ...o}, {look: lk, still: 1, planLook: 0.5});
   if (f < Y1.from) {
     // wide: her bike in the gap, she steps round its nose
-    const p = walk(f, PA.from + 6, PA.from + 36, STEP, MARK.PRIYA);
+    const p = walk(f, PA.from + 2, PA.from + 30, STEP, MARK.PRIYA);
     return (
       <Focus s={mix(1.0, 1.05, ramp(f, PA.from, Y1.from))} px={540} py={1250} cy={1230}>
-        <World f={f} light={L} tripod her="parked" people={[...menFrozen(0.8), {who: 'PRIYA', ...p, a: {pose: 'idle', turn: -0.2 * ramp(f, PA.from + 30, PA.from + 40), tic: false}}]} />
+        <World f={f} light={L} tripod her="parked" people={[...menFrozen(0.8), {who: 'PRIYA', ...p, a: {pose: 'idle', turn: -0.2 * ramp(f, PA.from + 24, PA.from + 34), tic: false}}]} />
       </Focus>
     );
   }
@@ -271,7 +274,8 @@ export const ArrivalScene: React.FC = () => {
   const SNAP = SN.from - 8; // the cut to the men comes on the end of her line, so the shot lasts over a second
   if (f < SNAP) {
     // "Hey, guys! Good morning."
-    const up = ramp(f, Y1.from - 2, Y1.from + 6) * (1 - ramp(f, w('arrival', 'y01_morning', 'GOOD') - 6, w('arrival', 'y01_morning', 'GOOD') + 4));
+    const G = w('arrival', 'y01_morning', 'GOOD');
+    const up = ramp(f, Y1.from - 2, Y1.from + 6) * (1 - ramp(f, G - 6, G + 4));
     const hd = priyaListening(-1);
     return (
       <Focus s={mix(1.85, 1.95, ramp(f, Y1.from, SNAP))} px={880} py={1180} cy={970}>
@@ -279,67 +283,88 @@ export const ArrivalScene: React.FC = () => {
       </Focus>
     );
   }
-  if (f < PH_.from) {
+  if (f < PROFILE_AT) {
     // three helmets snap back to her as one; the Creator's phone is out before anyone has breathed
-    const l = f - SN.from;
+    const l = f - SNAP;
     const sn = mix(-0.35, 0.9, ramp(l, 1, 5, EASE.out));
-    const ph = ramp(l, 10, 18);
+    const ph = ramp(l, 12, 20);
     const o: Over = {
-      CHAPRII: {p: MARK.CHAPRII, a: {pose: 'idle', turn: sn, emote: {kind: 'exclaim', at: SN.from + 5, dur: 20}}, more: {}},
+      CHAPRII: {p: MARK.CHAPRII, a: {pose: 'idle', turn: sn, emote: {kind: 'exclaim', at: SNAP + 5, dur: 20}}, more: {}},
       LATIF: {a: {pose: 'watch', turn: sn, pitch: 0}},
       CREATOR: {a: {pose: 'phone', from: 'inspectBike', k: ph, turn: -sn * (1 - ph), pitch: 0.2 * ph}, more: {poseFlip: ph < 0.5, energy: 0}},
     };
-    return <Focus s={1.6} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, look: 0.2, drop: WATCH})} /></Focus>;
+    return <Focus s={mix(1.6, 1.68, ramp(f, SNAP, PROFILE_AT))} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, look: 0.2, drop: WATCH})} /></Focus>;
   }
   const CARD_END = K1.from + 40;
-  if (f < CARD_END) return <ProfileCard f={f - PH_.from} />;
+  if (f < CARD_END) return <ProfileCard f={f - PROFILE_AT} />;
   /** the three in a huddle, from the card to the end of the preening */
   const huddle = (o: Over): Person[] => crew(f, {
     CHAPRII: {p: MARK.CHAPRII, more: {}}, LATIF: {p: {x: 385, y: 1500}, more: {}}, CREATOR: {more: {}}, ...o,
   }, {still: 1, planLook: 0.6, drop: WATCH});
-  if (f < PR.from) {
+  const BOAST = R4.from - 4;
+  if (f < BOAST) {
     // the whisper: one million
     const M1 = w('arrival', 'k01_million', 'ONE'), F1 = w('arrival', 'k01_million', 'FOLLOWERS');
     const toHer = ramp(f, F1, F1 + 8, EASE.inOut);
     const o: Over = {
       CREATOR: {a: {pose: 'whisper', turn: 0}},
       CHAPRII: {a: {pose: 'idle', turn: mix(-0.5, 0.9, toHer), tilt: -5 * (1 - toHer), emote: {kind: 'exclaim', at: M1 + 6, dur: 26}}},
-      LATIF: {a: {pose: 'idle', turn: mix(0.7, 0.9, toHer), tilt: 5 * (1 - toHer)}},
+      LATIF: {a: {pose: 'idle', turn: mix(0.7, 0.9, toHer), tilt: 5 * (1 - toHer), emote: {kind: 'exclaim', at: M1 + 10, dur: 22}}},
     };
-    return <Focus s={mix(1.72, 1.82, ramp(f, CARD_END, PR.from))} px={540} py={1165} cy={970}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
+    return <Focus s={mix(1.72, 1.82, ramp(f, CARD_END, BOAST))} px={540} py={1165} cy={970}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
   }
-  if (f < CU.from) {
-    // jackets pulled straight, one after the other; Latif checks himself in a mirror
-    const l = f - PR.from;
-    const kc = ramp(l, 8, 14), kl = ramp(l, 14, 20), mir = ramp(l, 38, 46, EASE.inOut);
+  const ROAST = P8.from - 4, FALL = w('arrival', 'p08_unread', "DON'T");
+  if (f < ROAST) {
+    // "I also have one million." Chest out; the other two look at him
+    const MI = w('arrival', 'r04_million', 'MILLION');
+    const puff = ramp(f, R4.from - 2, R4.from + 6), lookAt = ramp(f, R4.from + 2, R4.from + 10, EASE.inOut);
     const o: Over = {
-      CHAPRII: {a: {pose: 'straighten', turn: 0.35}, ph: -PR.from},
-      CREATOR: {a: {pose: 'straighten', from: 'whisper', k: kc, turn: 0.3 * kc}, ph: -(PR.from + 9)},
-      LATIF: {a: {pose: mir > 0 ? 'inspectBike' : 'straighten', from: mir > 0 ? 'straighten' : 'idle', k: mir > 0 ? mir : kl, turn: mir > 0 ? 0 : 0.3}, more: {poseFlip: mir > 0, energy: 0.4}, ph: -(PR.from + 15)},
+      CHAPRII: {a: {pose: 'handsOnHips', from: 'idle', k: puff, turn: mix(0.9, -0.35, puff), tilt: -4 * puff, pitch: -0.25 * puff, mood: 'proud', emote: {kind: 'sparkle', at: MI, dur: 22}}},
+      CREATOR: {a: {pose: 'phone', from: 'whisper', k: lookAt, turn: 0.8 * lookAt, emote: {kind: 'question', at: MI + 4, dur: 22}}},
+      LATIF: {a: {pose: 'idle', turn: 0.9, tilt: 6 * lookAt}},
     };
-    return <Focus s={mix(1.42, 1.5, ramp(f, PR.from, CU.from))} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
+    return <Focus s={mix(1.9, 2.02, ramp(f, BOAST, ROAST))} px={585} py={1150} cy={965}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
   }
-  const CUT2 = w('arrival', 'p02_auditions', 'HERE') - 3;
+  if (f < FALL) {
+    // the Classic rider does not even turn his head
+    const o: Over = {PLAN: {a: {pose: 'crossed', turn: 0.3, tilt: 3}}, CAPTAIN: {a: {pose: 'clipboard', turn: 0.5 * ramp(f, P8.from + 14, P8.from + 22), pitch: 0.3}}, LATIF: {a: {pose: 'idle'}, more: {}, p: {x: 385, y: 1500}}};
+    return <Focus s={mix(2.0, 2.1, ramp(f, ROAST, FALL))} px={150} py={1150} cy={970}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, drop: THREE})} /></Focus>;
+  }
+  if (f < P2.from) {
+    // "... don't count." He goes down like his front tyre; then all three pull their jackets straight
+    const CO = w('arrival', 'p08_unread', 'COUNT');
+    const sag = ramp(f, CO - 4, CO + 5), l = f - PR.from;
+    const kr = ramp(l, 0, 8), kc = ramp(l, 6, 12), kl = ramp(l, 12, 18), mir = ramp(l, 26, 34, EASE.inOut);
+    const o: Over = {
+      CHAPRII: l < 0 ? {a: {pose: 'slump', from: 'handsOnHips', k: sag, turn: -0.35 * (1 - sag), pitch: 0.35 * sag, emote: {kind: 'sweat', at: CO + 3, dur: 24}}, more: {energy: 0.4}}
+        : {a: {pose: 'straighten', from: 'slump', k: kr, turn: 0.35 * kr, pitch: 0.35 * (1 - kr)}, ph: -PR.from},
+      CREATOR: l < 0 ? {a: {pose: 'laugh', from: 'phone', k: ramp(f, CO + 2, CO + 9), turn: 0.6}} : {a: {pose: 'straighten', from: 'laugh', k: kc, turn: 0.3 * kc}, ph: -(PR.from + 9)},
+      LATIF: l < 0 ? {a: {pose: 'laugh', from: 'idle', k: ramp(f, CO + 5, CO + 12), turn: 0.7}}
+        : {a: {pose: mir > 0 ? 'inspectBike' : 'straighten', from: mir > 0 ? 'straighten' : 'laugh', k: mir > 0 ? mir : kl, turn: mir > 0 ? 0 : 0.3}, more: {poseFlip: mir > 0, energy: 0.4}, ph: -(PR.from + 15)},
+    };
+    return <Focus s={mix(1.5, 1.42, ramp(f, PR.from - 4, PR.from + 6, EASE.inOut))} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
+  }
+  const CUT2 = w('arrival', 'p02_auditions', 'FOR') + 2, STARE = ST.from - 10;
   if (f < CUT2) {
     // the Classic rider has seen enough
-    const o: Over = {PLAN: {a: {pose: 'crossed', turn: 0.75, tilt: f >= P2.from ? 3 : 0}}, CAPTAIN: {a: {pose: 'clipboard', turn: 0.6, pitch: 0}}, LATIF: {a: {pose: 'inspectBike'}, more: {poseFlip: true, energy: 0.4}, p: {x: 385, y: 1500}}};
-    return <Focus s={mix(2.0, 2.1, ramp(f, CU.from, CUT2))} px={150} py={1150} cy={970}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, drop: THREE})} /></Focus>;
+    const o: Over = {PLAN: {a: {pose: 'calmDown', from: 'crossed', k: ramp(f, P2.from - 2, P2.from + 6) * (1 - ramp(f, P2.from + 24, P2.from + 34)), turn: 0.75, tilt: 3}, more: {energy: 0.3}}, CAPTAIN: {a: {pose: 'clipboard', turn: 0.6, pitch: 0}}, LATIF: {a: {pose: 'inspectBike'}, more: {poseFlip: true, energy: 0.4}, p: {x: 385, y: 1500}}};
+    return <Focus s={mix(2.0, 2.1, ramp(f, P2.from, CUT2))} px={150} py={1150} cy={970}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, drop: THREE})} /></Focus>;
   }
-  if (f < ST.from) {
-    // "... for breakfast, not auditions": three men caught at it
+  if (f < STARE) {
+    // "... breakfast, not auditions": three men caught at it
     const N = w('arrival', 'p02_auditions', 'NOT');
-    const drop = ramp(f, N + 4, N + 14);
+    const drop = ramp(f, N + 2, N + 10);
     const o: Over = {
-      CHAPRII: {a: {pose: 'idle', from: 'straighten', k: drop, turn: mix(0.35, -0.6, ramp(f, CUT2 + 6, CUT2 + 14)), emote: {kind: 'sweat', at: N + 8, dur: 30}}, ph: -PR.from},
-      CREATOR: {a: {pose: 'idle', from: 'straighten', k: drop, turn: mix(0.3, -0.6, ramp(f, CUT2 + 10, CUT2 + 18))}, ph: -(PR.from + 9)},
-      LATIF: {a: {pose: 'idle', from: 'inspectBike', k: drop, turn: -0.6 * ramp(f, CUT2 + 14, CUT2 + 22)}, more: {poseFlip: drop < 0.5, energy: 0}},
+      CHAPRII: {a: {pose: 'idle', from: 'straighten', k: drop, turn: mix(0.35, -0.6, ramp(f, CUT2 + 3, CUT2 + 10)), emote: {kind: 'sweat', at: N + 6, dur: 24}}, ph: -PR.from},
+      CREATOR: {a: {pose: 'idle', from: 'straighten', k: drop, turn: mix(0.3, -0.6, ramp(f, CUT2 + 6, CUT2 + 13))}, ph: -(PR.from + 9)},
+      LATIF: {a: {pose: 'idle', from: 'inspectBike', k: drop, turn: -0.6 * ramp(f, CUT2 + 9, CUT2 + 16)}, more: {poseFlip: drop < 0.5, energy: 0}},
     };
-    return <Focus s={mix(1.5, 1.58, ramp(f, CUT2, ST.from))} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
+    return <Focus s={mix(1.5, 1.58, ramp(f, CUT2, STARE))} px={530} py={1185} cy={990}><World f={f} light={L} tripod her="parked" people={huddle(o)} /></Focus>;
   }
   // the stare: he turns to the camera and holds it
-  const cam = ramp(f, ST.from + 2, ST.from + 12, EASE.inOut);
-  const o: Over = {PLAN: {a: {pose: 'crossed', turn: mix(0.75, 0, cam), tilt: 3 * cam, emote: {kind: 'dots', at: ST.from + 12, dur: 28}}}, CAPTAIN: {a: {pose: 'clipboard', pitch: 0.4}}};
-  return <Focus s={mix(2.5, 2.62, ramp(f, ST.from, ST.end))} px={190} py={1090} cy={930}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, drop: THREE})} /></Focus>;
+  const cam = ramp(f, STARE + 6, STARE + 14, EASE.inOut);
+  const o: Over = {PLAN: {a: {pose: 'crossed', turn: mix(0.75, 0, cam), tilt: 3 * cam, emote: {kind: 'dots', at: STARE + 14, dur: 16}}}, CAPTAIN: {a: {pose: 'clipboard', pitch: 0.4}}};
+  return <Focus s={mix(2.5, 2.62, ramp(f, STARE, ST.end))} px={190} py={1090} cy={930}><World f={f} light={L} tripod her="parked" people={crew(f, o, {still: 1, drop: THREE})} /></Focus>;
 };
 
 /* ================================================================== 3. The special connection ================================================================== */
@@ -358,71 +383,130 @@ const DirtyChain: React.FC = () => (
     {([[12, -18], [27, -21], [38, -24], [5, -15]] as [number, number][]).map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 0.8 3 0 5.5`} stroke="#3A2412" strokeWidth={1.3} strokeLinecap="round" fill="none" />)}
   </g>
 );
+/** his front tyre, soft: the carcass squashed flat on the road and bulging out at both sides (bike centimetres) */
+const FX = BIKE.r15.wheelbase;
+const SoftTyre: React.FC<{k?: number}> = ({k = 1}) => {
+  const b = 21 + 5 * k;
+  return (
+    <g>
+      <path d={`M ${FX - 17} -13 C ${FX - b} -10 ${FX - b - 3} -1 ${FX - b + 3} 0.6 L ${FX + b - 3} 0.6 C ${FX + b + 3} -1 ${FX + b} -10 ${FX + 17} -13 Z`} fill="#1B1B1E" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+      <path d={`M ${FX - b + 3} -3.5 Q ${FX} -6.5 ${FX + b - 3} -3.5`} fill="none" stroke="#3A3A40" strokeWidth={1.2} strokeLinecap="round" />
+      {[-12, -4, 4, 12].map((x) => <path key={x} d={`M ${FX + x} -9 l 0 4.5`} stroke="#3A3A40" strokeWidth={1} strokeLinecap="round" />)}
+    </g>
+  );
+};
+/** local frames for the sound map: the close shot of the soft tyre, and his three hearts */
+export const TYRE_AT = bt('connection', 'tyre').from;
+export const HEARTS_AT = [28, 44, 58].map((d) => bt('connection', 'cloth').from + d);
+export const CHAIN_AT = bt('connection', 'glance').from;
 export const ConnectionScene: React.FC = () => {
   const f = useSF();
-  const R1 = bt('connection', 'r01_coincidence'), LO = bt('connection', 'look'), Y2 = bt('connection', 'y02_common'), SI = bt('connection', 'silence'), CL = bt('connection', 'cloth'), P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
+  const R1 = bt('connection', 'r01_coincidence'), Y2 = bt('connection', 'y02_common'), Y9 = bt('connection', 'y09_pressure'), R5 = bt('connection', 'r05_full'), Y10 = bt('connection', 'y10_low');
+  const TY = bt('connection', 'tyre'), CL = bt('connection', 'cloth'), P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
   const L = 0.3;
+  const s2 = SLOT('CHAPRII'), k2 = sc(s2.y);
+  const soft: Item[] = [{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre /></Place>}];
   const others = (o: Over = {}): Person[] => crew(f, {
-    CHAPRII: undefined as never, LATIF: {p: C_MARK.LATIF, a: {pose: 'idle', turn: 0.8, pitch: 0}, more: {}}, CREATOR: {p: C_MARK.CREATOR, a: {pose: 'tripodCarry', turn: 0.6, pitch: 0}, more: {}},
+    LATIF: {p: C_MARK.LATIF, a: {pose: 'idle', turn: 0.8, pitch: 0}, more: {}}, CREATOR: {p: C_MARK.CREATOR, a: {pose: 'tripodCarry', turn: 0.6, pitch: 0}, more: {}},
     CAPTAIN: {a: {pose: 'clipboard', pitch: 0.4}}, PLAN: {a: {pose: 'crossed', turn: 0.7}}, ...o,
-  }).filter((p) => p.who !== 'CHAPRII');
+  }, {drop: ['CHAPRII']});
   const priya = (a: Act, more?: Partial<RF>): Person => ({who: 'PRIYA', ...MARK.PRIYA, a: {tic: false, ...a}, more});
   const him = (a: Act, more?: Partial<RF>, p: Pt = C_MARK.CHAPRII, ph?: number): Person => ({who: 'CHAPRII', ...p, a: {tic: false, ...a}, more, ph});
   const two = (people: Person[], s: number, top?: React.ReactNode) => (
-    <Focus s={s} px={655} py={1180} cy={975}><World f={f} light={L} her="parked" shift={SHIFT} people={people} top={top} /></Focus>
+    <Focus s={s} px={655} py={1180} cy={975}><World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} top={top} /></Focus>
   );
-  if (f < LO.from) {
+  const herShot = (people: Person[], a: number, b: number) => (
+    <Focus s={mix(1.95, 2.08, ramp(f, a, b))} px={860} py={1175} cy={970}><World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} /></Focus>
+  );
+  const CUT1 = R1.end + 2;
+  if (f < CUT1) {
     // two R15s side by side, and a man who believes in signs
     const TOO = w('connection', 'r01_coincidence', 'TOO'), CR = w('connection', 'r01_coincidence', 'CRAZY'), RI = w('connection', 'r01_coincidence', 'RIGHT');
-    const pt = ramp(f, R1.from, R1.from + 8), sh = ramp(f, CR - 2, CR + 6), th = ramp(f, RI - 4, RI + 4);
+    const pt = ramp(f, R1.from - 4, R1.from + 4), sh = ramp(f, CR - 2, CR + 6), th = ramp(f, RI - 4, RI + 4);
     const a: Act = f < CR - 2 ? {pose: 'point', from: 'idle', k: pt, turn: mix(0.3, 0.75, pt), tilt: f >= TOO ? 5 : 0}
       : f < RI - 4 ? {pose: 'shrug', from: 'point', k: sh, turn: 0.7, mood: 'happy'}
-      : {pose: 'thumbsUp', from: 'shrug', k: th, turn: 0.75, tilt: 6, mood: 'happy', emote: {kind: 'sparkle', at: RI, dur: 30}};
+      : {pose: 'thumbsUp', from: 'shrug', k: th, turn: 0.75, tilt: 6, mood: 'happy', emote: {kind: 'sparkle', at: RI, dur: 26}};
     const hd = priyaListening(-1);
-    return two([him(a), priya({pose: 'idle', turn: hd.headTurn * ramp(f, 6, 16)})], mix(1.4, 1.5, ramp(f, 0, LO.from, EASE.out)));
+    return two([him(a), priya({pose: 'idle', turn: hd.headTurn * ramp(f, 4, 12)})], mix(1.4, 1.5, ramp(f, 0, CUT1, EASE.out)));
   }
-  if (f < SI.from) {
-    // she looks at her bike, at his bike, at him. "Yeah. It's a pretty common bike."
-    const l = f - LO.from;
-    const turn = f < Y2.from ? mix(mix(-0.25, -0.55, ramp(l, 2, 10, EASE.inOut)), -0.95, ramp(l, 15, 24, EASE.inOut)) : mix(-0.95, -0.5, ramp(f, Y2.from - 4, Y2.from + 6, EASE.inOut));
+  const CUT2 = Y9.from - 4;
+  if (f < CUT2) {
+    // one look at her bike, one at his. "Yeah. It's a pretty common bike."
+    const turn = mix(-0.5, -0.95, ramp(f, CUT1, CUT1 + 6, EASE.inOut) * (1 - ramp(f, Y2.from + 12, Y2.from + 22, EASE.inOut)));
     const CO = w('connection', 'y02_common', 'COMMON');
     const sh = ramp(f, CO - 6, CO + 2) * (1 - ramp(f, Y2.end - 8, Y2.end + 4));
     const am = priyaAmused(f, CO, -1, 30);
     const nod = f >= Y2.from && f < Y2.from + 14 ? 0.12 * Math.sin(((f - Y2.from) / 14) * Math.PI) : 0;
+    const dn = ramp(f, CO + 4, CO + 20, EASE.inOut); // the thumb comes down while she is still talking
+    return herShot([him({pose: 'idle', from: 'thumbsUp', k: dn, turn: 0.75, tilt: 6 * (1 - dn), mood: dn > 0.5 ? undefined : 'happy'}), priya({pose: 'shrug', from: 'idle', k: 0.55 * sh, turn: turn + am.headTurn * 0.5, tilt: am.headTilt, pitch: nod})], CUT1, CUT2);
+  }
+  const PRE = w('connection', 'y09_pressure', 'PRESSURE');
+  const CUT3 = R5.from - 10;
+  if (f < CUT3) {
+    // "What's your tyre pressure?" One look down at his front wheel, then at him
+    const lookDn = ramp(f, Y9.from - 2, Y9.from + 6, EASE.inOut) * (1 - ramp(f, PRE - 8, PRE, EASE.inOut));
+    const ask = ramp(f, Y9.from, Y9.from + 8);
+    return two([
+      him({pose: 'idle', turn: 0.75, tilt: f >= PRE + 4 ? -5 : 0, emote: {kind: 'question', at: PRE + 5, dur: 26}}),
+      priya({pose: 'assess', from: 'idle', k: ask, turn: mix(-0.5, -0.9, lookDn), pitch: 0.35 * lookDn, tilt: f >= PRE ? 4 : 0}, {poseFlip: true, energy: 0.3}),
+    ], mix(1.5, 1.58, ramp(f, CUT2, CUT3)));
+  }
+  const CUT4 = Y10.from - 4;
+  if (f < CUT4) {
+    // "Umm... full?"
+    const FU = w('connection', 'r05_full', 'FULL');
+    const um = ramp(f, R5.from - 2, R5.from + 6), full = ramp(f, FU - 3, FU + 4);
     return (
-      <Focus s={mix(1.95, 2.08, ramp(f, LO.from, SI.from))} px={860} py={1175} cy={970}>
-        <World f={f} light={L} her="parked" shift={SHIFT} people={[him({pose: 'thumbsUp', turn: 0.75, tilt: 6, mood: 'happy'}), priya({pose: 'shrug', from: 'idle', k: 0.55 * sh, turn: turn + am.headTurn * 0.5, tilt: am.headTilt, pitch: nod + (f < Y2.from ? 0.25 * ramp(l, 2, 10) : 0)})]} />
+      <Focus s={mix(2.2, 2.34, ramp(f, CUT3, CUT4))} px={C_MARK.CHAPRII.x + 20} py={1125} cy={950}>
+        <World f={f} light={L} her="parked" shift={SHIFT} items={soft} people={[
+          him({pose: 'shrug', from: 'idle', k: 0.45 * um + 0.55 * full, turn: mix(0.75, 0.3, um), tilt: 6 * full, pitch: -0.15 * full, emote: f < FU ? {kind: 'dots', at: CUT3 + 1, dur: FU - CUT3 - 2} : {kind: 'sweat', at: FU + 2, dur: 20}}),
+          priya({pose: 'assess'}, {poseFlip: true, energy: 0.3}),
+        ]} />
       </Focus>
     );
+  }
+  const LOW = w('connection', 'y10_low', 'LOW'), SEE = w('connection', 'y10_low', 'I') - 4, HERE = w('connection', 'y10_low', 'HERE');
+  // she points, he looks; from there on he is bent over his own front wheel
+  const pt = ramp(f, Y10.from - 2, Y10.from + 6), look = ramp(f, Y10.from + 6, Y10.from + 14, EASE.inOut), bend = ramp(f, LOW + 2, LOW + 10);
+  const himLow: Act = bend > 0 ? {pose: 'inspectBike', from: 'idle', k: bend, turn: 0.4, pitch: 0.4, emote: {kind: 'exclaim', at: LOW + 4, dur: 20}} : {pose: 'idle', from: 'shrug', k: pt, turn: mix(0.3, 0.45, look), pitch: 0.45 * look};
+  if (f < SEE) {
+    return two([him(himLow, {energy: 0.3}), priya({pose: 'pointDown', from: 'assess', k: pt, turn: -0.7, pitch: 0.25}, {poseFlip: true, energy: 0})], mix(1.42, 1.5, ramp(f, CUT4, SEE)));
+  }
+  if (f < TY.from) {
+    // "I can see it from here."
+    const am = priyaAmused(f, HERE + 4, -1, 30);
+    const rest = ramp(f, HERE - 6, HERE + 4);
+    return herShot([him(himLow, {energy: 0.3}), priya({pose: 'handsOnHips', from: 'pointDown', k: rest, turn: mix(-0.7, -0.5, rest) + am.headTurn * 0.4, tilt: am.headTilt, pitch: 0.25 * (1 - rest)}, {poseFlip: rest < 0.5, energy: 0})], SEE, TY.from);
   }
   if (f < CL.from) {
-    // nothing. The thumb comes down very slowly
-    const dn = ramp(f, SI.from + 12, SI.from + 34, EASE.inOut);
+    // the evidence: his front tyre, flat on the road
+    const l = f - TY.from;
     return (
-      <Focus s={mix(2.2, 2.32, ramp(f, SI.from, CL.from))} px={C_MARK.CHAPRII.x + 20} py={1125} cy={950}>
-        <World f={f} light={L} her="parked" shift={SHIFT} people={[him({pose: 'idle', from: 'thumbsUp', k: dn, turn: 0.75 * (1 - 0.6 * dn), tilt: 6 * (1 - dn), emote: {kind: 'dots', at: SI.from + 6, dur: 34}}), priya({pose: 'idle'})]} />
-      </Focus>
+      <Strip>
+        <Focus s={mix(4.4, 4.9, l / TY.len)} px={s2.x + FX * k2} py={s2.y - 22 * k2} cy={960}>
+          <World f={f} light={L} bikes={['CHAPRII']} items={[{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre k={1 + 0.5 * pk(l, 2, 8)} /></Place>}]} />
+        </Focus>
+      </Strip>
     );
   }
-  const CLOSE = CL.from + 52;
+  const CLOSE = CL.from + 36;
   if (f < P3.from) {
-    // a cloth, from nowhere; her bike has never been this clean
+    // so he changes the subject: a cloth, from nowhere, and her bike has never been this clean
     const l = f - CL.from;
-    const p = walk(f, CL.from + 12, CL.from + 30, C_MARK.CHAPRII, AT_BIKE);
-    const wi = ramp(l, 26, 34);
-    const a: Act = l < 26 ? {pose: 'offer', from: 'idle', k: ramp(l, 0, 7), emote: {kind: 'idea', at: CL.from + 1, dur: 20}} : {pose: 'wipe', from: 'offer', k: wi};
-    const more: Partial<RF> = l < 26 ? {hold: {main: HOLD.cloth()}} : {hold: {off: HOLD.spray(l > 40 && l < 46 ? 0.8 : 0)}};
+    const p = walk(f, CL.from + 6, CL.from + 22, C_MARK.CHAPRII, AT_BIKE);
+    const wi = ramp(l, 18, 25);
+    const a: Act = l < 18 ? {pose: 'offer', from: 'idle', k: ramp(l, 0, 6), emote: {kind: 'idea', at: CL.from + 1, dur: 16}} : {pose: 'wipe', from: 'offer', k: wi};
+    const more: Partial<RF> = l < 18 ? {hold: {main: HOLD.cloth()}} : {energy: 1.3, hold: {off: HOLD.spray(l > 30 && l < 36 ? 0.8 : 0)}};
     // she waves it off, politely, and goes back to her glove
-    const no = ramp(l, 30, 38) * (1 - ramp(l, 54, 62)), gl = ramp(l, 58, 68);
-    const am = priyaAmused(f, CL.from + 70, -1, 30);
-    const pa: Act = gl > 0 ? {pose: 'watch', from: 'idle', k: gl, turn: am.headTurn, tilt: am.headTilt, pitch: -0.2 * (1 - gl)} : {pose: 'calmDown', from: 'idle', k: no, turn: -0.5};
+    const no = ramp(l, 20, 27) * (1 - ramp(l, 42, 50)), gl = ramp(l, 48, 58);
+    const pa: Act = gl > 0 ? {pose: 'watch', from: 'idle', k: gl, turn: -0.3 * (1 - gl), pitch: 0.2 * gl} : {pose: 'calmDown', from: 'idle', k: no, turn: -0.5};
     const hp = head(AT_BIKE, 150);
-    const hearts = <><Heart f={f} at={CL.from + 40} x={hp.x - 30} y={hp.y} s={1.0} /><Heart f={f} at={CL.from + 62} x={hp.x + 40} y={hp.y + 10} s={0.8} /><Heart f={f} at={CL.from + 80} x={hp.x - 6} y={hp.y - 6} s={0.9} /></>;
+    const hearts = <><Heart f={f} at={HEARTS_AT[0]} x={hp.x - 30} y={hp.y} s={1.0} dur={34} /><Heart f={f} at={HEARTS_AT[1]} x={hp.x + 40} y={hp.y + 10} s={0.8} dur={30} /><Heart f={f} at={HEARTS_AT[2]} x={hp.x - 6} y={hp.y - 6} s={0.9} dur={26} /></>;
     const people = [him(a, more, p), priya(pa, gl > 0 ? undefined : {energy: 0.6})];
     if (f < CLOSE) return two(people, mix(1.42, 1.48, ramp(f, CL.from, CLOSE)), hearts);
     return (
       <Focus s={mix(1.95, 2.08, ramp(f, CLOSE, P3.from))} px={805} py={1185} cy={970}>
-        <World f={f} light={L} her="parked" shift={SHIFT} people={people} top={hearts} />
+        <World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} top={hearts} />
       </Focus>
     );
   }
@@ -434,11 +518,11 @@ export const ConnectionScene: React.FC = () => {
     return <Focus s={mix(2.0, 2.1, ramp(f, P3.from, GL.from))} px={150} py={1150} cy={970}><World f={f} light={L} her="parked" people={others(o)} /></Focus>;
   }
   // the evidence: his own chain
-  const s2 = SLOT('CHAPRII'), k = sc(s2.y), l = f - GL.from;
+  const l = f - GL.from;
   return (
     <Strip>
-      <Focus s={mix(4.6, 5.0, l / GL.len)} px={s2.x + 24 * k} py={s2.y - 34 * k} cy={960}>
-        <World f={f} light={L} bikes={['CAPTAIN', 'CHAPRII']} her="parked" items={[{y: s2.y + 1, key: 'dirt', node: <Place x={s2.x} y={s2.y} s={k}><DirtyChain /></Place>}]} />
+      <Focus s={mix(4.6, 5.0, l / GL.len)} px={s2.x + 24 * k2} py={s2.y - 34 * k2} cy={960}>
+        <World f={f} light={L} bikes={['CAPTAIN', 'CHAPRII']} her="parked" items={[...soft, {y: s2.y + 1, key: 'dirt', node: <Place x={s2.x} y={s2.y} s={k2}><DirtyChain /></Place>}]} />
       </Focus>
     </Strip>
   );
@@ -447,11 +531,12 @@ export const ConnectionScene: React.FC = () => {
 /* ================================================================== 4. The self-proclaimed expert ================================================================== */
 const E_MARK: Record<Who9, Pt> = {...MARK, CAPTAIN: {x: 102, y: 1530}, PLAN: {x: 286, y: 1470}, CHAPRII: {x: 660, y: 1500}, CREATOR: {x: 530, y: 1462}, LATIF: {x: 410, y: 1505}};
 /** the frames the three talk over one another (speech marks): local to the scene, for the sound map */
-export const CHAOS_AT = [0, 5, 9, 14, 18, 23, 27, 32, 36].map((d) => bt('expert', 'chaos').from + d);
+export const CHAOS_AT = [-3, 1, 5, 9, 13, 17, 21, 25].map((d) => bt('expert', 'chaos').from + d);
+/** local frame the Captain's open hand goes up */
+export const HAND_AT = bt('expert', 'c01_briefing').from;
 export const ExpertScene: React.FC = () => {
   const f = useSF();
-  const GA = bt('expert', 'gather'), R2 = bt('expert', 'r02_teach'), TU = bt('expert', 'turn'), Y3 = bt('expert', 'y03_formation'), PAU = bt('expert', 'pause'), R3 = bt('expert', 'r03_exactly');
-  const NO = bt('expert', 'nod'), CH = bt('expert', 'chaos'), C1 = bt('expert', 'c01_briefing'), AT = bt('expert', 'attend');
+  const R2 = bt('expert', 'r02_teach'), Y3 = bt('expert', 'y03_formation'), R3 = bt('expert', 'r03_exactly'), CH = bt('expert', 'chaos'), C1 = bt('expert', 'c01_briefing'), AT = bt('expert', 'attend');
   const L = 0.38;
   const priya = (a: Act, more?: Partial<RF>): Person => ({who: 'PRIYA', ...MARK.PRIYA, a: {tic: false, ...a}, more});
   const man = (who: Who9, a: Act, more?: Partial<RF>, p: Pt = E_MARK[who], ph?: number): Person => ({who, ...p, a: {tic: false, ...a}, more, ph});
@@ -460,9 +545,10 @@ export const ExpertScene: React.FC = () => {
   ];
   // what she does with her hands while she explains it: one, a gap, no
   const SAFE = w('expert', 'y03_formation', 'SAFE'), NOC = w('expert', 'y03_formation', 'NO'), RIG = w('expert', 'y03_formation', 'RIGHT');
+  const TURN = R2.end; // she turns to him on the last word of his offer
   const her = (): Person => {
-    if (f < TU.from) { const h = priyaListening(-1); return priya({pose: 'idle', turn: h.headTurn}); }
-    const n = priyaNoticed(f, TU.from, -1);
+    if (f < TURN) { const h = priyaListening(-1); return priya({pose: 'idle', turn: h.headTurn}); }
+    const n = priyaNoticed(f, TURN, -1);
     const base = {turn: n.headTurn, tilt: n.headTilt, pitch: n.headPitch};
     if (f < Y3.from - 4) return priya({pose: 'idle', ...base});
     if (f < SAFE - 4) return priya({pose: 'scold', from: 'idle', k: ramp(f, Y3.from - 4, Y3.from + 4), ...base}, {energy: 0});
@@ -471,117 +557,112 @@ export const ExpertScene: React.FC = () => {
     const am = priyaAmused(f, RIG - 4, -1, 60);
     return priya({pose: 'handsOnHips', turn: -0.42 + am.headTurn * 0.4, tilt: am.headTilt, pitch: am.headPitch});
   };
-  if (f < R2.from) {
-    // the Captain starts the briefing; three of his five walk off towards her
-    const g = (who: 'CHAPRII' | 'CREATOR' | 'LATIF', d: number, from: Pt) => walk(f, 4 + d, 30 + d, from, E_MARK[who]);
+  const trio = (o: Partial<Record<'CHAPRII' | 'CREATOR' | 'LATIF', {a: Act; more?: Partial<RF>; ph?: number; p?: Pt}>> = {}): Person[] => [
+    man('CREATOR', {pose: 'tripodCarry', turn: 0.75, ...o.CREATOR?.a}, o.CREATOR?.more, o.CREATOR?.p, o.CREATOR?.ph),
+    man('LATIF', {pose: 'idle', turn: 0.8, ...o.LATIF?.a}, o.LATIF?.more, o.LATIF?.p, o.LATIF?.ph),
+    man('CHAPRII', {pose: 'idle', turn: 0.8, ...o.CHAPRII?.a}, o.CHAPRII?.more, o.CHAPRII?.p, o.CHAPRII?.ph),
+  ];
+  const ILL = w('expert', 'r02_teach', "I'LL"), FO = w('expert', 'r02_teach', 'FORMATION');
+  const offer: Act = f < ILL - 3 ? {pose: 'calmDown', from: 'idle', k: ramp(f, R2.from - 2, R2.from + 6), turn: 0.7}
+    : {pose: 'handsOnHips', from: 'calmDown', k: ramp(f, ILL - 3, ILL + 5), turn: 0.7, tilt: f >= FO ? 5 : 0, mood: 'proud', emote: {kind: 'sparkle', at: FO + 2, dur: 22}};
+  const CUT0 = R2.from + 12;
+  if (f < CUT0) {
+    // the Captain starts the briefing; three of his five walk off towards her, and one is already talking
+    const g = (who: 'CHAPRII' | 'CREATOR' | 'LATIF', d: number, from: Pt) => walk(f, d, 20 + d, from, E_MARK[who]);
     return (
-      <Focus s={mix(1.0, 1.05, ramp(f, 0, R2.from))} px={540} py={1250} cy={1230}>
+      <Focus s={mix(1.0, 1.06, ramp(f, 0, CUT0))} px={540} py={1250} cy={1230}>
         <World f={f} light={L} her="parked" people={[
-          ...watchers({cap: {pose: 'clipboard', pitch: 0.1, turn: mix(0, 0.6, ramp(f, 14, 26))}, plan: {turn: mix(0.2, 0.75, ramp(f, 10, 22))}}),
-          man('CHAPRII', {pose: 'idle', turn: 0.8}, undefined, g('CHAPRII', 0, AT_BIKE)),
-          man('CREATOR', {pose: 'tripodCarry', turn: 0.7}, undefined, g('CREATOR', 4, C_MARK.CREATOR)),
-          man('LATIF', {pose: 'idle', turn: 0.8}, undefined, g('LATIF', 8, C_MARK.LATIF)),
-          priya({pose: 'watch', from: 'idle', k: 1 - ramp(f, 22, 32), turn: -0.2 * ramp(f, 22, 32), pitch: 0.2 * (1 - ramp(f, 22, 32))}),
+          ...watchers({cap: {pose: 'clipboard', pitch: 0.1, turn: mix(0, 0.6, ramp(f, 8, 18))}, plan: {turn: mix(0.2, 0.75, ramp(f, 6, 16))}}),
+          ...trio({CHAPRII: {a: offer, p: g('CHAPRII', 0, AT_BIKE)}, CREATOR: {a: {}, p: g('CREATOR', 3, C_MARK.CREATOR)}, LATIF: {a: {}, p: g('LATIF', 6, C_MARK.LATIF)}}),
+          priya({pose: 'watch', from: 'idle', k: 1 - ramp(f, 14, 24), turn: -0.2 * ramp(f, 14, 24), pitch: 0.2 * (1 - ramp(f, 14, 24))}),
         ]} />
       </Focus>
     );
   }
-  const trio = (o: Partial<Record<'CHAPRII' | 'CREATOR' | 'LATIF', {a: Act; more?: Partial<RF>; ph?: number}>> = {}): Person[] => [
-    man('CREATOR', {pose: 'tripodCarry', turn: 0.75, ...o.CREATOR?.a}, o.CREATOR?.more, undefined, o.CREATOR?.ph),
-    man('LATIF', {pose: 'idle', turn: 0.8, ...o.LATIF?.a}, o.LATIF?.more, undefined, o.LATIF?.ph),
-    man('CHAPRII', {pose: 'idle', turn: 0.8, ...o.CHAPRII?.a}, o.CHAPRII?.more, undefined, o.CHAPRII?.ph),
-  ];
-  if (f < TU.from) {
+  if (f < TURN) {
     // "Don't worry. I'll teach you how we ride in formation."
-    const ILL = w('expert', 'r02_teach', "I'LL"), FO = w('expert', 'r02_teach', 'FORMATION');
-    const a: Act = f < ILL - 3 ? {pose: 'calmDown', from: 'idle', k: ramp(f, R2.from - 2, R2.from + 6), turn: 0.7}
-      : {pose: 'handsOnHips', from: 'calmDown', k: ramp(f, ILL - 3, ILL + 5), turn: 0.7, tilt: f >= FO ? 5 : 0, mood: 'proud', emote: {kind: 'sparkle', at: FO + 4, dur: 26}};
     return (
-      <Focus s={mix(1.66, 1.78, ramp(f, R2.from, TU.from))} px={610} py={1165} cy={970}>
-        <World f={f} light={L} her="parked" people={[...watchers(), ...trio({CHAPRII: {a}}), her()]} />
+      <Focus s={mix(1.66, 1.78, ramp(f, CUT0, TURN))} px={610} py={1165} cy={970}>
+        <World f={f} light={L} her="parked" people={[...watchers(), ...trio({CHAPRII: {a: offer}}), her()]} />
       </Focus>
     );
   }
   const CUTW = w('expert', 'y03_formation', 'AND') - 2;
   const droop = ramp(f, SAFE, RIG);
-  const hisFace: Act = {pose: 'idle', from: 'handsOnHips', k: ramp(f, SAFE + 10, SAFE + 40), turn: 0.8, pitch: 0.3 * droop, mood: 'worried'};
+  const hisFace: Act = {pose: 'idle', from: 'handsOnHips', k: ramp(f, SAFE + 4, SAFE + 24), turn: 0.8, pitch: 0.3 * droop, mood: 'worried'};
   if (f < CUTW) {
     // she turns to him and says it: all of it, in order
     return (
-      <Focus s={mix(1.8, 1.95, ramp(f, TU.from, CUTW))} px={850} py={1170} cy={970}>
+      <Focus s={mix(1.8, 1.95, ramp(f, TURN, CUTW))} px={850} py={1170} cy={970}>
         <World f={f} light={L} her="parked" people={[...watchers(), ...trio({CHAPRII: {a: hisFace}}), her()]} />
       </Focus>
     );
   }
-  if (f < PAU.from) {
+  const CUTR = RIG + 14;
+  if (f < CUTR) {
     // the three of them, getting smaller
     return (
-      <Focus s={mix(1.3, 1.36, ramp(f, CUTW, PAU.from))} px={670} py={1190} cy={1010}>
-        <World f={f} light={L} her="parked" people={[...watchers({plan: {turn: 0.85}}), ...trio({CHAPRII: {a: hisFace}, CREATOR: {a: {pitch: 0.2 * droop}}, LATIF: {a: {pose: 'scolded', from: 'idle', k: ramp(f, NOC, NOC + 30), turn: 0.6}, more: {energy: 0}}}), her()]} />
+      <Focus s={mix(1.3, 1.4, ramp(f, CUTW, CUTR))} px={670} py={1190} cy={1010}>
+        <World f={f} light={L} her="parked" people={[...watchers({plan: {turn: 0.85}}), ...trio({
+          CHAPRII: {a: {...hisFace, emote: {kind: 'sweat', at: NOC + 6, dur: 30}}}, CREATOR: {a: {pitch: 0.25 * droop, turn: mix(0.75, 0.2, ramp(f, NOC + 10, NOC + 22))}},
+          LATIF: {a: {pose: 'scolded', from: 'idle', k: ramp(f, NOC, NOC + 16), turn: 0.6}, more: {energy: 0}},
+        }), her()]} />
       </Focus>
     );
   }
-  if (f < NO.from) {
-    // the pause, the slow push on him, the lie
+  const CUTC = CH.from - 4;
+  if (f < CUTC) {
+    // the push on him, the lie
     const EX = w('expert', 'r03_exactly', 'EXACTLY'), SAY = w('expert', 'r03_exactly', 'SAY');
-    const a: Act = f < R3.from ? {pose: 'idle', turn: 0.8, pitch: 0.3, emote: {kind: 'sweat', at: PAU.from + 6, dur: 30}}
-      : f < EX - 4 ? {pose: 'shrug', from: 'idle', k: 0.5 * ramp(f, R3.from, R3.from + 10), turn: 0.6, pitch: 0.1}
+    const a: Act = f < R3.from ? {pose: 'idle', turn: 0.8, pitch: 0.3, emote: {kind: 'sweat', at: CUTR + 1, dur: R3.from - CUTR + 8}}
+      : f < EX - 4 ? {pose: 'shrug', from: 'idle', k: 0.5 * ramp(f, R3.from, R3.from + 8), turn: 0.6, pitch: 0.1}
       : {pose: 'thumbsUp', from: 'shrug', k: mix(0.5, 1, ramp(f, EX - 4, EX + 6)), turn: 0.7, tilt: f >= SAY ? 5 : 0};
     return (
-      <Focus s={mix(2.15, 2.5, ramp(f, PAU.from, NO.from))} px={E_MARK.CHAPRII.x - 10} py={1120} cy={950}>
+      <Focus s={mix(2.15, 2.5, ramp(f, CUTR, CUTC))} px={E_MARK.CHAPRII.x - 10} py={1120} cy={950}>
         <World f={f} light={L} her="parked" people={[...watchers(), ...trio({CHAPRII: {a}, LATIF: {a: {pose: 'scolded', turn: 0.4}, more: {energy: 0}}}), her()]} />
       </Focus>
     );
   }
-  if (f < CH.from) {
-    // the Classic rider: one nod, to her
-    const l = f - NO.from;
-    const nod = l > 8 && l < 30 ? 0.4 * Math.max(0, Math.sin(((l - 8) / 22) * Math.PI * 2)) : 0;
-    return (
-      <Focus s={mix(2.0, 2.1, ramp(f, NO.from, CH.from))} px={200} py={1140} cy={955}>
-        <World f={f} light={L} her="parked" people={[...watchers({plan: {turn: 0.85, pitch: nod}, cap: {pose: 'clipboard', pitch: 0.1, turn: 0.5}})]} />
-      </Focus>
-    );
-  }
+  // from the Captain's first word they all turn to him, one after the other, and stand like schoolboys
+  const t = (d: number) => mix(0.8, -0.85, ramp(f, C1.from + 4 + d, C1.from + 11 + d, EASE.inOut));
+  const sorry = (d: number) => ramp(f, C1.from + 30 + d, C1.from + 38 + d);
   if (f < C1.from) {
     // all three at once
-    const l = f - CH.from;
+    const l = f - CUTC;
     const hp = (who: Who9) => head(E_MARK[who], 182);
-    const marks = CHAOS_AT.map((t, i) => { const who = (['CHAPRII', 'LATIF', 'CREATOR'] as Who9[])[i % 3], p = hp(who); return <Talk key={i} f={f} at={t} x={p.x} y={p.y - (i % 2) * 22} side={i % 2 ? -1 : 1} s={1.05} />; });
+    const marks = CHAOS_AT.map((tt, i) => { const who = (['CHAPRII', 'LATIF', 'CREATOR'] as Who9[])[i % 3], p = hp(who); return <Talk key={i} f={f} at={tt} x={p.x} y={p.y - (i % 2) * 22} side={i % 2 ? -1 : 1} s={1.05} dur={12} />; });
     return (
-      <Focus s={mix(1.42, 1.5, ramp(f, CH.from, C1.from))} px={600} py={1185} cy={1000}>
+      <Focus s={mix(1.42, 1.5, ramp(f, CUTC, C1.from))} px={600} py={1185} cy={1000}>
         <World f={f} light={L} her="parked" top={marks} people={[...watchers(), ...trio({
           CHAPRII: {a: {pose: 'point', from: 'thumbsUp', k: ramp(l, 0, 6), turn: 0.7, tilt: 4 * Math.sin(l / 3)}},
-          LATIF: {a: {pose: 'offer', from: 'scolded', k: ramp(l, 2, 9), tilt: 3 * Math.sin(l / 3 + 2)}, more: {hold: {main: HOLD.bottle()}}},
+          LATIF: {a: {pose: 'offer', from: 'scolded', k: ramp(l, 2, 8), tilt: 3 * Math.sin(l / 3 + 2)}, more: {hold: {main: HOLD.bottle()}}},
           CREATOR: {a: {pose: 'tripodCarry', turn: 0.8, tilt: 4 * Math.sin(l / 3 + 4)}},
-        }), priya({pose: 'handsOnHips', ...(() => { const h = priyaListening(-1); return {turn: h.headTurn}; })()})]} />
+        }), priya({pose: 'handsOnHips', turn: priyaListening(-1).headTurn})]} />
       </Focus>
     );
   }
-  const WIDE = C1.from + 44;
-  const up = ramp(f, C1.from - 2, C1.from + 6);
+  const WIDE = C1.from + 30;
+  const up = ramp(f, C1.from - 1, C1.from + 6);
   if (f < WIDE) {
     // one open hand, and one sentence
     return (
       <Focus s={mix(1.9, 2.0, ramp(f, C1.from, WIDE))} px={170} py={1160} cy={980}>
-        <World f={f} light={L} her="parked" people={[...watchers({cap: {pose: 'wave', from: 'handsOnHips', k: up, turn: 0.45, pitch: 0}, capMore: {energy: 0}, plan: {turn: 0.7}}), ...trio()]} />
+        <World f={f} light={L} her="parked" people={[...watchers({cap: {pose: 'wave', from: 'clipboard', k: up, turn: 0.45, pitch: 0}, capMore: {energy: 0}, plan: {turn: mix(0.7, 0.2, ramp(f, C1.from + 4, C1.from + 12))}}), ...trio({CHAPRII: {a: {turn: t(0)}}, LATIF: {a: {turn: t(3)}}, CREATOR: {a: {turn: t(6)}}})]} />
       </Focus>
     );
   }
   // everyone faces the Captain
-  const t = (d: number) => mix(0.8, -0.85, ramp(f, WIDE + d, WIDE + d + 8, EASE.inOut));
-  const sorry = (d: number) => ramp(f, WIDE + d + 4, WIDE + d + 14);
   const down = ramp(f, AT.from, AT.from + 10);
   return (
-    <Focus s={mix(1.0, 1.05, ramp(f, WIDE, AT.end))} px={540} py={1250} cy={1230}>
+    <Focus s={mix(1.0, 1.06, ramp(f, WIDE, AT.end))} px={540} py={1250} cy={1230}>
       <World f={f} light={L} her="parked" people={[
-        ...watchers({cap: {pose: 'handsOnHips', from: 'wave', k: down, turn: 0.45}, capMore: {energy: 0}, plan: {turn: mix(0.7, -0.6, ramp(f, AT.from, AT.from + 10))}}),
+        ...watchers({cap: {pose: 'handsOnHips', from: 'wave', k: down, turn: 0.45}, capMore: {energy: 0}, plan: {turn: mix(0.2, -0.6, ramp(f, AT.from, AT.from + 10))}}),
         ...trio({
           CHAPRII: {a: {pose: 'scolded', from: 'point', k: sorry(0), turn: t(0)}, more: {energy: 0.5}},
-          LATIF: {a: {pose: 'scolded', from: 'offer', k: sorry(6), turn: t(4)}, more: {energy: 0.5, hold: {main: HOLD.bottle()}}},
-          CREATOR: {a: {pose: 'tripodCarry', turn: t(8), pitch: 0.3 * sorry(8)}},
+          LATIF: {a: {pose: 'scolded', from: 'offer', k: sorry(4), turn: t(3)}, more: {energy: 0.5, hold: {main: HOLD.bottle()}}},
+          CREATOR: {a: {pose: 'tripodCarry', turn: t(6), pitch: 0.3 * sorry(8)}},
         }),
-        priya({pose: 'idle', from: 'handsOnHips', k: ramp(f, WIDE + 2, WIDE + 12), turn: mix(-0.22, -0.5, ramp(f, WIDE, WIDE + 8))}),
+        priya({pose: 'idle', from: 'handsOnHips', k: ramp(f, C1.from + 6, C1.from + 16), turn: mix(-0.22, -0.5, ramp(f, C1.from + 4, C1.from + 12))}),
       ]} />
     </Focus>
   );
