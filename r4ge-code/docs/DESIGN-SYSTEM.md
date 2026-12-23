@@ -103,6 +103,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Ep06 | Cornering 101 | about 2:10 | Detailed shooting script in `docs/SCRIPT-EP06-DRAFT.md` (every shot: camera, action, effects, sound); awaiting approval before recording |
+| Ep06 | Cornering 101 (Captain and Latif; no R15 rider, client's choice: a heavy bike going wide is more believable) | about 2:10 | Detailed shooting script in `docs/SCRIPT-EP06-DRAFT.md` (every shot: camera, action, effects, sound); awaiting approval before recording |
 | Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
