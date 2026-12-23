@@ -1,13 +1,18 @@
 # Ep08 "100% Coming, Bro.": dialogue, storyboard, open decisions
 
-State: storyboard for the client's approval. Nothing is recorded or rendered except the voice tests.
+State: storyboard approved by the client (December 2026) with these decisions; the build follows them.
 A comedy sketch, not a lesson. One takeaway: "You don't have to join every ride. Just stop confirming every ride."
 
+## Client's decisions
+- Ending: the loop. Logo PNG and @r4ge.crew for one second, then a hard cut back into the opening chat. No series outro in this episode.
+- Voices: Serial Canceller = test A (mani), Weather Scientist = test B (amit), the wife = test C (kavitha).
+- The Permission Pending Guy whispers one word, "...Nowhere.", before he closes the door.
+- The two silent riders who make it five: Newbie (Hunter) and the Creator (Himalayan). Riding order: Captain, Newbie, Latif, Creator, Classic.
+- Trims accepted: the chat opens for 5 s, the Classic rider's answer in scene 5 is the shorter one, the riding montage is 3.5 s.
+- No reference photos from the client: the three new bikes are checked against pictures found on the internet.
+
 ## Length
-The brief asks for 75 to 90 s. With the lines as written and the measured speaking rates of the cast it comes to **about 1:39**
-(1:43 with the series outro). Scene 5 is the reason: the wife's line, the silence and the Classic rider's 20-word answer need 23 s, not 15.
-Suggested trims that bring it to about 1:31 without losing a joke: open on the chat for 5 s instead of 8; shorten the Classic rider's
-answer in scene 5 (below); a 3.5 s riding montage.
+84 s (2,526 frames) with the recorded voices. Timings below are the storyboard's estimates; the real ones are printed by `npx tsx scripts/ep08-docs.ts`.
 
 ## Cast
 | Rider | Motorcycle | Voice | In this episode |
@@ -15,10 +20,10 @@ answer in scene 5 (below); a 3.5 s riding montage.
 | Captain | black Ronin | aditya | organiser, polite to the end |
 | Man with a Plan ("Classic") | green Classic 350 | varun | says what everyone thinks, looks at the camera |
 | Late Latif | CB350RS | ashutosh | early, for once |
-| The Serial Canceller (new) | white Scrambler 400 X with a backrest | to choose (tests A, B, C) | voice note from bed |
-| The Weather Scientist (new) | brown Guerrilla 450 | to choose (tests A, B, C) | a forecast nobody asked for |
-| The Permission Pending Guy (new) | Apache RTR 310 | none in the brief; one soft word suggested | sneaks to the door |
-| His wife | | to choose (tests A, B, C) | heard from another room, never seen |
+| The Serial Canceller (new) | white Scrambler 400 X with a backrest | mani | voice note from bed |
+| The Weather Scientist (new) | brown Guerrilla 450 | amit | a forecast nobody asked for |
+| The Permission Pending Guy (new) | Apache RTR 310 | manan, one whispered word | sneaks to the door |
+| His wife | | kavitha | heard from another room, never seen |
 | Two more who turn up | Newbie on the Hunter, the Creator on the Himalayan (suggested) | silent | make the five |
 
 New riders' designs: one agent is drawing all three with their bikes; each has a different helmet shape and a colour theme of his own.
@@ -89,12 +94,7 @@ The words under the beeps are mild stand-ins, fully covered by the beep and prin
 
 ## Opening three seconds and the loop
 - Frame 1 is the chat in motion with a reply already visible; by 0:02 three "100% coming" style replies are on screen; the poll starts counting by 0:03. Test: three stills (frames 1, 45, 90) must each make sense with the sound off.
-- If the loop ending is chosen, the last frame is the chat with the poll at 25 and the first frame is the same chat one week earlier, so the cut back to the start reads as the same thing happening again.
-
-## Ending: needs the client's decision
-The brief asks for a brief logo and a hard cut that loops into the opening. The standing rule (December 2026) is that every episode ends with Episode 1's outro (JOIN US, link in bio), which makes a seamless loop impossible.
-- A. Loop ending: the logo PNG and @r4ge.crew over the last shot for about one second, then the cut. Recorded in the design system as an exception for this episode.
-- B. Series outro as always: closing lines "STOP CONFIRMING." / "START SHOWING UP.", then the logo page. No loop. About 4 s longer.
+- The last frame is the chat with the poll at 25 and the first frame is the same chat one week earlier, so the cut back to the start reads as the same thing happening again.
 
 ## Rules this episode has to respect
 - Helmets stay on wherever a rider is seen; the Canceller is under his blanket, the wife is only heard. No eyes behind any visor.
@@ -106,7 +106,7 @@ The brief asks for a brief logo and a hard cut that loops into the opening. The 
 - No canned laughter, no aura counter, no meme overlays. Music is cut dead before each of the Classic rider's lines.
 
 ## Sound plan
-- Main: the original funk groove (118 BPM) already used in the series.
+- Main: a new original funk groove (`ep08_funk`, 114 BPM): syncopated bass, muted guitar, light percussion.
 - New original cues to make: a solemn "science documentary" bed for scene 4, a quiet tiptoe "spy" cue for scene 5.
 - New effects to make: notification pop (several pitches), voice-note start and stop, snore, latch, door, boot straps.
 - Voice-note and off-screen lines get their own filters (phone speaker; through a wall).

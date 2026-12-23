@@ -25,6 +25,7 @@ Both live in `src/components/hud/series`. Never build a separate version in an e
 - **Intro, `SeriesIntro {f, ep, title, out}`**: a red band over the running picture from frame 1. Tag THE R4GE CODE and the episode number at the top left, the title under it in one or two lines, white capitals. The band slides up when the first shot ends. The problem is already happening below it. No chime.
 - **Outro, `SeriesOutro {f, lines, backdrop}`**: **always Episode 1's outro**, 132 frames (4.4 s). Page 1: two closing lines (white, then red) over a dimmed black-and-white frame of the episode. Page 2: THE R4GE CODE, the logo with `r4ge_sting`, JOIN US., LINK IN BIO, @r4ge.crew, "We grow together, RAGE together." Only the two lines and the backdrop change.
 - Sound for the outro: `r4ge_sting` at `OUTRO.LOGO` (0.55), `ui_tick` at `OUTRO.LINK`.
+- **One recorded exception: Ep08** (client's decision, December 2026). It is a sketch that loops: one second of the logo PNG with @r4ge.crew, then a hard cut back into the opening chat. It has no series outro. This does not change the rule for any other episode.
 - In use from Ep06 on. Posted episodes stay as they are.
 
 - A follow line that promises "next" fixes the posting order. Check it before scheduling.
@@ -55,9 +56,9 @@ Full descriptions: `docs/ART-V3.md`. Voices are Sarvam Bulbul v3, approved by th
 | Latif | Always late | CB350RS | ashutosh, 0.9 |
 | Nomad | Laid-back | Xpulse | see `ep02/vo-script.json` |
 | Newbie (`HUNTER`, look id `hunter`; Ep07) | New rider, a keen, nervous college kid | Hunter 350, red | dev, 1.15, temperature 0.85, then pitch lifted (`scripts/ep07_vo_fx.py`): high, shrill, college kid |
-| The Serial Canceller (`CANCELLER`; Ep08) | Loudest in the group chat, rarely turns up. Very tall and bulky: the biggest shape in the cast. Deep, friendly, convincing | Scrambler 400 X, white, with an aftermarket backrest; always spotless | to be chosen by the client |
-| The Weather Scientist (`SCIENTIST`; Ep08) | Over-analyses forecasts; serious, needlessly technical | Guerrilla 450, brown | to be chosen by the client |
-| The Permission Pending Guy (`PENDING`; Ep08) | Confirms without checking at home; loud in the chat, soft-spoken at home | Apache RTR 310 | to be chosen by the client |
+| The Serial Canceller (`CANCELLER`; Ep08) | Loudest in the group chat, rarely turns up. Very tall and bulky: the biggest shape in the cast. Deep, friendly, convincing | Scrambler 400 X, white, with an aftermarket backrest; always spotless | mani 1.0, through a phone speaker when it is a voice note |
+| The Weather Scientist (`SCIENTIST`; Ep08) | Over-analyses forecasts; serious, needlessly technical | Guerrilla 450, brown | amit 1.0 |
+| The Permission Pending Guy (`PENDING`; Ep08) | Confirms without checking at home; loud in the chat, soft-spoken at home | Apache RTR 310 | manan 0.9, quiet. His wife (heard from another room, never seen): kavitha 1.0 |
 
 - The three Ep08 riders (client's definitions, recurring): Canceller in his own colour theme matched to the white bike; Scientist in a red and black jacket with a white off-road helmet; Pending in a black helmet, black jacket with neon-green accents and neon-green boots. **Each has a different helmet shape and one colour theme of his own** (client, December 2026).
 
@@ -138,6 +139,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
 | Ep06 | Cornering 101 (Captain and Latif on the CB350RS) | 1:45 | First cut rendered (`Episode06`, package in `docs/EP06-PACKAGE.md`). Built on one motion model (`src/components/corner/motion.ts`) that drives path, lean, bars, revs, brake light and the engine sound; road camera in `corner/road`, diagrams in `corner/diagram`. Second cut uses the series intro and outro. Not yet listened to by a person; awaiting the client's review |
 | Ep07 | The Worst Place for a New Rider (all five plus Newbie) | 2:13 | Made (`Episode07`, package in `docs/EP07-PACKAGE.md`, script in `docs/SCRIPT-EP07.md`). 65% comedy, 35% lesson, by the client's brief. One group model (`src/episodes/ep07/group.ts`) moves the six bikes and feeds the gap, speed and time readouts. Latif and the Creator never speak in it. Second cut, by the client's request: the R15 rider introduces Newbie to everyone (name card, new gear, the sweep checks him over), the group waits at the dhaba ("Where is your buddy?") until Newbie and the sweep arrive together, and a closing message comes after the punchline: check your mirrors, can't see your buddy, tell the lead, everyone stops somewhere safe OFF the road. Corner markers are deliberately not mentioned. The title also appears on the freeze frame, because the brief asked for it there |
-| Ep08 | 100% Coming, Bro. (Captain, Plan, Latif, three new riders) | about 1:35 | Storyboard and voice tests with the client (`docs/SCRIPT-EP08.md`). A comedy sketch with one takeaway. Open: loop ending or the series outro; voices for the new riders; new riders and bikes being drawn |
+| Ep08 | 100% Coming, Bro. (Captain, Plan, Latif, Newbie, Creator, three new riders) | 1:24 | In production (`docs/SCRIPT-EP08.md`). A comedy sketch with one takeaway. **Ends on a loop, not the series outro: the client's exception for this episode only** |
 | Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
