@@ -18,16 +18,16 @@ import {Cam, P3, V, smoothClosed} from './cam';
 /** world point of the LED tail lamp (for riderRearAnchors) */
 export const R15_TAIL_LAMP: P3 = [0, -97.6, -23];
 
-export type R15RearProps = {c: Cam; brake?: boolean; bob?: number};
+export type R15RearProps = {c: Cam; brake?: boolean; bob?: number; /** paint scheme: 'greypink' | 'pink' = the custom R15 (default: the black bike) */ livery?: string};
 
 /** Everything farther from the viewer than the rider's back (draw BEFORE the rider). */
-export const R15Far: React.FC<R15RearProps & {part: 'front' | 'mid' | 'rear'}> = ({c, part, bob = 0}) => (
-  <Model cam={c} parts={r15Parts({headlight: false})} axis={R15_AXIS} pose={{bob}} seg={part} uid={useSafeId()} />
+export const R15Far: React.FC<R15RearProps & {part: 'front' | 'mid' | 'rear'}> = ({c, part, bob = 0, livery}) => (
+  <Model cam={c} parts={r15Parts({headlight: false, livery})} axis={R15_AXIS} pose={{bob}} seg={part} uid={useSafeId()} />
 );
 
 /** High split tail + tail tidy in front of the rider (draw AFTER the rider's body, BEFORE the signalling arm). */
-export const R15Near: React.FC<R15RearProps> = ({c, brake = false, bob = 0}) => (
-  <Model cam={c} parts={r15Parts({headlight: false, brake})} axis={R15_AXIS} pose={{bob}} seg="near" uid={useSafeId()} />
+export const R15Near: React.FC<R15RearProps> = ({c, brake = false, bob = 0, livery}) => (
+  <Model cam={c} parts={r15Parts({headlight: false, brake, livery})} axis={R15_AXIS} pose={{bob}} seg="near" uid={useSafeId()} />
 );
 
 /** Flat ground shadow under the bike (no blur). */

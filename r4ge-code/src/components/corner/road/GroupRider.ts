@@ -20,10 +20,10 @@ const f1 = (v: number) => Math.round(v * 10) / 10;
 // a bike's parts never change shape: build them once per lamp state
 const bikes = new Map<string, FastPart[]>();
 export const modelOf = (bike: ChaseBike) => BIKE_MODELS[bike];
-const bikeParts = (bike: ChaseBike, brake: boolean, headlight: boolean): FastPart[] => {
-  const key = `${bike}${brake ? 'b' : ''}${headlight ? 'h' : ''}`;
+const bikeParts = (bike: ChaseBike, brake: boolean, headlight: boolean, livery?: string): FastPart[] => {
+  const key = `${bike}${brake ? 'b' : ''}${headlight ? 'h' : ''}${livery ? ':' + livery : ''}`;
   let p = bikes.get(key);
-  if (!p) { p = modelOf(bike).parts({brake, headlight, indicator: null}); bikes.set(key, p); }
+  if (!p) { p = modelOf(bike).parts(livery ? {brake, headlight, indicator: null, livery} : {brake, headlight, indicator: null}); bikes.set(key, p); }
   return p;
 };
 // a rider's body depends on his pose; steps are far below a pixel, and a steady rider is built once
@@ -61,7 +61,7 @@ const glow = (id: string, x: number, y: number, r: number, stops: [number, strin
   `<radialGradient id="${id}">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient><circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="url(#${id})"/>`;
 
 /** One bike with its rider as SVG text, projected through the real camera from any side. */
-export const riderSvg = (who: ChaseWho, sample: ChaseSample, cam: RoadCam, uid: string, light: RiderLight): string => {
+export const riderSvg = (who: ChaseWho, sample: ChaseSample, cam: RoadCam, uid: string, light: RiderLight, livery?: string): string => {
   const {bike} = WHO[who];
   const seat = SEATING[bike];
   const steer = -clamp(sample.bar ?? 0, -6, 6);
@@ -73,7 +73,7 @@ export const riderSvg = (who: ChaseWho, sample: ChaseSample, cam: RoadCam, uid: 
   // which end of the bike faces the lens: some layers sit over others only from that side
   const eyeZ = -(toCam[2] * toCam[3] + toCam[6] * toCam[7] + toCam[10] * toCam[11]) * 1e4;
   const fromFront = eyeZ > seat.wheelbase / 2;
-  const r = drawFast([...bikeParts(bike, brake, light.headlight), ...bodyParts(who, sample, steer)], mid, {
+  const r = drawFast([...bikeParts(bike, brake, light.headlight, livery), ...bodyParts(who, sample, steer)], mid, {
     toCam, focal: cam.focal, cx: W / 2, cy: H / 2, down: [0, Math.cos(p), Math.sin(p)],
     axis: modelOf(bike).axis, steer, bob: sample.bob ?? 0, spinFront: sample.spinFront ?? 0, spinRear: sample.spinRear ?? 0, blur: clamp(((sample.speedKmh ?? 0) - 8) / 26, 0, 1), uid,
     grade: dusk ? duskGear : undefined,

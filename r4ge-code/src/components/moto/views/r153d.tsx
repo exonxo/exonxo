@@ -5,6 +5,8 @@ import {box, gridMesh, interpSecs, lathe, loft, loftX, loftZ, merge, Mesh, pipe3
 import {flat, gloss, Mark, Mat, matte, metal, Part, ring3, Seg, SteerAxis} from './Model';
 import {BLACK_PLASTIC, controlParts, IRON, mirrorHead, pair, SATIN, wheelParts} from './parts';
 import type {BikeLights} from './ronin3d';
+import {isR15Custom} from '../bikes/r15CustomPaint';
+import {r15CustomParts} from './r15custom3d';
 
 /**
  * The R15 rider's bike as a solid: numbers from the side view (bikes/R15.tsx, x there = z here). Black, blue pinstripes,
@@ -45,7 +47,8 @@ const side = (secs: Sec[], pts: [number, number][], s: 1 | -1, off = 0.25): P3[]
 /** shape on the nose, given as seen from the front: [x, y][] */
 const nose = (pts: [number, number][], off = 0.3): P3[] => pts.map(([x, y]) => [x, y, loftZ(FAIR, x, y) + off]);
 
-export const r15Parts = ({brake = false, headlight = true, indicator = null}: BikeLights = {}): Part[] => {
+export const r15Parts = ({brake = false, headlight = true, indicator = null, livery}: BikeLights = {}): Part[] => {
+  if (isR15Custom(livery)) return r15CustomParts({brake, headlight, indicator, livery});
   const P: Part[] = [];
   const add = (...p: Part[]) => P.push(...p);
   const lit = (s: number) => (s > 0 ? 'right' : 'left') === indicator;
