@@ -22,6 +22,7 @@ import {Short02, Short02Audio, SHORT02_DEFAULTS} from './episodes/short02/Short0
 import {Short02Cover} from './episodes/short02/Cover';
 import {Episode06, Episode06Audio, EPISODE06_DEFAULTS} from './episodes/ep06/Episode06';
 import {Ep07Cover} from './episodes/ep07/Cover';
+import {Ep08Cover} from './episodes/ep08/Cover';
 import {Episode07, Episode07Audio, EPISODE07_DEFAULTS} from './episodes/ep07/Episode07';
 import {Episode08, Episode08Audio, EPISODE08_DEFAULTS} from './episodes/ep08/Episode08';
 import {EP08_DURATION} from './episodes/ep08/timeline';
@@ -134,6 +135,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode08" component={Episode08} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Episode08Audio" component={Episode08Audio} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Ep07Cover" component={Ep07Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Ep08Cover" component={Ep08Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
