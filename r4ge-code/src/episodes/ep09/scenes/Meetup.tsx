@@ -149,7 +149,7 @@ const crew = (f: number, o: Over = {}, opt: {look?: number; still?: number; plan
 /** Latif's bike for this scene: out in front of the line, with him asleep on it */
 const NAP: Pt = {x: 330, y: 1476};
 const UP: BikePose = {...BIKE.cb350rs.pose, knee: [66, -55], foot: [50, -3]};
-const DOWN: BikePose = {hip: [41, -89], shoulder: [86, -112], head: [103, -119], elbow: [80, -84], hand: [95, -107], knee: [66, -55], foot: [50, -3]};
+const DOWN: BikePose = {hip: [41, -89], shoulder: [84, -114], head: [90, -150], elbow: [80, -84], hand: [95, -107], knee: [66, -55], foot: [50, -3]};
 const v2 = (a: [number, number], b: [number, number], k: number): [number, number] => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
 const poseMix = (a: BikePose, b: BikePose, k: number): BikePose => ({hip: v2(a.hip, b.hip, k), shoulder: v2(a.shoulder, b.shoulder, k), head: v2(a.head, b.head, k), elbow: v2(a.elbow, b.elbow, k), hand: v2(a.hand, b.hand, k), knee: v2(a.knee, b.knee, k), foot: v2(a.foot, b.foot, k)});
 /** local frame he jerks awake (for the sound map) */
@@ -185,10 +185,10 @@ export const MeetScene: React.FC = () => {
     : f < P1B.from - 4 ? {pose: 'watchTap', from: 'point', k: tap, turn: -0.6, pitch: 0.2, tic: false}
     : {pose: 'shrug', from: 'watchTap', k: told * (1 - 0.5 * ramp(f, LAST + 14, LAST + 22)), turn: mix(-0.6, -0.1, told), tilt: 4 * told, tic: false};
   const people: Person[] = [
-    {who: 'PLAN', x: 935, y: 1506, a: plan, more: {poseFlip: f < P1B.from - 4}},
+    {who: 'PLAN', x: 905, y: 1512, a: plan, more: {poseFlip: f < P1B.from - 4}},
     {who: 'CAPTAIN', x: 78, y: 1478, a: {pose: 'facepalm', from: 'clipboard', k: fp, turn: 0.5 * (1 - fp), pitch: 0.2, tic: false}},
     {who: 'CREATOR', x: 168, y: 1538, a: {pose: 'phone', turn: 0.5, pitch: 0.1, tic: false}},
-    at('CHAPRII', {pose: 'wipe', turn: -0.5 * ramp(f, P1.from, P1.from + 8), tic: false}, {poseFlip: true, energy: 1 - 0.7 * ramp(f, P1.from, P1.from + 8), hold: {off: HOLD.spray()}}, POLISH),
+    {who: 'CHAPRII', x: 1012, y: 1462, a: {pose: 'laugh', from: 'idle', k: ramp(f, LAST + 4, LAST + 12), turn: -0.7, tic: false}},
   ];
   const world = <World f={f} light={0.1} bikes={['CAPTAIN', 'CHAPRII', 'CREATOR', 'PLAN']} people={people} items={[sleeper]} />;
   const cx = NAP.x + 78 * sc(NAP.y), cyy = NAP.y - 105 * sc(NAP.y);
@@ -386,12 +386,15 @@ const DirtyChain: React.FC = () => (
 /** his front tyre, soft: the carcass squashed flat on the road and bulging out at both sides (bike centimetres) */
 const FX = BIKE.r15.wheelbase;
 const SoftTyre: React.FC<{k?: number}> = ({k = 1}) => {
-  const b = 21 + 5 * k;
+  const b = 25 + 4 * k;
+  const d = `M ${FX - 24} -12 C ${FX - b} -9 ${FX - b - 5} -1 ${FX - b + 2} 0.5 L ${FX + b - 2} 0.5 C ${FX + b + 5} -1 ${FX + b} -9 ${FX + 24} -12`;
   return (
     <g>
-      <path d={`M ${FX - 17} -13 C ${FX - b} -10 ${FX - b - 3} -1 ${FX - b + 3} 0.6 L ${FX + b - 3} 0.6 C ${FX + b + 3} -1 ${FX + b} -10 ${FX + 17} -13 Z`} fill="#1B1B1E" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
-      <path d={`M ${FX - b + 3} -3.5 Q ${FX} -6.5 ${FX + b - 3} -3.5`} fill="none" stroke="#3A3A40" strokeWidth={1.2} strokeLinecap="round" />
-      {[-12, -4, 4, 12].map((x) => <path key={x} d={`M ${FX + x} -9 l 0 4.5`} stroke="#3A3A40" strokeWidth={1} strokeLinecap="round" />)}
+      <ellipse cx={FX} cy={0.8} rx={b + 7} ry={2.4} fill="#0D0D0D" opacity={0.3} />
+      <path d={`${d} Z`} fill="#222226" />
+      <path d={d} fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${FX - b + 1} -3.2 Q ${FX} -5.6 ${FX + b - 1} -3.2`} fill="none" stroke="#3C3C43" strokeWidth={1.1} strokeLinecap="round" />
+      {[-15, -5, 5, 15].map((x) => <path key={x} d={`M ${FX + x} -8.5 l 0 4`} stroke="#3C3C43" strokeWidth={1} strokeLinecap="round" />)}
     </g>
   );
 };
@@ -448,7 +451,7 @@ export const ConnectionScene: React.FC = () => {
     const ask = ramp(f, Y9.from, Y9.from + 8);
     return two([
       him({pose: 'idle', turn: 0.75, tilt: f >= PRE + 4 ? -5 : 0, emote: {kind: 'question', at: PRE + 5, dur: 26}}),
-      priya({pose: 'assess', from: 'idle', k: ask, turn: mix(-0.5, -0.9, lookDn), pitch: 0.35 * lookDn, tilt: f >= PRE ? 4 : 0}, {poseFlip: true, energy: 0.3}),
+      priya({pose: 'crossed', from: 'idle', k: ask, turn: mix(-0.5, -0.9, lookDn), pitch: 0.35 * lookDn, tilt: f >= PRE ? 4 : 0}, {energy: 0.3}),
     ], mix(1.5, 1.58, ramp(f, CUT2, CUT3)));
   }
   const CUT4 = Y10.from - 4;
@@ -460,7 +463,7 @@ export const ConnectionScene: React.FC = () => {
       <Focus s={mix(2.2, 2.34, ramp(f, CUT3, CUT4))} px={C_MARK.CHAPRII.x + 20} py={1125} cy={950}>
         <World f={f} light={L} her="parked" shift={SHIFT} items={soft} people={[
           him({pose: 'shrug', from: 'idle', k: 0.45 * um + 0.55 * full, turn: mix(0.75, 0.3, um), tilt: 6 * full, pitch: -0.15 * full, emote: f < FU ? {kind: 'dots', at: CUT3 + 1, dur: FU - CUT3 - 2} : {kind: 'sweat', at: FU + 2, dur: 20}}),
-          priya({pose: 'assess'}, {poseFlip: true, energy: 0.3}),
+          priya({pose: 'crossed'}, {energy: 0.3}),
         ]} />
       </Focus>
     );
@@ -470,7 +473,7 @@ export const ConnectionScene: React.FC = () => {
   const pt = ramp(f, Y10.from - 2, Y10.from + 6), look = ramp(f, Y10.from + 6, Y10.from + 14, EASE.inOut), bend = ramp(f, LOW + 2, LOW + 10);
   const himLow: Act = bend > 0 ? {pose: 'inspectBike', from: 'idle', k: bend, turn: 0.4, pitch: 0.4, emote: {kind: 'exclaim', at: LOW + 4, dur: 20}} : {pose: 'idle', from: 'shrug', k: pt, turn: mix(0.3, 0.45, look), pitch: 0.45 * look};
   if (f < SEE) {
-    return two([him(himLow, {energy: 0.3}), priya({pose: 'pointDown', from: 'assess', k: pt, turn: -0.7, pitch: 0.25}, {poseFlip: true, energy: 0})], mix(1.42, 1.5, ramp(f, CUT4, SEE)));
+    return two([him(himLow, {energy: 0.3}), priya({pose: 'pointDown', from: 'crossed', k: pt, turn: -0.7, pitch: 0.25}, {poseFlip: true, energy: 0})], mix(1.42, 1.5, ramp(f, CUT4, SEE)));
   }
   if (f < TY.from) {
     // "I can see it from here."
