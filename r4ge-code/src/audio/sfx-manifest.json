@@ -603,6 +603,128 @@
   "category": "ui",
   "episode": "ep07"
  },
+ "ep08_door": {
+  "file": "audio/sfx/ep08_door.wav",
+  "durationSec": 1.249,
+  "energyPeakSec": 0.955,
+  "peakDb": -3.0,
+  "rmsDb": -22.54,
+  "peakSec": 0.9502,
+  "description": "a door closed very slowly: a small creak, then a soft thud and click",
+  "category": "foley",
+  "episode": "ep08"
+ },
+ "ep08_engine": {
+  "file": "audio/sfx/ep08_engine.wav",
+  "durationSec": 84.2,
+  "energyPeakSec": 66.525,
+  "peakDb": -3.0,
+  "rmsDb": -23.87,
+  "peakSec": 0,
+  "description": "the five engines of Ep08, driven by the animated revs",
+  "category": "engine",
+  "episode": "ep08",
+  "loop": false
+ },
+ "ep08_latch": {
+  "file": "audio/sfx/ep08_latch.wav",
+  "durationSec": 0.2,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -22.22,
+  "peakSec": 0.0003,
+  "description": "door latch: two small metal clicks",
+  "category": "foley",
+  "episode": "ep08"
+ },
+ "ep08_pop_a": {
+  "file": "audio/sfx/ep08_pop_a.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -17.65,
+  "peakSec": 0.0,
+  "description": "soft notification pop (880 Hz)",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_pop_b": {
+  "file": "audio/sfx/ep08_pop_b.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -17.73,
+  "peakSec": 0.0,
+  "description": "soft notification pop (988 Hz)",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_pop_c": {
+  "file": "audio/sfx/ep08_pop_c.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -17.64,
+  "peakSec": 0.0,
+  "description": "soft notification pop (1175 Hz)",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_pop_d": {
+  "file": "audio/sfx/ep08_pop_d.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -17.46,
+  "peakSec": 0.0,
+  "description": "soft notification pop (1319 Hz)",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_pop_harsh": {
+  "file": "audio/sfx/ep08_pop_harsh.wav",
+  "durationSec": 0.16,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -13.12,
+  "peakSec": 0.0,
+  "description": "harsh, insistent notification pop",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_send": {
+  "file": "audio/sfx/ep08_send.wav",
+  "durationSec": 0.139,
+  "energyPeakSec": 0.065,
+  "peakDb": -3.0,
+  "rmsDb": -12.65,
+  "peakSec": 0.0409,
+  "description": "message sent: short rising swish",
+  "category": "ui",
+  "episode": "ep08"
+ },
+ "ep08_snore": {
+  "file": "audio/sfx/ep08_snore.wav",
+  "durationSec": 2.682,
+  "energyPeakSec": 0.785,
+  "peakDb": -3.0,
+  "rmsDb": -22.33,
+  "peakSec": 0.5724,
+  "description": "one gentle snore: rattling breath in, soft breath out",
+  "category": "foley",
+  "episode": "ep08"
+ },
+ "ep08_strap": {
+  "file": "audio/sfx/ep08_strap.wav",
+  "durationSec": 0.299,
+  "energyPeakSec": 0.165,
+  "peakDb": -3.0,
+  "rmsDb": -19.31,
+  "peakSec": 0.0246,
+  "description": "a boot strap ripped open",
+  "category": "foley",
+  "episode": "ep08"
+ },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",
   "durationSec": 0.827,

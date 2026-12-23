@@ -33,7 +33,7 @@ export type GroupRider = {who: ChaseWho; s0: number; speed: Key[]; /** staggered
 /** 0 on the straight, 1 in the bend: the stagger closes to single file before the bend and opens again after it */
 const inBend = (s: number) => smooth(cl((s - (ROAD.straight - 34)) / 26)) * (1 - smooth(cl((s - BEND_END - 8) / 30)));
 
-const ride = (who: ChaseWho, s0: number, speed: Key[], side: number, seconds: number): GroupRider => {
+export const ride = (who: ChaseWho, s0: number, speed: Key[], side: number, seconds: number): GroupRider => {
   const g = GEARS[who];
   let s = s0;
   let gear = 2;

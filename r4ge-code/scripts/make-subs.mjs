@@ -29,7 +29,7 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 /** Words under a censor beep (vo-script.json "beeps") are never printed. */
 let beeps = {};
-const censor = (id, caption, shown) => (beeps[id]?.word === caption ? shown.replace(/^[^\s'’.,?!]+/, '[beep]') : shown);
+const censor = (id, caption, shown) => ([beeps[id] ?? []].flat().some((b) => b.word === caption) ? shown.replace(/^[^\s'’.,?!]+/, '[beep]') : shown);
 
 /** Resolve {lineId: startFrame} from an argv value (inline JSON or a file), vo-placement.json, or targetStart. */
 export const resolvePlacement = (episode, script, fps, arg) => {

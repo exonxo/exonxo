@@ -23,6 +23,8 @@ import {Short02Cover} from './episodes/short02/Cover';
 import {Episode06, Episode06Audio, EPISODE06_DEFAULTS} from './episodes/ep06/Episode06';
 import {Ep07Cover} from './episodes/ep07/Cover';
 import {Episode07, Episode07Audio, EPISODE07_DEFAULTS} from './episodes/ep07/Episode07';
+import {Episode08, Episode08Audio, EPISODE08_DEFAULTS} from './episodes/ep08/Episode08';
+import {EP08_DURATION} from './episodes/ep08/timeline';
 import {EP06_DURATION} from './episodes/ep06/timeline';
 import {EP07_DURATION} from './episodes/ep07/timeline';
 import {SHORT02_DURATION} from './episodes/short02/timeline';
@@ -127,6 +129,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode07" component={Episode07} durationInFrames={EP07_DURATION} defaultProps={EPISODE07_DEFAULTS} {...VIDEO} />
     <Composition id="Episode06Audio" component={Episode06Audio} durationInFrames={EP06_DURATION} defaultProps={EPISODE06_DEFAULTS} {...VIDEO} />
     <Composition id="Episode07Audio" component={Episode07Audio} durationInFrames={EP07_DURATION} defaultProps={EPISODE07_DEFAULTS} {...VIDEO} />
+    {/* Ep08 "100% Coming, Bro.": npx remotion render Episode08 out/R4GE-Code-Ep08.mp4 */}
+    <Composition id="Episode08" component={Episode08} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
+    <Composition id="Episode08Audio" component={Episode08Audio} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Ep07Cover" component={Ep07Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />

@@ -1,0 +1,205 @@
+{
+ "episode": "ep08",
+ "title": "100% Coming, Bro.",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "polite organiser, patience running out"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: deep, dry, short-tempered"
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9,
+   "note": "early for once, confused"
+  },
+  "CANCELLER": {
+   "speaker": "mani",
+   "pace": 1.0,
+   "note": "Serial Canceller: deep, friendly, convincing (client chose test A)"
+  },
+  "SCIENTIST": {
+   "speaker": "amit",
+   "pace": 1.0,
+   "note": "Weather Scientist: serious, technical (client chose test B)"
+  },
+  "WIFE": {
+   "speaker": "kavitha",
+   "pace": 1.0,
+   "note": "heard from another room, never seen (client chose test C)"
+  },
+  "PENDING": {
+   "speaker": "manan",
+   "pace": 0.9,
+   "note": "Permission Pending Guy: one whispered word"
+  }
+ },
+ "delivery": "Comedy from pauses. The words under the censor beeps are mild stand-ins, fully covered by the beep (scripts/ep08_vo_fx.py) and printed as [BEEP].",
+ "beeps": {
+  "e8_p03_confirm": [
+   {
+    "word": "HELL"
+   },
+   {
+    "word": "IDIOT."
+   }
+  ],
+  "e8_p04_again": [
+   {
+    "word": "BLOODY"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "e8_c01_early",
+   "who": "CAPTAIN",
+   "scene": "reality",
+   "text": "You're early?",
+   "caption": "YOU'RE EARLY?",
+   "highlight": [
+    "EARLY?"
+   ]
+  },
+  {
+   "id": "e8_l01_wrong",
+   "who": "LATIF",
+   "scene": "reality",
+   "text": "Am I at the wrong meetup point?",
+   "caption": "AM I AT THE WRONG MEETUP POINT?",
+   "highlight": [
+    "WRONG"
+   ]
+  },
+  {
+   "id": "e8_s01_bike",
+   "who": "CANCELLER",
+   "scene": "canceller",
+   "text": "Bhai, bike isn't starting. You guys carry on.",
+   "caption": "BHAI, BIKE ISN'T STARTING. YOU GUYS CARRY ON.",
+   "highlight": [
+    "ISN'T",
+    "STARTING."
+   ]
+  },
+  {
+   "id": "e8_c02_noworries",
+   "who": "CAPTAIN",
+   "scene": "canceller",
+   "text": "No worries, bro. Next time.",
+   "caption": "NO WORRIES, BRO. NEXT TIME.",
+   "highlight": [
+    "NEXT",
+    "TIME."
+   ]
+  },
+  {
+   "id": "e8_p01_owner",
+   "who": "PLAN",
+   "scene": "canceller",
+   "text": "Bike isn't starting, or its owner?",
+   "caption": "BIKE ISN'T STARTING, OR ITS OWNER?",
+   "highlight": [
+    "OWNER?"
+   ]
+  },
+  {
+   "id": "e8_w01_radar",
+   "who": "SCIENTIST",
+   "scene": "scientist",
+   "text": "According to this radar, there's a developing cloud system 87 kilometres away. Not taking any chances, bro.",
+   "caption": "ACCORDING TO THIS RADAR, THERE'S A DEVELOPING CLOUD SYSTEM 87 KILOMETRES AWAY. NOT TAKING ANY CHANCES, BRO.",
+   "highlight": [
+    "87",
+    "KILOMETRES"
+   ]
+  },
+  {
+   "id": "e8_p02_launch",
+   "who": "PLAN",
+   "scene": "scientist",
+   "text": "Bhai, it's a breakfast ride. Not a satellite launch.",
+   "caption": "BHAI, IT'S A BREAKFAST RIDE. NOT A SATELLITE LAUNCH.",
+   "highlight": [
+    "BREAKFAST",
+    "SATELLITE",
+    "LAUNCH."
+   ]
+  },
+  {
+   "id": "e8_f01_where",
+   "who": "WIFE",
+   "scene": "pending",
+   "text": "Where are you going? We're going to my parents' place today.",
+   "caption": "WHERE ARE YOU GOING? WE'RE GOING TO MY PARENTS' PLACE TODAY.",
+   "highlight": [
+    "PARENTS'"
+   ]
+  },
+  {
+   "id": "e8_g01_nowhere",
+   "who": "PENDING",
+   "scene": "pending",
+   "text": "Nowhere.",
+   "caption": "NOWHERE.",
+   "highlight": []
+  },
+  {
+   "id": "e8_p03_confirm",
+   "who": "PLAN",
+   "scene": "pending",
+   "text": "Then why the hell did you confirm last night? Check your schedule first, you idiot.",
+   "caption": "THEN WHY THE HELL DID YOU CONFIRM LAST NIGHT? CHECK YOUR SCHEDULE FIRST, YOU IDIOT.",
+   "highlight": [
+    "HELL",
+    "CONFIRM",
+    "IDIOT."
+   ]
+  },
+  {
+   "id": "e8_c03_leaving",
+   "who": "CAPTAIN",
+   "scene": "enough",
+   "text": "Right. We're leaving.",
+   "caption": "RIGHT. WE'RE LEAVING.",
+   "highlight": [
+    "LEAVING."
+   ]
+  },
+  {
+   "id": "e8_c04_code",
+   "who": "CAPTAIN",
+   "scene": "code",
+   "text": "You don't have to join every ride. Just stop confirming every ride.",
+   "caption": "YOU DON'T HAVE TO JOIN EVERY RIDE. JUST STOP CONFIRMING EVERY RIDE.",
+   "highlight": [
+    "STOP",
+    "CONFIRMING"
+   ]
+  },
+  {
+   "id": "e8_p04_again",
+   "who": "PLAN",
+   "scene": "again",
+   "text": "Here we bloody go again.",
+   "caption": "HERE WE BLOODY GO AGAIN.",
+   "highlight": [
+    "BLOODY",
+    "AGAIN."
+   ]
+  }
+ ]
+}
