@@ -68,7 +68,10 @@ import {ep08Previews as ep08} from './components/moto/sheet/ep08';
 import {ep09R15Previews} from './components/moto/sheet/ep09r15';
 import {ep09Previews as ep09} from './components/moto/sheet/ep09';
 import {BikeSheet} from './components/moto/sheet/BikeSheet';
-import {previews as ep09env} from './episodes/ep09/dev';
+import {previews as ep09envA} from './episodes/ep09/dev';
+import {shootPreviews} from './episodes/ep09/shootDev';
+import {Ep09Cover} from './episodes/ep09/Cover';
+const ep09env = [...ep09envA, ...shootPreviews];
 import {previews9c} from './episodes/ep09/dev9c';
 // Episode 09 props and poses (check sheets)
 import {previews as ep09props} from './dev/ep09props.preview';
@@ -144,6 +147,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode08Audio" component={Episode08Audio} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Ep07Cover" component={Ep07Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep08Cover" component={Ep08Cover} durationInFrames={1} {...VIDEO} />
+    <Composition id="Ep09Cover" component={Ep09Cover} durationInFrames={1} {...VIDEO} />
     {/* Ep09 "When a Female Rider Joins the Group" */}
     <Composition id="Episode09" component={Episode09} durationInFrames={EP09_DURATION} defaultProps={EPISODE09_DEFAULTS} {...VIDEO} />
     <Composition id="Episode09Audio" component={Episode09Audio} durationInFrames={EP09_DURATION} defaultProps={EPISODE09_DEFAULTS} {...VIDEO} />

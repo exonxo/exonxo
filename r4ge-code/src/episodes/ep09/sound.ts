@@ -1,6 +1,7 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {FLOOD, PRIYA_AT, REPLIES} from './scenes/Chat';
 import {BAGS_DOWN_AT, CAP_AT, CLAP_AT, CLOTH_AT, GLASS_AT, HELP_AT, LINK_AT, LOGO_AT, LUNGE_AT, PACK_ON_AT, RING_AT, SCRATCH_AT, TAKE_AT, TRAY_LAND, TRAY_TIP_AT} from './scenes/Dhaba9';
+import {SHUTTERS} from './scenes/Shoot';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
 
 /**
@@ -72,8 +73,8 @@ export const SFX_CUES: SfxCue[] = [
   // 5. the expert
   sfx('ep09_steps', S.expert.from + 4, 0.34),
   // 7. the production
-  sfx('ep09_stand', S.shoot.from + 10, 0.36), sfx('tripod_open', b('shoot', 'fuss') + 6, 0.4), ...[24, 46, 62, 76, 88, 98, 106, 112].map((k) => sfx('camera_shutter', b('shoot', 'fuss') + k, 0.3)), sfx('ep09_lens', b('shoot', 'fuss') + 36, 0.4),
-  sfx('timer_tick', b('shoot', 'waiting') + 12, 0.3), sfx('timer_tick', b('shoot', 'waiting') + 36, 0.3), sfx('camera_shutter', b('shoot', 'oblivious') + 10, 0.3), sfx('camera_shutter', b('shoot', 'oblivious') + 22, 0.3),
+  sfx('ep09_stand', S.shoot.from + 10, 0.36), sfx('tripod_open', b('shoot', 'fuss') + 6, 0.4), ...SHUTTERS.map((k) => sfx('camera_shutter', S.shoot.from + k, 0.3)), sfx('ep09_lens', b('shoot', 'fuss') + 36, 0.4),
+  sfx('timer_tick', b('shoot', 'waiting') + 12, 0.3), sfx('timer_tick', b('shoot', 'waiting') + 36, 0.3),
   // 8. the tray
   sfx('ep09_steps', b('concierge', 'gone') + 6, 0.36), sfx('ep09_tray', S.concierge.from + TRAY_LAND[0] - 14, 0.5), sfx('ep09_plate', S.concierge.from + TRAY_LAND[0], 0.3), sfx('tea_clink', S.concierge.from + TRAY_LAND[1], 0.3), sfx('ep09_plate', S.concierge.from + TRAY_LAND[2], 0.4),
   sfx('ep09_plate', S.concierge.from + HELP_AT[0], 0.34), sfx('ep09_plate', S.concierge.from + HELP_AT[1], 0.3),
