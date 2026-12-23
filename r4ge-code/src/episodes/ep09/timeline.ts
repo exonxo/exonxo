@@ -30,36 +30,37 @@ const lineLen = (id: string) => {
 };
 
 const STEPS: Record<SceneKey, Step[]> = {
-  // 1a. The chat miracle: an unanswered ride notice, "Her name is Priya", three replies one by one, then the flood
-  chat: [{beat: 'idle', len: 24}, {beat: 'priya', len: 64}, {beat: 'r15', len: 34}, {beat: 'latif', len: 34}, {beat: 'creator', len: 38}, {beat: 'flood', len: 52}],
-  // 1b. 5:30 AM: three already waiting, the Classic rolls in, watch, Latif, watch again, the line, Latif looks away
-  meet: [{beat: 'card', len: 66}, {beat: 'arrive', len: 50}, {beat: 'watch', len: 70}, {line: 'e9_p01_ontime', gap: 0}, {beat: 'away', len: 40}],
-  // 2. The arrival: her bike, six details, she parks and greets, the profile, the whisper, the preening, the line, the stare, the title
-  arrival: [{beat: 'approach', len: 40}, {beat: 'details', len: 162}, {beat: 'park', len: 50}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 26}, {beat: 'phone', len: 70}, {line: 'e9_k01_million', gap: 0},
-    {beat: 'preen', len: 64}, {beat: 'cut', len: 12}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 40}, {beat: 'title', len: 112}],
-  // 3. The special connection
-  connection: [{beat: 'twoshot', len: 30}, {line: 'e9_r01_coincidence', gap: 0}, {beat: 'look', len: 36}, {line: 'e9_y02_common', gap: 0}, {beat: 'silence', len: 44}, {beat: 'cloth', len: 100},
-    {line: 'e9_p03_chain', gap: 0}, {beat: 'glance', len: 30}],
-  // 4. The self-proclaimed expert
-  expert: [{beat: 'gather', len: 44}, {line: 'e9_r02_teach', gap: 0}, {beat: 'turn', len: 20}, {line: 'e9_y03_formation', gap: 0}, {beat: 'pause', len: 28}, {line: 'e9_r03_exactly', gap: 0}, {beat: 'nod', len: 36},
-    {beat: 'chaos', len: 46}, {line: 'e9_c01_briefing', gap: 0}, {beat: 'attend', len: 28}],
-  // 5. The ride: leaving, five camera set-ups, the nod at the stop
-  ride: [{beat: 'leave', len: 54}, {beat: 'r1', len: 64}, {beat: 'r2', len: 58}, {beat: 'r3', len: 72}, {beat: 'r4', len: 64}, {beat: 'r5', len: 58}, {beat: 'stop', len: 54}],
-  // 6. The photoshoot
-  shoot: [{beat: 'park', len: 36}, {line: 'e9_k02_pose', gap: 0}, {beat: 'fuss', len: 120}, {beat: 'waiting', len: 54}, {line: 'e9_y04_breakfast', gap: 0}, {beat: 'cut', len: 12}, {line: 'e9_p04_prewedding', gap: 0},
-    {beat: 'laugh', len: 38}, {beat: 'oblivious', len: 32}],
-  // 7. The personal concierge
-  concierge: [{beat: 'arrive', len: 36}, {line: 'e9_l01_menu', gap: 0}, {line: 'e9_y05_good', gap: 8}, {beat: 'gone', len: 34}, {beat: 'tray', len: 96}, {beat: 'helpers', len: 54}, {line: 'e9_p05_forty', gap: 6},
-    {beat: 'react', len: 60}],
-  // 8. The breaking point
-  breaking: [{beat: 'struggle', len: 44}, {line: 'e9_p06_hand', gap: 0}, {beat: 'ignored', len: 40}, {beat: 'again', len: 44}, {line: 'e9_y06_tissue', gap: 6}, {beat: 'rush', len: 48}, {beat: 'trio', len: 42},
-    {beat: 'turn', len: 90}, {line: 'e9_p07_rant', gap: 0}, {beat: 'freeze', len: 84}],
-  // 9. The plot twist: the call, the record scratch, three reactions, the glass, three looks, the slow clap
-  twist: [{beat: 'table', len: 60}, {beat: 'ring', len: 40}, {line: 'e9_y07_boyfriend', gap: 0}, {beat: 'scratch', len: 16}, {beat: 'r15', len: 38}, {beat: 'latif', len: 38}, {beat: 'creator', len: 44},
-    {beat: 'glass', len: 34}, {beat: 'looks', len: 78}, {beat: 'clap', len: 130}, {beat: 'hold', len: 30}],
-  // 10. Customer support unavailable, then black and the outro's logo page
-  support: [{beat: 'packup', len: 44}, {line: 'e9_y08_backpack', gap: 0}, {beat: 'silence', len: 26}, {beat: 'r15', len: 50}, {beat: 'latif', len: 46}, {beat: 'creator', len: 46}, {beat: 'scan', len: 64},
-    {beat: 'heads', len: 48}, {beat: 'hold', len: 54}, {beat: 'black', len: 8}, {beat: 'logo', len: 90}],
+  // Second draft (client, 23 December 2026): every scene ends on a turn; no pause longer than about half a second
+  // except the freeze after the call. Messages in the chat are SPOKEN by their senders.
+  // 0. Saturday night chat: the notice, three keen replies, "It's Saturday night."
+  chat: [{beat: 'idle', len: 8}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 4}, {line: 'e9_k00_side', gap: 4}, {line: 'e9_l00_here', gap: 4}, {line: 'e9_c00b_saturday', gap: 10}, {beat: 'beat', len: 14}],
+  // 1. 5:30 AM: Latif asleep on his bike
+  meet: [{beat: 'card', len: 40}, {beat: 'asleep', len: 36}, {line: 'e9_p01_ontime', gap: 0}, {line: 'e9_p01b_night', gap: 8}, {beat: 'wake', len: 30}],
+  // 2. The arrival (kept from the first cut, tightened), the two new lines, the title
+  arrival: [{beat: 'approach', len: 30}, {beat: 'details', len: 130}, {beat: 'park', len: 36}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 14}, {beat: 'phone', len: 60}, {line: 'e9_k01_million', gap: 0},
+    {line: 'e9_r04_million', gap: 6}, {line: 'e9_p08_unread', gap: 8}, {beat: 'preen', len: 40}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 20}, {beat: 'title', len: 100}],
+  // 3. Same bike: the coincidence, the tyre pressure, the cloth, the chain
+  connection: [{beat: 'twoshot', len: 16}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {line: 'e9_y09_pressure', gap: 10}, {line: 'e9_r05_full', gap: 16}, {line: 'e9_y10_low', gap: 10},
+    {beat: 'tyre', len: 30}, {beat: 'cloth', len: 70}, {line: 'e9_p03_chain', gap: 0}, {beat: 'glance', len: 30}],
+  // 4. The expert
+  expert: [{beat: 'gather', len: 20}, {line: 'e9_r02_teach', gap: 0}, {line: 'e9_y03_formation', gap: 10}, {line: 'e9_r03_exactly', gap: 14}, {beat: 'chaos', len: 30}, {line: 'e9_c01_briefing', gap: 0}, {beat: 'attend', len: 16}],
+  // 5. The ride: "stay behind me", five set-ups, he arrives last
+  ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 30}, {beat: 'r1', len: 56}, {beat: 'r2', len: 50}, {beat: 'r3', len: 60}, {beat: 'r4', len: 54}, {beat: 'r5', len: 50}, {beat: 'stop', len: 50},
+    {beat: 'last', len: 40}, {line: 'e9_r06_twice', gap: 0}, {line: 'e9_c02_sweep', gap: 10}, {beat: 'react', len: 24}],
+  // 6. The photo: she hands him the reflector and shoots the bike herself
+  shoot: [{beat: 'park', len: 20}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y04_breakfast', gap: 0},
+    {beat: 'frozen', len: 36}, {line: 'e9_p09_useful', gap: 0}, {beat: 'still', len: 30}],
+  // 7. Breakfast: the menu, three chais, "I don't drink chai", the Classic takes all three
+  concierge: [{beat: 'arrive', len: 24}, {line: 'e9_l01_menu', gap: 0}, {beat: 'chais', len: 60}, {line: 'e9_y13_chai', gap: 0}, {beat: 'slide', len: 44}, {line: 'e9_p05_forty', gap: 0}, {beat: 'sip', len: 30}],
+  // 8. Breaking point: the luggage, the tissue, the rant, "get him a tissue", the pakoras
+  breaking: [{beat: 'struggle', len: 30}, {line: 'e9_p06_hand', gap: 0}, {beat: 'ignored', len: 30}, {line: 'e9_y06_tissue', gap: 0}, {beat: 'rush', len: 44}, {beat: 'turn', len: 50}, {line: 'e9_p07_rant', gap: 0},
+    {beat: 'freeze', len: 30}, {line: 'e9_y14_gethim', gap: 0}, {beat: 'serve', len: 50}, {line: 'e9_p10_pakoras', gap: 0}, {beat: 'grin', len: 30}],
+  // 9. The call: the one long silence of the episode
+  twist: [{beat: 'table', len: 30}, {beat: 'ring', len: 60}, {line: 'e9_y07_boyfriend', gap: 0}, {beat: 'scratch', len: 12}, {beat: 'freeze', len: 70}, {line: 'e9_r08_ride', gap: 0}, {line: 'e9_y15_sunday', gap: 12}, {beat: 'sink', len: 36}],
+  // 10. The mirror: each man takes back what he gave; three excuses; the lead and the Classic laugh; black; the logo page
+  support: [{beat: 'chain', len: 70}, {beat: 'bill', len: 40}, {line: 'e9_l02_share', gap: 0}, {beat: 'pack', len: 24}, {line: 'e9_k04_storage', gap: 0}, {beat: 'ask', len: 20}, {line: 'e9_y16_next', gap: 0},
+    {line: 'e9_r09_rain', gap: 10}, {line: 'e9_k05_service', gap: 6}, {line: 'e9_l03_late', gap: 6}, {beat: 'look', len: 24}, {beat: 'laugh', len: 60}, {line: 'e9_p11_back', gap: 0}, {beat: 'pays', len: 60}, {beat: 'rideout', len: 50},
+    {beat: 'black', len: 8}, {beat: 'logo', len: 90}],
 };
 
 type Beat = {from: number; len: number};
