@@ -145,6 +145,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep08Cover" component={Ep08Cover} durationInFrames={1} {...VIDEO} />
     {/* Ep09 "When a Female Rider Joins the Group" */}
     <Composition id="Episode09" component={Episode09} durationInFrames={EP09_DURATION} defaultProps={EPISODE09_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep09Meetup" lazyComponent={() => import('./episodes/ep09/devMeetup')} durationInFrames={EP09_DURATION} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
     {/* ── Episode 01 v1 (previous version, frozen: "Bro Thinks He's the Main Character") ── */}
