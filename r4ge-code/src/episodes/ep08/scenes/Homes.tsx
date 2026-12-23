@@ -196,11 +196,15 @@ export const Pending: React.FC = () => {
   if (f >= ST.from) return <ClassicShot f={f} from={ST.from} line={P3.from} zoom={0.5} phone angry />;
   // the hallway
   const l = f - SN.from;
-  const walk = ramp(l, 0, SN.len, (t) => t);
+  const st = Math.max(0, Math.min(SN.len, l)) / 14;
+  const walk = Math.min(1, (Math.floor(st) + EASE.inOut(st % 1)) / (SN.len / 14));
   const frozen = f >= F1.from;
   const open = f < LA.from ? 0 : f < CL.from ? 0.55 * ramp(f, LA.from + 4, LA.from + 16, EASE.out) : 0.55 * (1 - ramp(f, CL.from + 4, CL.from + 30, EASE.inOut));
   const x = mix(300, 560, walk);
-  const tip = frozen ? 0 : Math.abs(Math.sin(l / 4.5)) * 16 * (f < LA.from ? 1 : 0);
+  // tiptoe: one step per plucked note of the spy cue (14 frames), the body rocking from foot to foot
+  const stepping = !frozen && f < LA.from;
+  const tip = stepping ? Math.abs(Math.sin((l * Math.PI) / 14)) * 22 : 0;
+  const sway = stepping ? 4.5 * Math.sin((l * Math.PI) / 14) * (Math.floor(l / 14) % 2 ? -1 : 1) : 0;
   const voice = f >= F1.from && f < F1.end ? 1 : 0;
   const droop = ramp(f, CL.from + 6, CL.from + 26, EASE.inOut);
   const toRoom = f >= G1.from - 4 ? ramp(f, G1.from - 4, G1.from + 3, EASE.inOut) * (1 - ramp(f, CL.from + 2, CL.from + 12, EASE.inOut)) : 0;
@@ -209,7 +213,7 @@ export const Pending: React.FC = () => {
     <AbsoluteFill>
       <Cam s={s} fx={560} fy={1000}>
         <Hallway f={f} open={open} voice={voice} outside={<Parked who="PENDING" f={0} x={640} y={1390} s={2.0} />}>
-          <Stander who="PENDING" f={frozen ? F1.from : f} x={x} y={1610 - tip} s={4.3} a={{pose: f < LA.from ? 'idle' : f < CL.from + 6 ? 'point' : 'idle', from: 'idle', k: f < LA.from ? 1 : f < CL.from + 6 ? ramp(f, LA.from, LA.from + 6) : 1, turn: f < LA.from ? mix(-0.9, 0.85, ramp(l, 10, 24, EASE.inOut)) : mix(0.85, -0.9, toRoom), pitch: 0.55 * droop, tic: false, mood: frozen ? 'worried' : 'proud', emote: f >= F1.from ? (f < HO.from ? {kind: 'exclaim', at: F1.from + 2 + 18, dur: 36} : f < CL.from ? {kind: 'sweat', at: HO.from - 30 + 18, dur: 90} : undefined) : undefined}} />
+          <g transform={`rotate(${sway.toFixed(2)} ${x} 1610)`}><Stander who="PENDING" f={frozen ? F1.from : f} x={x} y={1610 - tip} s={4.3} a={{pose: f < LA.from ? 'calmDown' : f < CL.from + 6 ? 'point' : 'scolded', from: f < CL.from + 6 ? 'calmDown' : 'point', k: f < LA.from ? 1 : f < CL.from + 6 ? ramp(f, LA.from, LA.from + 6) : ramp(f, CL.from + 6, CL.from + 16), turn: f < LA.from ? mix(-0.9, 0.85, ramp(l, 10, 24, EASE.inOut)) : mix(0.85, -0.9, toRoom), pitch: 0.55 * droop, tic: false, mood: frozen ? 'worried' : 'proud', emote: f >= F1.from ? (f < HO.from ? {kind: 'exclaim', at: F1.from + 2 + 18, dur: 36} : f < CL.from ? {kind: 'sweat', at: HO.from - 30 + 18, dur: 90} : undefined) : undefined}} /></g>
         </Hallway>
       </Cam>
       <FrameSvg>

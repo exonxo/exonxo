@@ -18,9 +18,10 @@ const SLOT: Partial<Record<Who, number>> = {LATIF: 0, CAPTAIN: 1, PLAN: 2, HUNTE
 const ry = (who: Who) => 1520 + (ORDER.indexOf(who) % 2) * 24;
 export const headY = (who: Who) => ry(who) - 150 * MEETPOINT.scaleAt(ry(who));
 type Acts = Partial<Record<Who, Act>>;
-export const Crew: React.FC<{f: number; who: Who[]; bikes: Who[]; acts?: Acts; light?: number; children?: React.ReactNode}> = ({f, who, bikes, acts = {}, light = 0.35, children}) => (
+export const Crew: React.FC<{f: number; who: Who[]; bikes: Who[]; acts?: Acts; light?: number; mid?: React.ReactNode; children?: React.ReactNode}> = ({f, who, bikes, acts = {}, light = 0.35, mid, children}) => (
   <KolkataMeetPoint frame={f} light={light} noTaxi>
     {bikes.map((b) => { const s = MEETPOINT.bikeSlots[SLOT[b]!]; return <Parked key={b} who={b} f={f} x={s.x} y={s.y} s={s.s} />; })}
+    {mid}
     {ORDER.filter((p) => who.includes(p)).map((p, i) => <Stander key={p} who={p} f={f + i * 7} x={RX[p]!} y={ry(p)} s={MEETPOINT.scaleAt(ry(p))} a={acts[p]} />)}
     {children}
   </KolkataMeetPoint>
@@ -72,16 +73,12 @@ export const Reality: React.FC = () => {
   // two more roll in: five of twenty-five
   const l = f - TW.from;
   if (f < TI.from) {
-    const k = ramp(l, 0, 40, EASE.out);
-    const v = 16 * (1 - k);
     const look = -0.9 * (1 - ramp(l, 34, 46));
     return (
       <AbsoluteFill>
         <Focus s={1.3} px={560} py={1250} cy={1050}>
-          <Crew f={f} who={THREE} bikes={THREE} acts={{CAPTAIN: {pose: 'handsOnHips', turn: look, tic: false}, PLAN: {pose: 'crossed', turn: look, tic: false}, LATIF: {turn: look, tic: false}}}>
-            <Place x={mix(-1350, 130, k)} y={1790} s={2.6}><MotoRider {...BIKE_OF.HUNTER} look={LOOK.HUNTER} frame={f} speed={v} brakeLight={k > 0.35 && k < 0.99} headlight /></Place>
-            <Place x={mix(-820, 590, k)} y={1815} s={2.66}><MotoRider {...BIKE_OF.CREATOR} look={LOOK.CREATOR} frame={f} speed={v} brakeLight={k > 0.35 && k < 0.99} headlight /></Place>
-          </Crew>
+          <Crew f={f} who={THREE} bikes={THREE} acts={{CAPTAIN: {pose: 'handsOnHips', turn: look, tic: false}, PLAN: {pose: 'crossed', turn: look, tic: false}, LATIF: {turn: look, tic: false}}}
+            mid={(['HUNTER', 'CREATOR'] as Who[]).map((b, i) => { const sl = MEETPOINT.bikeSlots[SLOT[b]!]; const kk = ramp(l, i * 5, 40 + i * 5, EASE.out); return <Place key={b} x={mix(-700 - i * 80, sl.x, kk)} y={sl.y} s={sl.s}><MotoRider {...BIKE_OF[b]} look={LOOK[b]} frame={f} speed={16 * (1 - kk)} brakeLight={kk > 0.35 && kk < 0.99} headlight /></Place>; })} />
         </Focus>
         <FrameSvg><Stamp a="25 CONFIRMED" b="5 ARRIVED" k={pk(l, 16, 5)} y={410} strike={ramp(l, 24, 30)} /></FrameSvg>
       </AbsoluteFill>
