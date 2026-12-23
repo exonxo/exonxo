@@ -52,6 +52,8 @@ export type BikeViewProps = {
   seg?: Seg;
   /** bring your own camera instead of `view` */
   cam?: Cam;
+  /** paint scheme, for the models that have more than one (r15: 'greypink' | 'pink'); default = the usual look */
+  livery?: string;
 };
 
 const viewCam = (v: BikeViewProps['view'], variant: ViewBike): Cam => {
@@ -70,13 +72,13 @@ export const bikeViewPoint = (variant: ViewBike, view: BikeViewProps['view'], q:
  * Front, front three-quarter (and any other) view of a crew bike, bike only.
  * 1 unit = 1 cm at the middle of the bike; origin = ground under the middle of the wheelbase.
  */
-export const BikeView: React.FC<BikeViewProps> = ({variant, view = 'front34', lean = 0, steer = 0, headlight = true, brakeLight = false, indicator = null, bob = 0, shadow = true, seg, cam: own}) => {
+export const BikeView: React.FC<BikeViewProps> = ({variant, view = 'front34', lean = 0, steer = 0, headlight = true, brakeLight = false, indicator = null, bob = 0, shadow = true, seg, cam: own, livery}) => {
   const uid = useSafeId();
   const cam = own ?? viewCam(view, variant);
   const WB = BIKE[variant].wheelbase;
   const o = own ? [0, 0] : cam.p([0, 0, WB / 2]);
   const sh = (rx: number, rz: number, cz: number) => smoothClosed(Array.from({length: 40}, (_, i) => { const t = (i / 40) * Math.PI * 2; return cam.p([rx * Math.cos(t), 0, cz + rz * Math.sin(t)]); }));
-  const parts = BIKE_MODELS[variant].parts({brake: brakeLight, headlight, indicator});
+  const parts = BIKE_MODELS[variant].parts(livery ? {brake: brakeLight, headlight, indicator, livery} : {brake: brakeLight, headlight, indicator});
   return (
     <g transform={`translate(${(-o[0]).toFixed(2)} ${(-o[1]).toFixed(2)})`}>
       {shadow ? (

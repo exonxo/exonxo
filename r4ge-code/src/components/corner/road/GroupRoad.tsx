@@ -11,7 +11,7 @@ import {RoadScene} from './RoadScene';
 import {SEATING, WHO} from './riderParts';
 import type {ChaseWho} from './riderParts';
 
-export type GroupRiderDef = {who: ChaseWho; sample: ChaseSample};
+export type GroupRiderDef = {who: ChaseWho; sample: ChaseSample; /** paint scheme of this rider's bike, for the models that have more than one (r15: 'greypink' | 'pink') */ livery?: string};
 export type GroupRoadProps = {
   cam: RoadCam;
   riders: GroupRiderDef[];
@@ -53,7 +53,7 @@ export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', 
       <RoadScene
         cam={cam} time={time} sunBearing={sunBearing} onRoad={onRoad} extended
         flatSvg={seen.map((r) => grow(r, riderShadow(r.who, r.sample, cam, light, `${uid}${r.i}`))).join('')}
-        sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: grow(r, riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light))}))}
+        sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: grow(r, riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light, r.livery))}))}
       >
         {children}
       </RoadScene>

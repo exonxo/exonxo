@@ -39,7 +39,7 @@ const E_A = (14.6 * Math.PI) / 180;
 
 const flank = (secs: Sec[], pts: [number, number][], side: 1 | -1, off = 0.25): P3[] => pts.map(([z, y]) => [side * (loftX(secs, z, y) + off), y, z]);
 
-export type BikeLights = {brake?: boolean; headlight?: boolean; indicator?: 'left' | 'right' | null};
+export type BikeLights = {brake?: boolean; headlight?: boolean; indicator?: 'left' | 'right' | null; /** paint scheme, for the models that have more than one (r15: 'greypink' | 'pink') */ livery?: string};
 
 export const roninParts = ({brake = false, headlight = true, indicator = null}: BikeLights = {}): Part[] => {
   const P: Part[] = [];

@@ -70,6 +70,8 @@ export type RiderRearProps = {
   rim?: string;
   /** which bike: the Captain's Ronin (default) or the R15 (sport tuck) */
   bike?: RearBike;
+  /** r15 only: paint scheme of the bike ('greypink' | 'pink' = the custom R15); default = the black bike */
+  bikeLivery?: string;
   /** draw the rider (default true); false = bike only */
   rider?: boolean;
   /** ART-V3 (looks with traits): body language. worried = shoulders up, proud = head high, sleepy = head droops */
@@ -523,6 +525,12 @@ export const riderRearAnchors = (p: RigIn): {leftHand: V; leftShoulder: V; helme
 };
 
 // ------------------------------------------------------------------ main
+/** the R15 layers in another paint scheme (one component per scheme, so the layers keep their identity) */
+const R15_FAR: Record<string, typeof R15Far> = {};
+const R15_NEAR: Record<string, typeof R15Near> = {};
+const r15FarOf = (l: string) => (R15_FAR[l] ??= (p) => <R15Far {...p} livery={l} />);
+const r15NearOf = (l: string) => (R15_NEAR[l] ??= (p) => <R15Near {...p} livery={l} />);
+
 export const RiderRear: React.FC<RiderRearProps> = ({
   frame,
   pose,
@@ -539,6 +547,7 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   ride = true,
   rim,
   bike = 'ronin',
+  bikeLivery,
   rider = true,
   mood,
   gaze,
@@ -555,8 +564,8 @@ export const RiderRear: React.FC<RiderRearProps> = ({
   const turnV3 = Math.max(-1, Math.min(1, headTurn + (gaze ? gaze[0] : 0) + hab.turn * idle));
   const tiltV3 = headTilt + (rb ? rb.headTilt : 0) + hab.tilt * idle;
   const crew = bike === 'ronin' || bike === 'r15' || bike === 'classic' ? null : CREW_REAR[bike];
-  const Far = crew ? crew.Far : bike === 'r15' ? R15Far : bike === 'classic' ? ClassicFar : RoninFar;
-  const Near = crew ? crew.Near : bike === 'r15' ? R15Near : bike === 'classic' ? ClassicNear : RoninNear;
+  const Far = crew ? crew.Far : bike === 'r15' ? (bikeLivery ? r15FarOf(bikeLivery) : R15Far) : bike === 'classic' ? ClassicFar : RoninFar;
+  const Near = crew ? crew.Near : bike === 'r15' ? (bikeLivery ? r15NearOf(bikeLivery) : R15Near) : bike === 'classic' ? ClassicNear : RoninNear;
   const Shadow = crew ? crew.Shadow : bike === 'r15' ? R15Shadow : bike === 'classic' ? ClassicShadow : RoninShadow;
   const gripR = grips.R;
   const U = upperMap(sk);
