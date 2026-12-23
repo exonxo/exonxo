@@ -19,6 +19,8 @@ import {Xtreme125Art} from './bikes/Xtreme125';
 import {Speed400Art} from './bikes/Speed400';
 import {Cb350rsArt} from './bikes/Cb350rs';
 import {R15Art} from './bikes/R15';
+import {R15CustomArt} from './bikes/R15Custom';
+import {isR15Custom, R15_PAINT} from './bikes/r15CustomPaint';
 import {Xpulse210Art} from './bikes/Xpulse210';
 import {Hunter350Art} from './bikes/Hunter350';
 import {Scrambler400xArt} from './bikes/Scrambler400x';
@@ -39,6 +41,7 @@ type WheelCfg = {
   caliperAngle: number;
   caliperColor: string;
   discColor?: string;
+  discPetal?: boolean;
 };
 
 const IN17 = 21.6; // 17" rim radius (cm)
@@ -125,6 +128,15 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
 const WHEEL_LIVERY: Record<string, {front?: Partial<WheelCfg>; rear?: Partial<WheelCfg>}> = {
   'classic:halcyon-green': {front: {rimColor: '#DADDE1', spokeColor: '#C9CDD2'}, rear: {rimColor: '#DADDE1', spokeColor: '#C9CDD2'}},
   'himalayan:hanle-black': {front: {rimColor: '#1C1D20', spokeColor: '#9CA1A7'}, rear: {rimColor: '#1C1D20', spokeColor: '#9CA1A7'}},
+  // Episode 9, the custom R15 (colours in bikes/r15CustomPaint.ts): ten slim spokes, 282 mm petal front disc with the
+  // caliper behind the fork leg, 220 mm rear disc
+  ...Object.fromEntries(
+    (['greypink', 'pink'] as const).map((l) => {
+      const c = R15_PAINT[l];
+      const w = {style: 'alloy10' as const, rimColor: c.rim, spokeColor: c.spoke, rimStripe: c.rimLine, discColor: '#A9ADB2'};
+      return [`r15:${l}`, {front: {...w, discR: 14.1, caliperAngle: -168, caliperColor: c.caliper, discPetal: true}, rear: {...w, discR: 11, caliperAngle: -140, caliperColor: '#34373C'}}];
+    }),
+  ),
 };
 
 const ART: Record<BikeVariant, React.FC<ArtProps>> = {
@@ -173,6 +185,10 @@ export type MotorcycleProps = {
   livery?: string;
   /** the six cast bikes: 'low' drops bolts, seams and hoses for small bikes (default 'full') */
   detail?: DetailLevel;
+  /** custom R15 only: draw the left flank (same axes; mirror with scale(-1 1) to face left). Default 'right' */
+  side?: 'right' | 'left';
+  /** custom R15 only: side stand down (parked) */
+  stand?: boolean;
 };
 
 /** The dark patches right under the tyres that glue a bike to the road (ronin, r15). */
@@ -199,10 +215,13 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
   bob,
   livery,
   detail = 'full',
+  side,
+  stand,
 }) => {
   const spec = BIKE[variant];
   const fine = detail === 'full' && !!DETAILED[variant] && livery !== 'stock';
   const base = WHEELS[variant];
+  const custom = variant === 'r15' && isR15Custom(livery);
   const lw = livery ? WHEEL_LIVERY[`${variant}:${livery}`] : undefined;
   const w = lw ? {front: {...base.front, ...lw.front}, rear: {...base.rear, ...lw.rear}} : base;
   const b = bob ?? suspensionBob(variant, frame, speed);
@@ -227,14 +246,24 @@ export const Motorcycle: React.FC<MotorcycleProps> = ({
       rimColor={cfg.rimColor}
       spokeColor={cfg.spokeColor}
       rimStripe={cfg.rimStripe}
-      discR={cfg.discR}
+      discR={custom && side === 'left' ? 0 : cfg.discR}
       caliperAngle={cfg.caliperAngle}
       caliperColor={cfg.caliperColor}
       discColor={cfg.discColor}
+      discPetal={cfg.discPetal}
       detail={fine}
     />
   );
   const Art = ART[variant];
+  if (custom) {
+    return (
+      <g>
+        {shadow ? <ellipse cx={spec.wheelbase / 2} cy={0.4} rx={spec.length * 0.55} ry={3.2} fill="#0D0D0D" opacity={0.22} /> : null}
+        {shadow ? <ContactShadow variant={variant} /> : null}
+        <R15CustomArt frame={frame} bob={b} lights={lights} livery={livery} detail={detail} side={side} stand={stand} rearWheel={mkWheel(w.rear, 0, spec.rearR)} frontWheel={mkWheel(w.front, spec.wheelbase, spec.frontR)} />
+      </g>
+    );
+  }
   return (
     <g>
       {shadow ? (
@@ -277,6 +306,8 @@ export type MotoRiderProps = {
   emote?: RideEmote;
   /** see MotorcycleProps.detail */
   detail?: DetailLevel;
+  /** see MotorcycleProps.side (custom R15 only; the rider is the same from both flanks) */
+  side?: 'right' | 'left';
 };
 
 /**
@@ -300,6 +331,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
   act,
   emote,
   detail,
+  side,
 }) => {
   const spec = BIKE[variant];
   const bob = suspensionBob(variant, frame, speed);
@@ -327,6 +359,7 @@ export const MotoRider: React.FC<MotoRiderProps> = ({
           bob={bob}
           livery={livery}
           detail={detail}
+          side={side}
         />
         {look ? (
           <g transform={riderT}>
