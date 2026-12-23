@@ -79,6 +79,7 @@ export const skelOf = (look: RiderLook): Skel => {
   const waistK = b.waist ?? 1;
   const limb = b.limbs ?? 1;
   const neck = b.neck ?? 0;
+  const hips = b.hips ?? 1;
   const hipDrop = p.hipDrop ?? 0;
   const legLen = 91 * b.height * b.legs;
   const torsoLen = 50 * b.height * b.torso * (1 - 0.003 * Math.abs(p.lean));
@@ -95,15 +96,15 @@ export const skelOf = (look: RiderLook): Skel => {
     shoulderY,
     upper: 28 * armK,
     fore: 25 * armK,
-    hipX: 9 * (0.4 + 0.6 * waistK) * (0.7 + 0.3 * limb) + belly * 1.2,
+    hipX: 9 * (0.4 + 0.6 * waistK) * (0.7 + 0.3 * limb) * hips + belly * 1.2,
     hipY,
     feet: p.feet ?? 14.6,
     toe: p.toeOut ?? 1.2,
     hipShift: -hipDrop * 1.05,
     chest: 24.4 * b.shoulders * (1 - 0.06 * p.slump),
     waist: 16.6 * waistK + belly * 5.4,
-    hem: 18 * (0.35 + 0.65 * waistK) + belly * 3.6,
-    pelvis: 17.6 * (0.4 + 0.6 * waistK) + belly * 2.4,
+    hem: 18 * (0.35 + 0.65 * waistK) * hips + belly * 3.6,
+    pelvis: 17.6 * (0.4 + 0.6 * waistK) * hips + belly * 2.4,
     belly,
     slump: p.slump,
     limb,

@@ -64,6 +64,7 @@ import {previews as bikeviews} from './components/moto/sheet/previews';
 import {previews as art4} from './dev/art4.preview';
 import {ep08Previews as ep08} from './components/moto/sheet/ep08';
 import {ep09R15Previews} from './components/moto/sheet/ep09r15';
+import {ep09Previews as ep09} from './components/moto/sheet/ep09';
 import {BikeSheet} from './components/moto/sheet/BikeSheet';
 import {previews as ep09env} from './episodes/ep09/dev';
 
@@ -95,7 +96,7 @@ const Smoke: React.FC = () => (
   </AbsoluteFill>
 );
 
-const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, ride3v, edu3, emote, ronin3, char3, bikeviews, art4, ep08, ep09: ep09R15Previews};
+const groups = {vehicles, characters, env, audio, hud, signals, formation, roadkit, bikes2, cast2, env2, hud2, env3, rider3, ride3v, edu3, emote, ronin3, char3, bikeviews, art4, ep08, ep09: [...ep09, ...ep09R15Previews]};
 
 export const RemotionRoot: React.FC = () => (
   <>

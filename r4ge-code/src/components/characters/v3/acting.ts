@@ -117,6 +117,8 @@ export const restArms = (look: RiderLook, frame = 0): {a: GestureArm; b: Gesture
       };
     case 'weight-shift': // Nomad: one arm hanging heavy, the other hand shoved in his trouser pocket
       return {a: hang(9, 2), b: {u: 15, uf: 0.95, f: 0, to: [sk.pelvis - 3.4, H + 1.2], abs: true, hand: 'fist', pocket: true}};
+    case 'easy-stance': // Priya (Ep09): one arm hanging loose, the other hand resting on her hip, elbow out
+      return {a: hang(8, 3), b: {u: 32, f: 0, to: [sk.hem + 0.6, hemY - 4.6], abs: true, ik: true, hand: 'fist', habs: -18, z: 1}};
     default:
       return {a: hang(9, 4), b: hang(9, 4)};
   }
@@ -243,6 +245,20 @@ export const idleTic = (look: RiderLook, frame: number, amp = 1): Act => {
       act.turn = 0.46 * look2;
       act.pitch = -0.1 * hold(t, 40, 64, 98, 120);
       act.tilt = 2.5 * hold(t, 44, 66, 96, 118) + 2 * s2;
+      break;
+    }
+    case 'easy-stance': {
+      // Priya (Ep09): calm. A slow weight shift every ten seconds, and now and then the helmet tips a few
+      // degrees to one side and holds: amused, never coy
+      const t = mod(f, 300);
+      const s = up(t, 150, 196) - up(t, 262, 300);
+      const s2 = up(t, 156, 204) - up(t, 266, 300);
+      const drop = look.traits?.posture.hipDrop ?? 1.8;
+      act.hipShift = 2 * 1.05 * drop * s;
+      act.spine = 2 * 0.6 * drop * s2;
+      act.py = 0.6 * (bump(t, 150, 196) + bump(t, 262, 300));
+      act.tilt = 4.6 * hold(t, 40, 56, 104, 122) + 1.4 * s2;
+      act.turn = 0.16 * hold(t, 36, 54, 106, 124);
       break;
     }
     default:

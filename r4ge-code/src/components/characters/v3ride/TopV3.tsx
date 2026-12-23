@@ -1,4 +1,5 @@
 import React from 'react';
+import {PriyaTopHelmet, PriyaTopLeg, PriyaTopPack, PriyaTopTorso} from './Ep09PriyaRear';
 import {RiderLook} from '../looks';
 import {CONTOUR, DETAIL, INK} from '../parts/ink';
 import {lightOf, mix} from '../parts/color';
@@ -40,6 +41,7 @@ const TOP: Record<string, TopPosture> = {
   plan: {head: 2.4, sh: 2, kneeOut: -3, elbowOut: -3.4, round: 0},
   creator: {head: -5, sh: -2, kneeOut: 1, elbowOut: 1, round: 0.2},
   latif: {head: -4, sh: -1, kneeOut: 1.4, elbowOut: 1.4, round: 1},
+  priya: {head: 0.6, sh: 0, kneeOut: -1, elbowOut: -0.3, round: 0}, // Ep09
   chaprii: {head: -7, sh: -4, kneeOut: 6, elbowOut: 6.4, round: 0.3},
   nomad: {head: 5, sh: 4.4, kneeOut: 3, elbowOut: 2, round: 0},
   hunter: {head: -1.6, sh: -0.6, kneeOut: -1.6, elbowOut: -1.6, round: 0.45},
@@ -102,6 +104,7 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           <path d={`M${s * 10} ${yHip} L${s * kx} ${yKnee}`} stroke={INK} strokeWidth={10 * limb + CONTOUR * 2.6} />
           <path d={`M${s * 10} ${yHip} L${s * kx} ${yKnee}`} stroke={look.pants} strokeWidth={10 * limb} />
           <path d={`M${s * 10 - 2.2} ${yHip} L${s * kx - 2.2} ${yKnee}`} stroke={coolShadow(look.pants)} strokeWidth={3 * limb} opacity={0.8} />
+          {gear.pants === 'print' && <PriyaTopLeg look={look} a={[s * 10, yHip]} b={[s * kx, yKnee]} w={10 * limb} s={s} />}
           {/* knee armour */}
           <ellipse cx={s * kx} cy={yKnee + 1.5} rx={4.6 * limb} ry={5 * limb} fill={gear.pants === 'jeans' || gear.pants === 'denim' ? lightOf(look.pants, 0.12) : look.jacket.trim} stroke={INK} strokeWidth={DETAIL} />
           {has(look, 'knee-sliders') && <rect x={s * (kx + 3.6) - 2} y={yKnee - 2} width={4} height={6.4} rx={1.4} fill={j.panel} stroke={INK} strokeWidth={DETAIL} />}
@@ -150,6 +153,7 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
       </defs>
       <path d={torso} fill={j.base} stroke={INK} strokeWidth={CONTOUR * 2.4} />
       <g clipPath={`url(#${cid})`}>
+        {cut === 'ridetop' && <PriyaTopTorso look={look} sw={sw} yS={yS} yHip={yHip} />}
         {cut === 'boxy' && (
           <g>
             <path d={`M -40 ${yS - 12} L 40 ${yS - 12} L 40 ${yS + 7} C 14 ${yS + 11} -14 ${yS + 11} -40 ${yS + 7} Z`} fill={mix(j.base, j.panel, 0.55)} />
@@ -233,6 +237,7 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
           </g>
         ))}
       {/* ---- worn on the back */}
+      {has(look, 'hydration-pack') && <PriyaTopPack look={look} sw={sw} yS={yS} yHip={yHip} />}
       {has(look, 'camera-backpack') && (
         <g>
           <rect x={-sw + 2.4} y={yS - 1} width={sw * 2 - 4.8} height={yHip - yS + 12} rx={7} fill={h.accent} stroke={INK} strokeWidth={CONTOUR * 1.4} />
@@ -302,7 +307,7 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
         <ellipse cx={0} cy={0} rx={12.6} ry={15} fill={h.gradientId ? `url(#${h.gradientId})` : h.base} stroke={INK} strokeWidth={CONTOUR * 1.6} />
         <path d="M -12.2 -2 C -12 8 -6 14.6 0 14.8 C -4 10 -6 2 -5 -14.4 C -9 -12 -12 -8 -12.2 -2 Z" fill={coolShadow(h.base)} opacity={0.7} />
         <path d="M-11.6 -5 Q0 -20 11.6 -5 Q0 -12 -11.6 -5 Z" fill={h.visor === 'iridescent' || has(look, 'iridescent-visor') ? 'url(#visor-bro)' : 'url(#visor-dark)'} stroke={INK} strokeWidth={DETAIL} />
-        {has(look, 'helmet-x') ? <HelmetX y={1.6} w={5.6} h={6.4} s={3.2} /> : <path d="M 0 -6 L 0 13" stroke={h.stripe ?? h.accent} strokeWidth={h.stripe ? 4 : 2.2} />}
+        {has(look, 'helmet-x') ? <HelmetX y={1.6} w={5.6} h={6.4} s={3.2} /> : h.style === 'fighter' ? <PriyaTopHelmet look={look} /> : <path d="M 0 -6 L 0 13" stroke={h.stripe ?? h.accent} strokeWidth={h.stripe ? 4 : 2.2} />}
         {/* v4 (from above): rear spoiler lip with its exhaust slot, shell seam ring, one crown intake on the centre line */}
         <path d="M -7.4 11.6 C -3 14.6 3 14.6 7.4 11.6 L 6.4 10 C 2.6 12.4 -2.6 12.4 -6.4 10 Z" fill={coolShadow(h.base)} stroke={INK} strokeWidth={DETAIL} />
         <path d="M -4.6 11.9 C -1.6 13.2 1.6 13.2 4.6 11.9" fill="none" stroke="#0B0B0D" strokeWidth={0.9} />

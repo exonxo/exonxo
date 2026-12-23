@@ -6,6 +6,7 @@ import {isDark, lightOf, mix} from '../parts/color';
 import {LimbV3, Plate, S, Stitch, bevelOf, cutOf, farOf, rimOf} from './shade';
 import {Skel, hash01} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
+import {PriyaBootFront, PriyaKnee, PriyaLegPrint} from './Ep09Priya';
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -26,6 +27,7 @@ type BootP = {look: RiderLook; kit: Kit; sk: Skel; s: number; toe: number};
 
 /** One boot, drawn round the fixed ankle. Six real types: race, classic lace-up, ADV, short shoe, MX, pull-on. */
 const Boot: React.FC<BootP> = ({look, kit, sk, s, toe}) => {
+  if (kit.boots === 'tall') return <PriyaBootFront look={look} kit={kit} sk={sk} s={s} toe={toe} />; // Ep09
   const b = look.boots;
   const far = s < 0;
   const base = far ? farOf(b.base) : b.base;
@@ -166,6 +168,7 @@ const Knee: React.FC<KneeP> = ({look, kit, sk, s, at}) => {
   const pant = far ? farOf(look.pants) : look.pants;
   return (
     <g transform={`translate(${at[0]} ${at[1] + 1}) scale(${k})`} {...S}>
+      {kit.pants === 'print' && <PriyaKnee look={look} far={far} half={7.3 * sk.limb} k={k} />}
       {kit.pants === 'armour' && (
         <Plate d="M -6 -8.6 L 6 -8.6 L 7 -1 L 5.4 7 L 0 9 L -5.4 7 L -7 -1 Z" fill={fill} lit="M -5.4 -8 L 5.6 -8 L 6.5 -1.2" dark="M -6.4 -1 L -5 6.6 L 0 8.4">
           <path d="M -6.6 -2 L 0 0.4 L 6.6 -2 M -5.6 4 L 0 6 L 5.6 4" fill="none" strokeWidth={DETAIL} opacity={0.75} />
@@ -252,6 +255,7 @@ export const LegsV3: React.FC<{look: RiderLook; kit: Kit; sk: Skel; px: number; 
         <LimbV3 key={'f' + l.s} pts={[l.hip, l.knee, l.ankle]} w={[thigh, shin]} fill={p} far={l.s < 0} layer="fill" seam={seamAt === undefined ? undefined : l.s > 0 ? seamAt : -seamAt} piping={piping ? {...piping, at: l.s > 0 ? 0.55 : -0.55} : undefined} />
       ))}
       <path d={pelvis} fill={p} stroke="none" />
+      {kit.pants === 'print' && <PriyaLegPrint look={look} legs={legs} thigh={thigh} shin={shin} pelvis={pelvis} px={px} H={H} pw={pw} uid={uid} />}
       <defs>
         <clipPath id={`${uid}-pv`}>
           <path d={pelvis} />

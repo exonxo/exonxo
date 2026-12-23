@@ -10,6 +10,7 @@ import {EXTRA_COLORS} from '../parts/extras';
 import {LimbV3, Plate, S, Stitch, Tab, cutOf, farOf, rimOf, threadOf} from './shade';
 import {Skel} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
+import {PriyaElbow, PriyaShoulder} from './Ep09Priya';
 
 export type ArmRigV3 = {
   s: number;
@@ -69,6 +70,7 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
       </g>
       {/* shoulder protection */}
       <g transform={`translate(${pad[0]} ${pad[1]}) rotate(${ua - 90}) scale(${r.s * k} ${k})`}>
+        {kit.jacket === 'ridetop' && <PriyaShoulder look={look} far={far} />}
         {kit.jacket === 'race' && (
           <Plate
             d="M -8.8 -2.6 C -9 -8.8 -3 -10.6 1.4 -10.4 C 6.4 -10.2 9.8 -7.6 10 -3 C 10.2 2 8.4 7.4 3.4 9.2 L -1 10.2 L -5.6 7.6 C -8.2 5 -8.8 1 -8.8 -2.6 Z"
@@ -217,6 +219,7 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
       </g>
       {/* elbow protection */}
       <g transform={`translate(${r.E[0]} ${r.E[1]}) rotate(${ua}) scale(${k})`}>
+        {kit.jacket === 'ridetop' && <PriyaElbow look={look} far={far} />}
         {(kit.jacket === 'race' || kit.jacket === 'sport') && (
           <Plate d="M -5.6 -5 L -1 -7 L 4.6 -5 L 6 0 L 4.6 5 L -1 7 L -5.6 5 Z" fill={trim} lit="M -1 -6.4 L 4.3 -4.5 L 5.4 0" dark="M -5 4.4 L -1 6.4 L 4 4.6">
             <path d="M -5.4 0 L 5.8 0" strokeWidth={DETAIL} opacity={0.7} />

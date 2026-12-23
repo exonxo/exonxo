@@ -4,6 +4,7 @@ import {cleanId} from '../characters/parts/geom';
 import {CONTOUR, DETAIL, INK, RIM} from '../characters/parts/ink';
 import {lightOf, shadowOf} from '../characters/parts/color';
 import {shellFill} from '../characters/parts/visor';
+import {PriyaHelmetRear} from '../characters/v3ride/Ep09PriyaRear';
 
 /**
  * Full-face helmet seen from BEHIND. Local units cm, origin = helmet centre,
@@ -22,6 +23,7 @@ export const HelmetRear: React.FC<{look: RiderLook; turn?: number; side?: number
   const uid = cleanId(useId());
   const h = look.helmet;
   const sh = shadowOf(h.base);
+  if (h.style === 'fighter') return <PriyaHelmetRear look={look} turn={turn} side={side} />; // Ep09
   // rear features move opposite to the face direction
   const t = Math.max(-1, Math.min(1, turn - side));
   const fx = -t * 7.5;

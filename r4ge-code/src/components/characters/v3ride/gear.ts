@@ -4,9 +4,9 @@ import {RiderLook} from '../looks';
  * Per-person riding gear (ART-V3 character bible → drawing switches). Colours always come from the look;
  * this only picks the CUT of each garment so no two riders share a body.
  */
-export type JacketCut = 'fitted' | 'boxy' | 'adv' | 'hoodie' | 'race' | 'loose' | 'plain' | 'sport';
-export type BootType = 'touring' | 'laced' | 'adv' | 'shoe' | 'race' | 'mx' | 'pull';
-export type PantsType = 'textile' | 'leather' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim';
+export type JacketCut = 'fitted' | 'boxy' | 'adv' | 'hoodie' | 'race' | 'loose' | 'plain' | 'sport' | 'ridetop';
+export type BootType = 'touring' | 'laced' | 'adv' | 'shoe' | 'race' | 'mx' | 'pull' | 'tall';
+export type PantsType = 'textile' | 'leather' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim' | 'print';
 export type GloveType = 'gauntlet' | 'short';
 
 export type Gear = {
@@ -42,6 +42,8 @@ const GEAR: Record<string, Gear> = {
   scientist: {cut: 'fitted', boot: 'adv', pants: 'textile', glove: 'gauntlet', chest: 0.96, waist: 0.86, back: 0.94, hem: 0},
   // Pending: short sport jacket
   pending: {cut: 'sport', boot: 'race', pants: 'race', glove: 'short', chest: 1.04, waist: 0.84, back: 0.96, hem: -1},
+  // Ep09 Priya: relaxed riding hoodie, printed trousers, tall touring boots (drawn by Ep09PriyaSide / Ep09PriyaRear)
+  priya: {cut: 'ridetop', boot: 'tall', pants: 'print', glove: 'short', chest: 0.98, waist: 0.96, back: 0.98, hem: 1},
 };
 
 export const gearOf = (look: RiderLook): Gear => GEAR[look.id] ?? {cut: 'fitted', boot: 'touring', pants: 'textile', glove: 'gauntlet', chest: 1, waist: 1, back: 1, hem: 0};
