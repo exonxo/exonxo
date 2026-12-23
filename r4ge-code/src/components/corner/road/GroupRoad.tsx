@@ -10,13 +10,17 @@ import {DEFAULT_SUN_BEARING} from './light';
 import {RoadScene} from './RoadScene';
 import {SEATING, WHO} from './riderParts';
 import type {ChaseWho} from './riderParts';
+import type {RoadTime} from './light';
+import type {RoadWorld} from './track';
 
 export type GroupRiderDef = {who: ChaseWho; sample: ChaseSample};
 export type GroupRoadProps = {
   cam: RoadCam;
   riders: GroupRiderDef[];
-  time?: 'day' | 'sunset';
-  /** sunset: where the sun stands, degrees in the same sense as `cam.yaw` (default 8 = ahead on the first straight). Near cam.yaw = in frame */
+  time?: RoadTime;
+  /** another road and its country (track.ts); default = the Ep06 road */
+  world?: RoadWorld;
+  /** sunset and morning: where the sun stands, degrees in the same sense as `cam.yaw` (default 8 = ahead on the first straight). Near cam.yaw = in frame */
   sunBearing?: number;
   /** headlamps lit (default true) */
   headlights?: boolean;
@@ -39,7 +43,7 @@ export const riderAnchors = (who: ChaseWho, sample: ChaseSample, cam: RoadCam): 
  * The whole group on the one road, from any camera: every rider with shadow, lean, lamps and turning wheels, painted far
  * to near together with the trees. A rider behind the lens or outside the frame costs next to nothing.
  */
-export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', sunBearing = DEFAULT_SUN_BEARING, headlights = true, drawScale = 1, onRoad, children}) => {
+export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', sunBearing = DEFAULT_SUN_BEARING, headlights = true, drawScale = 1, onRoad, children, world}) => {
   const uid = useSafeId();
   const light = {time, sunBearing, headlight: headlights};
   const seen = riders.map((r, i) => ({...r, i})).filter((r) => riderInFrame(r.sample, cam));
@@ -51,7 +55,7 @@ export const GroupRoad: React.FC<GroupRoadProps> = ({cam, riders, time = 'day', 
   return (
     <AbsoluteFill>
       <RoadScene
-        cam={cam} time={time} sunBearing={sunBearing} onRoad={onRoad} extended
+        cam={cam} time={time} sunBearing={sunBearing} onRoad={onRoad} extended world={world}
         flatSvg={seen.map((r) => grow(r, riderShadow(r.who, r.sample, cam, light, `${uid}${r.i}`))).join('')}
         sprites={seen.map((r) => ({depth: project(cam, r.sample).depth, svg: grow(r, riderSvg(r.who, r.sample, cam, `${uid}${r.i}`, light))}))}
       >

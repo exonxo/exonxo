@@ -1,11 +1,13 @@
 import type {P3} from '../../signals/cam';
 import type {RoadCam} from './camera';
 
-/** Day and sunset colours of the road scene. Day is Ep06 as it was. */
-export type RoadTime = 'day' | 'sunset';
+/** Day, sunset and early-morning colours of the road scene. Day is Ep06 as it was; morning (Ep09) is a low, clear sun. */
+export type RoadTime = 'day' | 'sunset' | 'morning';
 export const DEFAULT_SUN_BEARING = 8;
 /** how high the evening sun stands, degrees */
 export const SUN_ELEVATION = 5;
+/** how high the morning sun stands, degrees */
+export const MORNING_ELEVATION = 13;
 
 const hex = (c: string) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const two = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');

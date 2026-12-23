@@ -1,11 +1,15 @@
 import React, {useId} from 'react';
 import {ARC_LEN, OFFSET, ROAD, roadPoint, toRoad} from '../motion';
+import type {Pose} from '../motion';
 import {H, W, groundPath, horizonY, project, stripEdges} from './camera';
 import type {RoadCam, WorldPoint} from './camera';
 import type {RoadSceneProps} from './RoadScene';
 import {SCENERY, SHOULDER, mix, rnd} from './scenery';
 import type {Item} from './scenery';
-import {DEFAULT_SUN_BEARING, SUN_ELEVATION, bearingDiff, duskLeaf} from './light';
+import {DEFAULT_SUN_BEARING, MORNING_ELEVATION, SUN_ELEVATION, bearingDiff, duskLeaf} from './light';
+import type {RoadTime} from './light';
+import {EP06_TRACK} from './track';
+import type {RoadPalette, RoadWorld} from './track';
 
 /**
  * The same road and the same trees as RoadScene, for cameras that look back, across or down: the straights run on for
@@ -14,7 +18,7 @@ import {DEFAULT_SUN_BEARING, SUN_ELEVATION, bearingDiff, duskLeaf} from './light
  */
 const L_EDGE = OFFSET.leftEdge, R_EDGE = OFFSET.farEdge;
 const BEND0 = ROAD.straight, BEND1 = ROAD.straight + ARC_LEN;
-const FAR = 340, S_MIN = -520, S_MAX = 900;
+const FAR = 340;
 const EXTRA: Item[] = (() => {
   const out: Item[] = [];
   let n = 5000;
@@ -55,16 +59,11 @@ const PATCHES: {pts: WorldPoint[]; pale: boolean}[] = Array.from({length: 74}, (
   return {pale: rnd(i * 4.3 + 1) > 0.5, pts: Array.from({length: 18}, (_v, k) => { const t = (k / 18) * Math.PI * 2, u = Math.cos(t) * a, v = Math.sin(t) * b * (1 + 0.25 * Math.sin(3 * t + i)); return {x: c.x - sh * u + ch * v, y: c.y + ch * u + sh * v}; })};
 });
 
-/** road stations: the straights need only their ends, the bend one point a metre */
-const stations = (s0: number, s1: number): number[] => {
-  const out = [s0];
-  for (let s = Math.max(s0 + 1, BEND0 - 1); s <= Math.min(s1 - 1, BEND1 + 1); s += 1) out.push(s);
-  out.push(s1);
-  return out;
-};
-const strip = (cam: RoadCam, st: number[], a: number, b: number) => groundPath(cam, [...st.map((s) => roadPoint(s, a)), ...[...st].reverse().map((s) => roadPoint(s, b))]);
+/** the Ep06 road and its trees: what every scene draws unless it is given another `world` */
+const EP06_WORLD: RoadWorld = {track: EP06_TRACK, items: ALL, clear: CLEAR, inside: INSIDE, patches: PATCHES};
+const strip = (cam: RoadCam, at: (s: number, offset?: number) => Pose, st: number[], a: number, b: number) => groundPath(cam, [...st.map((s) => at(s, a)), ...[...st].reverse().map((s) => at(s, b))]);
 
-const PAL = {
+const PAL: Record<RoadTime, RoadPalette> = {
   day: {
     sky: [[0, '#2F86DA'], [0.55, '#7FBDEB'], [1, '#D5EBF8']], hillFar: '#A8C6DC', hillNear: '#8FB79A', haze: '#CFE6F5',
     grass: [[0, '#A9CB8C'], [0.12, '#7FB262'], [1, '#4E8F3F']], tar: [[0, '#7C8088'], [0.1, '#5B5F67'], [0.45, '#43464D'], [1, '#36383E']], dirt: [[0, '#B9B193'], [1, '#8F8568']],
@@ -75,7 +74,14 @@ const PAL = {
     grass: [[0, '#D6B768'], [0.12, '#A79F50'], [1, '#5F7434']], tar: [[0, '#9C8776'], [0.1, '#6F635C'], [0.45, '#504947'], [1, '#403B3C']], dirt: [[0, '#D8AE78'], [1, '#8E7350']],
     paint: '#FFEBD0', cloud: '#FFE2BC', shade: '#33301C', pale: '#C9B65A', deep: '#57692F',
   },
-} as const;
+  // Ep09: about seven in the morning. Clear blue above, a pale warm band low down, hills fading into haze, fresh green
+  morning: {
+    sky: [[0, '#2C6ED0'], [0.45, '#5E9BE4'], [0.78, '#A9CFF0'], [0.93, '#E6E9E2'], [1, '#FBE9CC']], hillFar: '#8EA9CC', hillNear: '#6F9A92', haze: '#DDE9EE',
+    grass: [[0, '#BFD596'], [0.12, '#8DBB62'], [1, '#55963F']], tar: [[0, '#8C8D8E'], [0.1, '#63656A'], [0.45, '#474A50'], [1, '#393B41']], dirt: [[0, '#CDBF98'], [1, '#97896A']],
+    paint: '#F6F1E4', cloud: '#FFFFFF', shade: '#23331F', pale: '#B4D078', deep: '#3F7C36',
+    ridges: [[330, 4.4, '#CBD6EA'], [236, 1.3, '#B1C3DF'], [150, 2.9, '#97B1D1']],
+  },
+};
 const LEAF = [['#3F8A3C', '#2C6A31', '#67A94A'], ['#4C9440', '#336F33', '#78B655'], ['#37803F', '#265F30', '#5A9E4A']];
 const BUSH = [['#3B7F38', '#27592C', '#5E9E46'], ['#44883B', '#2C6230', '#6BA94C']];
 const r2 = (v: number) => Math.round(v * 100) / 100;
@@ -106,29 +112,30 @@ const itemSvg = (it: Item, f: number, up: number, flat: number, c: (x: string) =
 const Stops: React.FC<{s: readonly (readonly [number, string])[]}> = ({s}) => <>{s.map(([o, c]) => <stop key={o} offset={o} stopColor={c} />)}</>;
 const smooth = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-export const ExtendedScene: React.FC<RoadSceneProps> = ({cam, onRoad, children, sprites = [], flatSvg = '', time = 'day', sunBearing = DEFAULT_SUN_BEARING}) => {
+export const ExtendedScene: React.FC<RoadSceneProps> = ({cam, onRoad, children, sprites = [], flatSvg = '', time = 'day', sunBearing = DEFAULT_SUN_BEARING, world}) => {
+  const wd = world ?? EP06_WORLD, at = wd.track.point;
   const id = 'rx' + useId().replace(/[^a-zA-Z0-9]/g, '');
-  const pal = PAL[time], dusk = time === 'sunset';
+  const pal = wd.palette ?? PAL[time], dusk = time === 'sunset', morning = time === 'morning', low = dusk || morning;
   const c = dusk ? duskLeaf : (x: string) => x;
   const hy = Math.max(-6000, horizonY(cam));
   const kf = cam.focal / 1500;
   const half = (Math.atan(W / 2 / cam.focal) * 180) / Math.PI + 4;
   const bx = (off: number) => W / 2 - cam.focal * Math.tan((off * Math.PI) / 180);
   // ---- how far the road runs each way
-  const here = toRoad(cam.x, cam.y).s;
-  const look = Math.cos(((cam.yaw - roadPoint(here).heading) * Math.PI) / 180);
+  const here = wd.track.toRoad(cam.x, cam.y).s;
+  const look = Math.cos(((cam.yaw - at(here).heading) * Math.PI) / 180);
   const back = look > 0.72 ? 60 : FAR + 60, on = look < -0.72 ? 60 : FAR + 60;
-  const s0 = Math.max(S_MIN, Math.floor((here - back) / 9) * 9), s1 = Math.min(S_MAX, here + on);
-  const st = stations(s0, s1);
+  const s0 = Math.max(wd.track.sMin, Math.floor((here - back) / 9) * 9), s1 = Math.min(wd.track.sMax, here + on);
+  const st = wd.track.stations(s0, s1);
   let dashes = '';
   for (let s = s0; s < s1; s += 9) {
-    const q = [0, 1, 2, 3].map((i) => roadPoint(s + i, OFFSET.centreLine));
+    const q = [0, 1, 2, 3].map((i) => at(s + i, OFFSET.centreLine));
     const p = project(cam, q[1]);
     if (p.depth < -4 || p.depth > 260) continue;
     const {left, right} = stripEdges(q, 0.14);
     dashes += groundPath(cam, [...left, ...right.reverse()]);
   }
-  const lines = strip(cam, st, L_EDGE + 0.12, L_EDGE + 0.27) + strip(cam, st, R_EDGE - 0.27, R_EDGE - 0.12);
+  const lines = strip(cam, at, st, L_EDGE + 0.12, L_EDGE + 0.27) + strip(cam, at, st, R_EDGE - 0.27, R_EDGE - 0.12);
 
   // ---- sky: only when the horizon is in the frame
   const skyIn = hy > -60;
@@ -142,32 +149,33 @@ export const ExtendedScene: React.FC<RoadSceneProps> = ({cam, onRoad, children, 
   const clouds = [[38, 300, 1], [8, 380, 0.8], [-22, 250, 1.15], [-55, 340, 0.9], [-90, 280, 1.1], [70, 330, 1], [104, 270, 1.05], [136, 350, 0.85], [165, 290, 1.1], [194, 370, 0.85], [222, 260, 1.1], [250, 330, 0.9]]
     .map(([b, y, k]) => [bearingDiff(b, cam.yaw), y, k]).filter(([d]) => Math.abs(d) < half + 12);
   const sunOff = bearingDiff(sunBearing, cam.yaw);
-  const sunX = Math.abs(sunOff) < 75 ? bx(sunOff) : NaN, sunY = hy - cam.focal * Math.tan((SUN_ELEVATION * Math.PI) / 180);
-  const sunIn = dusk && skyIn && Math.abs(sunOff) < half + 25;
+  const sunX = Math.abs(sunOff) < 75 ? bx(sunOff) : NaN, sunY = hy - cam.focal * Math.tan(((morning ? MORNING_ELEVATION : SUN_ELEVATION) * Math.PI) / 180);
+  const sunIn = low && skyIn && Math.abs(sunOff) < half + 25;
 
   // ---- everything that stands up, far to near, with the riders in their places
   const high = smooth(5, 16, cam.height);
   const away = [Math.sin((sunBearing * Math.PI) / 180), -Math.cos((sunBearing * Math.PI) / 180)];
   const things: {depth: number; svg: string}[] = sprites.map(({depth, svg}) => ({depth, svg}));
-  ALL.forEach((it, i) => {
+  wd.items.forEach((it, i) => {
     const p = project(cam, it);
     if (!p.visible || p.depth < 1.2 || p.depth > FAR || Math.abs(p.x - W / 2) > W / 2 + p.scale * 7 || p.y - it.h * p.scale * 1.2 > H || p.y < -p.scale * 3) return;
     let o = 1 - smooth(FAR - 60, FAR, p.depth);
     if (cam.near) o *= smooth(cam.near, cam.near + 2.5, p.depth);
     else o *= smooth(1.5, 4, p.depth);
     // from a drone the trees must not hide the riders: those at the roadside shrink, most of all inside the bend
-    const k = 1 - high * (it.kind === 'tree' ? (INSIDE[i] ? 0.74 : 0.56) * (1 - 0.45 * smooth(10, 30, CLEAR[i])) : INSIDE[i] ? 0.5 : 0.15);
+    const k = 1 - high * (it.kind === 'tree' ? (wd.inside[i] ? 0.74 : 0.56) * (1 - 0.45 * smooth(10, 30, wd.clear[i])) : wd.inside[i] ? 0.5 : 0.15);
     if (o < 0.02) return;
     const d = Math.hypot(it.x - cam.x, it.y - cam.y), D = Math.hypot(d, cam.height);
     const scale = p.scale * k;
     let cast: [number, number] | null = null;
-    if (dusk && p.depth < 120 && it.kind !== 'post') { const e = project(cam, {x: it.x + away[0], y: it.y + away[1]}); if (e.visible) cast = [((e.x - p.x) / p.scale) * 1.7, ((e.y - p.y) / p.scale) * 1.7]; }
+    if (low && p.depth < 120 && it.kind !== 'post') { const reach = dusk ? 1.7 : 1.05, e = project(cam, {x: it.x + away[0], y: it.y + away[1]}); if (e.visible) cast = [((e.x - p.x) / p.scale) * reach, ((e.y - p.y) / p.scale) * reach]; }
     const f = Math.max(0, Math.min(dusk ? 0.55 : 0.6, (p.depth - 30) / 260));
     const g = itemSvg(it, f, d / D, cam.height / D, c, pal.haze, pal.shade, cast, it.h * scale);
     things.push({depth: p.depth, svg: `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${scale.toFixed(3)})"${o < 0.98 ? ` opacity="${r2(o)}"` : ''}>${g}</g>`});
   });
   // haze round the low sun lies over the distance, never over the riders in front
-  if (sunIn) things.push({depth: 48, svg: `<circle cx="${sunX.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(900 * kf).toFixed(0)}" fill="url(#${id}-sun)" opacity="0.28"/>`});
+  if (sunIn) things.push({depth: 48, svg: `<circle cx="${sunX.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(900 * kf).toFixed(0)}" fill="url(#${id}-sun)" opacity="${dusk ? '0.28' : '0.16'}"/>`});
+  if (wd.standing) things.push(...wd.standing(cam, pal));
   things.sort((a, b) => b.depth - a.depth);
   const standing = things.map((t) => t.svg).join('');
 
@@ -178,25 +186,28 @@ export const ExtendedScene: React.FC<RoadSceneProps> = ({cam, onRoad, children, 
         <linearGradient id={`${id}-gr`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={H}><Stops s={pal.grass} /></linearGradient>
         <linearGradient id={`${id}-tar`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={H}><Stops s={pal.tar} /></linearGradient>
         <linearGradient id={`${id}-dirt`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={H}><Stops s={pal.dirt} /></linearGradient>
-        {sunIn ? <radialGradient id={`${id}-sun`}><stop offset="0" stopColor="#FFF3CF" stopOpacity={0.95} /><stop offset="0.18" stopColor="#FFDf9C" stopOpacity={0.6} /><stop offset="0.5" stopColor="#FFC27A" stopOpacity={0.22} /><stop offset="1" stopColor="#FFB266" stopOpacity={0} /></radialGradient> : null}
+        {sunIn && dusk ? <radialGradient id={`${id}-sun`}><stop offset="0" stopColor="#FFF3CF" stopOpacity={0.95} /><stop offset="0.18" stopColor="#FFDf9C" stopOpacity={0.6} /><stop offset="0.5" stopColor="#FFC27A" stopOpacity={0.22} /><stop offset="1" stopColor="#FFB266" stopOpacity={0} /></radialGradient> : null}
+        {sunIn && morning ? <radialGradient id={`${id}-sun`}><stop offset="0" stopColor="#FFFDF0" stopOpacity={0.95} /><stop offset="0.16" stopColor="#FFF1CC" stopOpacity={0.55} /><stop offset="0.5" stopColor="#FFE6B4" stopOpacity={0.16} /><stop offset="1" stopColor="#FFE6B4" stopOpacity={0} /></radialGradient> : null}
       </defs>
       {skyIn ? (
         <>
           <rect x={0} y={0} width={W} height={Math.max(0, Math.min(H, hy + 6))} fill={`url(#${id}-sky)`} />
           {clouds.map(([d, y, k], i) => (
-            <g key={i} transform={`translate(${bx(d).toFixed(1)} ${(hy - y * kf).toFixed(1)}) scale(${(k * kf).toFixed(3)}${dusk ? ` ${(k * kf * 0.62).toFixed(3)}` : ''})`} fill={pal.cloud} opacity={dusk ? 0.6 : 0.9}>
+            <g key={i} transform={`translate(${bx(d).toFixed(1)} ${(hy - y * kf).toFixed(1)}) scale(${(k * kf).toFixed(3)}${dusk ? ` ${(k * kf * 0.62).toFixed(3)}` : ''})`} fill={pal.cloud} opacity={dusk ? 0.6 : morning ? 0.82 : 0.9}>
               <ellipse cx={0} cy={0} rx={120} ry={26} /><ellipse cx={-50} cy={-18} rx={62} ry={30} /><ellipse cx={30} cy={-28} rx={74} ry={38} /><ellipse cx={95} cy={-8} rx={50} ry={22} />
             </g>
           ))}
-          {sunIn ? <><circle cx={sunX} cy={sunY} r={620 * kf} fill={`url(#${id}-sun)`} /><circle cx={sunX} cy={sunY} r={52 * kf} fill="#FFF6DC" /></> : null}
+          {sunIn ? <><circle cx={sunX} cy={sunY} r={620 * kf} fill={`url(#${id}-sun)`} /><circle cx={sunX} cy={sunY} r={(morning ? 44 : 52) * kf} fill={morning ? '#FFFDF2' : '#FFF6DC'} /></> : null}
+          {pal.ridges?.map(([amp, ph, col]) => <path key={ph} d={hills(amp, ph)} fill={col} />)}
           <path d={hills(46, 0.6)} fill={pal.hillFar} />
           <path d={hills(24, 2.1)} fill={pal.hillNear} />
         </>
       ) : null}
       <rect x={0} y={Math.max(0, hy)} width={W} height={Math.max(0, H - Math.max(0, hy))} fill={`url(#${id}-gr)`} />
-      {[true, false].map((pale) => <path key={String(pale)} d={PATCHES.filter((q) => q.pale === pale).map((q) => (q.pts.some((v) => { const p = project(cam, v); return p.depth > 0 && p.depth < 260; }) ? groundPath(cam, q.pts) : '')).join('')} fill={pale ? pal.pale : pal.deep} opacity={0.26} />)}
-      <path d={strip(cam, st, L_EDGE - SHOULDER, R_EDGE + SHOULDER)} fill={`url(#${id}-dirt)`} />
-      <path d={strip(cam, st, L_EDGE, R_EDGE)} fill={`url(#${id}-tar)`} />
+      {[true, false].map((pale) => <path key={String(pale)} d={wd.patches.filter((q) => q.pale === pale).map((q) => (q.pts.some((v) => { const p = project(cam, v); return p.depth > 0 && p.depth < 260; }) ? groundPath(cam, q.pts) : '')).join('')} fill={pale ? pal.pale : pal.deep} opacity={0.26} />)}
+      {wd.ground ? <g dangerouslySetInnerHTML={{__html: wd.ground(cam, pal)}} /> : null}
+      <path d={strip(cam, at, st, L_EDGE - SHOULDER, R_EDGE + SHOULDER)} fill={`url(#${id}-dirt)`} />
+      <path d={strip(cam, at, st, L_EDGE, R_EDGE)} fill={`url(#${id}-tar)`} />
       <path d={lines} fill={pal.paint} opacity={0.95} />
       <path d={dashes} fill={pal.paint} />
       {onRoad}

@@ -7,7 +7,7 @@ import {MAX_LEAN, bikeFrame, bikePoint} from './ChaseRider';
 import type {ChaseSample} from './ChaseRider';
 import {drawFast} from './fastModel';
 import type {FastPart, M34} from './fastModel';
-import {duskGear, sunInCamera} from './light';
+import {MORNING_ELEVATION, duskGear, sunInCamera} from './light';
 import type {RoadTime} from './light';
 import {riderBody} from './riderBody';
 import {SEATING, WHO} from './riderParts';
@@ -77,7 +77,7 @@ export const riderSvg = (who: ChaseWho, sample: ChaseSample, cam: RoadCam, uid: 
     toCam, focal: cam.focal, cx: W / 2, cy: H / 2, down: [0, Math.cos(p), Math.sin(p)],
     axis: modelOf(bike).axis, steer, bob: sample.bob ?? 0, spinFront: sample.spinFront ?? 0, spinRear: sample.spinRear ?? 0, blur: clamp(((sample.speedKmh ?? 0) - 8) / 26, 0, 1), uid,
     grade: dusk ? duskGear : undefined,
-    rim: dusk ? {dir: sunInCamera(cam, light.sunBearing), fill: '#FFC078', o: 0.8} : undefined,
+    rim: dusk ? {dir: sunInCamera(cam, light.sunBearing), fill: '#FFC078', o: 0.8} : light.time === 'morning' ? {dir: sunInCamera(cam, light.sunBearing, MORNING_ELEVATION), fill: '#FFE9BE', o: 0.55} : undefined,
     after: (id, X, k, facing) => {
       // the crew sticker (brand PNG) on the Captain's tank and chest
       if (who !== 'CAPTAIN' || k < 1.6) return '';
@@ -120,16 +120,18 @@ export const riderShadow = (who: ChaseWho, sample: ChaseSample, cam: RoadCam, li
   };
   const side = -Math.sin(rad(lean)) * 0.55 + 0.12;
   let long = '';
-  if (light.time === 'sunset') {
+  // evening: very long and warm; morning: shorter and cooler
+  const low = light.time === 'sunset' ? {col: '#22150F', len: 5.6, cast: [[1.3, 3.2, 0.12], [1.08, 3.05, 0.17], [0.86, 2.9, 0.2]]} : light.time === 'morning' ? {col: '#1C1B2B', len: 3.4, cast: [[1.3, 1.9, 0.07], [1.08, 1.8, 0.1], [0.86, 1.7, 0.12]]} : null;
+  if (low) {
     const b = rad(light.sunBearing), dx = Math.sin(b), dy = -Math.cos(b); // away from the sun
     const roll = Math.sin(rad(lean));
     const cast = (k: number, reach: number) => [SIDE_R.map(([a, h]) => ({p: at(a * k, -roll * h), h})), FRONT_R.map(([c, h]) => ({p: at(0, c * k - roll * h), h}))]
       .map((poly) => `<path d="${groundPath(cam, poly.map(({p, h}) => ({x: p.x + dx * h * reach, y: p.y + dy * h * reach})))}"/>`).join('');
-    const a = project(cam, sample), e = project(cam, {x: sample.x + dx * 5.6, y: sample.y + dy * 5.6});
+    const a = project(cam, sample), e = project(cam, {x: sample.x + dx * low.len, y: sample.y + dy * low.len});
     if (a.visible) {
       // it fades towards its far end; three nested shapes make the soft edge
-      const g = e.visible ? `<linearGradient id="${uid}s" gradientUnits="userSpaceOnUse" x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(e.x)}" y2="${f1(e.y)}"><stop offset="0" stop-color="#22150F"/><stop offset="0.45" stop-color="#22150F" stop-opacity="0.75"/><stop offset="1" stop-color="#22150F" stop-opacity="0.1"/></linearGradient>` : '';
-      long = `${g}<g fill="${g ? `url(#${uid}s)` : '#22150F'}">${[[1.3, 3.2, 0.12], [1.08, 3.05, 0.17], [0.86, 2.9, 0.2]].map(([k, q, o]) => `<g opacity="${o}">${cast(k, q)}</g>`).join('')}</g>`;
+      const g = e.visible ? `<linearGradient id="${uid}s" gradientUnits="userSpaceOnUse" x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(e.x)}" y2="${f1(e.y)}"><stop offset="0" stop-color="${low.col}"/><stop offset="0.45" stop-color="${low.col}" stop-opacity="0.75"/><stop offset="1" stop-color="${low.col}" stop-opacity="0.1"/></linearGradient>` : '';
+      long = `${g}<g fill="${g ? `url(#${uid}s)` : low.col}">${low.cast.map(([k, q, o]) => `<g opacity="${o}">${cast(k, q)}</g>`).join('')}</g>`;
     }
   }
   return `${long}<g fill="#0B0C0E">${oval(1.15, 0.42, side, 0.18)}${oval(0.98, 0.24, side * 0.5, 0.28)}${oval(0.92, 0.1, 0, 0.4)}</g>`;
