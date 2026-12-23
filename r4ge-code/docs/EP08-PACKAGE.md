@@ -2,7 +2,7 @@
 
 A comedy sketch, not a lesson: riders who confirm on Saturday night and vanish on Sunday morning. One takeaway: "You don't have to join every ride. Just stop confirming every ride."
 
-Files: `out/R4GE-Code-Ep08.mp4`, `out/R4GE-Code-Ep08-no-music.mp4`, `public/subtitles/ep08.srt`.
+Files: `out/R4GE-Code-Ep08.mp4`, `out/R4GE-Code-Ep08-no-music.mp4`, `out/R4GE-Code-Ep08-cover.png`, `out/R4GE-Code-Ep08-cover-grid-3x4.png`, `public/subtitles/ep08.srt`.
 Storyboard, client's decisions and sound plan: `docs/SCRIPT-EP08.md`. Design sheets for the three new riders: compositions `dev-ep08-canceller`, `-scientist`, `-pending`, `-lineup`.
 
 ## Hooks
@@ -44,7 +44,7 @@ Which one are you: the Serial Canceller, the Weather Scientist or Permission Pen
 ## Checks run
 - Text legibility and overlap (`scripts/readcheck.mjs`): pass on the sampled frames.
 - Preview checked frame by frame for jumps: no one-frame flashes, no black frames, every cut on a planned beat.
-- Every voice sits at least 8 dB above its background. Final files at −14 LUFS.
+- In the finished files every voice sits at least 7.9 dB above its background (the lowest is the Captain's typed reply, over the typing ticks). Loudness −14.4 LUFS with music, −14.6 without; peaks at −2.5 dBFS or lower. 2,526 frames, 1:24.2, no black frames.
 - Opening three seconds readable with the sound off (title, the meetup post, four "coming" messages). The last frame is the logo over a dimmed shot and cuts straight to the first frame.
 - Speech recognition heard all 13 recorded lines correctly (90% word match or better).
 
