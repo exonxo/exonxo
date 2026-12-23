@@ -67,6 +67,6 @@ Where does your group put its newest rider?
 - In the drone shots the bikes are drawn larger than life so they read on a phone; their positions and gaps are true.
 - "Behind the leader" is the group's rule for a new rider; the sources checked say near the front, not the exact slot (see the safety table in the script).
 - Newbie's Hunter 350 has no badge or name (no real brand logos). Its spoke pattern, fork gaiters and panel shapes were drawn by eye.
-- Possible drop-off points: 0:05 to 0:17 (the introduction delays the problem), 1:03 to 1:13 (the accordion explanation is the longest line) and the four rules from 1:32. At 2:13 it is the longest Reel in the series; the first cut was 1:29.
+- Possible drop-off points: 0:05 to 0:17 (the introduction delays the problem), 1:03 to 1:13 (the accordion explanation is the longest line) and the four rules from 1:32. The first cut was 1:29; 2:13 is far over the series target of one lesson in 20 to 35 seconds.
 - The closing message comes after the "Shut up!" punchline. It is a second takeaway next to "don't chase", so the red label at the end ties the two together.
 - The MSF advice for a rider who falls behind is to slow down first so they can catch up; the closing message goes straight to "tell the lead and stop".
