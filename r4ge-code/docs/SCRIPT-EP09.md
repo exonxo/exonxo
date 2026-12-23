@@ -27,12 +27,15 @@ A comedy sketch, not a lesson. The joke is on the three men; never on Priya. No 
 - The censored word is recorded as a mild placeholder and covered completely by the beep, as in Ep08.
 - Reading-time rule from Ep08 applies to every message and label.
 
-## Open decisions (client)
-1. Title: the series rule is one intro band from the first frame and no other title card; the brief asks for a title reveal after scene 2. Suggested: the band from frame 1 as always, plus the reveal as a second, short appearance of the same band after the Classic rider's stare, not a new card design.
-2. Ending: the series rule is Episode 1's outro; the brief asks for black, logo and @r4ge.crew with no closing words. Suggested: the outro's logo page alone, without the two closing lines.
-3. The profile the Creator looks up: suggested to show the name and "1M followers" without an @handle, because a handle that looks real may belong to somebody.
-4. Bike paint and pants pattern (above).
-5. Length: the storyboard below comes to about 3:30 to 4:00, the longest episode so far.
+## Client's answers (23 December 2026)
+- Title: a cold open with NO intro band, then a title card after the Classic rider's stare in scene 2 ("THE R4GE CODE / EP. 09 / WHEN A FEMALE RIDER JOINS THE GROUP"). This is an exception to the series rule for this episode only; the card is built from the intro band's own type and colours so it still reads as the series.
+- Ending: the series outro's logo page alone (logo, JOIN US, LINK IN BIO, @r4ge.crew), without the two closing lines.
+- The profile on the Creator's phone shows the name, a tick and "1M followers". No @handle.
+- Length: aim for 3:00 to 3:30. Every line stays; the mime in scenes 3, 6 and 7 and the ride are kept tight.
+
+## Still open (client, from the design sheets)
+- Bike paint: pink fairings (brief) or matt grey with pink wheels (reference).
+- Pants: tiger stripes (brief) or leopard print (reference).
 
 ## Cast
 | Rider | Motorcycle | Voice | In this episode |
@@ -78,9 +81,9 @@ Her amused laugh in scene 6 is not recorded: synthetic laughter sounds false. It
 ## Storyboard
 Times are plans from the recorded lengths plus the pauses the jokes need.
 
-**1. The chat miracle, then 5:30 AM (about 23 s).** Intro band from frame 1. The Captain's ride notice sits unanswered ("Seen by 42"). His second message lands inside the first two seconds: "Guys, a new rider is joining us tomorrow. Her name is Priya." A beat, then "Reporting time?" (R15 rider), "I'll be there early." (Latif), "Bringing my camera." (Creator), each held long enough to read, then the flood. Funk starts with the flood. Hard cut: dawn at the meetup point, "5:30 AM / REPORTING TIME: 6:00 AM", three riders waiting, bikes in a neat row. The Classic rolls in, engine off, he checks his watch, looks at Latif, checks again. Music stops. Line 1. Latif looks away; hold.
+**1. The chat miracle, then 5:30 AM (about 21 s).** Cold open, no intro band. The Captain's ride notice sits unanswered ("Seen by 42"). His second message lands inside the first two seconds: "Guys, a new rider is joining us tomorrow. Her name is Priya." A beat, then "Reporting time?" (R15 rider), "I'll be there early." (Latif), "Bringing my camera." (Creator), each held long enough to read, then the flood. Funk starts with the flood. Hard cut: dawn at the meetup point, "5:30 AM / REPORTING TIME: 6:00 AM", three riders waiting, bikes in a neat row. The Classic rolls in, engine off, he checks his watch, looks at Latif, checks again. Music stops. Line 1. Latif looks away; hold.
 
-**2. The arrival (about 30 s).** Her engine first, then six detail shots with the romantic motif: fairing, front wheel and headlight, boots on the pegs, the pants, the backpack, the helmet and gloves. She parks, stand down, line 2. Three helmets snap towards her. The Creator checks his phone: a profile card with one million followers. Line 3, whispered. The R15 rider tugs his jacket straight, Latif wipes his bike, the Creator lifts his camera. Music cuts. Line 4. The Classic's stare at the camera; hold. Title.
+**2. The arrival (about 30 s).** Her engine first, then six detail shots with the romantic motif: fairing, front wheel and headlight, boots on the pegs, the pants, the backpack, the helmet and gloves. She parks, stand down, line 2. Three helmets snap towards her. The Creator checks his phone: a profile card with one million followers. Line 3, whispered. The R15 rider tugs his jacket straight, Latif wipes his bike, the Creator lifts his camera. Music cuts. Line 4. The Classic's stare at the camera; hold. Title card, about 2.5 s, with the main theme's first hit.
 
 **3. The special connection (about 22 s).** Two-shot of both R15s. Line 5 with the motif. She looks from one bike to the other. Line 6; the motif dies on it. Silence. He produces a cloth: mimes her visor, her backpack, her bike; she waves it off politely and carries on with her gloves. Cutaway: line 7. The Captain glances at the Classic.
 
@@ -96,7 +99,7 @@ Times are plans from the recorded lengths plus the pauses the jokes need.
 
 **9. The plot twist (about 22 s).** At the table, calm, low funk. Her phone rings. Line 21, said in passing. Record scratch; all music gone for good. The R15 rider frozen with her bag in his hands. Latif lowers the extra chai. The Creator begins, quietly, to fold his tripod. The Classic sets down his glass, looks at one, the next, the third, then at the camera, and claps, slowly. Nothing is said. Hold on the table.
 
-**10. Customer support unavailable (about 20 s).** She ends the call, lifts the backpack. Line 22. Silence. The R15 rider studies his instrument cluster. Latif scrolls his phone. The Creator zips a bag, eyes down. She looks at each in turn. The Captain shakes his head; the Classic sips his chai. Back to her, backpack still held out. Hold. Cut to black. Logo.
+**10. Customer support unavailable (about 20 s).** She ends the call, lifts the backpack. Line 22. Silence. The R15 rider studies his instrument cluster. Latif scrolls his phone. The Creator zips a bag, eyes down. She looks at each in turn. The Captain shakes his head; the Classic sips his chai. Back to her, backpack still held out. Hold. Cut to black. The series outro's logo page.
 
 ## Sound
 - Main theme: original funk, about 114 BPM, bass-led. Romantic motif: one short original phrase (nylon guitar and strings), a little more over the top each time; last heard in scene 7; never after the call.
@@ -106,6 +109,6 @@ Times are plans from the recorded lengths plus the pauses the jokes need.
 - Effects: notification pops, watch tick, side stand, cloth, shutter, lens click, tripod legs, tray, glasses, plates, running steps, ringtone (original), record scratch, slow claps on the picture.
 
 ## Risks said plainly
-- Length. Nothing this long has been posted; the only long sketch so far lost most viewers early. The opening must give the "Priya" message inside two seconds.
+- Length. Nothing this long has been posted; the only long sketch so far lost most viewers early. With no intro band, the opening must give the "Priya" message inside two seconds, and the series name is not seen until the title card.
 - Latif arriving early was also Ep08's opening joke.
 - Nobody listens to the mix: levels are measured, taste is not.
