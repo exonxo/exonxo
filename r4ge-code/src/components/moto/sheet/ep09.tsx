@@ -49,7 +49,7 @@ const Page: React.FC<{children: React.ReactNode; bg?: string; title?: string}> =
 );
 
 /** The pink livery is painted separately: use it as soon as the R15 has one. */
-const R15_LIVERY = (LIVERIES.r15 as readonly string[]).includes('pink') ? 'pink' : undefined;
+const R15_LIVERY = 'greypink' as string | undefined;
 
 type P2 = [number, number];
 /**
