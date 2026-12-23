@@ -69,6 +69,7 @@ import {ep09R15Previews} from './components/moto/sheet/ep09r15';
 import {ep09Previews as ep09} from './components/moto/sheet/ep09';
 import {BikeSheet} from './components/moto/sheet/BikeSheet';
 import {previews as ep09env} from './episodes/ep09/dev';
+import {previews9c} from './episodes/ep09/dev9c';
 // Episode 09 props and poses (check sheets)
 import {previews as ep09props} from './dev/ep09props.preview';
 
@@ -156,6 +157,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
     {/* Ep09 environment sheets (viewpoint lay-by, country ride, meetup check) */}
     {ep09env.map((p) => <Composition key={p.id} id={p.id} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />)}
+    {previews9c.map((p) => <Composition key={p.id} id={p.id} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />)}
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (
         <Composition key={`${g}-${p.id}`} id={`dev-${g}-${p.id}`} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />
