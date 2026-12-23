@@ -91,6 +91,8 @@ Reusable shots: `Cockpit` and `BikeView` (section 4), `RiderPOV` and `PromiseBan
 
 Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes inside two sound files, so limit it to text files; two still renders bundling at once clash, so share one bundle.
 
+**Long episodes follow the Ep04/Ep05 script shape** (client, December 2026): R15 rider's overconfident opener, Captain's dry reply starting "Nice.", title, two or three "why" scenes, the hero demonstration, common mistakes, practice and redemption, then a teaser where the R15 rider asks a doubt and the Captain says "That's our next reel."
+
 ## 9. Episodes
 | Id | Title | Length | State |
 |---|---|---|---|
@@ -101,6 +103,6 @@ Mistakes not to repeat: a find-and-replace over `public/audio` changed bytes ins
 | Ep05 | Engine Braking & Rev Matching | 1:56 | Made; split before posting |
 | Short01 | 1 second = 17 metres | 0:31 | Made |
 | Short02 | Stop fast. Don't crash. | 0:37 | Made |
-| Ep06 | 5 things ABS can't do | about 1:15 | Script drafted in `docs/SCRIPT-EP06-DRAFT.md`; set aside by the client. Short02's follow line still promises it and must change before posting |
-| Ep07 | Why you go wide in corners | about 1:20 | Script drafted in `docs/SCRIPT-EP07-DRAFT.md`; awaiting approval before recording |
+| Ep06 | Cornering 101 | about 1:55 | Script drafted in `docs/SCRIPT-EP06-DRAFT.md` in the Ep04/Ep05 eight-scene style; awaiting approval before recording |
+| Unnumbered | 5 things ABS can't do | about 1:15 | Script in `docs/SCRIPT-ABS-DRAFT.md`, set aside by the client. Short02's follow line still promises it and must change before posting |
 | Later | Group Riding 102: 5 hand signals; why your downshift jerks; rev match in 4 steps; your brake light may stay off | | Not started |
