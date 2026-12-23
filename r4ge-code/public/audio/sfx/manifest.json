@@ -471,6 +471,83 @@
   "category": "engine",
   "episode": "ep05"
  },
+ "ep06_engine": {
+  "file": "audio/sfx/ep06_engine.wav",
+  "durationSec": 104.667,
+  "energyPeakSec": 81.385,
+  "peakDb": -3.0,
+  "rmsDb": -18.9,
+  "peakSec": 0,
+  "description": "engine pitch/load for the whole of Ep06, generated from the animated rpm",
+  "category": "engine",
+  "episode": "ep06"
+ },
+ "ep06_phrase": {
+  "file": "audio/sfx/ep06_phrase.wav",
+  "durationSec": 1.39,
+  "energyPeakSec": 0.145,
+  "peakDb": -3.0,
+  "rmsDb": -16.78,
+  "peakSec": 0.0022,
+  "description": "the four motif notes as one quick phrase",
+  "category": "ui",
+  "episode": "ep06"
+ },
+ "ep06_press": {
+  "file": "audio/sfx/ep06_press.wav",
+  "durationSec": 0.104,
+  "energyPeakSec": 0.015,
+  "peakDb": -3.0,
+  "rmsDb": -21.13,
+  "peakSec": 0.01,
+  "description": "soft mechanical click: a control being pressed",
+  "category": "foley",
+  "episode": "ep06"
+ },
+ "ep06_step_1": {
+  "file": "audio/sfx/ep06_step_1.wav",
+  "durationSec": 0.91,
+  "energyPeakSec": 0.035,
+  "peakDb": -3.0,
+  "rmsDb": -15.52,
+  "peakSec": 0.0122,
+  "description": "motif note 1 of 4 (SLOW)",
+  "category": "ui",
+  "episode": "ep06"
+ },
+ "ep06_step_2": {
+  "file": "audio/sfx/ep06_step_2.wav",
+  "durationSec": 0.91,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -15.58,
+  "peakSec": 0.0121,
+  "description": "motif note 2 of 4 (LOOK)",
+  "category": "ui",
+  "episode": "ep06"
+ },
+ "ep06_step_3": {
+  "file": "audio/sfx/ep06_step_3.wav",
+  "durationSec": 0.91,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -15.76,
+  "peakSec": 0.0122,
+  "description": "motif note 3 of 4 (PRESS)",
+  "category": "ui",
+  "episode": "ep06"
+ },
+ "ep06_step_4": {
+  "file": "audio/sfx/ep06_step_4.wav",
+  "durationSec": 0.91,
+  "energyPeakSec": 0.025,
+  "peakDb": -3.0,
+  "rmsDb": -16.03,
+  "peakSec": 0.0126,
+  "description": "motif note 4 of 4 (ROLL)",
+  "category": "ui",
+  "episode": "ep06"
+ },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",
   "durationSec": 0.827,

@@ -1,0 +1,247 @@
+{
+ "episode": "ep06",
+ "title": "Cornering 101",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "instructor: brisk, clear Indian English, natural rhythm, sarcasm underplayed"
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9,
+   "note": "The Late Latif: relaxed, unbothered (flattest voice of the cast)"
+  }
+ },
+ "delivery": "Captain brisk and clear, restrained sarcasm. Latif slow drawl, three short lines.",
+ "lines": [
+  {
+   "id": "e6_l01_turn",
+   "who": "LATIF",
+   "scene": 1,
+   "text": "Bro, it's not turning!",
+   "caption": "BRO, IT'S NOT TURNING!",
+   "highlight": [
+    "TURNING!"
+   ]
+  },
+  {
+   "id": "e6_c01_late",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "The bike's fine, Latif. You're late again. Late on the brakes, late with your eyes.",
+   "caption": "THE BIKE'S FINE, LATIF. YOU'RE LATE AGAIN. LATE ON THE BRAKES, LATE WITH YOUR EYES.",
+   "highlight": [
+    "LATE"
+   ]
+  },
+  {
+   "id": "e6_c02_two",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "A bike follows two things: where you look, and what your hands tell the handlebar. Get them wrong, and it runs wide.",
+   "caption": "A BIKE FOLLOWS TWO THINGS: WHERE YOU LOOK, AND WHAT YOUR HANDS TELL THE HANDLEBAR. GET THEM WRONG, AND IT RUNS WIDE.",
+   "highlight": [
+    "LOOK,",
+    "HANDS",
+    "WIDE."
+   ]
+  },
+  {
+   "id": "e6_c03_four",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Four steps fix it. Slow. Look. Press. Roll.",
+   "caption": "FOUR STEPS FIX IT. SLOW. LOOK. PRESS. ROLL.",
+   "highlight": [
+    "SLOW.",
+    "LOOK.",
+    "PRESS.",
+    "ROLL."
+   ]
+  },
+  {
+   "id": "e6_c04_slow",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "One. Slow. Before the bend: roll off the throttle, use both brakes, and pick the gear you'll need.",
+   "caption": "ONE. SLOW. BEFORE THE BEND: ROLL OFF THE THROTTLE, USE BOTH BRAKES, AND PICK THE GEAR YOU'LL NEED.",
+   "highlight": [
+    "SLOW.",
+    "BEFORE",
+    "GEAR"
+   ]
+  },
+  {
+   "id": "e6_c05_grip",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Why before? Your tyres have limited grip. Leaning uses some of it. What's left is all you have for braking.",
+   "caption": "WHY BEFORE? YOUR TYRES HAVE LIMITED GRIP. LEANING USES SOME OF IT. WHAT'S LEFT IS ALL YOU HAVE FOR BRAKING.",
+   "highlight": [
+    "GRIP.",
+    "BRAKING."
+   ]
+  },
+  {
+   "id": "e6_c06_upright",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "So brake while the bike is still upright.",
+   "caption": "SO BRAKE WHILE THE BIKE IS STILL UPRIGHT.",
+   "highlight": [
+    "UPRIGHT."
+   ]
+  },
+  {
+   "id": "e6_c07_look",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "Two. Look. Turn your head and look through the bend, to where you want to go.",
+   "caption": "TWO. LOOK. TURN YOUR HEAD AND LOOK THROUGH THE BEND, TO WHERE YOU WANT TO GO.",
+   "highlight": [
+    "LOOK.",
+    "THROUGH"
+   ]
+  },
+  {
+   "id": "e6_c08_see",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "Can't see the exit? Stay slow enough to stop in the road you can see.",
+   "caption": "CAN'T SEE THE EXIT? STAY SLOW ENOUGH TO STOP IN THE ROAD YOU CAN SEE.",
+   "highlight": [
+    "STOP",
+    "SEE."
+   ]
+  },
+  {
+   "id": "e6_c09_press",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Three. Press. Push forward on the left grip to lean left. Right grip to lean right.",
+   "caption": "THREE. PRESS. PUSH FORWARD ON THE LEFT GRIP TO LEAN LEFT. RIGHT GRIP TO LEAN RIGHT.",
+   "highlight": [
+    "PRESS.",
+    "LEFT",
+    "RIGHT"
+   ]
+  },
+  {
+   "id": "e6_l02_back",
+   "who": "LATIF",
+   "scene": 5,
+   "text": "Push left to go left? Sounds backwards.",
+   "caption": "PUSH LEFT TO GO LEFT? SOUNDS BACKWARDS.",
+   "highlight": [
+    "BACKWARDS."
+   ]
+  },
+  {
+   "id": "e6_c10_counter",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "It does. Above walking speed, that's how every motorcycle leans. It's called countersteering.",
+   "caption": "IT DOES. ABOVE WALKING SPEED, THAT'S HOW EVERY MOTORCYCLE LEANS. IT'S CALLED COUNTERSTEERING.",
+   "highlight": [
+    "COUNTERSTEERING."
+   ]
+  },
+  {
+   "id": "e6_c11_arms",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Keep your arms relaxed, and let the bike lean.",
+   "caption": "KEEP YOUR ARMS RELAXED, AND LET THE BIKE LEAN.",
+   "highlight": [
+    "RELAXED,"
+   ]
+  },
+  {
+   "id": "e6_c12_roll",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Four. Roll. Ease the throttle on smoothly, just enough to hold your speed. No sudden twist, no snapping it shut.",
+   "caption": "FOUR. ROLL. EASE THE THROTTLE ON SMOOTHLY, JUST ENOUGH TO HOLD YOUR SPEED. NO SUDDEN TWIST, NO SNAPPING IT SHUT.",
+   "highlight": [
+    "ROLL.",
+    "SMOOTHLY,"
+   ]
+  },
+  {
+   "id": "e6_c13_blind",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "On a blind bend, hold it steady. Speed can wait until you see the exit.",
+   "caption": "ON A BLIND BEND, HOLD IT STEADY. SPEED CAN WAIT UNTIL YOU SEE THE EXIT.",
+   "highlight": [
+    "STEADY.",
+    "EXIT."
+   ]
+  },
+  {
+   "id": "e6_c14_fast",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Too fast mid-corner? Don't grab the brake. Squeeze gently, and as the bike slows and stands up, brake more.",
+   "caption": "TOO FAST MID-CORNER? DON'T GRAB THE BRAKE. SQUEEZE GENTLY, AND AS THE BIKE SLOWS AND STANDS UP, BRAKE MORE.",
+   "highlight": [
+    "DON'T",
+    "GENTLY,",
+    "MORE."
+   ]
+  },
+  {
+   "id": "e6_c15_lane",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "And stay inside your lane. All of you. Your helmet leans further than your tyres.",
+   "caption": "AND STAY INSIDE YOUR LANE. ALL OF YOU. YOUR HELMET LEANS FURTHER THAN YOUR TYRES.",
+   "highlight": [
+    "LANE.",
+    "HELMET"
+   ]
+  },
+  {
+   "id": "e6_c16_practise",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "Practise slowly, on closed, dry, level ground with no traffic.",
+   "caption": "PRACTISE SLOWLY, ON CLOSED, DRY, LEVEL GROUND WITH NO TRAFFIC.",
+   "highlight": [
+    "SLOWLY,",
+    "CLOSED,"
+   ]
+  },
+  {
+   "id": "e6_l03_smooth",
+   "who": "LATIF",
+   "scene": 9,
+   "text": "Arre! That was actually smooth.",
+   "caption": "ARRE! THAT WAS ACTUALLY SMOOTH.",
+   "highlight": [
+    "SMOOTH."
+   ]
+  },
+  {
+   "id": "e6_c17_time",
+   "who": "CAPTAIN",
+   "scene": 9,
+   "text": "Finally. Something of yours arrived on time.",
+   "caption": "FINALLY. SOMETHING OF YOURS ARRIVED ON TIME.",
+   "highlight": [
+    "ON",
+    "TIME."
+   ]
+  }
+ ]
+}
