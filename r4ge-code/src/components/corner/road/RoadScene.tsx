@@ -6,6 +6,7 @@ import {ExtendedScene} from './ExtendedScene';
 import {SCENERY, SHOULDER, mix, rnd} from './scenery';
 import type {Item} from './scenery';
 import type {RoadTime} from './light';
+import type {RoadWorld} from './track';
 
 /**
  * The ONE road of Ep06 (motion.ts: straight, then a left-hand bend) seen through a pinhole camera: clear blue sky,
@@ -23,7 +24,7 @@ export type RoadSceneProps = {
   /** depth (m along the lens) of `children`; scenery nearer than this is drawn over them. Default: all scenery behind. */
   splitDepth?: number;
   children?: React.ReactNode;
-  /** light: 'day' (default, as in Ep06) or a warm low-sun evening */
+  /** light: 'day' (default, as in Ep06), a warm low-sun evening, or an early morning (extended painter only) */
   time?: RoadTime;
   /** sunset: compass bearing of the sun, degrees in the same sense as `cam.yaw`. Put it near cam.yaw to see the disc */
   sunBearing?: number;
@@ -37,6 +38,8 @@ export type RoadSceneProps = {
   sprites?: {depth: number; svg: string}[];
   /** extended mode: SVG text lying on the tarmac (shadows), over `onRoad` */
   flatSvg?: string;
+  /** another road and its country (always the extended painter). Default: the Ep06 road */
+  world?: RoadWorld;
 };
 
 const L_EDGE = OFFSET.leftEdge, R_EDGE = OFFSET.farEdge;
@@ -103,6 +106,7 @@ const strip = (cam: RoadCam, s0: number, s1: number, a: number, b: number, step 
 };
 
 const needsExtended = (p: RoadSceneProps) => {
+  if (p.world || p.time === 'morning') return true;
   if (p.extended !== undefined) return p.extended;
   const c = p.cam, turn = c.yaw - roadPoint(toRoad(c.x, c.y).s).heading;
   return p.time === 'sunset' || !!p.sprites || c.height > 8 || Math.cos((turn * Math.PI) / 180) < 0.5;

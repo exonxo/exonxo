@@ -15,3 +15,9 @@ export {GroupRoad, riderAnchors} from './GroupRoad';
 export type {GroupRiderDef, GroupRoadProps, RiderAnchors} from './GroupRoad';
 export {chaseCam, droneCam, leadCam, lookAt, sideCam} from './cameras';
 export type {ChaseCamOpts, DroneCamOpts, LeadCamOpts, SideCamOpts} from './cameras';
+/** Ep09: any other road for the same kit (the default stays the Ep06 road). */
+export {EP06_TRACK, makeTrack} from './track';
+export type {RoadPalette, RoadTrack, RoadWorld, TrackSection} from './track';
+export type {RoadTime} from './light';
+export {groundPath} from './camera';
+export type {Item} from './scenery';
