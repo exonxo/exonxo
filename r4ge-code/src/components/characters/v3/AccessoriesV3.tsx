@@ -4,9 +4,10 @@ import {CONTOUR, DETAIL, INK} from '../parts/ink';
 import {lightOf, mix, shadowOf} from '../parts/color';
 import {EXTRA_COLORS} from '../parts/extras';
 import {S, Stitch, cutOf, rimOf} from './shade';
-import {Skel} from './build';
-import {Kit, V3_COLORS, hasTrait} from './kit';
+import {Skel, skelOf} from './build';
+import {Kit, V3_COLORS, hasTrait, kitOf} from './kit';
 import {TorsoGeo} from './TorsoV3';
+import {PriyaPackBack, PriyaPackOver} from './Ep09Priya';
 
 type P = {look: RiderLook; kit: Kit; sk: Skel; g: TorsoGeo; frame: number};
 
@@ -17,6 +18,7 @@ type P = {look: RiderLook; kit: Kit; sk: Skel; g: TorsoGeo; frame: number};
  */
 export const BackV3: React.FC<P> = ({look, g}) => {
   const {Ys, T, cw} = g;
+  if (hasTrait(look, 'hydration-pack')) return <PriyaPackBack look={look} kit={kitOf(look)} sk={skelOf(look)} g={g} frame={0} />; // Ep09
   if (hasTrait(look, 'camera-backpack')) {
     const pack = look.helmet.accent;
     const pk = shadowOf(pack);
@@ -118,6 +120,7 @@ export const BackV3: React.FC<P> = ({look, g}) => {
 /** Signature items worn OVER the jacket, under the arms: straps, chest rig, pouch, tool roll, phone. */
 export const OverV3: React.FC<P> = ({look, kit, g, frame}) => {
   const {Ys, T, cw, ww, hemY} = g;
+  if (hasTrait(look, 'hydration-pack')) return <PriyaPackOver look={look} kit={kit} sk={skelOf(look)} g={g} frame={frame} />; // Ep09
   if (hasTrait(look, 'camera-backpack')) {
     const pack = look.helmet.accent;
     const rec = (((frame % 30) + 30) % 30) < 19;

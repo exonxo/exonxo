@@ -8,10 +8,12 @@ export type Kit = {
   /** race = fitted textile with sculpted armour; leather = boxy, quilted; adv = long, cargo pockets;
    *  open = half-zipped over a hoodie; tight = short race jacket; worn = loose, faded textile;
    *  plain = short hooded textile, thin piping, reflective strips; sport = short street-sport jacket, chevron chest
- *  panel, shoulder sliders, piping in the panel colour. pants denim = ordinary jeans, nothing worn outside */
-  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain' | 'sport';
-  pants: 'armour' | 'classic' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim';
-  boots: 'race' | 'classic' | 'adv' | 'short' | 'mx' | 'pull';
+ *  panel, shoulder sliders, piping in the panel colour. pants denim = ordinary jeans, nothing worn outside.
+ *  Ep09 (drawn by v3/Ep09Priya): ridetop = relaxed zip-front riding hoodie with armour inside, print = printed
+ *  riding trousers (look.pantsPattern), tall = touring boot to just under the knee */
+  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain' | 'sport' | 'ridetop';
+  pants: 'armour' | 'classic' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim' | 'print';
+  boots: 'race' | 'classic' | 'adv' | 'short' | 'mx' | 'pull' | 'tall';
   cuffs: 'gauntlet' | 'short';
   /** hard knuckle protector over the glove */
   knuckles: boolean;
@@ -33,6 +35,8 @@ const KITS: Record<string, Kit> = {
   canceller: {jacket: 'adv', pants: 'cargo', boots: 'adv', cuffs: 'gauntlet', knuckles: false, metal: '#C9CDD2', hem: 3},
   scientist: {jacket: 'race', pants: 'armour', boots: 'adv', cuffs: 'gauntlet', knuckles: true, metal: '#B9BEC5', hem: -1.6},
   pending: {jacket: 'sport', pants: 'race', boots: 'race', cuffs: 'short', knuckles: true, metal: '#8A8F96', hem: -3.6},
+  // Ep09: relaxed zip-front riding hoodie, printed trousers tucked into tall touring boots
+  priya: {jacket: 'ridetop', pants: 'print', boots: 'tall', cuffs: 'short', knuckles: false, metal: '#A4A9B0', hem: 2.2},
 };
 
 const DEFAULT: Kit = {jacket: 'race', pants: 'armour', boots: 'race', cuffs: 'gauntlet', knuckles: false, metal: '#8E9399', hem: -2.6};

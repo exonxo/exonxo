@@ -7,6 +7,7 @@ import {ClawMark, EXTRA_COLORS} from '../parts/extras';
 import {COOL, S, Stitch, Tab, Vents, Zip, bevelOf, cutOf, rimOf, threadOf} from './shade';
 import {Skel, hash01} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
+import {PriyaCollar, PriyaTop} from './Ep09Priya';
 
 const n = (v: number) => v.toFixed(2);
 
@@ -467,10 +468,11 @@ const PlainJacket: React.FC<P> = ({look, kit, g}) => {
 
 // ───────────────────────────────────────────────────────────── collars
 
-const Collar: React.FC<P> = ({look, kit, g, frame, extras}) => {
+const Collar: React.FC<P> = ({look, kit, sk: sk0, g, frame, extras}) => {
   const j = look.jacket;
   const {Ys} = g;
   const band = `M -9 ${Ys(-7.4)} C -4 ${Ys(-5.6)} 4 ${Ys(-5.6)} 9 ${Ys(-7.4)} L 8.2 ${Ys(-12.4)} C 4 ${Ys(-10.8)} -4 ${Ys(-10.8)} -8.2 ${Ys(-12.4)} Z`;
+  if (kit.jacket === 'ridetop') return <PriyaCollar look={look} kit={kit} sk={sk0} g={g} uid="" frame={frame} extras={extras} />; // Ep09
   if (kit.jacket === 'leather') {
     return (
       <g>
@@ -599,6 +601,7 @@ export const TorsoV3: React.FC<P> = (p) => {
         {kit.jacket === 'worn' && <WornJacket {...p} />}
         {kit.jacket === 'plain' && <PlainJacket {...p} />}
         {kit.jacket === 'sport' && <SportJacket {...p} />}
+        {kit.jacket === 'ridetop' && <PriyaTop {...p} />}
         {/* ONE cut shadow: the side away from the sun */}
         <path d={`M -70 ${Ys(-30)} L ${-cw * 0.56} ${Ys(-30)} C ${-cw * 0.46} ${T(0.3)} ${-ww * 0.52} ${T(0.7)} ${-hw * 0.3} ${hemY + 9} L -70 ${hemY + 9} Z`} fill={shade} opacity={dark ? 0.5 : 0.3} stroke="none" />
         {/* the helmet's shadow on the chest */}

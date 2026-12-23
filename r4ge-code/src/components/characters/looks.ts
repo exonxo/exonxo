@@ -9,8 +9,9 @@ import {COLORS} from '../../brand/tokens';
  */
 /** adventure = with peak. Ep08 shells (drawn by v3/HelmetFrontEp08 and v3ride/HelmetSideEp08): retro = round smooth
  *  full-face with a wide flat visor; motocross = open off-road shell, long peak and chin bar, separate goggles;
- *  sport = sharp race full-face with a rear spoiler. */
-export type HelmetStyle = 'street' | 'adventure' | 'retro' | 'motocross' | 'sport';
+ *  sport = sharp race full-face with a rear spoiler. Ep09 (v3/Ep09Priya, v3ride/Ep09PriyaSide): fighter = compact
+ *  round street full-face with no spoiler, one chin intake, broad angular paint panels (crown and cheek bands). */
+export type HelmetStyle = 'street' | 'adventure' | 'retro' | 'motocross' | 'sport' | 'fighter';
 export type VisorStyle = 'dark' | 'iridescent' | 'clear-smoke';
 
 export type RiderLook = {
@@ -26,6 +27,9 @@ export type RiderLook = {
   };
   jacket: {base: string; panel: string; trim: string; patch?: string};
   pants: string;
+  /** optional print on the trousers (Ep09). tiger = organic tapered stripes in `stripe`, every `accentEvery`-th one in
+   *  `accent`; leopard = open rosettes in `stripe` */
+  pantsPattern?: {kind: 'tiger' | 'leopard'; stripe: string; accent?: string; accentEvery?: number};
   boots: {base: string; accent: string};
   gloves: {base: string; knuckle: string};
   /** ART-V3 personality layer (optional: looks without it render exactly as before). See docs/ART-V3.md. */
@@ -49,6 +53,8 @@ export type RiderTraits = {
     limbs?: number;
     /** optional (default 0): extra neck length in cm (+ = long neck, − = head sunk into the shoulders) */
     neck?: number;
+    /** optional (default 1): hip width multiplier on top of `waist` (pelvis, jacket hem, hip joints) */
+    hips?: number;
   };
   /** Standing posture: spine lean in degrees (+ = leans back), shoulder slump 0..1, chin lift in degrees. */
   posture: {
@@ -293,6 +299,51 @@ export const PENDING: RiderLook = {
   traits: {build: {height: 0.98, shoulders: 1.08, torso: 0.98, legs: 1.0, waist: 0.84, limbs: 1.0, neck: 0.4}, posture: {lean: 3, slump: 0, chin: 6, feet: 18.4, toeOut: 2.6}, eyes: 'hidden', mood: 'proud', accessories: [], idle: 'slow-nod', detail: ['matte-black-armour']},
 };
 
+/** Ep09 colour tokens for Dharma Priya. ONE neon for the helmet panels, the hydration pack and the gloves, one
+ *  visor mirror and one trouser print: change the three defaults below (or pass others to `priyaLook`) and every
+ *  view follows. */
+export const PRIYA_NEONS = {lime: '#D8F022', pink: '#FF2E9A', orange: '#FF7A1A'} as const;
+export const PRIYA_PANTS = {
+  /** classic tiger: amber cloth, black organic stripes */
+  tiger: {kind: 'tiger', base: '#D98B24', stripe: '#17120D', accentEvery: 0},
+  /** dark tiger: charcoal cloth, black stripes, every fourth stripe in the neon */
+  darkTiger: {kind: 'tiger', base: '#4A4E57', stripe: '#0F1013', accentEvery: 4},
+  /** leopard: tan cloth, dark open rosettes with a deeper tan centre */
+  leopard: {kind: 'leopard', base: '#C49A62', stripe: '#2A1D12', accentEvery: 0},
+} as const;
+export type PriyaPants = keyof typeof PRIYA_PANTS;
+export const PRIYA_NEON: string = PRIYA_NEONS.lime;
+export const PRIYA_PANTS_KIND: PriyaPants = 'tiger';
+/** the mirrored visor: blue shading to violet, fully opaque (trait `blue-mirror-visor`, painted by the Ep09 helmet
+ *  drawings; the look's `visor` stays 'dark' for every generic fallback) */
+export const PRIYA_VISOR = {a: '#2438E8', b: '#7A2CE0', hi: '#7FB4FF'} as const;
+
+/** DHARMA PRIYA, the Female Rider (Ep09). Fictional name. Custom pink Yamaha-R15-style sport bike (variant `r15`).
+ *  Theme: BLACK with ONE NEON (fluorescent yellow-green, see PRIYA_NEON) and printed trousers.
+ *  Black compact street full-face helmet with large angular neon panels (one sweeping back from each cheek, one
+ *  over the crown), blue-violet mirrored visor that is fully opaque, no lettering or maker's mark; plain black
+ *  zip-front riding hoodie, relaxed fit, armour inside; tiger-stripe (or leopard) riding trousers; tall black
+ *  touring boots to just under the knee; short black gloves with neon knuckles; slim black hydration pack with
+ *  neon trim, sternum strap and a drinking hose over one shoulder (trait `hydration-pack`).
+ *  An adult rider of medium frame in relaxed protective gear, a little narrower in the shoulder and wider in the
+ *  hip than the men; stands calm with her weight on one leg. Helmet NEVER comes off, no face is ever drawn. */
+export const priyaLook = (o: {neon?: string; pants?: PriyaPants} = {}): RiderLook => {
+  const neon = o.neon ?? PRIYA_NEON;
+  const pt = PRIYA_PANTS[o.pants ?? PRIYA_PANTS_KIND];
+  return {
+    id: 'priya',
+    name: 'Dharma Priya',
+    helmet: {style: 'fighter', base: '#141518', accent: '#2B2D33', stripe: neon, visor: 'dark'},
+    jacket: {base: '#18191D', panel: '#24262B', trim: '#2E3036'},
+    pants: pt.base,
+    pantsPattern: {kind: pt.kind, stripe: pt.stripe, accent: pt.accentEvery ? neon : undefined, accentEvery: pt.accentEvery || undefined},
+    boots: {base: '#16171B', accent: '#2C2E34'},
+    gloves: {base: '#17181C', knuckle: neon},
+    traits: {build: {height: 0.94, shoulders: 0.9, torso: 0.97, legs: 1.02, waist: 0.98, limbs: 0.96, neck: 0.2, hips: 1.06}, posture: {lean: 1, slump: 0, chin: 3, hipDrop: 1.8, feet: 13, toeOut: 1.4}, eyes: 'hidden', mood: 'neutral', accessories: ['hydration-pack'], idle: 'easy-stance', detail: ['clean-gear', 'coordinated-neon', 'blue-mirror-visor']},
+  };
+};
+export const PRIYA: RiderLook = priyaLook();
+
 /** Ep08 newcomers with their bikes (variant ids drawn by components/moto). */
 export const EP08_CAST = [
   {key: 'CANCELLER', look: CANCELLER, bike: 'scrambler400x', bikeName: 'Scrambler 400 X'},
@@ -310,4 +361,4 @@ export const EP02_CAST = [
   {key: 'NOMAD', look: NOMAD, bike: 'xpulse210', bikeName: 'Xpulse 210'},
 ] as const;
 
-export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER, CANCELLER, SCIENTIST, PENDING};
+export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER, CANCELLER, SCIENTIST, PENDING, PRIYA};
