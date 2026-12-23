@@ -64,6 +64,7 @@ import {previews as bikeviews} from './components/moto/sheet/previews';
 import {previews as art4} from './dev/art4.preview';
 import {ep08Previews as ep08} from './components/moto/sheet/ep08';
 import {BikeSheet} from './components/moto/sheet/BikeSheet';
+import {previews as ep09env} from './episodes/ep09/dev';
 
 ensureFonts();
 
@@ -145,6 +146,8 @@ export const RemotionRoot: React.FC = () => (
     {/* bike character sheets: frame 0 = the Captain's bike, frame 1 = the R15 rider's bike */}
     <Composition id="BikeSheet" component={BikeSheet} durationInFrames={7} {...VIDEO} />
     <Composition id="Smoke" component={Smoke} durationInFrames={30} {...VIDEO} />
+    {/* Ep09 environment sheets (viewpoint lay-by, country ride, meetup check) */}
+    {ep09env.map((p) => <Composition key={p.id} id={p.id} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />)}
     {Object.entries(groups).flatMap(([g, list]) =>
       list.map((p) => (
         <Composition key={`${g}-${p.id}`} id={`dev-${g}-${p.id}`} component={withDefs(p.component)} durationInFrames={p.durationInFrames} {...VIDEO} />
