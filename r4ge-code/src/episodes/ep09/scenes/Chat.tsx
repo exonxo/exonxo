@@ -1,47 +1,32 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {COLORS} from '../../../brand/tokens';
-import {C4, Pill, T, pk} from '../../../components/edu4/kit';
+import {C4, T} from '../../../components/edu4/kit';
 import {ramp} from '../../../lib/anim';
 import {ChatGround, ChatHeader, Feed, type Msg} from '../../ep08/chat';
 import {S} from '../cast';
 import {FrameSvg, bt, useSF} from './common';
 
-const I = bt('chat', 'idle'), P = bt('chat', 'priya'), R = bt('chat', 'r15'), L = bt('chat', 'latif'), K = bt('chat', 'creator'), FL = bt('chat', 'flood');
-/** Frames (local to the scene) at which messages pop in: the sound map reads these. */
-export const PRIYA_AT = P.from;
-export const REPLIES = [R.from, L.from, K.from];
-export const FLOOD = [0, 9, 17, 24, 30, 36, 41, 46].map((d) => FL.from + d);
+const at = (id: string) => bt('chat', id).from;
+/** Frames (local to the scene) at which the spoken messages pop in: the sound map reads these. */
+export const POPS = [at('c00_notice'), at('r00_five'), at('k00_side'), at('l00_here'), at('c00b_saturday')];
 const MSGS: Msg[] = [
-  {at: -400, kind: 'chip', text: 'SATURDAY, 9:10 PM'},
-  {at: -300, from: S.CAP, kind: 'post', title: 'SUNDAY BREAKFAST RIDE', lines: ['REPORTING: 6:00 AM SHARP', 'FULL GEAR. FULL TANK.']},
-  {at: -200, kind: 'chip', text: 'SEEN BY 42 · NO REPLIES'},
-  {at: PRIYA_AT, from: S.CAP, text: 'Guys, a new rider is joining us tomorrow. Her name is Priya.'},
-  {at: REPLIES[0], from: S.R15, text: 'Reporting time?'},
-  {at: REPLIES[1], from: S.LATIF, text: "I'll be there early."},
-  {at: REPLIES[2], from: S.CREATOR, text: 'Bringing my camera.'},
-  {at: FLOOD[0], from: S.A, text: 'Coming!'},
-  {at: FLOOD[1], from: S.R15, text: 'I can lead her in.'},
-  {at: FLOOD[2], from: S.B, text: 'In!'},
-  {at: FLOOD[3], from: S.LATIF, text: 'Anyone need chai?'},
-  {at: FLOOD[4], from: S.C, text: '100% in.'},
-  {at: FLOOD[5], from: S.CREATOR, text: 'Charging batteries.'},
-  {at: FLOOD[6], from: S.D, text: 'Pakka!'},
-  {at: FLOOD[7], from: S.E, text: 'Coming!'},
+  {at: -400, kind: 'chip', text: 'SATURDAY, 9:47 PM'},
+  {at: POPS[0] - 2, from: S.CAP, kind: 'post', title: 'SUNDAY RIDE', lines: ['REPORTING: 5:30 AM SHARP', 'NEW RIDER JOINING US: PRIYA']},
+  {at: POPS[1] - 2, from: S.R15, text: "I'll be there at five."},
+  {at: POPS[2] - 2, from: S.CREATOR, text: 'Which is her good side? Asking for lighting.'},
+  {at: POPS[3] - 2, from: S.LATIF, text: 'Already here.'},
+  {at: POPS[4] - 2, from: S.CAP, text: "Latif. It's Saturday night."},
 ];
 
-/* ---------- 1a. The chat miracle: cold open, no intro band ---------- */
+/* ---------- 0. Saturday night: each message is spoken by its sender. Cold open, no intro band ---------- */
 export const ChatOpen: React.FC = () => {
   const f = useSF();
-  const seen = 1 - ramp(f, I.end - 6, I.end);
   return (
     <AbsoluteFill>
       <ChatGround />
       <FrameSvg>
-        <Feed f={f} msgs={MSGS} top={400} bottom={1500} />
-        {/* the dead chat before her name: a typing-less, silent feed */}
-        {seen > 0 ? <Pill x={540} y={1620} t="2 HOURS, NO REPLIES" size={34} bg={C4.ink} fg="#A8A8A8" k={seen} rc="c9-dead" /> : null}
-        <Pill x={540} y={1620} t="12 NEW MESSAGES" size={38} bg={COLORS.red} k={pk(f, FLOOD[2], 5)} rc="c9-new" face="head" />
+        <Feed f={f} msgs={MSGS} top={400} bottom={1380} />
       </FrameSvg>
       <ChatHeader sub="42 MEMBERS" />
     </AbsoluteFill>
