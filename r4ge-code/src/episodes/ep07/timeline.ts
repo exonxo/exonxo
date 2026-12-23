@@ -16,7 +16,7 @@ const FPS = 30;
 /** Length of the shared series outro. */
 export const END_LEN = OUTRO.LEN;
 
-export const SCENE_ORDER = ['volunteer', 'dropped', 'excuses', 'accordion', 'apology', 'fix', 'rules', 'redemption', 'outro'] as const;
+export const SCENE_ORDER = ['volunteer', 'dropped', 'excuses', 'accordion', 'apology', 'fix', 'rules', 'redemption', 'mirror', 'outro'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -33,12 +33,12 @@ const lineLen = (id: string) => {
 };
 
 const STEPS: Record<SceneKey, Step[]> = {
-  // 1. The volunteer: Newbie is already bouncing at the meeting point; the promise; every helmet turns
-  volunteer: [{beat: 'hello', len: 16}, {line: 'e7_c01_who', gap: 0}, {line: 'e7_r01_leave', gap: 6}, {beat: 'turn', len: 34}, {beat: 'stare', len: 26}, {line: 'e7_p01_sake', gap: 0}, {beat: 'watch', len: 20}],
-  // 2. Five kilometres later: the order, the R15 leaves, the intercom, freeze + title
-  dropped: [{beat: 'lineup', len: 56}, {beat: 'pull', len: 56}, {line: 'e7_h01_slow', gap: 0}, {line: 'e7_p02_no', gap: 7}, {beat: 'freeze', len: 50}],
-  // 3. The excuses, at the agreed breakfast stop
-  excuses: [{beat: 'arrive', len: 20}, {line: 'e7_r02_fast', gap: 0}, {beat: 'slowturn', len: 32}, {line: 'e7_p03_attention', gap: 0}, {beat: 'camera', len: 26}],
+  // 1. The volunteer: the R15 rider presents Newbie (name card, his new gear), the sweep checks him over, the promise; every helmet turns
+  volunteer: [{beat: 'hello', len: 16}, {line: 'e7_c01_who', gap: 0}, {line: 'e7_r05_intro', gap: 6}, {beat: 'card', len: 44}, {beat: 'gear', len: 100}, {line: 'e7_h03_sleep', gap: 5}, {line: 'e7_p06_notgood', gap: 9}, {beat: 'check', len: 84}, {line: 'e7_r01_leave', gap: 4}, {line: 'e7_h04_promise', gap: 5}, {beat: 'turn', len: 34}, {beat: 'stare', len: 26}, {line: 'e7_p01_sake', gap: 0}, {beat: 'watch', len: 20}],
+  // 2. Five kilometres later: the order, the R15 leaves, Newbie sees him vanish, the intercom, freeze + title
+  dropped: [{beat: 'lineup', len: 56}, {beat: 'pull', len: 56}, {beat: 'pov', len: 205}, {line: 'e7_h01_slow', gap: 0}, {line: 'e7_p02_no', gap: 7}, {beat: 'freeze', len: 50}],
+  // 3. The agreed breakfast stop: everyone waits, "Where is your buddy?", time passes, the last two roll in, then the excuse
+  excuses: [{beat: 'wait', len: 40}, {line: 'e7_c10_buddy', gap: 0}, {beat: 'silence', len: 46}, {beat: 'time', len: 84}, {beat: 'roll', len: 84}, {line: 'e7_r02_fast', gap: 0}, {beat: 'slowturn', len: 32}, {line: 'e7_p03_attention', gap: 0}, {beat: 'camera', len: 26}],
   // 4. The accordion effect: the SAME ride rewound and seen from above
   accordion: [{beat: 'rewind', len: 28}, {line: 'e7_c02_accordion', gap: 2}, {beat: 'dontchase', len: 66}],
   // 5. The apology
@@ -48,7 +48,9 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 6b. The four rules, shown on the corrected ride
   rules: [{beat: 'go', len: 10}, {line: 'e7_c05_front', gap: 0}, {line: 'e7_c06_sweep', gap: 10}, {line: 'e7_c07_single', gap: 10}, {beat: 'two', len: 22}, {line: 'e7_c08_regroup', gap: 0}, {beat: 'stop', len: 14}],
   // 7. The redemption, sunset
-  redemption: [{beat: 'sunset', len: 30}, {line: 'e7_c09_failed', gap: 0}, {beat: 'pause', len: 28}, {line: 'e7_r04_faster', gap: 0}, {beat: 'breath', len: 7}, {group: ['e7_x01_shut', 'e7_x02_shut', 'e7_x03_shut'], stagger: [0, 1, 3]}],
+  redemption: [{beat: 'sunset', len: 34}, {line: 'e7_h05_nobody', gap: 0}, {beat: 'glow', len: 16}, {line: 'e7_c09_failed', gap: 6}, {beat: 'pause', len: 28}, {line: 'e7_r04_faster', gap: 0}, {beat: 'breath', len: 7}, {group: ['e7_x01_shut', 'e7_x02_shut', 'e7_x03_shut'], stagger: [0, 1, 3]}],
+  // 7b. The closing message: his buddy in the mirror, then not in the mirror; tell the lead; the crew stops off the road
+  mirror: [{beat: 'look', len: 14}, {line: 'e7_c11_mirrors', gap: 0}, {beat: 'gone', len: 24}, {line: 'e7_c12_tell', gap: 0}, {beat: 'call', len: 20}, {line: 'e7_c13_pull', gap: 0}, {beat: 'safe', len: 62}],
   // 8. Series outro (shared)
   outro: [{beat: 'end', len: END_LEN}],
 };

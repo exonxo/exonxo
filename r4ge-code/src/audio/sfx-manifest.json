@@ -550,10 +550,10 @@
  },
  "ep07_engine": {
   "file": "audio/sfx/ep07_engine.wav",
-  "durationSec": 89.067,
-  "energyPeakSec": 4.805,
+  "durationSec": 133.333,
+  "energyPeakSec": 16.805,
   "peakDb": -3.0,
-  "rmsDb": -16.16,
+  "rmsDb": -16.33,
   "peakSec": 0,
   "description": "all six engines of Ep07, each with its own note, driven by the animated revs",
   "category": "engine",

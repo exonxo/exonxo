@@ -100,7 +100,18 @@ export const T_COUNT = T_LEAVE + PULL;
 /** Scene 2: the ride clock (frame of FIRST) for a local frame: line-up, then a cut to the R15 leaving the bend */
 const pull = B.dropped.pull.from;
 export const FREEZE = B.dropped.freeze.from;
-export const droppedClock = (f: number) => (f < pull ? 6 + f : Math.round((T_LEAVE - 0.5) * FPS) + Math.min(f, FREEZE) - pull);
+const POV = B.dropped.pov;
+/** the ride clock stands still while we look through Newbie's visor at the next bend (LOST, below) */
+export const droppedClock = (f: number) => (f < pull ? 6 + f : Math.round((T_LEAVE - 0.5) * FPS) + Math.min(f, FREEZE) - pull - cl(f - POV.from, 0, POV.len));
+/**
+ * The next bend, as Newbie sees it: the R15 is already doing 45, goes round the corner and is gone. Newbie is tempted,
+ * opens the throttle a little, thinks better of it and settles back to his own 30.
+ */
+export const LOST: GroupRider[] = [
+  ride('CREATOR', 59, [[0, AWAY]], 0.6, 9),
+  ride('CHAPRII', 35, [[0, AWAY]], -0.6, 9),
+  ride('HUNTER', 15, [[0, PACE], [4, PACE], [4.9, 34], [5.2, 34], [6.4, PACE]], 0.6, 9),
+];
 /** Scene 4: rewind, then real time; the four-second count starts on "the FRONT accelerates" */
 export const COUNT_F = lWordOf('accordion', 'e7_c02_accordion', 'FRONT');
 export const REWIND_LEN = B.accordion.rewind.len;
@@ -121,4 +132,4 @@ export const GOOD_GAP = 20;
 export const FIXED: GroupRider[] = ORDER_GOOD.map((who, i) => ride(who, 10 - i * GOOD_GAP, [[0, PACE]], i % 2 ? -0.6 : 0.6, 40));
 /** sunset cruise: a little quicker on the open straight, still 2.4 s apart */
 export const SUNSET_KMH = 40;
-export const SUNSET: GroupRider[] = ORDER_GOOD.map((who, i) => ride(who, BEND_END + 210 - (i * SUNSET_KMH * 2.4) / 3.6, [[0, SUNSET_KMH]], i % 2 ? -0.6 : 0.6, 14));
+export const SUNSET: GroupRider[] = ORDER_GOOD.map((who, i) => ride(who, BEND_END + 210 - (i * SUNSET_KMH * 2.4) / 3.6, [[0, SUNSET_KMH]], i % 2 ? -0.6 : 0.6, 24));

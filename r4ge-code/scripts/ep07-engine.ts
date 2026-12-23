@@ -1,9 +1,9 @@
 /** Writes rpm, throttle and level per rider and frame for Ep07 (gen_audio_ep07.py turns them into six different engines). */
 import fs from 'node:fs';
 import path from 'node:path';
-import {FIRST, FIXED, ORDER_BAD, SUNSET, accordionClock, droppedClock, find, sampleOf, type GroupRider} from '../src/episodes/ep07/group';
+import {FIRST, FIXED, LOST, ORDER_BAD, SUNSET, accordionClock, droppedClock, find, sampleOf, type GroupRider} from '../src/episodes/ep07/group';
 import {FIX_AT, ROLL} from '../src/episodes/ep07/scenes/Stand';
-import {PASS_A, PASS_B, RULES, rulesClock} from '../src/episodes/ep07/scenes/Ride';
+import {PULLED, PASS_A, PASS_B, RULES, rulesClock} from '../src/episodes/ep07/scenes/Ride';
 import {B, EP07_DURATION, SCENES, SCENE_ORDER} from '../src/episodes/ep07/timeline';
 type W = (typeof ORDER_BAD)[number];
 const IDLE: Record<W, number> = {CAPTAIN: 1400, LATIF: 1200, CREATOR: 1300, CHAPRII: 1500, HUNTER: 1150, PLAN: 1050};
@@ -16,9 +16,28 @@ const at = (who: W, scene: string, f: number): V => {
   if (scene === 'volunteer') return idle(f < b('turn').from ? 0.3 : 0.2);
   if (scene === 'dropped') {
     if (f >= b('freeze').from) return idle(0);
+    const p = f - b('pov').from;
+    if (p >= 0 && p < b('pov').len) {
+      // through his visor: his own engine close, the R15's dying away, the sweep's faint behind him
+      if (who === 'HUNTER') return on(LOST, who, p, 0.62);
+      if (who === 'CHAPRII') return on(LOST, who, p, 0.75 * (1 - p / 130) ** 2 * (p < 130 ? 1 : 0));
+      return who === 'PLAN' ? on(FIRST, who, droppedClock(f), 0.12) : idle(0);
+    }
     const c = droppedClock(f);
     const v = f < b('pull').from ? 0.5 : who === 'CHAPRII' ? 1.15 * cl(1 - (f - b('pull').from - 20) / 34) + 0.04 : who === 'HUNTER' ? (f >= b('e7_h01_slow').from - 4 ? 0.2 : 0.55) : who === 'PLAN' ? (f >= b('e7_p02_no').from ? 0.36 : 0.2) : 0.05;
     return on(FIRST, who, c, v);
+  }
+  if (scene === 'excuses') {
+    // only the two late ones have their engines running
+    const p = f - b('roll').from;
+    if ((who !== 'HUNTER' && who !== 'PLAN') || p < -24 || p > b('roll').len) return idle(0);
+    const k = cl(p / 72);
+    const vol = 0.55 * cl((p + 24) / 24) * cl((b('roll').len - p) / 10);
+    return [IDLE[who] + 1300 * (1 - k) ** 2, 0.06, vol];
+  }
+  if (scene === 'mirror') {
+    if (f >= PULLED) return idle(0.14 * cl(1 - (f - PULLED) / 20));
+    return on(SUNSET, who, 330 + f, who === 'CHAPRII' ? 0.55 : 0.08);
   }
   if (scene === 'accordion') {
     if (f < b('rewind').len) return idle(0);

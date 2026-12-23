@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EP = ROOT / "src/episodes/ep07"
 VO = ROOT / "public/audio/vo"
 NEWBIE_HZ = 262.0
-INTERCOM = {"e7_h01_slow", "e7_p02_no", "e7_c09_failed", "e7_r04_faster", "e7_x01_shut", "e7_x02_shut", "e7_x03_shut"}
+INTERCOM = {"e7_h01_slow", "e7_p02_no", "e7_h05_nobody", "e7_c11_mirrors", "e7_c12_tell", "e7_c09_failed", "e7_r04_faster", "e7_x01_shut", "e7_x02_shut", "e7_x03_shut"}
 rms = lambda x: float(np.sqrt((x ** 2).mean()) + 1e-9)
 
 def pitch(x, sr):

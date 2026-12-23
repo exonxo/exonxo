@@ -162,8 +162,10 @@ const HunterDials: React.FC<{v: Resolved}> = ({v}) => {
       <path d={`M${polar(n, 61, 196)} A61 61 0 0 1 ${polar(n, 61, 300)}`} fill="none" stroke="#8C9197" strokeWidth={4} />
       <circle cx={n[0]} cy={n[1]} r={51} fill="#0D2233" stroke={INK} strokeWidth={4} />
       {/* turn arrow, distance bar and clock: a simple pointer, no words */}
+      <g transform={`translate(${2 * n[0]} 0) scale(-1 1)`}>
       <path d={`M${n[0] - 10} ${n[1] + 20} V${n[1] - 4} Q${n[0] - 10} ${n[1] - 16} ${n[0] + 2} ${n[1] - 16} H${n[0] + 10}`} fill="none" stroke="#EAF6FF" strokeWidth={9} />
       <path d={`M${n[0] + 8} ${n[1] - 30} L${n[0] + 26} ${n[1] - 16} L${n[0] + 8} ${n[1] - 2} Z`} fill="#EAF6FF" />
+      </g>
       <path d={`M${n[0] - 20} ${n[1] + 35} H${n[0] + 20}`} stroke="#1F4A66" strokeWidth={6} /><path d={`M${n[0] - 20} ${n[1] + 35} H${n[0] + 4}`} stroke="#58D6FF" strokeWidth={6} />
       <path d={`M${polar(n, 45, 200)} A45 45 0 0 1 ${polar(n, 45, 262)} L${polar(n, 18, 235)} Z`} fill="#FFFFFF" opacity={0.07} />
     </g>

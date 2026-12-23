@@ -59,6 +59,36 @@
    ]
   },
   {
+   "id": "e7_r05_intro",
+   "who": "CHAPRII",
+   "scene": "volunteer",
+   "text": "Everyone, this is Newbie! First group ride.",
+   "caption": "EVERYONE, THIS IS NEWBIE! FIRST GROUP RIDE.",
+   "highlight": [
+    "NEWBIE!"
+   ]
+  },
+  {
+   "id": "e7_h03_sleep",
+   "who": "HUNTER",
+   "scene": "volunteer",
+   "text": "Bhai, I didn't sleep all night!",
+   "caption": "BHAI, I DIDN'T SLEEP ALL NIGHT!",
+   "highlight": [
+    "SLEEP"
+   ]
+  },
+  {
+   "id": "e7_p06_notgood",
+   "who": "PLAN",
+   "scene": "volunteer",
+   "text": "That's not a good thing.",
+   "caption": "THAT'S NOT A GOOD THING.",
+   "highlight": [
+    "NOT"
+   ]
+  },
+  {
    "id": "e7_r01_leave",
    "who": "CHAPRII",
    "scene": "volunteer",
@@ -67,6 +97,17 @@
    "highlight": [
     "BEHIND",
     "ME."
+   ]
+  },
+  {
+   "id": "e7_h04_promise",
+   "who": "HUNTER",
+   "scene": "volunteer",
+   "text": "Okay bhai! I will not lose you!",
+   "caption": "OKAY BHAI! I WILL NOT LOSE YOU!",
+   "highlight": [
+    "NOT",
+    "LOSE"
    ]
   },
   {
@@ -99,6 +140,16 @@
     "IDIOT",
     "DON'T",
     "CHASE"
+   ]
+  },
+  {
+   "id": "e7_c10_buddy",
+   "who": "CAPTAIN",
+   "scene": "excuses",
+   "text": "Where is your buddy?",
+   "caption": "WHERE IS YOUR BUDDY?",
+   "highlight": [
+    "BUDDY?"
    ]
   },
   {
@@ -245,6 +296,16 @@
    ]
   },
   {
+   "id": "e7_h05_nobody",
+   "who": "HUNTER",
+   "scene": "redemption",
+   "text": "Bhai, nobody left me today!",
+   "caption": "BHAI, NOBODY LEFT ME TODAY!",
+   "highlight": [
+    "NOBODY"
+   ]
+  },
+  {
    "id": "e7_c09_failed",
    "who": "CAPTAIN",
    "scene": "redemption",
@@ -299,6 +360,39 @@
     "UP!"
    ],
    "subtitles": false
+  },
+  {
+   "id": "e7_c11_mirrors",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "Keep checking your mirrors.",
+   "caption": "KEEP CHECKING YOUR MIRRORS.",
+   "highlight": [
+    "MIRRORS."
+   ]
+  },
+  {
+   "id": "e7_c12_tell",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "Can't see your buddy? Tell the lead.",
+   "caption": "CAN'T SEE YOUR BUDDY? TELL THE LEAD.",
+   "highlight": [
+    "TELL",
+    "LEAD."
+   ]
+  },
+  {
+   "id": "e7_c13_pull",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "The whole crew pulls over, somewhere safe.",
+   "caption": "THE WHOLE CREW PULLS OVER, SOMEWHERE SAFE.",
+   "highlight": [
+    "PULLS",
+    "OVER,",
+    "SAFE."
+   ]
   }
  ]
 }

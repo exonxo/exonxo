@@ -1,4 +1,4 @@
-# Ep07: "The Worst Place for a New Rider" (1:29)
+# Ep07: "The Worst Place for a New Rider" (2:13)
 
 One problem (a new rider left near the back and expected to keep up), one lesson (put them behind the leader, ride to their pace, never chase a gap).
 
@@ -14,31 +14,40 @@ Shooting script, sound cues and safety check with sources: `docs/SCRIPT-EP07.md`
 | Time | Who | Line |
 |---|---|---|
 | 0:00.5–0:02.2 | Captain | Who's looking after the new guy? |
-| 0:02.4–0:04.9 | R15 rider | Leave him to me, bro. Just stay behind me. |
-| 0:06.9–0:08.6 | Man with a Plan | Oh, for [beep]'s sake. |
-| 0:13.0–0:14.3 | Newbie | Bhai... am I really that slow? |
-| 0:14.6–0:20.6 | Man with a Plan | No. That [beep] forgot he was supposed to ride with you. Don't chase him. I'm right behind you. |
-| 0:23.0–0:25.0 | R15 rider | Bhai, I wasn't even going fast! |
-| 0:26.1–0:29.3 | Man with a Plan | Pay attention. This part is specifically for you. |
-| 0:31.1–0:40.6 | Captain | Every rider exits the bend at a different time. The front accelerates first, the gap grows, and riders behind feel pressured to catch up. That's the accordion effect. |
-| 0:43.1–0:45.2 | Newbie | Sorry, bhai. I slowed everyone down. |
-| 0:45.4–0:48.3 | Man with a Plan | You did nothing wrong. It's a group ride. |
-| 0:49.3–0:50.8 | Man with a Plan | Remember the group part? |
-| 0:51.6–0:55.9 | Captain | Hunter, behind me. Classic, last. R15, in the middle. |
-| 0:56.3–0:57.0 | R15 rider | Why me? |
-| 0:57.2–0:59.4 | Captain | Because apparently, you need supervision. |
-| 1:00.3–1:04.4 | Captain | New riders near the front. Set the pace to their ability. |
-| 1:04.8–1:07.1 | Captain | Keep an experienced sweep at the back. |
-| 1:07.5–1:10.6 | Captain | Single file through bends, at least two seconds apart. |
-| 1:11.3–1:15.3 | Captain | And if you get separated, don't chase. Regroup at the agreed stop. |
-| 1:16.7–1:20.8 | Captain | If your newest rider has to chase you, you've failed as a group. |
-| 1:21.7–1:23.7 | R15 rider | Bhai, can we go a little faster? |
-| 1:23.9–1:24.6 | Captain | Shut up! |
-| 1:23.9–1:24.7 | Man with a Plan | Shut up! |
-| 1:24.0–1:24.4 | Newbie | Shut up! |
+| 0:02.4–0:05.1 | R15 rider | Everyone, this is Newbie! First group ride. |
+| 0:10.0–0:12.1 | Newbie | Bhai, I didn't sleep all night! |
+| 0:12.4–0:13.9 | Man with a Plan | That's not a good thing. |
+| 0:16.8–0:19.3 | R15 rider | Leave him to me, bro. Just stay behind me. |
+| 0:19.5–0:21.2 | Newbie | Okay bhai! I will not lose you! |
+| 0:23.2–0:24.9 | Man with a Plan | Oh, for [beep]'s sake. |
+| 0:36.1–0:37.5 | Newbie | Bhai... am I really that slow? |
+| 0:37.7–0:43.8 | Man with a Plan | No. That [beep] forgot he was supposed to ride with you. Don't chase him. I'm right behind you. |
+| 0:46.8–0:47.8 | Captain | Where is your buddy? |
+| 0:54.9–0:57.0 | R15 rider | Bhai, I wasn't even going fast! |
+| 0:58.1–1:01.2 | Man with a Plan | Pay attention. This part is specifically for you. |
+| 1:03.1–1:12.6 | Captain | Every rider exits the bend at a different time. The front accelerates first, the gap grows, and riders behind feel pressured to catch up. That's the accordion effect. |
+| 1:15.1–1:17.1 | Newbie | Sorry, bhai. I slowed everyone down. |
+| 1:17.4–1:20.3 | Man with a Plan | You did nothing wrong. It's a group ride. |
+| 1:21.3–1:22.7 | Man with a Plan | Remember the group part? |
+| 1:23.5–1:27.8 | Captain | Hunter, behind me. Classic, last. R15, in the middle. |
+| 1:28.2–1:28.9 | R15 rider | Why me? |
+| 1:29.2–1:31.4 | Captain | Because apparently, you need supervision. |
+| 1:32.3–1:36.4 | Captain | New riders near the front. Set the pace to their ability. |
+| 1:36.7–1:39.1 | Captain | Keep an experienced sweep at the back. |
+| 1:39.4–1:42.5 | Captain | Single file through bends, at least two seconds apart. |
+| 1:43.3–1:47.2 | Captain | And if you get separated, don't chase. Regroup at the agreed stop. |
+| 1:48.8–1:50.5 | Newbie | Bhai, nobody left me today! |
+| 1:51.2–1:55.3 | Captain | If your newest rider has to chase you, you've failed as a group. |
+| 1:56.2–1:58.2 | R15 rider | Bhai, can we go a little faster? |
+| 1:58.4–1:59.1 | Captain | Shut up! |
+| 1:58.4–1:59.2 | Man with a Plan | Shut up! |
+| 1:58.5–1:58.9 | Newbie | Shut up! |
+| 1:59.6–2:01.0 | Captain | Keep checking your mirrors. |
+| 2:01.8–2:03.6 | Captain | Can't see your buddy? Tell the lead. |
+| 2:04.3–2:06.9 | Captain | The whole crew pulls over, somewhere safe. |
 
 ## Caption
-Your new rider isn't slow. They're in the wrong place. Put them right behind the leader, ride at their pace, keep an experienced rider last, and agree the regroup stop before you leave. If you get separated, don't chase. Speeds and gaps shown are an illustration, not advice. Send this to your riding group.
+Your new rider isn't slow. They're in the wrong place. Put them right behind the leader, ride at their pace, keep an experienced rider last, and agree the regroup stop before you leave. If you get separated, don't chase. Can't see your buddy in the mirror? Tell the lead, and everyone stops somewhere safe. Speeds and gaps shown are an illustration, not advice. Send this to your riding group.
 
 Follow @r4ge.crew
 
@@ -58,4 +67,6 @@ Where does your group put its newest rider?
 - In the drone shots the bikes are drawn larger than life so they read on a phone; their positions and gaps are true.
 - "Behind the leader" is the group's rule for a new rider; the sources checked say near the front, not the exact slot (see the safety table in the script).
 - Newbie's Hunter 350 has no badge or name (no real brand logos). Its spoke pattern, fork gaiters and panel shapes were drawn by eye.
-- Possible drop-off points: 0:31 to 0:40 (the accordion explanation is the longest line) and the four rules from 1:00.
+- Possible drop-off points: 0:05 to 0:17 (the introduction delays the problem), 1:03 to 1:13 (the accordion explanation is the longest line) and the four rules from 1:32. At 2:13 it is the longest Reel in the series; the first cut was 1:29.
+- The closing message comes after the "Shut up!" punchline. It is a second takeaway next to "don't chase", so the red label at the end ties the two together.
+- The MSF advice for a rider who falls behind is to slow down first so they can catch up; the closing message goes straight to "tell the lead and stop".

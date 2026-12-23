@@ -42,6 +42,126 @@
    "matchScore": 1.0
   },
   {
+   "id": "e7_r05_intro",
+   "file": "audio/vo/e7_r05_intro.wav",
+   "durationSec": 2.61,
+   "durationFrames": 79,
+   "words": [
+    {
+     "text": "EVERYONE,",
+     "startSec": 0.05,
+     "endSec": 0.56
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.74,
+     "endSec": 0.951
+    },
+    {
+     "text": "IS",
+     "startSec": 0.951,
+     "endSec": 1.091
+    },
+    {
+     "text": "NEWBIE!",
+     "startSec": 1.091,
+     "endSec": 1.56
+    },
+    {
+     "text": "FIRST",
+     "startSec": 1.7,
+     "endSec": 1.987
+    },
+    {
+     "text": "GROUP",
+     "startSec": 1.987,
+     "endSec": 2.297
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 2.297,
+     "endSec": 2.56
+    }
+   ],
+   "whisperText": "Everyone, this is newbie, first group ride.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_h03_sleep",
+   "file": "audio/vo/e7_h03_sleep.wav",
+   "durationSec": 2.07,
+   "durationFrames": 63,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.04,
+     "endSec": 0.42
+    },
+    {
+     "text": "I",
+     "startSec": 0.66,
+     "endSec": 0.849
+    },
+    {
+     "text": "DIDN'T",
+     "startSec": 0.849,
+     "endSec": 1.149
+    },
+    {
+     "text": "SLEEP",
+     "startSec": 1.149,
+     "endSec": 1.449
+    },
+    {
+     "text": "ALL",
+     "startSec": 1.449,
+     "endSec": 1.73
+    },
+    {
+     "text": "NIGHT!",
+     "startSec": 1.73,
+     "endSec": 2.03
+    }
+   ],
+   "whisperText": "Bhai, I did not sleep all night.",
+   "matchScore": 0.979
+  },
+  {
+   "id": "e7_p06_notgood",
+   "file": "audio/vo/e7_p06_notgood.wav",
+   "durationSec": 1.46,
+   "durationFrames": 44,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.01,
+     "endSec": 0.439
+    },
+    {
+     "text": "NOT",
+     "startSec": 0.439,
+     "endSec": 0.704
+    },
+    {
+     "text": "A",
+     "startSec": 0.704,
+     "endSec": 0.784
+    },
+    {
+     "text": "GOOD",
+     "startSec": 0.784,
+     "endSec": 0.99
+    },
+    {
+     "text": "THING.",
+     "startSec": 1.08,
+     "endSec": 1.42
+    }
+   ],
+   "whisperText": "That's not a good thing.",
+   "matchScore": 1.0
+  },
+  {
    "id": "e7_r01_leave",
    "file": "audio/vo/e7_r01_leave.wav",
    "durationSec": 2.47,
@@ -95,6 +215,52 @@
    ],
    "whisperText": "Leave him to me bro, just stay behind me.",
    "matchScore": 1.0
+  },
+  {
+   "id": "e7_h04_promise",
+   "file": "audio/vo/e7_h04_promise.wav",
+   "durationSec": 1.73,
+   "durationFrames": 52,
+   "words": [
+    {
+     "text": "OKAY",
+     "startSec": 0.04,
+     "endSec": 0.156
+    },
+    {
+     "text": "BHAI!",
+     "startSec": 0.156,
+     "endSec": 0.396,
+     "interpolated": true
+    },
+    {
+     "text": "I",
+     "startSec": 0.396,
+     "endSec": 0.48
+    },
+    {
+     "text": "WILL",
+     "startSec": 0.79,
+     "endSec": 1.132
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.132,
+     "endSec": 1.312
+    },
+    {
+     "text": "LOSE",
+     "startSec": 1.312,
+     "endSec": 1.51
+    },
+    {
+     "text": "YOU!",
+     "startSec": 1.51,
+     "endSec": 1.69
+    }
+   ],
+   "whisperText": "Okay, I will not lose you.",
+   "matchScore": 0.905
   },
   {
    "id": "e7_p01_sake",
@@ -265,6 +431,36 @@
    ],
    "whisperText": "No. That idiot forgot he was supposed to ride with you. Do not chase him. I am right behind you.",
    "matchScore": 0.986
+  },
+  {
+   "id": "e7_c10_buddy",
+   "file": "audio/vo/e7_c10_buddy.wav",
+   "durationSec": 1.01,
+   "durationFrames": 31,
+   "words": [
+    {
+     "text": "WHERE",
+     "startSec": 0.05,
+     "endSec": 0.373
+    },
+    {
+     "text": "IS",
+     "startSec": 0.373,
+     "endSec": 0.493
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.493,
+     "endSec": 0.67
+    },
+    {
+     "text": "BUDDY?",
+     "startSec": 0.67,
+     "endSec": 0.97
+    }
+   ],
+   "whisperText": "Where is your buddy?",
+   "matchScore": 1.0
   },
   {
    "id": "e7_r02_fast",
@@ -973,6 +1169,41 @@
    "matchScore": 0.99
   },
   {
+   "id": "e7_h05_nobody",
+   "file": "audio/vo/e7_h05_nobody.wav",
+   "durationSec": 1.66,
+   "durationFrames": 50,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.04,
+     "endSec": 0.45
+    },
+    {
+     "text": "NOBODY",
+     "startSec": 0.56,
+     "endSec": 0.77
+    },
+    {
+     "text": "LEFT",
+     "startSec": 0.77,
+     "endSec": 1.111
+    },
+    {
+     "text": "ME",
+     "startSec": 1.111,
+     "endSec": 1.31
+    },
+    {
+     "text": "TODAY!",
+     "startSec": 1.31,
+     "endSec": 1.61
+    }
+   ],
+   "whisperText": "Hi, nobody left me today.",
+   "matchScore": 0.95
+  },
+  {
    "id": "e7_c09_failed",
    "file": "audio/vo/e7_c09_failed.wav",
    "durationSec": 4.02,
@@ -1150,6 +1381,126 @@
     }
    ],
    "whisperText": "Shut up.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c11_mirrors",
+   "file": "audio/vo/e7_c11_mirrors.wav",
+   "durationSec": 1.31,
+   "durationFrames": 40,
+   "words": [
+    {
+     "text": "KEEP",
+     "startSec": 0.03,
+     "endSec": 0.16
+    },
+    {
+     "text": "CHECKING",
+     "startSec": 0.16,
+     "endSec": 0.61
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.61,
+     "endSec": 0.85
+    },
+    {
+     "text": "MIRRORS.",
+     "startSec": 0.85,
+     "endSec": 1.27
+    }
+   ],
+   "whisperText": "Keep checking your mirrors!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c12_tell",
+   "file": "audio/vo/e7_c12_tell.wav",
+   "durationSec": 1.81,
+   "durationFrames": 55,
+   "words": [
+    {
+     "text": "CAN'T",
+     "startSec": 0.04,
+     "endSec": 0.301
+    },
+    {
+     "text": "SEE",
+     "startSec": 0.301,
+     "endSec": 0.481
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.481,
+     "endSec": 0.61
+    },
+    {
+     "text": "BUDDY?",
+     "startSec": 0.61,
+     "endSec": 0.91
+    },
+    {
+     "text": "TELL",
+     "startSec": 1.16,
+     "endSec": 1.35
+    },
+    {
+     "text": "THE",
+     "startSec": 1.35,
+     "endSec": 1.53
+    },
+    {
+     "text": "LEAD.",
+     "startSec": 1.53,
+     "endSec": 1.77
+    }
+   ],
+   "whisperText": "Can't see your buddy? Tell the lead!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e7_c13_pull",
+   "file": "audio/vo/e7_c13_pull.wav",
+   "durationSec": 2.58,
+   "durationFrames": 78,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.189
+    },
+    {
+     "text": "WHOLE",
+     "startSec": 0.189,
+     "endSec": 0.489
+    },
+    {
+     "text": "CREW",
+     "startSec": 0.489,
+     "endSec": 0.788
+    },
+    {
+     "text": "PULLS",
+     "startSec": 0.788,
+     "endSec": 1.088
+    },
+    {
+     "text": "OVER,",
+     "startSec": 1.088,
+     "endSec": 1.5
+    },
+    {
+     "text": "SOMEWHERE",
+     "startSec": 1.75,
+     "endSec": 2.088
+    },
+    {
+     "text": "SAFE.",
+     "startSec": 2.088,
+     "endSec": 2.53
+    }
+   ],
+   "whisperText": "The whole crew pulls over, somewhere safe.",
    "matchScore": 1.0
   }
  ]

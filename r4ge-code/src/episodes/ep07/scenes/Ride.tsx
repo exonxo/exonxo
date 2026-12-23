@@ -1,14 +1,17 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Emote} from '../../../components/characters/v3/Emote';
-import {GroupRoad, chaseCam, leadCam, project, sideCam, type RoadCam} from '../../../components/corner/road';
+import {GroupRoad, chaseCam, leadCam, lookAt, project, sideCam, type RoadCam} from '../../../components/corner/road';
 import {roadPoint} from '../../../components/corner/motion';
 import {fitDrone} from './cams';
 import {C4, Pill, T, pk} from '../../../components/edu4/kit';
 import {SeriesTag} from '../../../components/hud/ep02/common';
 import {EASE, ramp} from '../../../lib/anim';
-import {AWAY, BEND_END, COUNT_END, COUNT_F, FIRST, FIXED, FREEZE, GOOD_GAP, ORDER_BAD, ORDER_GOOD, PACE, REWIND_LEN, SUNSET, accordionClock, countT, droppedClock, find, gapM, sampleOf, type GroupRider} from '../group';
-import {Flash, FrameSvg, Intercom, NAME, Note, Pin, bt, headOf, ridersAt, useSF, w, type Who} from './common';
+import {AWAY, BEND_END, COUNT_END, COUNT_F, FIRST, FIXED, FREEZE, GOOD_GAP, LOST, ORDER_BAD, ORDER_GOOD, PACE, REWIND_LEN, SUNSET, accordionClock, countT, droppedClock, find, gapM, sampleOf, type GroupRider} from '../group';
+import {Inset} from '../../ep03b/scenes/b_insets';
+import {ThrottleHandAnimation} from '../../../components/edu5/instruments';
+import {Cockpit} from '../../../components/moto/cockpit';
+import {Flash, FrameSvg, Intercom, LOOK, NAME, Note, Pin, bt, headOf, ridersAt, useSF, w, type Who} from './common';
 
 const sOf = (g: GroupRider[], who: Who, c: number) => sampleOf(find(g, who), c).s;
 
@@ -27,9 +30,32 @@ const TitleCard: React.FC<{k: number}> = ({k}) => (k <= 0 ? null : (
 /** bikes in the drone shots are drawn larger than life; their places on the road and the gaps are true */
 const DRONE = 1.9;
 /* ---------- 2. five kilometres later ---------- */
+/** Through Newbie's visor: the R15 shrinks, takes the bend and is gone. No words: only his engine and the wind. */
+const Lost: React.FC<{f: number}> = ({f}) => {
+  const me = sampleOf(find(LOST, 'HUNTER'), f);
+  const r15 = find(LOST, 'CHAPRII');
+  const eye = roadPoint(me.s + 0.4, me.offset);
+  const cam = lookAt(eye, 1.5, {...roadPoint(me.s + 26, 0), z: 1}, 2050, roadPoint(me.s).heading, 5.2);
+  const top = headOf(LOST, 'CHAPRII', f, cam).helmetTop;
+  const gap = Math.round(sampleOf(r15, f).s - me.s);
+  const open = Math.max(0, (me.kmh - PACE) / 4);
+  const gone = ramp(sampleOf(r15, f).s, 82, 90);
+  const T1 = 112; // his hand starts to move
+  return (
+    <AbsoluteFill>
+      <GroupRoad cam={cam} riders={ridersAt(LOST, f).filter((r) => r.who !== 'HUNTER')} />
+      <FrameSvg>
+        <Pin p={top} t={`R15: ${gap} M`} size={42} bg={C4.ink} k={pk(f, 6, 8) * (1 - gone)} dy={-84} rc="p-r" />
+        <g transform={`translate(0 ${(Math.sin(f * 0.9) * 1.6).toFixed(1)})`}><Cockpit bike="hunter350" speed={me.kmh} rpm={me.rpm} gear={2} frame={f} dist={me.s * 100} steer={0} /></g>
+        <Inset cx={812} cy={820} r={158} k={pk(f, T1, 8) * (1 - ramp(f, 192, 200))} gauge={open} gaugeColor={C4.amber}><ThrottleHandAnimation look={LOOK.HUNTER} open={open} /></Inset>
+      </FrameSvg>
+    </AbsoluteFill>
+  );
+};
 export const Dropped: React.FC = () => {
   const f = useSF();
   const PULL = bt('dropped', 'pull').from;
+  const POV = bt('dropped', 'pov');
   const H = bt('dropped', 'h01_slow');
   const P = bt('dropped', 'p02_no');
   const CHASE = w('dropped', 'p02_no', "DON'T");
@@ -40,6 +66,7 @@ export const Dropped: React.FC = () => {
   const sP = sOf(FIRST, 'PLAN', c);
   let cam: RoadCam;
   let over: React.ReactNode = null;
+  if (f >= POV.from && f < POV.end) return <Lost f={f - POV.from} />;
   if (f < PULL) {
     cam = fitDrone(sOf(FIRST, 'CAPTAIN', c), sP, {top: 520 - f * 0.3, bottom: 1500 + f * 0.6, back: 30, height: 34});
     over = (
@@ -296,12 +323,66 @@ export const Redemption: React.FC<{still?: number}> = ({still}) => {
     cam = leadCam(s, {ahead: 13 - 1.5 * ramp(f, PAUSE, SHUT), side: 1.8, height: 2.1, aimBack: 1, aimHeight: 1.1, focal: 3700});
     over = f >= ASK ? <Intercom who="R15" f={f} k={pk(f, ASK, 5)} /> : null;
   } else {
-    const s = sOf(G, 'CAPTAIN', c);
-    const p = ramp(f, 0, PAUSE, EASE.inOut);
+    const NOBODY = bt('redemption', 'h05_nobody').from;
     const C = bt('redemption', 'c09_failed').from;
-    cam = leadCam(s, {ahead: 17 - 2 * p, side: 3.6 - 0.8 * p, height: 6.5 - 2.6 * p, aimBack: 32 - 14 * p, focal: 2050 + 750 * p, tilt: 4});
-    over = f >= C ? <Intercom who="CAPTAIN" f={f} k={pk(f, C, 6)} /> : null;
+    if (f >= NOBODY - 4 && f < C - 5) {
+      // Newbie, second in line, and every other headlight behind him
+      const k = ramp(f, NOBODY - 4, C, EASE.inOut);
+      cam = leadCam(sOf(G, 'HUNTER', c), {ahead: 13, side: 2.4 - 0.4 * k, height: 3, aimBack: 12, offset: -0.2, focal: 2900 + 250 * k, tilt: 1.6});
+      over = <g><Intercom who="NEWBIE" f={f} k={pk(f, NOBODY, 6)} /><Pin p={headOf(G, 'HUNTER', c, cam).helmetTop} t="NOT LAST ANY MORE" size={36} bg={C4.good} k={pk(f, NOBODY + 14, 8)} dy={-80} rc="rd-n" /></g>;
+    } else {
+      const s = sOf(G, 'CAPTAIN', c);
+      const p = f < NOBODY ? 0.35 * ramp(f, 0, NOBODY) : 0.35 + 0.65 * ramp(f, C - 5, PAUSE, EASE.inOut);
+      cam = leadCam(s, {ahead: 17 - 2 * p, side: 3.6 - 0.8 * p, height: 6.5 - 2.6 * p, aimBack: 32 - 14 * p, focal: 2050 + 750 * p, tilt: 4});
+      over = f >= C ? <Intercom who="CAPTAIN" f={f} k={pk(f, C, 6)} /> : null;
+    }
   }
   return <GroupRoad time="sunset" sunBearing={sun} cam={cam} riders={rs}>{over}</GroupRoad>;
+};
+
+/* ---------- 7b. the closing message ---------- */
+const TOLD = w('mirror', 'c12_tell', 'TELL') - 4;
+export const PULLED = bt('mirror', 'c13_pull').from - 8;
+/** The R15 rider's right mirror, big enough to read. First glance: his buddy is there. Next glance: nobody. */
+const BigMirror: React.FC<{f: number}> = ({f}) => {
+  const GONE = bt('mirror', 'gone').from;
+  const c = 330 + f; // the sunset ride goes on
+  const me = sampleOf(find(SUNSET, 'CHAPRII'), c);
+  const away = f >= GONE; // he looked at the road, now he looks back
+  const blink = Math.max(0, 1 - Math.abs(f - GONE) / 7);
+  const shake = Math.sin(f * 1.9) * 2 + Math.sin(f * 0.7) * 2;
+  const shape = 'M 150 0 H 770 Q 868 8 880 104 L 852 380 Q 836 480 730 492 L 214 524 Q 96 526 66 420 L 8 150 Q -8 20 150 0 Z';
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: C4.ink}}>
+      <AbsoluteFill style={{filter: 'blur(9px)', transform: 'scale(1.06)'}}><GroupRoad time="sunset" sunBearing={SUN_BEHIND} cam={chaseCam(me.s, {back: 0, side: 0.6, height: 1.4, aimAhead: 26, focal: 1500, tilt: 1})} riders={ridersAt(SUNSET, c).filter((r) => r.who === 'LATIF')} /></AbsoluteFill>
+      <div style={{position: 'absolute', left: 96, top: 640 + shake, width: 888, height: 530, filter: `blur(${(blink * 14).toFixed(1)}px)`}}>
+        <svg width={888} height={1300} viewBox="0 0 888 1300" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+          <path d="M 470 470 C 470 760 300 900 120 1300" fill="none" stroke={C4.ink} strokeWidth={104} /><path d="M 470 470 C 470 760 300 900 120 1300" fill="none" stroke="#24262B" strokeWidth={78} /><path d="M 452 560 C 440 770 280 900 96 1290" fill="none" stroke="#4A4E57" strokeWidth={8} opacity={0.8} />
+          <path d={shape} fill="#17181B" stroke={C4.ink} strokeWidth={74} strokeLinejoin="round" /><path d={shape} fill="none" stroke="#2A2D33" strokeWidth={44} strokeLinejoin="round" /><path d="M 150 -20 H 770 Q 880 -10 900 98" fill="none" stroke="#5B606A" strokeWidth={7} strokeLinecap="round" />
+        </svg>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 888, height: 530, clipPath: `path('${shape}')`, overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: -96, top: -720, width: 1080, height: 1920, transform: 'scaleX(-1)'}}>
+            <GroupRoad time="sunset" sunBearing={SUN_BEHIND} cam={leadCam(me.s, {ahead: 0, side: 1.1, height: 1.7, aimBack: 26, offset: 0.4, aimHeight: 1.1, focal: 4300})} riders={away ? [] : ridersAt(SUNSET, c).filter((r) => r.who === 'CREATOR')} />
+          </div>
+          <div style={{position: 'absolute', left: 90, top: -60, width: 150, height: 700, background: '#FFFFFF', opacity: 0.1, transform: 'rotate(24deg)'}} />
+        </div>
+      </div>
+      <FrameSvg>
+        <Pill x={540} y={470} t="BUDDY: THERE" size={80} face="head" bg={C4.good} k={pk(f, 14, 7) * (away ? 0 : 1)} rc="mr-2" />
+        <Pill x={540} y={470} t="NO BUDDY?" size={96} face="head" bg={C4.red} k={pk(f, GONE + 7, 6)} rc="mr-3" />
+      </FrameSvg>
+    </AbsoluteFill>
+  );
+};
+/** up to the call; the stop itself is in Stand.tsx */
+export const MirrorRide: React.FC<{f: number}> = ({f}) => {
+  if (f < TOLD) return <BigMirror f={f} />;
+  const c = 330 + f;
+  const cam = leadCam(sOf(SUNSET, 'CHAPRII', c), {ahead: 12.5 - 1.5 * ramp(f, TOLD, PULLED), side: 1.8, height: 2.1, aimBack: 1, aimHeight: 1.1, focal: 3700});
+  return (
+    <GroupRoad time="sunset" sunBearing={SUN_BEHIND} cam={cam} riders={ridersAt(SUNSET, c).filter((r) => r.who !== 'CREATOR' && r.who !== 'PLAN')}>
+      <Intercom who="R15 TO LEAD" f={f} k={pk(f, TOLD, 5)} />
+    </GroupRoad>
+  );
 };
 void NAME; void ORDER_GOOD;
