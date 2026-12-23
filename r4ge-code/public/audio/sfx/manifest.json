@@ -738,10 +738,10 @@
  },
  "ep09_engine": {
   "file": "audio/sfx/ep09_engine.wav",
-  "durationSec": 204.1,
-  "energyPeakSec": 95.675,
+  "durationSec": 205.433,
+  "energyPeakSec": 98.005,
   "peakDb": -3.0,
-  "rmsDb": -24.83,
+  "rmsDb": -25.03,
   "peakSec": 0,
   "description": "the six engines of Ep09, driven by the animated revs",
   "category": "engine",

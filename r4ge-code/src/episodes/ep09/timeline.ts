@@ -36,7 +36,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   meet: [{beat: 'card', len: 66}, {beat: 'arrive', len: 50}, {beat: 'watch', len: 70}, {line: 'e9_p01_ontime', gap: 0}, {beat: 'away', len: 40}],
   // 2. The arrival: her bike, six details, she parks and greets, the profile, the whisper, the preening, the line, the stare, the title
   arrival: [{beat: 'approach', len: 40}, {beat: 'details', len: 162}, {beat: 'park', len: 50}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 26}, {beat: 'phone', len: 70}, {line: 'e9_k01_million', gap: 0},
-    {beat: 'preen', len: 64}, {beat: 'cut', len: 12}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 40}, {beat: 'title', len: 72}],
+    {beat: 'preen', len: 64}, {beat: 'cut', len: 12}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 40}, {beat: 'title', len: 112}],
   // 3. The special connection
   connection: [{beat: 'twoshot', len: 30}, {line: 'e9_r01_coincidence', gap: 0}, {beat: 'look', len: 36}, {line: 'e9_y02_common', gap: 0}, {beat: 'silence', len: 44}, {beat: 'cloth', len: 100},
     {line: 'e9_p03_chain', gap: 0}, {beat: 'glance', len: 30}],

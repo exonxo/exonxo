@@ -11,15 +11,15 @@ import {CAPTION_WORDS} from './captions';
 import {MUSIC, SFX_CUES, VO} from './sound';
 import {SCENES, SCENE_ORDER, VO_LINES, voEnd, voStart, type SceneKey} from './timeline';
 import {ChatOpen} from './scenes/Chat';
+import {ArrivalScene, ConnectionScene, ExpertScene, MeetScene} from './scenes/Meetup';
 import {RideShots} from './scenes/Ride';
 import {RideStop, ShootScene} from './scenes/Shoot';
 import {BreakingScene, ConciergeScene, SupportScene, TwistScene} from './scenes/Dhaba9';
 
 export type Episode09Props = {bgm: boolean};
 export const EPISODE09_DEFAULTS: Episode09Props = {bgm: true};
-const Todo: React.FC = () => <AbsoluteFill style={{background: '#26262A'}} />;
 const RideScene: React.FC = () => <><RideShots /><RideStop /></>;
-const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, meet: Todo, arrival: Todo, connection: Todo, expert: Todo, ride: RideScene, shoot: ShootScene, concierge: ConciergeScene, breaking: BreakingScene, twist: TwistScene, support: SupportScene};
+const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, meet: MeetScene, arrival: ArrivalScene, connection: ConnectionScene, expert: ExpertScene, ride: RideScene, shoot: ShootScene, concierge: ConciergeScene, breaking: BreakingScene, twist: TwistScene, support: SupportScene};
 /** a soft dark patch under the spoken words, so they read over any picture */
 const CaptionShade: React.FC<{f: number}> = ({f}) => {
   const k = Math.max(0, ...VO_LINES.map((l) => ramp(f, voStart(l.id) - 4, voStart(l.id) + 3) * (1 - ramp(f, voEnd(l.id) + 6, voEnd(l.id) + 14))));
