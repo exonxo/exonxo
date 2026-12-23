@@ -38,13 +38,13 @@ export const Open: React.FC = () => {
   const at = named === 1 ? OPEN.EYES : OPEN.BRAKES;
   return (
     <AbsoluteFill>
-      <ChaseShot who="LATIF" run={RUN_LATIF_BAD} frame={rf} projected="wide" eyeLine projectSeconds={4} reveal={ramp(f, 2, 26, EASE.out)} />
+      <ChaseShot who="LATIF" run={RUN_LATIF_BAD} frame={rf} projected="wide" eyeLine projectSeconds={4} reveal={0.45 + 0.55 * ramp(f, 0, 22, EASE.out)} />
       <AbsoluteFill style={{opacity: ramp(f, OPEN.FREEZE, OPEN.FREEZE + 3) * 0.22, background: '#0D0D0D'}} />
-      <AbsoluteFill style={{background: C4.red, height: 420, transform: `translateY(${(-420 * (1 - ramp(f, 0, 7, EASE.out))).toFixed(1)}px)`}}>
+      <AbsoluteFill style={{background: C4.red, height: 420, transform: 'none'}}>
         <SeriesTag size={30} ink="#FFFFFF" wordmark="white" ep="EP. 06" style={{position: 'absolute', left: 72, top: 262}} />
       </AbsoluteFill>
       <FrameSvg>
-        <T x={72} y={384} t="CORNERING 101" size={78} face="head" anchor="start" fill="#FFFFFF" maxW={900} k={ramp(f, 2, 9)} rc="op-t" />
+        <T x={72} y={384} t="CORNERING 101" size={78} face="head" anchor="start" fill="#FFFFFF" maxW={900} rc="op-t" />
         <DialChip x={868} y={520} kmh={p.s.speedKmh} gear={p.s.gear} k={pk(f, 6, 8)} />
         <MistakeTags k={[pk(f, OPEN.TAGS[0], 8), pk(f, OPEN.TAGS[1], 8), pk(f, OPEN.TAGS[2], 8)]} at={[[72, 500], [72, 600], [72, 700]]} to={[[730, 520], p.helmet, p.elbow]} pulse={named >= 0 ? {i: named, k: 0.5 + 0.5 * Math.sin((f - at) / 2.4) * (1 - ramp(f, at + 24, at + 34))} : undefined} />
         <Stamp text={'NEXT STOP:\nOTHER LANE'} color="red" k={ramp(f, OPEN.STAMP, OPEN.STAMP + 9)} y={900} x={650} size={84} maxW={700} />
@@ -179,7 +179,7 @@ export const Press: React.FC = () => {
         <ChaseShot who="CAPTAIN" run={RUN_COUNTER} frame={g} projected="lane" />
         <FrameSvg>
           <rect x={0} y={0} width={1080} height={860} fill={C4.paper} /><rect x={0} y={860} width={1080} height={10} fill={C4.ink} />
-          <HandlebarTop press={s.press} bar={s.bar} lean={s.lean} curve={s.curvature} labels scale={0.6} y={-500} clip={{top: 340, bottom: 860}} id="hb2" />
+          <HandlebarTop press={s.press} bar={s.bar} lean={s.lean} curve={s.curvature} labels scale={0.74} y={-470} clip={{top: 340, bottom: 860}} id="hb2" />
           <rect x={0} y={0} width={1080} height={340} fill={C4.paper} />
           <T x={72} y={316} t="COUNTERSTEERING" size={70} face="head" anchor="start" maxW={936} fill={C4.red} k={ramp(f, PRESS.NAME - 2, PRESS.NAME + 6)} rc="pr-name" />
           <T x={72} y={316} t="SAME MOMENT, TWO VIEWS" size={40} anchor="start" k={ramp(f, PRESS.SPLIT, PRESS.SPLIT + 6) * (1 - ramp(f, PRESS.NAME - 6, PRESS.NAME - 2))} rc="pr-same" />
@@ -267,7 +267,7 @@ export const Again: React.FC = () => {
       <FrameSvg>
         <DialChip x={868} y={330} kmh={p.s.speedKmh} gear={p.s.gear} />
         <StepTicks k={[AGAIN.SLOW, AGAIN.LOOK, AGAIN.PRESS, AGAIN.ROLL].map((a) => pk(f, a, 8))} at={[[72, 300], [72, 400], [72, 500], [72, 600]]} />
-        <Stamp text={'STAYED\nIN LANE'} color="green" k={ramp(f, AGAIN.STAMP, AGAIN.STAMP + 9)} y={1080} x={600} size={96} maxW={700} tilt={-5} id="st2" />
+        <Stamp text={'STAYED\nIN LANE'} color="green" k={ramp(f, AGAIN.STAMP, AGAIN.STAMP + 9)} y={800} x={650} size={92} maxW={680} tilt={-5} id="st2" />
       </FrameSvg>
     </AbsoluteFill>
   );

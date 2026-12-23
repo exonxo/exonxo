@@ -203,7 +203,7 @@ export const AGAIN = {
   LOOK: first((s) => s.headYaw > 14),
   PRESS: first((s) => s.lean > 4),
   ROLL: first((s) => s.lean > 10 && s.throttle > 0.1),
-  STAMP: bt('again', 'l03_smooth').from + 40,
+  STAMP: bt('again', 'l03_smooth').from + 25, // lands in the gap after "Arre!"
   LATIF: bt('again', 'l03_smooth').from,
   END: bt('again', 'end').from,
   LINE2: bt('again', 'end').from + 26,

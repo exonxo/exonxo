@@ -33,7 +33,7 @@ export const SFX_CUES: SfxCue[] = [
   ...tyre,
   sfx('rubber_stamp', at('open', OPEN.STAMP), 0.5),
   sfx('ep06_press', at('why', WHY.HANDS), 0.3),
-  ...WHY.STEP.map((f, i) => note(i, at('why', f))),
+  ...WHY.STEP.map((f, i) => note(i, at('why', f), 0.15)), // under the spoken words: felt, not heard over them
   note(0, at('slow', 20)),
   sfx('brake_squeeze', at('slow', SLOW.BRAKES), 0.16),
   sfx('clutch_click', at('slow', SLOW.GEAR - 3), 0.22),
@@ -46,9 +46,9 @@ export const SFX_CUES: SfxCue[] = [
   note(3, at('roll', 28)),
   sfx('brake_squeeze', at('again', AGAIN.SLOW), 0.14),
   sfx('gear_click', at('again', 62), 0.22),
-  note(0, at('again', AGAIN.SLOW), 0.34),
-  note(1, at('again', AGAIN.LOOK), 0.34),
-  note(2, at('again', AGAIN.PRESS), 0.34),
-  note(3, at('again', AGAIN.ROLL), 0.34),
-  sfx('rubber_stamp', at('again', AGAIN.STAMP), 0.5),
+  note(0, at('again', AGAIN.SLOW), 0.3),
+  note(1, at('again', AGAIN.LOOK), 0.3),
+  note(2, at('again', AGAIN.PRESS), 0.22),
+  note(3, at('again', AGAIN.ROLL), 0.16), // lands on Latif's "Arre!"
+  sfx('rubber_stamp', at('again', AGAIN.STAMP), 0.34),
 ];
