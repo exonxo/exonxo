@@ -1,5 +1,6 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {FLOOD, PRIYA_AT, REPLIES} from './scenes/Chat';
+import {BAGS_DOWN_AT, CAP_AT, CLAP_AT, CLOTH_AT, GLASS_AT, HELP_AT, LINK_AT, LOGO_AT, LUNGE_AT, PACK_ON_AT, RING_AT, SCRATCH_AT, TAKE_AT, TRAY_LAND, TRAY_TIP_AT} from './scenes/Dhaba9';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
 
 /**
@@ -19,8 +20,8 @@ const funk = (from: number, to: number, bar: number, volume: number, fadeIn = 0,
 const cue = (name: string, from: number, to: number, volume: number, extra: Partial<MusicCue> = {}): MusicCue => ({from, to, src: `audio/music/${name}.wav`, volume, fadeIn: 2, fadeOut: 1, duck: 0.45, ...extra});
 const amb = (src: string, from: number, to: number, volume: number): MusicCue => ({from, to, src: `audio/sfx/${src}.wav`, volume, kind: 'ambience', loop: true, fadeIn: 2, fadeOut: 4});
 /** scene-local frames that the scenes own (kept in step with scenes/Dhaba9.tsx) */
-export const TWIST = {ring: b('twist', 'ring'), scratch: b('twist', 'scratch'), clap: b('twist', 'clap')};
-export const CLAPS = [12, 42, 72, 102].map((d) => TWIST.clap + d);
+export const TWIST = {ring: S.twist.from + RING_AT, scratch: S.twist.from + SCRATCH_AT};
+export const CLAPS = CLAP_AT.map((d) => S.twist.from + d);
 const TENSION = 156; // frames in ep09_tension.wav; it stops dead on its last frame
 const RANT = voStart('e9_p07_rant');
 export const BEEP_AT = voWordOf('e9_p07_rant', 'IDIOTS') - 1;
@@ -54,7 +55,7 @@ export const MUSIC: MusicCue[] = [
   // 10. the call: the theme until the record scratch; after it only the room
   funk(S.twist.from, TWIST.scratch, 40, 0.24, 4, 0),
   // the last scene: nothing until she does it herself; cut dead on the black
-  funk(b('support', 'scan') + 30, b('support', 'black'), 44, 0.4, 2, 0),
+  funk(S.support.from + PACK_ON_AT - 4, b('support', 'black'), 44, 0.4, 2, 0),
 ];
 const POP = ['ep08_pop_a', 'ep08_pop_b', 'ep08_pop_c', 'ep08_pop_d'] as const;
 export const SFX_CUES: SfxCue[] = [
@@ -74,14 +75,14 @@ export const SFX_CUES: SfxCue[] = [
   sfx('ep09_stand', S.shoot.from + 10, 0.36), sfx('tripod_open', b('shoot', 'fuss') + 6, 0.4), ...[24, 46, 62, 76, 88, 98, 106, 112].map((k) => sfx('camera_shutter', b('shoot', 'fuss') + k, 0.3)), sfx('ep09_lens', b('shoot', 'fuss') + 36, 0.4),
   sfx('timer_tick', b('shoot', 'waiting') + 12, 0.3), sfx('timer_tick', b('shoot', 'waiting') + 36, 0.3), sfx('camera_shutter', b('shoot', 'oblivious') + 10, 0.3), sfx('camera_shutter', b('shoot', 'oblivious') + 22, 0.3),
   // 8. the tray
-  sfx('ep09_steps', b('concierge', 'gone') + 6, 0.36), sfx('ep09_tray', b('concierge', 'tray') + 56, 0.5), sfx('tea_clink', b('concierge', 'tray') + 70, 0.3), sfx('ep09_plate', b('concierge', 'tray') + 82, 0.4),
-  sfx('ep09_plate', b('concierge', 'helpers') + 14, 0.34), sfx('tea_clink', b('concierge', 'helpers') + 34, 0.3),
+  sfx('ep09_steps', b('concierge', 'gone') + 6, 0.36), sfx('ep09_tray', S.concierge.from + TRAY_LAND[0] - 14, 0.5), sfx('ep09_plate', S.concierge.from + TRAY_LAND[0], 0.3), sfx('tea_clink', S.concierge.from + TRAY_LAND[1], 0.3), sfx('ep09_plate', S.concierge.from + TRAY_LAND[2], 0.4),
+  sfx('ep09_plate', S.concierge.from + HELP_AT[0], 0.34), sfx('ep09_plate', S.concierge.from + HELP_AT[1], 0.3),
   // 9. the tissue, the rant
-  sfx('ep09_steps', b('breaking', 'rush') + 2, 0.5), sfx('music_stop', b('breaking', 'turn') - 2, 0.3), sfx('censor_beep_long', BEEP_AT, 0.4, {duration: 13}),
+  sfx('ep09_steps', S.breaking.from + LUNGE_AT[0] - 6, 0.5), sfx('ep09_cloth', S.breaking.from + TAKE_AT, 0.3), sfx('ep08_strap', S.breaking.from + BAGS_DOWN_AT, 0.5), sfx('music_stop', b('breaking', 'turn') - 2, 0.3), sfx('censor_beep_long', BEEP_AT, 0.4, {duration: 13}),
   // 10. the call
   sfx('tea_clink', S.twist.from + 20, 0.26), sfx('ep09_ring', TWIST.ring + 2, 0.5, {duration: Math.min(96, voStart('e9_y07_boyfriend') - TWIST.ring - 4)}),
-  sfx('record_scratch', TWIST.scratch, 0.5), sfx('ep09_cloth', b('twist', 'r15') + 14, 0.34), sfx('ep09_tray', b('twist', 'latif') + 14, 0.4), sfx('ep09_lens', b('twist', 'creator') + 16, 0.44), sfx('tea_clink', b('twist', 'glass') + 12, 0.36),
+  sfx('record_scratch', TWIST.scratch, 0.5), sfx('ep09_cloth', S.twist.from + CLOTH_AT, 0.34), sfx('ep09_tray', S.twist.from + TRAY_TIP_AT, 0.4), sfx('ep09_lens', S.twist.from + CAP_AT, 0.44), sfx('tea_clink', S.twist.from + GLASS_AT, 0.36),
   ...CLAPS.map((f) => sfx('ep09_slow_clap', f, 0.6)),
   // the last scene
-  sfx('ep09_steps', b('support', 'r15') + 6, 0.3), sfx('tripod_open', b('support', 'creator') + 10, 0.3), sfx('ep08_strap', b('support', 'scan') + 34, 0.5), sfx('r4ge_sting', b('support', 'logo') + 8, 0.5),
+  sfx('ep09_steps', b('support', 'r15') + 6, 0.3), sfx('tripod_open', b('support', 'creator') + 10, 0.3), sfx('ep08_strap', S.support.from + PACK_ON_AT, 0.5), sfx('r4ge_sting', S.support.from + LOGO_AT, 0.5), sfx('ui_tick', S.support.from + LINK_AT, 0.3),
 ];
