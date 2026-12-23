@@ -16,7 +16,11 @@ export type BikeVariant =
   | 'r15'
   | 'xpulse210'
   // Ep07: Newbie's bike
-  | 'hunter350';
+  | 'hunter350'
+  // Ep08: the Serial Canceller, the Weather Scientist, the Permission Pending Guy
+  | 'scrambler400x'
+  | 'guerrilla450'
+  | 'rtr310';
 
 /** The crew's real-world-inspired bikes, in lineup order. */
 export const CREW_VARIANTS: BikeVariant[] = ['himalayan', 'ktm390adv', 'classic', 'xtreme125', 'speed400'];
@@ -36,6 +40,9 @@ export const LIVERIES: Partial<Record<BikeVariant, string[]>> = {
   r15: ['default'],
   xpulse210: ['default'],
   hunter350: ['default'],
+  scrambler400x: ['default'],
+  guerrilla450: ['default'],
+  rtr310: ['default'],
 };
 
 /** Structurally identical to SidePose in characters/RiderSide.tsx (kept local so the bike art
@@ -339,5 +346,50 @@ export const BIKE: Record<BikeVariant, BikeSpec> = {
     color: '#D0211C',
     barHalf: 40,
     pose: seated({hip: [38, -88], lean: 14, hand: [91, -103.4], foot: [50, -36]}),
+  }),
+
+  // ---------------------------------------------------------------- Ep08
+  // Scrambler 400 X. 2,117 mm long, 1,418 mm wb, seat 835 mm, 1,169 mm tall without mirrors, 23.2° rake,
+  // 19"/17" cast wheels (100/90-19, 140/80-17). Tall and upright: wide high bar, pegs low and a little forward
+  // (grip, peg and seat positions measured off the maker's side picture).
+  scrambler400x: mk({
+    wheelbase: 141.8,
+    frontR: 33.1,
+    rearR: 32.8,
+    rearX: -36.8,
+    frontX: 174.9,
+    rake: 23.2,
+    seatH: 83.5,
+    color: '#F1F1EC',
+    barHalf: 43,
+    pose: seated({hip: [44, -91.6], lean: 8, hand: [96, -114], foot: [66, -31.5], torso: 53}),
+  }),
+  // Guerrilla 450. 2,090 mm long, 1,440 mm wb, seat 780 mm, 1,125 mm tall, 21.8° rake (press figure),
+  // 17" cast wheels (120/70-17, 160/60-17). Low roadster: a little forward lean, flat wide bar, mid pegs.
+  guerrilla450: mk({
+    wheelbase: 144,
+    frontR: 30,
+    rearR: 31.2,
+    rearX: -35,
+    frontX: 174,
+    rake: 21.8,
+    seatH: 78,
+    color: '#7A5A3C',
+    barHalf: 40,
+    pose: seated({hip: [43, -86.5], lean: 13, hand: [100.5, -108], foot: [51.5, -38.5]}),
+  }),
+  // Apache RTR 310. 1,991 mm long, 1,358 mm wb, seat 800 mm, 1,154 mm tall, 17" cast wheels (110/70-17, 150/60-17).
+  // The maker publishes no head angle: drawn at 24°. Streetfighter: forward lean on a wide bar, rear-set pegs.
+  rtr310: mk({
+    wheelbase: 135.8,
+    frontR: 29.3,
+    rearR: 30.6,
+    rearX: -34,
+    frontX: 165.1,
+    rake: 24,
+    seatH: 80,
+    color: '#17181B',
+    barHalf: 41,
+    pose: seated({hip: [38, -87.6], lean: 20, hand: [90, -107.5], foot: [46, -43]}),
   }),
 };

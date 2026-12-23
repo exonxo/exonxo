@@ -21,6 +21,9 @@ import {Cb350rsArt} from './bikes/Cb350rs';
 import {R15Art} from './bikes/R15';
 import {Xpulse210Art} from './bikes/Xpulse210';
 import {Hunter350Art} from './bikes/Hunter350';
+import {Scrambler400xArt} from './bikes/Scrambler400x';
+import {Guerrilla450Art} from './bikes/Guerrilla450';
+import {Rtr310Art} from './bikes/Rtr310';
 
 export {BIKE, CREW_VARIANTS, EP02_VARIANTS, LIVERIES} from './geometry';
 export type {BikeVariant, BikePose, BikeSpec} from './geometry';
@@ -100,6 +103,22 @@ const WHEELS: Record<BikeVariant, {front: WheelCfg; rear: WheelCfg}> = {
     front: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1C1D20', spokeColor: '#2B2D31', discR: 15, caliperAngle: -150, caliperColor: '#26272A', discColor: '#A9ADB2'},
     rear: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#1C1D20', spokeColor: '#2B2D31', discR: 13.5, caliperAngle: -35, caliperColor: '#26272A', discColor: '#A9ADB2'},
   },
+  // ---- Ep08. Scrambler 400 X: black cast wheels, five pairs of spokes, 320 mm front disc on this side;
+  // the rear disc is on the far side (chain and sprocket are drawn on this side by the bike art). Dual-purpose tyres.
+  scrambler400x: {
+    front: {rimR: IN19, style: 'split5', tread: 'dual', rimColor: '#1C1D20', spokeColor: '#2A2C30', discR: 16, caliperAngle: -158, caliperColor: '#26272A', discColor: '#A9ADB2'},
+    rear: {rimR: IN17, style: 'split5', tread: 'dual', rimColor: '#1C1D20', spokeColor: '#2A2C30', discR: 0, caliperAngle: -35, caliperColor: '#26272A'},
+  },
+  // Guerrilla 450: black cast wheels with slim paired spokes and a machined rim edge, block-pattern tyres, 310 / 270 mm discs
+  guerrilla450: {
+    front: {rimR: IN17, style: 'split5', tread: 'block', rimColor: '#1C1D20', spokeColor: '#2A2C30', rimStripe: '#8E939A', discR: 15.5, caliperAngle: -152, caliperColor: '#26272A', discColor: '#A9ADB2'},
+    rear: {rimR: IN17, style: 'split5', tread: 'block', rimColor: '#1C1D20', spokeColor: '#2A2C30', rimStripe: '#8E939A', discR: 13.5, caliperAngle: -35, caliperColor: '#26272A', discColor: '#A9ADB2'},
+  },
+  // Apache RTR 310, black paint: the wheels are red (maker's pictures), slim paired spokes, 300 / 240 mm discs, gold front caliper
+  rtr310: {
+    front: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#C8261F', spokeColor: '#C8261F', discR: 15, caliperAngle: -158, caliperColor: '#C9A23A', discColor: '#A9ADB2'},
+    rear: {rimR: IN17, style: 'split5', tread: 'road', rimColor: '#C8261F', spokeColor: '#C8261F', discR: 12, caliperAngle: -35, caliperColor: '#26272A', discColor: '#A9ADB2'},
+  },
 };
 
 /** Livery-specific wheel overrides, keyed `${variant}:${livery}`. */
@@ -122,11 +141,14 @@ const ART: Record<BikeVariant, React.FC<ArtProps>> = {
   r15: R15Art,
   xpulse210: Xpulse210Art,
   hunter350: Hunter350Art,
+  scrambler400x: Scrambler400xArt,
+  guerrilla450: Guerrilla450Art,
+  rtr310: Rtr310Art,
 };
 
 /** Suspension bob (cm, + = body down). Single-cylinder idle thump at rest, road texture at speed. */
 export const suspensionBob = (variant: BikeVariant, frame: number, speed: number) => {
-  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9, cb350rs: 10, r15: 11, xpulse210: 12, hunter350: 13}[variant];
+  const seed = {ronin: 1, sport: 2, adventure: 3, tourer: 4, himalayan: 5, ktm390adv: 6, classic: 7, xtreme125: 8, speed400: 9, cb350rs: 10, r15: 11, xpulse210: 12, hunter350: 13, scrambler400x: 14, guerrilla450: 15, rtr310: 16}[variant];
   // big long-stroke singles thump a little more at idle (Classic, CB350RS, Ronin, Himalayan)
   const thump = variant === 'ronin' || variant === 'classic' || variant === 'cb350rs' || variant === 'hunter350' ? 0.12 : variant === 'himalayan' ? 0.09 : 0.06;
   const idle = Math.sin(frame * 2.1 + seed) * thump;
@@ -154,7 +176,7 @@ export type MotorcycleProps = {
 };
 
 /** The dark patches right under the tyres that glue a bike to the road (ronin, r15). */
-const DETAILED: Partial<Record<BikeVariant, true>> = {ronin: true, r15: true, cb350rs: true, classic: true, himalayan: true, xpulse210: true, hunter350: true};
+const DETAILED: Partial<Record<BikeVariant, true>> = {ronin: true, r15: true, cb350rs: true, classic: true, himalayan: true, xpulse210: true, hunter350: true, scrambler400x: true, guerrilla450: true, rtr310: true};
 const ContactShadow: React.FC<{variant: BikeVariant}> = ({variant}) =>
   DETAILED[variant] ? (
     <g fill="#0D0D0D">

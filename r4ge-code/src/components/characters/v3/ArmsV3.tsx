@@ -62,6 +62,7 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
             <rect x={-w * 0.5} y={L * 0.56} width={w} height={2.4} fill={far ? farOf(V3_COLORS.reflective) : V3_COLORS.reflective} strokeWidth={DETAIL * 0.7} />
           </g>
         )}
+        {kit.jacket === 'sport' && <path d={`M ${w * 0.24} 7 L ${w * 0.24} ${L - 1}`} stroke={panel} strokeWidth={0.8} />}
         {kit.jacket === 'open' && <path d={`M ${-w * 0.4} ${L * 0.52} c 2 1.2 4 1 ${w * 0.6} -0.6 M ${-w * 0.36} ${L * 0.72} c 2 1 3.6 0.8 ${w * 0.5} -0.4`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.55} />}
         {kit.jacket === 'leather' && <path d={`M ${-w * 0.42} ${L * 0.74} c 2 1.4 4.4 1.2 ${w * 0.7} -0.8 M ${-w * 0.4} ${L * 0.86} c 2 1.2 4 1 ${w * 0.6} -0.6`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.6} />}
         {kit.jacket === 'worn' && <path d={`M ${-w * 0.5} 3 L ${w * 0.5} 3 L ${w * 0.5} ${L * 0.4} L ${-w * 0.5} ${L * 0.55} Z`} fill="#F3EBD8" opacity={0.16} stroke="none" />}
@@ -112,6 +113,12 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
             <path d="M -7.4 1.4 C -3 4.4 3.4 4.2 7.6 0.4" fill="none" stroke={panel} strokeWidth={0.8} />
             <path d="M 2 -7.4 C 5.6 -6.8 7.2 -5 7.4 -2.4" fill="none" stroke={rimOf(j.base)} strokeWidth={0.8} />
           </g>
+        )}
+        {kit.jacket === 'sport' && (
+          <Plate d="M -8.4 -2.6 C -8.6 -8.6 -3 -10 1.2 -9.8 C 6 -9.6 9 -7.2 9.2 -3 C 9.4 1.6 7.6 5.6 3 7.2 L -3.6 6.4 C -7 4.4 -8.4 1 -8.4 -2.6 Z" fill={far ? farOf(j.trim) : j.trim} lit="M 1.2 -9.1 C 5.6 -8.9 8.4 -6.8 8.6 -3 C 8.7 0.4 7.6 3.4 5 5.2" dark="M -7.8 -1 C -7.6 2.4 -6.4 4.6 -3.4 5.8">
+            <path d="M -6.6 3.6 L -3.6 6.4 L 3 7.2 L 6.4 4.6" fill="none" stroke={panel} strokeWidth={0.9} />
+            <path d="M -3 -6.4 l 5.4 -0.2 M -2.6 -4.8 l 4.8 -0.2" stroke={INK} strokeWidth={0.55} opacity={0.7} />
+          </Plate>
         )}
         {kit.jacket === 'tight' && (
           <g>
@@ -164,7 +171,7 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
   const k = 0.94 + (sk.arm - 1) * 0.75;
   const watch = extras && hasTrait(look, 'wrist-watch') && r.s > 0 && !d.pocket && d.prop?.kind !== 'watch';
   const fist = d.hand === 'fist' || d.hand === 'point';
-  const knuckleFill = kit.jacket === 'tight' ? look.jacket.panel : '#2B2D31';
+  const knuckleFill = kit.jacket === 'tight' || kit.jacket === 'sport' ? look.jacket.panel : '#2B2D31';
   return (
     <g {...S}>
       {pushed && (
@@ -197,6 +204,7 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
                 )
               )}
               {kit.jacket === 'adv' && <rect x={L * 0.5} y={-w * 0.5} width={2} height={w} fill={V3_COLORS.reflective} strokeWidth={DETAIL * 0.7} />}
+              {kit.jacket === 'sport' && <path d={`M 5 ${-w * 0.2} L ${L - 6} ${-w * 0.2}`} stroke={panel} strokeWidth={0.8} />}
               {kit.jacket === 'tight' && hasTrait(look, 'neon-piping') && (
                 <g>
                   <path d={`M 5 ${-w * 0.06} L ${L - 3} ${-w * 0.06}`} stroke={V3_COLORS.neonGlow} strokeWidth={2.2} opacity={0.22} />
@@ -209,7 +217,7 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
       </g>
       {/* elbow protection */}
       <g transform={`translate(${r.E[0]} ${r.E[1]}) rotate(${ua}) scale(${k})`}>
-        {kit.jacket === 'race' && (
+        {(kit.jacket === 'race' || kit.jacket === 'sport') && (
           <Plate d="M -5.6 -5 L -1 -7 L 4.6 -5 L 6 0 L 4.6 5 L -1 7 L -5.6 5 Z" fill={trim} lit="M -1 -6.4 L 4.3 -4.5 L 5.4 0" dark="M -5 4.4 L -1 6.4 L 4 4.6">
             <path d="M -5.4 0 L 5.8 0" strokeWidth={DETAIL} opacity={0.7} />
           </Plate>

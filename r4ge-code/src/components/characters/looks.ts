@@ -7,7 +7,10 @@ import {COLORS} from '../../brand/tokens';
  * across scenes and episodes. ALL riders wear full gear: full-face helmet,
  * armoured jacket, gloves, riding pants, riding boots.
  */
-export type HelmetStyle = 'street' | 'adventure'; // adventure = with peak
+/** adventure = with peak. Ep08 shells (drawn by v3/HelmetFrontEp08 and v3ride/HelmetSideEp08): retro = round smooth
+ *  full-face with a wide flat visor; motocross = open off-road shell, long peak and chin bar, separate goggles;
+ *  sport = sharp race full-face with a rear spoiler. */
+export type HelmetStyle = 'street' | 'adventure' | 'retro' | 'motocross' | 'sport';
 export type VisorStyle = 'dark' | 'iridescent' | 'clear-smoke';
 
 export type RiderLook = {
@@ -240,6 +243,63 @@ export const HUNTER: RiderLook = {
   traits: {build: {height: 0.95, shoulders: 0.84, torso: 0.96, legs: 1.02, waist: 0.86, limbs: 0.8, neck: 0.6}, posture: {lean: 1, slump: 0.42, chin: 1, feet: 11.4, toeOut: 0.2}, eyes: 'hidden', mood: 'worried', accessories: ['helmet-x'], idle: 'nervous-fidget', detail: ['brand-new', 'reflective-strips']},
 };
 
+// ─── Episode 08 cast: three new recurring riders. One colour theme and one helmet shape each. ─────
+// Fixed from here on: never change a colour, helmet or bike.
+
+/** THE SERIAL CANCELLER — white Triumph-Scrambler-400-X-style scrambler with an aftermarket backrest.
+ *  The tallest man in the cast: very tall, broad-shouldered but lean and fit (the client asked for him slimmer
+ *  than the first, bulky draft), friendly and relaxed. Lives in the group chat, rarely turns
+ *  up, so everything he owns is spotless. Theme: WHITE with one warm accent (amber).
+ *  Round retro full-face helmet in amber with cream crown stripes and a cream lower band, wide flat dark visor
+ *  in a bright trim ring; white touring jacket with amber yoke and side panels; pale trousers, white boots. */
+export const CANCELLER: RiderLook = {
+  id: 'canceller',
+  name: 'The Serial Canceller',
+  helmet: {style: 'retro', base: '#F2A01F', accent: '#3A2A1A', stripe: '#F6F1E4', visor: 'dark'},
+  jacket: {base: '#F1EFE8', panel: '#F2A01F', trim: '#B9B5AA'},
+  pants: '#D8D5CC',
+  boots: {base: '#EDEBE4', accent: '#F2A01F'},
+  gloves: {base: '#F1EFE8', knuckle: '#F2A01F'},
+  traits: {build: {height: 1.1, shoulders: 1.2, torso: 1.05, legs: 1.08, waist: 0.92, limbs: 1.06, neck: 0.6}, posture: {lean: 2, slump: 0.1, chin: 1, hipDrop: 1.4, feet: 16.4, toeOut: 2.2}, eyes: 'hidden', mood: 'happy', accessories: [], idle: 'weight-shift', detail: ['spotless', 'never-ridden-gear']},
+};
+
+/** THE WEATHER SCIENTIST — brown (bronze) Royal-Enfield-Guerrilla-450-style roadster. Serious, upright, precise;
+ *  over-analyses the weather. Theme: RED, BLACK and WHITE.
+ *  White motocross helmet (long raised peak, long chin bar) with red graphics, black goggles with a dark mirrored
+ *  lens on a red strap; red fitted jacket with black armour panels; black trousers, black boots, black gloves. */
+export const SCIENTIST: RiderLook = {
+  id: 'scientist',
+  name: 'The Weather Scientist',
+  helmet: {style: 'motocross', base: '#F4F5F2', accent: '#17181B', stripe: '#C8201C', visor: 'dark'},
+  jacket: {base: '#C8201C', panel: '#17181B', trim: '#101113'},
+  pants: '#1B1C1F',
+  boots: {base: '#17181B', accent: '#F4F5F2'},
+  gloves: {base: '#17181B', knuckle: '#C8201C'},
+  traits: {build: {height: 1.0, shoulders: 0.95, torso: 1.0, legs: 1.05, waist: 0.9, limbs: 0.9, neck: 1.4}, posture: {lean: 0, slump: 0, chin: 3, feet: 12.6, toeOut: 0.5}, eyes: 'hidden', mood: 'focused', accessories: [], idle: 'slow-nod', detail: ['pressed-and-zipped']},
+};
+
+/** THE PERMISSION PENDING GUY — TVS-Apache-RTR-310-style naked sport in black. Confident stance.
+ *  Theme: BLACK with NEON GREEN.
+ *  Black sharp race full-face helmet with a rear spoiler and neon-green blades, dark visor; short black sport
+ *  jacket with neon-green chevrons and piping; black trousers; neon-green race boots. */
+export const PENDING: RiderLook = {
+  id: 'pending',
+  name: 'The Permission Pending Guy',
+  helmet: {style: 'sport', base: '#131417', accent: '#2A2C31', stripe: '#9BFF1F', visor: 'dark'},
+  jacket: {base: '#141518', panel: '#9BFF1F', trim: '#26282D'},
+  pants: '#141518',
+  boots: {base: '#9BFF1F', accent: '#141518'},
+  gloves: {base: '#141518', knuckle: '#9BFF1F'},
+  traits: {build: {height: 0.98, shoulders: 1.08, torso: 0.98, legs: 1.0, waist: 0.84, limbs: 1.0, neck: 0.4}, posture: {lean: 3, slump: 0, chin: 6, feet: 18.4, toeOut: 2.6}, eyes: 'hidden', mood: 'proud', accessories: [], idle: 'slow-nod', detail: ['matte-black-armour']},
+};
+
+/** Ep08 newcomers with their bikes (variant ids drawn by components/moto). */
+export const EP08_CAST = [
+  {key: 'CANCELLER', look: CANCELLER, bike: 'scrambler400x', bikeName: 'Scrambler 400 X'},
+  {key: 'SCIENTIST', look: SCIENTIST, bike: 'guerrilla450', bikeName: 'Guerrilla 450'},
+  {key: 'PENDING', look: PENDING, bike: 'rtr310', bikeName: 'Apache RTR 310'},
+] as const;
+
 /** Ep02 cast in story order, with their bikes (variant ids drawn by components/moto). */
 export const EP02_CAST = [
   {key: 'CAPTAIN', look: CAPTAIN, bike: 'ronin', bikeName: 'TVS Ronin 225'},
@@ -250,4 +310,4 @@ export const EP02_CAST = [
   {key: 'NOMAD', look: NOMAD, bike: 'xpulse210', bikeName: 'Xpulse 210'},
 ] as const;
 
-export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER};
+export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER, CANCELLER, SCIENTIST, PENDING};

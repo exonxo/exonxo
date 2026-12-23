@@ -7,8 +7,9 @@ import {RiderLook} from '../looks';
 export type Kit = {
   /** race = fitted textile with sculpted armour; leather = boxy, quilted; adv = long, cargo pockets;
    *  open = half-zipped over a hoodie; tight = short race jacket; worn = loose, faded textile;
-   *  plain = short hooded textile, thin piping, reflective strips. pants denim = ordinary jeans, nothing worn outside */
-  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain';
+   *  plain = short hooded textile, thin piping, reflective strips; sport = short street-sport jacket, chevron chest
+ *  panel, shoulder sliders, piping in the panel colour. pants denim = ordinary jeans, nothing worn outside */
+  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain' | 'sport';
   pants: 'armour' | 'classic' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim';
   boots: 'race' | 'classic' | 'adv' | 'short' | 'mx' | 'pull';
   cuffs: 'gauntlet' | 'short';
@@ -28,6 +29,10 @@ const KITS: Record<string, Kit> = {
   chaprii: {jacket: 'tight', pants: 'race', boots: 'race', cuffs: 'gauntlet', knuckles: true, metal: '#B9C2D0', hem: -4.4},
   nomad: {jacket: 'worn', pants: 'mx', boots: 'mx', cuffs: 'gauntlet', knuckles: true, metal: '#8A8F96', hem: 3.2},
   hunter: {jacket: 'plain', pants: 'denim', boots: 'pull', cuffs: 'short', knuckles: false, metal: '#AEB4BB', hem: -0.6},
+  // Ep08: a tall lean man in a spotless touring jacket; a pressed fitted jacket zipped to the top; a short sport jacket
+  canceller: {jacket: 'adv', pants: 'cargo', boots: 'adv', cuffs: 'gauntlet', knuckles: false, metal: '#C9CDD2', hem: 3},
+  scientist: {jacket: 'race', pants: 'armour', boots: 'adv', cuffs: 'gauntlet', knuckles: true, metal: '#B9BEC5', hem: -1.6},
+  pending: {jacket: 'sport', pants: 'race', boots: 'race', cuffs: 'short', knuckles: true, metal: '#8A8F96', hem: -3.6},
 };
 
 const DEFAULT: Kit = {jacket: 'race', pants: 'armour', boots: 'race', cuffs: 'gauntlet', knuckles: false, metal: '#8E9399', hem: -2.6};

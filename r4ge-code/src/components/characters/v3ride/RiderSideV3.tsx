@@ -73,7 +73,11 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
               <path d={line(P(shoulder, lit, wU * 0.5, ud, 15), P(shoulder, lit, -wU * 0.5, ud, 15))} stroke="#E9EEF2" strokeWidth={2.1} strokeLinecap="butt" />
             </>
           )}
-          {gear.cut !== 'boxy' && gear.cut !== 'hoodie' && gear.cut !== 'plain' && (
+          {gear.cut === 'sport' && (
+            // Ep08 sport jacket: the sleeve stays dark, one thin line of the accent colour runs down it
+            <path d={`${line(P(shoulder, lit, wU * 0.2, ud, 6), P(elbow, lit, wU * 0.2, ud, -3))} ${line(P(elbow, litF, wF * 0.2, fd, 3), P(wrist, litF, wF * 0.2, fd, -1))}`} stroke={panel} strokeWidth={1.1} />
+          )}
+          {gear.cut !== 'boxy' && gear.cut !== 'hoodie' && gear.cut !== 'plain' && gear.cut !== 'sport' && (
             <>
               <path d={line(P(shoulder, lit, wU * 0.2, ud, 4), P(elbow, lit, wU * 0.2, ud, -3))} stroke={panel} strokeWidth={gear.cut === 'race' ? 3.2 * k : 4.2 * k} />
               <path d={line(P(elbow, litF, wF * 0.2, fd, 3), P(wrist, litF, wF * 0.2, fd, -1))} stroke={panel} strokeWidth={3 * k} />
@@ -167,6 +171,12 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
               </g>
             )}
             {!far && <path d="M -5.6 -5.6 C 0 -7.8 6 -6 7.4 -1" fill="none" stroke={rimC} strokeWidth={0.9} opacity={0.9} />}
+          </g>
+        ) : gear.cut === 'sport' ? (
+          // Ep08 sport jacket: dark shoulder cap with one thin accent line
+          <g>
+            <path d="M -6 -6.6 C 1 -8.6 7.6 -6.4 8.4 0 C 8.6 5.6 2 8 -5 6.8 C -8.6 3 -8.8 -3.4 -6 -6.6 Z" fill={trim} stroke={INK} strokeWidth={CONTOUR} />
+            {!far && <path d="M -4.6 -4.8 C 0.6 -6.8 5.6 -5.2 6.8 -0.8" fill="none" stroke={panel} strokeWidth={1} />}
           </g>
         ) : gear.cut === 'race' ? (
           // hard shoulder slider
@@ -590,6 +600,13 @@ const Torso: React.FC<{look: RiderLook; gear: Gear; hip: V; shoulder: V; frame: 
             <g fill={lightOf(j.base, 0.3)}>
               {[0, 1, 2, 3].flatMap((r) => [0, 1, 2].map((c) => <circle key={`${r}-${c}`} cx={8 + c * 1.7} cy={-T + 13 + r * 1.9} r={0.32} />))}
             </g>
+          </>
+        )}
+        {cut === 'sport' && (
+          // Ep08 sport jacket: black body, one slim chevron blade and a line of piping in the accent colour
+          <>
+            <path d={`M -5 ${-T * 0.64} L 8 ${-T * 0.5} L 8 ${-T * 0.5 + 3.2} L -5 ${-T * 0.64 + 2.8} Z`} fill={j.panel} />
+            <path d={`M -4.6 ${-T + 8} L -1.6 ${-T * 0.52} L -3.6 -8`} fill="none" stroke={j.panel} strokeWidth={0.8} />
           </>
         )}
         {cut === 'loose' && (
