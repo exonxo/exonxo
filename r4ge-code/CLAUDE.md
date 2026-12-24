@@ -4,4 +4,4 @@ Read `docs/DESIGN-SYSTEM.md` before changing or making anything here. It holds e
 
 - Audience results and the posting plan are in the client's private "R4GE style sheet" design system on claude.ai (files `project/Reels.md` and `project/Strategy.md`). Ask for the numbers if you can't open it.
 - This repository is public. No account statistics, personal details, bike photos or number plates.
-- Top rules: one lesson per Reel; the same series intro band and Episode 1's outro in every episode (`src/components/hud/series`), no other intro or title card; helmets on and no eyes behind visors; raised fist means STOP; logo only as PNG; headlines in capitals; facts checked against rider manuals.
+- Top rules: one lesson per Reel; the same series intro band and Episode 1's outro in every episode (`src/components/hud/series`), no other intro or title card; helmets on and no eyes behind visors (one exception: at a rest stop, seen from behind only); raised fist means STOP; logo only as PNG; headlines in capitals; facts checked against rider manuals.

@@ -1,27 +1,28 @@
 # Ep10 "Your First Long-Distance Solo Ride": dialogue, storyboard, safety check
 
-State: SECOND DRAFT for the client's approval, 24 December 2026. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
+State: THIRD DRAFT for the client's approval, 24 December 2026. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
 
 ## Where this draft comes from
 - The client's full brief is in `docs/EP10-BRIEF.md`: eleven scenes, the Captain as narrator, Newbie ("Hunter Guy") and the Classic rider as the story, an overnight stop, and a screenshot checklist at the end. (The first paste was cut off after the fourth check; the first draft of this file was written from it and is replaced by this one.)
-- The brief says "no strict time limit" and "do not rush explanations". **The client then set the length: one episode under 2:30** (we advised parts). That is the hard limit here.
+- The brief says "no strict time limit" and "do not rush explanations". The client first set the length at under 2:30 (we advised parts), then, on seeing how much that cut, chose to make it longer. **The limit is now 2:59**: Reels over three minutes are reported not to reach non-followers. Planned length 2:52.
+- The client's four answers on the second draft (24 December 2026): longer than 2:30; the red intro band from frame 1, no title card; **Newbie takes his helmet off at the rest stop with his back to the camera** (a change to the series rule, recorded in the design system); the Classic rider says "a cab", not the name of a company.
 - **The checks are generic, so a rider of any bike can follow them** (client, 24 December 2026). The Hunter is only the example on screen: no figure from its manual, and every setting points to the viewer's own manual.
 
-## What 2:30 costs, said plainly
+## What the limit costs, said plainly
 - The brief has about 790 spoken words: the Captain 630, the two riders 160. At the cast's measured pace that is close to six minutes of speech, about seven minutes with the pictures.
-- 2:30 holds about 250 words once the checklist (8 s, static), the logo and the silent shots are taken out. **This draft keeps about a third of the brief's words.**
+- Measured on the recordings of Ep06 to Ep09, the Captain narrates at about 2.9 words a second in full sentences and 2.2 in short commands, Newbie speaks at about 3.4 and the Classic rider at about 2.7. With the checklist (8 s, static), the logo, the silent shots and the pauses between lines taken out, 2:59 holds about 310 words. **This draft has 308, which is about two fifths of the brief's.** (The second draft's 253 words would have come to about 2:32, not the 2:24 it claimed.)
 - What survives: every scene of the client's story in order, the client's best lines for the two riders, one short command per topic from the Captain, and the checklist screen, which now carries the detail the narration cannot.
 - What is shown instead of said: the items inside each check (tick lists), the packing list (laid out on the floor with labels), the gear (labels on the rider), the planning list (markers on the route card), the fatigue signs (icons).
 - What is gone: see "Cut from the brief" below. All of it is material for short follow-up Reels, which is how the series' rule ("one Reel, one lesson") would treat a masterclass.
 
-## Points where the brief and the series rules differ (our proposal; the client decides)
-| Brief | Series rule | Proposal |
+## Points where the brief and the series rules differ, and what was decided
+| Brief | Series rule | Decision |
 |---|---|---|
-| Freeze frame and a title reveal after the opening joke | The red intro band from frame 1; no title card (Ep09 is the one exception) | The band carries the title over the chai stall from frame 1. A freeze-frame title costs about two seconds, which this cut does not have to spare |
-| Newbie takes his helmet off at the rest stop, face not shown | Helmets never come off | Helmet stays on; he drinks through a straw as in earlier episodes |
-| "…not booking an Uber."; "Google Maps doesn't know…" | No real brands on screen | "Uber" is spoken as written, nothing of the brand is shown; the second line says "Maps", which is also shorter. If the client wants no brand in speech: "…not booking a cab." |
-| "Finish with the R4GE logo" after the checklist | The series outro: two closing lines, then Episode 1's logo page | The checklist takes the place of the two closing lines; then the logo page, as in Ep09 |
-| "Cinematic 3D animation" | Everything is drawn in code in the series' illustrated style | The series style, with mechanical close-ups at the level of the braking and cornering episodes |
+| Freeze frame and a title reveal after the opening joke | The red intro band from frame 1; no title card (Ep09 is the one exception) | CLIENT: the band, from frame 1. No title card |
+| Newbie takes his helmet off at the rest stop, face not shown | Helmets never come off | CLIENT: the helmet comes off at the rest stop, back to the camera, face never seen |
+| "…not booking an Uber."; "Google Maps doesn't know…" | No real brands on screen | CLIENT: "…not booking a cab." By the same reasoning the second line says "Maps", not the company's name |
+| "Finish with the R4GE logo" after the checklist | The series outro: two closing lines, then Episode 1's logo page | Ours, not yet confirmed: the checklist takes the place of the two closing lines; then the logo page, as in Ep09 |
+| "Cinematic 3D animation" | Everything is drawn in code in the series' illustrated style | Ours: the series style, with mechanical close-ups at the level of the braking and cornering episodes |
 
 ## Cast
 | Rider | Motorcycle | Voice | In this episode |
@@ -30,7 +31,7 @@ State: SECOND DRAFT for the client's approval, 24 December 2026. Nothing is reco
 | Classic rider (`PLAN`) | green Classic 350 | varun 1.0 | mentor; dry; speaks to him on the road only by phone while he is parked |
 | Captain (`CAPTAIN`) | black Ronin | aditya 1.15 | narrator of every technical line; not seen |
 
-## Dialogue (second draft)
+## Dialogue (third draft)
 Lines marked * are the client's, unchanged or shortened. Times are plans and will be replaced by the recorded lengths.
 
 | # | Scene | Who | Line |
@@ -39,82 +40,85 @@ Lines marked * are the client's, unchanged or shortened. Times are plans and wil
 | 2 | 1 | Classic | Tyres checked? * |
 | 3 | 1 | Newbie | Umm… * |
 | 4 | 1 | Classic | Fuel stops? Route? Puncture kit? Weather? Emergency contacts? * |
-| 5 | 1 | Classic | Bhai, you're planning a motorcycle trip, not booking an Uber. * |
+| 5 | 1 | Classic | Bhai, you're planning a motorcycle trip, not booking a cab. * |
 | 6 | 2 garage, 0:14 | Classic | Looking clean and being ready are two different things. * |
 | 7 | 2 | Captain | Any bike, same six letters. T-CLOCS. |
-| 8 | 2 T | Captain | Tyres. Pressure when cold, for your load. No cuts or bulges. |
-| 9 | 2 C | Captain | Controls. Throttle snaps back. Clutch smooth. Both brakes bite. |
-| 10 | 2 L | Captain | Lights. All of them. Brake light with each brake. |
-| 11 | 2 O | Captain | Oil and fluids, as your manual says. No leaks. |
-| 12 | 2 C | Captain | Chassis. Chain tension and lube, sprockets, suspension. |
+| 8 | 2 T | Captain | Tyres. Check pressure when they're cold, set for your load. Look for cuts, cracks and bulges. * |
+| 9 | 2 C | Captain | Controls. The throttle snaps back, the clutch is smooth, and both brakes respond. * |
+| 10 | 2 L | Captain | Lights. Headlight, indicators, tail light. Test the brake light with each brake. * |
+| 11 | 2 O | Captain | Oil and brake fluid, the way your manual says. Look underneath for leaks. * |
+| 12 | 2 C | Captain | Chassis. Chain tensioned and lubricated, sprockets, suspension. * |
 | 13 | 2 S | Captain | Stands. They hold firm and spring back. |
-| 14 | 3 packing, 0:50 | Classic | Siliguri ja raha hai ya permanently shift ho raha hai? * |
+| 13a | 2 | Captain | Found a defect? Fix it before you leave. * |
+| 13b | 2 | Classic | Check your bike before it decides to check your patience. * |
+| 14 | 3 packing, 1:00 | Classic | Siliguri ja raha hai ya permanently shift ho raha hai? * |
 | 15 | 3 | Captain | Pack what you need, not what you might. Heavy things low, close and balanced. Straps clear of the chain. |
-| 16 | 4 gear, 1:04 | Captain | Certified helmet. Armour. Gloves. Boots over the ankle. |
-| 17 | 5 plan, 1:10 | Newbie | Maps says I can reach in one day. * |
+| 16 | 4 gear, 1:15 | Captain | Certified helmet, strap fastened. Armour, gloves, boots over the ankle. * |
+| 17 | 5 plan, 1:22 | Newbie | Maps says I can reach in one day. * |
 | 18 | 5 | Classic | Maps doesn't know when your back starts hurting. * |
 | 19 | 5 | Captain | Navigation time is only an estimate. Check the weather, mark fuel and rest stops, share your route, keep an overnight backup. |
-| | 6 departure, 1:25 | on screen | The Classic rider's message: RIDE AT YOUR OWN PACE. CALL ME WHEN YOU STOP. * |
-| 20 | 7 highway, 1:30 | Captain | Ride your own pace, within the limit. |
+| | 6 departure, 1:38 | on screen | The Classic rider's message: RIDE AT YOUR OWN PACE. CALL ME WHEN YOU STOP. * |
+| 20 | 7 highway, 1:43 | Captain | Ride your own pace, within the limit. |
 | 21 | 7 | Captain | Keep a three-second gap. More when conditions get worse. * |
 | 22 | 7 | Captain | Overtake only when it's legal and clear. |
 | 23 | 7 | Captain | Don't linger beside trucks. Slow down before villages and junctions. * |
-| 24 | 8 rest stop, 1:48 | Captain | Stop before you're tired: every ninety minutes to two hours. Chai can't replace sleep. * |
-| 25 | 9 the night, 1:55 | Newbie | I think I should stop for the night. * |
+| 24 | 8 rest stop, 2:03 | Captain | Stop before you're tired: every ninety minutes to two hours. Water, a stretch. Chai can't replace sleep. * |
+| 25 | 9 the night, 2:12 | Newbie | I think I should stop for the night. * |
 | 26 | 9 | Classic | Perfect. Nobody's waiting at Siliguri with a Guinness World Record certificate. * |
-| 27 | 10 arrival, 2:06 | Newbie | Bhai, reached Siliguri. * |
-| 28 | 10 | Classic | Good. Now sleep. |
+| 26a | 9 | Captain | Knowing when to stop is part of being a good rider. * |
+| 27 | 10 arrival, 2:30 | Newbie | Bhai, reached Siliguri. * |
+| 28 | 10 | Classic | Good. Inform your family and get some rest. * |
 | 29 | 10 | Captain | Screenshot this before your first solo ride. * |
-| | 11 checklist, 2:13 | on screen | FIRST SOLO RIDE CHECKLIST, static for 8 seconds; then the logo page, to 2:24 |
+| | 11 checklist, 2:40 | on screen | FIRST SOLO RIDE CHECKLIST, static for 8 seconds; then the logo page, to 2:52 |
 
-253 spoken words: the Captain 160, the two riders 93. Planned length 2:24.
+308 spoken words in 32 lines: the Captain 200, the Classic rider 76, Newbie 32. Planned length 2:52, from the measured speaking rates above; the recordings decide.
 
-**If the recorded voices run over 2:30, cut in this order:** line 6; line 22 (the overtake stays as picture and ticks); line 28. Never shorten a reading beat, a check or the checklist's eight seconds.
+**If the recorded voices run over 2:59, cut in this order:** line 13b; line 6; line 22 (the overtake stays as picture and ticks). Never shorten a reading beat, a check or the checklist's eight seconds.
 
-**Lines of the client's we would put back first if the limit were raised:** "Check your bike before it decides to check your patience."; "If you find a significant defect, get it repaired before departure."; "Knowing when to stop is part of being a good rider."; "Don't turn the remaining kilometres into a race."
+**Lines of the client's still out, in the order we would put them back if the recordings come in short:** "Don't turn the remaining kilometres into a race."; "Your first long-distance ride doesn't begin when you start the engine. It begins with preparation."; "A long-distance ride is not the place to discover that your brakes need servicing."
 
 ## Storyboard
 
-**1. The overconfident beginner (0:00 to 0:14).** The roadside tea stall, intro band from frame 1. Medium two-shot on the bench, helmets on, chai glasses. Newbie holds up his phone: a route card of our own design (no app is copied), a line from KOLKATA to SILIGURI, "ABOUT 550 KM · ROUTE-DEPENDENT". Line 1. The Classic rider puts his glass down, slowly; the groove is cut dead on the glass. Push in for lines 2 and 4: each question pops as a chip beside him and stays (TYRES? FUEL STOPS? ROUTE? PUNCTURE KIT? WEATHER? EMERGENCY CONTACTS?). Newbie lowers the phone with every chip and turns it face down. Line 5; one beat on Newbie.
+**1. The overconfident beginner (0:00 to 0:15).** The roadside tea stall, intro band from frame 1. Medium two-shot on the bench, helmets on, chai glasses. Newbie holds up his phone: a route card of our own design (no app is copied), a line from KOLKATA to SILIGURI, "ABOUT 550 KM · ROUTE-DEPENDENT". Line 1. The Classic rider puts his glass down, slowly; the groove is cut dead on the glass. Push in for lines 2 and 4: each question pops as a chip beside him and stays (TYRES? FUEL STOPS? ROUTE? PUNCTURE KIT? WEATHER? EMERGENCY CONTACTS?). Newbie lowers the phone with every chip and turns it face down. Line 5; one beat on Newbie.
 Sound: stall ambience, a notification, light funk until the glass, then crickets only.
 
-**2. Is your motorcycle ready? (0:14 to 0:50).** A small garage. Newbie polishes the Hunter's tank; the Classic rider takes the cloth out of his hand: line 6. Line 7: for one second the Hunter is flanked by grey outlines of a sport bike, a cruiser and an adventure bike under the same six letters; they fade and the Hunter stays as the example. T-C-L-O-C-S stands as a column at the left edge for the whole scene: the current letter red, finished letters ticked green. One close-up per check, each with a three-item tick list that is shown, not spoken. Green marks a good condition, red a defect, as the brief asks. Where bikes differ the label says SEE YOUR MANUAL, never a value.
+**2. Is your motorcycle ready? (0:15 to 1:00).** A small garage. Newbie polishes the Hunter's tank; the Classic rider takes the cloth out of his hand: line 6. Line 7: for one second the Hunter is flanked by grey outlines of a sport bike, a cruiser and an adventure bike under the same six letters; they fade and the Hunter stays as the example. T-C-L-O-C-S stands as a column at the left edge for the whole scene: the current letter red, finished letters ticked green. One close-up per check, each with a three-item tick list that is shown, not spoken. Green marks a good condition, red a defect, as the brief asks. Where bikes differ the label says SEE YOUR MANUAL, never a value.
 - **T, tyres and wheels (6 s).** A digital gauge pressed on the valve, the display settling; label "COLD TYRES · PRESSURE FOR YOUR LOAD: SEE YOUR MANUAL". The tread with a wear bar highlighted; beside it, small, the same tyre with a cut and a bulge ringed in red. Ticks: PRESSURE · TREAD AND SIDEWALLS · WHEELS.
 - **C, controls (6 s).** Engine off. The throttle twisted and let go: it snaps shut. Clutch lever in and out. Front lever, then rear pedal; a pad with its wear groove. The bar lock to lock. Ticks: THROTTLE · CLUTCH AND BRAKES · STEERING, CABLES, HORN. A small red note: BRAKES FEEL WRONG? STOP. GET IT SERVICED.
 - **L, lights and electrics (5 s).** Headlight, indicators, tail light lighting in turn; from the rear the brake light with the lever, then with the pedal (labels FRONT, REAR). Ticks: ALL LIGHTS · BRAKE LIGHT, BOTH BRAKES · MIRRORS, BATTERY, WIRING.
 - **O, oil and other fluids (5 s).** The oil window with the level between its marks, and a small inset of a dipstick with the same two marks: "WINDOW OR DIPSTICK · AS YOUR MANUAL SAYS". The brake-fluid window above MIN. Under the engine: a dry floor, green; beside it a ringed drip, red, NEEDS ATTENTION. A small chip: LIQUID-COOLED? CHECK COOLANT TOO. (No coolant is shown on the Hunter, which is air-cooled.) Ticks: ENGINE OIL · BRAKE FLUID · NO LEAKS.
 - **C, chassis (5 s).** Engine off, no hand near a moving part: a finger lifts the still chain's lower run, a bracket shows the play, "SLACK: SEE YOUR MANUAL"; a line of lubricant. A good sprocket tooth beside a hooked one, green and red. The rear shock compresses once. Ticks: CHAIN AND SPROCKETS · SUSPENSION · MOUNTS AND BOLTS.
-- **S, stands (5 s).** The side stand down and up, its spring drawn, the bike leaning on it firmly; a centre stand in an inset marked IF FITTED. Ticks: HOLDS THE BIKE · SPRINGS BACK · SWITCH WORKS. Six green ticks; the grey outlines return for a moment with the same six. A last line of text holds for two seconds: FOUND A DEFECT? FIX IT BEFORE YOU LEAVE. THIS DOES NOT REPLACE SERVICING.
+- **S, stands (5 s).** The side stand down and up, its spring drawn, the bike leaning on it firmly; a centre stand in an inset marked IF FITTED. Ticks: HOLDS THE BIKE · SPRINGS BACK · SWITCH WORKS. Six green ticks; the grey outlines return for a moment with the same six. Line 13a over the six ticks, with a small line of text: THIS DOES NOT REPLACE SERVICING. Line 13b: the Classic rider hands the cloth back to Newbie.
 Sound: minimal music, one workshop tick per check, the gauge, the throttle snap, one horn tap, the stand spring.
 
-**3. What should you actually pack? (0:50 to 1:04).** Newbie wheels in the Hunter buried under bags, a pillow strapped on top. Line 14 over the Classic rider's stare; funk. Newbie unpacks: the pile shrinks in three jumps to a neat floor layout in three labelled rows that holds while the Captain speaks. BIKE: tool kit, pressure gauge, inflator, puncture kit, chain lube, torch, cable ties, fuses. YOU: first aid, medicines, water, snacks, rainwear, charger. PAPERS: licence, RC, insurance, PUC, emergency contacts (blank pouches, no real documents). Line 15: a see-through side view of the Hunter, the tail bag sliding low and forward, two equal side bags, green; a ghost bag on the handlebar and a strap trailing at the chain, red crosses. He tugs the straps; nothing moves. Chip: CHECK YOUR LOAD LIMIT · WATERPROOF COVER.
+**3. What should you actually pack? (1:00 to 1:15).** Newbie wheels in the Hunter buried under bags, a pillow strapped on top. Line 14 over the Classic rider's stare; funk. Newbie unpacks: the pile shrinks in three jumps to a neat floor layout in three labelled rows that holds while the Captain speaks. BIKE: tool kit, pressure gauge, inflator, puncture kit, chain lube, torch, cable ties, fuses. YOU: first aid, medicines, water, snacks, rainwear, charger. PAPERS: licence, RC, insurance, PUC, emergency contacts (blank pouches, no real documents). Line 15: a see-through side view of the Hunter, the tail bag sliding low and forward, two equal side bags, green; a ghost bag on the handlebar and a strap trailing at the chain, red crosses. He tugs the straps; nothing moves. Chip: CHECK YOUR LOAD LIMIT · WATERPROOF COVER.
 Sound: buckles, a zip, straps.
 
-**4. Dress for the journey (1:04 to 1:10).** Head-to-toe move up Newbie in the garage, one beat per word of line 16, each item lighting with its label: CERTIFIED FULL-FACE HELMET, STRAP FASTENED · ARMOUR: SHOULDERS, ELBOWS, BACK, HIPS, KNEES · GLOVES · BOOTS OVER THE ANKLE. A rain suit and a warm layer drop onto the bench: RAIN AND COLD: PACKED.
+**4. Dress for the journey (1:15 to 1:22).** Head-to-toe move up Newbie in the garage, one beat per word of line 16, each item lighting with its label: CERTIFIED FULL-FACE HELMET, STRAP FASTENED · ARMOUR: SHOULDERS, ELBOWS, BACK, HIPS, KNEES · GLOVES · BOOTS OVER THE ANKLE. A rain suit and a warm layer drop onto the bench: RAIN AND COLD: PACKED.
 Sound: five soft ticks.
 
-**5. Plan the journey, not just the destination (1:10 to 1:25).** The two of them over the route card, now large. Lines 17 and 18 as a two-shot. Line 19 with the card full screen, an item on each phrase: a weather strip along the route, fuel and rest markers (EXAMPLE), an OFFLINE MAP chip, the route shared with two icons (family, the Classic rider), a bed marker halfway: BACKUP NIGHT STOP. The route runs north through West Bengal with no road names, times or conditions. The Classic rider nods.
+**5. Plan the journey, not just the destination (1:22 to 1:38).** The two of them over the route card, now large. Lines 17 and 18 as a two-shot. Line 19 with the card full screen, an item on each phrase: a weather strip along the route, fuel and rest markers (EXAMPLE), an OFFLINE MAP chip, the route shared with two icons (family, the Classic rider), a bed marker halfway: BACKUP NIGHT STOP. The route runs north through West Bengal with no road names, times or conditions. The Classic rider nods.
 Sound: map ticks; one soft chime on the share.
 
-**6. The departure (1:25 to 1:30).** Dawn. Four quick shots: weather on the phone, a tug on the straps, the fuel gauge, the message from the Classic rider held long enough to read. The Hunter starts; he rolls out of the city.
+**6. The departure (1:38 to 1:43).** Dawn. Four quick shots: weather on the phone, a tug on the straps, the fuel gauge, the message from the Classic rider held long enough to read. The Hunter starts; he rolls out of the city.
 Sound: morning ambience, the Hunter's ignition, the travel theme begins.
 
-**7. Highway riding (1:30 to 1:48).** One continuous ride, four demonstrations, each on its line:
+**7. Highway riding (1:43 to 2:03).** One continuous ride, four demonstrations, each on its line:
 - Line 20: side tracking, steady; a faster car passes and he lets it go. No speed figure.
 - Line 21: behind a car; a roadside post as the reference, a counter "1, 2, 3" from the car passing it to him passing it; the bracket lengthens as a chip appears: MORE WHEN IT'S WET, DARK OR BUSY.
 - Line 22: behind a slow tractor. An oncoming vehicle: he stays back, a red cross on the gap. Road clear, a broken centre line: ticks MIRRORS · BLIND SPOT · SIGNAL, then one clean pass on the right and back to the left. Left-hand traffic.
 - Line 23: high view of a truck with its blind zones shaded; he does not sit beside it, drops back to a wide gap. Then the road enters a village: people at the edge, a parked auto-rickshaw, a side road; he rolls off the throttle before it and passes slowly. Nothing steps out.
 Sound: the Hunter's engine, wind, the travel theme low under the Captain.
 
-**8. Rest before you need it (1:48 to 1:55).** A fuel-station rest area; he parks well clear of the traffic, stand down. Helmet on, he drinks through a straw, stretches, tugs the straps. Line 24. A clock chip: 90 MIN TO 2 H. Six small icons in a row for the fatigue signs, plain graphics: YAWNING · HEAVY EYES · POOR FOCUS · SLOW REACTIONS · MISSED SIGNS · ZONED OUT. No microsleep, no loss of control.
+**8. Rest before you need it (2:03 to 2:12).** A fuel-station rest area; he parks well clear of the traffic, stand down. Seen from behind, he lifts his helmet off and hangs it on the mirror: the back of his head and shoulders only, never his face, in this shot and until the helmet is back on. He drinks water, stretches, tugs the straps. Line 24. A clock chip: 90 MIN TO 2 H. Six small icons in a row for the fatigue signs, plain graphics: YAWNING · HEAVY EYES · POOR FOCUS · SLOW REACTIONS · MISSED SIGNS · ZONED OUT. No microsleep, no loss of control.
 Sound: forecourt ambience.
 
-**9. Knowing when to stop (1:55 to 2:06).** Later, warmer light, another planned stop. He looks at the route card while parked: the distance left, the sun low. He calls: lines 25 and 26, split screen with the Classic rider at the tea stall. On screen for two seconds: KNOWING WHEN TO STOP IS PART OF RIDING WELL. A lodge at dusk, the Hunter locked in its yard, a message to family: STOPPED FOR THE NIGHT. Cut to morning: one tug on the straps, one look at the tyres, he rides out rested.
+**9. Knowing when to stop (2:12 to 2:30).** Later, warmer light, another planned stop. He looks at the route card while parked: the distance left, the sun low. He calls: lines 25 and 26, split screen with the Classic rider at the tea stall. Line 26a over a lodge at dusk, the Hunter locked in its yard, a message to family: STOPPED FOR THE NIGHT. Cut to morning: one tug on the straps, one look at the tyres, he rides out rested.
 Sound: calm music through the night, birds in the morning.
 
-**10. Reaching Siliguri (2:06 to 2:13).** Green country, hills in the distance, a plain sign: SILIGURI. He parks, stand down, calls: lines 27 and 28. A wide shot: he stands beside the Hunter, hand on the tank. No celebration. Line 29.
+**10. Reaching Siliguri (2:30 to 2:40).** Green country, hills in the distance, a plain sign: SILIGURI. He parks, stand down, calls: lines 27 and 28. A wide shot: he stands beside the Hunter, hand on the tank. No celebration. Line 29.
 
-**11. The checklist (2:13 to 2:21, then the logo to 2:24).** One static screen in the series' post look, nothing moving, inside the safe area, for eight seconds:
+**11. The checklist (2:40 to 2:48, then the logo to 2:51).** One static screen in the series' post look, nothing moving, inside the safe area, for eight seconds:
 
 FIRST SOLO RIDE CHECKLIST
 - MOTORCYCLE: Tyres, pressure and wheels · Brakes, controls and mirrors · Lights, horn and battery · Oil, fluids and leaks · Chain, sprockets and suspension · Stands, fuel and scheduled servicing
@@ -145,19 +149,19 @@ The 21 items are the client's, word for word, each with an empty box. With four 
 | Documents: licence, RC, insurance, PUC | Required to be carried in India | Blank pouches on screen |
 | Phone | Only when parked, stand down | As the brief asks |
 
-Also: left-hand traffic in every road shot; no crash, breakdown, diversion or bad weather event; helmets stay on, no eyes behind visors; no raised fist; plates blank; no brand marks; route card and phone screens are our own designs. No riding instructor has reviewed this.
+Also: left-hand traffic in every road shot; no crash, breakdown, diversion or bad weather event; helmets on and no eyes behind visors, with the one exception the client asked for (the rest stop, back to the camera, face never seen); no raised fist; plates blank; no brand marks; route card and phone screens are our own designs. No riding instructor has reviewed this.
 
-## Cut from the brief to reach 2:30
+## Cut from the brief to stay under 3:00
 - Scene 1: "Where?"; the Captain's "Your first long-distance ride doesn't begin when you start the engine."; the title reveal.
-- Scene 2: most of the Captain's sentences (they are the tick lists now); "A long-distance ride is not the place to discover that your brakes need servicing."; "Check your bike before it decides to check your patience."; the healthy-against-damaged comparisons are small insets instead of shots of their own; spokes.
+- Scene 2: the second half of most of the Captain's sentences (they are the tick lists now); "A long-distance ride is not the place to discover that your brakes need servicing."; the healthy-against-damaged comparisons are small insets instead of shots of their own; spokes.
 - Scene 3: the spoken lists; the local test ride after loading; the suspension and tyre-pressure adjustment for load (a chip only).
 - Scene 4: every sentence except the four items; thermal layers, clear visor at night, "delay your departure" (rain and cold are one chip).
 - Scene 5: ten planning points become five markers; "roads where motorcycles are permitted", closures, check-in times, roadside assistance, "build experience with shorter journeys".
 - Scene 6: waking after a full night's sleep, dressing, the family message (the Classic rider's message stays).
 - Scene 7: the sentences on cruising speed, forcing an overtake and defensive riding in general; six demonstrations become four.
 - Scene 8: the meal, the phone call ("Don't turn the remaining kilometres into a race.").
-- Scene 9: the Captain's lines (one sentence stays as text); the check-in at the lodge is one shot.
-- Scene 10: "Inform your family"; the long cinematic arrival.
+- Scene 9: the Captain's second sentence; the check-in at the lodge is one shot.
+- Scene 10: the long cinematic arrival.
 - Scene 11: nothing. The checklist is whole.
 - Thumbnail and production workflow: as the brief says.
 
@@ -167,12 +171,12 @@ Also: left-hand traffic in every road shot; no crash, breakdown, diversion or ba
 - Props: digital gauge, cloth, bags and straps, the packing layout, rain suit, pouch, water bottle.
 - Screens: the route card (three states), the T-CLOCS column and tick lists, the gear labels, the fatigue icons, the checklist.
 - Other vehicles: a car, a tractor, a truck with blind zones, an auto-rickshaw; grey outlines of three bike types.
-- Newbie poses: polishing, wheeling the overloaded bike, unpacking, stretching, drinking through a straw, hand on the tank.
+- Newbie poses: polishing, wheeling the overloaded bike, unpacking, stretching, hand on the tank; and, new for the series, his bare head from behind (hair only; no face, no profile) with the helmet off, drinking from a bottle.
 
-## Open decisions for the client
-0. Decided: one episode under 2:30; the checks are generic for any bike.
-1. Approve or edit the lines.
-2. Intro band from frame 1 (our proposal) or the freeze-frame title.
-3. Helmet stays on at the rest stop (our proposal) or comes off with the face hidden.
-4. "Uber" spoken as written, or "a cab".
-5. Whether the cut material becomes follow-up Reels.
+## Decisions
+Decided by the client (24 December 2026): one episode, under 3:00; generic checks for any bike; the red intro band, no title card; helmet off at the rest stop with the back to the camera; "a cab".
+
+Still open:
+1. Approve or edit the lines of this third draft. Nothing is recorded before that.
+2. The checklist in place of the outro's two closing lines, then the logo page (our proposal).
+3. Whether the cut material becomes follow-up Reels.
