@@ -67,7 +67,7 @@ Lines marked * are the client's, unchanged or shortened. Times are plans and wil
 | 29 | 10 | Captain | Screenshot this before your first solo ride. * |
 | | 11 checklist, 2:13 | on screen | FIRST SOLO RIDE CHECKLIST, static for 8 seconds; then the logo page, to 2:24 |
 
-About 250 spoken words: the Captain 150, the two riders 100. Planned length 2:24.
+253 spoken words: the Captain 160, the two riders 93. Planned length 2:24.
 
 **If the recorded voices run over 2:30, cut in this order:** line 6; line 22 (the overtake stays as picture and ticks); line 28. Never shorten a reading beat, a check or the checklist's eight seconds.
 
