@@ -1,6 +1,6 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {POPS} from './scenes/Chat';
-import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
+import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, GRAB_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
 import {CHAIN_AT, CHAOS_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, WAKE_AT} from './scenes/Meetup';
 import {SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
@@ -85,7 +85,7 @@ export const SFX_CUES: SfxCue[] = [
   ...CHAI_LAND.map((f) => sfx('tea_clink', L('concierge', f), 0.36)), ...SLIDE_AT.map((f) => sfx('ep09_plate', L('concierge', f), 0.34)),
   // 8. the tissue, the rant, the service
   ...[LUNGE_AT[0]].map((f) => sfx('ep09_steps', L('breaking', f) - 6, 0.5)), sfx('ep08_strap', L('breaking', BAGS_DOWN_AT), 0.5), sfx('censor_beep_long', BEEP_AT, 0.4, {duration: 13}),
-  sfx('ep09_steps', L('breaking', SERVE_AT[0]) - 4, 0.4), sfx('ep09_cloth', L('breaking', TAKE_AT), 0.3),
+  sfx('ep09_steps', L('breaking', SERVE_AT[0]) - 4, 0.4), ...GRAB_AT.map((f) => sfx('ep08_strap', L('breaking', f), 0.36)),
   // 9. the call
   sfx('ep09_ring', L('twist', RING_AT) + 2, 0.5, {duration: Math.min(96, voStart('e9_y07_boyfriend') - L('twist', RING_AT) - 4)}),
   sfx('record_scratch', L('twist', SCRATCH_AT), 0.5), sfx('ep09_cloth', L('twist', CLOTH_AT), 0.34), sfx('ep09_tray', L('twist', TRAY_TIP_AT), 0.4), sfx('ep09_lens', L('twist', CAP_AT), 0.44),
