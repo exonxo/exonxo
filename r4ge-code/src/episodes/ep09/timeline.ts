@@ -35,7 +35,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 0. Saturday night chat: the notice, three keen replies, "It's Saturday night."
   chat: [{beat: 'idle', len: 8}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 4}, {line: 'e9_k00_side', gap: 4}, {line: 'e9_l00_here', gap: 4}, {line: 'e9_c00b_saturday', gap: 10}, {beat: 'beat', len: 14}],
   // 1. 5:30 AM: Latif asleep on his bike
-  meet: [{beat: 'card', len: 40}, {beat: 'asleep', len: 36}, {line: 'e9_p01_ontime', gap: 0}, {line: 'e9_p01b_night', gap: 8}, {beat: 'wake', len: 30}],
+  meet: [{beat: 'card', len: 40}, {beat: 'first', len: 40}, {beat: 'cap', len: 44}, {line: 'e9_c03_before', gap: 0}, {line: 'e9_p01_ontime', gap: 8}, {beat: 'others', len: 50}, {beat: 'wait', len: 76},
+    {beat: 'engine', len: 22}, {line: 'e9_r11_her', gap: 0}, {beat: 'milk', len: 44}, {line: 'e9_p13_milkman', gap: 0}, {beat: 'sag', len: 26}],
   // 2. The arrival (kept from the first cut, tightened), the two new lines, the title
   arrival: [{beat: 'approach', len: 30}, {beat: 'details', len: 130}, {beat: 'park', len: 36}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 14}, {beat: 'phone', len: 60}, {line: 'e9_k01_million', gap: 0},
     {line: 'e9_r04_million', gap: 6}, {line: 'e9_p08_unread', gap: 8}, {beat: 'preen', len: 40}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 20}, {beat: 'title', len: 100}],

@@ -152,52 +152,92 @@
   {
    "id": "e9_l00_here",
    "file": "audio/vo/e9_l00_here.wav",
-   "durationSec": 0.91,
-   "durationFrames": 28,
+   "durationSec": 1.43,
+   "durationFrames": 43,
    "words": [
     {
-     "text": "ALREADY",
-     "startSec": 0.0,
-     "endSec": 0.423
+     "text": "I'LL",
+     "startSec": 0.04,
+     "endSec": 0.339
     },
     {
-     "text": "HERE.",
-     "startSec": 0.423,
-     "endSec": 0.87
+     "text": "BE",
+     "startSec": 0.339,
+     "endSec": 0.605
+    },
+    {
+     "text": "THERE",
+     "startSec": 0.605,
+     "endSec": 0.971
+    },
+    {
+     "text": "FIRST.",
+     "startSec": 0.971,
+     "endSec": 1.37
     }
    ],
-   "whisperText": "already here.",
-   "matchScore": 1.0
+   "whisperText": "I will be there first.",
+   "matchScore": 0.938
   },
   {
    "id": "e9_c00b_saturday",
    "file": "audio/vo/e9_c00b_saturday.wav",
-   "durationSec": 1.87,
-   "durationFrames": 57,
+   "durationSec": 2.31,
+   "durationFrames": 70,
    "words": [
     {
-     "text": "LATIF.",
-     "startSec": 0.01,
-     "endSec": 0.41
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.63
     },
     {
-     "text": "IT'S",
+     "text": "IS",
      "startSec": 0.91,
-     "endSec": 1.043
+     "endSec": 1.07
     },
     {
-     "text": "SATURDAY",
-     "startSec": 1.043,
-     "endSec": 1.493
+     "text": "THAT",
+     "startSec": 1.07,
+     "endSec": 1.391
     },
     {
-     "text": "NIGHT.",
-     "startSec": 1.493,
-     "endSec": 1.83
+     "text": "REALLY",
+     "startSec": 1.391,
+     "endSec": 1.825
+    },
+    {
+     "text": "YOU?",
+     "startSec": 1.825,
+     "endSec": 2.26
     }
    ],
-   "whisperText": "Latif, it's Saturday night.",
+   "whisperText": "Latif, is that really you?",
    "matchScore": 1.0
+  },
+  {
+   "id": "e9_c03_before",
+   "file": "audio/vo/e9_c03_before.wav",
+   "durationSec": 1.53,
+   "durationFrames": 46,
+   "words": [
+    {
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.54
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.89,
+     "endSec": 1.227
+    },
+    {
+     "text": "ME?",
+     "startSec": 1.227,
+     "endSec": 1.48
+    }
+   ],
+   "whisperText": "Lateef, before me?",
+   "matchScore": 0.889
   },
   {
    "id": "e9_p01_ontime",
@@ -270,43 +310,49 @@
    "matchScore": 1.0
   },
   {
-   "id": "e9_p01b_night",
-   "file": "audio/vo/e9_p01b_night.wav",
-   "durationSec": 2.03,
-   "durationFrames": 61,
+   "id": "e9_r11_her",
+   "file": "audio/vo/e9_r11_her.wav",
+   "durationSec": 0.58,
+   "durationFrames": 18,
    "words": [
     {
-     "text": "HE'S",
-     "startSec": 0.04,
-     "endSec": 0.312
+     "text": "THAT'S",
+     "startSec": 0.05,
+     "endSec": 0.33
     },
     {
-     "text": "BEEN",
-     "startSec": 0.312,
-     "endSec": 0.552
-    },
-    {
-     "text": "HERE",
-     "startSec": 0.552,
-     "endSec": 0.967
-    },
-    {
-     "text": "SINCE",
-     "startSec": 0.967,
-     "endSec": 1.332
-    },
-    {
-     "text": "LAST",
-     "startSec": 1.332,
-     "endSec": 1.82
-    },
-    {
-     "text": "NIGHT.",
-     "startSec": 1.9,
-     "endSec": 1.99
+     "text": "HER!",
+     "startSec": 0.33,
+     "endSec": 0.54,
+     "interpolated": true
     }
    ],
-   "whisperText": "He's been here since last night.",
+   "whisperText": "That's it.",
+   "matchScore": 0.667
+  },
+  {
+   "id": "e9_p13_milkman",
+   "file": "audio/vo/e9_p13_milkman.wav",
+   "durationSec": 1.18,
+   "durationFrames": 36,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.02,
+     "endSec": 0.333
+    },
+    {
+     "text": "THE",
+     "startSec": 0.333,
+     "endSec": 0.513
+    },
+    {
+     "text": "MILKMAN.",
+     "startSec": 0.513,
+     "endSec": 1.14
+    }
+   ],
+   "whisperText": "That's the milk man.",
    "matchScore": 1.0
   },
   {
