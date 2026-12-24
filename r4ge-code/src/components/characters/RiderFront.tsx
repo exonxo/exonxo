@@ -80,7 +80,9 @@ export type ArmPose =
   | 'seatServe' // seated: setting a glass down on the table
   | 'seatFreeze' // seated: both hands stopped in mid-air above the table
   | 'seatSlowClap' // seated: the slow clap, elbows on the table
-  | 'seatSip'; // seated: the chai glass raised to the chin bar, helmet on
+  | 'seatSip' // seated: the chai glass raised to the chin bar, helmet on
+  | 'pocket' // one hand in the trouser pocket (to take something out or put it away: see `propAt`), the other relaxed
+  | 'boardCall'; // the clipboard kept against the chest in one hand, the other hand up, open palm: "one moment, please"
 
 type Props = {
   look: RiderLook;
@@ -138,6 +140,14 @@ type Props = {
   poseFlip?: boolean;
   /** 'slowClap' / 'seatSlowClap': the palms meet on frames `at + n × period` (defaults 0 and 30). See ./ep09/timing. */
   clap?: ClapTiming;
+  /**
+   * 0..1: the point of a poseFrom → pose blend at which the hands, their props and held items change over
+   * (default 0.5). Near 0 the new pose's item is in the hand from the start of the move (a hand coming out of
+   * a pocket WITH the phone); near 1 the old pose's item stays until the move ends (a cloth carried to the pocket).
+   */
+  propAt?: number;
+  /** V3 riders, standing: extra hip shift (cm, + = viewer's right), knee give (cm) and upper-body lean (deg), added to the pose's own. For steps between marks. */
+  sway?: {hip?: number; crouch?: number; lean?: number};
 };
 
 // ------------------------------------------------------------------ skeleton (cm, origin between feet)
@@ -423,6 +433,12 @@ const POSES: Record<ArmPose, (frame: number, e: number, seated: boolean, x: Pose
     tilt: 5,
   }),
   // ---------------------------------------------------------------- Episode 09
+  pocket: () => ({a: IDLE, b: {u: 8, f: 0, to: [12.4, -98], hand: 'fist', pocket: true}}),
+  boardCall: () => ({
+    a: {u: 13, uf: 0.95, f: 0, to: [12.4, -117], hand: 'fist', z: -0.5},
+    b: {u: 62, f: 150, ff: 0.96, hand: 'open', hr: 0, hs: 1.08, z: 2},
+    two: {z: 0, draw: (c) => <ClipboardHeld c={c} dy={c.dyAt(-117)} only={-1} />},
+  }),
   // (a = viewer-left arm, b = viewer-right arm: the acting hand is b unless `poseFlip`.
   //  No closed fist is ever raised above the shoulder: that is the crew's STOP signal.)
   offer: (frame, e, _s, x) => {
@@ -671,8 +687,9 @@ const lerpAngle = (p: number, q: number, t: number) => {
   return p + d * t;
 };
 
-const pick = <T,>(p: T, q: T, t: number) => (t < 0.5 ? p : q);
-const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
+const mixArm = (p: ArmDef, q: ArmDef, t: number, th = 0.5): ArmDef => {
+  const pick = <T,>(x: T, y: T, _t: number) => (t < th ? x : y);
+  return {
   u: lerp(p.u, q.u, t),
   f: lerpAngle(p.f, q.f, t),
   uf: lerp(p.uf ?? 1, q.uf ?? 1, t),
@@ -687,7 +704,8 @@ const mixArm = (p: ArmDef, q: ArmDef, t: number): ArmDef => ({
   pocket: pick(p.pocket, q.pocket, t),
   pocketFill: pick(p.pocketFill, q.pocketFill, t),
   slot: pick(p.slot, q.slot, t),
-});
+  };
+};
 
 const dir = (angle: number, s: number): V => [Math.sin(rad(angle)) * s, Math.cos(rad(angle))];
 
@@ -749,14 +767,14 @@ const outward = (a: V, b: V, s: number): V => {
 };
 
 /** Clipboard held in both hands, plus the two thumbs that hook over its side edges. */
-const ClipboardHeld: React.FC<{c: TwoCtx; dy: number}> = ({c, dy}) => {
+const ClipboardHeld: React.FC<{c: TwoCtx; dy: number; only?: -1 | 1}> = ({c, dy, only}) => {
   const g = c.look.gloves;
   const gb = isDark(g.base) ? lightOf(g.base, 0.1) : g.base;
   const b = CLIPBOARD.board;
   return (
     <g>
       <Clipboard dy={dy} />
-      {[c.ra, c.rb].map((r) => {
+      {[c.ra, c.rb].filter((r) => only === undefined || r.s === only).map((r) => {
         const x = r.s < 0 ? b.x + 0.6 : b.x + b.w - 0.6;
         return (
           <g key={r.s} transform={`translate(${x} ${r.W[1] - 2.6})`}>
@@ -970,10 +988,10 @@ const Torso: React.FC<{look: RiderLook; sy: number; uid: string}> = ({look, sy, 
 const clampN = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /** V3 blend of two RESOLVED arms: like the pose blend, but a pocketed hand only "pockets" at the ends. */
-const blendArm = (p: ArmDef, q: ArmDef, w: number, s: number): ArmDef => {
+const blendArm = (p: ArmDef, q: ArmDef, w: number, s: number, th = 0.5): ArmDef => {
   const t = clampN(w, 0, 1);
   if (t <= 0) return p;
-  return {...mixArm(p, q, t), habs: lerpAngle(handRotOf(p, s), handRotOf(q, s), t), pocket: t < 0.14 ? p.pocket : t > 0.86 ? q.pocket : false};
+  return {...mixArm(p, q, t, th), habs: lerpAngle(handRotOf(p, s), handRotOf(q, s), t), pocket: t < 0.14 ? p.pocket : t > 0.86 ? q.pocket : false};
 };
 
 /** Episode 09: mirror a pose left to right (`poseFlip`). Arms swap sides; absolute hand angles, leans and turns reverse. */
@@ -1016,6 +1034,8 @@ export const RiderFront: React.FC<Props> = ({
   hold,
   poseFlip = false,
   clap,
+  propAt = 0.5,
+  sway,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -1083,8 +1103,8 @@ export const RiderFront: React.FC<Props> = ({
   const ta = armOf(pTo, to, 'a', -1);
   const fb = armOf(pFrom, from, 'b', 1);
   const tb = armOf(pTo, to, 'b', 1);
-  const a = v3 ? blendArm(fa, ta, t, -1) : {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
-  const b = v3 ? blendArm(fb, tb, t, 1) : {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
+  const a = v3 ? blendArm(fa, ta, t, -1, propAt) : {...mixArm(fa, ta, t, propAt), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
+  const b = v3 ? blendArm(fb, tb, t, 1, propAt) : {...mixArm(fb, tb, t, propAt), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
   // Episode 09: fill the pose's hand slots from `hold` (a hand that takes something becomes a fist or an open palm)
   const withHeld = (d: ArmDef): ArmDef => {
     const h = resolveHeld(d.slot, hold);
@@ -1098,7 +1118,7 @@ export const RiderFront: React.FC<Props> = ({
   const front = fore.filter((r) => (r.def.z ?? 0) >= 0);
   const tilt = headTilt + poseTilt + act.tilt;
   const turn = Math.max(-1, Math.min(1, headTurn + poseTurn + act.turn));
-  const two = t < 0.5 ? from.two : to.two;
+  const two = t < propAt ? from.two : to.two;
   const ctx: TwoCtx = {frame, look, sy, hy, ra, rb, flash, sk, dyAt: (y: number) => warpY(sk, y, seated) - y, hold};
   const kit = kitOf(look);
   const drawForearm = (r: ArmRig) =>
@@ -1109,9 +1129,9 @@ export const RiderFront: React.FC<Props> = ({
   frontItems.sort((p, q) => p.z - q.z);
 
   // V3: hips can shift (weight on one leg, swagger), knees can give, the spine follows
-  const px = v3 && !seated ? sk.hipShift + act.hipShift + act.px + poseHip : 0;
-  const py = v3 && !seated ? act.py + poseCrouch : 0;
-  const spine = v3 && !seated ? sk.spine + act.spine + poseLean : 0;
+  const px = v3 && !seated ? sk.hipShift + act.hipShift + act.px + poseHip + (sway?.hip ?? 0) : 0;
+  const py = v3 && !seated ? act.py + poseCrouch + (sway?.crouch ?? 0) : 0;
+  const spine = v3 && !seated ? sk.spine + act.spine + poseLean + (sway?.lean ?? 0) : 0;
   const ub = v3 ? `translate(${px.toFixed(3)} ${py.toFixed(3)}) rotate(${spine.toFixed(3)} 0 ${sk.hipY})` : undefined;
   const helmetXf = `translate(0 ${sk.headY + hy}) rotate(${tilt} ${HELMET_FRONT_NECK[0]} ${HELMET_FRONT_NECK[1]}) translate(0 ${HELMET_FRONT_NECK[1]}) scale(${sk.helmetScale}) translate(0 ${-HELMET_FRONT_NECK[1]})`;
 
