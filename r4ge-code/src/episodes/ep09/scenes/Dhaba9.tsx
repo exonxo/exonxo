@@ -5,7 +5,7 @@ import {priyaAmused} from '../../../components/characters/v3/Ep09PriyaActing';
 import {Dhaba} from '../../../components/env/Dhaba';
 import {DHABA_TABLE, DhabaTableBack, DhabaTableFront} from '../../../components/env/DhabaTable';
 import {OUTRO, SeriesOutro} from '../../../components/hud/series';
-import {CameraBackpack, CleaningCloth, CuttingChai, HOLD, LuggageArmful, ParathaPlate, SmallBowl, SteelTray, TRAY, TissueBox, WaterBottle} from '../../../components/props/ep09';
+import {CameraBackpack, CleaningCloth, CuttingChai, HOLD, LuggageArmful, ParathaPlate, RolledMat, SmallBowl, SteelTray, TRAY, TailBag, TissueBox, WaterBottle} from '../../../components/props/ep09';
 import {EASE, ramp, shake} from '../../../lib/anim';
 import {COLORS} from '../../../brand/tokens';
 import {LOOK9, type Who9} from '../cast';
@@ -44,10 +44,39 @@ const sx = (who: Who9) => TB.seatX[SEATS.indexOf(who)];
 /** one place at the table: seated by default, `stand` = on his feet behind the bench at the same place */
 type SA = Act & {stand?: boolean; x?: number; dy?: number; hide?: boolean; fo?: number; more?: More};
 type Acts = Partial<Record<Who9, SA>>;
-const Table9: React.FC<{f: number; acts: Acts; dx?: number; children?: React.ReactNode}> = ({f, acts, dx = 0, children}) => {
+/** small life while someone else has the floor: a slow nod, a drift of the helmet, each rider on his own clock */
+const lifeOf = (i: number, f: number) => ({p: 0.1 * bump((((f + i * 41) % 127) + 127) % 127, 0, 18), t: 1.5 * Math.sin(f / 37 + i * 1.7), u: 0.05 * Math.sin(f / 53 + i * 2.3)});
+/** a ceiling fan turning slowly, seen from below the blades */
+const Fan: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M 0 -150 L 0 -6" stroke="#5E5A54" strokeWidth={7} />
+    <g transform="scale(1 0.2)"><g transform={`rotate(${(f * 5.2) % 360})`}>{[0, 120, 240].map((a) => <path key={a} transform={`rotate(${a})`} d="M 10 -13 L 120 -20 Q 134 0 120 20 L 10 13 Z" fill="#8A847B" stroke="#4A4640" strokeWidth={5} />)}</g></g>
+    <ellipse cx={0} cy={0} rx={20} ry={9} fill="#5E5A54" stroke="#3A3733" strokeWidth={3} />
+  </g>
+);
+/** a waiter crossing far behind the bench: a faceless figure in flat colour, a tray at his shoulder */
+const Waiter: React.FC<{f: number; from: number; dir?: 1 | -1}> = ({f, from, dir = 1}) => {
+  const t = (f - from) / 210;
+  if (t < 0 || t > 1) return null;
+  const x = dir > 0 ? mix(-90, 1170, t) : mix(1170, -90, t), bob = 5 * Math.abs(Math.sin((f - from) / 4.2));
+  return (
+    <g transform={`translate(${x.toFixed(1)} ${(1250 - bob).toFixed(1)}) scale(${dir} 1)`} opacity={0.9}>
+      <path d="M -40 0 L -36 -150 Q -34 -186 0 -190 Q 34 -186 36 -150 L 40 0 Z" fill="#A79C8C" stroke="#6B6257" strokeWidth={4} />
+      <path d="M -24 0 L -22 -120 L 22 -120 L 24 0 Z" fill="#C9BFAE" />
+      <circle cx={2} cy={-222} r={30} fill="#7C6654" stroke="#5A4A3D" strokeWidth={4} />
+      <path d="M -28 -232 Q 2 -268 32 -232 Z" fill="#D8D2C6" stroke="#6B6257" strokeWidth={3} />
+      <path d="M 30 -160 L 62 -214" stroke="#A79C8C" strokeWidth={18} strokeLinecap="round" />
+      <ellipse cx={66} cy={-224} rx={46} ry={8} fill="#C9CDD3" stroke="#6C7078" strokeWidth={3} />
+      {[-18, 8, 30].map((gx) => <rect key={gx} x={66 + gx - 6} y={-246} width={12} height={20} rx={2} fill="#B9814F" stroke="#5A4A3D" strokeWidth={2} />)}
+    </g>
+  );
+};
+const Table9: React.FC<{f: number; acts: Acts; dx?: number; still?: boolean; waiter?: [number, 1 | -1][]; children?: React.ReactNode}> = ({f, acts, dx = 0, still, waiter = [], children}) => {
   const one = (who: Who9, i: number) => {
-    const a = acts[who] ?? {};
-    if (a.hide) return null;
+    const a0 = acts[who] ?? {};
+    if (a0.hide) return null;
+    const lf = still || a0.more?.breathe === false ? {p: 0, t: 0, u: 0} : lifeOf(i, f);
+    const a = {...a0, turn: (a0.turn ?? 0) + lf.u, tilt: (a0.tilt ?? 0) + lf.t, pitch: (a0.pitch ?? 0) + lf.p};
     const C = a.stand ? RiderFront : SeatedFront;
     const fo = a.fo ?? i * 5;
     return (
@@ -56,13 +85,24 @@ const Table9: React.FC<{f: number; acts: Acts; dx?: number; children?: React.Rea
       </Place>
     );
   };
+  const cr = acts.CREATOR;
+  const cam = cr && !cr.hide && !cr.stand && !still ? cr : null;
   // whoever is on his feet stands behind the bench: drawn first
   const order = [...SEATS].sort((p, q) => Number(!!acts[q]?.stand) - Number(!!acts[p]?.stand));
   return (
     <AbsoluteFill>
-      <DhabaTableBack frame={f}>{order.map((who) => one(who, SEATS.indexOf(who)))}</DhabaTableBack>
+      <DhabaTableBack frame={f}>
+        <g><Fan f={f} x={236} y={842} /><Fan f={f + 31} x={846} y={842} />{waiter.map(([t, d]) => <Waiter key={t} f={f} from={t} dir={d} />)}</g>
+        {order.map((who) => one(who, SEATS.indexOf(who)))}
+      </DhabaTableBack>
       <DhabaTableFront frame={f} food="none" />
-      <FrameSvg><g transform={`translate(${dx} 0)`}>{children}</g></FrameSvg>
+      <FrameSvg>
+        <g transform={`translate(${dx} 0)`}>
+          {children}
+          {/* the record light on the Creator's helmet camera */}
+          {cam && Math.floor(f / 14) % 2 === 0 ? <circle cx={sx('CREATOR') + CAM_LED[0]} cy={TB.floorY + (cam.dy ?? 0) + CAM_LED[1]} r={5} fill="#FF2A1F" stroke="#FFFFFF" strokeWidth={1.4} /> : null}
+        </g>
+      </FrameSvg>
     </AbsoluteFill>
   );
 };
@@ -71,26 +111,38 @@ const On: React.FC<{x: number; y: number; s?: number; r?: number; sq?: number; c
   <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${(TB.tableScaleAt(y) * s * (2 - sq)).toFixed(3)} ${(TB.tableScaleAt(y) * s * sq).toFixed(3)})`}>{children}</g>
 );
 const Shadow: React.FC<{x: number; y: number; w: number}> = ({x, y, w: ww}) => <ellipse cx={x} cy={y + 2} rx={ww} ry={ww * 0.2} fill="#2A1A10" opacity={0.28} />;
+/** where the light of his helmet camera is, from his seat on the floor line (frame px) */
+const CAM_LED: XY = [10, -142 * TB.pxPerCm];
 const PX = sx('PRIYA');
 const ownChai = (who: Who9): XY => [sx(who) + 48, 1268];
 /** the breakfast on the table. `own` = the men whose own chai still stands at their place */
-const Dress: React.FC<{f: number; own?: Who9[]; steam?: boolean}> = ({f, own = [], steam = true}) => (
+/** a plate at somebody's place: 0 = just served, 1 = half gone, 2 = wiped clean; crumbs once he has started */
+const Plate: React.FC<{f: number; st: number; steam: boolean; seed: number}> = ({f, st, steam, seed}) => (st <= 0 ? <ParathaPlate frame={f} steam={steam} /> : (
+  <g>
+    <ellipse cx={0} cy={-0.6} rx={12.4} ry={4.5} fill="#D5D8DC" stroke="#17181C" strokeWidth={0.9} />
+    <ellipse cx={0} cy={-0.8} rx={9.4} ry={3.2} fill="#BFC4CA" />
+    {st === 1 ? <path d="M -8.6 -1.2 Q -5 -5.4 1.6 -4.2 L 0.4 -0.6 Q -3 1.6 -8 0.4 Z" fill="#E0B978" stroke="#17181C" strokeWidth={0.8} strokeLinejoin="round" /> : null}
+    {[0, 1, 2, 3, 4].map((c) => <circle key={c} cx={((seed * 7 + c * 5.3) % 17) - 6} cy={-1.4 + ((seed + c * 3) % 5) * 0.6} r={0.45} fill="#B98A4A" />)}
+    {[0, 1, 2].map((c) => <circle key={`o${c}`} cx={13.5 + ((seed + c * 4) % 6)} cy={0.6 + c * 0.9} r={0.42} fill="#8F6A3A" />)}
+  </g>
+));
+const Dress: React.FC<{f: number; own?: Who9[]; steam?: boolean; eat?: number; water?: number}> = ({f, own = [], steam = true, eat = 0, water = 0.86}) => (
   <g>
     {SEATS.map((who, i) => (
       <g key={who}>
         <Shadow x={sx(who) - 12} y={1308} w={38} />
-        <On x={sx(who) - 12} y={1304}><ParathaPlate frame={f + i * 9} steam={steam && i % 2 === 0} /></On>
+        <On x={sx(who) - 12} y={1304}><Plate f={f + i * 9} st={Math.min(2, Math.floor(eat * 2 + (i % 3) * 0.34 + (who === 'CAPTAIN' ? 0.5 : 0)))} steam={steam && i % 2 === 0} seed={i} /></On>
         {own.includes(who) ? <><Shadow x={ownChai(who)[0]} y={ownChai(who)[1]} w={11} /><On x={ownChai(who)[0]} y={ownChai(who)[1]}><CuttingChai frame={f + i * 7} steam={steam} seed={i} /></On></> : null}
       </g>
     ))}
-    <Shadow x={PX + 50} y={1270} w={14} /><On x={PX + 50} y={1270}><WaterBottle /></On>
+    <Shadow x={PX + 50} y={1270} w={14} /><On x={PX + 50} y={1270}><WaterBottle level={water} /></On>
     {/* the middle and the near side of the table: what everybody shares */}
     <On x={226} y={1392}><SmallBowl /></On>
     <Shadow x={700} y={1398} w={40} /><On x={700} y={1394}><TissueBox frame={0} /></On>
     <On x={884} y={1388}><SmallBowl /></On>
-    <Shadow x={120} y={1452} w={15} /><On x={120} y={1450}><WaterBottle /></On>
+    <Shadow x={120} y={1452} w={15} /><On x={120} y={1450}><WaterBottle level={Math.max(0.2, 0.86 - 0.5 * eat)} /></On>
     <Shadow x={548} y={1472} w={62} /><On x={548} y={1466} s={1.1}><SteelTray><g transform="translate(-13 0.5)"><ParathaPlate frame={f} steam={false} /></g><g transform="translate(15 2.6)"><SmallBowl /></g><g transform="translate(14 -2.4)"><SmallBowl /></g></SteelTray></On>
-    <Shadow x={960} y={1462} w={15} /><On x={960} y={1460}><WaterBottle /></On>
+    <Shadow x={960} y={1462} w={15} /><On x={960} y={1460}><WaterBottle level={Math.max(0.3, 0.86 - 0.3 * eat)} /></On>
     <On x={330} y={1528}><SmallBowl /></On>
     <Shadow x={812} y={1540} w={44} /><On x={812} y={1536}><ParathaPlate frame={f + 30} steam={false} /></On>
   </g>
@@ -226,12 +278,12 @@ export const ConciergeScene: React.FC = () => {
   const own: Who9[] = ['PLAN', ...(f < UP_AT ? (['CHAPRII', 'CREATOR'] as Who9[]) : [])].filter((x) => !(x === 'PLAN' && tell)) as Who9[];
   const items = (
     <g>
-      <Dress f={f} own={own} />
+      <Dress f={f} own={own} eat={tell ? 0.34 : 0} water={tell ? 0.78 : 0.86} />
       <Gifts f={f} at={f} />
       {flying}{tinks}{arm}
     </g>
   );
-  const set = <Table9 f={f} acts={acts}>{items}</Table9>;
+  const set = <Table9 f={f} acts={acts} waiter={[[ME.from + 6, 1], [FO.from + 40, -1]]}>{items}</Table9>;
   if (f < ME.from) return <Fo s={mix(1.22, 1.3, ramp(f, 0, ME.from, lin))} px={560} py={1190} cy={1010}>{set}</Fo>;
   if (f < UP_AT) return <Fo s={mix(1.85, 1.97, ramp(f, ME.from, UP_AT, lin))} px={632} py={1140} cy={1000}>{set}</Fo>;
   if (f < NO.from) return <Fo s={mix(1.58, 1.68, ramp(f, UP_AT, NO.from, lin))} px={705} py={1160} cy={1000}>{set}</Fo>;
@@ -249,11 +301,28 @@ const ys = (y: number) => (2.4 + (y - 1252) * 0.0026) * 0.96;
 type YP = Act & {who: Who9; x: number; y?: number; fo?: number; more?: More; hide?: boolean};
 type YB = {who: Who9; x: number; y?: number; flip?: boolean; ride?: number};
 const GY = 1506;
-const Yard: React.FC<{f: number; people: YP[]; bikes?: YB[]; children?: React.ReactNode; under?: React.ReactNode}> = ({f, people, bikes = [], children, under}) => (
+/** a sparrow on the forecourt: pecks, looks up, hops now and then */
+const Sparrow: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => {
+  const c = ((f % 76) + 76) % 76;
+  const peck = c < 30 ? Math.abs(Math.sin(c / 2.4)) : 0, hop = c > 52 && c < 62 ? Math.sin(((c - 52) / 10) * Math.PI) : 0;
+  return (
+    <g transform={`translate(${(x + (Math.floor(f / 76) % 3) * 14 + 14 * (c > 52 ? Math.min(1, (c - 52) / 10) : 0)).toFixed(1)} ${(y - 12 * hop).toFixed(1)})`}>
+      <ellipse cx={0} cy={3} rx={13} ry={3} fill="#2A2A2A" opacity={0.18} />
+      <g transform={`rotate(${28 * peck})`}>
+        <ellipse cx={0} cy={-9} rx={13} ry={8.5} fill="#8B6B4A" stroke="#3A2A1C" strokeWidth={2} />
+        <path d="M -11 -10 L -24 -14 L -12 -5 Z" fill="#6B4E33" stroke="#3A2A1C" strokeWidth={1.6} />
+        <circle cx={11} cy={-15} r={6.5} fill="#A07E58" stroke="#3A2A1C" strokeWidth={2} />
+        <path d="M 16 -15 l 7 2 l -7 2 Z" fill="#3A2A1C" />
+      </g>
+    </g>
+  );
+};
+const Yard: React.FC<{f: number; people: YP[]; bikes?: YB[]; children?: React.ReactNode; under?: React.ReactNode; birds?: boolean}> = ({f, people, bikes = [], children, under, birds = true}) => (
   <Dhaba frame={f}>
     {[...bikes].sort((p, q) => (p.y ?? 1430) - (q.y ?? 1430)).map((b) => <Parked key={b.who} who={b.who} f={f} x={b.x} y={b.y ?? 1430} s={ys(b.y ?? 1430) * 0.98} flip={b.flip} ride={b.ride ? {speed: b.ride} : undefined} />)}
     {under}
-    {[...people].filter((p) => !p.hide).sort((p, q) => (p.y ?? GY) - (q.y ?? GY)).map((p, i) => { const fo = p.fo ?? i * 7; return <Stander key={p.who} who={p.who} f={f + fo} x={p.x} y={p.y ?? GY} s={ys(p.y ?? GY)} a={{tic: false, ...p, emote: p.emote ? {...p.emote, at: p.emote.at + fo} : undefined}} more={p.more} />; })}
+    {[...people].filter((p) => !p.hide).sort((p, q) => (p.y ?? GY) - (q.y ?? GY)).map((p, i) => { const fo = p.fo ?? i * 7; const lf = p.more?.breathe === false || p.more?.energy === 0 ? {p: 0, t: 0, u: 0} : lifeOf(i + 2, f); return <Stander key={p.who} who={p.who} f={f + fo} x={p.x} y={p.y ?? GY} s={ys(p.y ?? GY)} a={{tic: false, ...p, turn: p.turn === undefined ? undefined : p.turn + lf.u, tilt: (p.tilt ?? 0) + lf.t * 0.6, emote: p.emote ? {...p.emote, at: p.emote.at + fo} : undefined}} more={p.more} />; })}
+    {birds ? [[962, 1606, 0], [1012, 1632, 23], [70, 1650, 51]].map(([bx, by, o]) => <Sparrow key={o} f={f + o} x={bx} y={by} />) : null}
     {children}
   </Dhaba>
 );
@@ -268,7 +337,9 @@ export const BAGS_DOWN_AT = C8.TU.from + 14;
 export const BEEP_AT = w('breaking', 'p07_rant', 'IDIOTS');
 export const BEEP_END = w('breaking', 'p07_rant', 'FOR');
 export const SERVE_AT = [C8.SE.from + 2, C8.SE.from + 6, C8.SE.from + 10];
-export const TAKE_AT = C8.SE.from + 36;
+/** the three pick his luggage up off the ground beside his bike: the first bag leaves the ground at TAKE_AT (R15 rider), then the mat (Creator), then the second bag (Latif) */
+export const GRAB_AT = [C8.SE.from + 20, C8.SE.from + 27, C8.SE.from + 34];
+export const TAKE_AT = GRAB_AT[0];
 /** where everybody stands in the group shots; the Classic rider's own shots slide the whole yard so that he is in the middle */
 const G8 = {PLAN: 128, CHAPRII: 282, CREATOR: 428, LATIF: 572, PRIYA: 850};
 const TRIO: Who9[] = ['CHAPRII', 'CREATOR', 'LATIF'];
@@ -277,12 +348,13 @@ export const BreakingScene: React.FC = () => {
   const {HA, IG, TI, RU, TU, RA, FR, GE, SE, PK, GR} = C8;
   const RW = (p: string) => w('breaking', 'p07_rant', p);
   const NOB = RW('NOBODY');
-  const GET = w('breaking', 'y14_gethim', 'GET');
+  const GET = w('breaking', 'y14_gethim', 'HELP');
   const CUT_WIDE = HA.from + 30;
   const solo = f < CUT_WIDE || (f >= TU.from && f < NOB);
   const duo = f >= PK.from;
-  const dx = solo ? 214 : 0;
-  // the three: busy with nothing, then the lunge at her, frozen through the rant, then the same lunge at him
+  const srv = f >= SE.from && !duo;
+  const dx = solo ? 214 : srv ? 170 : 0;
+  // the three: busy with nothing, then the lunge at her, frozen through the rant, then the same lunge at his luggage
   const lunge = (i: number) => (f < RU.from ? 0 : back((f - LUNGE_AT[i] + 4) / 13));
   const serve = (i: number) => (f < SE.from ? 0 : back((f - SERVE_AT[i] + 2) / 12));
   const frozen = f >= RU.end && f < SE.from;
@@ -290,14 +362,20 @@ export const BreakingScene: React.FC = () => {
   const askHer = f >= FR.from ? ramp(f, FR.from + 5, FR.from + 12, EASE.inOut) : 0;
   const toHim = f >= NOB - 4 ? ramp(f, NOB - 4, NOB + 6) * (1 - askHer) : 0;
   const snapHim = ramp(f, GET + 8, GET + 16, EASE.out);
-  const item = (who: Who9) => (who === 'CHAPRII' ? {main: f >= TAKE_AT ? null : HOLD.tissuePack()} : who === 'LATIF' ? {main: HOLD.napkin(frozen ? 0 : f)} : {both: HOLD.tissueBox(frozen ? 0 : f, 1)});
+  const item = (who: Who9) => (who === 'CHAPRII' ? {main: HOLD.tissuePack()} : who === 'LATIF' ? {main: HOLD.napkin(frozen ? 0 : f)} : {both: HOLD.tissueBox(frozen ? 0 : f, 1)});
   const three: YP[] = TRIO.map((who, i) => {
-    const x = G8[who as 'CHAPRII'] + dx + 58 * lunge(i) - 52 * serve(i), y = GY + [26, -12, 10][i];
+    const x = G8[who as 'CHAPRII'] + dx + 58 * lunge(i) - 40 * serve(i), y = GY + [26, -12, 10][i];
     const busy = who === 'CHAPRII' ? 'straighten' : who === 'CREATOR' ? 'checkScreen' : 'lookBusy';
     const reach = who === 'CREATOR' ? 'offerBoth' : 'offer';
     if (f < RU.from) return {who, x, y, pose: busy, turn: f < TI.from - 6 ? mix(who === 'CHAPRII' ? 0.1 : 0, 0.55, away) : mix(0.55, 0.62, ramp(f, TI.from, TI.from + 6)), pitch: f >= TI.from ? 0 : 0.1, emote: who === 'LATIF' ? {kind: 'note', at: IG.from + 2, dur: 30, side: 1} : f >= TI.from && who === 'CHAPRII' ? {kind: 'exclaim', at: TI.end - 16, dur: 16, side: -1} : undefined} as YP;
-    const flip = f >= SE.from + i * 4;
-    return {who, x, y, pose: reach, from: busy, k: f < SE.from ? lunge(i) : 1, turn: f < SE.from ? mix(mix(0.5, -0.55, toHim), -0.6, snapHim) : -0.5, pitch: 0.2 * bump(f, SERVE_AT[i] + 6, 16), more: {hold: item(who), poseFlip: flip, energy: frozen ? 0 : 1, breathe: !frozen}} as YP;
+    if (f >= SE.from) {
+      // over-helping: down for a bag, up with it, and look at him for the next order
+      const g = GRAB_AT[i], got = f >= g, up = ramp(f, g, g + 7, EASE.out), bend = bump(f, g - 9, 16);
+      const carry = who === 'CREATOR' ? {pose: 'armful' as const, hold: {both: HOLD.mat()}} : {pose: 'offer' as const, hold: {main: HOLD.tailBag()}};
+      const eager = got ? 0.12 * Math.sin((f - g) / 2.6) * (1 - ramp(f, g + 8, g + 26)) : 0;
+      return {who, x, y: y + 12 * bend, pose: got ? carry.pose : reach, from: 'idle', k: got ? (who === 'CREATOR' ? up : 0.62 * up) : 1 - ramp(f, SE.from, SE.from + 6), turn: got ? -0.55 + eager : -0.3, pitch: 0.7 * bend - 0.1 * up, tilt: 4 * eager, more: {hold: got ? carry.hold : {main: null, both: null}, poseFlip: who === 'LATIF', energy: 1.4}} as YP;
+    }
+    return {who, x, y, pose: reach, from: busy, k: lunge(i), turn: mix(mix(0.5, -0.55, toHim), -0.6, snapHim), more: {hold: item(who), energy: frozen ? 0 : 1, breathe: !frozen}} as YP;
   });
   // she comes out of the dhaba shaking the water off her gloves
   const inK = ramp(f, TI.from - 12, TI.from + 4, EASE.out);
@@ -305,7 +383,7 @@ export const BreakingScene: React.FC = () => {
   let priya: YP;
   if (f < RU.from + 6) priya = {who: 'PRIYA', x: G8.PRIYA + dx, y: mix(1340, GY, inK), hide: f < TI.from - 12, pose: 'calmDown', from: 'idle', k: 0.85 * (1 - ramp(f, TI.end - 8, TI.end + 4)), turn: -0.3 * ramp(f, TI.from + 6, TI.from + 16), pitch: 0.3 * (1 - ramp(f, TI.from + 4, TI.from + 12)), more: {energy: 1}};
   else if (f < GUYS - 4) priya = {who: 'PRIYA', x: G8.PRIYA + dx, pose: 'idle', turn: mix(-0.3, -0.5, ramp(f, TU.from, TU.from + 10)), tilt: -2 * ramp(f, NOB, NOB + 10), more: {energy: 0}};
-  else if (!duo) priya = {who: 'PRIYA', x: G8.PRIYA, pose: palmHim > 0 ? 'offer' : 'handsOnHips', from: palmHim > 0 ? 'handsOnHips' : 'idle', k: palmHim > 0 ? 0.7 * palmHim : ramp(f, GUYS - 4, GUYS + 6), turn: mix(-0.3, -0.62, ramp(f, GET, GET + 8)), tilt: 3 * bump(f, GUYS, 24), more: {poseFlip: palmHim > 0, energy: 0}};
+  else if (!duo) priya = {who: 'PRIYA', x: G8.PRIYA + dx, pose: palmHim > 0 ? 'offer' : 'handsOnHips', from: palmHim > 0 ? 'handsOnHips' : 'idle', k: palmHim > 0 ? 0.7 * palmHim : ramp(f, GUYS - 4, GUYS + 6), turn: mix(-0.3, -0.62, ramp(f, GET, GET + 8)), tilt: 3 * bump(f, GUYS, 24), more: {poseFlip: palmHim > 0, energy: 0}};
   else {
     const am = priyaAmused(f, w('breaking', 'p10_pakoras', 'PAKORAS') + 6, -1, 200);
     priya = {who: 'PRIYA', x: 716, pose: 'handsOnHips', turn: -0.4 + am.headTurn, tilt: am.headTilt * 1.5, pitch: am.headPitch, emote: {kind: 'sparkle', at: GR.from + 3, dur: 27, side: 1}, more: {energy: 0}};
@@ -317,7 +395,7 @@ export const BreakingScene: React.FC = () => {
   const rantPoint = ramp(f, RW('YOU') - 6, RW('YOU') + 2, EASE.out);
   const offered = ramp(f, RW('OFFERED') - 4, RW('OFFERED') + 6);
   const slip = f < TU.from ? 0.8 * bump(f, IG.from + 4, 24) : 0;
-  const takeK = Math.min(ramp(f, SE.from + 20, TAKE_AT, EASE.inOut), 1 - 0.45 * ramp(f, TAKE_AT + 3, TAKE_AT + 13, EASE.inOut));
+  const helped = ramp(f, GRAB_AT[0] + 2, GRAB_AT[0] + 14, EASE.inOut);
   let plan: YP;
   const px0 = G8.PLAN + dx;
   if (f < TU.from) plan = {who: 'PLAN', x: px0, pose: 'armful', turn: f < HA.from ? 0.1 * Math.sin(f / 5) : 0.72, pitch: -0.06 + 0.2 * bump(f, 6, 18), more: {hold: {both: {node: <LuggageArmful frame={f} wobble={1} slip={slip} />}}, energy: f >= IG.from ? 1.5 : 1.2}};
@@ -325,19 +403,27 @@ export const BreakingScene: React.FC = () => {
   else if (f < NOB) plan = {who: 'PLAN', x: px0, pose: 'shrug', from: 'idle', k: Math.max(0.55 * ramp(f, RA.from, RA.from + 8), rantPoint) * (1 - 0.4 * ramp(f, NOB - 22, NOB - 8)), turn: 0.1 * Math.sin((f - RA.from) / 9), tilt: 3 - 6 * bump(f, BEEP_AT, 12), pitch: -0.1 * rantPoint, more: {shrug: 0.5 * bump(f, BEEP_AT - 4, 22)}};
   else if (f < FR.from) plan = {who: 'PLAN', x: px0, pose: 'shrug', from: 'handsOnHips', k: 0.4 + 0.6 * offered, turn: 0.55, tilt: 4};
   else if (f < SE.from + 20) plan = {who: 'PLAN', x: px0, pose: 'handsOnHips', from: 'shrug', k: ramp(f, FR.from + 2, FR.from + 12), turn: mix(0.55, 0.3, ramp(f, SE.from, SE.from + 10)), tilt: 3, pitch: -0.12 * ramp(f, SE.from + 6, SE.from + 16), more: {breathe: f >= GE.from}};
-  else if (!duo) plan = {who: 'PLAN', x: px0, pose: 'offer', from: 'handsOnHips', k: takeK, turn: 0.4, tilt: -4 * ramp(f, TAKE_AT, TAKE_AT + 10), pitch: -0.24 * ramp(f, TAKE_AT, TAKE_AT + 10), more: {hold: {main: f >= TAKE_AT ? HOLD.tissuePack() : null}, energy: 0}};
+  else if (!duo) plan = {who: 'PLAN', x: px0, pose: 'shrug', from: 'handsOnHips', k: 0.75 * helped * (1 - 0.5 * ramp(f, GRAB_AT[2] + 6, GRAB_AT[2] + 14)), turn: 0.45, tilt: -3 * helped, pitch: -0.1 * helped, more: {energy: 0, shrug: 0.4 * bump(f, GRAB_AT[0] + 2, 20)}};
   else {
     const NOW = w('breaking', 'p10_pakoras', 'NOW');
     const lean = ramp(f, NOW - 6, NOW + 6, EASE.inOut) * (1 - ramp(f, GR.from - 2, GR.from + 10, EASE.inOut));
-    plan = {who: 'PLAN', x: 400 + 26 * lean, pose: 'offer', from: 'handsOnHips', k: 0.5, turn: 0.2 + 0.5 * lean, tilt: 9 * lean, pitch: 0.12 * lean, more: {hold: {main: HOLD.tissuePack()}, energy: 0}};
+    plan = {who: 'PLAN', x: 400 + 26 * lean, pose: 'handsOnHips', turn: 0.2 + 0.5 * lean, tilt: 9 * lean, pitch: 0.12 * lean, more: {energy: 0}};
   }
   const people: YP[] = duo ? [plan, priya] : [
     {who: 'CAPTAIN', x: 1010 + dx, y: 1272, hide: solo, pose: 'chai', turn: f >= RA.from ? -0.5 : -0.2},
     plan, ...(solo ? [] : [...three, priya]),
   ];
   // the pile on the ground once he has put it down
-  const pile = f >= TU.from && down >= 0.5 && !duo ? <OnYard x={px0 - 2} y={GY + 44}><LuggageArmful frame={0} wobble={0} /></OnYard> : null;
-  const set = <Yard f={f} people={people} bikes={duo ? [{who: 'PLAN', x: 60, y: 1436}] : [{who: 'PLAN', x: -150 + dx, y: 1436}]} under={pile} />;
+  const pile = f >= TU.from && down >= 0.5 && !duo && !srv ? <OnYard x={px0 + 96} y={GY + 44}><LuggageArmful frame={0} wobble={0} /></OnYard> : null;
+  // the same luggage, laid out where they pick it up
+  const bags = srv ? (
+    <>
+      {f < GRAB_AT[0] ? <OnYard x={452} y={GY + 46}><TailBag shadow /></OnYard> : null}
+      {f < GRAB_AT[1] ? <OnYard x={604} y={GY + 30}><RolledMat shadow /></OnYard> : null}
+      {f < GRAB_AT[2] ? <OnYard x={706} y={GY + 40}><TailBag shadow /></OnYard> : null}
+    </>
+  ) : null;
+  const set = <Yard f={f} people={people} bikes={duo ? [{who: 'PLAN', x: 60, y: 1436}] : [{who: 'PLAN', x: -150 + dx, y: 1436}]} under={<>{pile}{bags}</>} />;
   if (f < CUT_WIDE) return <Focus s={mix(1.72, 1.86, ramp(f, 0, CUT_WIDE, lin))} px={px0 + 20} py={1150} cy={900}>{set}</Focus>;
   if (f < TI.from - 6) return <Focus s={mix(1.3, 1.38, ramp(f, CUT_WIDE, TI.from, lin))} px={400} py={1180} cy={990}>{set}</Focus>;
   if (f < RU.from) return <Focus s={mix(1.95, 2.1, ramp(f, TI.from - 6, RU.from, lin))} px={G8.PRIYA - 30} py={1130} cy={880}>{set}</Focus>;
@@ -365,7 +451,7 @@ export const BreakingScene: React.FC = () => {
   if (f < GE.from - 2) return <Focus s={mix(1.2, 1.25, ramp(f, FR.from, GE.from, lin))} px={520} py={1190} cy={1010}>{set}</Focus>;
   if (f < GET - 2) return <Focus s={mix(1.95, 2.08, ramp(f, GE.from, GET, lin))} px={G8.PRIYA - 40} py={1130} cy={880}>{set}</Focus>;
   if (f < SE.from) return <Focus s={mix(1.2, 1.26, ramp(f, GET - 2, SE.from, lin))} px={520} py={1190} cy={1010}>{set}</Focus>;
-  if (f < PK.from) return <Focus s={mix(1.62, 1.74, ramp(f, SE.from, PK.from, lin))} px={360} py={1160} cy={900}>{set}</Focus>;
+  if (f < PK.from) return <Focus s={mix(1.42, 1.5, ramp(f, SE.from, PK.from, lin))} px={560} py={1240} cy={880}>{set}</Focus>;
   if (f < GR.from) return <Focus s={mix(1.92, 2.04, ramp(f, PK.from, GR.from, lin))} px={556} py={1140} cy={890}>{set}</Focus>;
   return <Focus s={mix(2.5, 2.64, ramp(f, GR.from, GR.end, lin))} px={716} py={1100} cy={880}>{set}</Focus>;
 };
@@ -409,9 +495,9 @@ export const TwistScene: React.FC = () => {
   const ex = (i: number): SA['emote'] => (f < SC.from ? {kind: 'exclaim', at: heard + 4 + i * 3, dur: 26, side: 1} : f >= SK.from ? {kind: 'sweat', at: SINK_AT[i] + 6, dur: 30, side: 1} : undefined);
   const chaprii: SA = !cut
     ? {pose: 'offer', turn: mix(-0.3, -0.62, snapTo(0)), pitch: 0.1 * (1 - snapTo(0)), emote: ex(0), more: {hold: {main: HOLD.cloth()}, poseFlip: true, energy: 0.6 * (1 - snapTo(0))}}
-    : {pose: ask > 0 ? 'wave' : 'seatFreeze', from: ask > 0 ? 'seatFreeze' : 'offer', k: ask > 0 ? 0.42 * ask : stiff, dy: 70 * sink(0), turn: -0.62 + 0.2 * sink(0), tilt: 5 * ask + 6 * sink(0), pitch: 0.12 * ask + 0.6 * sink(0), emote: ex(0), more: {hold: {main: clothFall <= 0 ? HOLD.cloth() : null}, poseFlip: ask <= 0, energy: 0, breathe: false}};
-  const latif: SA = {stand: true, x: LATIF_X, dy: 90 * sink(1), pose: 'carryTray', turn: mix(-0.45, -0.68, snapTo(1)), pitch: (cut ? 0.05 : 0.16) + 0.6 * sink(1), tilt: -5 * sink(1), emote: ex(1), more: {energy: 0, breathe: !cut, hold: {both: {...trayOf(stop(SC.from), 0, 3.6 * tip), r: -14 * tip, dy: 1.6 * tip}}}};
-  const creator: SA = {pose: 'checkScreen', dy: 70 * sink(2), turn: mix(-0.3, -0.66, snapTo(2)), pitch: 0.6 * sink(2), tilt: -6 * sink(2), emote: ex(2), more: {breathe: !cut, energy: cut ? 0 : 1}};
+    : {pose: ask > 0 ? 'wave' : 'seatFreeze', from: ask > 0 ? 'seatFreeze' : 'offer', k: ask > 0 ? 0.42 * ask : stiff, dy: 118 * sink(0), turn: -0.62 + 0.2 * sink(0), tilt: 5 * ask + 6 * sink(0), pitch: 0.12 * ask + 0.6 * sink(0), emote: ex(0), more: {hold: {main: clothFall <= 0 ? HOLD.cloth() : null}, poseFlip: ask <= 0, energy: 0, breathe: false}};
+  const latif: SA = {stand: true, x: LATIF_X, dy: 170 * sink(1), pose: 'carryTray', turn: mix(-0.45, -0.68, snapTo(1)), pitch: (cut ? 0.05 : 0.16) + 0.6 * sink(1), tilt: -5 * sink(1), emote: ex(1), more: {energy: 0, breathe: !cut, hold: {both: {...trayOf(stop(SC.from), 0, 3.6 * tip), r: -14 * tip, dy: 1.6 * tip}}}};
+  const creator: SA = {pose: 'checkScreen', dy: 118 * sink(2), turn: mix(-0.3, -0.66, snapTo(2)), pitch: 0.6 * sink(2), tilt: -6 * sink(2), emote: ex(2), more: {breathe: !cut, energy: cut ? 0 : 1}};
   const answer = ramp(f, CALL_TO - 2, CALL_TO + 7, EASE.out);
   const one = ramp(f, BW('ONE') - 4, BW('ONE') + 6);
   const warm = f >= SU.from - 6 ? priyaAmused(f, SU.from - 2, 1, 200) : {headTilt: 0, headTurn: 0, headPitch: 0};
@@ -448,13 +534,13 @@ export const TwistScene: React.FC = () => {
   });
   const items = (
     <g>
-      <Dress f={f} steam={!cut} />
+      <Dress f={f} steam={!cut} eat={0.6} water={0.56} />
       <Gifts f={f} at={END7} steam={!cut} level={[0.78, 0.78, 0.12]} />
       {f < CALL_FROM ? <PhoneOnTable f={f} on={f >= RI.from - 1} /> : null}
       {cloth}{cap}{hits}
     </g>
   );
-  const set = <Table9 f={f} acts={acts}>{items}</Table9>;
+  const set = <Table9 f={f} acts={acts} still={cut && f < SU.from - 6} waiter={[[-150, -1]]}>{items}</Table9>;
   if (f < CALL_FROM) return <Fo s={mix(1.3, 1.5, ramp(f, 0, CALL_FROM, EASE.inOut))} px={mix(600, PX + 60, ramp(f, 0, CALL_FROM, EASE.inOut))} py={1200} cy={1010}>{set}</Fo>;
   if (f < heard - 2) return <Fo s={mix(2.3, 2.42, ramp(f, CALL_TO, heard, lin))} px={PX + 16} py={1170} cy={990}>{set}</Fo>;
   if (f < SC.from) return <Fo s={mix(1.56, 1.64, ramp(f, heard - 2, SC.from, lin))} px={740} py={1160} cy={1000}>{set}</Fo>;
@@ -568,7 +654,7 @@ export const SupportScene: React.FC = () => {
     const inK = ramp(f, CUT, CUT + 6, EASE.out);
     return (
       <Focus s={mix(4.0, 4.4, ramp(f, CUT, BI.from, lin))} px={B_HIS.x + 26 * kb} py={B_HIS.y - 40 * kb} cy={960}>
-        <Yard f={f} bikes={[{who: 'CHAPRII', ...B_HIS}]} people={[]}>
+        <Yard f={f} bikes={[{who: 'CHAPRII', ...B_HIS}]} people={[]} birds={false}>
           <Place x={B_HIS.x} y={B_HIS.y} s={kb}>
             <DirtyChain clean={clean} />
             {clean > 0.2 ? <path d={`M 2 -40 L ${Math.min(52, -12 + 66 * clean)} ${-40 - Math.min(50, -14 + 66 * clean) * 0.1}`} stroke="#F2F4F7" strokeWidth={1.1} strokeLinecap="round" opacity={0.75} /> : null}
@@ -642,12 +728,13 @@ export const SupportScene: React.FC = () => {
   const lookK = ramp(f, LK.from + 3, LK.from + 11, EASE.inOut);
   const laughK = ramp(f, LAUGH_AT - 2, LAUGH_AT + 6, EASE.out);
   const laughing = f >= LAUGH_AT - 2;
-  const shakeOf = (ph: number) => (laughing ? 11 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9 + ph)) * laughK : 0);
+  const rock = (ph: number) => (laughing ? Math.sin((f - LAUGH_AT) / 4.6 + ph) * laughK : 0);
+  const shakeOf = (ph: number) => (laughing ? 15 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9 + ph)) * laughK : 0);
   const captain: SA = laughing
-    ? {pose: 'laugh', from: 'chai', k: laughK, dy: -shakeOf(0), turn: 0.35, pitch: -0.3 * laughK, tilt: 6 * Math.sin((f - LAUGH_AT) / 4.5), fo: 0, more: {energy: 1.5, shrug: 0.5 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9))}}
+    ? {pose: 'laugh', from: 'chai', k: laughK, dy: -shakeOf(0), turn: 0.35, pitch: -0.2 * laughK + 0.5 * rock(0), tilt: 9 * rock(0.8), fo: 0, more: {energy: 1.5, shrug: 0.5 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9))}}
     : {pose: 'chai', turn: f >= LK.from ? 0.72 * lookK : 0.3};
   const plan: SA = laughing
-    ? {pose: 'laugh', from: 'table', k: laughK, dy: -shakeOf(1.2), turn: f >= BK.from ? mix(-0.35, 0.1, ramp(f, BK.from, BK.from + 6)) : -0.35, pitch: -0.3 * laughK, tilt: -6 * Math.sin((f - LAUGH_AT) / 4.5 + 1), fo: 9, more: {energy: 1.5, shrug: 0.5 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9 + 1.2))}}
+    ? {pose: 'laugh', from: 'table', k: laughK, dy: -shakeOf(1.2), turn: f >= BK.from ? mix(-0.35, 0.1, ramp(f, BK.from, BK.from + 6)) : -0.35, pitch: -0.2 * laughK + 0.5 * rock(2.2), tilt: -9 * rock(3), fo: 9, more: {energy: 1.5, shrug: 0.5 * Math.abs(Math.sin((f - LAUGH_AT) / 1.9 + 1.2))}}
     : {pose: f >= LK.from ? 'table' : 'seatSip', turn: f >= LK.from ? -0.72 * lookK : 0.3, fo: 30, more: {energy: f >= AS.from ? 0 : 1}};
   const dxK = (service || (f >= PA.from && f < AS.from)) ? -150 : 0;
   const acts: Acts = {CAPTAIN: captain, PLAN: plan, PRIYA: priya, CHAPRII: {hide: true}, LATIF: {...latif, hide: dxK !== 0}, CREATOR: creator};
@@ -675,23 +762,27 @@ export const SupportScene: React.FC = () => {
   const payArm = f >= PAY_AT - 12 && f < PAY_AT + 24 ? <Arm who="PRIYA" from={[PX + 40, 1236]} to={ph} wd={28} /> : null;
   const phoneUp = f >= PAY_AT + 16;
   const slapK = Math.max(...SLAP_AT.map((t) => bump(f, t - 1, 7)));
+  // his open hand comes down on the table; everything near it jumps
+  const slapDown = Math.max(...SLAP_AT.map((t) => ramp(f, t - 5, t, EASE.in) * (1 - ramp(f, t + 3, t + 10, EASE.out))));
+  const slapArm = laughing && f < BK.from + 4 ? <Arm who="PLAN" from={[sx('PLAN') + 46, 1232]} to={[sx('PLAN') + 104, mix(1176, 1262, slapDown)]} wd={30} /> : null;
+  const jump = Math.max(...SLAP_AT.map((t) => bump(f, t, 8)));
   const bagX = sx('CREATOR') - 124;
   const items = (
     <g>
-      <Dress f={f} steam={false} />
-      <Gifts f={f} at={END7} steam={false} level={[0.5, 0.6, 0.1]} skip={lifted.map((on, i) => (on ? i : -1))} />
+      <Dress f={f} steam={false} eat={1} water={0.3} />
+      <g transform={`translate(0 ${(-20 * jump).toFixed(1)})`}><Gifts f={f} at={END7} steam={false} level={[0.5, 0.6, 0.1]} skip={lifted.map((on, i) => (on ? i : -1))} /></g>
       <g transform={`translate(${bagX} 1300) scale(${(TB.pxPerCm * 1.02).toFixed(2)} ${(TB.pxPerCm * 1.02 * (1 - 0.06 * bump(f, ZIP_AT, 8))).toFixed(2)})`}><CameraBackpack open={!zip} spill={false} shadow /></g>
       {f >= BILL_AT - 9 ? <Bill x={billAt[0]} y={billAt[1]} r={f < BILL_AT ? -18 * (1 - ramp(f, BILL_AT - 9, BILL_AT)) - 6 : -6} /> : null}
       {f >= PAY_AT - 12 ? <g transform={`translate(${f < PAY_AT ? ph[0] + 6 : BILL_XY[0]} ${f < PAY_AT ? ph[1] + 24 : BILL_XY[1] - 6}) scale(1.5)`}><Notes x={0} y={0} /></g> : null}
       {phoneUp ? null : <PhoneOnTable f={f} on={false} />}
       {phoneUp && f < PAY_AT + 24 ? <PhoneOnTable f={f} on={false} x={ph[0] - 4} y={ph[1] + 18} /> : null}
-      {guardArm}{takeArm}{billArm}{payArm}
+      {guardArm}{takeArm}{billArm}{payArm}{slapArm}
       {laughing ? <><LaughLines f={f} x={sx('CAPTAIN')} y={HEAD_Y} k={laughK} /><LaughLines f={f + 4} x={sx('PLAN')} y={HEAD_Y} k={laughK} /></> : null}
       {slapK > 0 ? <g stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={slapK}>{[-1, 0, 1].map((d) => <path key={d} d={`M ${sx('PLAN') + 70 + d * 26} ${1246 - 8 * slapK} l ${d * 12} ${-16}`} />)}</g> : null}
     </g>
   );
-  const sh = laughing && f < BK.end ? {x: 0, y: -5 * slapK} : {x: 0, y: 0};
-  const set = <Table9 f={f} acts={acts} dx={dxK}>{items}</Table9>;
+  const sh = laughing && f < BK.end ? {x: 0, y: -9 * jump} : {x: 0, y: 0};
+  const set = <Table9 f={f} acts={acts} dx={dxK} waiter={[[SH.from - 10, 1], [NX.from + 20, -1]]}>{items}</Table9>;
   if (f < TAKE_BACK_AT[1] + 8) return <Fo s={mix(2.5, 2.62, ramp(f, BI.from, TAKE_BACK_AT[1] + 8, lin))} px={372} py={1290} cy={1000}>{set}</Fo>;
   if (f < PA.from) return <Fo s={mix(1.86, 2.0, ramp(f, TAKE_BACK_AT[1] + 8, PA.from, lin))} px={PX + 110} py={1190} cy={1000}>{set}</Fo>;
   if (f < AS.from) return <Fo s={mix(2.1, 2.24, ramp(f, PA.from, AS.from, lin))} px={sx('CREATOR') - 60 + dxK} py={1170} cy={980}>{set}</Fo>;
