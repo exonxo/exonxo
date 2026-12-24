@@ -138,7 +138,16 @@ type Props = {
   poseFlip?: boolean;
   /** 'slowClap' / 'seatSlowClap': the palms meet on frames `at + n × period` (defaults 0 and 30). See ./ep09/timing. */
   clap?: ClapTiming;
+  /**
+   * Steer a hand to a point, on top of whatever the pose does with that arm (a = viewer-left arm, b = viewer-right).
+   * `to` = where the middle of the PALM goes, in cm in this rider's own drawn frame: x from his centre line (+ = viewer's right),
+   * y from the floor under him (negative = up; a seated rider is already lowered). `k` 0..1 blends from the pose's arm
+   * to the reaching arm (shoulder fixed, elbow solved, sleeve at full length). Omitted or k = 0: nothing changes.
+   */
+  reach?: {a?: Reach; b?: Reach};
 };
+/** `elbow`: 1 = elbow away from the body (default), -1 = toward it; `fs`: fixed foreshortening of the whole arm (default: by distance) */
+export type Reach = {to: readonly [number, number]; k: number; hand?: HandType; habs?: number; hs?: number; z?: number; elbow?: number; fs?: number};
 
 // ------------------------------------------------------------------ skeleton (cm, origin between feet)
 const HEAD_Y = -164;
@@ -1016,6 +1025,7 @@ export const RiderFront: React.FC<Props> = ({
   hold,
   poseFlip = false,
   clap,
+  reach,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -1083,8 +1093,64 @@ export const RiderFront: React.FC<Props> = ({
   const ta = armOf(pTo, to, 'a', -1);
   const fb = armOf(pFrom, from, 'b', 1);
   const tb = armOf(pTo, to, 'b', 1);
-  const a = v3 ? blendArm(fa, ta, t, -1) : {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
-  const b = v3 ? blendArm(fb, tb, t, 1) : {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
+  const a0 = v3 ? blendArm(fa, ta, t, -1) : {...mixArm(fa, ta, t), habs: lerpAngle(handRotOf(fa, -1), handRotOf(ta, -1), t)};
+  const b0 = v3 ? blendArm(fb, tb, t, 1) : {...mixArm(fb, tb, t), habs: lerpAngle(handRotOf(fb, 1), handRotOf(tb, 1), t)};
+  // Episode 09: `reach` steers a hand to a point of the rider's own drawn frame (undoing the seat drop / the body lean)
+  const reachOf = (d: ArmDef, r: Reach | undefined, s: number): ArmDef => {
+    if (!r || !(r.k > 0)) return d;
+    let tx = r.to[0];
+    let ty = r.to[1];
+    if (seated) ty -= seatDyOf(sk);
+    else if (v3) {
+      const qx = tx - (sk.hipShift + act.hipShift + act.px + poseHip);
+      const qy = ty - (act.py + poseCrouch) - sk.hipY;
+      const an = -rad(sk.spine + act.spine + poseLean);
+      tx = qx * Math.cos(an) - qy * Math.sin(an);
+      ty = sk.hipY + qx * Math.sin(an) + qy * Math.cos(an);
+    }
+    // two-bone IK from the shoulder; a target close to the body shortens both segments (the arm comes toward the camera)
+    const S: V = [s * sk.shoulderX, sk.shoulderY + sy];
+    // the wrist travels in a straight line from where the pose has it to the target
+    const kk = clampN(r.k, 0, 1);
+    const rg = rigArm(d, s, sy, sk);
+    const W0 = add(rg.W, mul(norm(sub(rg.W, rg.E)), 5));
+    const st = sub([lerp(W0[0], tx, kk), lerp(W0[1], ty, kk)], S);
+    const dist = Math.max(0.01, len(st));
+    const PALM = 5;
+    const fs = r.fs ?? clampN((dist / (sk.upper + sk.fore)) * 1.25, 0.6, 1);
+    const L1 = sk.upper * fs;
+    const L2 = sk.fore * fs + PALM * (r.hs ?? 1); // to the middle of the palm
+    const D = clampN(dist, Math.abs(L1 - L2) + 0.05, L1 + L2 - 0.05);
+    const th = deg(Math.atan2(st[0] * s, st[1]));
+    const al = deg(Math.acos(clampN((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1)));
+    // the elbow glides from where the pose has it to where the reach wants it; both segments follow from the points
+    const P = add(S, mul(st, D / dist));
+    const wgt = Math.min(1, kk * 2);
+    const ew = wgt * wgt * (3 - 2 * wgt);
+    const E1 = add(S, mul(dir(th + al * (r.elbow ?? 1), s), L1));
+    const E: V = [lerp(rg.E[0], E1[0], ew), lerp(rg.E[1], E1[1], ew)];
+    const se = sub(E, S);
+    const ep = sub(P, E);
+    const fd = deg(Math.atan2(ep[0] * s, ep[1]));
+    const follow = deg(Math.atan2(-ep[0], ep[1]));
+    return {
+      ...d,
+      u: deg(Math.atan2(se[0] * s, se[1])),
+      uf: len(se) / sk.upper,
+      f: fd,
+      ff: Math.max(0.15, len(ep) - PALM * (r.hs ?? 1)) / sk.fore,
+      to: undefined,
+      hand: ew < 0.5 ? d.hand : r.hand ?? 'fist',
+      habs: lerpAngle(handRotOf(d, s), r.habs ?? follow, ew),
+      hs: lerp(d.hs ?? 1, r.hs ?? 1, ew),
+      z: ew < 0.5 ? d.z : r.z ?? 2,
+      prop: ew < 0.5 ? d.prop : undefined,
+      behind: false,
+      pocket: false,
+    };
+  };
+  const a = reachOf(a0, reach?.a, -1);
+  const b = reachOf(b0, reach?.b, 1);
   // Episode 09: fill the pose's hand slots from `hold` (a hand that takes something becomes a fist or an open palm)
   const withHeld = (d: ArmDef): ArmDef => {
     const h = resolveHeld(d.slot, hold);
