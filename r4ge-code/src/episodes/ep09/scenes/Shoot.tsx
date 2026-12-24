@@ -17,6 +17,11 @@ import {Focus, FrameSvg, Parked, Place, Stander, bt, mix, useSF, w, type Act} fr
  * picture and photographs her bike herself. He is left holding the reflector. Everything at the viewpoint is staged in
  * the set's own pixel space (see VIEWPOINT) and drawn back to front by ground y.
  */
+/* The reflector is only ever in three places: clipped to the tripod, in her fist, between his two hands. These numbers
+ * (set pixels and rider centimetres) make the three meet, measured on stills: change one and re-measure. */
+const HANG = {x: 589, y: 1213};   // centre of the disc while it hangs on the tripod = where her fist finds its rim
+const TAKE_X = 585;                // his ground x when her held disc sits exactly between his hands
+const CARRY_DY = -6.5;              // the disc above the line of his wrists, cm
 const V = VIEWPOINT;
 const LIGHT = 0.6;
 type Slot = {x: number; y: number; s: number};
@@ -29,13 +34,13 @@ export const SHOOT_BIKES: Record<Who9, Slot> = {
 };
 /** Standing places (origin between the feet). */
 const SPOT = {
-  priya: at(690, 1252),
-  cap: at(870, 1336), plan: at(1000, 1370),   // the two who wait, by the Captain's bike
+  priya: at(700, 1344),                       // beside her bike, on the same line as the man who asks
+  cap: at(845, 1336), plan: at(1010, 1372),   // the two who wait, by the Captain's bike
   r15: at(150, 1450), latif: at(84, 1404),    // by their own bikes at the near edge
-  ask: at(490, 1346),                         // where the Creator asks, and takes the reflector
-  out: at(270, 1352),                         // where "Left." ends: out of her picture
-  kit: at(590, 1372),
-  join: at(730, 1280),                        // where she ends up, near the two who wait                         // his pack, and the reflector leaning on it
+  ask: at(470, 1346),                         // where the Creator asks
+  take: at(TAKE_X, 1346),                     // one step from her reach: where he takes the reflector
+  out: at(270, 1346),                         // where "Left." ends: out of her picture
+  join: at(712, 1296),                        // where she ends up, near the two who wait
 };
 /* ---------- staging: a list of things with a ground line, painted far to near ---------- */
 type Item = {y: number; el: React.ReactNode};
@@ -57,9 +62,32 @@ const Stage: React.FC<{f: number; items: Item[]; bikes?: boolean}> = ({f, items,
   return <Viewpoint frame={f} light={LIGHT} noMilestone>{all.map((i) => i.el)}</Viewpoint>;
 };
 
+/* ---------- arm acting: one pose blend at a time, eased, never a pop ---------- */
+type Pose = NonNullable<Act['pose']>;
+type Key = {at: number; pose: Pose; dur?: number};
+/**
+ * The arms at frame f for a list of keys in frame order. Each key blends from the pose before it over `dur` frames
+ * (never under 8), slow out and slow in; a key must not start before the one before it has landed. `settle` is a small
+ * dip of the shoulders as a move starts and a lift as it lands (pass it to `shrug`).
+ */
+const arms = (f: number, keys: Key[]): {pose: Pose; from?: Pose; k?: number; settle: number} => {
+  let i = 0;
+  while (i + 1 < keys.length && f >= keys[i + 1].at) i++;
+  if (i === 0) return {pose: keys[0].pose, settle: 0};
+  const p = (f - keys[i].at) / (keys[i].dur ?? 10);
+  const settle = p < 0.3 ? -0.1 * Math.sin((p / 0.3) * Math.PI) : p >= 1 && p < 1.6 ? 0.08 * Math.sin(((p - 1) / 0.6) * Math.PI) : 0;
+  return {pose: keys[i].pose, from: keys[i - 1].pose, k: EASE.inOut(Math.min(1, Math.max(0, p))), settle};
+};
+const io = (f: number, a: number, b: number) => EASE.inOut(ramp(f, a, b, (t) => t));
+/** a small walking bob: one step every `per` frames */
+const stepBob = (l: number, per = 7, amp = 3) => Math.abs(Math.sin((l * Math.PI) / per)) * amp;
+/** a tremble that is never regular: two rates that drift against each other */
+const shake = (f: number) => Math.sin(f * 1.9) * (0.55 + 0.45 * Math.sin(f * 0.37 + 1));
+
 /* ---------- the reflector and the man left holding it ---------- */
 const DISC = <Reflector anchor="grip" side="gold" d={78} wide={0.9} />;
-const REFLECTOR_HOLD = {both: {node: DISC, w: 58, dy: -9, r: -6}};
+const DISC_R = -6;
+const carried = (node: React.ReactNode, r = DISC_R) => ({both: {node, w: 58, dy: CARRY_DY, r}});
 /**
  * The Creator frozen with the reflector, exactly as she left him: in rider centimetres, origin between his boots, so
  * place it with <Place x y s> (or any transform). `glance` -1..1 turns only the helmet; `tremble` 0..1 shakes the disc
@@ -67,36 +95,17 @@ const REFLECTOR_HOLD = {both: {node: DISC, w: 58, dy: -9, r: -6}};
  */
 export const ReflectorMan: React.FC<{f: number; glance?: number; tremble?: number; sweat?: number}> = ({f, glance = 0, tremble = 0, sweat}) => (
   <RiderFront look={LOOK9.CREATOR} frame={f} pose="offerBoth" headTurn={glance} headTilt={0} tic={false} energy={0} breathe={false}
-    hold={{both: {...REFLECTOR_HOLD.both, r: -6 + Math.sin(f * 1.9) * 1.1 * tremble}}} emote={sweat === undefined ? undefined : {kind: 'sweat', at: sweat, dur: 60}} />
+    hold={carried(DISC, DISC_R + shake(f) * 1.1 * tremble)} emote={sweat === undefined ? undefined : {kind: 'sweat', at: sweat, dur: 60}} />
 );
-const frozen = (f: number, sl: Slot, glance = 0, tremble = 0, sweat?: number, lift = 0): Item => ({
-  y: sl.y,
-  el: <g key="m-frozen"><ViewpointShadow x={sl.x} y={sl.y} s={sl.s} w={46} h={172} light={LIGHT} /><Place x={sl.x} y={sl.y - lift} s={sl.s}><ReflectorMan f={f} glance={glance} tremble={tremble} sweat={sweat} /></Place></g>,
-});
-const disc = (x: number, y: number, s: number, rot: number, order: number): Item => ({y: order, el: <g key="disc" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})`}>{DISC}</g>});
-const pack = prop('pack', at(SPOT.kit.x - 44, SPOT.kit.y + 6), 50, 40, <CameraBackpack open={false} spill={false} />);
-const tripod = prop('tp', at(400, 1410), 140, 60, <Tripod state="open" mount={<CameraSide lens="zoom" anchor="base" />} />);
-const waiters = (f: number, cap: Act = {}, plan: Act = {}, capMore?: More, planMore?: More): Item[] => [
-  man('CAPTAIN', SPOT.cap, f + 4, {pose: 'handsOnHips', turn: -0.45, tic: false, ...cap}, capMore),
-  man('PLAN', SPOT.plan, f + 9, {pose: 'crossed', turn: -0.5, tic: false, ...plan}, planMore),
-];
-const others = (f: number, r15: Act = {}, latif: Act = {}): Item[] => [
-  man('CHAPRII', SPOT.r15, f + 6, {pose: 'idle', turn: 0.5, tic: false, mood: 'worried', ...r15}),
-  man('LATIF', SPOT.latif, f + 12, {pose: 'bottle', turn: 0.3, tic: false, ...latif}),
-];
-const priya = (f: number, a: Act = {}, more?: More, sl: Slot = SPOT.priya, lift = 0): Item => man('PRIYA', sl, f, {pose: 'idle', tic: false, ...a}, more, lift);
-const head = (h: {headTilt: number; headTurn: number; headPitch: number}): Act => ({tilt: h.headTilt, pitch: h.headPitch});
-/** a small walking bob: one step every `per` frames */
-const stepBob = (l: number, per = 7, amp = 3) => Math.abs(Math.sin((l * Math.PI) / per)) * amp;
 
 const SNAP = bt('shoot', 'snap').from;
 /** Shutter and flash (scene frames): she takes one picture. The sound map reads this. */
 export const SHUTTERS = [SNAP + 12];
 /** More cue frames for the sound map (scene frames). */
 export const SHOOT_CUES = {
-  /** she picks the reflector up; he has it in both hands */
-  pick: bt('shoot', 'y11_hold').from + 10, handed: bt('shoot', 'hand').from + 7,
-  /** her phone comes out */
+  /** her glove closes on the rim of the reflector; he has it in both hands and she lets go */
+  pick: bt('shoot', 'y11_hold').from + 10, handed: bt('shoot', 'hand').from - 8,
+  /** her phone comes out of her pocket (off screen: the picture is on him) */
   phone: bt('shoot', 'hand').from + 14,
   /** his shuffle to the left: first and last step */
   shuffle: [w('shoot', 'y12_left', 'LEFT') + 4, w('shoot', 'y12_left', 'PERFECT') + 2] as [number, number],
@@ -104,76 +113,158 @@ export const SHOOT_CUES = {
   walk: w('shoot', 'y04_breakfast', 'BREAKFAST') - 6,
 };
 /** The cuts inside the scene (scene frames). */
-export const SHOOT_CUTS = [bt('shoot', 'y11_hold').from, bt('shoot', 'y12_left').from, SNAP, bt('shoot', 'y04_breakfast').from, bt('shoot', 'frozen').from, bt('shoot', 'p09_useful').from, bt('shoot', 'still').from];
+export const SHOOT_CUTS = [bt('shoot', 'y11_hold').from, bt('shoot', 'hand').from, bt('shoot', 'y12_left').from, SNAP, bt('shoot', 'y04_breakfast').from, bt('shoot', 'frozen').from, bt('shoot', 'p09_useful').from, bt('shoot', 'still').from];
 const flashK = (f: number) => Math.max(0, ...SHUTTERS.map((s) => (f >= s && f < s + 5 ? 0.6 * (1 - (f - s) / 5) : 0)));
+
+/* The scene's hands, in scene frames. Every list runs through the cuts, so an arm is where the last shot left it. */
+const S_ = {
+  K3: bt('shoot', 'k03_shot').from, Y11: bt('shoot', 'y11_hold').from, HA: bt('shoot', 'hand').from, Y12: bt('shoot', 'y12_left').from,
+  Y4: bt('shoot', 'y04_breakfast').from, FR: bt('shoot', 'frozen').from, P9: bt('shoot', 'p09_useful').from, ST: bt('shoot', 'still').from,
+  BIKE: w('shoot', 'k03_shot', 'BIKE'), HOLD: w('shoot', 'y11_hold', 'HOLD'), BR: w('shoot', 'y04_breakfast', 'BREAKFAST'), USE: w('shoot', 'p09_useful', 'USEFUL'),
+};
+const PICK = SHOOT_CUES.pick, HANDED = SHOOT_CUES.handed;
+/** Creator: an open palm at her bike as he asks; back down; both hands out for the disc; then he never lets go. */
+const K_CREATOR: Key[] = [{at: 0, pose: 'idle'}, {at: S_.K3 - 4, pose: 'offer'}, {at: S_.BIKE + 8, pose: 'idle'}, {at: HANDED - 10, pose: 'offerBoth'}];
+/** Captain: hands clasped; the watch on "breakfast"; it stays up until he laughs; down again as they leave. */
+const K_CAPTAIN: Key[] = [{at: 0, pose: 'idle'}, {at: S_.BR - 4, pose: 'watch'}, {at: S_.USE + 5, pose: 'laugh'}, {at: S_.ST, pose: 'idle'}];
+/** Classic: arms crossed; an open hand at the man with the reflector for the whole line; crossed again. */
+const K_PLAN: Key[] = [{at: 0, pose: 'crossed'}, {at: S_.P9 - 4, pose: 'offer'}, {at: S_.USE + 14, pose: 'crossed'}];
+
+/** where the Creator stands, and how high the step lifts him */
+const creatorAt = (f: number): {sl: Slot; lift: number} => {
+  const [s0, s1] = SHOOT_CUES.shuffle;
+  const seg = (a: number, b: number, x0: number, x1: number, per: number) => ({sl: at(mix(x0, x1, ramp(f, a, b)), SPOT.ask.y), lift: f > a && f < b ? stepBob(f - a, per, 3) : 0});
+  if (f < S_.K3 - 3) return seg(0, S_.K3 - 3, 300, SPOT.ask.x, 6);
+  if (f < HANDED - 20) return {sl: SPOT.ask, lift: 0};
+  if (f < HANDED) return seg(HANDED - 20, HANDED - 8, SPOT.ask.x, SPOT.take.x, 6);          // two steps in, for the disc
+  if (f < S_.Y12) return seg(S_.HA + 2, S_.HA + 14, SPOT.take.x, SPOT.ask.x, 6);            // two steps back with it
+  return seg(s0, s1, SPOT.ask.x, SPOT.out.x, 6.5);                                           // "Left."
+};
+type CreatorAct = {turn?: number; pitch?: number; tremble?: number; emote?: Act['emote']};
+const creator = (f: number, o: CreatorAct = {}): Item => {
+  const {sl, lift} = creatorAt(f), A = arms(f, K_CREATOR), has = f >= HANDED;
+  return {
+    y: sl.y - 6, // a hair further than her: the disc she holds out is in front of his chest until his hands have it
+    el: (
+      <g key="m-CREATOR">
+        <ViewpointShadow x={sl.x} y={sl.y} s={sl.s} w={46} h={172} light={LIGHT} />
+        <Place x={sl.x} y={sl.y - lift} s={sl.s}>
+          <RiderFront look={LOOK9.CREATOR} frame={f} pose={A.pose} poseFrom={A.from} poseMix={A.k} shrug={A.settle} headTurn={o.turn ?? 0} headPitch={o.pitch ?? 0} headTilt={0}
+            tic={false} energy={0} breathe={false} emote={o.emote} hold={has ? carried(DISC, DISC_R + shake(f) * 1.1 * (o.tremble ?? 0)) : {both: {node: null, w: mix(112, 62, io(f, HANDED - 9, HANDED))}}} />
+        </Place>
+      </g>
+    ),
+  };
+};
+/** Priya's arms: idle; down to the rim, a beat with her glove on it, out at arm's length; back; later the phone. */
+const priyaArms = (f: number): {a: Act; more: More} => {
+  const grip = {main: {node: f >= PICK && f < HANDED ? DISC : <g />, grip: 'fist' as const, dx: -35, dy: -13, r: DISC_R}};
+  if (f < PICK - 8) return {a: {pose: 'idle'}, more: {energy: 0}};
+  if (f < HANDED) {
+    // reach (8), glove on the rim (3), lift and hold it out (10)
+    const k = f < PICK ? 0.5 * io(f, PICK - 8, PICK) : f < PICK + 3 ? 0.5 : 0.5 + 0.5 * io(f, PICK + 3, PICK + 13);
+    return {a: {pose: 'offer', from: 'idle', k}, more: {poseFlip: true, energy: 0, hold: grip, shrug: f < PICK ? -0.1 * Math.sin(ramp(f, PICK - 8, PICK - 4) * Math.PI) : 0.08 * Math.sin(ramp(f, PICK + 13, PICK + 19) * Math.PI)}};
+  }
+  if (f < HANDED + 10) return {a: {pose: 'idle', from: 'offer', k: io(f, HANDED, HANDED + 10)}, more: {poseFlip: true, energy: 0, hold: grip}};
+  if (f < S_.Y12) return {a: {pose: 'idle'}, more: {energy: 0}};                 // the free hand is at her jacket pocket
+  if (f < S_.Y4) return {a: {pose: 'phone', from: 'idle', k: 0.5 + 0.5 * io(f, S_.Y12, S_.Y12 + 8)}, more: {energy: 0}};   // the phone, on its way up as we cut back
+  return {a: {pose: 'idle', from: 'phone', k: 0.55 + 0.45 * io(f, S_.Y4, S_.Y4 + 8)}, more: {energy: 0}};                  // and the last of its way back down
+};
+const priya = (f: number, a: Act = {}, more?: More, sl: Slot = SPOT.priya, lift = 0): Item => man('PRIYA', sl, f, {pose: 'idle', tic: false, ...a}, more, lift);
+const her = (f: number, a: Act = {}, sl: Slot = SPOT.priya, lift = 0, more?: More): Item => { const P = priyaArms(f); return priya(f, {...P.a, ...a}, {...P.more, ...more}, sl, lift); };
+const captain = (f: number, a: Act = {}, sl: Slot = SPOT.cap, lift = 0): Item => {
+  const A = arms(f, K_CAPTAIN);
+  return man('CAPTAIN', sl, f + 4, {pose: A.pose, from: A.from, k: A.k, turn: -0.45, tic: false, ...a}, {shrug: A.settle, energy: A.pose === 'laugh' ? 1 : 0}, lift);
+};
+const classic = (f: number, a: Act = {}, sl: Slot = SPOT.plan, lift = 0): Item => {
+  const A = arms(f, K_PLAN);
+  return man('PLAN', sl, f + 9, {pose: A.pose, from: A.from, k: A.k, turn: -0.5, tic: false, ...a}, {shrug: A.settle, energy: 0, poseFlip: true}, lift);
+};
+const others = (f: number): Item[] => [
+  man('CHAPRII', SPOT.r15, f + 6, {pose: 'idle', turn: 0.5, tic: false}),
+  man('LATIF', SPOT.latif, f + 12, {pose: 'idle', turn: 0.3, tic: false}),
+];
+/** his kit, set up before the scene starts and never moved: the tripod with the clip arm for the reflector, the pack */
+const TP = at(HANG.x - 62, 1330);
+/** the tripod's plate seen from the centre of the hanging disc, cm */
+const ARM = {x: Math.round((TP.x - HANG.x) / SPOT.priya.s), y: Math.round((TP.y - 133 * TP.s - HANG.y) / SPOT.priya.s)};
+const kit = (hanging: boolean): Item[] => [
+  prop('pack', at(TP.x - 56, 1322), 50, 40, <CameraBackpack open={false} spill={false} />),
+  {
+    y: TP.y,
+    el: (
+      <g key="tp">
+        <ViewpointShadow x={TP.x} y={TP.y} s={TP.s} w={60} h={140} light={LIGHT} opacity={0.8} />
+        <Place x={TP.x} y={TP.y} s={TP.s}><Tripod state="open" mount={<CameraSide lens="zoom" anchor="base" />} /></Place>
+        {/* the clip arm, from the plate to the rim of the disc */}
+        <g transform={`translate(${HANG.x} ${HANG.y}) scale(${SPOT.priya.s.toFixed(3)})`}>
+          <path d={`M ${ARM.x} ${ARM.y} L -12 ${ARM.y} L -12 -37`} fill="none" stroke="#161516" strokeWidth={2.6} strokeLinejoin="round" strokeLinecap="round" />
+          <rect x={-15.5} y={-40} width={7} height={5} rx={1.2} fill="#2C2D31" stroke="#161516" strokeWidth={0.9} />
+          {hanging ? <g transform={`rotate(${DISC_R})`}>{DISC}</g> : null}
+        </g>
+      </g>
+    ),
+  },
+];
+const head = (h: {headTilt: number; headTurn: number; headPitch: number}): Act => ({tilt: h.headTilt, pitch: h.headPitch});
+const bump = (f: number, a: number, len = 10) => (f > a && f < a + len ? Math.sin(((f - a) / len) * Math.PI) : 0);
 
 /* ---------- 6. The photo ---------- */
 export const ShootScene: React.FC = () => {
   const f = useSF();
-  const K3 = bt('shoot', 'k03_shot'), Y11 = bt('shoot', 'y11_hold'), HA = bt('shoot', 'hand'), Y12 = bt('shoot', 'y12_left'), Y4 = bt('shoot', 'y04_breakfast'), FR = bt('shoot', 'frozen'), P9 = bt('shoot', 'p09_useful'), ST = bt('shoot', 'still');
-  const leaning = disc(SPOT.kit.x + 6, SPOT.kit.y - 40 * SPOT.kit.s, SPOT.kit.s, 14, SPOT.kit.y + 1);
+  const {K3, Y11, HA, Y12, Y4, FR, P9, ST, BIKE, USE} = S_;
+  const KIT = kit(f < PICK);
 
-  if (f < Y11.from) {
-    // he hurries over with tripod and camera, the reflector already waiting by his pack: "One quick shot with the bike?"
-    const walk = ramp(f, 0, K3.from - 2, EASE.out);
-    const ask = ramp(f, K3.from - 2, K3.from + 5);
-    const bikeWord = w('shoot', 'k03_shot', 'BIKE');
-    const x = mix(330, SPOT.ask.x, walk);
+  if (f < Y11) {
+    // he hurries over, his kit already set up by her bike: "One quick shot with the bike?" An open palm at it
     return (
-      <Focus s={mix(1.72, 1.8, ramp(f, 0, Y11.from))} px={540} py={1190} cy={900}>
+      <Focus s={mix(1.84, 1.92, ramp(f, 0, Y11))} px={520} py={1250} cy={950}>
         <Stage f={f} items={[
-          priya(f, {turn: mix(0.4, -0.4, ramp(f, 6, 16, EASE.inOut)), ...(f > bikeWord + 6 ? head(priyaAmused(f, bikeWord + 6, -1, 30)) : {})}),
-          man('CREATOR', at(x, SPOT.ask.y), f, ask > 0 ? {pose: 'offer', from: 'tripodCarry', k: ask, turn: 0.35, tic: false, emote: {kind: 'sparkle', at: K3.from + 8, dur: 30}} : {pose: 'tripodCarry', turn: 0.4, tic: false}, {energy: walk < 1 ? 1 : 0.8}, walk < 1 ? stepBob(f) : 0),
-          pack, leaning, tripod, ...waiters(f), ...others(f),
+          her(f, {turn: mix(0.4, -0.4, io(f, 6, 16)), ...(f > BIKE + 6 ? head(priyaAmused(f, BIKE + 6, -1, 30)) : {})}),
+          creator(f, {turn: 0.4, emote: {kind: 'sparkle', at: K3 + 10, dur: 30}}),
+          ...KIT, captain(f), classic(f), ...others(f),
         ]} />
       </Focus>
     );
   }
-  if (f < Y12.from) {
-    // "Sure. Hold this.": she picks his reflector up and holds it out; he takes it in both hands; her own phone comes out
-    const pick = SHOOT_CUES.pick, HOLDW = w('shoot', 'y11_hold', 'HOLD');
-    const out = ramp(f, HOLDW - 4, HOLDW + 4);          // her arm goes out to him
-    const give = ramp(f, HA.from + 1, SHOOT_CUES.handed, EASE.inOut); // the disc crosses over
-    const got = f >= SHOOT_CUES.handed;
-    const phone = ramp(f, SHOOT_CUES.phone, SHOOT_CUES.phone + 8);
-    const P = SPOT.priya, C = SPOT.ask;
-    // the disc: leaning on the pack, then in her hand, then across to his chest
-    const inHand = {x: P.x - 62 * P.s, y: P.y - 116 * P.s}, atChest = {x: C.x, y: C.y - 116 * C.s};
-    const up = ramp(f, pick, pick + 8, EASE.out);
-    const free = f < pick ? leaning : got ? null : disc(mix(mix(SPOT.kit.x + 6, inHand.x, up), atChest.x, give), mix(mix(SPOT.kit.y - 40 * SPOT.kit.s, inHand.y, up), atChest.y, give), mix(mix(SPOT.kit.s, P.s, up), C.s, give), mix(14, -6, Math.max(up * 0.5, give)), mix(P.y + 2, C.y + 2, give));
-    const her: Act = phone > 0
-      ? {pose: 'phone', from: 'idle', k: phone, turn: -0.45, pitch: -0.3 * phone}
-      : f < pick ? {pose: 'idle', turn: -0.4, pitch: f < Y11.from + 12 ? 0.25 * Math.sin(((f - Y11.from) / 12) * Math.PI) : 0}
-      : {pose: 'offer', from: 'idle', k: Math.max(0.35 * up, out) * (1 - give), turn: -0.5};
+  if (f < HA) {
+    // "Sure. Hold this.": she takes his reflector off the clip and holds it out; he comes for it with both hands
     return (
-      <Focus s={mix(2.2, 2.3, ramp(f, Y11.from, Y12.from))} px={590} py={1160} cy={830}>
+      <Focus s={mix(2.24, 2.32, ramp(f, Y11, HA))} px={570} py={1250} cy={930}>
         <Stage f={f} items={[
-          priya(f, her, {poseFlip: f >= pick && phone <= 0, energy: 0}),
-          got ? frozen(f, C, 0.45 * (1 - ramp(f, HA.from + 14, HA.from + 22)), 0) : man('CREATOR', C, f, {pose: 'offerBoth', from: 'offer', k: ramp(f, HOLDW + 2, HA.from + 2), turn: 0.4, tic: false, emote: {kind: 'question', at: HOLDW + 6, dur: 34}}, {energy: 0, hold: {both: {node: null, w: 58}}}),
-          ...(free ? [free] : []), pack, tripod, ...waiters(f),
+          her(f, {turn: -0.45, pitch: 0.28 * bump(f, Y11, 10) + 0.2 * io(f, PICK - 8, PICK) * (1 - io(f, PICK + 3, PICK + 12))}),
+          creator(f, {turn: 0.4, pitch: 0.3 * io(f, HANDED - 12, HANDED - 4), emote: {kind: 'question', at: S_.HOLD + 2, dur: 30}}),
+          ...KIT, captain(f), classic(f),
         ]} />
+      </Focus>
+    );
+  }
+  if (f < Y12) {
+    // on him: two steps back with the thing, a look down at it, a look up at her
+    const l = f - HA;
+    return (
+      <Focus s={mix(2.9, 3.0, ramp(l, 0, 30))} px={470} py={1210} cy={860}>
+        <Stage f={f} items={[her(f), creator(f, {pitch: 0.3 + 0.5 * io(l, 12, 19) - 0.8 * io(l, 22, 29), turn: 0.4 * (1 - io(l, 12, 19)) + 0.6 * io(l, 22, 29), emote: {kind: 'dots', at: HA + 15, dur: 15}}), ...KIT]} />
       </Focus>
     );
   }
   if (f < SNAP) {
-    // "Left. Perfect. Don't move.": he shuffles left with the disc until he is out of her picture
+    // "Left. Perfect. Don't move.": her phone is up; her helmet does the directing. He shuffles left until he is out of her picture
     const [s0, s1] = SHOOT_CUES.shuffle;
-    const go = ramp(f, s0, s1, (t) => t);
     const moving = f >= s0 && f < s1;
-    const DONT = w('shoot', 'y12_left', 'DON');
-    const sl = at(mix(SPOT.ask.x, SPOT.out.x, go), mix(SPOT.ask.y, SPOT.out.y, go));
-    const wave = ramp(f, Y12.from, Y12.from + 5) * (1 - ramp(f, s1 - 4, s1 + 3));
+    const PERF = w('shoot', 'y12_left', 'PERFECT'), DONT = w('shoot', 'y12_left', 'DON');
+    const left = io(f, Y12, Y12 + 6) * (1 - io(f, PERF - 4, PERF + 4));
     return (
-      <Focus s={mix(1.84, 1.92, ramp(f, Y12.from, SNAP))} px={484} py={1190} cy={900}>
+      <Focus s={mix(1.84, 1.92, ramp(f, Y12, SNAP))} px={484} py={1250} cy={950}>
         <Stage f={f} items={[
-          priya(f, wave > 0 ? {pose: 'offer', from: 'phone', k: wave, turn: -0.5} : {pose: 'phone', turn: -0.55, pitch: -0.32}, {poseFlip: wave > 0, energy: wave > 0 ? 1.6 : 0}),
-          frozen(f, sl, moving ? 0.5 : f >= DONT ? 0 : 0.5 * (1 - ramp(f, s1, s1 + 6)), moving ? 0.6 : 0, DONT + 6, moving ? stepBob(f - s0, 5, 4) : 0),
-          pack, tripod, ...waiters(f, {turn: -0.6}, {turn: -0.6}),
+          her(f, {turn: -0.55 * left - 0.2 * (1 - left), tilt: -7 * bump(f, Y12 + 1, 12) - 5 * bump(f, Y12 + 16, 12), pitch: -0.5 * left + 0.3 * bump(f, PERF - 3, 12) - 0.1 * io(f, DONT - 4, DONT + 4)}),
+          creator(f, {turn: moving ? 0.5 : 0.5 * (1 - io(f, s1, s1 + 8)), tremble: 0.6 * io(f, s0, s0 + 6) * (1 - io(f, s1, s1 + 8)) + 0.35 * io(f, DONT, DONT + 10), emote: {kind: 'sweat', at: DONT + 6, dur: 60}}),
+          ...KIT, captain(f, {turn: -0.6}), classic(f, {turn: -0.6}),
         ]} />
       </Focus>
     );
   }
-  if (f < Y4.from) {
+  if (f < Y4) {
     // what her phone sees: her bike, the valley, nobody else. One picture
     const l = f - SNAP, shot = SHUTTERS[0] - SNAP;
     const k = l >= shot ? 1 - ramp(l, shot, shot + 6) * 0.04 : 1;
@@ -193,71 +284,90 @@ export const ShootScene: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  if (f < FR.from) {
-    // the phone goes away and so does she: "Wasn't this supposed to be a breakfast ride?" He has not moved
-    const l = f - Y4.from;
-    const go = ramp(f, SHOOT_CUES.walk, FR.from, (t) => t);
-    const sl = at(mix(SPOT.priya.x, SPOT.join.x, go), mix(SPOT.priya.y, SPOT.join.y, go));
-    const BR = w('shoot', 'y04_breakfast', 'BREAKFAST');
+  const joinK = ramp(f, SHOOT_CUES.walk, FR, (t) => t);
+  const joined = at(mix(SPOT.priya.x, SPOT.join.x, joinK), mix(SPOT.priya.y, SPOT.join.y, joinK));
+  if (f < FR) {
+    // the phone goes back in her pocket and she goes: "Wasn't this supposed to be a breakfast ride?" He has not moved
+    const l = f - Y4;
     return (
-      <Focus s={mix(1.36, 1.4, ramp(l, 0, Y4.len))} px={600} py={1190} cy={900}>
+      <Focus s={mix(1.28, 1.32, ramp(l, 0, FR - Y4))} px={622} py={1190} cy={900}>
         <Stage f={f} items={[
-          priya(f, {pose: 'idle', from: 'phone', k: ramp(l, 2, 12), turn: mix(-0.3, 0.55, ramp(l, 6, 20, EASE.inOut))}, undefined, sl, go > 0 && go < 1 ? stepBob(f - SHOOT_CUES.walk, 7, 3) : 0),
-          frozen(f, SPOT.out, 0.5 * ramp(l, 30, 40) , 0.3),
-          pack, tripod, ...waiters(f, {pose: 'watch', from: 'handsOnHips', k: ramp(f, BR + 4, BR + 12), turn: -0.3, pitch: 0.4 * ramp(f, BR + 4, BR + 12)}, {turn: -0.3}),
+          her(f, {turn: mix(-0.3, 0.55, io(l, 6, 20))}, joined, joinK > 0 && joinK < 1 ? stepBob(f - SHOOT_CUES.walk, 7, 3) : 0),
+          creator(f, {turn: 0.5 * io(l, 30, 40), tremble: 0.3}),
+          ...KIT, captain(f, {turn: -0.3, pitch: 0}), classic(f, {turn: -0.3}),
         ]} />
       </Focus>
     );
   }
-  if (f < P9.from) {
+  if (f < P9) {
     // frozen: only the helmet dares to look, one way, then the other. The disc trembles
-    const l = f - FR.from;
+    const l = f - FR;
     return (
-      <Focus s={mix(2.5, 2.62, ramp(l, 0, FR.len))} px={SPOT.out.x + 40} py={1190} cy={860}>
-        <Stage f={f} items={[frozen(f, SPOT.out, mix(0.6, -0.6, ramp(l, 6, 14, EASE.inOut)) + 1.2 * ramp(l, 22, 30, EASE.inOut), 1, FR.from + 4), pack, tripod]} />
+      <Focus s={mix(2.5, 2.62, ramp(l, 0, P9 - FR))} px={SPOT.out.x + 40} py={1190} cy={860}>
+        <Stage f={f} items={[creator(f, {turn: 0.5 + mix(0.1, -1.1, io(l, 4, 14)) + 1.2 * io(l, 20, 30), tremble: mix(0.3, 1, io(l, 0, 10)), emote: {kind: 'sweat', at: FR + 4, dur: 30}}), ...KIT]} />
       </Focus>
     );
   }
-  if (f < ST.from) {
-    // "First time he's been useful on a shoot.": an open hand at him; the Captain's shoulders go, she has joined them
-    const l = f - P9.from;
-    const USE = w('shoot', 'p09_useful', 'USEFUL');
-    const chuckle = Math.abs(Math.sin((f - USE) * 0.55)) * ramp(f, USE + 6, USE + 12);
-    const am = priyaAmused(f, USE + 6, 1, 40);
+  if (f < ST) {
+    // "First time he's been useful on a shoot.": an open hand at him for the whole line; the Captain's watch comes down into a laugh
+    const l = f - P9;
+    const chuckle = Math.abs(Math.sin((f - USE) * 0.55)) * io(f, USE + 6, USE + 14);
     return (
-      <Focus s={mix(2.1, 2.2, ramp(l, 0, P9.len))} px={880} py={1160} cy={810}>
+      <Focus s={mix(2.1, 2.2, ramp(l, 0, ST - P9))} px={880} py={1160} cy={810}>
         <Stage f={f} items={[
-          priya(f, {turn: 0.4, ...head(am)}, {shrug: 0.4 * chuckle}, SPOT.join),
-          frozen(f, SPOT.out, 0, 0.4), pack, tripod,
-          ...waiters(f, {pose: 'laugh', from: 'handsOnHips', k: ramp(f, USE + 6, USE + 12), turn: mix(-0.4, 0.3, ramp(l, 2, 10)), mood: 'happy'},
-            {pose: 'offer', from: 'crossed', k: ramp(l, 0, 8) * (1 - ramp(f, USE + 16, USE + 26)), turn: -0.5, tilt: -2}, {shrug: 0.5 * chuckle}, {poseFlip: true, shrug: 0.6 * chuckle}),
+          her(f, {turn: 0.4, ...head(priyaAmused(f, USE + 6, 1, 40))}, SPOT.join, 0, {shrug: 0.3 * chuckle}),
+          creator(f, {tremble: 0.4}), ...KIT,
+          captain(f, {turn: mix(-0.3, 0.3, io(l, 2, 12)), mood: 'happy'}), classic(f, {turn: -0.5, tilt: -2}),
         ]} />
       </Focus>
     );
   }
-  // still: everyone heads for the bikes. He is exactly where she left him
-  const l = f - ST.from;
-  const go = ramp(l, 0, ST.len, (t) => t);
-  const walker = (who: Who9, from: Slot, to: Slot, a: Act, ph: number) => man(who, at(mix(from.x, to.x, go), mix(from.y, to.y, go)), f + ph, {tic: false, ...a}, undefined, stepBob(l + ph, 7, 3));
+  // still: everyone heads for the bikes, arms loose. He is exactly where she left him
+  const l = f - ST;
+  const go = ramp(l, 0, 30, (t) => t);
+  const to = (from: Slot, x: number, y: number) => at(mix(from.x, x, go), mix(from.y, y, go));
+  const walker = (who: Who9, from: Slot, x: number, y: number, a: Act, ph: number) => man(who, to(from, x, y), f + ph, {tic: false, ...a}, undefined, stepBob(l + ph, 7, 3));
   return (
     <Focus s={mix(1.1, 1.14, go)} px={540} py={1300} cy={1060}>
       <Stage f={f} items={[
-        walker('PRIYA', SPOT.join, at(700, 1258), {turn: -0.4}, 0),
-        walker('CAPTAIN', SPOT.cap, at(910, 1320), {turn: 0.5}, 3),
-        walker('PLAN', SPOT.plan, at(940, 1410), {turn: -0.6}, 5),
-        walker('CHAPRII', SPOT.r15, at(600, 1400), {turn: 0.6}, 2),
-        walker('LATIF', SPOT.latif, at(120, 1300), {turn: 0.5}, 6),
-        frozen(f, SPOT.out, 0.5 * Math.sin(l / 5), 0.5, ST.from + 6), pack, tripod,
+        her(f, {turn: -0.4}, to(SPOT.join, 690, 1262), stepBob(l, 7, 3)),
+        captain(f, {turn: 0.5}, to(SPOT.cap, 880, 1320), stepBob(l + 3, 7, 3)),
+        classic(f, {turn: -0.6}, to(SPOT.plan, 940, 1410), stepBob(l + 5, 7, 3)),
+        walker('CHAPRII', SPOT.r15, 600, 1400, {turn: 0.6}, 2),
+        walker('LATIF', SPOT.latif, 120, 1300, {turn: 0.5}, 6),
+        creator(f, {turn: 0.5 * Math.sin(l / 5) * io(l, 0, 8), tremble: 0.5, emote: {kind: 'sweat', at: ST + 6, dur: 30}}), ...KIT,
       ]} />
     </Focus>
   );
 };
 
+/* ---------- riders who have stopped put a boot down ---------- */
+type P2 = [number, number];
+/** two-bone IK: the joint between a and b (dir picks the side it bends to) */
+const ik = (a: P2, b: P2, l1: number, l2: number, dir: 1 | -1): P2 => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
+  const t = Math.atan2(dy, dx), c = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  return [a[0] + Math.cos(t + dir * c) * l1, a[1] + Math.sin(t + dir * c) * l1];
+};
+/** a seat with the boot taken off the peg and set on the ground beside the bike (k 0..1; it lifts a little on the way) */
+const grounded = (p: BikePose, k: number): BikePose => {
+  if (k <= 0) return p;
+  const foot: P2 = [mix(p.foot[0], p.hip[0] + 13, k), mix(p.foot[1], -9, k) - 5 * Math.sin(k * Math.PI)];
+  return {...p, foot, knee: ik(p.hip, foot, 40, 51, -1)};
+};
+const poseOf = (who: Who9): BikePose => BIKE[BIKE9[who].variant].pose;
+
 /* ---------- 5 (end). The viewpoint: five park, he rolls in last ---------- */
 const ORDER_IN: Who9[] = ['CAPTAIN', 'PRIYA', 'CREATOR', 'LATIF', 'PLAN'];
 /** Cue frames for the sound map (ride-scene frames): his engine arrives and stops; his helmet drops. */
 export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 30, drop: bt('ride', 'react').from + 3};
-const seatedR15 = (f: number, x: number, k: number, gaze: [number, number], sad: number, emote?: React.ComponentProps<typeof MotoRider>['emote']): Item => {
+const R_ = {
+  ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'r06_twice'), C2: bt('ride', 'c02_sweep'), RE: bt('ride', 'react'),
+  YOU: w('ride', 'c02_sweep', 'YOU'), SWEEP: w('ride', 'c02_sweep', 'SWEEP'), TW: w('ride', 'r06_twice', 'TWICE'),
+};
+/** Captain at the stop: the watch while they wait for him; down as he arrives; an open hand to her from "you're" to "from now on". */
+const K_CAP_STOP: Key[] = [{at: 0, pose: 'idle'}, {at: R_.LA.from + 3, pose: 'watch'}, {at: R_.LA.from + 28, pose: 'idle'}, {at: R_.YOU - 5, pose: 'offer'}, {at: R_.SWEEP + 26, pose: 'idle'}];
+const seatedR15 = (f: number, x: number, k: number, down: number, gaze: [number, number], sad: number, emote?: React.ComponentProps<typeof MotoRider>['emote']): Item => {
   const sl = SHOOT_BIKES.CHAPRII;
   return {
     y: sl.y,
@@ -265,7 +375,8 @@ const seatedR15 = (f: number, x: number, k: number, gaze: [number, number], sad:
       <g key="r15-in">
         <ViewpointShadow x={x + 68 * sl.s} y={sl.y} s={sl.s} w={196} h={120} light={LIGHT} />
         <Place x={x} y={sl.y} s={sl.s}>
-          <MotoRider {...BIKE9.CHAPRII} look={LOOK9.CHAPRII} frame={f} speed={22 * (1 - k)} headlight brakeLight={k > 0.3 && k < 0.995} act={{stop: k > 0.995 ? 1 : 0, gaze, mood: sad > 0.5 ? 'worried' : undefined}} headTilt={10 * sad} emote={emote} />
+          <MotoRider {...BIKE9.CHAPRII} look={LOOK9.CHAPRII} frame={f} speed={22 * (1 - k)} headlight brakeLight={k > 0.3 && k < 0.995} pose={grounded(poseOf('CHAPRII'), down)}
+            act={{stop: k > 0.995 ? 1 : 0, gaze, mood: sad > 0.5 ? 'worried' : undefined}} headTilt={10 * sad} emote={emote} />
         </Place>
       </g>
     ),
@@ -273,11 +384,11 @@ const seatedR15 = (f: number, x: number, k: number, gaze: [number, number], sad:
 };
 export const RideStop: React.FC = () => {
   const f = useSF();
-  const ST = bt('ride', 'stop'), LA = bt('ride', 'last'), R6 = bt('ride', 'r06_twice'), C2 = bt('ride', 'c02_sweep'), RE = bt('ride', 'react');
+  const {ST, LA, R6, C2, RE, SWEEP, TW} = R_;
   if (f < ST.from || f >= RE.end) return null;
   const five = (Object.keys(SHOOT_BIKES) as Who9[]).filter((b) => b !== 'CHAPRII').map((b) => bike(b, f));
   if (f < LA.from) {
-    // five roll in off the road in riding order and park. One place stays empty
+    // five roll in off the road in riding order, stop, and each puts a boot down. One place stays empty
     const l = f - ST.from;
     const items: Item[] = ORDER_IN.map((who, i) => {
       const sl = SHOOT_BIKES[who];
@@ -290,7 +401,8 @@ export const RideStop: React.FC = () => {
           <g key={who}>
             <ViewpointShadow x={x + 68 * sl.s} y={sl.y} s={sl.s} w={196} h={120} light={LIGHT} />
             <Place x={x} y={sl.y} s={sl.s}>
-              <MotoRider {...BIKE9[who]} look={LOOK9[who]} frame={f} speed={30 * (1 - k)} headlight brakeLight={k > 0.3 && !stopped} act={{stop: stopped ? ramp(l, 28 + i * 3, 36 + i * 3) : 0, gaze: stopped ? [-0.6 * ramp(l, 38, 46), 0] : undefined}} />
+              <MotoRider {...BIKE9[who]} look={LOOK9[who]} frame={f} speed={30 * (1 - k)} headlight brakeLight={k > 0.3 && !stopped} pose={grounded(poseOf(who), io(l, 25 + i * 3, 35 + i * 3))}
+                act={{stop: stopped ? ramp(l, 28 + i * 3, 36 + i * 3) : 0, gaze: stopped ? [-0.6 * io(l, 38, 48), 0] : undefined}} />
             </Place>
           </g>
         ),
@@ -305,69 +417,72 @@ export const RideStop: React.FC = () => {
     );
   }
   const sl = SHOOT_BIKES.CHAPRII;
-  const crowd = (cap: Act = {}, her: Act = {}, capMore?: More): Item[] => [
+  const A = arms(f, K_CAP_STOP);
+  // everyone off the bikes but him. Only the Captain's arms act; they run through all three shots
+  const crowd = (cap: Act = {}, her: Act = {}): Item[] => [
     priya(f, {turn: 0.3, ...her}),
-    man('CAPTAIN', SPOT.cap, f + 4, {pose: 'handsOnHips', turn: -0.3, tic: false, ...cap}, capMore),
+    man('CAPTAIN', SPOT.cap, f + 4, {pose: A.pose, from: A.from, k: A.k, turn: -0.3, tic: false, ...cap}, {shrug: A.settle, energy: 0, poseFlip: f >= C2.from}),
     man('PLAN', at(196, 1362), f + 9, {pose: 'crossed', turn: 0.5, tic: false}),
-    man('CREATOR', at(330, 1420), f, {pose: 'camera', turn: 0.3, tic: false}),
-    man('LATIF', SPOT.latif, f + 12, {pose: 'bottle', turn: 0.4, tic: false}),
+    man('CREATOR', at(330, 1420), f, {pose: 'idle', turn: 0.3, tic: false}),
+    man('LATIF', SPOT.latif, f + 12, {pose: 'idle', turn: 0.4, tic: false}),
   ];
   if (f < R6.from) {
-    // the others are off their bikes already; the Captain looks at his watch; one more engine, at last
+    // the Captain looks at his watch; one more engine, at last. He stops and puts a boot down
     const l = f - LA.from;
     const k = ramp(l, 0, 30, EASE.out);
     return (
       <AbsoluteFill>
         <Focus s={mix(1.2, 1.26, ramp(l, 0, LA.len))} px={600} py={1500} cy={1300}>
-          <Stage f={f} bikes={false} items={[...five, seatedR15(f, mix(sl.x - 1150, sl.x, k), k, [0, 0.3 * ramp(l, 30, 38)], 0),
-            ...crowd({pose: l > 12 ? 'watchTap' : 'watch', pitch: 0.5 * (1 - ramp(l, 26, 32)), turn: mix(0.1, -0.2, ramp(l, 26, 32))}, {turn: mix(0.3, 0.1, ramp(l, 10, 20)), pitch: 0.1})]} />
+          <Stage f={f} bikes={false} items={[...five, seatedR15(f, mix(sl.x - 1150, sl.x, k), k, io(l, 27, 37), [0, 0.3 * io(l, 30, 38)], 0),
+            ...crowd({turn: mix(0.1, -0.3, io(l, 24, 32)), pitch: -0.3 * io(l, 24, 32)}, {turn: mix(0.3, 0.1, io(l, 10, 20)), pitch: 0.1})]} />
         </Focus>
       </AbsoluteFill>
     );
   }
-  const SWEEP = w('ride', 'c02_sweep', 'SWEEP');
   if (f >= C2.from - 4 && f < SWEEP - 2) {
-    // the Captain, an open hand towards her: "Priya, you're sweep from now on."
+    // the Captain turns to her, then an open hand towards her: "Priya, you're sweep from now on."
     const l = f - (C2.from - 4);
-    const you = w('ride', 'c02_sweep', 'YOU');
     return (
-      <Focus s={mix(2.2, 2.32, ramp(l, 0, SWEEP - C2.from))} px={800} py={1170} cy={1010}>
-        <Stage f={f} bikes={false} items={[...five, seatedR15(f, sl.x, 1, [0, 0.5], 1),
-          ...crowd({pose: 'offer', from: 'handsOnHips', k: ramp(f, you - 6, you + 2), turn: -0.2, tilt: -2}, {turn: mix(0.2, 0.5, ramp(l, 4, 12)), tilt: 0}, {poseFlip: true, energy: 0.5})]} />
+      <Focus s={mix(2.2, 2.32, ramp(l, 0, SWEEP - C2.from))} px={800} py={1250} cy={1195}>
+        <Stage f={f} bikes={false} items={[...five, seatedR15(f, sl.x, 1, 1, [0, 0.5], 1),
+          ...crowd({turn: -0.5, tilt: -2}, {turn: mix(0.2, 0.5, io(l, 4, 14)), tilt: 0})]} />
       </Focus>
     );
   }
-  // him, in front, on his bike: "She waited for me. Twice." Later the word "sweep" lands on him too
+  // him, in front, on his bike, a boot on the ground: "She waited for me. Twice." Later the word "sweep" lands on him too
   const late = f >= SWEEP - 2;
-  const TW = w('ride', 'r06_twice', 'TWICE');
-  const drop = ramp(f, RE.from + 1, RE.from + 9, EASE.inOut);
-  const sad = late ? 0.5 + 0.5 * drop : 0.5 + 0.5 * ramp(f, TW - 2, TW + 6);
-  const nod = late ? Math.max(0, Math.sin(((f - RE.from - 6) / 10) * Math.PI)) * (f > RE.from + 6 && f < RE.from + 16 ? 1 : 0) : 0;
+  const drop = io(f, RE.from + 1, RE.from + 10);
+  const sad = late ? 0.5 + 0.5 * drop : 0.5 + 0.5 * io(f, TW - 3, TW + 6);
+  const nod = f > RE.from + 6 && f < RE.from + 18 ? Math.pow(Math.sin(((f - RE.from - 6) / 12) * Math.PI), 1.5) : 0; // down quicker than up
   return (
     <Focus s={late ? mix(1.56, 1.62, ramp(f, SWEEP - 2, RE.end)) : mix(1.46, 1.54, ramp(f, R6.from, C2.from))} px={late ? 790 : 760} py={1425} cy={1010}>
       <Stage f={f} bikes={false} items={[...five,
-        seatedR15(f, sl.x, 1, [late ? -0.5 * (1 - drop) : -0.4 * ramp(f, R6.from, R6.from + 8) * (1 - ramp(f, TW - 4, TW + 4)), late ? 0.9 * drop : 0.3 + 0.5 * ramp(f, TW - 2, TW + 6)], sad, late ? {kind: 'sweat', at: SWEEP + 4, dur: 50} : undefined),
-        ...crowd(late ? {pose: 'handsOnHips', turn: -0.2} : {pose: 'crossed', turn: -0.1}, {turn: late ? 0.45 : 0.2, pitch: 0.22 * nod, ...(late ? {} : head(priyaAmused(f, TW + 4, 1, 30)))})]} />
+        seatedR15(f, sl.x, 1, 1, [late ? -0.5 * (1 - drop) : -0.4 * io(f, R6.from, R6.from + 8) * (1 - io(f, TW - 4, TW + 4)), late ? 0.9 * drop : 0.3 + 0.5 * io(f, TW - 3, TW + 6)], sad, late ? {kind: 'sweat', at: SWEEP + 4, dur: 50} : undefined),
+        ...crowd({turn: late ? -0.5 * (1 - io(f, SWEEP + 26, SWEEP + 36)) - 0.2 : -0.1}, {turn: late ? 0.45 : 0.2, pitch: 0.22 * nod, ...(late ? {} : head(priyaAmused(f, TW + 4, 1, 30)))})]} />
     </Focus>
   );
 };
 
 /* ---------- 5 (start). "Stay behind me. I'll show you the lines." ---------- */
-type P2 = [number, number];
-const ik = (a: P2, b: P2, l1: number, l2: number, dir: 1 | -1): P2 => {
-  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
-  const t = Math.atan2(dy, dx), c = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
-  return [a[0] + Math.cos(t + dir * c) * l1, a[1] + Math.sin(t + dir * c) * l1];
+/**
+ * The R15 seat with the chest out by `up` (0..1). `back` (0..1) takes the near hand off the bar and swings it down past
+ * the hip and out behind him: an arc round the shoulder, so the arm never folds through itself, ending below the shoulder.
+ */
+const chestOut = (up: number, back = 0): BikePose => {
+  const p = grounded(BIKE.r15.pose, 1), sh: P2 = [p.shoulder[0] - 20 * up, p.shoulder[1] - 9 * up];
+  let h: P2 = [p.hand[0], p.hand[1]];
+  if (back > 0) {
+    // the drawn shoulder joint sits about 14 cm under the pose's shoulder point: swing round that
+    const c: P2 = [sh[0], sh[1] + 14];
+    const a0 = Math.atan2(h[1] - c[1], h[0] - c[0]), r0 = Math.hypot(h[0] - c[0], h[1] - c[1]);
+    const a = mix(a0, (142 * Math.PI) / 180, back), r = mix(r0, 40, back);
+    h = [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r];
+  }
+  return {...p, shoulder: sh, head: [p.head[0] - 23 * up, p.head[1] - 10 * up], elbow: ik(sh, h, 28, 19, 1), hand: h};
 };
-/** the R15 seat with the chest out by `up` (0..1) and, for the near arm only, the hand taken off the bar towards `hand` */
-const chestOut = (up: number, hand?: P2): BikePose => {
-  const p = BIKE.r15.pose, sh: P2 = [p.shoulder[0] - 20 * up, p.shoulder[1] - 9 * up];
-  const h: P2 = hand ?? [p.hand[0], p.hand[1]];
-  return {...p, shoulder: sh, head: [p.head[0] - 23 * up, p.head[1] - 10 * up], elbow: ik(sh, h, 28, 19, hand ? -1 : 1), hand: h};
-};
-/** a rider on a standing R15, side on; the near arm can leave the bar */
-const Mounted: React.FC<{who: 'PRIYA' | 'CHAPRII'; f: number; up?: number; hand?: P2; gaze?: [number, number]; tilt?: number; emote?: React.ComponentProps<typeof MotoRider>['emote']}> = ({who, f, up = 0, hand, gaze, tilt = 0, emote}) => {
-  const look = LOOK9[who], body = chestOut(up), near = chestOut(up, hand), act = {gaze, stop: 1, idle: 1};
+/** a rider on a standing R15, side on, a boot on the ground; the near arm can leave the bar and open its hand (`open` 0..1) */
+const Mounted: React.FC<{who: 'PRIYA' | 'CHAPRII'; f: number; up?: number; back?: number; open?: number; gaze?: [number, number]; tilt?: number; emote?: React.ComponentProps<typeof MotoRider>['emote']}> = ({who, f, up = 0, back = 0, open = 0, gaze, tilt = 0, emote}) => {
+  const look = LOOK9[who], body = chestOut(up), near = chestOut(up, back), hand = near.hand, act = {gaze, stop: 1, idle: 1};
   const bob = Math.sin(f * 1.7) * 0.35; // the engine is running
   return (
     <g>
@@ -377,12 +492,12 @@ const Mounted: React.FC<{who: 'PRIYA' | 'CHAPRII'; f: number; up?: number; hand?
       <g transform={`translate(0 ${bob})`}>
         <RiderSide look={look} pose={body} frame={f} headTilt={tilt} part="body" {...act} />
         <RiderSide look={look} pose={near} frame={f} headTilt={tilt} part="near" {...act} emote={emote} />
-        {hand ? (
-          // an open glove over the hand that has left the bar: palm and four fingers, pointing back
-          <g transform={`translate(${hand[0].toFixed(1)} ${hand[1].toFixed(1)}) rotate(-8)`} stroke="#161516" strokeWidth={0.9} strokeLinejoin="round">
-            {[-3.3, -1.1, 1.1, 3.3].map((y) => <rect key={y} x={-12.5} y={y - 1.05} width={8} height={2.1} rx={1.05} fill={look.gloves.base} />)}
+        {back > 0 && open > 0 ? (
+          // the glove of that same arm opening as it leaves the bar: the fingers grow out of the fist, pointing back
+          <g transform={`translate(${hand[0].toFixed(1)} ${hand[1].toFixed(1)}) rotate(${(-8 - 60 * (1 - open)).toFixed(1)})`} stroke="#161516" strokeWidth={0.9} strokeLinejoin="round">
+            {[-3.3, -1.1, 1.1, 3.3].map((y) => <rect key={y} x={-4.5 - 8 * open} y={y - 1.05} width={8 * open + 1} height={2.1} rx={1.05} fill={look.gloves.base} />)}
             <rect x={-6} y={-4.6} width={9} height={9.2} rx={2.6} fill={look.gloves.base} />
-            <rect x={-2.5} y={-7} width={2.4} height={4.4} rx={1.2} fill={look.gloves.base} />
+            <rect x={-2.5} y={-4.6 - 2.4 * open} width={2.4} height={4.4} rx={1.2} fill={look.gloves.base} />
           </g>
         ) : null}
       </g>
@@ -394,21 +509,19 @@ export const RideStart: React.FC = () => {
   const R7 = bt('ride', 'r07_lines'), LE = bt('ride', 'leave');
   if (f >= LE.from) return null;
   const sc = MEETPOINT.scaleAt;
-  const BEH = w('ride', 'r07_lines', 'BEHIND'), ILL = w('ride', 'r07_lines', 'I');
-  const up = ramp(f, R7.from - 4, R7.from + 4);
-  const back = ramp(f, BEH - 5, BEH + 2, EASE.out) * (1 - ramp(f, ILL - 4, ILL + 4, EASE.inOut));
-  const p = BIKE.r15.pose;
-  // the open hand stays below the shoulder: a raised fist is this group's stop signal
-  const hand: P2 | undefined = back > 0.02 ? [mix(p.hand[0], p.shoulder[0] - 62, back), mix(p.hand[1], p.shoulder[1] + 8 + 2 * Math.sin(f * 0.7), back)] : undefined;
+  const BEH = w('ride', 'r07_lines', 'BEHIND'), ILL = w('ride', 'r07_lines', 'I'), LINES = w('ride', 'r07_lines', 'LINES');
+  const up = io(f, R7.from - 4, R7.from + 6);
+  // the hand leaves the bar 4 frames before "behind", is out by the word, holds through "me", and is back on the bar for "I'll show you"
+  const back = io(f, BEH - 5, BEH + 9) * (1 - io(f, ILL - 8, ILL + 4));
   const him = {x: 470, y: 1556}, her = {x: 96, y: 1420}, cap = {x: 800, y: 1340};
-  const am = priyaAmused(f, w('ride', 'r07_lines', 'LINES') - 2, 1, 40);
+  const am = priyaAmused(f, LINES - 2, 1, 40);
   return (
     <AbsoluteFill>
       <Focus s={mix(1.3, 1.38, ramp(f, 0, LE.from))} px={470} py={1300} cy={1180}>
         <KolkataMeetPoint frame={f} light={0.38} noTaxi>
-          <Place x={cap.x} y={cap.y} s={sc(cap.y)}><MotoRider {...BIKE9.CAPTAIN} look={LOOK9.CAPTAIN} frame={f} speed={0} headlight act={{stop: 0, gaze: [-0.5, 0]}} /></Place>
+          <Place x={cap.x} y={cap.y} s={sc(cap.y)}><MotoRider {...BIKE9.CAPTAIN} look={LOOK9.CAPTAIN} frame={f} speed={0} headlight pose={grounded(poseOf('CAPTAIN'), 1)} act={{stop: 0, gaze: [-0.5, 0]}} /></Place>
           <Place x={her.x} y={her.y} s={sc(her.y)}><Mounted who="PRIYA" f={f} gaze={[0.35 * back, 0]} tilt={-am.headTilt * 0.8} /></Place>
-          <Place x={him.x} y={him.y} s={sc(him.y)}><Mounted who="CHAPRII" f={f} up={up} hand={hand} gaze={[-0.7 * back, -0.25 * up]} emote={{kind: 'sparkle', at: w('ride', 'r07_lines', 'SHOW'), dur: 34}} /></Place>
+          <Place x={him.x} y={him.y} s={sc(him.y)}><Mounted who="CHAPRII" f={f} up={up} back={back} open={io(back, 0.1, 0.6)} gaze={[-0.7 * back, -0.25 * up]} emote={{kind: 'sparkle', at: w('ride', 'r07_lines', 'SHOW'), dur: 34}} /></Place>
         </KolkataMeetPoint>
       </Focus>
     </AbsoluteFill>
