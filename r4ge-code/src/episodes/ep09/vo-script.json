@@ -143,20 +143,21 @@
    "id": "e9_r04_million",
    "who": "CHAPRII",
    "scene": "arrival",
-   "text": "I also have one million.",
-   "caption": "I ALSO HAVE ONE MILLION.",
+   "text": "I also have followers.",
+   "caption": "I ALSO HAVE FOLLOWERS.",
    "highlight": [
-    "ONE MILLION."
+    "FOLLOWERS."
    ]
   },
   {
    "id": "e9_p08_unread",
    "who": "PLAN",
    "scene": "arrival",
-   "text": "Unread messages don't count.",
-   "caption": "UNREAD MESSAGES DON'T COUNT.",
+   "text": "Loan recovery agents don't count.",
+   "caption": "LOAN RECOVERY AGENTS DON'T COUNT.",
    "highlight": [
-    "UNREAD"
+    "RECOVERY",
+    "AGENTS"
    ]
   },
   {

@@ -69,7 +69,7 @@ TTS_RESPELL: dict[str, str] = {
     "e9_r08_ride": "Does he, ride?",
     "e9_r09_rain": "It might rain.",
     "e9_c02_sweep": "Priya... you are sweep from now on.",
-    "e9_p08_unread": "Unread messages do not count.",
+    "e9_p08_unread": "Loan recovery agents do not count.",
     "e9_k04_storage": "Storage, full.",
     "e9_p01_ontime": "So this is what it takes, to get you here on time?",
 }
