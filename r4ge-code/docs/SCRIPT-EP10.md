@@ -41,7 +41,7 @@ Lines marked * are the client's, unchanged or shortened. Times are plans and wil
 | 3 | 1 | Newbie | Umm… * |
 | 4 | 1 | Classic | Fuel stops? Route? Puncture kit? Weather? Emergency contacts? * |
 | 5 | 1 | Classic | Bhai, you're planning a motorcycle trip, not booking a cab. * |
-| 6 | 2 garage, 0:14 | Classic | Looking clean and being ready are two different things. * |
+| 6 | 2 garage, 0:15 | Classic | Looking clean and being ready are two different things. * |
 | 7 | 2 | Captain | Any bike, same six letters. T-CLOCS. |
 | 8 | 2 T | Captain | Tyres. Check pressure when they're cold, set for your load. Look for cuts, cracks and bulges. * |
 | 9 | 2 C | Captain | Controls. The throttle snaps back, the clutch is smooth, and both brakes respond. * |
