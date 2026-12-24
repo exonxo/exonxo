@@ -152,52 +152,92 @@
   {
    "id": "e9_l00_here",
    "file": "audio/vo/e9_l00_here.wav",
-   "durationSec": 0.91,
-   "durationFrames": 28,
+   "durationSec": 1.43,
+   "durationFrames": 43,
    "words": [
     {
-     "text": "ALREADY",
-     "startSec": 0.0,
-     "endSec": 0.423
+     "text": "I'LL",
+     "startSec": 0.04,
+     "endSec": 0.339
     },
     {
-     "text": "HERE.",
-     "startSec": 0.423,
-     "endSec": 0.87
+     "text": "BE",
+     "startSec": 0.339,
+     "endSec": 0.605
+    },
+    {
+     "text": "THERE",
+     "startSec": 0.605,
+     "endSec": 0.971
+    },
+    {
+     "text": "FIRST.",
+     "startSec": 0.971,
+     "endSec": 1.37
     }
    ],
-   "whisperText": "already here.",
-   "matchScore": 1.0
+   "whisperText": "I will be there first.",
+   "matchScore": 0.938
   },
   {
    "id": "e9_c00b_saturday",
    "file": "audio/vo/e9_c00b_saturday.wav",
-   "durationSec": 1.87,
-   "durationFrames": 57,
+   "durationSec": 2.31,
+   "durationFrames": 70,
    "words": [
     {
-     "text": "LATIF.",
-     "startSec": 0.01,
-     "endSec": 0.41
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.63
     },
     {
-     "text": "IT'S",
+     "text": "IS",
      "startSec": 0.91,
-     "endSec": 1.043
+     "endSec": 1.07
     },
     {
-     "text": "SATURDAY",
-     "startSec": 1.043,
-     "endSec": 1.493
+     "text": "THAT",
+     "startSec": 1.07,
+     "endSec": 1.391
     },
     {
-     "text": "NIGHT.",
-     "startSec": 1.493,
-     "endSec": 1.83
+     "text": "REALLY",
+     "startSec": 1.391,
+     "endSec": 1.825
+    },
+    {
+     "text": "YOU?",
+     "startSec": 1.825,
+     "endSec": 2.26
     }
    ],
-   "whisperText": "Latif, it's Saturday night.",
+   "whisperText": "Latif, is that really you?",
    "matchScore": 1.0
+  },
+  {
+   "id": "e9_c03_before",
+   "file": "audio/vo/e9_c03_before.wav",
+   "durationSec": 1.53,
+   "durationFrames": 46,
+   "words": [
+    {
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.54
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.89,
+     "endSec": 1.227
+    },
+    {
+     "text": "ME?",
+     "startSec": 1.227,
+     "endSec": 1.48
+    }
+   ],
+   "whisperText": "Lateef, before me?",
+   "matchScore": 0.889
   },
   {
    "id": "e9_p01_ontime",
@@ -270,43 +310,49 @@
    "matchScore": 1.0
   },
   {
-   "id": "e9_p01b_night",
-   "file": "audio/vo/e9_p01b_night.wav",
-   "durationSec": 2.03,
-   "durationFrames": 61,
+   "id": "e9_r11_her",
+   "file": "audio/vo/e9_r11_her.wav",
+   "durationSec": 0.58,
+   "durationFrames": 18,
    "words": [
     {
-     "text": "HE'S",
-     "startSec": 0.04,
-     "endSec": 0.312
+     "text": "THAT'S",
+     "startSec": 0.05,
+     "endSec": 0.33
     },
     {
-     "text": "BEEN",
-     "startSec": 0.312,
-     "endSec": 0.552
-    },
-    {
-     "text": "HERE",
-     "startSec": 0.552,
-     "endSec": 0.967
-    },
-    {
-     "text": "SINCE",
-     "startSec": 0.967,
-     "endSec": 1.332
-    },
-    {
-     "text": "LAST",
-     "startSec": 1.332,
-     "endSec": 1.82
-    },
-    {
-     "text": "NIGHT.",
-     "startSec": 1.9,
-     "endSec": 1.99
+     "text": "HER!",
+     "startSec": 0.33,
+     "endSec": 0.54,
+     "interpolated": true
     }
    ],
-   "whisperText": "He's been here since last night.",
+   "whisperText": "That's it.",
+   "matchScore": 0.667
+  },
+  {
+   "id": "e9_p13_milkman",
+   "file": "audio/vo/e9_p13_milkman.wav",
+   "durationSec": 1.18,
+   "durationFrames": 36,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.02,
+     "endSec": 0.333
+    },
+    {
+     "text": "THE",
+     "startSec": 0.333,
+     "endSec": 0.513
+    },
+    {
+     "text": "MILKMAN.",
+     "startSec": 0.513,
+     "endSec": 1.14
+    }
+   ],
+   "whisperText": "That's the milk man.",
    "matchScore": 1.0
   },
   {
@@ -778,251 +824,6 @@
    ],
    "whisperText": "He doesn't even clean his own chain.",
    "matchScore": 1.0
-  },
-  {
-   "id": "e9_r02_teach",
-   "file": "audio/vo/e9_r02_teach.wav",
-   "durationSec": 2.7,
-   "durationFrames": 81,
-   "words": [
-    {
-     "text": "DON'T",
-     "startSec": 0.04,
-     "endSec": 0.27
-    },
-    {
-     "text": "WORRY.",
-     "startSec": 0.27,
-     "endSec": 0.57
-    },
-    {
-     "text": "I'LL",
-     "startSec": 0.79,
-     "endSec": 0.878
-    },
-    {
-     "text": "TEACH",
-     "startSec": 0.878,
-     "endSec": 1.178
-    },
-    {
-     "text": "YOU",
-     "startSec": 1.178,
-     "endSec": 1.451
-    },
-    {
-     "text": "HOW",
-     "startSec": 1.451,
-     "endSec": 1.657
-    },
-    {
-     "text": "WE",
-     "startSec": 1.657,
-     "endSec": 1.873
-    },
-    {
-     "text": "RIDE",
-     "startSec": 1.873,
-     "endSec": 2.113
-    },
-    {
-     "text": "IN",
-     "startSec": 2.113,
-     "endSec": 2.66
-    },
-    {
-     "text": "FORMATION.",
-     "startSec": 2.113,
-     "endSec": 2.66
-    }
-   ],
-   "whisperText": "Don't worry, I'll teach you how we write information.",
-   "matchScore": 0.963
-  },
-  {
-   "id": "e9_y03_formation",
-   "file": "audio/vo/e9_y03_formation.wav",
-   "durationSec": 7.03,
-   "durationFrames": 211,
-   "words": [
-    {
-     "text": "SINGLE",
-     "startSec": 0.01,
-     "endSec": 0.353
-    },
-    {
-     "text": "FILE",
-     "startSec": 0.353,
-     "endSec": 0.639
-    },
-    {
-     "text": "THROUGH",
-     "startSec": 0.639,
-     "endSec": 1.059
-    },
-    {
-     "text": "BENDS,",
-     "startSec": 1.059,
-     "endSec": 1.53
-    },
-    {
-     "text": "SAFE",
-     "startSec": 1.65,
-     "endSec": 1.708
-    },
-    {
-     "text": "FOLLOWING",
-     "startSec": 1.696,
-     "endSec": 2.16
-    },
-    {
-     "text": "DISTANCE,",
-     "startSec": 2.16,
-     "endSec": 2.739
-    },
-    {
-     "text": "AND",
-     "startSec": 3.37,
-     "endSec": 3.55
-    },
-    {
-     "text": "NO",
-     "startSec": 3.64,
-     "endSec": 3.953
-    },
-    {
-     "text": "CHASING",
-     "startSec": 3.953,
-     "endSec": 4.507
-    },
-    {
-     "text": "IF",
-     "startSec": 4.507,
-     "endSec": 5.013
-    },
-    {
-     "text": "WE",
-     "startSec": 5.013,
-     "endSec": 5.23
-    },
-    {
-     "text": "GET",
-     "startSec": 5.23,
-     "endSec": 5.423
-    },
-    {
-     "text": "SEPARATED,",
-     "startSec": 5.423,
-     "endSec": 6.29
-    },
-    {
-     "text": "RIGHT?",
-     "startSec": 6.39,
-     "endSec": 6.97
-    }
-   ],
-   "whisperText": "Single file through bends, safe following distance, and no chasing if we get separated, right?",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e9_r03_exactly",
-   "file": "audio/vo/e9_r03_exactly.wav",
-   "durationSec": 2.97,
-   "durationFrames": 90,
-   "words": [
-    {
-     "text": "YEAH\u2026",
-     "startSec": 0.04,
-     "endSec": 0.49
-    },
-    {
-     "text": "THAT'S",
-     "startSec": 0.65,
-     "endSec": 1.06
-    },
-    {
-     "text": "EXACTLY",
-     "startSec": 1.28,
-     "endSec": 1.751
-    },
-    {
-     "text": "WHAT",
-     "startSec": 1.751,
-     "endSec": 2.053
-    },
-    {
-     "text": "I",
-     "startSec": 2.053,
-     "endSec": 2.133
-    },
-    {
-     "text": "WAS",
-     "startSec": 2.133,
-     "endSec": 2.284
-    },
-    {
-     "text": "ABOUT",
-     "startSec": 2.284,
-     "endSec": 2.581
-    },
-    {
-     "text": "TO",
-     "startSec": 2.581,
-     "endSec": 2.74
-    },
-    {
-     "text": "SAY.",
-     "startSec": 2.74,
-     "endSec": 2.92
-    }
-   ],
-   "whisperText": "Yeah, that's exactly what I was about to say.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e9_c01_briefing",
-   "file": "audio/vo/e9_c01_briefing.wav",
-   "durationSec": 2.22,
-   "durationFrames": 67,
-   "words": [
-    {
-     "text": "GUYS,",
-     "startSec": 0.01,
-     "endSec": 0.41
-    },
-    {
-     "text": "CAN",
-     "startSec": 0.74,
-     "endSec": 0.891
-    },
-    {
-     "text": "WE",
-     "startSec": 0.891,
-     "endSec": 1.02
-    },
-    {
-     "text": "PLEASE",
-     "startSec": 1.12,
-     "endSec": 1.228
-    },
-    {
-     "text": "FINISH",
-     "startSec": 1.228,
-     "endSec": 1.588
-    },
-    {
-     "text": "THE",
-     "startSec": 1.588,
-     "endSec": 1.768
-    },
-    {
-     "text": "BRIEFING?",
-     "startSec": 1.768,
-     "endSec": 2.18
-    }
-   ],
-   "whisperText": "Guys, can we please finish the beefing?",
-   "matchScore": 0.952
   },
   {
    "id": "e9_r07_lines",

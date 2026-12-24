@@ -15,8 +15,8 @@ const MSGS: Msg[] = [
   {at: POPS[0] - 2, from: S.CAP, kind: 'post', title: 'SUNDAY RIDE', lines: ['REPORTING: 5:30 AM SHARP', 'NEW RIDER JOINING US: PRIYA']},
   {at: POPS[1] - 2, from: S.R15, text: "I'll be there at five."},
   {at: POPS[2] - 2, from: S.CREATOR, text: 'Which is her good side? Asking for lighting.'},
-  {at: POPS[3] - 2, from: S.LATIF, text: 'Already here.'},
-  {at: POPS[4] - 2, from: S.CAP, text: "Latif. It's Saturday night."},
+  {at: POPS[3] - 2, from: S.LATIF, text: "I'll be there first."},
+  {at: POPS[4] - 2, from: S.CAP, text: 'Latif? Is that really you?'},
 ];
 
 /* ---------- 0. Saturday night: each message is spoken by its sender. Cold open, no intro band ---------- */

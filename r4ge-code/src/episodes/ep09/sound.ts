@@ -1,7 +1,7 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {POPS} from './scenes/Chat';
 import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, GRAB_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
-import {CHAIN_AT, CHAOS_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, WAKE_AT} from './scenes/Meetup';
+import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, WAKE_AT} from './scenes/Meetup';
 import {SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
 
@@ -43,11 +43,8 @@ export const MUSIC: MusicCue[] = [
   // 3. same bike: low under the talk, cut for "Front's low."; the motif for the cloth, cut for the chain line
   funk(S.connection.from, b('connection', 'y10_low') - 3, 24, 0.22, 4),
   cue('ep09_romance_2', b('connection', 'cloth') + 2, b('connection', 'p03_chain') - 3, 0.44),
-  // 4. the expert: low throughout, cut for "exactly what I was about to say"
-  funk(S.expert.from, b('expert', 'r03_exactly') - 3, 28, 0.22, 4),
-  funk(b('expert', 'chaos'), b('expert', 'c01_briefing') - 2, 32, 0.3),
   // 5. the ride; cut dead as he rolls in last
-  funk(b('expert', 'attend'), b('ride', 'leave'), 34, 0.24, 3, 6),
+  funk(b('connection', 'glance') + 8, b('ride', 'leave'), 34, 0.24, 3, 6),
   cue('ep09_ride', b('ride', 'leave') - 6, b('ride', 'last'), 0.5, {fadeIn: 6, fadeOut: 10, duck: 1}),
   funk(b('ride', 'react'), b('shoot', 'y12_left'), 38, 0.24, 3),
   // 6. the photo: nothing while he stands frozen
@@ -76,7 +73,6 @@ export const SFX_CUES: SfxCue[] = [
   // 3. the tyre, the cloth, the chain
   sfx('dry_percussion_hit', L('connection', TYRE_AT), 0.36), ...HEARTS_AT.map((f) => sfx('ep09_cloth', L('connection', f), 0.4)), sfx('dry_percussion_hit', L('connection', CHAIN_AT), 0.3),
   // 4. everyone talking at once
-  ...CHAOS_AT.filter((_, i) => i % 2 === 0).map((f, i) => sfx(POP[i % 4], L('expert', f), 0.2)),
   // 5. he rolls in last
   sfx('engine_stop_settle', L('ride', STOP_CUES.stopped), 0.4), sfx('ep09_stand', L('ride', STOP_CUES.stopped) + 6, 0.4),
   // 6. the reflector, her one photo
