@@ -387,67 +387,67 @@
   {
    "id": "e9_r04_million",
    "file": "audio/vo/e9_r04_million.wav",
-   "durationSec": 1.31,
-   "durationFrames": 40,
+   "durationSec": 1.43,
+   "durationFrames": 43,
    "words": [
     {
      "text": "I",
-     "startSec": 0.05,
-     "endSec": 0.187
+     "startSec": 0.04,
+     "endSec": 0.24
     },
     {
      "text": "ALSO",
-     "startSec": 0.187,
-     "endSec": 0.427
+     "startSec": 0.24,
+     "endSec": 0.59
     },
     {
      "text": "HAVE",
-     "startSec": 0.427,
-     "endSec": 0.667
+     "startSec": 0.59,
+     "endSec": 0.865
     },
     {
-     "text": "ONE",
-     "startSec": 0.667,
-     "endSec": 0.847
-    },
-    {
-     "text": "MILLION.",
-     "startSec": 0.847,
-     "endSec": 1.26
+     "text": "FOLLOWERS.",
+     "startSec": 0.865,
+     "endSec": 1.39
     }
    ],
-   "whisperText": "I also have one million.",
+   "whisperText": "I also have followers",
    "matchScore": 1.0
   },
   {
    "id": "e9_p08_unread",
    "file": "audio/vo/e9_p08_unread.wav",
-   "durationSec": 1.95,
-   "durationFrames": 59,
+   "durationSec": 2.54,
+   "durationFrames": 77,
    "words": [
     {
-     "text": "UNREAD",
+     "text": "LOAN",
      "startSec": 0.01,
-     "endSec": 0.474
+     "endSec": 0.353
     },
     {
-     "text": "MESSAGES",
-     "startSec": 0.474,
-     "endSec": 1.004
+     "text": "RECOVERY",
+     "startSec": 0.353,
+     "endSec": 0.889
+    },
+    {
+     "text": "AGENTS",
+     "startSec": 0.889,
+     "endSec": 1.49
     },
     {
      "text": "DON'T",
-     "startSec": 1.004,
-     "endSec": 1.557
+     "startSec": 1.59,
+     "endSec": 2.153
     },
     {
      "text": "COUNT.",
-     "startSec": 1.557,
-     "endSec": 1.91
+     "startSec": 2.153,
+     "endSec": 2.5
     }
    ],
-   "whisperText": "Unread messages do not count.",
-   "matchScore": 0.979
+   "whisperText": "Loan recovery agents do not count.",
+   "matchScore": 0.982
   },
   {
    "id": "e9_p02_auditions",
@@ -1245,104 +1245,91 @@
    "matchScore": 0.974
   },
   {
-   "id": "e9_y04_breakfast",
-   "file": "audio/vo/e9_y04_breakfast.wav",
-   "durationSec": 2.67,
-   "durationFrames": 81,
+   "id": "e9_y17_posted",
+   "file": "audio/vo/e9_y17_posted.wav",
+   "durationSec": 0.74,
+   "durationFrames": 23,
    "words": [
     {
-     "text": "WASN'T",
-     "startSec": 0.02,
-     "endSec": 0.258
-    },
-    {
-     "text": "THIS",
-     "startSec": 0.258,
-     "endSec": 0.498
-    },
-    {
-     "text": "SUPPOSED",
-     "startSec": 0.498,
-     "endSec": 0.88
-    },
-    {
-     "text": "TO",
-     "startSec": 0.98,
-     "endSec": 1.361
-    },
-    {
-     "text": "BE",
-     "startSec": 1.361,
-     "endSec": 1.528
-    },
-    {
-     "text": "A",
-     "startSec": 1.528,
-     "endSec": 1.674
-    },
-    {
-     "text": "BREAKFAST",
-     "startSec": 1.674,
-     "endSec": 2.124
-    },
-    {
-     "text": "RIDE?",
-     "startSec": 2.36,
-     "endSec": 2.6
+     "text": "POSTED.",
+     "startSec": 0.04,
+     "endSec": 0.68
     }
    ],
-   "whisperText": "Wasn't this supposed to be a breakfast, right?",
-   "matchScore": 0.93
+   "whisperText": "posted!",
+   "matchScore": 1.0
   },
   {
-   "id": "e9_p09_useful",
-   "file": "audio/vo/e9_p09_useful.wav",
-   "durationSec": 2.56,
-   "durationFrames": 77,
+   "id": "e9_k06_likes",
+   "file": "audio/vo/e9_k06_likes.wav",
+   "durationSec": 2.17,
+   "durationFrames": 66,
    "words": [
     {
-     "text": "FIRST",
-     "startSec": 0.02,
-     "endSec": 0.307
+     "text": "FORTY",
+     "startSec": 0.05,
+     "endSec": 0.19,
+     "interpolated": true
     },
     {
-     "text": "TIME",
-     "startSec": 0.307,
-     "endSec": 0.77
+     "text": "THOUSAND",
+     "startSec": 0.19,
+     "endSec": 0.64,
+     "interpolated": true
     },
     {
-     "text": "HE'S",
-     "startSec": 1.03,
-     "endSec": 1.424
+     "text": "LIKES?",
+     "startSec": 0.64,
+     "endSec": 0.94
     },
     {
-     "text": "BEEN",
-     "startSec": 1.424,
-     "endSec": 1.664
+     "text": "I'M",
+     "startSec": 1.31,
+     "endSec": 1.423
     },
     {
-     "text": "USEFUL",
-     "startSec": 1.664,
-     "endSec": 2.04
+     "text": "NOT",
+     "startSec": 1.423,
+     "endSec": 1.603
     },
     {
-     "text": "ON",
-     "startSec": 2.04,
-     "endSec": 2.246
+     "text": "EVEN",
+     "startSec": 1.603,
+     "endSec": 1.843
     },
     {
-     "text": "A",
-     "startSec": 2.246,
-     "endSec": 2.326
+     "text": "IN",
+     "startSec": 1.843,
+     "endSec": 1.977
     },
     {
-     "text": "SHOOT.",
-     "startSec": 2.326,
-     "endSec": 2.52
+     "text": "IT!",
+     "startSec": 1.977,
+     "endSec": 2.11
     }
    ],
-   "whisperText": "First time he's been useful on a shoe.",
-   "matchScore": 0.949
+   "whisperText": "40,000 likes, I am not even in it.",
+   "matchScore": 0.655
+  },
+  {
+   "id": "e9_p12_why",
+   "file": "audio/vo/e9_p12_why.wav",
+   "durationSec": 1.17,
+   "durationFrames": 36,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.04,
+     "endSec": 0.875
+    },
+    {
+     "text": "WHY.",
+     "startSec": 0.875,
+     "endSec": 1.13
+    }
+   ],
+   "whisperText": "That's why.",
+   "matchScore": 1.0
   },
   {
    "id": "e9_l01_menu",

@@ -343,23 +343,34 @@
    ]
   },
   {
-   "id": "e9_y04_breakfast",
+   "id": "e9_y17_posted",
    "who": "PRIYA",
    "scene": "shoot",
-   "text": "Wasn't this supposed to be a breakfast ride?",
-   "caption": "WASN'T THIS SUPPOSED TO BE A BREAKFAST RIDE?",
+   "text": "Posted.",
+   "caption": "POSTED.",
    "highlight": [
-    "BREAKFAST"
+    "POSTED."
    ]
   },
   {
-   "id": "e9_p09_useful",
+   "id": "e9_k06_likes",
+   "who": "CREATOR",
+   "scene": "shoot",
+   "text": "Forty thousand likes? I'm not even in it!",
+   "caption": "FORTY THOUSAND LIKES? I'M NOT EVEN IN IT!",
+   "highlight": [
+    "NOT",
+    "EVEN"
+   ]
+  },
+  {
+   "id": "e9_p12_why",
    "who": "PLAN",
    "scene": "shoot",
-   "text": "First time he's been useful on a shoot.",
-   "caption": "FIRST TIME HE'S BEEN USEFUL ON A SHOOT.",
+   "text": "That's why.",
+   "caption": "THAT'S WHY.",
    "highlight": [
-    "USEFUL"
+    "WHY."
    ]
   },
   {

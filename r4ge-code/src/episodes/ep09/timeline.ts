@@ -48,8 +48,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 30}, {beat: 'r1', len: 56}, {beat: 'r2', len: 50}, {beat: 'r3', len: 60}, {beat: 'r4', len: 54}, {beat: 'r5', len: 50}, {beat: 'stop', len: 50},
     {beat: 'last', len: 40}, {line: 'e9_r06_twice', gap: 0}, {line: 'e9_c02_sweep', gap: 10}, {beat: 'react', len: 24}],
   // 6. The photo: she hands him the reflector and shoots the bike herself
-  shoot: [{beat: 'park', len: 20}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y04_breakfast', gap: 0},
-    {beat: 'frozen', len: 36}, {line: 'e9_p09_useful', gap: 0}, {beat: 'still', len: 30}],
+  shoot: [{beat: 'park', len: 20}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y17_posted', gap: 0},
+    {beat: 'buzz', len: 64}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 30}],
   // 7. Breakfast: the menu, three chais, "I don't drink chai", the Classic takes all three
   concierge: [{beat: 'arrive', len: 24}, {line: 'e9_l01_menu', gap: 0}, {beat: 'chais', len: 60}, {line: 'e9_y13_chai', gap: 0}, {beat: 'slide', len: 44}, {line: 'e9_p05_forty', gap: 0}, {beat: 'sip', len: 30}],
   // 8. Breaking point: the luggage, the tissue, the rant, "get him a tissue", the pakoras
