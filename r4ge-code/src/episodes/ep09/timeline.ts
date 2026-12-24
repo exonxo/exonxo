@@ -48,14 +48,14 @@ const STEPS: Record<SceneKey, Step[]> = {
     {beat: 'last', len: 34}, {line: 'e9_r06_twice', gap: 0}, {line: 'e9_c02_sweep', gap: 10}, {beat: 'react', len: 16}],
   // 6. The photo: she hands him the reflector and shoots the bike herself
   shoot: [{beat: 'park', len: 12}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y17_posted', gap: 0},
-    {beat: 'buzz', len: 54}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],
+    {beat: 'buzz', len: 62}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],
   // 7. Breakfast: the menu, three chais, "I don't drink chai", the Classic takes all three
   concierge: [{beat: 'arrive', len: 12}, {line: 'e9_l01_menu', gap: 0}, {beat: 'chais', len: 60}, {line: 'e9_y13_chai', gap: 0}, {beat: 'slide', len: 44}, {line: 'e9_p05_forty', gap: 0}, {beat: 'sip', len: 14}],
   // 8. Breaking point: the luggage, the tissue, the rant, "get him a tissue", the pakoras
   breaking: [{beat: 'struggle', len: 18}, {line: 'e9_p06_hand', gap: 0}, {beat: 'ignored', len: 18}, {line: 'e9_y06_tissue', gap: 0}, {beat: 'rush', len: 44}, {beat: 'turn', len: 36}, {line: 'e9_p07_rant', gap: 0},
     {beat: 'freeze', len: 18}, {line: 'e9_y14_gethim', gap: 0}, {beat: 'serve', len: 50}, {line: 'e9_p10_pakoras', gap: 0}, {beat: 'grin', len: 16}],
   // 9. The call: the one long silence of the episode
-  twist: [{beat: 'table', len: 14}, {beat: 'ring', len: 44}, {line: 'e9_y07_boyfriend', gap: 0}, {beat: 'scratch', len: 12}, {beat: 'freeze', len: 54}, {line: 'e9_r08_ride', gap: 0}, {line: 'e9_y15_sunday', gap: 12}, {beat: 'sink', len: 28}],
+  twist: [{beat: 'table', len: 14}, {beat: 'ring', len: 48}, {line: 'e9_y07_boyfriend', gap: 0}, {beat: 'scratch', len: 12}, {beat: 'freeze', len: 54}, {line: 'e9_r08_ride', gap: 0}, {line: 'e9_y15_sunday', gap: 12}, {beat: 'sink', len: 28}],
   // 10. The mirror: each man takes back what he gave; three excuses; the lead and the Classic laugh; black; the logo page
   support: [{beat: 'chain', len: 54}, {beat: 'bill', len: 40}, {line: 'e9_l02_share', gap: 0}, {beat: 'pack', len: 16}, {line: 'e9_k04_storage', gap: 0}, {beat: 'ask', len: 12}, {line: 'e9_y16_next', gap: 0},
     {line: 'e9_r09_rain', gap: 10}, {line: 'e9_k05_service', gap: 6}, {line: 'e9_l03_late', gap: 6}, {beat: 'look', len: 16}, {beat: 'laugh', len: 60}, {line: 'e9_p11_back', gap: 0}, {beat: 'pays', len: 44}, {beat: 'rideout', len: 40},

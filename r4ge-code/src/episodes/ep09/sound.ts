@@ -1,8 +1,8 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {POPS} from './scenes/Chat';
 import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, GRAB_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
-import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, WAKE_AT} from './scenes/Meetup';
-import {SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
+import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, ARRIVE_AT, HEARTBEATS_AT, MOPED_AT, SNAP_AT, TAKE_AT} from './scenes/Meetup';
+import {BUZZ_AT, LIKES_AT, POST_AT, SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
 
 /**
@@ -34,7 +34,8 @@ export const MUSIC: MusicCue[] = [
   // 0. the chat, spoken: the theme low under it, cut dead on "It's Saturday night."
   funk(0, b('chat', 'c00b_saturday') - 2, 0, 0.26),
   // 1. 5:30 AM: only birds until the roast is done; the theme comes in as he wakes
-  funk(L('meet', WAKE_AT), b('arrival', 'details') - 6, 8, 0.24, 4),
+  funk(b('meet', 'others'), b('meet', 'engine') - 2, 8, 0.24, 4),
+  funk(b('meet', 'sag'), b('arrival', 'details') - 6, 10, 0.22, 3),
   // 2. she arrives: the motif for the close-ups; the theme under the talk, cut for "Unread messages don't count."
   cue('ep09_romance_1', b('arrival', 'details') - 4, b('arrival', 'park') + 16, 0.42),
   funk(b('arrival', 'y01_morning'), b('arrival', 'p08_unread') - 3, 12, 0.22, 4),
@@ -47,7 +48,8 @@ export const MUSIC: MusicCue[] = [
   funk(b('connection', 'glance') + 8, b('ride', 'leave'), 34, 0.24, 3, 6),
   cue('ep09_ride', b('ride', 'leave') - 6, b('ride', 'last'), 0.5, {fadeIn: 6, fadeOut: 10, duck: 1}),
   funk(b('ride', 'react'), b('shoot', 'y12_left'), 38, 0.24, 3),
-  // 6. the photo: nothing while he stands frozen
+  // 6. the photo: the theme under her post, cut for "Three are from me"
+  funk(b('shoot', 'buzz'), b('shoot', 'p12_why') - 3, 40, 0.22, 3),
   funk(b('shoot', 'still'), b('concierge', 'chais'), 42, 0.24, 3),
   // 7. three chais: the motif's last time, cut for "I don't drink chai."
   cue('ep09_romance_3', b('concierge', 'chais') + 2, b('concierge', 'y13_chai') - 3, 0.46),
@@ -66,7 +68,9 @@ export const SFX_CUES: SfxCue[] = [
   // 0. each spoken message pops
   ...POPS.map((f, i) => sfx(POP[i % 4], Math.max(0, f - 2), 0.34)),
   // 1. 5:30 AM
-  sfx('dry_percussion_hit', S.meet.from, 0.4), sfx('ep08_snore', b('meet', 'asleep') + 4, 0.5), sfx('ep09_stand', L('meet', WAKE_AT), 0.4),
+  sfx('dry_percussion_hit', S.meet.from, 0.4), sfx('motorcycle_arrival', Math.max(S.meet.from, L('meet', ARRIVE_AT[0]) - 40), 0.4, {duration: 60}), sfx('ep09_stand', L('meet', ARRIVE_AT[0]) + 6, 0.4), sfx('engine_rev_r15', L('meet', ARRIVE_AT[2]) - 24, 0.34, {duration: 34}), sfx('ep09_stand', L('meet', ARRIVE_AT[3]) + 4, 0.36),
+  sfx('engine_idle_single', b('meet', 'engine'), 0.4, {duration: 30}), sfx('dry_percussion_hit', L('meet', SNAP_AT), 0.4), sfx('engine_passby', L('meet', MOPED_AT[0]) - 4, 0.34, {duration: MOPED_AT[1] - MOPED_AT[0] + 16}), sfx('descending_tone', b('meet', 'sag'), 0.2),
+  sfx('whoosh_short', L('arrival', TAKE_AT) - 3, 0.3), ...HEARTBEATS_AT.map((f) => sfx('deep_hit', L('arrival', f), 0.3)),
   // 2. the arrival
   sfx('ep09_stand', b('arrival', 'park') + 20, 0.5), sfx('camera_shutter', b('arrival', 'snap') + 4, 0.36), sfx('ui_tick', L('arrival', PROFILE_AT), 0.3), ...[8, 14, 20, 26].map((k) => sfx('ui_tick', L('arrival', PROFILE_AT) + k, 0.16)), sfx('soft_chime', L('arrival', PROFILE_AT) + 34, 0.22),
   sfx('music_stop', b('arrival', 'p08_unread') - 3, 0.3), sfx('r4ge_impact', L('arrival', TITLE_AT), 0.5),
@@ -76,7 +80,7 @@ export const SFX_CUES: SfxCue[] = [
   // 5. he rolls in last
   sfx('engine_stop_settle', L('ride', STOP_CUES.stopped), 0.4), sfx('ep09_stand', L('ride', STOP_CUES.stopped) + 6, 0.4),
   // 6. the reflector, her one photo
-  sfx('whoosh_short', L('shoot', SHOOT_CUES.handed) - 6, 0.2), ...SHUTTERS.map((k) => sfx('camera_shutter', L('shoot', k), 0.4)), sfx('ep09_steps', b('shoot', 'still') + 2, 0.3),
+  sfx('whoosh_short', L('shoot', SHOOT_CUES.handed) - 6, 0.2), ...SHUTTERS.map((k) => sfx('camera_shutter', L('shoot', k), 0.4)), sfx('ep08_send', b('shoot', 'y17_posted') + 4, 0.3), sfx('notification_ping', L('shoot', BUZZ_AT), 0.4), sfx('tick_typing', L('shoot', POST_AT) + 2, 0.24, {duration: LIKES_AT - POST_AT - 2}), sfx('soft_chime', L('shoot', LIKES_AT), 0.26), sfx('ep09_steps', b('shoot', 'still') + 2, 0.3),
   // 7. three chais down, three chais slid away
   ...CHAI_LAND.map((f) => sfx('tea_clink', L('concierge', f), 0.36)), ...SLIDE_AT.map((f) => sfx('ep09_plate', L('concierge', f), 0.34)),
   // 8. the tissue, the rant, the service
