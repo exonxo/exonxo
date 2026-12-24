@@ -2,7 +2,7 @@
 
 A comedy sketch, not a lesson: riders who confirm on Saturday night and vanish on Sunday morning. One takeaway: don't confirm a ride you won't turn up for. Closing line (the client's choice): "We don't count confirmations. We count helmets."
 
-State: third cut built on 24 December 2026. Only a half-size preview with sound exists; the full-size files in `out/` are still the second cut. Storyboard, the client's decisions and the sound plan: `docs/SCRIPT-EP08.md`. The second cut (1:45, loop ending) is commit `c3f4e5c`.
+State: third cut delivered at full quality on 24 December 2026 as `out/R4GE-Code-Ep08-v3.mp4`, `-v3-no-music.mp4` and `-v3.srt` (`out/` is not in the repository). The files without `-v3` in `out/` are still the second cut and were not touched. No new cover was made: the second cut's cover text still fits. Storyboard, the client's decisions and the sound plan: `docs/SCRIPT-EP08.md`. The second cut (1:45, loop ending) is commit `c3f4e5c`.
 Subtitles: `public/subtitles/ep08.srt` and `.vtt` (third cut). Design sheets for the three new riders: compositions `dev-ep08-canceller`, `-scientist`, `-pending`, `-lineup`.
 
 ## Hooks
@@ -68,14 +68,19 @@ The client's notes: a slow spoken opening with context, a funnier ending, and a 
 | End | one second of logo, loop to frame 0 | the closing line, then the series outro |
 20 lines were recorded; three of them ("Vote tonight. I plan by headcount.", "Latif. Six means six.", "Three alarms set.") were cut with the shortened opening and can be restored from commit `8f07279`; "You don't have to join every ride…" and "Here we [beep] go again." were retired. 11 takes are unchanged.
 
-## Checks on the third cut (half-size preview only)
+## Checks on the delivered third cut
 | Check | Result |
 |---|---|
-| Length | 4430 frames, 2:27.7 after the opening was shortened (the preview was 4774 frames, 2:39.1) |
+| Length | 4430 frames, 147.67 s (2:27.7); 1080×1920, 30 fps, about 13 Mbit/s (the preview with the long opening was 4774 frames, 2:39.1) |
 | TypeScript | passes |
+| Blank frames (`scripts/flashcheck.py`) | none, and no dark run at all. Rendered in eight parts, each scanned; no part needed a second render |
 | Word check of the 20 new takes (`scripts/align_vo.py ep08`) | all pass; three with numbers ("Six means six", "Twenty-five", "Five said yes") pass only when compared against digits. Lowest scores: "Too advanced for them." 0.914 (heard as "Do advanced"), "Not coming, bhai." 0.917 and "Confirmed, bhai!" 0.929 ("bhai" heard as "by"), "100% coming, bro!" 0.923 (heard as "broke") |
-| Loudness of the preview | -13.8 LUFS integrated, peak -1.5 dBFS |
-| Black frames | none |
-| Speech against everything else, per line | lowest: closing line 8.5 dB before mastering (the groove is back under it); the unchanged "No worries, bro." is 8.7 |
-| Frames looked at | contact sheets of the opening, the ending and every 42nd frame; the Scrambler's arrival every 2nd frame |
-| Not done | nobody has listened to it; `scripts/readcheck.mjs` was not run (it bundles the whole project, which does not load at this commit because of unfinished Ep09 work); no full-size render, cover, no-music version or square crop for this cut |
+| Loudness | −14.1 LUFS integrated, peak −2.7 dBFS (no-music version: −14.2, −2.6) |
+| Speech against everything else, per line, in the finished file | lowest: "No worries, bro. Next time." 7.4 dB, "Sunday ride. Who's really coming?" 8.0, the closing line 8.7, "Five said yes. Five came." 8.8; all 28 lines above the 7 dB rule |
+| Text (`scripts/readcheck.mjs`) | run on the 2:39 preview: no failing frame, 4 notes on text still moving in, 14 static stretches. NOT run again after the opening was shortened; the new opening was checked on a strip of stills |
+| Frames looked at | a contact sheet of every 124th frame and one of the opening every 28th frame, at small size |
+| Not done | nobody but the client has listened to it or watched it in motion; no new cover, no square crop |
+
+A correction made on the way: the first master of this cut left the closing line only 6.8 dB above the music, because the limiter takes more off the voice than off the bed (before mastering it measured 8.5). The music now ducks further under the Captain's rule and the closing line, three ambience beds are a little lower, and the typing under "No worries, bro." is quieter (`sound.ts`). **Measure speech against the bed on the finished file, not on the raw mix.**
+
+Known weak points: the Scrambler's arrival is partly hidden behind the Newbie; the count pill "6" touches the stamp for a few frames; one chat bubble briefly overlaps the poll while popping in.
