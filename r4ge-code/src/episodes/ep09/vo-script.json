@@ -190,6 +190,17 @@
    ]
   },
   {
+   "id": "e9_r10_inside",
+   "who": "CHAPRII",
+   "scene": "connection",
+   "text": "Let me. I know this bike inside out.",
+   "caption": "LET ME. I KNOW THIS BIKE INSIDE OUT.",
+   "highlight": [
+    "INSIDE",
+    "OUT."
+   ]
+  },
+  {
    "id": "e9_y09_pressure",
    "who": "PRIYA",
    "scene": "connection",

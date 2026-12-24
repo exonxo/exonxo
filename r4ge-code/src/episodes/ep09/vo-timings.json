@@ -585,6 +585,56 @@
    "matchScore": 1.0
   },
   {
+   "id": "e9_r10_inside",
+   "file": "audio/vo/e9_r10_inside.wav",
+   "durationSec": 1.95,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "LET",
+     "startSec": 0.03,
+     "endSec": 0.269
+    },
+    {
+     "text": "ME.",
+     "startSec": 0.269,
+     "endSec": 0.46
+    },
+    {
+     "text": "I",
+     "startSec": 0.63,
+     "endSec": 0.71
+    },
+    {
+     "text": "KNOW",
+     "startSec": 0.71,
+     "endSec": 0.855
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.855,
+     "endSec": 1.042
+    },
+    {
+     "text": "BIKE",
+     "startSec": 1.042,
+     "endSec": 1.282
+    },
+    {
+     "text": "INSIDE",
+     "startSec": 1.282,
+     "endSec": 1.642
+    },
+    {
+     "text": "OUT.",
+     "startSec": 1.642,
+     "endSec": 1.91
+    }
+   ],
+   "whisperText": "Let me, I know this bike inside out.",
+   "matchScore": 1.0
+  },
+  {
    "id": "e9_y09_pressure",
    "file": "audio/vo/e9_y09_pressure.wav",
    "durationSec": 2.048,

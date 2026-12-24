@@ -40,8 +40,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   arrival: [{beat: 'approach', len: 30}, {beat: 'details', len: 130}, {beat: 'park', len: 36}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 14}, {beat: 'phone', len: 60}, {line: 'e9_k01_million', gap: 0},
     {line: 'e9_r04_million', gap: 6}, {line: 'e9_p08_unread', gap: 8}, {beat: 'preen', len: 40}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 20}, {beat: 'title', len: 100}],
   // 3. Same bike: the coincidence, the tyre pressure, the cloth, the chain
-  connection: [{beat: 'twoshot', len: 16}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {line: 'e9_y09_pressure', gap: 10}, {line: 'e9_r05_full', gap: 16}, {line: 'e9_y10_low', gap: 10},
-    {beat: 'tyre', len: 30}, {beat: 'cloth', len: 70}, {line: 'e9_p03_chain', gap: 0}, {beat: 'glance', len: 30}],
+  connection: [{beat: 'twoshot', len: 16}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {beat: 'cloth', len: 34}, {line: 'e9_r10_inside', gap: 0}, {line: 'e9_y09_pressure', gap: 12}, {line: 'e9_r05_full', gap: 16}, {line: 'e9_y10_low', gap: 10},
+    {beat: 'tyre', len: 30}, {line: 'e9_p03_chain', gap: 6}, {beat: 'glance', len: 30}],
   // 4. The expert
   expert: [{beat: 'gather', len: 20}, {line: 'e9_r02_teach', gap: 0}, {line: 'e9_y03_formation', gap: 10}, {line: 'e9_r03_exactly', gap: 14}, {beat: 'chaos', len: 30}, {line: 'e9_c01_briefing', gap: 0}, {beat: 'attend', len: 16}],
   // 5. The ride: "stay behind me", five set-ups, he arrives last
