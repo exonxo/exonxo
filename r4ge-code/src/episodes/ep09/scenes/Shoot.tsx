@@ -115,11 +115,11 @@ export const SHOOT_CUES = {
 };
 const BUZZ = bt('shoot', 'buzz').from;
 /** his phone buzzes in his pocket (scene frames) */
-export const BUZZ_AT = BUZZ + 6;
+export const BUZZ_AT = BUZZ + 4;
 /** the cut to the insert: her post on his phone */
-export const POST_AT = BUZZ + 30;
+export const POST_AT = BUZZ + 26;
 /** the like counter lands on 40K */
-export const LIKES_AT = BUZZ + 58;
+export const LIKES_AT = BUZZ + 50;
 /** The cuts inside the scene (scene frames). */
 export const SHOOT_CUTS = [bt('shoot', 'y11_hold').from, bt('shoot', 'hand').from, bt('shoot', 'y12_left').from, SNAP, bt('shoot', 'y17_posted').from, BUZZ, POST_AT, bt('shoot', 'k06_likes').from, bt('shoot', 'p12_why').from, w('shoot', 'p12_why', 'AND') - 4, bt('shoot', 'still').from];
 const flashK = (f: number) => Math.max(0, ...SHUTTERS.map((s) => (f >= s && f < s + 5 ? 0.6 * (1 - (f - s) / 5) : 0)));
@@ -322,7 +322,7 @@ export const ShootScene: React.FC = () => {
   }
   if (f < POST_AT) {
     // frozen with the disc. His pocket buzzes; he cannot let go, so the helmet cranes down and round the disc to look
-    const l = f - BUZZ, down = io(f, BUZZ_AT + 4, BUZZ_AT + 16);
+    const l = f - BUZZ, down = io(f, BUZZ_AT + 3, BUZZ_AT + 14);
     return (
       <Focus s={mix(2.5, 2.62, ramp(l, 0, POST_AT - BUZZ))} px={SPOT.out.x + 40} py={1190} cy={860}>
         <Stage f={f} items={[creator(f, {turn: 0.35 * down, pitch: 0.95 * down + 0.12 * bump(f, BUZZ_AT, 6), tremble: 0.5, sink: 0.25 * down, emote: {kind: 'question', at: BUZZ_AT + 2, dur: 16}}), ...KIT]} />
@@ -331,7 +331,7 @@ export const ShootScene: React.FC = () => {
   }
   if (f < K6) {
     // the insert: her post. Only her bike and the valley; the likes race up to 40K
-    const l = f - POST_AT, k = ramp(f, POST_AT + 3, LIKES_AT, (t) => 1 - (1 - t) ** 1.6), n = 1200 * Math.pow(40000 / 1200, k);
+    const l = f - POST_AT, k = ramp(f, POST_AT + 2, LIKES_AT, (t) => 1 - (1 - t) ** 1.6), n = 1200 * Math.pow(40000 / 1200, k);
     const txt = k >= 1 ? '40K' : n < 10000 ? `${(Math.floor(n / 100) / 10).toFixed(1)}K` : `${Math.floor(n / 1000)}K`;
     const pop = 1 + 0.25 * bump(f, LIKES_AT, 8) + 0.05 * Math.sin(f * 1.3) * (1 - k);
     return (
@@ -432,7 +432,7 @@ const poseOf = (who: Who9): BikePose => BIKE[BIKE9[who].variant].pose;
 /* ---------- 5 (end). The viewpoint: five park, he rolls in last ---------- */
 const ORDER_IN: Who9[] = ['CAPTAIN', 'PRIYA', 'CREATOR', 'LATIF', 'PLAN'];
 /** Cue frames for the sound map (ride-scene frames): his engine arrives and stops; his helmet drops. */
-export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 30, drop: bt('ride', 'react').from + 3};
+export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 24, drop: bt('ride', 'react').from + 3};
 const R_ = {
   ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'r06_twice'), C2: bt('ride', 'c02_sweep'), RE: bt('ride', 'react'),
   YOU: w('ride', 'c02_sweep', 'YOU'), SWEEP: w('ride', 'c02_sweep', 'SWEEP'), TW: w('ride', 'r06_twice', 'TWICE'),
@@ -464,7 +464,7 @@ export const RideStop: React.FC = () => {
     const l = f - ST.from;
     const items: Item[] = ORDER_IN.map((who, i) => {
       const sl = SHOOT_BIKES[who];
-      const k = ramp(l, i * 3, 26 + i * 3, EASE.out);
+      const k = ramp(l, i * 2, 20 + i * 2, EASE.out);
       const x = mix(sl.x - 1250 - i * 40, sl.x, k);
       const stopped = k > 0.995;
       return {
@@ -473,8 +473,8 @@ export const RideStop: React.FC = () => {
           <g key={who}>
             <ViewpointShadow x={x + 68 * sl.s} y={sl.y} s={sl.s} w={196} h={120} light={LIGHT} />
             <Place x={x} y={sl.y} s={sl.s}>
-              <MotoRider {...BIKE9[who]} look={LOOK9[who]} frame={f} speed={30 * (1 - k)} headlight brakeLight={k > 0.3 && !stopped} pose={grounded(poseOf(who), io(l, 25 + i * 3, 35 + i * 3))}
-                act={{stop: stopped ? ramp(l, 28 + i * 3, 36 + i * 3) : 0, gaze: stopped ? [-0.6 * io(l, 38, 48), 0] : undefined}} />
+              <MotoRider {...BIKE9[who]} look={LOOK9[who]} frame={f} speed={30 * (1 - k)} headlight brakeLight={k > 0.3 && !stopped} pose={grounded(poseOf(who), io(l, 20 + i * 2, 30 + i * 2))}
+                act={{stop: stopped ? ramp(l, 22 + i * 2, 30 + i * 2) : 0, gaze: stopped ? [-0.6 * io(l, 30, 38), 0] : undefined}} />
             </Place>
           </g>
         ),
@@ -501,12 +501,12 @@ export const RideStop: React.FC = () => {
   if (f < R6.from) {
     // the Captain looks at his watch; one more engine, at last. He stops and puts a boot down
     const l = f - LA.from;
-    const k = ramp(l, 0, 30, EASE.out);
+    const k = ramp(l, 0, 24, EASE.out);
     return (
       <AbsoluteFill>
         <Focus s={mix(1.2, 1.26, ramp(l, 0, LA.len))} px={600} py={1500} cy={1300}>
-          <Stage f={f} bikes={false} items={[...five, seatedR15(f, mix(sl.x - 1150, sl.x, k), k, io(l, 27, 37), [0, 0.3 * io(l, 30, 38)], 0),
-            ...crowd({turn: mix(0.1, -0.3, io(l, 24, 32)), pitch: -0.3 * io(l, 24, 32)}, {turn: mix(0.3, 0.1, io(l, 10, 20)), pitch: 0.1})]} />
+          <Stage f={f} bikes={false} items={[...five, seatedR15(f, mix(sl.x - 1150, sl.x, k), k, io(l, 21, 31), [0, 0.3 * io(l, 24, 32)], 0),
+            ...crowd({turn: mix(0.1, -0.3, io(l, 18, 26)), pitch: -0.3 * io(l, 18, 26)}, {turn: mix(0.3, 0.1, io(l, 10, 20)), pitch: 0.1})]} />
         </Focus>
       </AbsoluteFill>
     );
@@ -525,7 +525,7 @@ export const RideStop: React.FC = () => {
   const late = f >= SWEEP - 2;
   const drop = io(f, RE.from + 1, RE.from + 10);
   const sad = late ? 0.5 + 0.5 * drop : 0.5 + 0.5 * io(f, TW - 3, TW + 6);
-  const nod = f > RE.from + 6 && f < RE.from + 18 ? Math.pow(Math.sin(((f - RE.from - 6) / 12) * Math.PI), 1.5) : 0; // down quicker than up
+  const nod = f > RE.from + 3 && f < RE.from + 15 ? Math.pow(Math.sin(((f - RE.from - 3) / 12) * Math.PI), 1.5) : 0; // down quicker than up
   return (
     <Focus s={late ? mix(1.56, 1.62, ramp(f, SWEEP - 2, RE.end)) : mix(1.46, 1.54, ramp(f, R6.from, C2.from))} px={late ? 790 : 760} py={1425} cy={1010}>
       <Stage f={f} bikes={false} items={[...five,
