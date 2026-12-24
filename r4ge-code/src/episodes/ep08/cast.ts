@@ -16,6 +16,8 @@ export const S = {
   CANC: {name: 'WHITE SCRAMBLER', color: '#F4EFE6', look: CANCELLER},
   SCI: {name: 'BROWN GUERRILLA', color: '#D39A62', look: SCIENTIST},
   PEND: {name: 'APACHE 310', color: '#8CFF3F', look: PENDING},
+  LATIF: {name: 'CB350RS', color: '#FFD23A', look: L.LATIF},
+  PLAN: {name: 'CLASSIC 350', color: '#5FC08A', look: L.PLAN},
   A: {name: 'DUKE 390', color: '#FF8A2A'},
   B: {name: 'INTERCEPTOR', color: '#5AB6FF'},
   C: {name: 'DOMINAR', color: '#B07CFF'},

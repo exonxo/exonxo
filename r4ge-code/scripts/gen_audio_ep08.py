@@ -15,6 +15,8 @@ import gen_audio_ep04 as e4
 import gen_audio_ep07 as e7
 from gen_audio import SR, N, T, env_metrics, note_hz as hz
 e4.EPISODE = "ep08"
+# the sixth engine of the third cut: a 400 single, tighter and brighter than the 350s (added here only; Ep07 is not changed)
+e7.ENG["SCRAMBLER"] = dict(thump=1.0, bite=1.25, body=(90, 470), dec=10, loose=0.07, whine=0.0, drive=1.4)
 ROOT = Path(__file__).resolve().parent.parent
 rnd = np.random.default_rng(808)
 
@@ -155,7 +157,7 @@ def strap():
 
 def engine_track():
     d = json.loads((ROOT / "src/episodes/ep08/engine-track.json").read_text())
-    pan = {"CAPTAIN": 0, "LATIF": -.35, "CREATOR": .35, "HUNTER": -.12, "PLAN": .2}
+    pan = {"CAPTAIN": 0, "LATIF": -.35, "CREATOR": .35, "HUNTER": -.12, "PLAN": .2, "SCRAMBLER": -.3}
     L = R = 0
     for who, tr in d.items():
         y = e7.engine(who, np.array(tr, float)); L = L + y * (1 - max(0, pan[who])); R = R + y * (1 + min(0, pan[who]))
@@ -167,7 +169,7 @@ if __name__ == "__main__":
     for name, fn in fns:
         y, up[name] = e4.run_sfx(name, fn); g.write(g.SFX_DIR / f"{name}.wav", y); print(name, up[name]["peakSec"], up[name]["durationSec"])
     y = engine_track(); g.write(g.SFX_DIR / "ep08_engine.wav", y)
-    up["ep08_engine"] = {"file": "audio/sfx/ep08_engine.wav", **env_metrics(y), "peakSec": 0, "description": "the five engines of Ep08, driven by the animated revs", "category": "engine", "episode": "ep08", "loop": False}
+    up["ep08_engine"] = {"file": "audio/sfx/ep08_engine.wav", **env_metrics(y), "peakSec": 0, "description": "the engines of Ep08 (five, and a sixth at the end), driven by the animated revs", "category": "engine", "episode": "ep08", "loop": False}
     e4._write_manifest(g.SFX_DIR / "manifest.json", up)
     if "--no-music" not in sys.argv:
         for name, fn in (("ep08_funk", music_ep08_funk), ("ep08_docu", music_ep08_docu), ("ep08_spy", music_ep08_spy)):

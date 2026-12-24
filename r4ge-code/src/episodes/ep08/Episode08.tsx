@@ -14,10 +14,11 @@ import {ChatOpen} from './scenes/Chat';
 import {Canceller, Pending, Scientist} from './scenes/Homes';
 import {Again, Enough} from './scenes/Late';
 import {Code, Reality} from './scenes/Meet';
+import {Outro, Six} from './scenes/Six';
 
 export type Episode08Props = {bgm: boolean};
 export const EPISODE08_DEFAULTS: Episode08Props = {bgm: true};
-const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, reality: Reality, canceller: Canceller, scientist: Scientist, pending: Pending, enough: Enough, code: Code, again: Again};
+const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, reality: Reality, canceller: Canceller, scientist: Scientist, pending: Pending, enough: Enough, code: Code, again: Again, six: Six, outro: Outro};
 /** a soft dark patch under the spoken words, so they read over any picture */
 const CaptionShade: React.FC<{f: number}> = ({f}) => {
   const k = Math.max(0, ...VO_LINES.map((l) => ramp(f, voStart(l.id) - 4, voStart(l.id) + 3) * (1 - ramp(f, voEnd(l.id) + 6, voEnd(l.id) + 14))));
@@ -25,7 +26,7 @@ const CaptionShade: React.FC<{f: number}> = ({f}) => {
 };
 const Overlay: React.FC = () => { const f = useCurrentFrame(); return <><Vignette strength={0.16} inner={0.7} /><CaptionShade f={f} /><KineticCaptions frame={f} words={CAPTION_WORDS} y={1440} /><Grain frame={f} opacity={0.02} rate={2} /></>; };
 
-/** Ep08 "100% Coming, Bro.": 25 confirm on Saturday night, 5 turn up on Sunday morning. A sketch that loops. */
+/** Ep08 "100% Coming, Bro.": 25 confirm on Saturday night, 5 turn up on Sunday morning. A sketch; it ends on the series outro. */
 export const Episode08: React.FC<Episode08Props> = ({bgm}) => (
   <AbsoluteFill style={{background: COLORS.bg}}>
     <SvgDefs />

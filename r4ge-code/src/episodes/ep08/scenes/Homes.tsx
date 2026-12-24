@@ -93,7 +93,7 @@ export const Scientist: React.FC = () => {
   const f = useSF();
   const W1 = bt('scientist', 'w01_radar'), RE = bt('scientist', 'reply'), PA = bt('scientist', 'pause'), P2 = bt('scientist', 'p02_launch');
   const T87 = w('scientist', 'w01_radar', '87') - 5, TNOT = w('scientist', 'w01_radar', 'NOT') - 4, SENT = RE.from + 26;
-  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.SCI, text: 'Weather looks good.'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:14 AM'}, {at: 2, from: S.SCI, kind: 'images', n: (g) => Math.max(0, Math.min(7, Math.floor((g - 6) / 8) + 1))}, {at: 60, from: S.SCI, text: 'Bro, look at this.'}, {at: SENT, from: S.CAP, text: REPLY}];
+  const msgs: Msg[] = [{at: -200, kind: 'chip', text: 'SATURDAY, 11:31 PM'}, {at: -200, from: S.SCI, text: 'Weather looks good. I checked twice.'}, {at: -200, kind: 'chip', text: 'SUNDAY, 6:14 AM'}, {at: 2, from: S.SCI, kind: 'images', n: (g) => Math.max(0, Math.min(7, Math.floor((g - 6) / 8) + 1))}, {at: 60, from: S.SCI, text: 'Bro, look at this.'}, {at: SENT, from: S.CAP, text: REPLY}];
   if (f < W1.from) return <PhoneView f={f} msgs={msgs} sub="7 NEW PHOTOS" />;
   if (f >= T87 && f < TNOT) {
     // the radar picture itself: one small patch, a long way off
@@ -186,7 +186,7 @@ export const Pending: React.FC = () => {
       <AbsoluteFill>
         <ChatGround />
         <FrameSvg>
-          <Feed f={f} msgs={[{at: -200, kind: 'chip', text: 'SATURDAY, 11:42 PM'}, {at: 3, from: S.PEND, text: '100% coming, boys!'}]} top={400} bottom={1080} />
+          <Feed f={f} msgs={[{at: -200, kind: 'chip', text: 'SATURDAY, 11:42 PM'}, {at: 3, from: S.PEND, text: 'Confirmed, bhai! Nothing can stop me.'}]} top={400} bottom={1080} />
           <Pill x={540} y={520} t="LAST NIGHT" size={96} face="head" bg={COLORS.red} k={pk(f, 0, 5)} rc="pe-l" />
         </FrameSvg>
       </AbsoluteFill>
