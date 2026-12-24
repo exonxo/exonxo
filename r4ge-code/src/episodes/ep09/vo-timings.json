@@ -1262,74 +1262,100 @@
   {
    "id": "e9_k06_likes",
    "file": "audio/vo/e9_k06_likes.wav",
-   "durationSec": 2.17,
-   "durationFrames": 66,
+   "durationSec": 2.51,
+   "durationFrames": 76,
    "words": [
     {
      "text": "FORTY",
-     "startSec": 0.05,
-     "endSec": 0.19,
+     "startSec": 0.03,
+     "endSec": 0.2,
      "interpolated": true
     },
     {
      "text": "THOUSAND",
-     "startSec": 0.19,
-     "endSec": 0.64,
+     "startSec": 0.2,
+     "endSec": 0.65,
      "interpolated": true
     },
     {
      "text": "LIKES?",
-     "startSec": 0.64,
-     "endSec": 0.94
+     "startSec": 0.65,
+     "endSec": 0.95
     },
     {
-     "text": "I'M",
-     "startSec": 1.31,
-     "endSec": 1.423
+     "text": "I",
+     "startSec": 1.4,
+     "endSec": 1.48
     },
     {
-     "text": "NOT",
-     "startSec": 1.423,
-     "endSec": 1.603
+     "text": "GOT",
+     "startSec": 1.48,
+     "endSec": 1.642
     },
     {
-     "text": "EVEN",
-     "startSec": 1.603,
-     "endSec": 1.843
+     "text": "ONLY",
+     "startSec": 1.642,
+     "endSec": 1.882
     },
     {
-     "text": "IN",
-     "startSec": 1.843,
-     "endSec": 1.977
+     "text": "FOUR",
+     "startSec": 1.882,
+     "endSec": 2.16,
+     "interpolated": true
     },
     {
-     "text": "IT!",
-     "startSec": 1.977,
-     "endSec": 2.11
+     "text": "LIKES.",
+     "startSec": 2.16,
+     "endSec": 2.46
     }
    ],
-   "whisperText": "40,000 likes, I am not even in it.",
-   "matchScore": 0.655
+   "whisperText": "40,000 likes? I got only 4 likes.",
+   "matchScore": 0.61
   },
   {
    "id": "e9_p12_why",
    "file": "audio/vo/e9_p12_why.wav",
-   "durationSec": 1.17,
-   "durationFrames": 36,
+   "durationSec": 3.82,
+   "durationFrames": 115,
    "words": [
     {
-     "text": "THAT'S",
-     "startSec": 0.04,
-     "endSec": 0.875
+     "text": "THREE",
+     "startSec": 0.02,
+     "endSec": 0.24
     },
     {
-     "text": "WHY.",
-     "startSec": 0.875,
-     "endSec": 1.13
+     "text": "ARE",
+     "startSec": 0.24,
+     "endSec": 0.42
+    },
+    {
+     "text": "FROM",
+     "startSec": 0.42,
+     "endSec": 0.66
+    },
+    {
+     "text": "ME,",
+     "startSec": 0.66,
+     "endSec": 1.14
+    },
+    {
+     "text": "CAPTAIN",
+     "startSec": 1.51,
+     "endSec": 2.07
+    },
+    {
+     "text": "AND",
+     "startSec": 2.37,
+     "endSec": 2.79
+    },
+    {
+     "text": "LATIF.",
+     "startSec": 3.16,
+     "endSec": 3.77
     }
    ],
-   "whisperText": "That's why.",
-   "matchScore": 1.0
+   "whisperText": "Free are from me, Captain and Latif.",
+   "matchScore": 0.947
   },
   {
    "id": "e9_l01_menu",

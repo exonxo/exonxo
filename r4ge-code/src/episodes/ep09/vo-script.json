@@ -356,21 +356,20 @@
    "id": "e9_k06_likes",
    "who": "CREATOR",
    "scene": "shoot",
-   "text": "Forty thousand likes? I'm not even in it!",
-   "caption": "FORTY THOUSAND LIKES? I'M NOT EVEN IN IT!",
+   "text": "Forty thousand likes? I got only four likes.",
+   "caption": "FORTY THOUSAND LIKES? I GOT ONLY FOUR LIKES.",
    "highlight": [
-    "NOT",
-    "EVEN"
+    "FOUR"
    ]
   },
   {
    "id": "e9_p12_why",
    "who": "PLAN",
    "scene": "shoot",
-   "text": "That's why.",
-   "caption": "THAT'S WHY.",
+   "text": "Three are from me, Captain and Latif.",
+   "caption": "THREE ARE FROM ME, CAPTAIN AND LATIF.",
    "highlight": [
-    "WHY."
+    "THREE"
    ]
   },
   {
