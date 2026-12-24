@@ -21,9 +21,9 @@ const at = (who: W, scene: string, f: number): V => {
     const k = cl(p / (b('approach').len + 20));
     return [IDLE[who] + 1500 * (1 - k) ** 2, 0.07, 0.5 * cl((p + 12) / 12) * cl((stop + 8 - p) / 10)];
   }
-  if (scene === 'expert' && f >= b('attend').from + b('attend').len - 20) {
+  if (scene === 'connection' && f >= b('glance').from + b('glance').len - 20) {
     // engines start for the ride as the scene ends
-    const l = f - (b('attend').from + b('attend').len - 20), i = ORDER.indexOf(who);
+    const l = f - (b('glance').from + b('glance').len - 20), i = ORDER.indexOf(who);
     return [IDLE[who] + 500 * cl((l - i * 2) / 10), 0.1, 0.3 * cl((l - i * 2) / 6)];
   }
   if (scene === 'ride') {

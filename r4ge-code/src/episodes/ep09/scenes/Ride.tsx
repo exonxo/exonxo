@@ -14,10 +14,7 @@ export const ridersAt9 = (c: number): GroupRiderDef[] => GROUP9.map((r) => ({who
 export const RIDE_SHOTS: {beat: string; cam: CountryCam; from: number; s: (c: number) => number; scale?: number}[] = [
   {beat: 'leave', cam: 'rearThreeQuarter', from: 4 * 30, s: (c) => sOf(5, c)},      // the highway: all six ahead of the sweep
   {beat: 'r1', cam: 'closeChase', from: 9 * 30, s: (c) => sOf(1, c)},               // behind her: the pack, the line she holds
-  {beat: 'r2', cam: 'lowSide', from: 15 * 30, s: (c) => sOf(1, c)},                 // low and beside her
-  {beat: 'r3', cam: 'leadBack', from: 17 * 30, s: (c) => sOf(0, c)},                // looking back: single file through the bends
   {beat: 'r4', cam: 'aerial', from: 21 * 30, s: (c) => (sOf(0, c) + sOf(5, c)) / 2, scale: 1.7},
-  {beat: 'r5', cam: 'rearThreeQuarter', from: 25 * 30, s: (c) => sOf(2, c)},        // the R15 rider's view of her, riding properly
 ];
 export const rideClock = (f: number) => {
   const sh = RIDE_SHOTS.find((x) => { const b = bt('ride', x.beat); return f >= b.from && f < b.end; }) ?? RIDE_SHOTS[RIDE_SHOTS.length - 1];

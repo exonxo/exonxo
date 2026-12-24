@@ -262,47 +262,6 @@
    ]
   },
   {
-   "id": "e9_r02_teach",
-   "who": "CHAPRII",
-   "scene": "expert",
-   "text": "Don't worry. I'll teach you how we ride in formation.",
-   "caption": "DON'T WORRY. I'LL TEACH YOU HOW WE RIDE IN FORMATION.",
-   "highlight": [
-    "TEACH"
-   ]
-  },
-  {
-   "id": "e9_y03_formation",
-   "who": "PRIYA",
-   "scene": "expert",
-   "text": "Single file through bends, safe following distance, and no chasing if we get separated, right?",
-   "caption": "SINGLE FILE THROUGH BENDS, SAFE FOLLOWING DISTANCE, AND NO CHASING IF WE GET SEPARATED, RIGHT?",
-   "highlight": [
-    "SINGLE FILE",
-    "NO CHASING"
-   ]
-  },
-  {
-   "id": "e9_r03_exactly",
-   "who": "CHAPRII",
-   "scene": "expert",
-   "text": "Yeah... that's exactly what I was about to say.",
-   "caption": "YEAH… THAT'S EXACTLY WHAT I WAS ABOUT TO SAY.",
-   "highlight": [
-    "EXACTLY"
-   ]
-  },
-  {
-   "id": "e9_c01_briefing",
-   "who": "CAPTAIN",
-   "scene": "expert",
-   "text": "Guys, can we please finish the briefing?",
-   "caption": "GUYS, CAN WE PLEASE FINISH THE BRIEFING?",
-   "highlight": [
-    "BRIEFING?"
-   ]
-  },
-  {
    "id": "e9_r07_lines",
    "who": "CHAPRII",
    "scene": "ride",
