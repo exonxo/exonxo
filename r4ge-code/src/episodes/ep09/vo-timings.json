@@ -1668,36 +1668,41 @@
   {
    "id": "e9_y14_gethim",
    "file": "audio/vo/e9_y14_gethim.wav",
-   "durationSec": 3.0,
-   "durationFrames": 90,
+   "durationSec": 3.02,
+   "durationFrames": 91,
    "words": [
     {
      "text": "GUYS.",
      "startSec": 0.01,
-     "endSec": 0.89
+     "endSec": 0.65
     },
     {
-     "text": "GET",
-     "startSec": 1.39,
-     "endSec": 1.59
+     "text": "HELP",
+     "startSec": 1.03,
+     "endSec": 1.623
     },
     {
      "text": "HIM",
-     "startSec": 1.59,
-     "endSec": 2.018
+     "startSec": 1.623,
+     "endSec": 1.949
     },
     {
-     "text": "A",
-     "startSec": 2.018,
-     "endSec": 2.332
+     "text": "WITH",
+     "startSec": 1.949,
+     "endSec": 2.189
     },
     {
-     "text": "TISSUE.",
-     "startSec": 2.332,
-     "endSec": 2.96
+     "text": "HIS",
+     "startSec": 2.189,
+     "endSec": 2.458
+    },
+    {
+     "text": "LUGGAGE.",
+     "startSec": 2.458,
+     "endSec": 2.97
     }
    ],
-   "whisperText": "Guys, get him a tissue.",
+   "whisperText": "Guys, help him with his luggage.",
    "matchScore": 1.0
   },
   {

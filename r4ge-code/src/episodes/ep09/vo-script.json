@@ -426,10 +426,10 @@
    "id": "e9_y14_gethim",
    "who": "PRIYA",
    "scene": "breaking",
-   "text": "Guys. Get him a tissue.",
-   "caption": "GUYS. GET HIM A TISSUE.",
+   "text": "Guys. Help him with his luggage.",
+   "caption": "GUYS. HELP HIM WITH HIS LUGGAGE.",
    "highlight": [
-    "HIM"
+    "LUGGAGE."
    ]
   },
   {
