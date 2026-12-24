@@ -13,24 +13,22 @@ export const POST_CARD: Msg = {at: -60, from: S.CAP, kind: 'post', title: 'SUNDA
 const at = (id: string) => bt('chat', id).from;
 const FL = bt('chat', 'flood'), ST = bt('chat', 'stamp'), TS = bt('chat', 'stall'), P5 = bt('chat', 'p05_count');
 /** Frames (local to scene 1) at which a SPOKEN message pops in, two frames before its sender starts: the sound map reads these. */
-export const POPS = ['s02_hundred', 'w02_checked', 'g02_stop', 'c07_latif', 'l02_alarms'].map((id) => at(id) - 2);
+export const POPS = ['s02_hundred', 'w02_checked', 'g02_stop'].map((id) => at(id) - 2);
 /** the background replies: nobody speaks them, so they may flood */
-export const FLOOD = [4, 13, 21, 28, 34, 39].map((k) => FL.from + k);
-export const POLL_AT = at('c06_vote') - 2;
+export const FLOOD = [1, 4, 8, 11, 14, 17].map((k) => FL.from + k);
+export const POLL_AT = at('s02_hundred') - 14; // under the Captain's "sharp", before the first promise votes
 export const STAMP_AT = ST.from + 2;
 export const STALL_AT = TS.from;
 /** every vote that moves the poll: one per spoken promise, then the run to 25 */
-const VOTES = [at('s02_hundred') + 8, at('w02_checked') + 8, at('g02_stop') + 8, at('l02_alarms') + 8];
+const VOTES = [at('s02_hundred') + 8, at('w02_checked') + 8, at('g02_stop') + 8];
 export const VOTE_TICKS = VOTES;
-const count = (f: number) => (f < FL.from + 4 ? VOTES.filter((v) => f >= v).length : Math.round(4 + 21 * ramp(f, FL.from + 4, STAMP_AT - 6, (t) => t)));
+const count = (f: number) => (f < FL.from + 2 ? VOTES.filter((v) => f >= v).length : Math.round(3 + 22 * ramp(f, FL.from + 2, STAMP_AT - 2, (t) => t)));
 const OPEN: Msg[] = [
   {at: -100, kind: 'chip', text: 'SATURDAY, 11:30 PM'},
   POST_CARD,
   {at: POPS[0], from: S.CANC, text: '100% coming, bro!'},
   {at: POPS[1], from: S.SCI, text: 'Weather looks good. I checked twice.'},
   {at: POPS[2], from: S.PEND, text: 'Confirmed, bhai! Nothing can stop me.'},
-  {at: POPS[3], from: S.CAP, text: 'Latif. Six means six.'},
-  {at: POPS[4], from: S.LATIF, text: 'Three alarms set.'},
   {at: FLOOD[0], from: S.A, text: 'Pakka!'},
   {at: FLOOD[1], from: S.B, text: 'Full tank done!'},
   {at: FLOOD[2], from: S.C, text: 'See you at 6!'},

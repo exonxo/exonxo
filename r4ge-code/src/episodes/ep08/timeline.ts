@@ -33,10 +33,12 @@ const lineLen = (id: string) => {
 
 const STEPS: Record<SceneKey, Step[]> = {
   // Third cut (client, December 2026: "voice over slow, with context intro", "a better funny ending"):
-  // 1. Saturday night, SPOKEN: each message pops as its sender says it (the ride, the vote, the three promises, Latif's alarms);
-  //    then the background flood, 25 CONFIRMED, and the Classic rider at the tea stall with the first dry line
-  chat: [{beat: 'open', len: 12}, {line: 'e8_c05_ride', gap: 0}, {line: 'e8_c06_vote', gap: 12}, {line: 'e8_s02_hundred', gap: 12}, {line: 'e8_w02_checked', gap: 10}, {line: 'e8_g02_stop', gap: 10},
-    {line: 'e8_c07_latif', gap: 12}, {line: 'e8_l02_alarms', gap: 10}, {beat: 'flood', len: 66}, {beat: 'stamp', len: 60}, {beat: 'stall', len: 24}, {line: 'e8_p05_count', gap: 0}, {beat: 'after', len: 14}],
+  // 1. Saturday night, SPOKEN: each message pops as its sender says it (the ride, then the three promises);
+  //    then a short background flood, 25 CONFIRMED, and the Classic rider at the tea stall with the first dry line.
+  //    Shortened from 27 s to 15 s at the client's choice (24 December 2026): the Captain's vote line and the Latif
+  //    exchange are out, so a rider is on screen before the average viewer leaves.
+  chat: [{beat: 'open', len: 6}, {line: 'e8_c05_ride', gap: 0}, {line: 'e8_s02_hundred', gap: 6}, {line: 'e8_w02_checked', gap: 4}, {line: 'e8_g02_stop', gap: 4},
+    {beat: 'flood', len: 22}, {beat: 'stamp', len: 30}, {beat: 'stall', len: 8}, {line: 'e8_p05_count', gap: 0}, {beat: 'after', len: 16}],
   // 2. Sunday morning reality: empty meetup, Latif is early, two more arrive, 5 of 25 (the second title stamp is gone: the band carries the title)
   reality: [{beat: 'empty', len: 50}, {beat: 'arrive', len: 46}, {beat: 'watch', len: 50}, {line: 'e8_c01_early', gap: 0}, {line: 'e8_l01_wrong', gap: 9}, {beat: 'look', len: 36}, {beat: 'two', len: 80}],
   // 3. The Serial Canceller: voice note over phone, parked bike and bedroom; the polite reply; pause; the Classic rider

@@ -45,7 +45,7 @@ const pops = (base: number, frames: number[], vol: number, grow = 0): SfxCue[] =
 export const SFX_CUES: SfxCue[] = [
   // 1. the chat, spoken: one pop per message, a tick per vote; then the flood comes faster and a little louder
   sfx('ep08_pop_a', 1, 0.3), sfx('soft_chime', POLL_AT, 0.2), ...pops(0, POPS, 0.34), ...VOTE_TICKS.map((f) => sfx('ui_tick', f, 0.22)),
-  ...pops(0, FLOOD, 0.3, 0.025), ...[10, 17, 24, 31, 38, 45, 52].map((k) => sfx('ui_tick', B.chat.flood.from + k, 0.2)), sfx('rubber_stamp', STAMP_AT, 0.5), sfx('tea_clink', STALL_AT + 10, 0.26),
+  ...pops(0, FLOOD, 0.3, 0.025), ...[3, 6, 9, 12, 15, 18, 21].map((k) => sfx('ui_tick', B.chat.flood.from + k, 0.2)), sfx('rubber_stamp', STAMP_AT, 0.5), sfx('tea_clink', STALL_AT + 10, 0.26),
   // 2. Sunday
   sfx('timer_tick', b('reality', 'watch') + 4, 0.34), sfx('timer_tick', b('reality', 'watch') + 34, 0.34), sfx('timer_tick', b('reality', 'watch') + 40, 0.34),
   sfx('rubber_stamp', b('reality', 'two') + 17, 0.45), sfx('dry_percussion_hit', b('reality', 'two') + 26, 0.4),

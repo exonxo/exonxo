@@ -6,7 +6,7 @@ A comedy sketch, not a lesson. One takeaway: don't confirm a ride you won't turn
 ## THIRD CUT (client, 24 December 2026): this replaces the opening, the ending and the closing line below
 
 The client's request: "take the inspiration from the new video and try to improve the intro of the previous video, I need voice over slow, with context intro, and at the end I need a better funny ending". On the old closing narration: "the message that is given is lame, try to come up with something interesting". The client then chose the closing line: "We don't count confirmations. We count helmets."
-Decisions: the loop is dropped and the episode ends on the series outro; the Latif "Three alarms set." gag stays; hard ceiling 2:45. The second cut (1:45, loop) is commit `c3f4e5c`.
+Decisions: the loop is dropped and the episode ends on the series outro; hard ceiling 2:45. After the preview the client chose to shorten the opening from 27 s to about 15 s: the Captain's "Vote tonight. I plan by headcount." and the Latif exchange ("Latif. Six means six." / "Three alarms set.") are cut, the gaps between messages are 4 to 6 frames and the silent flood is 22 frames; the episode is 2:27.7. The second cut (1:45, loop) is commit `c3f4e5c`.
 Beats and line ids: `src/episodes/ep08/timeline.ts` (STEPS). Lines: `vo-script.json`. Scenes 2 to 6 are unchanged except that the second title stamp in scene 2 is gone (the intro band carries the title).
 
 ### What changed and why
@@ -18,12 +18,9 @@ Beats and line ids: `src/episodes/ep08/timeline.ts` (STEPS). Lines: `vo-script.j
 | Scene | Who | Line |
 |---|---|---|
 | 1 chat | Captain | Sunday breakfast ride. Six A.M. sharp. |
-| | Captain | Vote tonight. I plan by headcount. |
 | | Serial Canceller | 100% coming, bro! |
 | | Weather Scientist | Weather looks good. I checked twice. |
 | | Permission Pending Guy | Confirmed, bhai! Nothing can stop me. |
-| | Captain | Latif. Six means six. |
-| | Latif | Three alarms set. |
 | 1 tea stall | Classic | Twenty-five. I'll count again at six. |
 | 7 breakfast | Captain | New rule. Not coming? Say not coming. |
 | | Classic | Too advanced for them. |
@@ -43,7 +40,7 @@ Retired: "You don't have to join every ride. Just stop confirming every ride." a
 ### Storyboard of the new parts
 | Scene (key) | What happens, beat by beat |
 |---|---|
-| 1 `chat` | Under the intro band. The ride card is on screen at frame 1 and the Captain reads it. On "Vote tonight" the poll appears and stays pinned under the replies. Each reply pops as its sender says it and moves the poll by one: Canceller, Scientist, Pending; the Captain's "Latif. Six means six."; Latif. `flood`: six background replies nobody speaks, the poll runs to 25. `stamp`: SATURDAY NIGHT / 25 CONFIRMED. `stall`: hard cut, music cut dead, to the tea stall at night: the Captain pleased with his phone, the Classic rider with his chai, who turns to the camera: "Twenty-five. I'll count again at six." Hard cut to Sunday |
+| 1 `chat` | Under the intro band. The ride card is on screen at frame 1 and the Captain reads it. On his "sharp" the poll appears and stays pinned under the replies. Each reply pops as its sender says it and moves the poll by one: Canceller, Scientist, Pending. `flood` (22 frames): six background replies nobody speaks, the poll runs to 25. `stamp`: SATURDAY NIGHT / 25 CONFIRMED. `stall`: hard cut, music cut dead, to the tea stall at night: the Captain pleased with his phone, the Classic rider with his chai, who turns to the camera: "Twenty-five. I'll count again at six." Hard cut to Sunday |
 | 7 `code` | The dhaba from outside, BREAKFAST. ALL FIVE. At the table the Captain has his phone out and types the rule as he says it. Music cut dead. The Classic rider turns from him to the camera: "Too advanced for them." and goes back to his chai |
 | 8 `again` | ONE WEEK LATER… The chat, with last Sunday's rule still on screen above the new ride card. The Captain asks who is really coming; the poll appears at 0. The Canceller answers with a voice note, the Scientist and Pending with text, each spoken. `poll`: five votes tick in, SATURDAY NIGHT / 5 CONFIRMED. `stall`: the tea stall again, no chai in his hand: "Three honest men. I need chai." |
 | 9 `six` | SUNDAY, 6:00 AM. Five in a row, the place on the left empty. Stamp 5 CONFIRMED / 5 ARRIVED. "Five said yes. Five came." `engine`: a sixth engine off screen, five helmets turn. `roll`: the white Scrambler rolls in from the left, brakes, stops in the free place, a boot goes down, the engine is switched off. `greet`: its rider beside it, an open-hand wave, then both palms out: "Bike started, bro!" `pause`: his grin holds; cut to the Classic rider looking left, then at the camera: "Now it starts." The Captain, an open hand towards the line: "Fine. Fall in. Breakfast is on you." `flip`: a slow pan from the right along six helmets, a number over each, 1 to 6; on 6 the stamp changes to 5 CONFIRMED / 6 ARRIVED. The picture pulls back to the whole row for the closing line |

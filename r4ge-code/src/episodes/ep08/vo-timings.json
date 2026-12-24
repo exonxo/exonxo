@@ -43,46 +43,6 @@
    "matchScore": 0.929
   },
   {
-   "id": "e8_c06_vote",
-   "file": "audio/vo/e8_c06_vote.wav",
-   "durationSec": 2.51,
-   "durationFrames": 76,
-   "words": [
-    {
-     "text": "VOTE",
-     "startSec": 0.0,
-     "endSec": 0.378
-    },
-    {
-     "text": "TONIGHT.",
-     "startSec": 0.378,
-     "endSec": 0.81
-    },
-    {
-     "text": "I",
-     "startSec": 1.1,
-     "endSec": 1.286
-    },
-    {
-     "text": "PLAN",
-     "startSec": 1.286,
-     "endSec": 1.634
-    },
-    {
-     "text": "BY",
-     "startSec": 1.634,
-     "endSec": 1.936
-    },
-    {
-     "text": "HEADCOUNT.",
-     "startSec": 1.936,
-     "endSec": 2.47
-    }
-   ],
-   "whisperText": "Vote tonight. I plan by headcount.",
-   "matchScore": 1.0
-  },
-  {
    "id": "e8_s02_hundred",
    "file": "audio/vo/e8_s02_hundred.wav",
    "durationSec": 1.72,
@@ -186,61 +146,6 @@
    ],
    "whisperText": "Confirmed by. Nothing can stop me.",
    "matchScore": 0.929
-  },
-  {
-   "id": "e8_c07_latif",
-   "file": "audio/vo/e8_c07_latif.wav",
-   "durationSec": 2.76,
-   "durationFrames": 83,
-   "words": [
-    {
-     "text": "LATIF.",
-     "startSec": 0.03,
-     "endSec": 0.6
-    },
-    {
-     "text": "SIX",
-     "startSec": 0.83,
-     "endSec": 1.38
-    },
-    {
-     "text": "MEANS",
-     "startSec": 1.62,
-     "endSec": 2.04
-    },
-    {
-     "text": "SIX.",
-     "startSec": 2.21,
-     "endSec": 2.72
-    }
-   ],
-   "whisperText": "Latif 6 means 6",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_l02_alarms",
-   "file": "audio/vo/e8_l02_alarms.wav",
-   "durationSec": 1.27,
-   "durationFrames": 39,
-   "words": [
-    {
-     "text": "THREE",
-     "startSec": 0.02,
-     "endSec": 0.322
-    },
-    {
-     "text": "ALARMS",
-     "startSec": 0.322,
-     "endSec": 1.23
-    },
-    {
-     "text": "SET.",
-     "startSec": 0.776,
-     "endSec": 1.23
-    }
-   ],
-   "whisperText": "three alarm set",
-   "matchScore": 0.963
   },
   {
    "id": "e8_p05_count",

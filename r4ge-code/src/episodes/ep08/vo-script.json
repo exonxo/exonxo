@@ -77,17 +77,6 @@
    "pace": 1.0
   },
   {
-   "id": "e8_c06_vote",
-   "who": "CAPTAIN",
-   "scene": "chat",
-   "text": "Vote tonight. I plan by headcount.",
-   "caption": "VOTE TONIGHT. I PLAN BY HEADCOUNT.",
-   "highlight": [
-    "HEADCOUNT."
-   ],
-   "pace": 1.0
-  },
-  {
    "id": "e8_s02_hundred",
    "who": "CANCELLER",
    "scene": "chat",
@@ -118,28 +107,6 @@
     "NOTHING"
    ],
    "tts": "Confirmed, bhaai! Nothing can stop me."
-  },
-  {
-   "id": "e8_c07_latif",
-   "who": "CAPTAIN",
-   "scene": "chat",
-   "text": "Latif. Six means six.",
-   "caption": "LATIF. SIX MEANS SIX.",
-   "highlight": [
-    "SIX."
-   ],
-   "pace": 1.0,
-   "tts": "Lateef. Six means six."
-  },
-  {
-   "id": "e8_l02_alarms",
-   "who": "LATIF",
-   "scene": "chat",
-   "text": "Three alarms set.",
-   "caption": "THREE ALARMS SET.",
-   "highlight": [
-    "THREE"
-   ]
   },
   {
    "id": "e8_p05_count",
