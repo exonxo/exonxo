@@ -1,6 +1,6 @@
 # Ep09 "When a Female Rider Joins the Group": dialogue, storyboard, open decisions
 
-State: voices recorded and measured; character, bike, props and environments being drawn; scenes not built yet.
+State: fifth cut (2:59.9) delivered at full quality on 24 December 2026. What was delivered, with the final line table and the checks, is in `docs/EP09-PACKAGE.md`; the last section of this file lists what changed after the second draft. Everything between here and that section is history: the first storyboard and the second draft, kept because they record why things are the way they are.
 A comedy sketch, not a lesson. The joke is on the three men; never on Priya. No moral, no closing line.
 
 ## Client's brief in short (December 2026)
@@ -134,3 +134,22 @@ Beats and line ids are in `src/episodes/ep09/timeline.ts` (STEPS). Lines in `vo-
 | 10 `support` | The mirror. `chain`: the R15 rider lifts his cloth off her bike, goes to his own and cleans his own chain for the first time. `bill`: Latif takes two of the three chais back and puts the bill in front of her: "Your share is one forty." `pack`: the Creator lowers his camera, "Storage full.", packs fast. `ask`: Priya, friendly: "So, same time next Sunday?" "Might rain." "Camera's in service." "Might be late." `look`: the Captain and the Classic rider look at each other. `laugh`: both break down laughing (shoulders shaking, heads back; laugh sound). Classic "And we're back." `pays`: Priya shrugs, pays the whole bill. `rideout`: she rides out first, the two still laughing. `black` (8 frames), `logo` (the outro's logo page, 90 frames). |
 
 Rules unchanged: the men are embarrassing, never hostile or predatory (after the call they are deflated and sheepish, not rude to her); Priya is never the joke and leaves on top; helmets on, no eyes; no raised fist.
+
+## FIFTH CUT (delivered 24 December 2026): what changed after the second draft
+
+Each change is the client's, made on a preview. The scene table in `docs/EP09-PACKAGE.md` is the current one; where it differs from the tables above, it wins.
+
+| Part | Second draft | Fifth cut | Why (client) |
+|---|---|---|---|
+| Opening chat | Latif "Already here." / Captain "Latif. It's Saturday night." | Latif "I'll be there first." / Captain "Latif? Is that really you?" | "How come Latif goes to the spot at night?" |
+| Meetup | Latif asleep on his bike; "He's been here since last night." | Latif is simply the first one there; the Captain arrives, then the Classic rider, then the others; the three wait; an engine, "That's her!", it is the milkman | the arrival should build up gradually |
+| Her arrival | three helmets snap towards her | all three do a lovestruck take (hearts and heartbeats) | the client sent a cartoon reaction as a reference for the KIND of reaction; nothing of that cartoon is copied |
+| Followers joke | "I also have one million." / "Unread messages don't count." | "I also have followers." / "Loan recovery agents don't count." | the first version did not land |
+| Tyre pressure | he wipes her bike after she corrects him | he offers to wipe her bike first ("I know this bike inside out."), THEN she asks his tyre pressure | the joke needs a reason for the question |
+| The expert (formation briefing) | scene 4 | cut | to get under 3:00 (Reels over three minutes are reported not to reach non-followers); the client said "ok do it" |
+| Photo | she walks off: "Wasn't this supposed to be a breakfast ride?"; "First time he's been useful on a shoot." | she posts her own photo; it races to 40K likes; Creator "Forty thousand likes? I got only four likes."; Classic "Three are from me, Captain and Latif." | the client's own lines |
+| Tissue | all three hand the Classic rider tissues | Priya: "Guys. Help him with his luggage." and they carry it | "why would everyone hand him tissue, they should help him" |
+| Hands and props | props appeared in hands from nowhere | every prop is taken out, carried and put down on screen (`RiderFront`: `reach`, `propAt`, `sway`, `jaw`, poses `pocket` and `boardCall`, all additive) | "the hand movements are very off" |
+| Length | no target | 2:59.9 | see above; the client chose not to trim the last two seconds |
+
+Unchanged from the second draft: the chais, the rant, the call and the long silence, the mirror ending with the two men laughing, the outro's logo page alone.
