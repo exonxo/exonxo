@@ -4,13 +4,13 @@ import {SvgDefs} from '../../components/fx/SvgDefs';
 import {KineticCaptions} from '../../components/hud/KineticCaptions';
 import {CAPTION_WORDS} from './captions';
 import {SCENES} from './timeline';
-import {ArrivalScene, ConnectionScene, ExpertScene, MeetScene} from './scenes/Meetup';
+import {ArrivalScene, ConnectionScene, MeetScene} from './scenes/Meetup';
 
 /**
- * Preview of scenes 1b to 4 on the episode's own clock (frame = episode frame), with the burned-in captions where the
+ * Preview of scenes 1b to 3 on the episode's own clock (frame = episode frame), with the burned-in captions where the
  * episode wrapper draws them, so a still shows what the caption band covers. Composition id: Ep09Meetup.
  */
-const PARTS = [['meet', MeetScene], ['arrival', ArrivalScene], ['connection', ConnectionScene], ['expert', ExpertScene]] as const;
+const PARTS = [['meet', MeetScene], ['arrival', ArrivalScene], ['connection', ConnectionScene]] as const;
 const Ep09Meetup: React.FC = () => {
   const f = useCurrentFrame();
   return (

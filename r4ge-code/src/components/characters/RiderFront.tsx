@@ -84,6 +84,17 @@ export type ArmPose =
   | 'pocket' // one hand in the trouser pocket (to take something out or put it away: see `propAt`), the other relaxed
   | 'boardCall'; // the clipboard kept against the chest in one hand, the other hand up, open palm: "one moment, please"
 
+/** the chin bar dropped open (helmet space): the lower half of the bar hangs below a dark gap */
+const JawDrop: React.FC<{base: string; k: number; turn: number; pitch: number}> = ({base, k, turn, pitch}) => {
+  const d = 7.5 * k, e = (y: number, dy: number) => `M -9.8 ${y + dy} C -5 ${y + 1.8 + dy} 5 ${y + 1.8 + dy} 9.8 ${y + dy}`;
+  return (
+    <g transform={`translate(${turn * 4} ${pitch * 4}) scale(${1 - Math.abs(turn) * 0.16} 1)`} stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+      <path d={`${e(9.6, d)} L 8.4 ${16.2 + d} C 5 ${18.6 + d} -5 ${18.6 + d} -8.4 ${16.2 + d} Z`} fill={base} strokeWidth={CONTOUR} />
+      <path d={`${e(9.6, 0)} L 9.8 ${9.6 + d} C 5 ${11.4 + d} -5 ${11.4 + d} -9.8 ${9.6 + d} Z`} fill="#09090A" strokeWidth={DETAIL} />
+    </g>
+  );
+};
+
 type Props = {
   look: RiderLook;
   frame: number;
@@ -155,6 +166,8 @@ type Props = {
   propAt?: number;
   /** V3 riders, standing: extra hip shift (cm, + = viewer's right), knee give (cm) and upper-body lean (deg), added to the pose's own. For steps between marks. */
   sway?: {hip?: number; crouch?: number; lean?: number};
+  /** V3 riders: 0..1, the chin bar dropped open like a jaw (a cartoon "take"): a dark gap under the visor, nothing inside. Default 0 = closed, nothing drawn. */
+  jaw?: number;
 };
 /** `elbow`: 1 = elbow away from the body (default), -1 = toward it; `fs`: fixed foreshortening of the whole arm (default: by distance) */
 export type Reach = {to: readonly [number, number]; k: number; hand?: HandType; habs?: number; hs?: number; z?: number; elbow?: number; fs?: number};
@@ -1046,6 +1059,7 @@ export const RiderFront: React.FC<Props> = ({
   reach,
   propAt = 0.5,
   sway,
+  jaw = 0,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -1228,6 +1242,7 @@ export const RiderFront: React.FC<Props> = ({
         <UpperArmV3 look={look} kit={kit} sk={sk} r={rb} />
         <g transform={helmetXf}>
           <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} />
+          {jaw > 0.01 && <JawDrop base={look.helmet.base} k={Math.min(1, jaw)} turn={turn} pitch={pitch} />}
         </g>
         {frontItems.map((it) => it.node)}
       </g>

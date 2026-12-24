@@ -1,13 +1,12 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import type {RiderFront} from '../../../components/characters';
-import {priyaAmused, priyaListening, priyaNoticed} from '../../../components/characters/v3/Ep09PriyaActing';
+import {priyaAmused, priyaListening} from '../../../components/characters/v3/Ep09PriyaActing';
 import {C4, Pill, pk} from '../../../components/edu4/kit';
 import {KolkataMeetPoint, MEETPOINT} from '../../../components/env/KolkataMeetPoint';
 import {BIKE, MotoRider, Motorcycle} from '../../../components/moto';
-import type {BikePose} from '../../../components/moto/geometry';
 import type {Hold} from '../../../components/characters/ep09/hold';
-import {CameraSide, CleaningCloth, HOLD, Tripod} from '../../../components/props/ep09';
+import {CameraSide, HOLD, Tripod} from '../../../components/props/ep09';
 import {EASE, ramp} from '../../../lib/anim';
 import {BIKE9, LOOK9, ORDER, type Who9} from '../cast';
 import {ProfileCard} from '../ui';
@@ -15,15 +14,15 @@ import {TitleCard} from './Chat';
 import {Focus, FrameSvg, Parked, Place, Stander, bt, mix, useSF, w, type Act} from './common';
 
 /**
- * Ep09 scenes 1b to 4 at the Kolkata meetup point: 5:30 AM, the arrival, the "special connection", the expert.
+ * Ep09 scenes 1b to 3 at the Kolkata meetup point: 5:30 AM, the arrival, the "special connection".
  *
- * One world for all four. The six bikes stand in one angled line at the far kerb, facing right, leader first
+ * One world for all three. The six bikes stand in one angled line at the far kerb, facing right, leader first
  * (index = riding order: Captain, Priya, R15 rider, Creator, Latif, Classic). The riders stand on the near side of
  * the road. The camera is `Focus` on that world; the detail shots are the same world seen through a wide strip.
  */
 type RF = React.ComponentProps<typeof RiderFront>;
 type Pt = {x: number; y: number};
-type Person = Pt & {who: Who9; a?: Act; more?: Partial<RF>; ph?: number};
+type Person = Pt & {who: Who9; a?: Act; more?: Partial<RF>; ph?: number; /** squash and stretch of the whole figure about its ground point */ xf?: {sx: number; sy: number; rot: number}};
 type Item = {y: number; key: string; node: React.ReactNode};
 const sc = MEETPOINT.scaleAt;
 
@@ -76,7 +75,8 @@ const World: React.FC<WorldProps> = ({f, light = 0.15, bikes = MEN, her = null, 
   for (const p of people) {
     const ph = p.ph ?? PH[p.who];
     const a = p.a?.emote ? {...p.a, emote: {...p.a.emote, at: p.a.emote.at + ph}} : p.a;
-    all.push({y: p.y, key: `p-${p.who}`, node: <Stander who={p.who} f={f + ph} x={p.x} y={p.y} s={sc(p.y)} a={a} more={p.more} />});
+    const st = <Stander who={p.who} f={f + ph} x={p.x} y={p.y} s={sc(p.y)} a={a} more={p.more} />;
+    all.push({y: p.y, key: `p-${p.who}`, node: p.xf ? <g transform={`translate(${p.x} ${p.y}) rotate(${p.xf.rot.toFixed(2)}) scale(${p.xf.sx.toFixed(4)} ${p.xf.sy.toFixed(4)}) translate(${-p.x} ${-p.y})`}>{st}</g> : st});
   }
   all.sort((p, q) => p.y - q.y);
   return (
@@ -102,19 +102,6 @@ const Heart: React.FC<{f: number; at: number; x: number; y: number; s?: number; 
     </g>
   );
 };
-/** a small speech mark: someone is talking, nobody is listening */
-const Talk: React.FC<{f: number; at: number; x: number; y: number; side?: 1 | -1; dur?: number; s?: number}> = ({f, at, x, y, side = 1, dur = 15, s = 1}) => {
-  const t = f - at;
-  if (t < 0 || t >= dur) return null;
-  const k = Math.min(1.1, pk(t, 0, 4)) * (1 - ramp(t, dur - 4, dur));
-  return (
-    <g transform={`translate(${x + side * 34} ${y - t * 0.6}) scale(${(k * s * side).toFixed(3)} ${(k * s).toFixed(3)}) rotate(-8)`}>
-      <path d="M -34 -50 L 34 -50 Q 44 -50 44 -40 L 44 -14 Q 44 -4 34 -4 L -8 -4 L -26 12 L -22 -4 L -34 -4 Q -44 -4 -44 -14 L -44 -40 Q -44 -50 -34 -50 Z" fill="#F4F1EA" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      <path d="M -28 -36 L 26 -36 M -28 -22 L 8 -22" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-    </g>
-  );
-};
-
 /** the wide strip the detail shots are seen through: a slow-motion look, nothing in the bars */
 const Strip: React.FC<{children: React.ReactNode; bar?: number}> = ({children, bar = 400}) => (
   <AbsoluteFill style={{background: '#0D0D0D'}}>
@@ -158,17 +145,83 @@ const steps = (f: number, a: number, b: number, p: Pt, q: Pt): {p: Pt; sway?: RF
 const only = (people: Person[], drop: Who9[] = []) => people.filter((p) => !drop.includes(p.who));
 
 /* ================================================================== 1b. 5:30 AM ================================================================== */
-/** Latif's bike for this scene: out in front of the line, with him asleep on it */
-const NAP: Pt = {x: 330, y: 1476};
-const UP: BikePose = {...BIKE.cb350rs.pose, knee: [66, -55], foot: [50, -3]};
-const DOWN: BikePose = {hip: [41, -89], shoulder: [84, -114], head: [90, -150], elbow: [80, -84], hand: [95, -107], knee: [66, -55], foot: [50, -3]};
-const v2 = (a: [number, number], b: [number, number], k: number): [number, number] => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
-const poseMix = (a: BikePose, b: BikePose, k: number): BikePose => ({hip: v2(a.hip, b.hip, k), shoulder: v2(a.shoulder, b.shoulder, k), head: v2(a.head, b.head, k), elbow: v2(a.elbow, b.elbow, k), hand: v2(a.hand, b.hand, k), knee: v2(a.knee, b.knee, k), foot: v2(a.foot, b.foot, k)});
-/** local frame he jerks awake (for the sound map) */
-export const WAKE_AT = bt('meet', 'wake').from;
+/** where Latif stands (the same mark in the arrival scene) */
+const H_LATIF: Pt = {x: 335, y: 1502};
+const MB = (b: string) => bt('meet', b);
+/** local frames the riders stop: the Captain, the Classic rider, the R15 rider, the Creator */
+export const ARRIVE_AT = [MB('cap').from + 20, MB('cap').from + 24, MB('others').from + 13, MB('others').from + 25];
+/** local frame three helmets snap towards the engine */
+export const SNAP_AT = MB('engine').from + 3;
+/** local frames the milkman's moped enters and leaves the frame */
+export const MOPED_AT = [MB('milk').from + 2, MB('milk').from + 34];
+/** the near edge of the road, in front of everybody; the shot is framed so that he passes under the caption band */
+const MILK_Y = 1585;
+/** the milkman: a small moped, two cans, a man in a cap with a scarf wound round his face. Side view, centimetres, rear axle on the ground at 0,0 */
+const Milkman: React.FC<{f: number}> = ({f}) => {
+  const bob = Math.sin(f * 0.9) * 0.7, sw = Math.sin(f * 0.45) * 4, spin = f * 31;
+  const wheel = (x: number) => (
+    <g transform={`translate(${x} -19)`}>
+      <circle r={19} fill="#1B1B1D" stroke={INK} strokeWidth={2.4} />
+      <circle r={11.5} fill="#8E9499" stroke={INK} strokeWidth={1.6} />
+      <g transform={`rotate(${spin})`} stroke={INK} strokeWidth={1.3}><path d="M -11 0 L 11 0 M 0 -11 L 0 11 M -8 -8 L 8 8 M -8 8 L 8 -8" /></g>
+      <circle r={3.4} fill="#3A3D40" stroke={INK} strokeWidth={1.2} />
+    </g>
+  );
+  const can = (x: number, r: number) => (
+    <g transform={`translate(${x} -50) rotate(${r}) scale(0.78)`} stroke={INK} strokeWidth={2.4} strokeLinejoin="round">
+      <path d="M -11 6 L -11 36 Q -11 41 -6 41 L 6 41 Q 11 41 11 36 L 11 6 Q 11 0 5 -2 L 5 -8 L -5 -8 L -5 -2 Q -11 0 -11 6 Z" fill="#C9CED2" />
+      <path d="M -7 -11 L 7 -11 L 6 -8 L -6 -8 Z" fill="#9DA4A9" />
+      <path d="M -11 14 L 11 14 M -11 30 L 11 30" fill="none" strokeWidth={1.3} opacity={0.6} />
+      <path d="M -7 4 L -7 34" fill="none" stroke="#FFFFFF" strokeWidth={2.4} opacity={0.5} />
+    </g>
+  );
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx={52} cy={0.5} rx={78} ry={4} fill="#0D0D0D" opacity={0.22} />
+      {wheel(0)}{wheel(104)}
+      <g transform={`translate(0 ${bob.toFixed(2)})`} stroke={INK} strokeWidth={2.4}>
+        {/* frame, engine, tank, seat, bars */}
+        <path d="M 0 -19 L 34 -24 L 60 -22 L 88 -62 L 104 -19" fill="none" strokeWidth={5} />
+        <path d="M 30 -34 L 58 -34 L 62 -18 L 28 -16 Z" fill="#4B4F54" />
+        <path d="M -8 -40 Q -12 -30 0 -30 L 30 -30 L 34 -44 L 2 -46 Q -6 -46 -8 -40 Z" fill="#2F6F8F" />
+        <path d="M 56 -44 L 84 -58 L 90 -46 L 66 -32 Z" fill="#2F6F8F" />
+        <path d="M 4 -47 L 52 -47 Q 58 -47 56 -53 L 8 -55 Q 2 -55 4 -47 Z" fill="#2B2B2D" />
+        <path d="M 86 -64 L 92 -86 M 84 -88 L 100 -84" fill="none" strokeWidth={3.6} />
+        <circle cx={97} cy={-72} r={5.4} fill="#F2E9C8" />
+        <path d="M -14 -48 L 6 -48" fill="none" strokeWidth={3} />
+        {/* the rider: far leg, body, near leg, arm, head */}
+        <path d="M 30 -56 L 54 -42 L 52 -20 L 60 -18" fill="none" stroke={INK} strokeWidth={11} />
+        <path d="M 30 -56 L 54 -42 L 52 -20 L 60 -18" fill="none" stroke="#5B5145" strokeWidth={7} />
+        <path d="M 14 -54 Q 10 -84 26 -100 L 44 -98 Q 50 -76 44 -52 Z" fill="#E8E0CC" />
+        <path d="M 38 -92 L 66 -80 L 90 -86" fill="none" stroke={INK} strokeWidth={10} />
+        <path d="M 38 -92 L 66 -80 L 90 -86" fill="none" stroke="#E8E0CC" strokeWidth={6} />
+        <circle cx={91} cy={-86} r={4.4} fill="#7A5A44" />
+        <g transform="translate(36 -112)">
+          <path d="M -12 2 Q -13 -14 2 -14 Q 14 -13 13 2 Q 12 13 0 13 Q -11 12 -12 2 Z" fill="#B5533C" />
+          <path d="M -12 0 Q 0 4 13 -1 M -11 6 Q 0 10 12 5" fill="none" strokeWidth={1.3} opacity={0.6} />
+          <path d={`M -10 8 Q -22 ${14 + sw} -30 ${10 + sw} L -28 ${18 + sw} Q -18 22 -6 12 Z`} fill="#B5533C" />
+          <path d="M -13 -6 Q -12 -19 2 -19 Q 14 -18 15 -8 L 25 -6 L 24 -3 L -13 -4 Z" fill="#3B4A3F" />
+        </g>
+        {can(-4, sw * 0.8)}{can(17, -sw * 0.6)}
+      </g>
+    </g>
+  );
+};
+/** a rider rolling in to his slot: eases to a stop, a boot goes down, the helmet can look round */
+const rollIn = (f: number, who: Who9, a: number, stop: number, x0: number, gaze: number): Item => {
+  const sl = SLOT(who), u = ramp(f, a, stop), k = EASE.out(u), st = ramp(f, stop - 3, stop + 5);
+  return {y: sl.y, key: `r-${who}`, node: (
+    <Place x={mix(x0, sl.x, k)} y={sl.y} s={sc(sl.y)}>
+      <MotoRider {...BIKE9[who]} look={LOOK9[who]} frame={f} speed={14 * (1 - k) * (u < 1 ? 1 : 0)} headlight lean={u < 1 ? 1.6 * Math.sin(u * Math.PI) * u : 0} brakeLight={u > 0.5 && f < stop + 12}
+        act={{stop: st, idle: st, gaze: [gaze, 0]}} />
+    </Place>
+  )};
+};
 export const MeetScene: React.FC = () => {
   const f = useSF();
-  const AS = bt('meet', 'asleep'), P1 = bt('meet', 'p01_ontime'), P1B = bt('meet', 'p01b_night'), WK = bt('meet', 'wake');
+  const FI = MB('first'), CA = MB('cap'), C3 = MB('c03_before'), P1 = MB('p01_ontime'), OT = MB('others'), WA = MB('wait'), EN = MB('engine'), R11 = MB('r11_her'), MI = MB('milk'), P13 = MB('p13_milkman'), SG = MB('sag');
+  const BEFORE = w('meet', 'c03_before', 'BEFORE'), TAKES = w('meet', 'p01_ontime', 'TAKES'), GET = w('meet', 'p01_ontime', 'GET'), HERE = w('meet', 'p01_ontime', 'HERE');
+  const [A_CAP, A_PLAN, A_R15, A_KIT] = ARRIVE_AT, SN = SNAP_AT, [M0, M1] = MOPED_AT, END = SG.from + SG.len;
   const cardOut = 1 - ramp(f, 68, 74);
   const card = (
     <FrameSvg>
@@ -176,46 +229,88 @@ export const MeetScene: React.FC = () => {
       <Pill x={540} y={452} t="REPORTING TIME: 6:00 AM" size={40} face="head" bg={C4.red} k={pk(f, 9, 6) * cardOut} rc="m9-r" />
     </FrameSvg>
   );
-  // the sleeper: breathing; a flinch (the anticipation), then up in ten frames past upright, and a settle. His gloves never leave the grips
-  const l = f - WK.from;
-  const u = Math.max(0, Math.min(1, (l - 2) / 10)), back = 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
-  const up = l < 0 ? 0 : l < 2 ? -0.05 * (l / 2) : mix(-0.05, 1, back);
-  const upC = Math.max(0, Math.min(1, up));
-  const breath = Math.sin(f / 9) * (1 - upC);
-  const down: BikePose = {...DOWN, shoulder: [DOWN.shoulder[0], DOWN.shoulder[1] - breath * 1.2], head: [DOWN.head[0], DOWN.head[1] - breath * 0.8]};
-  const yaw = tr(l, [[0, 0], [12, -1, 6], [20, 1, 7]]);
-  const TIME = w('meet', 'p01_ontime', 'TIME'), ON = w('meet', 'p01_ontime', 'ON'), THIS = w('meet', 'p01_ontime', 'THIS'), LAST = w('meet', 'p01b_night', 'LAST'), NIGHT = w('meet', 'p01b_night', 'NIGHT');
-  const twitch = f >= TIME + 6 && f < TIME + 16 ? Math.sin(((f - TIME - 6) / 10) * Math.PI) : 0; // he almost hears it
-  const sleeper: Item = {y: NAP.y, key: 'nap', node: (
-    <Place x={NAP.x} y={NAP.y} s={sc(NAP.y)}>
-      <MotoRider {...BIKE9.LATIF} look={LOOK9.LATIF} frame={f} speed={0} headlight={false} pose={poseMix(down, UP, up)} headTilt={mix(58 - twitch * 8, -6 - 8 * Math.abs(yaw), upC)}
-        act={{idle: upC, gaze: [yaw, 0], stop: 1}}
-        emote={l < 0 ? {kind: 'zzz', at: 0, dur: WK.from, side: 1} : l < 14 ? {kind: 'exclaim', at: WK.from + 3, dur: 11} : {kind: 'question', at: WK.from + 14, dur: 30}} />
-    </Place>
-  )};
-  // the Classic rider at the nose of the bike: an open point at the sleeper, his watch, then a shrug to the others
-  const plan = arms(f, [
-    {t: 0, pose: 'crossed', flip: true}, {t: THIS - 4, pose: 'point', flip: true, d: 10}, {t: ON - 4, pose: 'watchTap', flip: true, d: 10, at: 0.04},
-    {t: P1B.from - 5, pose: 'shrug', flip: true, d: 10, at: 0.96}, {t: NIGHT + 6, pose: 'crossed', flip: true, d: 12},
-  ]);
-  const fp = ramp(f, LAST + 4, LAST + 14, EASE.inOut);
-  const shake = f > LAST + 12 ? 0.28 * Math.sin((f - LAST - 12) / 2.4) * (1 - ramp(f, LAST + 12, LAST + 34)) : 0;
-  const people: Person[] = [
-    mk('PLAN', {x: 905, y: 1512}, plan, {turn: tr(f, [[0, -0.75], [P1B.from - 4, -0.15, 10]]), pitch: tr(f, [[0, 0], [THIS - 3, 0.25], [P1B.from - 4, 0, 10]]), tilt: tr(f, [[0, 0], [P1B.from - 4, 4, 10]])}),
-    // the Captain keeps his clipboard: the helmet drops and shakes, slowly
-    mk('CAPTAIN', {x: 78, y: 1478}, arms(f, [{t: 0, pose: 'clipboard'}]), {turn: 0.5 * (1 - fp) + shake, pitch: mix(0.2, 0.8, fp)}),
-    // the Creator has been filming him the whole time
-    mk('CREATOR', {x: 168, y: 1538}, arms(f, [{t: 0, pose: 'phone', e: 0.4}]), {turn: 0.5, pitch: 0.1}),
-    mk('CHAPRII', {x: 1012, y: 1462}, arms(f, [{t: 0, pose: 'idle'}, {t: LAST + 2, pose: 'laugh', d: 10}]), {turn: -0.7}),
-  ];
-  const world = <World f={f} light={0.1} bikes={['CAPTAIN', 'CHAPRII', 'CREATOR', 'PLAN']} people={people} items={[sleeper]} />;
-  const cx = NAP.x + 78 * sc(NAP.y), cyy = NAP.y - 105 * sc(NAP.y);
+  /* ---- what the three do with an engine that is not hers: snap, follow the moped across, droop, sag ---- */
+  const follow = (lag: number): [number, number, number?][] => [[SN, -0.95, 2], [M0 + 5 + lag, 0.9, 22], [M1 + 2 + lag, 0.25, 10], [END - 7 + lag, -0.2, 7]];
+  const droop = (lag: number) => tr(f, [[0, 0], [M1 + lag, 0.55, 12], [END - 7 + lag, 0.2, 7]]);
+  const body = (amp: number, lag: number) => {
+    const t = f - SN - lag, up = t < 0 ? 0 : amp * Math.min(1, t / 3) * (1 + 0.5 * Math.exp(-t / 4) * Math.cos(t)), sag = ramp(f, M1 + lag, M1 + 16 + lag, EASE.inOut);
+    const sy = mix(1 + up, 0.955 + 0.01 * Math.sin(f / 9 + lag), sag);
+    return f < SN - 1 ? undefined : {sx: 1 + (1 - sy) * 0.5, sy, rot: mix(-up * 22, 2.5, sag)};
+  };
+  const bang = (lag: number): Act['emote'] => (f >= SN && f < SN + 26 ? {kind: 'exclaim', at: SN + 1 + lag, dur: 18} : undefined);
+
+  // Latif: first there, and proud of it. His watch, the road, his watch; he pretends not to hear the Classic rider; then he waits like the other two
+  const H2: Pt = {x: H_LATIF.x + 46, y: H_LATIF.y};
+  const pace = f < WA.from + 30 ? steps(f, WA.from + 20, WA.from + 28, H_LATIF, H2) : steps(f, WA.from + 31, WA.from + 40, H2, H_LATIF);
+  const latif = mk('LATIF', pace.p, arms(f, [
+    {t: 0, pose: 'watch'}, {t: FI.from + 3, pose: 'handsOnHips', at: 0.03, d: 10}, {t: FI.from + 20, pose: 'watch', at: 0.97, d: 9}, {t: A_CAP - 4, pose: 'idle', at: 0.03, d: 11},
+    {t: TAKES - 4, pose: 'straighten', d: 10}, {t: HERE + 6, pose: 'idle', d: 12}, {t: WA.from + 3, pose: 'watch', at: 0.97, d: 9}, {t: WA.from + 17, pose: 'idle', at: 0.03, d: 9},
+    {t: WA.from + 41, pose: 'watch', at: 0.97, d: 8}, {t: SN, pose: 'idle', at: 0.03, d: 8}, {t: P13.from + 22, pose: 'watch', at: 0.97, d: 12},
+  ]), {
+    turn: tr(f, [[0, 0], [FI.from + 5, -0.85, 8], [FI.from + 19, 0, 8], [CA.from + 6, -0.85], [C3.from - 6, -0.6], [TAKES - 2, 0.75, 9], [WA.from, 0], [WA.from + 11, -0.85, 6], [WA.from + 17, 0.4, 6],
+      [WA.from + 30, -0.85, 6], [WA.from + 40, 0, 6], ...follow(5)]),
+    pitch: tr(f, [[0, 0], [TAKES - 2, -0.3, 9], [WA.from, 0]]) + droop(5), tilt: tr(f, [[0, 0], [TAKES - 2, 4, 9], [WA.from, 0]]), emote: bang(4),
+  }, {sway: pace.sway});
+  latif.xf = body(0.035, 4);
+  // the Captain: "Latif? Before me?" The clipboard sinks a little; then he reads it
+  const captain = mk('CAPTAIN', MARK.CAPTAIN, arms(f, [
+    {t: 0, pose: 'clipboard'}, {t: BEFORE - 5, pose: 'idle', at: 0.99, kf: 0.3 * ramp(f, BEFORE - 5, BEFORE + 5, EASE.inOut) * (1 - ramp(f, P1.from + 8, P1.from + 20, EASE.inOut))}, {t: P1.from + 20, pose: 'clipboard', from: 'clipboard', d: 1},
+  ]), {turn: tr(f, [[0, 0.8], [P1.from + 10, 0.55, 10], [OT.from, -0.7], [WA.from, 0, 10], [M0 + 8, 0.5, 20], [M1, 0, 10]]), pitch: tr(f, [[0, 0], [WA.from, 0.45, 10], [M0, 0, 6], [M1, 0.45, 10]]), tilt: tr(f, [[0, 0], [BEFORE - 3, 5], [P1.from + 10, 0]])});
+  // the Classic rider: arms crossed, watching them. "That's the milkman."
+  const plan = mk('PLAN', MARK.PLAN, arms(f, [{t: 0, pose: 'crossed'}]),
+    {turn: tr(f, [[0, 0.8], [OT.from, -0.7], [WA.from, 0.8, 10], [M0 + 8, 0.3, 14], [P13.from - 2, 0.75, 8]]), tilt: tr(f, [[0, 0], [P1.from + 2, 4], [OT.from, 0], [P13.from - 2, -3], [END - 8, 0]]), pitch: tr(f, [[0, 0], [P13.from + 12, 0.15, 6], [P13.from + 22, 0, 6]])});
+  // the R15 rider: polishes his tank harder and harder, checks himself in the mirror, chest out; the cloth goes into his pocket for "That's her!"
+  const hard = mix(0.8, 1.7, ramp(f, WA.from, EN.from));
+  const chaprii = mk('CHAPRII', POLISH, arms(f, [
+    {t: 0, pose: 'wipe', flip: true, e: hard}, {t: SN + 4, pose: 'pocket', flip: true, at: 0.86, d: 9, e: 0}, {t: R11.from - 3, pose: 'straighten', flip: true, d: 8},
+    {t: M0 + 2, pose: 'idle', flip: true, d: 10}, {t: P13.from + 4, pose: 'pocket', flip: true, d: 9}, {t: P13.from + 16, pose: 'wipe', flip: true, at: 0.14, d: 11, e: 0},
+  ]), {
+    turn: tr(f, [[0, 0], [WA.from + 5, -0.85, 6], [WA.from + 12, 0, 6], [WA.from + 22, 0.7, 7], [WA.from + 33, -0.85, 6], [WA.from + 40, 0, 6], ...follow(0)]),
+    pitch: tr(f, [[0, 0], [WA.from + 22, -0.3, 7], [WA.from + 33, 0]]) + droop(0), tilt: tr(f, [[0, 0], [WA.from + 22, 5, 7], [WA.from + 33, 0]]), emote: bang(0),
+  }, {shrug: f >= WA.from + 24 && f < WA.from + 33 ? 0.35 * Math.sin(((f - WA.from - 36) / 14) * Math.PI) : 0});
+  chaprii.xf = body(0.05, 0);
+  // the Creator: sets his tripod, and sets it again
+  const fuss = 0.5 + 0.9 * ramp(f, WA.from, EN.from);
+  const creator = mk('CREATOR', MARK.CREATOR, arms(f, [
+    {t: 0, pose: 'inspectBike', flip: true, e: fuss}, {t: SN + 1, pose: 'idle', flip: true, d: 8}, {t: P13.from + 10, pose: 'inspectBike', flip: true, d: 13, e: 0.2},
+  ]), {
+    turn: tr(f, [[0, 0], [WA.from + 15, -0.85, 6], [WA.from + 21, 0, 6], [WA.from + 37, -0.85, 6], [WA.from + 44, 0, 6], ...follow(2)]), pitch: droop(2), emote: bang(2),
+  });
+  creator.xf = body(0.04, 2);
+
+  /* ---- who is on his bike and who is on his feet ---- */
+  const up2 = f >= C3.from, up4 = f >= WA.from;
+  const parked: Who9[] = ['LATIF', ...(up2 ? ['CAPTAIN', 'PLAN'] as Who9[] : []), ...(up4 ? ['CHAPRII', 'CREATOR'] as Who9[] : [])];
+  const people: Person[] = [latif, ...(up2 ? [captain, plan] : []), ...(up4 ? [chaprii, creator] : [])];
+  const items: Item[] = [];
+  if (!up2 && f >= CA.from) {
+    // both helmets come round to the man who is already there, and again: a double take
+    const dt = (s0: number) => tr(f, [[0, 0], [s0 + 1, 1, 3], [s0 + 6, 0.2, 3], [s0 + 9, 1, 3]]);
+    items.push(rollIn(f, 'CAPTAIN', CA.from + 1, A_CAP, -520, -dt(A_CAP)), rollIn(f, 'PLAN', CA.from + 5, A_PLAN, -420, dt(A_PLAN) * 0.6));
+  }
+  if (!up4 && f >= OT.from) {
+    // each of them looks round for her at once
+    const look = (s0: number) => tr(f, [[0, 0], [s0 + 1, -1, 4], [s0 + 6, 1, 4], [s0 + 11, -0.6, 4]]);
+    items.push(rollIn(f, 'CHAPRII', OT.from + 1, A_R15, -520, look(A_R15)), rollIn(f, 'CREATOR', OT.from + 9, A_KIT, -460, look(A_KIT)));
+  }
+  if (f >= M0 - 2 && f <= M1 + 2) {
+    const x = mix(-330, 1330, (f - M0) / (M1 - M0));
+    items.push({y: MILK_Y, key: 'milk', node: <Place x={x} y={MILK_Y} s={sc(MILK_Y) * 0.85}><Milkman f={f} /></Place>});
+  }
+  const world = (who: Person[] = people) => <World f={f} light={0.1} bikes={parked} tripod={up4} people={who} items={items} />;
+  const WIDE = {px: 540, py: 1250, cy: 1230};
   let shot: React.ReactNode;
-  if (f < AS.from) shot = <Focus s={mix(1.0, 1.05, ramp(f, 0, AS.from))} px={540} py={1250} cy={1230}>{world}</Focus>;
-  else if (f < P1.from) shot = <Focus s={mix(1.75, 1.9, ramp(f, AS.from, P1.from))} px={cx} py={cyy} cy={1000}>{world}</Focus>;
-  else if (f < P1B.from - 4) shot = <Focus s={mix(1.3, 1.4, ramp(f, P1.from, P1B.from))} px={640} py={1235} cy={1020}>{world}</Focus>;
-  else if (f < WK.from) shot = <Focus s={mix(1.0, 1.06, ramp(f, P1B.from - 4, WK.from))} px={540} py={1250} cy={1230}>{world}</Focus>;
-  else shot = <Focus s={mix(1.7, 1.62, ramp(f, WK.from, WK.from + 8, EASE.out))} px={cx - 20} py={cyy - 30} cy={1000}>{world}</Focus>;
+  if (f < FI.from) shot = <Focus s={mix(1.0, 1.04, ramp(f, 0, FI.from))} {...WIDE}>{world()}</Focus>; // one man, one bike, an empty road
+  else if (f < CA.from) shot = <Focus s={mix(1.66, 1.76, ramp(f, FI.from, CA.from))} px={350} py={1240} cy={1010}>{world()}</Focus>;
+  else if (f < C3.from) shot = <Focus s={mix(1.04, 1.0, ramp(f, CA.from, C3.from))} {...WIDE}>{world()}</Focus>; // two bikes roll in
+  else if (f < P1.from) shot = <Focus s={mix(1.7, 1.78, ramp(f, C3.from, P1.from))} px={215} py={1215} cy={1000}>{world()}</Focus>;
+  else if (f < GET - 3) shot = <Focus s={mix(1.95, 2.05, ramp(f, P1.from, GET))} px={275} py={1190} cy={985}>{world(only(people, ['CAPTAIN']))}</Focus>;
+  else if (f < OT.from) shot = <Focus s={mix(2.3, 2.4, ramp(f, GET, OT.from))} px={350} py={1175} cy={980}>{world(only(people, ['CAPTAIN', 'PLAN']))}</Focus>; // he has not heard a thing
+  else if (f < WA.from) shot = <Focus s={mix(1.0, 1.04, ramp(f, OT.from, WA.from))} {...WIDE}>{world()}</Focus>; // the other two
+  else if (f < EN.from) shot = <Focus s={mix(1.5, 1.6, ramp(f, WA.from, EN.from))} px={440} py={1190} cy={990}>{world(only(people, ['CAPTAIN']))}</Focus>; // the wait
+  else if (f < MI.from) shot = <Focus s={mix(1.8, 1.9, ramp(f, EN.from, MI.from))} px={486} py={1165} cy={980}>{world(only(people, ['CAPTAIN', 'PLAN']))}</Focus>; // an engine
+  else if (f < P13.from) shot = <Focus s={1.0} px={540} py={1250} cy={1510}>{world()}</Focus>; // the milkman
+  else shot = <Focus s={mix(1.55, 1.62, ramp(f, P13.from, END))} px={440} py={1185} cy={990}>{world(only(people, ['CAPTAIN']))}</Focus>;
   return <AbsoluteFill>{shot}{f < 76 ? card : null}</AbsoluteFill>;
 };
 
@@ -242,6 +337,41 @@ const STEP: Pt = {x: 905, y: 1352};
 /** local frame the profile card comes up (the Creator's phone is out 12 frames into the beat) */
 export const PROFILE_AT = bt('arrival', 'phone').from + 12;
 export const TITLE_AT = bt('arrival', 'title').from;
+/** the lovestruck take of the three: the snap, and the beats their hearts thump on */
+export const TAKE_AT = bt('arrival', 'park').from - 2;
+export const HEARTBEATS_AT = [10, 21, 32].map((d) => TAKE_AT + d);
+/** how each of the three takes it: stretch, lean towards her (deg), follow-through lag (frames), melt (lean deg, frames) */
+const TAKE: Partial<Record<Who9, {st: number; lean: number; lag: number; melt: number; slow: number; tilt: number}>> = {
+  CHAPRII: {st: 0.15, lean: 5.5, lag: 0, melt: 8, slow: 30, tilt: 3},
+  CREATOR: {st: 0.1, lean: 4.5, lag: 3, melt: 9, slow: 34, tilt: 11},
+  LATIF: {st: 0.075, lean: 3.5, lag: 6, melt: 11, slow: 46, tilt: 5},
+};
+/** the take as body squash/stretch + an open chin bar. `back` = the frame they pull themselves together */
+const takeOf = (f: number, who: Who9, back: number) => {
+  const c = TAKE[who]!, t = f - TAKE_AT, tl = Math.max(0, t - c.lag);
+  if (t < -4 || f > back + 12 + c.lag) return {xf: undefined, jaw: 0, tilt: 0, sag: 0};
+  const sq = t < 0 ? Math.sin(((t + 4) / 4) * Math.PI * 0.5) : 0; // 4 frames down
+  const snap = Math.max(0, Math.min(1, t / 3)), ring = 1 + 0.45 * Math.exp(-tl / 4) * Math.cos(tl * 0.95);
+  const m = ramp(f, TAKE_AT + 14 + c.lag * 2, TAKE_AT + 14 + c.lag * 2 + c.slow, EASE.inOut), r = ramp(f, back, back + 10 + c.lag, EASE.inOut);
+  const sigh = 0.012 * Math.sin(f / 9 + c.lag);
+  const sy = mix(mix(t < 0 ? 1 - 0.1 * sq : 1 + c.st * snap * ring, 0.95 + sigh, m), 1, r);
+  const rot = mix(mix(t < 0 ? -1.6 * sq : c.lean * snap * ring, c.melt + sigh * 60, m), 0, r);
+  return {xf: {sx: 1 + (1 - sy) * 0.55, sy, rot}, jaw: t < 0 ? 0 : mix(mix(snap, 0.4, m), 0, r), tilt: c.tilt * snap * (1 - r), sag: m * (1 - r)};
+};
+/** a heart that thumps out of a chest on the beats */
+const ChestHeart: React.FC<{f: number; p: Person; lag: number}> = ({f, p, lag}) => {
+  const b0 = HEARTBEATS_AT[0] + lag, end = HEARTBEATS_AT[HEARTBEATS_AT.length - 1] + lag + 12;
+  if (f < b0 || f >= end || !p.xf) return null;
+  const pulse = HEARTBEATS_AT.reduce((a, b) => (f >= b + lag ? Math.max(a, Math.exp(-(f - b - lag) / 3.2)) : a), 0);
+  const k = (0.42 + 0.5 * pulse) * Math.min(1, (f - b0 + 1) / 2) * (1 - ramp(f, end - 6, end));
+  const h = 102 * sc(p.y), a = (p.xf.rot * Math.PI) / 180;
+  return (
+    <g transform={`translate(${(p.x + h * Math.sin(a) + 6 + 26 * pulse).toFixed(1)} ${(p.y - h * p.xf.sy * Math.cos(a)).toFixed(1)}) scale(${k.toFixed(3)}) rotate(-8)`}>
+      <path d="M 0 22 C -38 -6 -28 -32 -11 -32 C -4 -32 0 -26 0 -20 C 0 -26 4 -32 11 -32 C 28 -32 38 -6 0 22 Z" fill="#FF4F86" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M -17 -22 C -22 -18 -22 -11 -19 -6" fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.8} />
+    </g>
+  );
+};
 export const ArrivalScene: React.FC = () => {
   const f = useSF();
   const DE = bt('arrival', 'details'), PA = bt('arrival', 'park'), Y1 = bt('arrival', 'y01_morning'), SN = bt('arrival', 'snap'), K1 = bt('arrival', 'k01_million');
@@ -250,10 +380,12 @@ export const ArrivalScene: React.FC = () => {
   if (f >= TI.from) return <TitleCard f={f - TI.from} />;
   const SNAP = SN.from - 8; // the cut to the men comes on the end of her line, so the shot lasts over a second
   const CARD_END = K1.from + 40, BOAST = R4.from - 4, ROAST = P8.from - 4;
-  const G = w('arrival', 'y01_morning', 'GOOD'), M1 = w('arrival', 'k01_million', 'ONE'), F1 = w('arrival', 'k01_million', 'FOLLOWERS'), MI = w('arrival', 'r04_million', 'MILLION');
+  const G = w('arrival', 'y01_morning', 'GOOD'), M1 = w('arrival', 'k01_million', 'ONE'), F1 = w('arrival', 'k01_million', 'FOLLOWERS'), FO = w('arrival', 'r04_million', 'FOLLOWERS');
   const FALL = w('arrival', 'p08_unread', "DON'T"), CO = w('arrival', 'p08_unread', 'COUNT'), N = w('arrival', 'p02_auditions', 'NOT');
-  const CUT2 = w('arrival', 'p02_auditions', 'FOR') + 2, STARE = ST.from - 10;
-  const FOLLOW = DE.from + 94; // the frames their helmets follow her along the road
+  const CUT2 = w('arrival', 'p02_auditions', 'FOR') + 2, STARE = ST.from - 20;
+  const FOLLOW = DE.from + 60; // the frames their helmets follow her along the road
+  const TK = TAKE_AT, TAKE_CUT = FOLLOW;
+  const tk = {CHAPRII: takeOf(f, 'CHAPRII', SNAP), CREATOR: takeOf(f, 'CREATOR', SNAP), LATIF: takeOf(f, 'LATIF', SNAP)};
   const WHISPER = K1.from + 22;
 
   /* ---- the six, one continuous performance each; the shots below only choose who is in frame ---- */
@@ -261,44 +393,46 @@ export const ArrivalScene: React.FC = () => {
   const laughBounce = (t0: number) => (f > t0 && f < t0 + 22 ? 0.22 * Math.abs(Math.sin((f - t0) / 2.3)) * (1 - ramp(f, t0 + 10, t0 + 22)) : 0);
   // the Captain: his clipboard never leaves his hands
   const captain = mk('CAPTAIN', MARK.CAPTAIN, arms(f, [{t: 0, pose: 'clipboard'}]),
-    {turn: tr(f, [[0, 0], [4, -0.85], [FOLLOW, 0.8, 34], [P8.from + 14, 0.5], [P2.from - 2, 0.6], [STARE, 0.2]]), pitch: tr(f, [[0, 0.3], [6, 0], [P8.from + 14, 0.3], [P2.from - 2, 0], [STARE, 0.4]])});
+    {turn: tr(f, [[0, 0], [4, -0.85], [FOLLOW - 4, 0.8, 22], [P8.from + 14, 0.5], [P2.from - 2, 0.6], [STARE, 0.2]]), pitch: tr(f, [[0, 0.3], [6, 0], [P8.from + 14, 0.3], [P2.from - 2, 0], [STARE, 0.4]])});
   // the Classic rider: arms crossed; two palms down on "Relax", and back
   const plan = mk('PLAN', MARK.PLAN, arms(f, [{t: 0, pose: 'crossed'}, {t: P2.from - 4, pose: 'calmDown', d: 10, e: 0.3}, {t: P2.from + 26, pose: 'crossed', d: 12}]),
-    {turn: tr(f, [[0, 0.55], [6, -0.85, 9], [FOLLOW, 0.5, 34], [P8.from - 2, 0.3], [P2.from - 4, 0.75], [STARE + 6, 0]]), tilt: tr(f, [[0, 0], [P8.from, 3], [STARE + 6, 3]]),
-      emote: f >= STARE + 14 ? {kind: 'dots', at: STARE + 14, dur: 16} : undefined});
+    {turn: tr(f, [[0, 0.55], [6, -0.85, 9], [FOLLOW - 4, 0.5, 22], [TK + 9, 0.95, 8], [TK + 22, 0.7, 6], [TK + 28, 0.95, 6], [Y1.from + 10, 0.5], [P8.from - 2, 0.3], [P2.from - 4, 0.75], [STARE + 6, 0]]),
+      tilt: tr(f, [[0, 0], [TK + 9, -5], [Y1.from + 10, 0], [P8.from, 3], [STARE + 6, 3]]),
+      emote: f >= STARE + 10 ? {kind: 'dots', at: STARE + 10, dur: 16} : f >= TK && f < Y1.from ? {kind: 'dots', at: TK + 14, dur: 22} : undefined});
   // Latif: checking his watch; the arm comes down when she says good morning; he laughs at the R15 rider, tugs his jacket, checks himself in a mirror
-  const H_LATIF: Pt = {x: 335, y: 1502};
   const latif = mk('LATIF', H_LATIF, arms(f, [
-    {t: 0, pose: 'watch'}, {t: SNAP + 4, pose: 'idle', at: 0.97, d: 10}, {t: CO + 5, pose: 'laugh', flip: true, d: 10}, {t: PR.from + 12, pose: 'straighten', flip: true, d: 9},
+    {t: 0, pose: 'watch'}, {t: TK + 6, pose: 'idle', at: 0.97, d: 13}, {t: CO + 12, pose: 'laugh', flip: true, d: 10}, {t: PR.from + 12, pose: 'straighten', flip: true, d: 9},
     {t: PR.from + 26, pose: 'inspectBike', flip: true, d: 10, e: 0.4}, {t: N + 2, pose: 'idle', flip: true, d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [6, -0.85], [FOLLOW, 0.8, 34], [WHISPER, 0.7], [R4.from + 2, 0.9], [PR.from + 12, 0.3], [PR.from + 26, 0], [CUT2 + 9, -0.6]]),
-    pitch: tr(f, [[0, 0.5], [6, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 5], [F1, 0], [R4.from + 2, 6], [PR.from, 0]]),
+    turn: tr(f, [[0, 0], [6, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [WHISPER, 0.7], [R4.from + 2, 0.9], [PR.from + 12, 0.3], [PR.from + 26, 0], [CUT2 + 9, -0.6]]),
+    pitch: tr(f, [[0, 0.5], [6, 0], [TK, -0.25, 3], [SNAP, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 5], [F1, 0], [R4.from + 2, 6], [PR.from, 0]]) + tk.LATIF.tilt,
     emote: f < 40 ? {kind: 'exclaim', at: 8, dur: 18} : f < BOAST ? {kind: 'exclaim', at: M1 + 10, dur: 22} : undefined,
-  }, {shrug: laughBounce(CO + 8)});
+  }, {shrug: laughBounce(CO + 15), jaw: tk.LATIF.jaw});
   // the Creator: at his tripod; straightens up, a hand to his pocket, out with the phone; the phone goes back in the pocket before he tugs his jacket
   const creator = mk('CREATOR', MARK.CREATOR, arms(f, [
-    {t: 0, pose: 'inspectBike', flip: true, e: 1 - still}, {t: SNAP + 1, pose: 'idle', flip: true, d: 9}, {t: SNAP + 10, pose: 'pocket', d: 9}, {t: SNAP + 20, pose: 'phone', at: 0.14, d: 11, e: 0.5},
+    {t: 0, pose: 'inspectBike', flip: true, e: 1 - still}, {t: TK + 3, pose: 'idle', flip: true, d: 10}, {t: SNAP + 10, pose: 'pocket', d: 9}, {t: SNAP + 20, pose: 'phone', at: 0.14, d: 11, e: 0.5},
     {t: PR.from, pose: 'pocket', at: 0.86, d: 9}, {t: PR.from + 10, pose: 'straighten', d: 9}, {t: N + 2, pose: 'idle', d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [9, -0.85], [FOLLOW, 0.8, 34], [SNAP + 20, 0.1], [WHISPER, 0.75], [F1 + 14, 0.2], [R4.from + 2, 0.8], [PR.from, 0.3], [CUT2 + 6, -0.6]]),
-    pitch: tr(f, [[0, 0], [9, -0.3], [SNAP + 1, 0], [WHISPER, -0.5], [F1 + 14, 0], [R4.from + 2, -0.5], [PR.from, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 9], [F1 + 14, 0]]),
-    emote: f >= MI && f < ROAST + 20 ? {kind: 'question', at: MI + 4, dur: 22} : undefined,
-  }, {shrug: laughBounce(CO + 4)});
+    turn: tr(f, [[0, 0], [9, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [SNAP + 20, 0.1], [WHISPER, 0.75], [F1 + 14, 0.2], [R4.from + 2, 0.8], [PR.from, 0.3], [CUT2 + 6, -0.6]]),
+    pitch: tr(f, [[0, 0], [9, -0.3], [SNAP + 1, 0], [WHISPER, -0.5], [F1 + 14, 0], [R4.from + 2, -0.5], [PR.from, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 9], [F1 + 14, 0]]) + tk.CREATOR.tilt,
+    emote: f >= FO && f < ROAST + 20 ? {kind: 'question', at: FO + 4, dur: 22} : undefined,
+  }, {shrug: laughBounce(CO + 11), jaw: tk.CREATOR.jaw});
   // the R15 rider: polishing his own bike; the cloth goes into his pocket when she says good morning
   const chaprii = mk('CHAPRII', POLISH, arms(f, [
-    {t: 0, pose: 'wipe', flip: true, e: 1 - still}, {t: SNAP + 3, pose: 'pocket', flip: true, at: 0.86, d: 11}, {t: SNAP + 15, pose: 'idle', flip: true, d: 9},
-    {t: R4.from - 4, pose: 'handsOnHips', flip: true, d: 10}, {t: CO - 5, pose: 'slump', flip: true, d: 11, e: 0.4}, {t: PR.from, pose: 'straighten', flip: true, d: 10}, {t: N + 2, pose: 'idle', flip: true, d: 10},
+    {t: 0, pose: 'wipe', flip: true, e: 1 - still}, {t: TK, pose: 'slump', flip: true, at: 0.99, e: 0, kf: 0.62 * ramp(f, TK + 1, TK + 10, EASE.inOut) * (1 - ramp(f, SNAP, SNAP + 9, EASE.inOut))},
+    {t: SNAP + 10, pose: 'pocket', from: 'wipe', flip: true, at: 0.86, d: 11, e: 0}, {t: SNAP + 22, pose: 'idle', flip: true, d: 9},
+    {t: R4.from - 4, pose: 'handsOnHips', flip: true, d: 10}, {t: CO + 4, pose: 'slump', flip: true, d: 12, e: 0.4}, {t: PR.from, pose: 'straighten', flip: true, d: 10}, {t: N + 2, pose: 'idle', flip: true, d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [12, -0.85], [FOLLOW, 0.8, 34], [WHISPER, -0.5], [F1, 0.9], [R4.from - 2, -0.35], [CO - 4, 0], [PR.from, 0.35], [CUT2 + 3, -0.6]]),
-    pitch: tr(f, [[0, 0], [R4.from - 2, -0.25], [CO - 4, 0.45], [PR.from, 0]]), tilt: tr(f, [[0, 0], [R4.from - 2, -4], [CO - 4, 0]]),
-    mood: f >= R4.from && f < CO - 4 ? 'proud' : undefined,
-    emote: f < 60 ? {kind: 'exclaim', at: 16, dur: 16} : f < CARD_END ? {kind: 'exclaim', at: SNAP + 5, dur: 18} : f < BOAST ? {kind: 'exclaim', at: M1 + 6, dur: 26} : f < FALL ? {kind: 'sparkle', at: MI, dur: 22} : f < P2.from ? {kind: 'sweat', at: CO + 3, dur: 24} : {kind: 'sweat', at: N + 6, dur: 24},
-  });
+    turn: tr(f, [[0, 0], [12, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [WHISPER, -0.5], [F1, 0.9], [R4.from - 2, -0.35], [CO + 3, 0], [PR.from, 0.35], [CUT2 + 3, -0.6]]),
+    pitch: tr(f, [[0, 0], [TK, -0.3, 3], [SNAP, 0], [R4.from - 2, -0.25], [CO + 3, 0.45], [PR.from, 0]]), tilt: tr(f, [[0, 0], [R4.from - 2, -4], [CO + 3, 0]]) + tk.CHAPRII.tilt,
+    mood: f >= R4.from && f < CO + 3 ? 'proud' : undefined,
+    emote: f < 60 ? {kind: 'exclaim', at: 16, dur: 16} : f < CARD_END ? {kind: 'exclaim', at: SNAP + 5, dur: 18} : f < BOAST ? {kind: 'exclaim', at: M1 + 6, dur: 26} : f < FALL ? {kind: 'sparkle', at: FO, dur: 22} : f < P2.from ? {kind: 'sweat', at: CO + 8, dur: 24} : {kind: 'sweat', at: N + 6, dur: 24},
+  }, {jaw: tk.CHAPRII.jaw, shrug: f >= FO - 2 && f < FO + 8 ? 0.3 * Math.sin(((f - FO + 2) / 10) * Math.PI) : 0}); // the chest comes up on "followers"
   // she steps round the nose of her bike, a hand up for "Hey, guys!", and down again
-  const hw = steps(f, PA.from + 2, PA.from + 30, STEP, MARK.PRIYA);
+  const hw = steps(f, FOLLOW + 2, FOLLOW + 26, STEP, MARK.PRIYA);
   const priya = mk('PRIYA', hw.p, arms(f, [{t: 0, pose: 'idle'}, {t: Y1.from - 4, pose: 'wave', d: 10}, {t: G - 6, pose: 'idle', d: 11}]),
-    {turn: tr(f, [[PA.from, 0], [PA.from + 24, -0.2], [Y1.from - 2, priyaListening(-1).headTurn]]), tilt: tr(f, [[0, 0], [Y1.from - 2, 3], [G - 4, 0]])}, {sway: hw.sway});
+    {turn: tr(f, [[FOLLOW, 0], [FOLLOW + 22, -0.2], [Y1.from - 2, priyaListening(-1).headTurn]]), tilt: tr(f, [[0, 0], [Y1.from - 2, 3], [G - 4, 0]])}, {sway: hw.sway});
+  latif.xf = tk.LATIF.xf; creator.xf = tk.CREATOR.xf; chaprii.xf = tk.CHAPRII.xf;
   const men = [captain, plan, latif, creator, chaprii];
   const all = [...men, priya];
 
@@ -310,14 +444,19 @@ export const ArrivalScene: React.FC = () => {
     const l = f - DE.from;
     // the pink front wheel, the slash on the fairing, the helmet
     if (l < 30) return <Detail f={f} l={l} n={30} p={[132.5, -31]} s={3.5} x0={-110} x1={330} speed={9} />;
-    if (l < 60) return <Detail f={f} l={l - 30} n={30} p={[122, -60]} s={3.5} x0={0} x1={380} speed={8} />;
-    if (l < 94) return <Detail f={f} l={l - 60} n={34} p={[80, -140]} s={4.4} x0={200} x1={500} speed={7} bikes={MEN} />;
-    // the men, stopped in the middle of whatever they were doing; five helmets follow her along the road
-    return <Strip><Focus s={mix(1.3, 1.36, (l - 94) / 36)} px={430} py={1210} cy={960}><World f={f} light={L} tripod people={men} /></Focus></Strip>;
+    if (l < 60) return <Detail f={f} l={l - 30} n={30} p={[80, -140]} s={4.4} x0={200} x1={470} speed={7} bikes={MEN} />;
   }
   if (f < Y1.from) {
-    // wide: her bike in the gap, she steps round its nose
-    return <Focus s={mix(1.0, 1.05, ramp(f, PA.from, Y1.from))} px={540} py={1250} cy={1230}><World f={f} light={L} tripod her="parked" people={all} /></Focus>;
+    // three helmets follow her in; then the take: three men squash, snap up and lean her way, chin bars open; a heart thumps out of each chest; then they melt.
+    // The Classic rider looks at the three of them. She is not in the shot and does not notice.
+    const three: [Person, number][] = [[chaprii, 0], [creator, 2], [latif, 4]];
+    const top = (
+      <g>
+        {three.map(([p, lag]) => <ChestHeart key={p.who} f={f} p={p} lag={lag} />)}
+        {three.flatMap(([p, lag], i) => HEARTBEATS_AT.map((b, j) => <Heart key={`${p.who}${j}`} f={f} at={b + 3 + lag} x={head(p).x + 34 + ((i + j) % 2) * 26} y={head(p).y + 6} s={0.42} dur={24} />))}
+      </g>
+    );
+    return <Focus s={mix(1.62, 1.72, ramp(f, TAKE_CUT, Y1.from))} px={486} py={1178} cy={985}><World f={f} light={L} tripod her="parked" people={only(men, ['CAPTAIN'])} top={top} /></Focus>;
   }
   if (f < SNAP) {
     // "Hey, guys! Good morning."
@@ -333,7 +472,7 @@ export const ArrivalScene: React.FC = () => {
     return <Focus s={mix(1.72, 1.82, ramp(f, CARD_END, BOAST))} px={480} py={1165} cy={970}><World f={f} light={L} tripod her="parked" people={only(men, WATCH)} /></Focus>;
   }
   if (f < ROAST) {
-    // "I also have one million." Chest out; the other two look at him
+    // "I also have followers." Chest out; the other two look at him
     return <Focus s={mix(1.86, 1.98, ramp(f, BOAST, ROAST))} px={520} py={1150} cy={965}><World f={f} light={L} tripod her="parked" people={only(men, WATCH)} /></Focus>;
   }
   if (f < FALL) {
@@ -496,79 +635,4 @@ export const ConnectionScene: React.FC = () => {
       </Focus>
     </Strip>
   );
-};
-
-/* ================================================================== 4. The self-proclaimed expert ================================================================== */
-const E_MARK: Record<Who9, Pt> = {...MARK, CAPTAIN: {x: 102, y: 1530}, PLAN: {x: 286, y: 1470}, CHAPRII: {x: 660, y: 1500}, CREATOR: {x: 530, y: 1462}, LATIF: {x: 410, y: 1505}};
-/** the frames the three talk over one another (speech marks): local to the scene, for the sound map */
-export const CHAOS_AT = [-3, 1, 5, 9, 13, 17, 21, 25].map((d) => bt('expert', 'chaos').from + d);
-/** local frame the Captain's open hand goes up */
-export const HAND_AT = bt('expert', 'c01_briefing').from;
-export const ExpertScene: React.FC = () => {
-  const f = useSF();
-  const R2 = bt('expert', 'r02_teach'), Y3 = bt('expert', 'y03_formation'), R3 = bt('expert', 'r03_exactly'), CH = bt('expert', 'chaos'), C1 = bt('expert', 'c01_briefing'), AT = bt('expert', 'attend');
-  const L = 0.38;
-  const SAFE = w('expert', 'y03_formation', 'SAFE'), NOC = w('expert', 'y03_formation', 'NO'), RIG = w('expert', 'y03_formation', 'RIGHT');
-  const ILL = w('expert', 'r02_teach', "I'LL"), FO = w('expert', 'r02_teach', 'FORMATION'), EX = w('expert', 'r03_exactly', 'EXACTLY'), SAY = w('expert', 'r03_exactly', 'SAY');
-  const TURN = R2.end; // she turns to him on the last word of his offer
-  const CUT0 = R2.from + 12, CUTW = w('expert', 'y03_formation', 'AND') - 2, CUTR = RIG + 14, CUTC = CH.from - 4, WIDE = C1.from + 30;
-  const droop = ramp(f, SAFE, RIG);
-  // from the Captain's first word they all turn to him, one after the other, and stand like schoolboys
-  const toCap = (d: number): [number, number, number] => [C1.from + 4 + d, -0.85, 8];
-  const chat = (ph: number) => (f >= CUTC && f < C1.from + 4 ? 4 * Math.sin((f - CUTC) / 3 + ph) * (1 - ramp(f, C1.from - 2, C1.from + 4)) : 0);
-
-  // the Captain: clipboard in both hands; on "Guys" one hand lets go and comes up open, the board stays against his chest; then both hands again
-  const captain = mk('CAPTAIN', E_MARK.CAPTAIN, arms(f, [{t: -99, pose: 'clipboard'}, {t: C1.from - 4, pose: 'boardCall', d: 10}, {t: AT.from, pose: 'clipboard', d: 11}]),
-    {turn: tr(f, [[0, 0], [8, 0.6, 10], [C1.from - 4, 0.45]]), pitch: tr(f, [[0, 0.1], [C1.from - 4, 0]])});
-  const plan = mk('PLAN', E_MARK.PLAN, arms(f, [{t: -99, pose: 'crossed'}]), {turn: tr(f, [[0, 0.2], [6, 0.75, 10], [CUTW, 0.85], [C1.from + 4, 0.2], [AT.from, -0.6, 10]])});
-  // the R15 rider: his hand comes off the cloth (it stays on her tank), palms down for "Don't worry", hands on hips, and so on down to the schoolboy
-  const hw = steps(f, 2, 20, HER_TANK, E_MARK.CHAPRII);
-  const chaprii = mk('CHAPRII', hw.p, arms(f, [
-    {t: -99, pose: 'wipe', e: 0}, {t: 0, pose: 'idle', at: 0.02, d: 10}, {t: R2.from - 4, pose: 'calmDown', d: 10, e: 0.4}, {t: ILL - 4, pose: 'handsOnHips', d: 10}, {t: SAFE + 4, pose: 'idle', d: 18},
-    {t: R3.from - 3, pose: 'shrug', d: 11}, {t: EX - 5, pose: 'thumbsUp', d: 11}, {t: CUTC - 2, pose: 'point', d: 10}, {t: C1.from + 30, pose: 'scolded', d: 10, e: 0.5},
-  ]), {
-    turn: tr(f, [[0, 0.8], [R3.from - 3, 0.6], [EX - 5, 0.7], toCap(0)]), pitch: 0.3 * droop * (1 - ramp(f, EX - 5, EX + 5)), tilt: tr(f, [[0, 0], [FO, 5], [SAFE, 0], [SAY, 5], [CUTC, 0]]) + chat(0),
-    mood: f >= ILL && f < SAFE ? 'proud' : f >= SAFE && f < EX ? 'worried' : undefined,
-    emote: f < SAFE ? {kind: 'sparkle', at: FO + 2, dur: 22} : f < CUTR ? {kind: 'sweat', at: NOC + 6, dur: 30} : {kind: 'sweat', at: CUTR + 1, dur: R3.from - CUTR + 8},
-  }, {sway: hw.sway});
-  const lw = steps(f, 6, 24, C_MARK.LATIF, E_MARK.LATIF);
-  const latif = mk('LATIF', lw.p, arms(f, [{t: -99, pose: 'idle'}, {t: NOC, pose: 'scolded', d: 16, e: 0}, {t: CUTC, pose: 'shrug', d: 10}, {t: C1.from + 34, pose: 'scolded', d: 10, e: 0.5}]),
-    {turn: tr(f, [[0, 0.8], [NOC, 0.6, 16], [CUTC, 0.8], toCap(3)]), tilt: chat(2)}, {sway: lw.sway});
-  const cw = steps(f, 3, 21, C_MARK.CREATOR, E_MARK.CREATOR);
-  const creator = mk('CREATOR', cw.p, arms(f, [{t: -99, pose: 'tripodCarry'}]),
-    {turn: tr(f, [[0, 0.75], [NOC + 10, 0.2, 12], [CUTC, 0.8], toCap(6)]), pitch: 0.25 * droop * (1 - ramp(f, CUTC, CUTC + 6)) + 0.3 * ramp(f, C1.from + 38, C1.from + 48), tilt: chat(4)}, {sway: cw.sway});
-  // Priya: hands off her hips, one finger up for the first rule, two flat palms for the gap, hands on hips for "no chasing"
-  const n = priyaNoticed(f, TURN, -1), am = priyaAmused(f, RIG - 4, -1, 60), li = priyaListening(-1);
-  const priya = mk('PRIYA', MARK.PRIYA, arms(f, [
-    {t: -99, pose: 'handsOnHips'}, {t: 2, pose: 'idle', d: 11}, {t: Y3.from - 4, pose: 'scold', d: 10, e: 0}, {t: SAFE - 5, pose: 'calmDown', d: 11, e: 0.4}, {t: NOC - 6, pose: 'handsOnHips', d: 11}, {t: C1.from + 6, pose: 'idle', d: 11},
-  ]), {
-    turn: tr(f, [[0, -0.5], [14, li.headTurn, 10], [TURN, n.headTurn, 1], [NOC - 6, -0.42], [RIG - 6, -0.42 + am.headTurn * 0.4, 1], [CUTC, li.headTurn], [C1.from + 4, -0.5]]) + (f >= NOC && f < NOC + 30 ? 0.2 * Math.sin((f - NOC) / 7) * (1 - ramp(f, NOC + 24, NOC + 30)) : 0),
-    tilt: f < TURN ? 0 : f < NOC - 6 ? n.headTilt : f < RIG - 6 ? -1.6 : f < CUTC ? am.headTilt : 0,
-    pitch: f < TURN ? 0 : f < NOC - 6 ? n.headPitch : f < RIG - 6 ? 0 : f < CUTC ? am.headPitch : 0,
-  });
-  const watchers = [captain, plan], trio = [creator, latif, chaprii], all = [...watchers, ...trio, priya];
-  // the cloth he left on her tank (the ending has him lift it off)
-  const cloth: Item[] = [{y: HER_TANK.y - 1, key: 'cloth', node: <Place x={CLOTH_AT.x} y={CLOTH_AT.y} s={sc(HER_TANK.y) * 1.5}><CleaningCloth state="wiping" /></Place>}];
-  const W = (people: Person[], top?: React.ReactNode) => <World f={f} light={L} her="parked" people={people} items={cloth} top={top} />;
-
-  // the Captain starts the briefing; three of his five walk off towards her, and one is already talking
-  if (f < CUT0) return <Focus s={mix(1.0, 1.06, ramp(f, 0, CUT0))} px={540} py={1250} cy={1230}>{W(all)}</Focus>;
-  // "Don't worry. I'll teach you how we ride in formation."
-  if (f < TURN) return <Focus s={mix(1.66, 1.78, ramp(f, CUT0, TURN))} px={610} py={1165} cy={970}>{W(all)}</Focus>;
-  // she turns to him and says it: all of it, in order
-  if (f < CUTW) return <Focus s={mix(1.8, 1.95, ramp(f, TURN, CUTW))} px={850} py={1170} cy={970}>{W(all)}</Focus>;
-  // the three of them, getting smaller
-  if (f < CUTR) return <Focus s={mix(1.3, 1.4, ramp(f, CUTW, CUTR))} px={670} py={1190} cy={1010}>{W(all)}</Focus>;
-  // the push on him, the lie
-  if (f < CUTC) return <Focus s={mix(2.15, 2.5, ramp(f, CUTR, CUTC))} px={E_MARK.CHAPRII.x - 10} py={1120} cy={950}>{W(all)}</Focus>;
-  if (f < C1.from) {
-    // all three at once
-    const hp = (who: Who9) => head(E_MARK[who], 182);
-    const marks = CHAOS_AT.map((tt, i) => { const who = (['CHAPRII', 'LATIF', 'CREATOR'] as Who9[])[i % 3], p = hp(who); return <Talk key={i} f={f} at={tt} x={p.x} y={p.y - (i % 2) * 22} side={i % 2 ? -1 : 1} s={1.05} dur={12} />; });
-    return <Focus s={mix(1.42, 1.5, ramp(f, CUTC, C1.from))} px={600} py={1185} cy={1000}>{W(all, marks)}</Focus>;
-  }
-  // one open hand, and one sentence
-  if (f < WIDE) return <Focus s={mix(1.9, 2.0, ramp(f, C1.from, WIDE))} px={170} py={1160} cy={980}>{W(only(all, ['PRIYA']))}</Focus>;
-  // everyone faces the Captain
-  return <Focus s={mix(1.0, 1.06, ramp(f, WIDE, AT.end))} px={540} py={1250} cy={1230}>{W(all)}</Focus>;
 };
