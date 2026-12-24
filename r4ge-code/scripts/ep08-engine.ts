@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {find, sampleOf} from '../src/episodes/ep07/group';
 import {FIVE, ORDER8, RIDE_SHOT, rideClock} from '../src/episodes/ep08/scenes/Late';
+import {SIX} from '../src/episodes/ep08/scenes/Six';
 import {B, EP08_DURATION, SCENES, SCENE_ORDER} from '../src/episodes/ep08/timeline';
 type W = (typeof ORDER8)[number];
 const IDLE: Record<string, number> = {CAPTAIN: 1400, LATIF: 1200, CREATOR: 1300, HUNTER: 1150, PLAN: 1050};
@@ -34,10 +35,21 @@ const at = (who: W, scene: string, f: number): V => {
   }
   return off;
 };
-const out = Object.fromEntries(ORDER8.map((who) => [who, [] as V[]])) as Record<W, V[]>;
+/** the sixth engine (third cut): the white Scrambler is heard off screen, rolls in, stops and is switched off */
+const scrambler = (scene: string, f: number): V => {
+  const idle = 1300;
+  if (scene !== 'six') return [idle, 0.05, 0];
+  const e = f - SIX.engine, r = f - SIX.roll;
+  if (e < 0 || f > SIX.off + 6) return [idle, 0.05, 0];
+  if (r < 0) return [2500 - 300 * cl(e / (SIX.roll - SIX.engine)), 0.22, 0.34 * cl(e / (SIX.roll - SIX.engine)) ** 1.5];
+  const k = cl(r / (SIX.stop - SIX.roll));
+  return [idle + 900 * (1 - k) ** 2, 0.06, (0.34 + 0.24 * k) * cl((SIX.off + 6 - f) / 6)];
+};
+const out = Object.fromEntries([...ORDER8, 'SCRAMBLER'].map((who) => [who, [] as V[]])) as Record<string, V[]>;
 for (let g = 0; g < EP08_DURATION; g++) {
   const scene = [...SCENE_ORDER].reverse().find((k) => g >= SCENES[k].from)!;
   for (const who of ORDER8) { const [r, t, v] = at(who, scene, g - SCENES[scene].from); out[who].push([Math.round(r), +t.toFixed(3), +v.toFixed(3)]); }
+  { const [r, t, v] = scrambler(scene, g - SCENES[scene].from); out.SCRAMBLER.push([Math.round(r), +t.toFixed(3), +v.toFixed(3)]); }
 }
 fs.writeFileSync(path.resolve(__dirname, '../src/episodes/ep08/engine-track.json'), JSON.stringify(out));
-console.log('engine-track.json', EP08_DURATION, 'frames x', ORDER8.length);
+console.log('engine-track.json', EP08_DURATION, 'frames x', ORDER8.length + 1);

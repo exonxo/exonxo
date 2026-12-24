@@ -9,7 +9,7 @@ import {KolkataMeetPoint, MEETPOINT} from '../../../components/env/KolkataMeetPo
 import {MotoRider} from '../../../components/moto';
 import {EASE, ramp} from '../../../lib/anim';
 import {Stamp} from './Chat';
-import {BIKE_OF, Flash, Focus, FrameSvg, LOOK, Parked, Place, Stander, bt, mix, useSF, type Act, type Who} from './common';
+import {BIKE_OF, Focus, FrameSvg, LOOK, Parked, Place, Stander, bt, mix, useSF, type Act, type Who} from './common';
 
 /* ---------- the meetup point, Sunday 6 AM ---------- */
 export const RX: Partial<Record<Who, number>> = {HUNTER: 130, CREATOR: 295, LATIF: 450, CAPTAIN: 625, PLAN: 815};
@@ -32,10 +32,9 @@ const IDLE: Acts = {HUNTER: {pose: 'idle', turn: 0.5}, CREATOR: {pose: 'crossed'
 const ALL: Who[] = ['HUNTER', 'CREATOR', 'LATIF', 'CAPTAIN', 'PLAN'];
 const THREE: Who[] = ['LATIF', 'CAPTAIN', 'PLAN'];
 /* ---------- 2. Sunday morning reality ---------- */
-export const TITLE_AT = bt('reality', 'title').from;
 export const Reality: React.FC = () => {
   const f = useSF();
-  const AR = bt('reality', 'arrive'), WA = bt('reality', 'watch'), C1 = bt('reality', 'c01_early'), L1 = bt('reality', 'l01_wrong'), LO = bt('reality', 'look'), TW = bt('reality', 'two'), TI = bt('reality', 'title');
+  const AR = bt('reality', 'arrive'), WA = bt('reality', 'watch'), C1 = bt('reality', 'c01_early'), L1 = bt('reality', 'l01_wrong'), LO = bt('reality', 'look'), TW = bt('reality', 'two');
   if (f < WA.from) {
     // wide: two riders, two bikes, an empty road; then one more engine
     const l = f - AR.from;
@@ -70,35 +69,16 @@ export const Reality: React.FC = () => {
     const l = f - LO.from;
     return <Focus s={2.35} px={RX.PLAN! - 30} py={1150} cy={900}><Crew f={f} who={THREE} bikes={THREE} acts={{PLAN: {pose: 'crossed', turn: mix(-0.95, 0.95, ramp(l, 6, 28, EASE.inOut)), tic: false}, CAPTAIN: {pose: 'watch', pitch: 0.5, tic: false}, LATIF: {turn: 0.6}}} /></Focus>;
   }
-  // two more roll in: five of twenty-five
+  // two more roll in: five of twenty-five (the title is in the intro band; no second title stamp since the third cut)
   const l = f - TW.from;
-  if (f < TI.from) {
-    const look = -0.9 * (1 - ramp(l, 34, 46));
-    return (
-      <AbsoluteFill>
-        <Focus s={1.3} px={560} py={1250} cy={1050}>
-          <Crew f={f} who={THREE} bikes={THREE} acts={{CAPTAIN: {pose: 'handsOnHips', turn: look, tic: false}, PLAN: {pose: 'crossed', turn: look, tic: false}, LATIF: {turn: look, tic: false}}}
-            mid={(['HUNTER', 'CREATOR'] as Who[]).map((b, i) => { const sl = MEETPOINT.bikeSlots[SLOT[b]!]; const kk = ramp(l, i * 5, 40 + i * 5, EASE.out); return <Place key={b} x={mix(-700 - i * 80, sl.x, kk)} y={sl.y} s={sl.s}><MotoRider {...BIKE_OF[b]} look={LOOK[b]} frame={f} speed={16 * (1 - kk)} brakeLight={kk > 0.35 && kk < 0.99} headlight /></Place>; })} />
-        </Focus>
-        <FrameSvg><Stamp a="25 CONFIRMED" b="5 ARRIVED" k={pk(l, 16, 5)} y={410} strike={ramp(l, 24, 30)} /></FrameSvg>
-      </AbsoluteFill>
-    );
-  }
-  // all five, in a row, looking at you; the title lands on them
-  const t = f - TI.from;
+  const look = -0.9 * (1 - ramp(l, 34, 46));
   return (
     <AbsoluteFill>
-      <Focus s={mix(1.22, 1.27, ramp(t, 0, TI.len))} px={475} py={1250} cy={1070}>
-        <Crew f={f} who={ALL} bikes={ALL} acts={{CAPTAIN: {pose: 'handsOnHips', tic: false}, PLAN: {pose: 'crossed', tic: false}, LATIF: {pose: 'idle', tic: false}, HUNTER: {pose: 'idle', tic: false}, CREATOR: {pose: 'crossed', tic: false}}} />
+      <Focus s={mix(1.3, 1.34, ramp(l, 46, TW.len))} px={560} py={1250} cy={1050}>
+        <Crew f={f} who={THREE} bikes={THREE} acts={{CAPTAIN: {pose: 'handsOnHips', turn: look, tic: false}, PLAN: {pose: 'crossed', turn: look, tic: false}, LATIF: {turn: look, tic: false}}}
+          mid={(['HUNTER', 'CREATOR'] as Who[]).map((b, i) => { const sl = MEETPOINT.bikeSlots[SLOT[b]!]; const kk = ramp(l, i * 5, 40 + i * 5, EASE.out); return <Place key={b} x={mix(-700 - i * 80, sl.x, kk)} y={sl.y} s={sl.s}><MotoRider {...BIKE_OF[b]} look={LOOK[b]} frame={f} speed={16 * (1 - kk)} brakeLight={kk > 0.35 && kk < 0.99} headlight /></Place>; })} />
       </Focus>
-      <FrameSvg>
-        <g transform={`rotate(-3 540 420) translate(540 420) scale(${(1.3 - 0.3 * Math.min(1, pk(t, 0, 5))).toFixed(3)}) translate(-540 -420)`}>
-          <rect x={60} y={292} width={960} height={270} rx={18} fill={COLORS.red} />
-          <T x={540} y={410} t="100% COMING," size={104} face="head" fill="#FFFFFF" maxW={880} rc="ti-1" />
-          <T x={540} y={520} t="BRO." size={104} face="head" fill={C4.ink} maxW={880} rc="ti-2" />
-        </g>
-      </FrameSvg>
-      <Flash k={0.7 * (1 - ramp(t, 0, 5))} />
+      <FrameSvg><Stamp a="25 CONFIRMED" b="5 ARRIVED" k={pk(l, 16, 5)} y={410} strike={ramp(l, 24, 30)} /></FrameSvg>
     </AbsoluteFill>
   );
 };
@@ -160,7 +140,7 @@ const SEATS: Who[] = ['HUNTER', 'LATIF', 'CAPTAIN', 'PLAN', 'CREATOR'];
 const SX = [1, 2, 3, 4, 5].map((i) => (DHABA_TABLE.seatX[i - 1] + DHABA_TABLE.seatX[i]) / 2);
 export const Code: React.FC = () => {
   const f = useSF();
-  const D = bt('code', 'dhaba'), C = bt('code', 'c04_code'), N = bt('code', 'nod');
+  const D = bt('code', 'dhaba'), C = bt('code', 'c08_rule'), PA = bt('code', 'pause'), P = bt('code', 'p06_advanced'), N = bt('code', 'nod');
   if (f < D.len) {
     // five bikes outside the dhaba
     return (
@@ -174,16 +154,20 @@ export const Code: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  const nod = f >= N.from ? Math.sin(Math.min(1, (f - N.from) / 20) * Math.PI * 2) * 0.35 : 0;
+  // the Captain has his phone out from the first frame of this shot and types the rule as he says it;
+  // the Classic rider listens over his chai, then turns to the camera with his verdict and goes back to the glass
+  const sent = ramp(f, C.end - 2, PA.end, EASE.inOut);
+  const toCam = ramp(f, P.from - 8, P.from, EASE.inOut) * (1 - ramp(f, N.from + 4, N.from + 16, EASE.inOut));
+  const sip = f >= N.from ? Math.sin(Math.min(1, (f - N.from - 4) / 20) * Math.PI) * 0.4 : 0;
   const acts: Record<string, Act> = {
-    HUNTER: {pose: 'chai', turn: 0.5}, LATIF: {pose: 'chai', turn: 0.4}, CREATOR: {pose: 'table', turn: -0.5},
-    CAPTAIN: {pose: 'chai', turn: mix(0, 0.25, ramp(f, C.from, C.from + 20)), tic: false},
-    PLAN: {pose: 'chai', turn: -0.5, pitch: Math.max(0, nod), tic: false},
+    HUNTER: {pose: 'chai', turn: mix(0.5, 0.8, ramp(f, C.from, C.from + 14, EASE.inOut))}, LATIF: {pose: 'chai', turn: mix(0.4, 0.75, ramp(f, C.from + 6, C.from + 20, EASE.inOut))}, CREATOR: {pose: 'table', turn: -0.5},
+    CAPTAIN: {pose: 'phone', pitch: 0.5 * (1 - sent), turn: 0.45 * sent, tic: false},
+    PLAN: {pose: 'chai', turn: mix(-0.6, 0, toCam), tilt: 3 * toCam, pitch: Math.max(0, sip), tic: false, emote: f >= P.from + 4 ? {kind: 'dots', at: P.from + 4 + 18 + 15, dur: 34} : undefined /* his seat runs 15 frames ahead */},
   };
   return (
     <Focus s={mix(1.1, 1.24, ramp(f, D.len, N.end, EASE.out))} px={560} py={1100} cy={900}>
       <DhabaTableBack frame={f}>
-        {SEATS.map((who, i) => <Place key={who} x={SX[i]} y={DHABA_TABLE.floorY} s={DHABA_TABLE.pxPerCm}><SeatedFront look={LOOK[who]} frame={f + i * 5} pose={acts[who].pose ?? 'table'} headTurn={acts[who].turn} headPitch={acts[who].pitch} /></Place>)}
+        {SEATS.map((who, i) => <Place key={who} x={SX[i]} y={DHABA_TABLE.floorY} s={DHABA_TABLE.pxPerCm}><SeatedFront look={LOOK[who]} frame={f + i * 5} pose={acts[who].pose ?? 'table'} headTurn={acts[who].turn} headPitch={acts[who].pitch} headTilt={acts[who].tilt ?? 0} emote={acts[who].emote} tic={acts[who].tic} /></Place>)}
       </DhabaTableBack>
       <DhabaTableFront frame={f} food="full" />
     </Focus>

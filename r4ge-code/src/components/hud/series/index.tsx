@@ -31,16 +31,17 @@ export const SeriesIntro: React.FC<{f: number; ep: string; title: string[]; out?
  * EPISODE 1's OUTRO, for every episode (client: "take outro from episode 1 always"). Two pages on charcoal:
  *   1. the episode's closing words (white line, red line) over a dimmed black-and-white frame of the episode
  *   2. THE R4GE CODE, the logo (with the R4GE sting), JOIN US., LINK IN BIO, @r4ge.crew, the tagline
- * Only the two closing lines and the backdrop change between episodes.
+ * Only the two closing lines and the backdrop change between episodes. A long white line may be given as two rows
+ * (three strings: white, white, red), so the type stays large; two strings behave exactly as before.
  */
 export const OUTRO = {LEN: 132, PAGE1_OUT: 42, LOGO: 50, JOIN: 58, LINK: 72} as const;
-export const SeriesOutro: React.FC<{f: number; lines: [string, string]; backdrop?: React.ReactNode}> = ({f, lines, backdrop}) => (
+export const SeriesOutro: React.FC<{f: number; lines: [string, string] | [string, string, string]; backdrop?: React.ReactNode}> = ({f, lines, backdrop}) => (
   <R4GEOutro
     frame={f + 3}
     duration={OUTRO.LEN}
     logo="white"
     ctaBackdrop={backdrop ? <AbsoluteFill style={{opacity: 0.42, filter: BW_FILTER}}>{backdrop}</AbsoluteFill> : undefined}
-    cta={[{text: lines[0]}, {text: lines[1], red: true}]}
+    cta={lines.map((text, i) => (i === lines.length - 1 ? {text, red: true} : {text}))}
     ctaY={760}
     ctaOutAt={OUTRO.PAGE1_OUT}
     logoHit={OUTRO.LOGO}

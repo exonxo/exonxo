@@ -1,7 +1,64 @@
 # Ep08 "100% Coming, Bro.": dialogue, storyboard, open decisions
 
-State: built and rendered to this storyboard, approved by the client in December 2026 with the decisions below. Lines as recorded, with times: `docs/EP08-PACKAGE.md`.
-A comedy sketch, not a lesson. One takeaway: "You don't have to join every ride. Just stop confirming every ride."
+State: THIRD CUT built on 24 December 2026 (section below); a half-size preview is with the client. Lines as recorded, with times: `docs/EP08-PACKAGE.md`.
+A comedy sketch, not a lesson. One takeaway: don't confirm a ride you won't turn up for. Closing line: "We don't count confirmations. We count helmets."
+
+## THIRD CUT (client, 24 December 2026): this replaces the opening, the ending and the closing line below
+
+The client's request: "take the inspiration from the new video and try to improve the intro of the previous video, I need voice over slow, with context intro, and at the end I need a better funny ending". On the old closing narration: "the message that is given is lame, try to come up with something interesting". The client then chose the closing line: "We don't count confirmations. We count helmets."
+Decisions: the loop is dropped and the episode ends on the series outro; the Latif "Three alarms set." gag stays; hard ceiling 2:45. The second cut (1:45, loop) is commit `c3f4e5c`.
+Beats and line ids: `src/episodes/ep08/timeline.ts` (STEPS). Lines: `vo-script.json`. Scenes 2 to 6 are unchanged except that the second title stamp in scene 2 is gone (the intro band carries the title).
+
+### What changed and why
+- Opening: nobody spoke for 12 seconds and all the context had to be read. Now every message is spoken by its sender, slowly, one at a time, so the plan, the organiser, the three promises and the Latif joke are heard before the first joke.
+- Each of the three promises is the set-up for that rider's own scene: "100% coming" against the blanket, "I checked twice" against seven screenshots, "Nothing can stop me" against the voice from the next room. The flashback in scene 5 and the chat in scene 4 now show these exact words.
+- Ending: the lesson used to be told to the five who came, and the last joke was "nothing changed". Now the Captain posts a rule, the three follow it to the letter, the count matches for once, and the one who never confirms a true thing turns up unconfirmed.
+
+### Dialogue (new lines only)
+| Scene | Who | Line |
+|---|---|---|
+| 1 chat | Captain | Sunday breakfast ride. Six A.M. sharp. |
+| | Captain | Vote tonight. I plan by headcount. |
+| | Serial Canceller | 100% coming, bro! |
+| | Weather Scientist | Weather looks good. I checked twice. |
+| | Permission Pending Guy | Confirmed, bhai! Nothing can stop me. |
+| | Captain | Latif. Six means six. |
+| | Latif | Three alarms set. |
+| 1 tea stall | Classic | Twenty-five. I'll count again at six. |
+| 7 breakfast | Captain | New rule. Not coming? Say not coming. |
+| | Classic | Too advanced for them. |
+| 8 one week later | Captain | Sunday ride. Who's really coming? |
+| | Serial Canceller (voice note) | Not coming, bhai. I'll be asleep. |
+| | Weather Scientist | Clear skies. Still not coming. |
+| | Permission Pending Guy | Asked at home. It's a no. |
+| 8 tea stall | Classic | Three honest men. I need chai. |
+| 9 Sunday again | Captain | Five said yes. Five came. |
+| | Serial Canceller | Bike started, bro! |
+| | Classic | Now it starts. |
+| | Captain | Fine. Fall in. Breakfast is on you. |
+| | Captain (closing) | We don't count confirmations. We count helmets. |
+
+Retired: "You don't have to join every ride. Just stop confirming every ride." and "Here we [BEEP] go again." The episode keeps its two beeps in scene 5.
+
+### Storyboard of the new parts
+| Scene (key) | What happens, beat by beat |
+|---|---|
+| 1 `chat` | Under the intro band. The ride card is on screen at frame 1 and the Captain reads it. On "Vote tonight" the poll appears and stays pinned under the replies. Each reply pops as its sender says it and moves the poll by one: Canceller, Scientist, Pending; the Captain's "Latif. Six means six."; Latif. `flood`: six background replies nobody speaks, the poll runs to 25. `stamp`: SATURDAY NIGHT / 25 CONFIRMED. `stall`: hard cut, music cut dead, to the tea stall at night: the Captain pleased with his phone, the Classic rider with his chai, who turns to the camera: "Twenty-five. I'll count again at six." Hard cut to Sunday |
+| 7 `code` | The dhaba from outside, BREAKFAST. ALL FIVE. At the table the Captain has his phone out and types the rule as he says it. Music cut dead. The Classic rider turns from him to the camera: "Too advanced for them." and goes back to his chai |
+| 8 `again` | ONE WEEK LATER… The chat, with last Sunday's rule still on screen above the new ride card. The Captain asks who is really coming; the poll appears at 0. The Canceller answers with a voice note, the Scientist and Pending with text, each spoken. `poll`: five votes tick in, SATURDAY NIGHT / 5 CONFIRMED. `stall`: the tea stall again, no chai in his hand: "Three honest men. I need chai." |
+| 9 `six` | SUNDAY, 6:00 AM. Five in a row, the place on the left empty. Stamp 5 CONFIRMED / 5 ARRIVED. "Five said yes. Five came." `engine`: a sixth engine off screen, five helmets turn. `roll`: the white Scrambler rolls in from the left, brakes, stops in the free place, a boot goes down, the engine is switched off. `greet`: its rider beside it, an open-hand wave, then both palms out: "Bike started, bro!" `pause`: his grin holds; cut to the Classic rider looking left, then at the camera: "Now it starts." The Captain, an open hand towards the line: "Fine. Fall in. Breakfast is on you." `flip`: a slow pan from the right along six helmets, a number over each, 1 to 6; on 6 the stamp changes to 5 CONFIRMED / 6 ARRIVED. The picture pulls back to the whole row for the closing line |
+| 10 `outro` | The series outro: WE DON'T COUNT / CONFIRMATIONS. (white) WE COUNT HELMETS. (red) over the row of six in black and white, then Episode 1's logo page |
+
+### Rules kept
+- Helmets on, no eyes. The wave and the Captain's gesture are open hands; nobody raises a fist. The Canceller arrives in full gear and is let in, not sent home; the Classic rider stays sweep ("fall in" does not put him at the back). Nobody rides in the new scenes except the roll-in at walking pace.
+- The joke on the Permission Pending Guy is that he now asks first; nothing is said about his wife.
+- Phones are used only while standing or sitting.
+- Reading time: the 25 and 5 stamps and the count hold for at least half a second plus a third of a second per word.
+
+### Sound of the new parts
+The groove sits low under the spoken chat and is cut dead on the cut to the tea stall (crickets). It runs through the ride and breakfast and is cut dead before "Too advanced for them." Low again under the second chat, out for the tea stall. Sunday again is birds only, the sixth engine (a new 400 single in `gen_audio_ep08.py`), a boot on the road and the key; silence before "Now it starts."; the groove returns under the count and resolves on the logo with the R4GE sting.
+
+# Second cut (1:45, loop): kept for reference
 
 ## Client's decisions
 - Ending: the loop. Logo PNG and @r4ge.crew for one second, then a hard cut back into the opening chat. No series outro in this episode.

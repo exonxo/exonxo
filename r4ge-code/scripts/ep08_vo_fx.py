@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ep08 voice effects -> public/audio/vo/fx/<id>.wav (same length as the dry take, so vo-timings.json stays valid).
   1. censor beep over the words named in vo-script.json "beeps" (the word under it is a mild stand-in and is fully covered)
-  2. the voice note: a small phone speaker
-  3. the voice from the next room: muffled, with a little room
+  2. the voice notes (lines with "fx": "phone"): a small phone speaker
+  3. the voice from the next room ("fx": "room"): muffled, with a little room; "fx": "quiet" lowers a whisper
     python3 scripts/ep08_vo_fx.py        (after gen_vo / tighten_vo / align_vo)"""
 import json
 from pathlib import Path
@@ -36,8 +36,9 @@ if __name__ == "__main__":
         for b_ in script["beeps"].get(i, []):
             w = next(w for w in T[i]["words"] if w["text"] == b_["word"])
             a, b = b_.get("at") or (w["startSec"] - .03, w["endSec"] + .01); x = beep(x, sr, max(0, a), min(len(x) / sr, b)); note.append(f"beep {a:.2f}-{b:.2f}")
-        if l["who"] == "CANCELLER": x = phone(x, sr); note.append("phone speaker")
-        if l["who"] == "WIFE": x = next_room(x, sr); note.append("next room")
-        if l["who"] == "PENDING": x = x * 0.7; note.append("quiet")
+        fx = l.get("fx")  # per line since the third cut: the Canceller also speaks in the chat and in person
+        if fx == "phone": x = phone(x, sr); note.append("phone speaker")
+        if fx == "room": x = next_room(x, sr); note.append("next room")
+        if fx == "quiet": x = x * 0.7; note.append("quiet")
         p = np.abs(x).max(); x = x * min(1, 0.72 / p)
         sf.write(VO / "fx" / f"{i}.wav", x, sr, subtype="PCM_16"); print(i, f"{len(x)/sr:.2f}s", ", ".join(note))

@@ -1,3 +1,4 @@
+import {OUTRO} from '../../components/hud/series';
 import {sec} from '../../lib/time';
 import script from './vo-script.json';
 import timings from './vo-timings.json';
@@ -6,7 +7,8 @@ import timings from './vo-timings.json';
  * Ep08 "100% Coming, Bro." master timeline (30 fps). A comedy sketch: every scene is a list of STEPS (a VO line `gap`
  * frames after the previous step, or a named silent BEAT). Lengths come from the real takes in vo-timings.json.
  * The pauses before the Classic rider's lines are beats of their own, so re-recording never eats them.
- * The episode ends on a hard cut that loops into frame 0 (client's choice for this episode; no series outro).
+ * Third cut: the opening chat is spoken, the ending is new, and the episode ends on the series outro like every other
+ * (the loop of the second cut is gone, by the client's decision; the second cut is commit c3f4e5c).
  */
 export type VoLine = (typeof script.lines)[number];
 export const VO_LINES: VoLine[] = script.lines;
@@ -14,7 +16,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['chat', 'reality', 'canceller', 'scientist', 'pending', 'enough', 'code', 'again'] as const;
+export const SCENE_ORDER = ['chat', 'reality', 'canceller', 'scientist', 'pending', 'enough', 'code', 'again', 'six', 'outro'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -30,10 +32,13 @@ const lineLen = (id: string) => {
 };
 
 const STEPS: Record<SceneKey, Step[]> = {
-  // 1. Saturday night warriors: the chat, already scrolling at frame 0; the poll runs up to 25; hard cut mid-pop
-  chat: [{beat: 'flood', len: 150}, {beat: 'poll', len: 70}],
-  // 2. Sunday morning reality: empty meetup, Latif is early, two more arrive, 5 of 25, the title
-  reality: [{beat: 'empty', len: 50}, {beat: 'arrive', len: 46}, {beat: 'watch', len: 50}, {line: 'e8_c01_early', gap: 0}, {line: 'e8_l01_wrong', gap: 9}, {beat: 'look', len: 36}, {beat: 'two', len: 64}, {beat: 'title', len: 60}],
+  // Third cut (client, December 2026: "voice over slow, with context intro", "a better funny ending"):
+  // 1. Saturday night, SPOKEN: each message pops as its sender says it (the ride, the vote, the three promises, Latif's alarms);
+  //    then the background flood, 25 CONFIRMED, and the Classic rider at the tea stall with the first dry line
+  chat: [{beat: 'open', len: 12}, {line: 'e8_c05_ride', gap: 0}, {line: 'e8_c06_vote', gap: 12}, {line: 'e8_s02_hundred', gap: 12}, {line: 'e8_w02_checked', gap: 10}, {line: 'e8_g02_stop', gap: 10},
+    {line: 'e8_c07_latif', gap: 12}, {line: 'e8_l02_alarms', gap: 10}, {beat: 'flood', len: 66}, {beat: 'stamp', len: 60}, {beat: 'stall', len: 24}, {line: 'e8_p05_count', gap: 0}, {beat: 'after', len: 14}],
+  // 2. Sunday morning reality: empty meetup, Latif is early, two more arrive, 5 of 25 (the second title stamp is gone: the band carries the title)
+  reality: [{beat: 'empty', len: 50}, {beat: 'arrive', len: 46}, {beat: 'watch', len: 50}, {line: 'e8_c01_early', gap: 0}, {line: 'e8_l01_wrong', gap: 9}, {beat: 'look', len: 36}, {beat: 'two', len: 80}],
   // 3. The Serial Canceller: voice note over phone, parked bike and bedroom; the polite reply; pause; the Classic rider
   canceller: [{beat: 'note', len: 40}, {line: 'e8_s01_bike', gap: 0}, {beat: 'bike', len: 38}, {beat: 'sleep', len: 70}, {line: 'e8_c02_noworries', gap: 6}, {beat: 'pause', len: 20}, {line: 'e8_p01_owner', gap: 0}, {beat: 'after', len: 20}],
   // 4. The Weather Scientist: seven screenshots, the forecast under a clear sky, the same polite reply, pause, the Classic rider
@@ -42,10 +47,16 @@ const STEPS: Record<SceneKey, Step[]> = {
   pending: [{beat: 'flash', len: 52}, {beat: 'sneak', len: 84}, {beat: 'latch', len: 22}, {line: 'e8_f01_where', gap: 0}, {beat: 'hold', len: 24}, {line: 'e8_g01_nowhere', gap: 0}, {beat: 'close', len: 40}, {beat: 'boots', len: 54}, {beat: 'msg', len: 66}, {beat: 'stare', len: 30}, {line: 'e8_p03_confirm', gap: 0}, {beat: 'after', len: 14}],
   // 6. The Captain has had enough: more cancellations, mechanical replies, phone away, five leave, three riding shots
   enough: [{beat: 'montage', len: 165}, {beat: 'watch', len: 40}, {beat: 'pocket', len: 26}, {line: 'e8_c03_leaving', gap: 0}, {beat: 'start', len: 50}, {beat: 'ride', len: 138}],
-  // 7. The R4GE Code: breakfast at the dhaba
-  code: [{beat: 'dhaba', len: 56}, {line: 'e8_c04_code', gap: 0}, {beat: 'nod', len: 44}],
-  // 8. One week later: the same chat, 25 again, the look at the camera, the line, the logo for one second, cut to frame 0
-  again: [{beat: 'chat', len: 176}, {beat: 'look', len: 36}, {line: 'e8_p04_again', gap: 0}, {beat: 'logo', len: 36}],
+  // 7. Breakfast: the Captain types a new rule into the group; the Classic rider doubts it
+  code: [{beat: 'dhaba', len: 56}, {beat: 'sit', len: 18}, {line: 'e8_c08_rule', gap: 0}, {beat: 'pause', len: 14}, {line: 'e8_p06_advanced', gap: 0}, {beat: 'nod', len: 26}],
+  // 8. One week later: the same chat; the three follow the rule to the letter; the poll stops at 5; the Classic rider at the tea stall
+  again: [{beat: 'later', len: 38}, {beat: 'chat', len: 16}, {line: 'e8_c09_who', gap: 0}, {line: 'e8_s03_asleep', gap: 12}, {line: 'e8_w03_clear', gap: 10}, {line: 'e8_g03_home', gap: 10}, {beat: 'poll', len: 84},
+    {beat: 'stall', len: 22}, {line: 'e8_p07_honest', gap: 0}, {beat: 'after', len: 12}],
+  // 9. Sunday again: five confirmed, five arrived; a sixth engine; "Now it starts."; six helmets counted; the closing line
+  six: [{beat: 'morning', len: 46}, {beat: 'count', len: 50}, {line: 'e8_c10_five', gap: 0}, {beat: 'engine', len: 30}, {beat: 'roll', len: 78}, {beat: 'greet', len: 14}, {line: 'e8_s04_started', gap: 0}, {beat: 'pause', len: 30},
+    {line: 'e8_p08_now', gap: 0}, {beat: 'hold', len: 16}, {line: 'e8_c11_fallin', gap: 0}, {beat: 'flip', len: 72}, {line: 'e8_c12_close', gap: 0}, {beat: 'end', len: 14}],
+  // 10. The series outro (Episode 1's), with the closing line as its two lines
+  outro: [{beat: 'end', len: OUTRO.LEN}],
 };
 
 type Beat = {from: number; len: number};

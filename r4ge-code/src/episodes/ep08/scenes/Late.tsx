@@ -1,18 +1,17 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {FONTS} from '../../../brand/tokens';
+import {AbsoluteFill} from 'remotion';
 import {GroupRoad, chaseCam, leadCam, type RoadCam} from '../../../components/corner/road';
-import {Dhaba, DHABA} from '../../../components/env/Dhaba';
 import {LaterCard} from '../../../components/hud/ep02/Phone';
-import {EASE, ramp} from '../../../lib/anim';
+import {ramp} from '../../../lib/anim';
 import {find, ride, sampleOf, type GroupRider} from '../../ep07/group';
 import {ridersAt} from '../../ep07/scenes/common';
 import {pk} from '../../../components/edu4/kit';
 import {S} from '../cast';
-import type {Msg} from '../chat';
+import {ChatGround, ChatHeader, Feed, type Msg} from '../chat';
 import {PhoneView, POST_CARD, REPLY, Stamp} from './Chat';
 import {Leaving} from './Meet';
-import {Focus, FrameSvg, Stander, bt, mix, useSF, type Who} from './common';
+import {NightStall} from './Stall';
+import {FrameSvg, bt, useSF, type Who} from './common';
 
 /* ---------- 6. the Captain has had enough ---------- */
 /** [incoming at, text, sender, reply sent at] in local frames: typed, pasted, one tap, then no thought at all */
@@ -52,54 +51,39 @@ export const Enough: React.FC = () => {
   return <RideMontage l={f - RI.from} />;
 };
 
-/* ---------- 8. one week later ---------- */
-export const A_POST = 40;
-export const AGAIN_POPS = [60, 80, 100];
-export const AGAIN_POLL = 114;
-export const AGAIN_STAMP = 132;
+/* ---------- 8. one week later: the three follow the new rule to the letter ---------- */
+const LA = bt('again', 'later'), CH = bt('again', 'chat'), C9 = bt('again', 'c09_who'), S3 = bt('again', 's03_asleep'), W3 = bt('again', 'w03_clear'), G3 = bt('again', 'g03_home'), PO = bt('again', 'poll'), TS = bt('again', 'stall'), P7 = bt('again', 'p07_honest');
+export const A_POST = CH.from + 2;
+/** the three spoken replies pop two frames before their senders start */
+export const AGAIN_POPS = [S3.from - 2, W3.from - 2, G3.from - 2];
+export const AGAIN_POLL = C9.from + 34;
+/** the five votes: the five who always come */
+export const AGAIN_VOTES = [6, 15, 24, 33, 42].map((k) => PO.from + k);
+export const AGAIN_STAMP = PO.from + 50;
+export const AGAIN_STALL = TS.from;
 const AGAIN: Msg[] = [
+  {at: -200, kind: 'chip', text: 'LAST SUNDAY'},
+  {at: -200, from: S.CAP, text: 'New rule. Not coming? Say “not coming”.'},
   {at: -200, kind: 'chip', text: 'SATURDAY, 11:30 PM'},
   {...POST_CARD, at: A_POST},
-  {at: AGAIN_POPS[0], from: S.CANC, text: 'Count me in!'},
-  {at: AGAIN_POPS[1], from: S.SCI, text: 'Weather looks perfect.'},
-  {at: AGAIN_POPS[2], from: S.PEND, text: '100% confirmed, bhai.'},
-  {at: AGAIN_POLL, from: S.CAP, kind: 'poll', title: 'SUNDAY RIDE: WHO IS COMING?', of: 25, count: (g) => Math.round(mix(12, 25, ramp(g, AGAIN_POLL + 3, AGAIN_STAMP - 2, (t) => t)))},
+  {at: AGAIN_POPS[0], from: S.CANC, kind: 'voice', play: S3.from, len: S3.len},
+  {at: AGAIN_POPS[1], from: S.SCI, text: 'Clear skies. Still not coming.'},
+  {at: AGAIN_POPS[2], from: S.PEND, text: 'Asked at home. It’s a no.'},
+  {at: AGAIN_POLL, from: S.CAP, kind: 'poll', title: 'SUNDAY RIDE: WHO IS COMING?', of: 25, count: (g) => AGAIN_VOTES.filter((v) => g >= v).length},
 ];
-export const LOGO_AT = bt('again', 'logo').from;
 export const Again: React.FC = () => {
   const f = useSF();
-  const LO = bt('again', 'look'), P4 = bt('again', 'p04_again'), LG = bt('again', 'logo');
-  if (f < A_POST - 2) return <LaterCard frame={f} lines={['ONE WEEK', 'LATER…']} />;
-  if (f < LO.from) {
-    return (
-      <AbsoluteFill>
-        <PhoneView f={f} msgs={AGAIN} sub="42 MEMBERS" bottom={1470 - 330 * pk(f, AGAIN_STAMP - 3, 6)} />
-        <FrameSvg><Stamp a="SATURDAY NIGHT. AGAIN." b="25 CONFIRMED" k={pk(f, AGAIN_STAMP, 5)} y={1444} /></FrameSvg>
-      </AbsoluteFill>
-    );
-  }
-  // Saturday night at the tea stall: the Captain's helmet comes up from the phone, slowly, to the camera
-  const up = ramp(f, LO.from + 8, LO.from + 30, EASE.inOut);
-  const plan = ramp(f, P4.from - 8, P4.from, EASE.inOut);
-  const k = pk(f, LG.from, 6);
-  const y = 1560, s = DHABA.pxPerCm * 0.96;
+  if (f < LA.end) return <LaterCard frame={f} lines={['ONE WEEK', 'LATER…']} />;
+  // Saturday night at the tea stall again: no chai this time, which is the point of his line
+  if (f >= AGAIN_STALL) return <NightStall f={f} from={AGAIN_STALL} line={P7.from} end={P7.end + 12} capLook={P7.from + 34} />;
   return (
-    <AbsoluteFill style={{background: '#0B0F1E'}}>
-      <Focus s={mix(1.9, 2.1, ramp(f, LO.from, LG.end, EASE.out))} px={640} py={1180} cy={900}>
-        <AbsoluteFill style={{filter: 'brightness(0.42) saturate(0.7)'}}><Dhaba frame={f} /></AbsoluteFill>
-        <AbsoluteFill style={{background: 'rgba(24,44,120,0.38)', mixBlendMode: 'multiply'}} />
-        <FrameSvg>
-          <ellipse cx={540} cy={y - 400} rx={130} ry={150} fill="#CFE6FF" opacity={0.2 * (1 - up)} />
-          <Stander who="CAPTAIN" f={f} x={540} y={y} s={s} a={{pose: 'phone', pitch: 0.55 * (1 - up), tic: false}} />
-          <Stander who="PLAN" f={f + 9} x={760} y={y + 12} s={s} a={{pose: f >= P4.from - 8 ? 'crossed' : 'chai', from: 'chai', k: plan, turn: mix(-0.75, 0, plan), tilt: 3 * plan, tic: false, emote: f >= P4.from + 6 ? {kind: 'dots', at: P4.from + 6 + 18, dur: 40} : undefined}} />
-        </FrameSvg>
-      </Focus>
-      {f >= LG.from ? (
-        <AbsoluteFill style={{background: `rgba(13,13,13,${(0.72 * Math.min(1, k)).toFixed(3)})`, alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
-          <Img src={staticFile('brand/r4ge-logo-white.png')} style={{width: 460, opacity: Math.min(1, k), transform: `scale(${(1.12 - 0.12 * Math.min(1, k)).toFixed(3)})`}} />
-          <div data-rc="lg-h" style={{fontFamily: FONTS.post, fontWeight: 700, fontSize: 46, letterSpacing: '0.04em', color: '#FFFFFF', marginTop: 34, opacity: Math.min(1, pk(f, LG.from + 5, 6))}}>@r4ge.crew</div>
-        </AbsoluteFill>
-      ) : null}
+    <AbsoluteFill>
+      <ChatGround />
+      <FrameSvg>
+        <Feed f={f} msgs={AGAIN} top={400} bottom={1262} />
+        <Stamp a="SATURDAY NIGHT" b="5 CONFIRMED" k={pk(f, AGAIN_STAMP, 5)} y={1444} />
+      </FrameSvg>
+      <ChatHeader sub="42 MEMBERS" />
     </AbsoluteFill>
   );
 };
