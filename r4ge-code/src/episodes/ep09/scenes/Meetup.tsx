@@ -372,6 +372,8 @@ export const ArrivalScene: React.FC = () => {
 const C_MARK: Record<Who9, Pt> = {...MARK, LATIF: {x: 345, y: 1466}, CREATOR: {x: 485, y: 1474}, CHAPRII: {x: 425, y: 1462}};
 const AT_BIKE: Pt = {x: 672, y: 1424};
 const SHIFT = -110;
+/** where he stands to wipe the tank of HER bike: clear of his own front wheel, about a metre from her */
+const HER_TANK: Pt = {x: 735, y: 1424};
 /** the grime on his own chain: dry, brown, never cleaned (drawn over his bike, bike centimetres) */
 const DirtyChain: React.FC = () => (
   <g>
@@ -400,12 +402,12 @@ const SoftTyre: React.FC<{k?: number}> = ({k = 1}) => {
 };
 /** local frames for the sound map: the close shot of the soft tyre, and his three hearts */
 export const TYRE_AT = bt('connection', 'tyre').from;
-export const HEARTS_AT = [28, 44, 58].map((d) => bt('connection', 'cloth').from + d);
+export const HEARTS_AT = [22, 46, 70].map((d) => bt('connection', 'cloth').from + d);
 export const CHAIN_AT = bt('connection', 'glance').from;
 export const ConnectionScene: React.FC = () => {
   const f = useSF();
-  const R1 = bt('connection', 'r01_coincidence'), Y2 = bt('connection', 'y02_common'), Y9 = bt('connection', 'y09_pressure'), R5 = bt('connection', 'r05_full'), Y10 = bt('connection', 'y10_low');
-  const TY = bt('connection', 'tyre'), CL = bt('connection', 'cloth'), P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
+  const R1 = bt('connection', 'r01_coincidence'), Y2 = bt('connection', 'y02_common'), CL = bt('connection', 'cloth'), R10 = bt('connection', 'r10_inside'), Y9 = bt('connection', 'y09_pressure'), R5 = bt('connection', 'r05_full'), Y10 = bt('connection', 'y10_low');
+  const TY = bt('connection', 'tyre'), P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
   const L = 0.3;
   const s2 = SLOT('CHAPRII'), k2 = sc(s2.y);
   const soft: Item[] = [{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre /></Place>}];
@@ -418,8 +420,8 @@ export const ConnectionScene: React.FC = () => {
   const two = (people: Person[], s: number, top?: React.ReactNode) => (
     <Focus s={s} px={655} py={1180} cy={975}><World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} top={top} /></Focus>
   );
-  const herShot = (people: Person[], a: number, b: number) => (
-    <Focus s={mix(1.95, 2.08, ramp(f, a, b))} px={860} py={1175} cy={970}><World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} /></Focus>
+  const close = (people: Person[], a: number, b: number, top?: React.ReactNode, px = 860) => (
+    <Focus s={mix(1.95, 2.08, ramp(f, a, b))} px={px} py={1175} cy={970}><World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} top={top} /></Focus>
   );
   const CUT1 = R1.end + 2;
   if (f < CUT1) {
@@ -432,7 +434,7 @@ export const ConnectionScene: React.FC = () => {
     const hd = priyaListening(-1);
     return two([him(a), priya({pose: 'idle', turn: hd.headTurn * ramp(f, 4, 12)})], mix(1.4, 1.5, ramp(f, 0, CUT1, EASE.out)));
   }
-  const CUT2 = Y9.from - 4;
+  const CUT2 = CL.from - 2;
   if (f < CUT2) {
     // one look at her bike, one at his. "Yeah. It's a pretty common bike."
     const turn = mix(-0.5, -0.95, ramp(f, CUT1, CUT1 + 6, EASE.inOut) * (1 - ramp(f, Y2.from + 12, Y2.from + 22, EASE.inOut)));
@@ -441,76 +443,75 @@ export const ConnectionScene: React.FC = () => {
     const am = priyaAmused(f, CO, -1, 30);
     const nod = f >= Y2.from && f < Y2.from + 14 ? 0.12 * Math.sin(((f - Y2.from) / 14) * Math.PI) : 0;
     const dn = ramp(f, CO + 4, CO + 20, EASE.inOut); // the thumb comes down while she is still talking
-    return herShot([him({pose: 'idle', from: 'thumbsUp', k: dn, turn: 0.75, tilt: 6 * (1 - dn), mood: dn > 0.5 ? undefined : 'happy'}), priya({pose: 'shrug', from: 'idle', k: 0.55 * sh, turn: turn + am.headTurn * 0.5, tilt: am.headTilt, pitch: nod})], CUT1, CUT2);
+    return close([him({pose: 'idle', from: 'thumbsUp', k: dn, turn: 0.75, tilt: 6 * (1 - dn), mood: dn > 0.5 ? undefined : 'happy'}), priya({pose: 'shrug', from: 'idle', k: 0.55 * sh, turn: turn + am.headTurn * 0.5, tilt: am.headTilt, pitch: nod})], CUT1, CUT2);
   }
-  const PRE = w('connection', 'y09_pressure', 'PRESSURE');
-  const CUT3 = R5.from - 10;
+  // from here to the end of the scene he is at HER bike with the cloth on its tank
+  const PRE = w('connection', 'y09_pressure', 'PRESSURE'), FU = w('connection', 'r05_full', 'FULL'), LOW = w('connection', 'y10_low', 'LOW'), HERE = w('connection', 'y10_low', 'HERE');
+  const INS = w('connection', 'r10_inside', 'INSIDE');
+  const l = f - CL.from;
+  const pos = walk(f, CL.from + 4, CL.from + 18, C_MARK.CHAPRII, HER_TANK);
+  const frozen = ramp(f, Y9.from + 2, Y9.from + 8); // her question stops the cloth dead
+  const um = ramp(f, R5.from - 2, R5.from + 6), full = ramp(f, FU - 3, FU + 4), lookW = ramp(f, Y10.from + 6, Y10.from + 14, EASE.inOut), sag = ramp(f, LOW + 2, LOW + 11);
+  const proud = ramp(f, R10.from, R10.from + 8) * (1 - frozen);
+  const hisAct: Act = l < 16 ? {pose: 'offer', from: 'idle', k: ramp(l, 0, 6), turn: 0.6, emote: {kind: 'idea', at: CL.from + 1, dur: 16}}
+    : sag > 0 ? {pose: 'slump', from: 'wipe', k: 0.75 * sag, turn: -0.5, pitch: 0.25 + 0.5 * sag, tilt: -6 * sag, mood: 'worried', emote: {kind: 'sweat', at: LOW + 6, dur: 40}}
+    : f >= Y10.from ? {pose: 'wipe', turn: mix(0.8, -0.5, lookW), pitch: 0.25 * lookW, emote: f < Y10.from + 14 ? {kind: 'sweat', at: FU + 2, dur: 24} : undefined}
+    : f >= R5.from - 10 ? {pose: 'shrug', from: 'wipe', k: 0.25 * um + 0.3 * full, turn: mix(0.8, 0.45, um), tilt: 6 * full, pitch: -0.12 * full, emote: f < FU ? {kind: 'dots', at: R5.from - 9, dur: FU - R5.from + 8} : {kind: 'sweat', at: FU + 2, dur: 24}}
+    : {pose: 'wipe', from: 'offer', k: ramp(l, 16, 23), turn: mix(0.25 + 0.5 * proud, 0.85, frozen), tilt: -5 * proud + (f >= PRE + 4 ? -5 : 0), pitch: -0.25 * proud, mood: proud > 0.5 ? 'proud' : undefined,
+      emote: f >= PRE ? {kind: 'question', at: PRE + 5, dur: 26} : f >= INS ? {kind: 'sparkle', at: INS + 2, dur: 22} : undefined};
+  const hisMore: Partial<RF> = l < 16 ? {hold: {main: HOLD.cloth()}} : {energy: 1.4 * (1 - frozen), hold: {off: HOLD.spray(l > 28 && l < 34 ? 0.8 : 0)}};
+  const he = him(hisAct, hisMore, pos);
+  const hp = head(HER_TANK, 150);
+  const hearts = <><Heart f={f} at={HEARTS_AT[0]} x={hp.x - 34} y={hp.y} s={1.0} dur={34} /><Heart f={f} at={HEARTS_AT[1]} x={hp.x - 60} y={hp.y + 14} s={0.8} dur={30} /><Heart f={f} at={HEARTS_AT[2]} x={hp.x - 20} y={hp.y - 6} s={0.9} dur={26} /></>;
+  if (f < R10.from) {
+    // a cloth, from nowhere; three steps to her bike; she waves it off, he does not see it
+    const no = ramp(l, 18, 25);
+    return two([he, priya({pose: 'calmDown', from: 'idle', k: no, turn: -0.5}, {energy: 0.6})], mix(1.42, 1.5, ramp(f, CUT2, R10.from)), hearts);
+  }
+  const CUT3 = Y9.from - 6;
   if (f < CUT3) {
-    // "What's your tyre pressure?" One look down at his front wheel, then at him
-    const lookDn = ramp(f, Y9.from - 2, Y9.from + 6, EASE.inOut) * (1 - ramp(f, PRE - 8, PRE, EASE.inOut));
-    const ask = ramp(f, Y9.from, Y9.from + 8);
-    return two([
-      him({pose: 'idle', turn: 0.75, tilt: f >= PRE + 4 ? -5 : 0, emote: {kind: 'question', at: PRE + 5, dur: 26}}),
-      priya({pose: 'crossed', from: 'idle', k: ask, turn: mix(-0.5, -0.9, lookDn), pitch: 0.35 * lookDn, tilt: f >= PRE ? 4 : 0}, {energy: 0.3}),
-    ], mix(1.5, 1.58, ramp(f, CUT2, CUT3)));
+    // "Let me. I know this bike inside out." Chest out, still wiping; she folds her arms
+    const fold = ramp(f, R10.from + 4, R10.from + 14);
+    const am = priyaAmused(f, INS + 4, -1, 24);
+    return close([he, priya({pose: 'crossed', from: 'calmDown', k: fold, turn: -0.5 + am.headTurn * 0.4, tilt: am.headTilt}, {energy: 0.3})], R10.from, CUT3, hearts, 830);
   }
-  const CUT4 = Y10.from - 4;
+  const CUT4 = R5.from - 10;
   if (f < CUT4) {
-    // "Umm... full?"
-    const FU = w('connection', 'r05_full', 'FULL');
-    const um = ramp(f, R5.from - 2, R5.from + 6), full = ramp(f, FU - 3, FU + 4);
+    // so she tests him. One look down at his front wheel, then at him: "What's your tyre pressure?"
+    const lookDn = ramp(f, Y9.from - 4, Y9.from + 4, EASE.inOut) * (1 - ramp(f, PRE - 8, PRE, EASE.inOut));
+    return two([he, priya({pose: 'crossed', turn: mix(-0.5, -0.95, lookDn), pitch: 0.35 * lookDn, tilt: f >= PRE ? 4 : 0}, {energy: 0.3})], mix(1.5, 1.58, ramp(f, CUT3, CUT4)));
+  }
+  const CUT5 = Y10.from - 4;
+  if (f < CUT5) {
+    // "Umm... full?" The cloth has not moved
     return (
-      <Focus s={mix(2.2, 2.34, ramp(f, CUT3, CUT4))} px={C_MARK.CHAPRII.x + 20} py={1125} cy={950}>
-        <World f={f} light={L} her="parked" shift={SHIFT} items={soft} people={[
-          him({pose: 'shrug', from: 'idle', k: 0.45 * um + 0.55 * full, turn: mix(0.75, 0.3, um), tilt: 6 * full, pitch: -0.15 * full, emote: f < FU ? {kind: 'dots', at: CUT3 + 1, dur: FU - CUT3 - 2} : {kind: 'sweat', at: FU + 2, dur: 20}}),
-          priya({pose: 'crossed'}, {energy: 0.3}),
-        ]} />
+      <Focus s={mix(2.2, 2.34, ramp(f, CUT4, CUT5))} px={HER_TANK.x + 10} py={1110} cy={950}>
+        <World f={f} light={L} her="parked" shift={SHIFT} items={soft} people={[he, priya({pose: 'crossed'}, {energy: 0.3})]} />
       </Focus>
     );
   }
-  const LOW = w('connection', 'y10_low', 'LOW'), SEE = w('connection', 'y10_low', 'I') - 4, HERE = w('connection', 'y10_low', 'HERE');
-  // she points, he looks; from there on he is bent over his own front wheel
-  const pt = ramp(f, Y10.from - 2, Y10.from + 6), look = ramp(f, Y10.from + 6, Y10.from + 14, EASE.inOut), bend = ramp(f, LOW + 2, LOW + 10);
-  const himLow: Act = bend > 0 ? {pose: 'inspectBike', from: 'idle', k: bend, turn: 0.4, pitch: 0.4, emote: {kind: 'exclaim', at: LOW + 4, dur: 20}} : {pose: 'idle', from: 'shrug', k: pt, turn: mix(0.3, 0.45, look), pitch: 0.45 * look};
+  const SEE = w('connection', 'y10_low', 'I') - 4;
+  const pt = ramp(f, Y10.from - 2, Y10.from + 6);
   if (f < SEE) {
-    return two([him(himLow, {energy: 0.3}), priya({pose: 'pointDown', from: 'crossed', k: pt, turn: -0.7, pitch: 0.25}, {poseFlip: true, energy: 0})], mix(1.42, 1.5, ramp(f, CUT4, SEE)));
+    // she points; he looks at his own wheel and goes down with it
+    return two([he, priya({pose: 'pointDown', from: 'crossed', k: pt, turn: -0.7, pitch: 0.25}, {poseFlip: true, energy: 0})], mix(1.42, 1.52, ramp(f, CUT5, SEE)));
   }
-  if (f < TY.from) {
+  const TYRE = TY.from, CHAIN_CUT = P3.from - 2;
+  if (f < TYRE) {
     // "I can see it from here."
     const am = priyaAmused(f, HERE + 4, -1, 30);
     const rest = ramp(f, HERE - 6, HERE + 4);
-    return herShot([him(himLow, {energy: 0.3}), priya({pose: 'handsOnHips', from: 'pointDown', k: rest, turn: mix(-0.7, -0.5, rest) + am.headTurn * 0.4, tilt: am.headTilt, pitch: 0.25 * (1 - rest)}, {poseFlip: rest < 0.5, energy: 0})], SEE, TY.from);
+    return close([he, priya({pose: 'handsOnHips', from: 'pointDown', k: rest, turn: mix(-0.7, -0.5, rest) + am.headTurn * 0.4, tilt: am.headTilt, pitch: 0.25 * (1 - rest)}, {poseFlip: rest < 0.5, energy: 0})], SEE, TYRE, undefined, 830);
   }
-  if (f < CL.from) {
+  if (f < CHAIN_CUT) {
     // the evidence: his front tyre, flat on the road
-    const l = f - TY.from;
+    const m = f - TYRE;
     return (
       <Strip>
-        <Focus s={mix(4.4, 4.9, l / TY.len)} px={s2.x + FX * k2} py={s2.y - 22 * k2} cy={960}>
-          <World f={f} light={L} bikes={['CHAPRII']} items={[{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre k={1 + 0.5 * pk(l, 2, 8)} /></Place>}]} />
+        <Focus s={mix(4.4, 4.9, m / (CHAIN_CUT - TYRE))} px={s2.x + FX * k2} py={s2.y - 22 * k2} cy={960}>
+          <World f={f} light={L} bikes={['CHAPRII']} items={[{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre k={1 + 0.5 * pk(m, 2, 8)} /></Place>}]} />
         </Focus>
       </Strip>
-    );
-  }
-  const CLOSE = CL.from + 36;
-  if (f < P3.from) {
-    // so he changes the subject: a cloth, from nowhere, and her bike has never been this clean
-    const l = f - CL.from;
-    const p = walk(f, CL.from + 6, CL.from + 22, C_MARK.CHAPRII, AT_BIKE);
-    const wi = ramp(l, 18, 25);
-    const a: Act = l < 18 ? {pose: 'offer', from: 'idle', k: ramp(l, 0, 6), emote: {kind: 'idea', at: CL.from + 1, dur: 16}} : {pose: 'wipe', from: 'offer', k: wi};
-    const more: Partial<RF> = l < 18 ? {hold: {main: HOLD.cloth()}} : {energy: 1.3, hold: {off: HOLD.spray(l > 30 && l < 36 ? 0.8 : 0)}};
-    // she waves it off, politely, and goes back to her glove
-    const no = ramp(l, 20, 27) * (1 - ramp(l, 42, 50)), gl = ramp(l, 48, 58);
-    const pa: Act = gl > 0 ? {pose: 'watch', from: 'idle', k: gl, turn: -0.3 * (1 - gl), pitch: 0.2 * gl} : {pose: 'calmDown', from: 'idle', k: no, turn: -0.5};
-    const hp = head(AT_BIKE, 150);
-    const hearts = <><Heart f={f} at={HEARTS_AT[0]} x={hp.x - 30} y={hp.y} s={1.0} dur={34} /><Heart f={f} at={HEARTS_AT[1]} x={hp.x + 40} y={hp.y + 10} s={0.8} dur={30} /><Heart f={f} at={HEARTS_AT[2]} x={hp.x - 6} y={hp.y - 6} s={0.9} dur={26} /></>;
-    const people = [him(a, more, p), priya(pa, gl > 0 ? undefined : {energy: 0.6})];
-    if (f < CLOSE) return two(people, mix(1.42, 1.48, ramp(f, CL.from, CLOSE)), hearts);
-    return (
-      <Focus s={mix(1.95, 2.08, ramp(f, CLOSE, P3.from))} px={805} py={1185} cy={970}>
-        <World f={f} light={L} her="parked" shift={SHIFT} people={people} items={soft} top={hearts} />
-      </Focus>
     );
   }
   if (f < GL.from) {
@@ -518,13 +519,13 @@ export const ConnectionScene: React.FC = () => {
     const OWN = w('connection', 'p03_chain', 'HIS');
     const toCap = ramp(f, OWN, OWN + 10, EASE.inOut);
     const o: Over = {PLAN: {a: {pose: 'crossed', turn: mix(0.75, -0.5, toCap), tilt: 3}}, CAPTAIN: {a: {pose: 'clipboard', pitch: 0.4 * (1 - toCap), turn: 0.7 * toCap}}};
-    return <Focus s={mix(2.0, 2.1, ramp(f, P3.from, GL.from))} px={150} py={1150} cy={970}><World f={f} light={L} her="parked" people={others(o)} /></Focus>;
+    return <Focus s={mix(2.0, 2.1, ramp(f, CHAIN_CUT, GL.from))} px={150} py={1150} cy={970}><World f={f} light={L} her="parked" people={others(o)} /></Focus>;
   }
   // the evidence: his own chain
-  const l = f - GL.from;
+  const g = f - GL.from;
   return (
     <Strip>
-      <Focus s={mix(4.6, 5.0, l / GL.len)} px={s2.x + 24 * k2} py={s2.y - 34 * k2} cy={960}>
+      <Focus s={mix(4.6, 5.0, g / GL.len)} px={s2.x + 24 * k2} py={s2.y - 34 * k2} cy={960}>
         <World f={f} light={L} bikes={['CAPTAIN', 'CHAPRII']} her="parked" items={[...soft, {y: s2.y + 1, key: 'dirt', node: <Place x={s2.x} y={s2.y} s={k2}><DirtyChain /></Place>}]} />
       </Focus>
     </Strip>
