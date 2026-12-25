@@ -469,6 +469,7 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <rect class="p32" x="966" y="132" width="15" height="15" rx="3" fill="#24100F"/>
 <rect class="p33" x="966" y="150" width="15" height="15" rx="3" fill="#24100F"/>
 <rect class="p33" x="966" y="168" width="15" height="15" rx="3" fill="#24100F"/>
+<rect class="p34" x="966" y="186" width="15" height="15" rx="3" fill="#24100F"/>
 <rect class="p42" x="858" y="150" width="15" height="15" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="2"/>
 <rect class="p43" x="858" y="168" width="15" height="15" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="2"/>
 <rect class="p45" x="858" y="186" width="15" height="15" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="2"/>
@@ -484,7 +485,7 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <text x="274" y="250" font-size="14" fill="#A98F8B">longest streak</text>
 <text class="f10" x="1012" y="104" font-size="28" font-weight="700" fill="#FBF3EC">197</text>
 <text class="f10" x="1012" y="127" font-size="16" fill="#FBF3EC">total contributions</text>
-<text class="f10" x="1012" y="147" font-size="13" fill="#A98F8B">Dec 21, 2025 - Dec 24, 2026</text>
+<text class="f10" x="1012" y="147" font-size="13" fill="#A98F8B">Dec 21, 2025 - Dec 25, 2026</text>
 <text class="f15" x="1012" y="184" font-size="28" font-weight="700" fill="#FBF3EC">0 days</text>
 <text class="f15" x="1012" y="207" font-size="16" fill="#FBF3EC">current streak</text>
 <text class="f15" x="1012" y="227" font-size="13" fill="#A98F8B">No streak yet</text>
