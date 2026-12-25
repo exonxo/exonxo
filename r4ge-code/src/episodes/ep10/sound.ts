@@ -1,5 +1,6 @@
 import {sfx, type MusicCue, type SfxCue, type SfxName, type VoCue} from '../../audio/AudioManager';
 import {CUES_GARAGE} from './scenes/Garage';
+import {CUES_PREP} from './scenes/Prep';
 import {CUES_ROAD} from './scenes/Road';
 import {CUES_STALL} from './scenes/Stall';
 import {B, EP10_DURATION, SCENES, VO_LINES, VO_TIMINGS, at, voStart, type SceneKey} from './timeline';
@@ -67,10 +68,14 @@ const KIND: Record<string, [SfxName, number, Partial<SfxCue>?]> = {
   // the road: buckles, his phone, the stand, the helmet, a bottle, traffic going by
   strap: ['ep10_snap', 0.36], message: ['notification_ping', 0.4], engine_start: ['gear_click', 0.34], pass_by: ['engine_passby', 0.34], stand: ['ep09_stand', 0.44],
   helmet: ['ep10_helmet', 0.42], bottle: ['water_bottle_open', 0.36],
+  // packing, gear, the plan, the checklist
+  roll: ['tyre_roll_loop', 0.2, {duration: 30, fadeOut: 8}], thud: ['rubber_stamp', 0.26], buckle: ['ep08_latch', 0.42], zip: ['ep10_zip', 0.36], chime: ['soft_chime', 0.22, {duration: 40, fadeOut: 14}],
+  map_tick: ['ui_tick', 0.26], shutter: ['camera_shutter', 0.42],
 };
 /** kinds that need no file of their own: the engine bed and the morning birds already cover them; counts, indicators and rings are placed below */
 const SILENT = new Set(['engine_off', 'birds', 'count', 'indicator', 'phone_ring']);
 const ROAD_KEYS = ['depart', 'highway', 'rest', 'night', 'arrive'] as const;
+const PREP_KEYS = ['pack', 'gear', 'plan', 'checklist'] as const;
 const firstLineAfter = (g: number) => Math.min(...VO_LINES.map((l) => voStart(l.id)).filter((x) => x > g));
 const roadExtras: SfxCue[] = ROAD_KEYS.flatMap((k) => {
   const list = CUES_ROAD[k];
@@ -86,11 +91,12 @@ const roadExtras: SfxCue[] = ROAD_KEYS.flatMap((k) => {
 });
 const cues = (s: SceneKey, list: {at: number; kind: string}[]): SfxCue[] => list.flatMap((c) => { const k = KIND[c.kind]; return k ? [sfx(k[0], at(s, c.at), k[1], k[2] ?? {})] : []; });
 /** kinds a scene asked for that have no sound yet (must print nothing): npx tsx scripts/ep10-times.ts sound */
-export const UNMAPPED = [...CUES_STALL, ...CUES_GARAGE, ...ROAD_KEYS.flatMap((k) => CUES_ROAD[k])].filter((c) => !KIND[c.kind] && !SILENT.has(c.kind)).map((c) => c.kind);
+export const UNMAPPED = [...CUES_STALL, ...CUES_GARAGE, ...ROAD_KEYS.flatMap((k) => CUES_ROAD[k]), ...PREP_KEYS.flatMap((k) => CUES_PREP[k] ?? [])].filter((c) => !KIND[c.kind] && !SILENT.has(c.kind)).map((c) => c.kind);
 export const SFX_CUES: SfxCue[] = [
   sfx('tea_clink', 4, 0.3), sfx('music_stop', b('stall', 'p01_tyres') - 4, 0.26),
   ...cues('stall', CUES_STALL),
   ...cues('garage', CUES_GARAGE),
+  ...PREP_KEYS.flatMap((k) => cues(k, CUES_PREP[k] ?? [])),
   ...ROAD_KEYS.flatMap((k) => cues(k, CUES_ROAD[k])), ...roadExtras,
   sfx('r4ge_sting', b('checklist', 'logo') + 4, 0.5),
 ];
