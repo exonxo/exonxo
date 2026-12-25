@@ -1,0 +1,185 @@
+{
+  "episode": "ep11",
+  "title": "Clutch In or Clutch Out?",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 1.15,
+    "temperature": 0.7,
+    "sampleRate": 48000
+  },
+  "cast": {
+    "CAPTAIN": {
+      "speaker": "aditya",
+      "pace": 1.15,
+      "note": "narrator: confident, professional, respectful and factual; an evidence-based explainer, no sarcasm"
+    }
+  },
+  "delivery": "A clarification after viewers' comments. Calm and exact. Numbers are spoken clearly and never rushed.",
+  "beeps": {},
+  "lines": [
+    {
+      "id": "e11_c01_question",
+      "who": "CAPTAIN",
+      "scene": "comments",
+      "text": "Clutch in, or clutch out? Your comments disagreed, and our braking Reel went too fast. So we checked four claims.",
+      "caption": "CLUTCH IN, OR CLUTCH OUT? YOUR COMMENTS DISAGREED, AND OUR BRAKING REEL WENT TOO FAST. SO WE CHECKED FOUR CLAIMS.",
+      "highlight": [
+        "CLUTCH",
+        "FOUR",
+        "CLAIMS."
+      ],
+      "tts": "Clutch in, or clutch out? Your comments disagreed, and our braking reel went too fast. So, we checked four claims."
+    },
+    {
+      "id": "e11_c02_disconnect",
+      "who": "CAPTAIN",
+      "scene": "clutch",
+      "text": "Pulling the clutch disconnects the engine from the rear wheel. On level ground, the motorcycle slows down more gradually. Losing engine braking and gaining speed are two different things.",
+      "caption": "PULLING THE CLUTCH DISCONNECTS THE ENGINE FROM THE REAR WHEEL. ON LEVEL GROUND, THE MOTORCYCLE SLOWS DOWN MORE GRADUALLY. LOSING ENGINE BRAKING AND GAINING SPEED ARE TWO DIFFERENT THINGS.",
+      "highlight": [
+        "DISCONNECTS",
+        "DIFFERENT"
+      ]
+    },
+    {
+      "id": "e11_c03_downhill",
+      "who": "CAPTAIN",
+      "scene": "clutch",
+      "text": "Downhill, gravity can increase your speed when engine braking is removed.",
+      "caption": "DOWNHILL, GRAVITY CAN INCREASE YOUR SPEED WHEN ENGINE BRAKING IS REMOVED.",
+      "highlight": [
+        "DOWNHILL,",
+        "GRAVITY"
+      ]
+    },
+    {
+      "id": "e11_c04_grip",
+      "who": "CAPTAIN",
+      "scene": "grip",
+      "text": "Pulling the clutch does not remove tyre grip. During braking, weight transfers forward, increasing the front tyre's braking capacity while unloading the rear.",
+      "caption": "PULLING THE CLUTCH DOES NOT REMOVE TYRE GRIP. DURING BRAKING, WEIGHT TRANSFERS FORWARD, INCREASING THE FRONT TYRE'S BRAKING CAPACITY WHILE UNLOADING THE REAR.",
+      "highlight": [
+        "NOT",
+        "FORWARD,"
+      ]
+    },
+    {
+      "id": "e11_c05_share",
+      "who": "CAPTAIN",
+      "scene": "grip",
+      "text": "Engine braking and the rear brake share the same rear tyre grip. Engine braking adds none.",
+      "caption": "ENGINE BRAKING AND THE REAR BRAKE SHARE THE SAME REAR TYRE GRIP. ENGINE BRAKING ADDS NONE.",
+      "highlight": [
+        "SHARE",
+        "NONE."
+      ]
+    },
+    {
+      "id": "e11_c06_study",
+      "who": "CAPTAIN",
+      "scene": "research",
+      "text": "In 2003, a Quebec research group ran 77 hard stops from 100 kilometres an hour. Two riders, one motorcycle.",
+      "caption": "IN 2003, A QUEBEC RESEARCH GROUP RAN 77 HARD STOPS FROM 100 KILOMETRES AN HOUR. TWO RIDERS, ONE MOTORCYCLE.",
+      "highlight": [
+        "77",
+        "ONE"
+      ],
+      "tts": "In two thousand and three, a Quebec research group ran seventy-seven hard stops, from one hundred kilometres an hour. Two riders, one motorcycle."
+    },
+    {
+      "id": "e11_c07_result",
+      "who": "CAPTAIN",
+      "scene": "research",
+      "text": "With the clutch pulled in, the average was the shortest: 39.95 metres. Downshifting gave the longest.",
+      "caption": "WITH THE CLUTCH PULLED IN, THE AVERAGE WAS THE SHORTEST: 39.95 METRES. DOWNSHIFTING GAVE THE LONGEST.",
+      "highlight": [
+        "SHORTEST:",
+        "LONGEST."
+      ],
+      "tts": "With the clutch pulled in, the average was the shortest. Thirty-nine point nine five metres. Downshifting gave the longest."
+    },
+    {
+      "id": "e11_c08_limits",
+      "who": "CAPTAIN",
+      "scene": "research",
+      "text": "But only eleven of those stops had the clutch pulled in, and the paper gives no margin of error. It is evidence, not a guarantee for every motorcycle.",
+      "caption": "BUT ONLY ELEVEN OF THOSE STOPS HAD THE CLUTCH PULLED IN, AND THE PAPER GIVES NO MARGIN OF ERROR. IT IS EVIDENCE, NOT A GUARANTEE FOR EVERY MOTORCYCLE.",
+      "highlight": [
+        "ELEVEN",
+        "EVIDENCE,"
+      ]
+    },
+    {
+      "id": "e11_c09_steps",
+      "who": "CAPTAIN",
+      "scene": "technique",
+      "text": "Close the throttle. Apply both brakes quickly and progressively, pulling in the clutch as you brake. These actions happen almost together.",
+      "caption": "CLOSE THE THROTTLE. APPLY BOTH BRAKES QUICKLY AND PROGRESSIVELY, PULLING IN THE CLUTCH AS YOU BRAKE. THESE ACTIONS HAPPEN ALMOST TOGETHER.",
+      "highlight": [
+        "THROTTLE.",
+        "BRAKES",
+        "CLUTCH",
+        "TOGETHER."
+      ]
+    },
+    {
+      "id": "e11_c10_never",
+      "who": "CAPTAIN",
+      "scene": "technique",
+      "text": "Never delay braking to pull the clutch or change gears.",
+      "caption": "NEVER DELAY BRAKING TO PULL THE CLUTCH OR CHANGE GEARS.",
+      "highlight": [
+        "NEVER"
+      ]
+    },
+    {
+      "id": "e11_c11_credit",
+      "who": "CAPTAIN",
+      "scene": "technique",
+      "text": "The study's best stops did what one of you wrote: brakes first, clutch in right after.",
+      "caption": "THE STUDY'S BEST STOPS DID WHAT ONE OF YOU WROTE: BRAKES FIRST, CLUTCH IN RIGHT AFTER.",
+      "highlight": [
+        "BRAKES",
+        "FIRST,"
+      ],
+      "tts": "The study's best stops did what one of you wrote. Brakes first, clutch in right after."
+    },
+    {
+      "id": "e11_c12_stall",
+      "who": "CAPTAIN",
+      "scene": "technique",
+      "text": "Pulling the clutch also keeps the engine from stalling, so you can move again.",
+      "caption": "PULLING THE CLUTCH ALSO KEEPS THE ENGINE FROM STALLING, SO YOU CAN MOVE AGAIN.",
+      "highlight": [
+        "STALLING,"
+      ]
+    },
+    {
+      "id": "e11_c13_handbooks",
+      "who": "CAPTAIN",
+      "scene": "handbooks",
+      "text": "Official handbooks differ on the moment. Ontario's says clutch in as you brake. Victoria's, in Australia, says just before you stop. Every one of them says: both brakes.",
+      "caption": "OFFICIAL HANDBOOKS DIFFER ON THE MOMENT. ONTARIO'S SAYS CLUTCH IN AS YOU BRAKE. VICTORIA'S, IN AUSTRALIA, SAYS JUST BEFORE YOU STOP. EVERY ONE OF THEM SAYS: BOTH BRAKES.",
+      "highlight": [
+        "DIFFER",
+        "BOTH",
+        "BRAKES."
+      ],
+      "tts": "Official handbooks differ on the moment. Ontario's says, clutch in as you brake. Victoria's, in Australia, says, just before you stop. Every one of them says: both brakes."
+    },
+    {
+      "id": "e11_c14_close",
+      "who": "CAPTAIN",
+      "scene": "summary",
+      "text": "Engine braking is useful for slowing down. In an emergency, the brakes do the stopping. Sources are in the pinned comment. Practise with a qualified instructor.",
+      "caption": "ENGINE BRAKING IS USEFUL FOR SLOWING DOWN. IN AN EMERGENCY, THE BRAKES DO THE STOPPING. SOURCES ARE IN THE PINNED COMMENT. PRACTISE WITH A QUALIFIED INSTRUCTOR.",
+      "highlight": [
+        "BRAKES",
+        "STOPPING."
+      ]
+    }
+  ]
+}
