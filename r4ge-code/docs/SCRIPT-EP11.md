@@ -1,0 +1,119 @@
+# Ep11: "Clutch In or Clutch Out?" (script, source check, storyboard)
+
+State: DRAFT for the client's approval, 25 December 2026. No voices recorded, nothing drawn.
+Brief as received: `docs/EP11-BRIEF.md`. It answers comments under Ep04 ("Emergency Braking 101"), which was posted whole at 2:41.
+
+## Where this draft comes from
+
+The brief is a complete shooting script: seven scenes, the Captain narrating, 60 to 90 seconds. This draft keeps its structure and nearly all its lines. It changes four things, each for a reason found while checking the sources (below): who ran the study, what the study's own recommended sequence is, which claims the commenters really made, and the length.
+
+## Source check
+
+### The study (read in full, 25 December 2026)
+
+"Braking Primer: Task analysis for intensive braking of a motorcycle in a straight line", Promocycle Foundation, January 2004, 17 pages. Read from the copy hosted on the Motorcycle Safety Foundation's site (the address in the brief).
+
+| The brief says | The paper says | Verdict |
+|---|---|---|
+| 77 tests on 20 June 2003, two riders, the same motorcycle | "We devoted an entire day (June 20, 2003) to this variable during which we recorded 77 tests with two different riders on the same motorcycle." | Correct |
+| Downshifting 31 tests, 43.17 m | Table 1: With downshifting, N 31, -0.891 g, 43.17 m, 3.21 s | Correct |
+| Clutch engaged 35 tests, 41.51 m | Table 1: Clutch engaged, N 35, -0.889 g, 41.51 m, 3.21 s | Correct |
+| Clutch disengaged 11 tests, 39.95 m | Table 1: Clutch disengaged, N 11, -0.929 g, 39.95 m, 3.08 s | Correct |
+| From 100 km/h | The table's columns are "100 km/h to 0" (and "80 km/h to 0") | Correct |
+| "The researchers' recommendation" | "In light of these figures we recommend completely declutching during an emergency stop." | Correct |
+| Hosted by MSF, not MSF's policy | Written by the Promocycle Foundation (Quebec) "at the request of the Fédération Motocycliste du Québec", with Honda Canada's contribution. MSF is not named as author | Correct, and it matters: see "Public reply" below |
+
+What the paper adds that the brief does not use:
+
+- Riders were told which technique to use in each group ("were instructed to downshift", "was instructed to declutch"). Good: the groups are not self-selected.
+- The paper gives no spread (no standard deviation, no range) and no significance test for Table 1. The gaps are small: 1.56 m between clutch engaged and disengaged, 3.22 m between downshifting and disengaged. With 11 stops in one group, nobody can say from the paper whether the gap is real or chance. The film must say this.
+- The bikes: a 2001 Honda CBR929RR and a 1999 Honda GL1500 Valkyrie, both without ABS, both fitted with outriggers so riders could brake at the limit, on a test track, with experienced riders. The paper does not say which of the two was used on 20 June.
+- Why anyone keeps the clutch out: "certain observers suggested not declutching during a hard stop. The rear wheel thus remaining coupled mechanically to the engine is less susceptible to lock." The commenters' position has a real argument behind it. The film should say so.
+- **The paper's ideal sequence**: "successively close the throttle, apply the rear brake, apply the front brake and declutch completely." In its 30 best stops (mean 38.35 m): rear brake 0.07 s after the throttle closed, front brake 0.09 s later, clutch 0.05 s after that. That is "brakes first, clutch in right after", which is what one commenter wrote, almost word for word. It also matches Ep04's own line ("Pull in the clutch while braking. These actions happen almost together.") and Ep04's timing chart.
+- Across all 298 free-choice stops the clutch came in 0.84 s after the front brake on average (one rider only pulled it at the very end), so experienced riders differ in practice.
+
+### Ontario's handbook
+
+"Dealing with emergencies", Official Ministry of Transportation Motorcycle Handbook. Read for Ep04 on 22 December 2026 (`docs/EP04-VERIFICATION.md`): "pull in the clutch and apply both brakes quickly and smoothly". On 25 December the live page refused automated readers (HTTP 403), so it could not be re-read or captured today. The Ep04 note stands.
+
+### MSF Motorcycle Operator Manual
+
+Read for Ep04 (the 18th edition text as printed in Utah's 2024 handbook): both brakes at the same time, front brake squeezed "smoothly, firmly and with progressively more force. Do not grab". Its straight-line braking section does not tell the rider to pull in the clutch.
+
+### Other countries' official guidance
+
+Being checked (UK, USA, Australia, Ireland or New Zealand, India). Not yet read, so the draft makes no claim about them. If an official guide teaches the clutch later in the stop, line c13 gains one sentence saying that handbooks differ on the exact moment and agree that the brakes come first.
+
+### Public reply already posted
+
+A reply from the group's account says "Even MSF recommends using both brakes with the clutch pulled in" and gives the paper as the source. The paper is the Promocycle Foundation's, and the MSF manual text read for Ep04 does not say that. The brief already asks for this distinction in the film; the reply should be edited to match (suggested wording in "Decisions").
+
+## What changes from the brief, and why
+
+1. **Name the study.** "A published study" becomes "a Quebec research group, the Promocycle Foundation". A MythBusters-style film that asks viewers to check the source should say whose source it is.
+2. **Say the limit that matters.** "The sample sizes were unequal" is true but is not the main weakness. The main weakness is: eleven stops, no margin of error reported, two big Hondas without ABS. That goes in the narration and on screen.
+3. **Credit the commenter.** "Brakes first, clutch in right after" is not a misconception: it is the paper's ideal sequence. Scene 1 shows it as one of the views; scene 5 confirms it with a green tick. This is the film's most useful moment for the comment section.
+4. **Myth 02 is relabelled.** Nobody in the screenshots sent on 25 December says the clutch "reduces tyre grip"; that phrase comes from the group's own reply. What was said is that clutch in "increases the braking distance" because engine braking is lost. The scene's physics stays exactly as briefed (load transfer, the rear tyre's limit, ENGINE BRAKING ≠ EXTRA TRACTION); only the heading changes to the claim that was made.
+5. **"Better to stall the bike"** gets its own short answer in scene 5 (clutch in keeps the engine running, so you can move again), as briefed.
+6. **Length.** The brief's narration is 236 spoken words (numbers counted as they are said). The Captain's recorded pace is 2.5 to 2.7 words a second (Ep04 and Ep10), so the words alone take 88 to 93 s with no pauses, no time for the track comparison to play, no 8 s still summary and no logo. As written the brief runs about 1:50. With changes 1 to 3 it runs about 2:00. A true 90 s cut needs about 60 words out. The brief says not to cut scientific qualifications for runtime, and the top comment under Ep04 was that it crammed too much in. See "Decisions".
+7. **Series rules.** The title is the red intro band over the first shot ("CLUTCH IN OR CLUTCH OUT?"), no separate title card. The end is the series outro: "RIDE SAFE." (white) and "RIDE INFORMED." (red) as its two closing lines, then Episode 1's logo page. Headlines in Archivo at width 125 (Horizon cannot be exported from Canva).
+8. **"Linked below"** becomes "in the pinned comment": links in a caption cannot be tapped.
+
+## Dialogue (first draft; Captain only)
+
+| # | Scene | Brief | Proposed |
+|---|---|---|---|
+| c01 | 1 Comments | We received several questions about emergency braking. Apologies if our previous explanation was too technical. Let's clear up four common misconceptions. | Clutch in, or clutch out? Your comments disagreed, and our last Reel went too fast. So: four claims, checked. |
+| c02 | 2 Accelerate? | Pulling the clutch disconnects the engine from the rear wheel. On level ground, the motorcycle may slow down more gradually. Reduced deceleration and acceleration are two different things. | Pulling the clutch disconnects the engine from the rear wheel. On level ground, the motorcycle slows down more gradually. Losing engine braking and gaining speed are two different things. |
+| c03 | 2 | Downhill, gravity can increase your speed when engine braking is removed. | (unchanged) |
+| c04 | 3 Longer stop? | Pulling the clutch doesn't directly remove tyre grip. During braking, weight transfers forward, increasing the front tyre's available braking capacity while unloading the rear. | Pulling the clutch doesn't remove tyre grip. During braking, weight transfers forward, increasing the front tyre's braking capacity while unloading the rear. |
+| c05 | 3 | Engine braking and rear-wheel braking both use the available rear tyre grip. | Engine braking and the rear brake share the same rear tyre grip. Engine braking adds none. |
+| c06 | 4 Research | In a published study, researchers conducted 77 braking tests using two riders on the same motorcycle. | In 2003, a Quebec research group ran 77 hard stops from 100 kilometres an hour. Two riders, one motorcycle. |
+| c07 | 4 | In this test, braking with the clutch pulled in produced the shortest average distance, at 39.95 metres. | Clutch pulled in gave the shortest average: 39.95 metres. Downshifting gave the longest. |
+| c08 | 4 | However, the sample sizes were unequal. These results don't guarantee the same outcome on every motorcycle. | But only eleven of those stops were clutch in, and the paper gives no margin of error. It is evidence, not a guarantee for every motorcycle. |
+| c09 | 5 Technique | Close the throttle. Apply both brakes quickly and progressively, pulling in the clutch as you brake. These actions happen almost together. | (unchanged) |
+| c10 | 5 | Never delay braking to pull the clutch or change gears. | (unchanged) |
+| c11 | 5 | (new) | The study's best stops did what one of you wrote: brakes first, clutch in right after. |
+| c12 | 5 | The priority is stopping safely. Pulling the clutch also helps prevent the engine from stalling. | Pulling the clutch also keeps the engine from stalling, so you can move again. |
+| c13 | 6 Handbook | Ontario's official Motorcycle Handbook also recommends pulling in the clutch while applying both brakes during an emergency stop. | Ontario's official Motorcycle Handbook also says: pull in the clutch and apply both brakes. (May gain one sentence: see "Other countries' official guidance".) |
+| c14 | 7 Summary | Engine braking is useful. Emergency downshifting isn't compulsory. Prioritise effective braking. Check the research linked below, and practise with a qualified instructor. | Engine braking is useful for slowing down. In an emergency, the brakes do the stopping. Sources are in the pinned comment. Practise with a qualified instructor. |
+
+## Storyboard
+
+| # | Scene | Picture | On screen |
+|---|---|---|---|
+| 1 | Comments | The red series band from frame 1: THE R4GE CODE · EP. 11, CLUTCH IN OR CLUTCH OUT? Under it, comment cards drawn in the app's dark style rise one by one; names and pictures are grey blocks. One phrase in each card lights up | "Brakes first, clutch in right after." / "Better to stall the bike." / "Pulling the clutch increases braking distance." |
+| 2 | Accelerate? | A see-through drivetrain in side view: crank, clutch pack, gearbox, chain, sprockets, rear wheel. Throttle closes, clutch engaged: an arrow runs from the rear wheel back into the engine (the wheel drives the engine). Lever pulled: plates part, the arrow stops at the clutch, nothing reverses. Then three small lanes with a speed needle each: in gear, clutch in on the level, clutch in downhill | MYTH 01: PULLING THE CLUTCH MAKES THE BIKE ACCELERATE. Lane labels as briefed. Note: COASTING, NO BRAKES APPLIED · ILLUSTRATION. REDUCED DECELERATION ≠ ACCELERATION |
+| 3 | Longer stop? | The Ronin in side view under straight-line braking: fork dives, load arrows grow at the front and shrink at the rear (Ep04's `LoadTransferAnimation`). Push in on the rear contact patch: one ring is the tyre's limit; a brake arrow and an engine-braking arrow fill the same ring | MYTH 02 (heading per decision 4). ENGINE BRAKING ≠ EXTRA TRACTION. No percentages |
+| 4 | Research | The paper's page 9 slides in; the heading USE OF THE CLUTCH and Table 1 are boxed. Cut to a test track from above: three identical bikes cross one line at 100 km/h and stop at 43.17, 41.51 and 39.95 m against a metre scale drawn to proportion. A restrained bass note on the result. Then the limits list | PROMOCYCLE FOUNDATION, 2004 · HOSTED BY MSF. Table as briefed. VISUAL RECONSTRUCTION OF PUBLISHED AVERAGES. BRAKING DISTANCE ONLY, REACTION DISTANCE NOT INCLUDED. Limits: TWO RIDERS · ONE MOTORCYCLE · 77 TESTS · ONLY 11 CLUTCH IN · NO MARGIN OF ERROR GIVEN · NO ABS · 2003. Fixed note: EXPERIMENTAL AVERAGES. RESULTS VARY WITH MOTORCYCLE, RIDER AND CONDITIONS |
+| 5 | Technique | A marked training area. The Captain on the Ronin stops in a straight line, first in slow motion with three insets (right hand, right foot, left hand: Ep04's close-ups), then the four-bar timing chart, then the same stop at normal speed. The first comment card returns with a green tick | CLOSE THE THROTTLE · BOTH BRAKES · CLUTCH IN · STAY UPRIGHT. Chart note: CONCEPTUAL TIMING. EYES UP · KNEES IN · ARMS RELAXED |
+| 6 | Handbook | Per decision 3: the handbook paragraph beside the paper's page, each under its own label | OFFICIAL MOTORCYCLE HANDBOOK · EMERGENCY BRAKING and RESEARCH FINDING, kept apart |
+| 7 | Summary | One still card, nothing moving, at least 8 s: the myth and fact table, then the five-step list. Then the series outro | EMERGENCY BRAKING: MYTH VS FACT; STRAIGHT-LINE EMERGENCY STOP (five ticks). Outro lines: RIDE SAFE. / RIDE INFORMED. Logo page, @r4ge.crew |
+
+## Safety and fact check
+
+- Straight line only. No lock, no skid, no screech. No ABS explanation, no cornering, no slipper clutch, no rev matching (the brief).
+- No fixed front-to-rear ratio, no grip percentages, no invented speed curves. The three coasting lanes are labelled as an illustration.
+- The study's three averages are shown with their sample sizes every time they appear.
+- The film never says clutch in is proven better on every motorcycle. It says: shortest average in this test, the researchers recommend it, and no margin of error was given.
+- Stalling is never shown as a technique.
+- No riding instructor has reviewed this. Nothing here replaces training.
+
+## New drawing this needs
+
+A see-through drivetrain with a working clutch pack; a top-view test track with a metre scale; comment cards; a document card for the paper's page and the handbook paragraph; the summary card. Reused from Ep04: load transfer, lever, pedal and clutch close-ups, the controlled stop, the Captain and the Ronin.
+
+## Decisions
+
+Open, for the client:
+
+1. **Length.** (a) About 2:00: everything in the brief plus changes 1 to 3. Recommended. (b) About 1:50: the brief's own wording with only the factual fixes. (c) 90 s: scene 3 shrinks to one sentence and the handbook moves to the summary card and the caption.
+2. **The script table above**, including the new heading for Myth 02 and the new line c11.
+
+Made by the lead unless the client says otherwise:
+
+- The comments are redrawn as cards in code from the client's screenshots: the same words, grey blocks for names and pictures. The screenshots themselves never enter this repository or the output folder, and no account name is written anywhere in it.
+- The paper's page 9 is shown as the real page, with the Promocycle Foundation and the host named. The page image is built locally from the downloaded PDF and is not committed.
+- The handbook paragraph is a typeset quotation with its source, unless the client sends a screenshot of the paragraph (the site refuses automated readers).
+- Numbered Ep11. Composition `Episode11`, folder `src/episodes/ep11`.
+- Suggested edit to the public reply that cites MSF: "Correction: the study is by the Promocycle Foundation in Quebec; the MSF site hosts it. Ontario's official handbook is the one that says pull in the clutch and apply both brakes." 
