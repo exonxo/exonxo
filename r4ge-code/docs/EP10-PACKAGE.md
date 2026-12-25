@@ -2,13 +2,13 @@
 
 A beginner's touring guide told as one trip. Newbie plans Kolkata to Siliguri on his Hunter 350; the Classic rider mentors him and checks in by phone; the Captain narrates and is never seen. No accident, breakdown, bad weather or other invented drama (the client's brief: `docs/EP10-BRIEF.md`). Script, the client's decisions and the line table: `docs/SCRIPT-EP10.md`.
 
-State: PREVIEW for the client's approval, 25 December 2026 (half-size, with sound). A full-quality render follows the approval.
+State: DELIVERED at full quality, 25 December 2026. The client approved the half-size preview the same day ("Preview looks good"). Files (in `out/`, which is not in the repository): `R4GE-Code-Ep10.mp4`, `R4GE-Code-Ep10-no-music.mp4`, `R4GE-Code-Ep10-cover.png`, `R4GE-Code-Ep10-cover-grid-3x4.png`, `R4GE-Code-Ep10.srt`.
 Composition `Episode10`; sound alone `Episode10Audio` (`bgm` true or false); cover `Ep10Cover`. Subtitles: `public/subtitles/ep10.srt` and `.vtt` (67 cues).
 
 ## Before posting
-- Nobody has listened to the voices or the music. Every check below on words and levels is by machine.
+- The client watched the preview; whether with the sound on is not known. Nobody else has listened to the voices or the music. Every check below on words and levels is by machine.
 - No riding instructor has reviewed the advice. The six T-CLOCS lines were compared with a published copy of the checklist, not with the Motorcycle Safety Foundation's own PDF (its site refuses automated readers): a person should open that PDF and compare (the two known differences are in `docs/SCRIPT-EP10.md`, "Safety and fact check").
-- The Classic rider's line "Nobody's waiting at Siliguri with a Guinness World Record certificate" names a trade mark. It is the client's line and was approved; the series rule since this episode is no company names in speech ("a cab", "Maps"). Changing it to "a world record certificate" means re-recording that one line. The client decides.
+- The Classic rider's line "Nobody's waiting at Siliguri with a Guinness World Record certificate" names a trade mark. It is the client's line and was approved; the series rule since this episode is no company names in speech ("a cab", "Maps"). Changing it to "a world record certificate" means re-recording that one line. The client decides. Asked with the preview and not answered, so the delivered film keeps the line as approved.
 - Voices are Sarvam text-to-speech: check its licence terms for commercial use before any paid promotion.
 - Length 2:57.5 against a limit of 2:59: nothing can be added without cutting.
 
@@ -45,17 +45,17 @@ One design in every view: `src/episodes/ep10/kit/luggage.tsx` (`HunterLuggage`, 
 - Effects: every scene exports a list of `{at, kind}`; `sound.ts` maps each kind to a file (`UNMAPPED` must stay empty).
 
 ## Checks
-All on 25 December 2026, on the preview (`out/R4GE-Code-Ep10-preview.mp4`, 540x960, 5325 frames, 2:57.5; `out/` is not in the repository).
+All on 25 December 2026. The layout, reading-time and checklist checks are on the composition; the rest is measured on the delivered file (`out/R4GE-Code-Ep10.mp4`, 1080x1920, 5325 frames, 2:57.5).
 - Type check (`npx tsc --noEmit -p .`): clean.
-- Layout check (`node scripts/readcheck.mjs Episode10 --every 15`, 353 frames): passed, no failing frame. One warning was fixed afterwards (a question chip 7 px outside the safe zone). It reports six motionless stretches: the checklist (8 s, intended), the logo page, and four of 1 to 2 s where a rider stands reading a message or listening on the phone.
+- Layout check (`node scripts/readcheck.mjs Episode10 --every 15`, 356 frames, run again on the final timing): passed, no failing frame, no warning. It reports seven motionless stretches: the checklist (intended), the logo page, and five of 1 to 2 s where a rider stands reading a message or listening on the phone.
 - Reading time is a hand count (0.5 s plus 0.33 s per word once a label is complete). Each label passes on its own. Counted one after another, the oil close-up was 1.6 s short, the route card 0.9 s and the gear labels 0.2 s, so those three beats got 24, 16 and 6 frames more (the film went from 2:56.0 to 2:57.5). The oil close-up is still about 0.8 s short on that stricter count; its three list items are the Captain's own words.
 - Checklist: 21 items word for word from the script, 34 px type at 44 px pitch, all type inside x 72 to 930 and y 270 to 1650; seven full-size stills across the hold are byte-identical.
-- Blank frames and flashes (`scripts/flashcheck.py`, every frame of the finished file): none.
-- Loudness: -14.0 LUFS integrated, true peak -0.3 dBTP on the preview (the full-quality master will be limited a little lower).
-- Voices over everything under them, measured on the finished file: every one of the 34 lines at least 8.2 dB over the bed, median 11.7 dB. The first pass had the three-second-gap line at 5.5 dB; the engine, wind, music and ticks on the highway were lowered.
+- Blank frames and flashes (`scripts/flashcheck.py`): none in any of the nine rendered parts or in the finished file.
+- Loudness: -14.0 LUFS integrated on both versions; true peak -0.9 dBTP with music, -1.1 dBTP without (sample peak -1.5 and -1.7 dB after encoding, a little above the usual -1.9).
+- Voices over everything under them, measured on the finished files: every one of the 34 lines at least 7.7 dB over the bed with music (median 11.2 dB), 8.4 dB without. The first pass had the three-second-gap line at 5.5 dB; the engine, wind, music and ticks on the highway were lowered.
 - Words: two speech recognisers agree with the script on every line (`docs/SCRIPT-EP10.md`, "As recorded").
-- Stills looked at by the lead after the agents' own passes: 25 of the garage, 47 of the road scenes, 40 of packing, gear, plan and checklist, 11 of the stall, and the three frames around each of the ten scene cuts in the finished file.
-- Not done: nobody has listened; nobody has watched the film in motion at full speed; no riding instructor has reviewed it; the full-quality render.
+- Stills looked at by the lead after the agents' own passes: 25 of the garage, 47 of the road scenes, 40 of packing, gear, plan and checklist, 11 of the stall, the three frames around each of the ten scene cuts in the preview, and eleven frames of the delivered file (the checklist at full size).
+- Not done: nobody but the client has watched it in motion; no riding instructor has reviewed it; the T-CLOCS lines have not been compared with the Motorcycle Safety Foundation's own PDF.
 
 ## Rebuild
 ```

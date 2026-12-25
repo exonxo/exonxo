@@ -1,6 +1,6 @@
 # Ep10 "Your First Long-Distance Solo Ride": dialogue, storyboard, safety check
 
-State: APPROVED by the client on 25 December 2026 ("Yes" to the third draft's 32 lines). Voices recorded and the timeline locked the same day: 34 lines, 2:57.5. The section "As recorded" below is what is in the film; the draft table and the storyboard's clock times are kept as approved and are superseded by it. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
+State: DELIVERED at full quality on 25 December 2026 (`docs/EP10-PACKAGE.md`). Script APPROVED by the client on 25 December 2026 ("Yes" to the third draft's 32 lines). Voices recorded and the timeline locked the same day: 34 lines, 2:57.5. The section "As recorded" below is what is in the film; the draft table and the storyboard's clock times are kept as approved and are superseded by it. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
 
 ## Where this draft comes from
 - The client's full brief is in `docs/EP10-BRIEF.md`: eleven scenes, the Captain as narrator, Newbie ("Hunter Guy") and the Classic rider as the story, an overnight stop, and a screenshot checklist at the end. (The first paste was cut off after the fourth check; the first draft of this file was written from it and is replaced by this one.)
