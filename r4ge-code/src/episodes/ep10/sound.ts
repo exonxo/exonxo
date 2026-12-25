@@ -1,7 +1,8 @@
 import {sfx, type MusicCue, type SfxCue, type SfxName, type VoCue} from '../../audio/AudioManager';
 import {CUES_GARAGE} from './scenes/Garage';
+import {CUES_ROAD} from './scenes/Road';
 import {CUES_STALL} from './scenes/Stall';
-import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, type SceneKey} from './timeline';
+import {B, EP10_DURATION, SCENES, VO_LINES, VO_TIMINGS, at, voStart, type SceneKey} from './timeline';
 
 /**
  * Ep10 sound map (the client's brief): light funk while the two talk, the sparse technical bed while the Captain
@@ -34,6 +35,8 @@ export const MUSIC: MusicCue[] = [
   amb('ep10_wind', b('rest', 'straps') + 10, b('night', 'dusk') + 44, 0.2, {fadeIn: 16, fadeOut: 20}),
   amb('crickets', b('night', 'dusk') + 30, end('night'), 0.24),
   amb('morning_ambience', S.arrive.from, end('arrive'), 0.3),
+  // his engine, built from the frames in which he rides (scripts/ep10-engine.ts): silent everywhere else
+  {from: S.depart.from, to: Math.min(EP10_DURATION, end('arrive')), src: 'audio/sfx/ep10_engine.wav', volume: 0.4, kind: 'ambience', duck: 0.45, offset: S.depart.from, fadeIn: 0, fadeOut: 0},
   // 1. the stall: the theme under his boast, cut dead for "Tyres, checked?"; back under the list, cut for the cab line
   funk(0, b('stall', 'p01_tyres') - 3, 0, 0.24, 0, 0),
   funk(b('stall', 'p02_list') + 4, b('stall', 'p03_cab') - 4, 6, 0.2, 3, 0),
@@ -61,14 +64,34 @@ const KIND: Record<string, [SfxName, number, Partial<SfxCue>?]> = {
   cloth: ['ep09_cloth', 0.36], click: ['clutch_click', 0.4], gauge: ['ep10_gauge', 0.44], horn: ['ep10_horn', 0.3], snap: ['ep10_snap', 0.44], lever: ['brake_squeeze', 0.3, {duration: 16, fadeOut: 6}],
   drip: ['bubble_pop', 0.18], chain: ['gear_click', 0.3], squeak: ['fork_compress', 0.4], boot: ['boots_dry_ground', 0.34, {duration: 12, fadeOut: 4}], spring: ['ep09_stand', 0.44],
   tick: ['check_tick', 0.24], done: ['confirm_chime', 0.22], alert: ['error_soft', 0.3], spanner: ['ratchet_clicks', 0.36, {duration: 26, fadeOut: 6}],
+  // the road: buckles, his phone, the stand, the helmet, a bottle, traffic going by
+  strap: ['ep10_snap', 0.36], message: ['notification_ping', 0.4], engine_start: ['gear_click', 0.34], pass_by: ['engine_passby', 0.34], stand: ['ep09_stand', 0.44],
+  helmet: ['ep10_helmet', 0.42], bottle: ['water_bottle_open', 0.36],
 };
+/** kinds that need no file of their own: the engine bed and the morning birds already cover them; counts, indicators and rings are placed below */
+const SILENT = new Set(['engine_off', 'birds', 'count', 'indicator', 'phone_ring']);
+const ROAD_KEYS = ['depart', 'highway', 'rest', 'night', 'arrive'] as const;
+const firstLineAfter = (g: number) => Math.min(...VO_LINES.map((l) => voStart(l.id)).filter((x) => x > g));
+const roadExtras: SfxCue[] = ROAD_KEYS.flatMap((k) => {
+  const list = CUES_ROAD[k];
+  const counts = list.filter((c) => c.kind === 'count');
+  return [
+    // one, two, three: three rising ticks
+    ...counts.map((c, i) => sfx((['signal_tick_1', 'signal_tick_2', 'signal_tick_3'] as const)[Math.min(i, 2)], at(k, c.at), 0.4)),
+    // an indicator: three relay ticks
+    ...list.filter((c) => c.kind === 'indicator').flatMap((c) => [0, 10, 20].map((d) => sfx('timer_tick', at(k, c.at) + d, 0.3))),
+    // his phone rings out until somebody speaks
+    ...list.filter((c) => c.kind === 'phone_ring').map((c) => sfx('ep09_ring', at(k, c.at), 0.34, {duration: Math.max(8, Math.min(48, firstLineAfter(at(k, c.at)) - at(k, c.at) - 3)), fadeOut: 4})),
+  ];
+});
 const cues = (s: SceneKey, list: {at: number; kind: string}[]): SfxCue[] => list.flatMap((c) => { const k = KIND[c.kind]; return k ? [sfx(k[0], at(s, c.at), k[1], k[2] ?? {})] : []; });
 /** kinds a scene asked for that have no sound yet (must print nothing): npx tsx scripts/ep10-times.ts sound */
-export const UNMAPPED = [...CUES_STALL, ...CUES_GARAGE].filter((c) => !KIND[c.kind]).map((c) => c.kind);
+export const UNMAPPED = [...CUES_STALL, ...CUES_GARAGE, ...ROAD_KEYS.flatMap((k) => CUES_ROAD[k])].filter((c) => !KIND[c.kind] && !SILENT.has(c.kind)).map((c) => c.kind);
 export const SFX_CUES: SfxCue[] = [
   sfx('tea_clink', 4, 0.3), sfx('music_stop', b('stall', 'p01_tyres') - 4, 0.26),
   ...cues('stall', CUES_STALL),
   ...cues('garage', CUES_GARAGE),
+  ...ROAD_KEYS.flatMap((k) => cues(k, CUES_ROAD[k])), ...roadExtras,
   sfx('r4ge_sting', b('checklist', 'logo') + 4, 0.5),
 ];
 void e;

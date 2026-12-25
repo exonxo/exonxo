@@ -825,6 +825,18 @@
   "category": "foley",
   "episode": "ep09"
  },
+ "ep10_engine": {
+  "file": "audio/sfx/ep10_engine.wav",
+  "durationSec": 175.967,
+  "energyPeakSec": 103.095,
+  "peakDb": -3.0,
+  "rmsDb": -22.78,
+  "peakSec": 0,
+  "description": "Newbie's Hunter through Ep10, driven by the animated ride",
+  "category": "engine",
+  "episode": "ep10",
+  "loop": false
+ },
  "ep10_gauge": {
   "file": "audio/sfx/ep10_gauge.wav",
   "durationSec": 0.73,
