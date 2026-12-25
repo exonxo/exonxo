@@ -1,4 +1,5 @@
 import {sfx, type MusicCue, type SfxCue, type SfxName, type VoCue} from '../../audio/AudioManager';
+import {CUES_GARAGE} from './scenes/Garage';
 import {CUES_STALL} from './scenes/Stall';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, type SceneKey} from './timeline';
 
@@ -56,13 +57,18 @@ export const MUSIC: MusicCue[] = [
 /** the scenes hand over {at (local frame), kind}; this is what each kind sounds like */
 const KIND: Record<string, [SfxName, number, Partial<SfxCue>?]> = {
   whoosh: ['whoosh_short', 0.3], band: ['whoosh_short', 0.18], chip: ['ui_tick', 0.3], crickets: ['crickets', 0.44, {duration: 22, fadeOut: 8}],
+  // the garage: workshop sounds, switchgear clicks, a soft tick per list item, a chime as each letter turns green
+  cloth: ['ep09_cloth', 0.36], click: ['clutch_click', 0.4], gauge: ['ep10_gauge', 0.44], horn: ['ep10_horn', 0.3], snap: ['ep10_snap', 0.44], lever: ['brake_squeeze', 0.3, {duration: 16, fadeOut: 6}],
+  drip: ['bubble_pop', 0.18], chain: ['gear_click', 0.3], squeak: ['fork_compress', 0.4], boot: ['boots_dry_ground', 0.34, {duration: 12, fadeOut: 4}], spring: ['ep09_stand', 0.44],
+  tick: ['check_tick', 0.24], done: ['confirm_chime', 0.22], alert: ['error_soft', 0.3], spanner: ['ratchet_clicks', 0.36, {duration: 26, fadeOut: 6}],
 };
 const cues = (s: SceneKey, list: {at: number; kind: string}[]): SfxCue[] => list.flatMap((c) => { const k = KIND[c.kind]; return k ? [sfx(k[0], at(s, c.at), k[1], k[2] ?? {})] : []; });
 /** kinds a scene asked for that have no sound yet (must print nothing): npx tsx scripts/ep10-times.ts sound */
-export const UNMAPPED = [...CUES_STALL].filter((c) => !KIND[c.kind]).map((c) => c.kind);
+export const UNMAPPED = [...CUES_STALL, ...CUES_GARAGE].filter((c) => !KIND[c.kind]).map((c) => c.kind);
 export const SFX_CUES: SfxCue[] = [
   sfx('tea_clink', 4, 0.3), sfx('music_stop', b('stall', 'p01_tyres') - 4, 0.26),
   ...cues('stall', CUES_STALL),
+  ...cues('garage', CUES_GARAGE),
   sfx('r4ge_sting', b('checklist', 'logo') + 4, 0.5),
 ];
 void e;
