@@ -1,0 +1,1978 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e10_h01_solo",
+   "file": "audio/vo/e10_h01_solo.wav",
+   "durationSec": 5.25,
+   "durationFrames": 158,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.03,
+     "endSec": 0.44
+    },
+    {
+     "text": "FIRST",
+     "startSec": 0.66,
+     "endSec": 0.865
+    },
+    {
+     "text": "SOLO",
+     "startSec": 0.865,
+     "endSec": 1.2
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 1.2,
+     "endSec": 1.44
+    },
+    {
+     "text": "SILIGURI.",
+     "startSec": 1.66,
+     "endSec": 2.2
+    },
+    {
+     "text": "550",
+     "startSec": 2.47,
+     "endSec": 2.81
+    },
+    {
+     "text": "KILOMETRES.",
+     "startSec": 2.81,
+     "endSec": 3.88
+    },
+    {
+     "text": "I'LL",
+     "startSec": 4.09,
+     "endSec": 4.17
+    },
+    {
+     "text": "REACH",
+     "startSec": 4.17,
+     "endSec": 4.455
+    },
+    {
+     "text": "BY",
+     "startSec": 4.455,
+     "endSec": 4.689
+    },
+    {
+     "text": "LUNCHTIME.",
+     "startSec": 4.689,
+     "endSec": 5.21
+    }
+   ],
+   "whisperText": "Bahri, first Sono ride, city body, 550 km, I will reach my lunch time.",
+   "matchScore": 0.716
+  },
+  {
+   "id": "e10_p01_tyres",
+   "file": "audio/vo/e10_p01_tyres.wav",
+   "durationSec": 1.25,
+   "durationFrames": 38,
+   "words": [
+    {
+     "text": "TYRES",
+     "startSec": 0.05,
+     "endSec": 0.63
+    },
+    {
+     "text": "CHECKED?",
+     "startSec": 0.63,
+     "endSec": 1.21
+    }
+   ],
+   "whisperText": "Tires checked.",
+   "matchScore": 0.917
+  },
+  {
+   "id": "e10_h02_umm",
+   "file": "audio/vo/e10_h02_umm.wav",
+   "durationSec": 0.36,
+   "durationFrames": 11,
+   "words": [
+    {
+     "text": "UMM...",
+     "startSec": 0.0,
+     "endSec": 0.31
+    }
+   ],
+   "whisperText": "Mm.",
+   "matchScore": 0.8
+  },
+  {
+   "id": "e10_p02_list",
+   "file": "audio/vo/e10_p02_list.wav",
+   "durationSec": 5.4,
+   "durationFrames": 162,
+   "words": [
+    {
+     "text": "FUEL",
+     "startSec": 0.03,
+     "endSec": 0.326
+    },
+    {
+     "text": "STOPS?",
+     "startSec": 0.326,
+     "endSec": 0.94
+    },
+    {
+     "text": "ROUTE?",
+     "startSec": 1.25,
+     "endSec": 1.79
+    },
+    {
+     "text": "PUNCTURE",
+     "startSec": 2.1,
+     "endSec": 2.64
+    },
+    {
+     "text": "KIT?",
+     "startSec": 2.74,
+     "endSec": 2.83
+    },
+    {
+     "text": "WEATHER?",
+     "startSec": 3.08,
+     "endSec": 3.6
+    },
+    {
+     "text": "EMERGENCY",
+     "startSec": 3.93,
+     "endSec": 4.508
+    },
+    {
+     "text": "CONTACTS?",
+     "startSec": 4.508,
+     "endSec": 5.36
+    }
+   ],
+   "whisperText": "fuel stops, route, puncture kit, weather, emergency contacts.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_p03_cab",
+   "file": "audio/vo/e10_p03_cab.wav",
+   "durationSec": 3.89,
+   "durationFrames": 117,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.01,
+     "endSec": 0.42
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 0.75,
+     "endSec": 0.873
+    },
+    {
+     "text": "PLANNING",
+     "startSec": 0.873,
+     "endSec": 1.323
+    },
+    {
+     "text": "A",
+     "startSec": 1.323,
+     "endSec": 1.508
+    },
+    {
+     "text": "MOTORCYCLE",
+     "startSec": 1.508,
+     "endSec": 1.958
+    },
+    {
+     "text": "TRIP,",
+     "startSec": 1.958,
+     "endSec": 2.45
+    },
+    {
+     "text": "NOT",
+     "startSec": 2.86,
+     "endSec": 2.997
+    },
+    {
+     "text": "BOOKING",
+     "startSec": 2.997,
+     "endSec": 3.417
+    },
+    {
+     "text": "A",
+     "startSec": 3.417,
+     "endSec": 3.66
+    },
+    {
+     "text": "CAB.",
+     "startSec": 3.66,
+     "endSec": 3.84
+    }
+   ],
+   "whisperText": "Bye, you are planning a motorcycle trip, not booking a cab.",
+   "matchScore": 0.935
+  },
+  {
+   "id": "e10_p04_clean",
+   "file": "audio/vo/e10_p04_clean.wav",
+   "durationSec": 3.93,
+   "durationFrames": 118,
+   "words": [
+    {
+     "text": "LOOKING",
+     "startSec": 0.03,
+     "endSec": 0.328
+    },
+    {
+     "text": "CLEAN",
+     "startSec": 0.328,
+     "endSec": 0.84
+    },
+    {
+     "text": "AND",
+     "startSec": 0.97,
+     "endSec": 1.02
+    },
+    {
+     "text": "BEING",
+     "startSec": 1.1,
+     "endSec": 1.484
+    },
+    {
+     "text": "READY",
+     "startSec": 1.484,
+     "endSec": 2.06
+    },
+    {
+     "text": "ARE",
+     "startSec": 2.37,
+     "endSec": 2.54
+    },
+    {
+     "text": "TWO",
+     "startSec": 2.67,
+     "endSec": 3.015
+    },
+    {
+     "text": "DIFFERENT",
+     "startSec": 3.015,
+     "endSec": 3.476
+    },
+    {
+     "text": "THINGS.",
+     "startSec": 3.476,
+     "endSec": 3.89
+    }
+   ],
+   "whisperText": "Looking clean and being ready are two different things.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c01_tclocs",
+   "file": "audio/vo/e10_c01_tclocs.wav",
+   "durationSec": 3.06,
+   "durationFrames": 92,
+   "words": [
+    {
+     "text": "ANY",
+     "startSec": 0.03,
+     "endSec": 0.59
+    },
+    {
+     "text": "BIKE,",
+     "startSec": 0.69,
+     "endSec": 0.74
+    },
+    {
+     "text": "SAME",
+     "startSec": 0.84,
+     "endSec": 0.908
+    },
+    {
+     "text": "SIX",
+     "startSec": 0.894,
+     "endSec": 1.328,
+     "interpolated": true
+    },
+    {
+     "text": "LETTERS.",
+     "startSec": 1.328,
+     "endSec": 1.87
+    },
+    {
+     "text": "T-CLOCS.",
+     "startSec": 2.27,
+     "endSec": 3.01
+    }
+   ],
+   "whisperText": "any bike, same 6 letters, T-clocks!",
+   "matchScore": 0.906
+  },
+  {
+   "id": "e10_c02_tyres",
+   "file": "audio/vo/e10_c02_tyres.wav",
+   "durationSec": 5.18,
+   "durationFrames": 156,
+   "words": [
+    {
+     "text": "TYRES.",
+     "startSec": 0.04,
+     "endSec": 0.5
+    },
+    {
+     "text": "CHECK",
+     "startSec": 0.65,
+     "endSec": 0.73
+    },
+    {
+     "text": "PRESSURE",
+     "startSec": 0.73,
+     "endSec": 0.988
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.988,
+     "endSec": 1.228
+    },
+    {
+     "text": "THEY'RE",
+     "startSec": 1.228,
+     "endSec": 1.588
+    },
+    {
+     "text": "COLD,",
+     "startSec": 1.588,
+     "endSec": 1.9
+    },
+    {
+     "text": "SET",
+     "startSec": 2.17,
+     "endSec": 2.25
+    },
+    {
+     "text": "FOR",
+     "startSec": 2.25,
+     "endSec": 2.395
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.395,
+     "endSec": 2.635
+    },
+    {
+     "text": "LOAD.",
+     "startSec": 2.635,
+     "endSec": 2.9
+    },
+    {
+     "text": "LOOK",
+     "startSec": 3.11,
+     "endSec": 3.216
+    },
+    {
+     "text": "FOR",
+     "startSec": 3.216,
+     "endSec": 3.507
+    },
+    {
+     "text": "CUTS,",
+     "startSec": 3.507,
+     "endSec": 3.93
+    },
+    {
+     "text": "CRACKS",
+     "startSec": 4.04,
+     "endSec": 4.321
+    },
+    {
+     "text": "AND",
+     "startSec": 4.321,
+     "endSec": 4.719
+    },
+    {
+     "text": "BULGES.",
+     "startSec": 4.719,
+     "endSec": 5.14
+    }
+   ],
+   "whisperText": "tires. Check pressure when they are cold. Set for your load. Look for cuts, cracks and bulges.",
+   "matchScore": 0.979
+  },
+  {
+   "id": "e10_c03_controls",
+   "file": "audio/vo/e10_c03_controls.wav",
+   "durationSec": 5.9,
+   "durationFrames": 177,
+   "words": [
+    {
+     "text": "CONTROLS.",
+     "startSec": 0.04,
+     "endSec": 0.09,
+     "interpolated": true
+    },
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.63
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 1.07,
+     "endSec": 1.53
+    },
+    {
+     "text": "SNAPS",
+     "startSec": 1.53,
+     "endSec": 2.014
+    },
+    {
+     "text": "BACK,",
+     "startSec": 2.014,
+     "endSec": 2.52
+    },
+    {
+     "text": "THE",
+     "startSec": 2.72,
+     "endSec": 2.89
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 2.98,
+     "endSec": 3.254
+    },
+    {
+     "text": "IS",
+     "startSec": 3.254,
+     "endSec": 3.569
+    },
+    {
+     "text": "SMOOTH,",
+     "startSec": 3.569,
+     "endSec": 3.99
+    },
+    {
+     "text": "AND",
+     "startSec": 4.39,
+     "endSec": 4.84
+    },
+    {
+     "text": "BOTH",
+     "startSec": 4.84,
+     "endSec": 5.08
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 5.08,
+     "endSec": 5.44
+    },
+    {
+     "text": "RESPOND.",
+     "startSec": 5.44,
+     "endSec": 5.86
+    }
+   ],
+   "whisperText": "The throttle snaps back, the clutch is smooth and both brakes respond.",
+   "matchScore": 0.934
+  },
+  {
+   "id": "e10_c04_lights",
+   "file": "audio/vo/e10_c04_lights.wav",
+   "durationSec": 4.6,
+   "durationFrames": 138,
+   "words": [
+    {
+     "text": "LIGHTS.",
+     "startSec": 0.03,
+     "endSec": 0.5
+    },
+    {
+     "text": "HEADLIGHT,",
+     "startSec": 0.67,
+     "endSec": 1.19
+    },
+    {
+     "text": "INDICATORS,",
+     "startSec": 1.37,
+     "endSec": 2.04
+    },
+    {
+     "text": "TAIL",
+     "startSec": 2.27,
+     "endSec": 2.36
+    },
+    {
+     "text": "LIGHT.",
+     "startSec": 2.36,
+     "endSec": 2.75
+    },
+    {
+     "text": "TEST",
+     "startSec": 2.94,
+     "endSec": 3.001
+    },
+    {
+     "text": "THE",
+     "startSec": 3.02,
+     "endSec": 3.07
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 3.043,
+     "endSec": 3.343
+    },
+    {
+     "text": "LIGHT",
+     "startSec": 3.343,
+     "endSec": 3.643
+    },
+    {
+     "text": "WITH",
+     "startSec": 3.643,
+     "endSec": 3.91
+    },
+    {
+     "text": "EACH",
+     "startSec": 4.0,
+     "endSec": 4.26
+    },
+    {
+     "text": "BRAKE.",
+     "startSec": 4.26,
+     "endSec": 4.56
+    }
+   ],
+   "whisperText": "Lights. Headlight. Indicators. Tail light. Test the brake light with each brake.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c05_oil",
+   "file": "audio/vo/e10_c05_oil.wav",
+   "durationSec": 3.51,
+   "durationFrames": 106,
+   "words": [
+    {
+     "text": "OIL",
+     "startSec": 0.03,
+     "endSec": 0.166
+    },
+    {
+     "text": "AND",
+     "startSec": 0.166,
+     "endSec": 0.346
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 0.346,
+     "endSec": 0.63
+    },
+    {
+     "text": "FLUID,",
+     "startSec": 0.63,
+     "endSec": 0.93
+    },
+    {
+     "text": "THE",
+     "startSec": 1.16,
+     "endSec": 1.24
+    },
+    {
+     "text": "WAY",
+     "startSec": 1.24,
+     "endSec": 1.393
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.393,
+     "endSec": 1.481
+    },
+    {
+     "text": "MANUAL",
+     "startSec": 1.481,
+     "endSec": 1.73
+    },
+    {
+     "text": "SAYS.",
+     "startSec": 1.73,
+     "endSec": 2.08
+    },
+    {
+     "text": "LOOK",
+     "startSec": 2.37,
+     "endSec": 2.493
+    },
+    {
+     "text": "UNDERNEATH",
+     "startSec": 2.493,
+     "endSec": 2.943
+    },
+    {
+     "text": "FOR",
+     "startSec": 2.943,
+     "endSec": 3.17
+    },
+    {
+     "text": "LEAKS.",
+     "startSec": 3.17,
+     "endSec": 3.47
+    }
+   ],
+   "whisperText": "Oil and brake fluid, the way your manual says, look underneath for leaks.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c06_chassis",
+   "file": "audio/vo/e10_c06_chassis.wav",
+   "durationSec": 5.2,
+   "durationFrames": 156,
+   "words": [
+    {
+     "text": "CHASSIS.",
+     "startSec": 0.03,
+     "endSec": 0.56
+    },
+    {
+     "text": "CHAIN",
+     "startSec": 0.86,
+     "endSec": 1.45
+    },
+    {
+     "text": "TENSIONED",
+     "startSec": 1.67,
+     "endSec": 2.15
+    },
+    {
+     "text": "AND",
+     "startSec": 2.4,
+     "endSec": 2.607
+    },
+    {
+     "text": "LUBRICATED,",
+     "startSec": 2.607,
+     "endSec": 3.19
+    },
+    {
+     "text": "SPROCKETS,",
+     "startSec": 3.52,
+     "endSec": 4.21
+    },
+    {
+     "text": "SUSPENSION.",
+     "startSec": 4.53,
+     "endSec": 5.15
+    }
+   ],
+   "whisperText": "chassis, the chain, tension, and lubricator, sprockets, suspension.",
+   "matchScore": 0.916
+  },
+  {
+   "id": "e10_c07_stands",
+   "file": "audio/vo/e10_c07_stands.wav",
+   "durationSec": 2.79,
+   "durationFrames": 84,
+   "words": [
+    {
+     "text": "STANDS.",
+     "startSec": 0.01,
+     "endSec": 0.64
+    },
+    {
+     "text": "THEY",
+     "startSec": 1.04,
+     "endSec": 1.216
+    },
+    {
+     "text": "HOLD",
+     "startSec": 1.216,
+     "endSec": 1.509
+    },
+    {
+     "text": "FIRM",
+     "startSec": 1.509,
+     "endSec": 1.88
+    },
+    {
+     "text": "AND",
+     "startSec": 1.88,
+     "endSec": 2.087
+    },
+    {
+     "text": "SPRING",
+     "startSec": 2.087,
+     "endSec": 2.447
+    },
+    {
+     "text": "BACK.",
+     "startSec": 2.447,
+     "endSec": 2.74
+    }
+   ],
+   "whisperText": "Stans, they hold firm and spring back.",
+   "matchScore": 0.984
+  },
+  {
+   "id": "e10_c08_defect",
+   "file": "audio/vo/e10_c08_defect.wav",
+   "durationSec": 2.19,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "FOUND",
+     "startSec": 0.02,
+     "endSec": 0.254
+    },
+    {
+     "text": "A",
+     "startSec": 0.254,
+     "endSec": 0.41,
+     "interpolated": true
+    },
+    {
+     "text": "DEFECT?",
+     "startSec": 0.41,
+     "endSec": 0.77
+    },
+    {
+     "text": "FIX",
+     "startSec": 1.11,
+     "endSec": 1.199
+    },
+    {
+     "text": "IT",
+     "startSec": 1.199,
+     "endSec": 1.319
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 1.319,
+     "endSec": 1.679
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.679,
+     "endSec": 1.859
+    },
+    {
+     "text": "LEAVE.",
+     "startSec": 1.859,
+     "endSec": 2.15
+    }
+   ],
+   "whisperText": "Found the defect? Fix it before you leave.",
+   "matchScore": 0.938
+  },
+  {
+   "id": "e10_p05_patience",
+   "file": "audio/vo/e10_p05_patience.wav",
+   "durationSec": 3.09,
+   "durationFrames": 93,
+   "words": [
+    {
+     "text": "CHECK",
+     "startSec": 0.01,
+     "endSec": 0.195
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.195,
+     "endSec": 0.435
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.435,
+     "endSec": 0.77
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.77,
+     "endSec": 1.262
+    },
+    {
+     "text": "IT",
+     "startSec": 1.262,
+     "endSec": 1.423
+    },
+    {
+     "text": "DECIDES",
+     "startSec": 1.423,
+     "endSec": 1.843
+    },
+    {
+     "text": "TO",
+     "startSec": 1.843,
+     "endSec": 2.06
+    },
+    {
+     "text": "CHECK",
+     "startSec": 2.06,
+     "endSec": 2.36
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.36,
+     "endSec": 2.6
+    },
+    {
+     "text": "PATIENCE.",
+     "startSec": 2.6,
+     "endSec": 3.05
+    }
+   ],
+   "whisperText": "Check your bike before it decides to check your patience.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_p06_shift",
+   "file": "audio/vo/e10_p06_shift.wav",
+   "durationSec": 3.81,
+   "durationFrames": 115,
+   "words": [
+    {
+     "text": "SILIGURI",
+     "startSec": 0.02,
+     "endSec": 2.647
+    },
+    {
+     "text": "JA",
+     "startSec": 2.647,
+     "endSec": 2.767,
+     "interpolated": true
+    },
+    {
+     "text": "RAHA",
+     "startSec": 2.784,
+     "endSec": 2.834,
+     "interpolated": true
+    },
+    {
+     "text": "HAI",
+     "startSec": 2.784,
+     "endSec": 2.834,
+     "interpolated": true
+    },
+    {
+     "text": "YA",
+     "startSec": 2.784,
+     "endSec": 2.834,
+     "interpolated": true
+    },
+    {
+     "text": "PERMANENTLY",
+     "startSec": 2.784,
+     "endSec": 2.834
+    },
+    {
+     "text": "SHIFT",
+     "startSec": 2.704,
+     "endSec": 3.085,
+     "interpolated": true
+    },
+    {
+     "text": "HO",
+     "startSec": 3.085,
+     "endSec": 3.237,
+     "interpolated": true
+    },
+    {
+     "text": "RAHA",
+     "startSec": 3.237,
+     "endSec": 3.542,
+     "interpolated": true
+    },
+    {
+     "text": "HAI?",
+     "startSec": 3.542,
+     "endSec": 3.77,
+     "interpolated": true
+    }
+   ],
+   "whisperText": "If you are interested, please give me a like.",
+   "matchScore": 0.127
+  },
+  {
+   "id": "e10_c09_pack",
+   "file": "audio/vo/e10_c09_pack.wav",
+   "durationSec": 7.06,
+   "durationFrames": 212,
+   "words": [
+    {
+     "text": "PACK",
+     "startSec": 0.03,
+     "endSec": 0.17
+    },
+    {
+     "text": "WHAT",
+     "startSec": 0.17,
+     "endSec": 0.41
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.41,
+     "endSec": 0.59
+    },
+    {
+     "text": "NEED,",
+     "startSec": 0.59,
+     "endSec": 0.89
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.26,
+     "endSec": 1.34
+    },
+    {
+     "text": "WHAT",
+     "startSec": 1.34,
+     "endSec": 1.607
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.607,
+     "endSec": 1.82
+    },
+    {
+     "text": "MIGHT.",
+     "startSec": 1.82,
+     "endSec": 2.22
+    },
+    {
+     "text": "HEAVY",
+     "startSec": 2.57,
+     "endSec": 2.76
+    },
+    {
+     "text": "THINGS",
+     "startSec": 2.76,
+     "endSec": 3.12
+    },
+    {
+     "text": "LOW,",
+     "startSec": 3.12,
+     "endSec": 3.55
+    },
+    {
+     "text": "CLOSE",
+     "startSec": 3.91,
+     "endSec": 4.35
+    },
+    {
+     "text": "AND",
+     "startSec": 4.58,
+     "endSec": 4.88
+    },
+    {
+     "text": "BALANCED.",
+     "startSec": 4.88,
+     "endSec": 5.33
+    },
+    {
+     "text": "STRAPS",
+     "startSec": 5.64,
+     "endSec": 5.904
+    },
+    {
+     "text": "CLEAR",
+     "startSec": 5.904,
+     "endSec": 6.227
+    },
+    {
+     "text": "OF",
+     "startSec": 6.227,
+     "endSec": 6.488
+    },
+    {
+     "text": "THE",
+     "startSec": 6.488,
+     "endSec": 6.668
+    },
+    {
+     "text": "CHAIN.",
+     "startSec": 6.668,
+     "endSec": 7.02
+    }
+   ],
+   "whisperText": "back what you need, not what you might. Heavy things low, close and balanced. Straps clear of the chain.",
+   "matchScore": 0.988
+  },
+  {
+   "id": "e10_c10_gear",
+   "file": "audio/vo/e10_c10_gear.wav",
+   "durationSec": 4.97,
+   "durationFrames": 150,
+   "words": [
+    {
+     "text": "CERTIFIED",
+     "startSec": 0.02,
+     "endSec": 0.455
+    },
+    {
+     "text": "HELMET,",
+     "startSec": 0.455,
+     "endSec": 0.89
+    },
+    {
+     "text": "STRAP",
+     "startSec": 1.18,
+     "endSec": 1.26
+    },
+    {
+     "text": "FASTENED.",
+     "startSec": 1.26,
+     "endSec": 2.19
+    },
+    {
+     "text": "ARMOUR,",
+     "startSec": 2.44,
+     "endSec": 2.74
+    },
+    {
+     "text": "GLOVES,",
+     "startSec": 3.04,
+     "endSec": 3.54
+    },
+    {
+     "text": "BOOTS",
+     "startSec": 3.77,
+     "endSec": 4.079
+    },
+    {
+     "text": "OVER",
+     "startSec": 4.079,
+     "endSec": 4.43
+    },
+    {
+     "text": "THE",
+     "startSec": 4.43,
+     "endSec": 4.61
+    },
+    {
+     "text": "ANKLE.",
+     "startSec": 4.61,
+     "endSec": 4.91
+    }
+   ],
+   "whisperText": "Certified helmet, strap fastened, armour, gloves, boots over the ankle.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_h03_maps",
+   "file": "audio/vo/e10_h03_maps.wav",
+   "durationSec": 1.84,
+   "durationFrames": 56,
+   "words": [
+    {
+     "text": "MAPS",
+     "startSec": 0.01,
+     "endSec": 0.27
+    },
+    {
+     "text": "SAYS",
+     "startSec": 0.27,
+     "endSec": 0.51
+    },
+    {
+     "text": "I",
+     "startSec": 0.51,
+     "endSec": 0.659
+    },
+    {
+     "text": "CAN",
+     "startSec": 0.659,
+     "endSec": 0.839
+    },
+    {
+     "text": "REACH",
+     "startSec": 0.839,
+     "endSec": 1.134
+    },
+    {
+     "text": "IN",
+     "startSec": 1.134,
+     "endSec": 1.342
+    },
+    {
+     "text": "ONE",
+     "startSec": 1.342,
+     "endSec": 1.529
+    },
+    {
+     "text": "DAY.",
+     "startSec": 1.529,
+     "endSec": 1.8
+    }
+   ],
+   "whisperText": "Maps says I can reach in one day.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_p07_back",
+   "file": "audio/vo/e10_p07_back.wav",
+   "durationSec": 2.52,
+   "durationFrames": 76,
+   "words": [
+    {
+     "text": "MAPS",
+     "startSec": 0.01,
+     "endSec": 0.327
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 0.327,
+     "endSec": 0.687
+    },
+    {
+     "text": "KNOW",
+     "startSec": 0.687,
+     "endSec": 0.927
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.927,
+     "endSec": 1.167
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.167,
+     "endSec": 1.407
+    },
+    {
+     "text": "BACK",
+     "startSec": 1.407,
+     "endSec": 1.647
+    },
+    {
+     "text": "STARTS",
+     "startSec": 1.647,
+     "endSec": 2.007
+    },
+    {
+     "text": "HURTING.",
+     "startSec": 2.007,
+     "endSec": 2.48
+    }
+   ],
+   "whisperText": "Maps doesn't know when your back starts hurting.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c11_plan",
+   "file": "audio/vo/e10_c11_plan.wav",
+   "durationSec": 7.38,
+   "durationFrames": 222,
+   "words": [
+    {
+     "text": "NAVIGATION",
+     "startSec": 0.01,
+     "endSec": 0.48
+    },
+    {
+     "text": "TIME",
+     "startSec": 0.48,
+     "endSec": 0.847
+    },
+    {
+     "text": "IS",
+     "startSec": 0.847,
+     "endSec": 1.154
+    },
+    {
+     "text": "ONLY",
+     "startSec": 1.154,
+     "endSec": 1.42
+    },
+    {
+     "text": "AN",
+     "startSec": 1.42,
+     "endSec": 1.54
+    },
+    {
+     "text": "ESTIMATE.",
+     "startSec": 1.54,
+     "endSec": 1.95
+    },
+    {
+     "text": "CHECK",
+     "startSec": 2.21,
+     "endSec": 2.337
+    },
+    {
+     "text": "THE",
+     "startSec": 2.337,
+     "endSec": 2.52
+    },
+    {
+     "text": "WEATHER,",
+     "startSec": 2.52,
+     "endSec": 2.94
+    },
+    {
+     "text": "MARK",
+     "startSec": 3.16,
+     "endSec": 3.269
+    },
+    {
+     "text": "FUEL",
+     "startSec": 3.269,
+     "endSec": 3.92
+    },
+    {
+     "text": "AND",
+     "startSec": 4.13,
+     "endSec": 4.41
+    },
+    {
+     "text": "REST",
+     "startSec": 4.41,
+     "endSec": 4.65
+    },
+    {
+     "text": "STOPS,",
+     "startSec": 4.65,
+     "endSec": 4.95
+    },
+    {
+     "text": "SHARE",
+     "startSec": 5.22,
+     "endSec": 5.47
+    },
+    {
+     "text": "YOUR",
+     "startSec": 5.47,
+     "endSec": 5.71
+    },
+    {
+     "text": "ROUTE,",
+     "startSec": 5.71,
+     "endSec": 6.03
+    },
+    {
+     "text": "KEEP",
+     "startSec": 6.17,
+     "endSec": 6.31
+    },
+    {
+     "text": "AN",
+     "startSec": 6.31,
+     "endSec": 6.469
+    },
+    {
+     "text": "OVERNIGHT",
+     "startSec": 6.469,
+     "endSec": 6.919
+    },
+    {
+     "text": "BACKUP.",
+     "startSec": 6.919,
+     "endSec": 7.34
+    }
+   ],
+   "whisperText": "Navigation time is only an estimate. Check the weather, mark fuel and rest stops, share your route, keep an overnight backup.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c12_pace",
+   "file": "audio/vo/e10_c12_pace.wav",
+   "durationSec": 2.28,
+   "durationFrames": 69,
+   "words": [
+    {
+     "text": "RIDE",
+     "startSec": 0.04,
+     "endSec": 0.345
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.345,
+     "endSec": 0.65
+    },
+    {
+     "text": "OWN",
+     "startSec": 0.65,
+     "endSec": 0.874
+    },
+    {
+     "text": "PACE,",
+     "startSec": 0.874,
+     "endSec": 1.24
+    },
+    {
+     "text": "WITHIN",
+     "startSec": 1.48,
+     "endSec": 1.632
+    },
+    {
+     "text": "THE",
+     "startSec": 1.632,
+     "endSec": 1.936
+    },
+    {
+     "text": "LIMIT.",
+     "startSec": 1.936,
+     "endSec": 2.24
+    }
+   ],
+   "whisperText": "Ride your own pace, within the limit.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c13_gap",
+   "file": "audio/vo/e10_c13_gap.wav",
+   "durationSec": 3.57,
+   "durationFrames": 108,
+   "words": [
+    {
+     "text": "KEEP",
+     "startSec": 0.01,
+     "endSec": 0.208
+    },
+    {
+     "text": "A",
+     "startSec": 0.208,
+     "endSec": 0.334
+    },
+    {
+     "text": "THREE-SECOND",
+     "startSec": 0.334,
+     "endSec": 0.784
+    },
+    {
+     "text": "GAP.",
+     "startSec": 0.784,
+     "endSec": 1.27
+    },
+    {
+     "text": "MORE",
+     "startSec": 1.68,
+     "endSec": 2.041
+    },
+    {
+     "text": "WHEN",
+     "startSec": 2.041,
+     "endSec": 2.281
+    },
+    {
+     "text": "CONDITIONS",
+     "startSec": 2.281,
+     "endSec": 2.731
+    },
+    {
+     "text": "GET",
+     "startSec": 2.731,
+     "endSec": 3.165
+    },
+    {
+     "text": "WORSE.",
+     "startSec": 3.165,
+     "endSec": 3.53
+    }
+   ],
+   "whisperText": "Keep a 3 second gap, more when conditions get worse.",
+   "matchScore": 0.93
+  },
+  {
+   "id": "e10_c14_overtake",
+   "file": "audio/vo/e10_c14_overtake.wav",
+   "durationSec": 2.17,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "OVERTAKE",
+     "startSec": 0.03,
+     "endSec": 0.51
+    },
+    {
+     "text": "ONLY",
+     "startSec": 0.61,
+     "endSec": 0.831
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.831,
+     "endSec": 1.071
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.071,
+     "endSec": 1.251
+    },
+    {
+     "text": "LEGAL",
+     "startSec": 1.251,
+     "endSec": 1.551
+    },
+    {
+     "text": "AND",
+     "startSec": 1.551,
+     "endSec": 1.8
+    },
+    {
+     "text": "CLEAR.",
+     "startSec": 1.8,
+     "endSec": 2.1
+    }
+   ],
+   "whisperText": "Overtake only when it's legal and clear.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c15_trucks",
+   "file": "audio/vo/e10_c15_trucks.wav",
+   "durationSec": 4.11,
+   "durationFrames": 124,
+   "words": [
+    {
+     "text": "DON'T",
+     "startSec": 0.02,
+     "endSec": 0.323
+    },
+    {
+     "text": "LINGER",
+     "startSec": 0.323,
+     "endSec": 0.683
+    },
+    {
+     "text": "BESIDE",
+     "startSec": 0.683,
+     "endSec": 1.076
+    },
+    {
+     "text": "TRUCKS.",
+     "startSec": 1.076,
+     "endSec": 1.49
+    },
+    {
+     "text": "SLOW",
+     "startSec": 1.68,
+     "endSec": 1.98
+    },
+    {
+     "text": "DOWN",
+     "startSec": 1.98,
+     "endSec": 2.22
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 2.22,
+     "endSec": 2.58
+    },
+    {
+     "text": "VILLAGES",
+     "startSec": 2.58,
+     "endSec": 3.03
+    },
+    {
+     "text": "AND",
+     "startSec": 3.31,
+     "endSec": 3.62
+    },
+    {
+     "text": "JUNCTIONS.",
+     "startSec": 3.62,
+     "endSec": 4.07
+    }
+   ],
+   "whisperText": "Don't linger beside trucks, slow down before villages and junctions.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c16_rest",
+   "file": "audio/vo/e10_c16_rest.wav",
+   "durationSec": 6.49,
+   "durationFrames": 195,
+   "words": [
+    {
+     "text": "STOP",
+     "startSec": 0.02,
+     "endSec": 0.193
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.193,
+     "endSec": 0.553
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 0.553,
+     "endSec": 0.853
+    },
+    {
+     "text": "TIRED:",
+     "startSec": 0.853,
+     "endSec": 1.21
+    },
+    {
+     "text": "EVERY",
+     "startSec": 1.52,
+     "endSec": 1.623
+    },
+    {
+     "text": "NINETY",
+     "startSec": 1.623,
+     "endSec": 1.983,
+     "interpolated": true
+    },
+    {
+     "text": "MINUTES",
+     "startSec": 1.983,
+     "endSec": 2.403
+    },
+    {
+     "text": "TO",
+     "startSec": 2.403,
+     "endSec": 2.662
+    },
+    {
+     "text": "TWO",
+     "startSec": 2.662,
+     "endSec": 2.9,
+     "interpolated": true
+    },
+    {
+     "text": "HOURS.",
+     "startSec": 2.9,
+     "endSec": 3.2
+    },
+    {
+     "text": "WATER,",
+     "startSec": 3.44,
+     "endSec": 3.9
+    },
+    {
+     "text": "A",
+     "startSec": 4.13,
+     "endSec": 4.207
+    },
+    {
+     "text": "STRETCH.",
+     "startSec": 4.207,
+     "endSec": 4.67
+    },
+    {
+     "text": "CHAI",
+     "startSec": 5.0,
+     "endSec": 5.221
+    },
+    {
+     "text": "CAN'T",
+     "startSec": 5.221,
+     "endSec": 5.508
+    },
+    {
+     "text": "REPLACE",
+     "startSec": 5.508,
+     "endSec": 5.994
+    },
+    {
+     "text": "SLEEP.",
+     "startSec": 5.994,
+     "endSec": 6.37
+    }
+   ],
+   "whisperText": "Stop before you are tired. Every 90 minutes to 2 hours, water, a stretch, chai cannot replace sleep.",
+   "matchScore": 0.906
+  },
+  {
+   "id": "e10_h06_well",
+   "file": "audio/vo/e10_h06_well.wav",
+   "durationSec": 1.59,
+   "durationFrames": 48,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.04,
+     "endSec": 0.37
+    },
+    {
+     "text": "EVERYTHING'S",
+     "startSec": 0.61,
+     "endSec": 0.978
+    },
+    {
+     "text": "GOING",
+     "startSec": 0.978,
+     "endSec": 1.278
+    },
+    {
+     "text": "WELL.",
+     "startSec": 1.278,
+     "endSec": 1.55
+    }
+   ],
+   "whisperText": "Bye, everything is going well.",
+   "matchScore": 0.875
+  },
+  {
+   "id": "e10_p10_race",
+   "file": "audio/vo/e10_p10_race.wav",
+   "durationSec": 4.59,
+   "durationFrames": 138,
+   "words": [
+    {
+     "text": "GOOD.",
+     "startSec": 0.0,
+     "endSec": 0.37
+    },
+    {
+     "text": "KEEP",
+     "startSec": 0.65,
+     "endSec": 0.779
+    },
+    {
+     "text": "IT",
+     "startSec": 0.779,
+     "endSec": 0.949
+    },
+    {
+     "text": "THAT",
+     "startSec": 0.949,
+     "endSec": 1.189
+    },
+    {
+     "text": "WAY.",
+     "startSec": 1.189,
+     "endSec": 1.47
+    },
+    {
+     "text": "DON'T",
+     "startSec": 1.76,
+     "endSec": 1.965
+    },
+    {
+     "text": "TURN",
+     "startSec": 1.965,
+     "endSec": 2.205
+    },
+    {
+     "text": "THE",
+     "startSec": 2.205,
+     "endSec": 2.385
+    },
+    {
+     "text": "REMAINING",
+     "startSec": 2.385,
+     "endSec": 2.835
+    },
+    {
+     "text": "KILOMETRES",
+     "startSec": 2.835,
+     "endSec": 3.489
+    },
+    {
+     "text": "INTO",
+     "startSec": 3.489,
+     "endSec": 3.979
+    },
+    {
+     "text": "A",
+     "startSec": 3.979,
+     "endSec": 4.213
+    },
+    {
+     "text": "RACE.",
+     "startSec": 4.213,
+     "endSec": 4.54
+    }
+   ],
+   "whisperText": "Good. Keep it that way. Don't turn the remaining kilometers into a race.",
+   "matchScore": 0.982
+  },
+  {
+   "id": "e10_h04_night",
+   "file": "audio/vo/e10_h04_night.wav",
+   "durationSec": 1.534,
+   "durationFrames": 47,
+   "words": [
+    {
+     "text": "I",
+     "startSec": 0.06,
+     "endSec": 0.14
+    },
+    {
+     "text": "THINK",
+     "startSec": 0.14,
+     "endSec": 0.425
+    },
+    {
+     "text": "I",
+     "startSec": 0.425,
+     "endSec": 0.505
+    },
+    {
+     "text": "SHOULD",
+     "startSec": 0.505,
+     "endSec": 0.676
+    },
+    {
+     "text": "STOP",
+     "startSec": 0.676,
+     "endSec": 0.916
+    },
+    {
+     "text": "FOR",
+     "startSec": 0.916,
+     "endSec": 1.096
+    },
+    {
+     "text": "THE",
+     "startSec": 1.096,
+     "endSec": 1.276
+    },
+    {
+     "text": "NIGHT.",
+     "startSec": 1.276,
+     "endSec": 1.5
+    }
+   ],
+   "whisperText": "I think I should stop for the night.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_p08_record",
+   "file": "audio/vo/e10_p08_record.wav",
+   "durationSec": 5.23,
+   "durationFrames": 157,
+   "words": [
+    {
+     "text": "PERFECT.",
+     "startSec": 0.04,
+     "endSec": 0.54
+    },
+    {
+     "text": "NOBODY'S",
+     "startSec": 1.03,
+     "endSec": 1.355
+    },
+    {
+     "text": "WAITING",
+     "startSec": 1.355,
+     "endSec": 1.775
+    },
+    {
+     "text": "AT",
+     "startSec": 1.775,
+     "endSec": 1.999
+    },
+    {
+     "text": "SILIGURI",
+     "startSec": 1.999,
+     "endSec": 2.521
+    },
+    {
+     "text": "WITH",
+     "startSec": 2.521,
+     "endSec": 3.08
+    },
+    {
+     "text": "A",
+     "startSec": 3.16,
+     "endSec": 3.264
+    },
+    {
+     "text": "GUINNESS",
+     "startSec": 3.264,
+     "endSec": 3.714
+    },
+    {
+     "text": "WORLD",
+     "startSec": 3.714,
+     "endSec": 4.215
+    },
+    {
+     "text": "RECORD",
+     "startSec": 4.215,
+     "endSec": 4.74
+    },
+    {
+     "text": "CERTIFICATE.",
+     "startSec": 4.74,
+     "endSec": 5.19
+    }
+   ],
+   "whisperText": "Perfect. Nobody's waiting at Siliguri with a Guinness World Record Certificate.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c17_stop",
+   "file": "audio/vo/e10_c17_stop.wav",
+   "durationSec": 2.99,
+   "durationFrames": 90,
+   "words": [
+    {
+     "text": "KNOWING",
+     "startSec": 0.01,
+     "endSec": 0.299
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.299,
+     "endSec": 0.549
+    },
+    {
+     "text": "TO",
+     "startSec": 0.549,
+     "endSec": 0.741
+    },
+    {
+     "text": "STOP",
+     "startSec": 0.741,
+     "endSec": 1.03
+    },
+    {
+     "text": "IS",
+     "startSec": 1.41,
+     "endSec": 1.805
+    },
+    {
+     "text": "PART",
+     "startSec": 1.805,
+     "endSec": 2.045
+    },
+    {
+     "text": "OF",
+     "startSec": 2.045,
+     "endSec": 2.165
+    },
+    {
+     "text": "BEING",
+     "startSec": 2.165,
+     "endSec": 2.414
+    },
+    {
+     "text": "A",
+     "startSec": 2.414,
+     "endSec": 2.494
+    },
+    {
+     "text": "GOOD",
+     "startSec": 2.494,
+     "endSec": 2.65
+    },
+    {
+     "text": "RIDER.",
+     "startSec": 2.65,
+     "endSec": 2.95
+    }
+   ],
+   "whisperText": "Knowing when to stop is part of being a good rider.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_h05_reached",
+   "file": "audio/vo/e10_h05_reached.wav",
+   "durationSec": 1.46,
+   "durationFrames": 44,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.03,
+     "endSec": 0.36
+    },
+    {
+     "text": "REACHED",
+     "startSec": 0.58,
+     "endSec": 0.926
+    },
+    {
+     "text": "SILIGURI.",
+     "startSec": 0.926,
+     "endSec": 1.41
+    }
+   ],
+   "whisperText": "Bye, reached Saliguri.",
+   "matchScore": 0.811
+  },
+  {
+   "id": "e10_p09_family",
+   "file": "audio/vo/e10_p09_family.wav",
+   "durationSec": 3.2,
+   "durationFrames": 96,
+   "words": [
+    {
+     "text": "GOOD.",
+     "startSec": 0.0,
+     "endSec": 0.47
+    },
+    {
+     "text": "INFORM",
+     "startSec": 0.84,
+     "endSec": 0.906
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.84,
+     "endSec": 1.13
+    },
+    {
+     "text": "FAMILY",
+     "startSec": 1.13,
+     "endSec": 1.631
+    },
+    {
+     "text": "AND",
+     "startSec": 1.631,
+     "endSec": 2.079
+    },
+    {
+     "text": "GET",
+     "startSec": 2.079,
+     "endSec": 2.369
+    },
+    {
+     "text": "SOME",
+     "startSec": 2.369,
+     "endSec": 2.712
+    },
+    {
+     "text": "REST.",
+     "startSec": 2.712,
+     "endSec": 3.16
+    }
+   ],
+   "whisperText": "Good. Inform your family and get some rest.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e10_c18_screenshot",
+   "file": "audio/vo/e10_c18_screenshot.wav",
+   "durationSec": 1.98,
+   "durationFrames": 60,
+   "words": [
+    {
+     "text": "SCREENSHOT",
+     "startSec": 0.01,
+     "endSec": 0.372
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.372,
+     "endSec": 0.612
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.612,
+     "endSec": 0.889
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.889,
+     "endSec": 1.129
+    },
+    {
+     "text": "FIRST",
+     "startSec": 1.129,
+     "endSec": 1.429
+    },
+    {
+     "text": "SOLO",
+     "startSec": 1.429,
+     "endSec": 1.69
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 1.69,
+     "endSec": 1.93
+    }
+   ],
+   "whisperText": "Screenshot this before your first solo ride.",
+   "matchScore": 1.0
+  }
+ ]
+}

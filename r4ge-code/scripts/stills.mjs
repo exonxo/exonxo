@@ -12,7 +12,28 @@ if (!id) throw new Error('usage: node scripts/stills.mjs <CompositionId> name:fr
 const scale = parseFloat(process.env.SCALE || '0.5');
 const outDir = path.join(root, process.env.OUT || `out/frames/${id}`);
 fs.mkdirSync(outDir, {recursive: true});
-const serveUrl = process.env.SERVE || await bundle({entryPoint: path.join(root, 'src/index.ts'), publicDir: path.join(root, 'public')});
+// ENTRY = another entry file (a dev root that imports only part of the project); SLIM=1 leaves the 600 MB of sound out of the bundle.
+// One stills run at a time on this machine: a lock in out/ makes a second run wait for the first.
+const lock = path.join(root, 'out/.stills.lock');
+fs.mkdirSync(path.join(root, 'out'), {recursive: true});
+for (;;) {
+  try { fs.mkdirSync(lock); break; } catch {
+    try { if (Date.now() - fs.statSync(lock).mtimeMs > 12 * 60 * 1000) fs.rmSync(lock, {recursive: true, force: true}); } catch {}
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+}
+const unlock = () => { try { fs.rmSync(lock, {recursive: true, force: true}); } catch {} };
+process.on('exit', unlock);
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(1));
+let publicDir = path.join(root, 'public');
+let slimDir = null;
+if (process.env.SLIM) {
+  slimDir = fs.mkdtempSync(path.join(root, 'out/.slim-public-'));
+  for (const d of fs.readdirSync(publicDir)) if (d !== 'audio') fs.cpSync(path.join(publicDir, d), path.join(slimDir, d), {recursive: true});
+  publicDir = slimDir;
+}
+const serveUrl = process.env.SERVE || await bundle({entryPoint: path.join(root, process.env.ENTRY || 'src/index.ts'), publicDir});
+if (slimDir) fs.rmSync(slimDir, {recursive: true, force: true});
 const browser = await openBrowser('chrome', {browserExecutable: process.env.R4GE_CHROME || null});
 const composition = await selectComposition({serveUrl, id, puppeteerInstance: browser});
 for (const spec of specs) {
@@ -23,3 +44,5 @@ for (const spec of specs) {
   console.log(`${name} f${fr} -> ${path.relative(root, output)} (${Date.now() - t} ms)`);
 }
 await browser.close({silent: true});
+// a bundle made here is about 600 MB: remove it again (a SERVE bundle belongs to the caller)
+if (!process.env.SERVE && serveUrl.includes('remotion-webpack-bundle')) fs.rmSync(serveUrl, {recursive: true, force: true});

@@ -27,6 +27,8 @@ import {Episode07, Episode07Audio, EPISODE07_DEFAULTS} from './episodes/ep07/Epi
 import {Episode08, Episode08Audio, EPISODE08_DEFAULTS} from './episodes/ep08/Episode08';
 import {Episode09, Episode09Audio, EPISODE09_DEFAULTS} from './episodes/ep09/Episode09';
 import {EP09_DURATION} from './episodes/ep09/timeline';
+import {Episode10, Episode10Audio, EPISODE10_DEFAULTS} from './episodes/ep10/Episode10';
+import {EP10_DURATION} from './episodes/ep10/timeline';
 import {EP08_DURATION} from './episodes/ep08/timeline';
 import {EP06_DURATION} from './episodes/ep06/timeline';
 import {EP07_DURATION} from './episodes/ep07/timeline';
@@ -151,6 +153,9 @@ export const RemotionRoot: React.FC = () => (
     {/* Ep09 "When a Female Rider Joins the Group" */}
     <Composition id="Episode09" component={Episode09} durationInFrames={EP09_DURATION} defaultProps={EPISODE09_DEFAULTS} {...VIDEO} />
     <Composition id="Episode09Audio" component={Episode09Audio} durationInFrames={EP09_DURATION} defaultProps={EPISODE09_DEFAULTS} {...VIDEO} />
+    {/* Ep10 "Your First Long-Distance Solo Ride": npx remotion render Episode10 out/R4GE-Code-Ep10.mp4 */}
+    <Composition id="Episode10" component={Episode10} durationInFrames={EP10_DURATION} defaultProps={EPISODE10_DEFAULTS} {...VIDEO} />
+    <Composition id="Episode10Audio" component={Episode10Audio} durationInFrames={EP10_DURATION} defaultProps={EPISODE10_DEFAULTS} {...VIDEO} />
     <Composition id="Ep09Meetup" lazyComponent={() => import('./episodes/ep09/devMeetup')} durationInFrames={EP09_DURATION} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
     <Composition id="Ep03Cover" component={Ep03Cover} durationInFrames={1} {...VIDEO} />
