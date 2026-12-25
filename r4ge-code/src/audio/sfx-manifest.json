@@ -827,10 +827,10 @@
  },
  "ep10_engine": {
   "file": "audio/sfx/ep10_engine.wav",
-  "durationSec": 175.967,
-  "energyPeakSec": 103.095,
+  "durationSec": 177.5,
+  "energyPeakSec": 125.605,
   "peakDb": -3.0,
-  "rmsDb": -22.78,
+  "rmsDb": -22.83,
   "peakSec": 0,
   "description": "Newbie's Hunter through Ep10, driven by the animated ride",
   "category": "engine",

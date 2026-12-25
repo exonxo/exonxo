@@ -28,7 +28,7 @@ const CHIPS: {t: string; at: number; x: number; y: number}[] = [
   {t: 'ROUTE?', at: w(S, 'p02_list', 'ROUTE'), x: 262, y: 508},
   {t: 'PUNCTURE KIT?', at: w(S, 'p02_list', 'PUNCTURE'), x: 748, y: 316},
   {t: 'WEATHER?', at: w(S, 'p02_list', 'WEATHER'), x: 748, y: 412},
-  {t: 'EMERGENCY CONTACTS?', at: w(S, 'p02_list', 'EMERGENCY'), x: 748, y: 508},
+  {t: 'EMERGENCY CONTACTS?', at: w(S, 'p02_list', 'EMERGENCY'), x: 736, y: 508},
 ];
 /** sounds for the lead's sound map (local frames) */
 export const CUES_STALL: {at: number; kind: string}[] = [

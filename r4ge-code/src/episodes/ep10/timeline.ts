@@ -38,14 +38,14 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 2. The garage: T-CLOCS on any bike, one letter at a time, each check demonstrated in close-up
   garage: [{beat: 'polish', len: 30}, {line: 'e10_p04_clean'}, {line: 'e10_c01_tclocs', gap: 10}, {beat: 'letters', len: 14},
     {line: 'e10_c02_tyres'}, {beat: 'doneT', len: 16}, {line: 'e10_c03_controls'}, {beat: 'doneC', len: 16}, {line: 'e10_c04_lights'}, {beat: 'doneL', len: 16},
-    {line: 'e10_c05_oil'}, {beat: 'doneO', len: 16}, {line: 'e10_c06_chassis'}, {beat: 'doneH', len: 16}, {line: 'e10_c07_stands'}, {beat: 'doneS', len: 20},
+    {line: 'e10_c05_oil'}, {beat: 'doneO', len: 40}, {line: 'e10_c06_chassis'}, {beat: 'doneH', len: 16}, {line: 'e10_c07_stands'}, {beat: 'doneS', len: 20},
     {line: 'e10_c08_defect'}, {beat: 'ticks', len: 12}, {line: 'e10_p05_patience'}, {beat: 'handback', len: 24}],
   // 3. Packing: the overloaded bike, then the floor layout and the loaded bike seen through
   pack: [{beat: 'overload', len: 44}, {line: 'e10_p06_shift'}, {beat: 'unpack', len: 20}, {line: 'e10_c09_pack'}, {beat: 'packed', len: 26}],
   // 4. Riding gear, piece by piece
-  gear: [{beat: 'kit', len: 10}, {line: 'e10_c10_gear'}, {beat: 'suited', len: 22}],
+  gear: [{beat: 'kit', len: 10}, {line: 'e10_c10_gear'}, {beat: 'suited', len: 28}],
   // 5. The plan: the phone says one day, the route card says otherwise
-  plan: [{beat: 'phone', len: 12}, {line: 'e10_h03_maps'}, {line: 'e10_p07_back', gap: 9}, {beat: 'card', len: 14}, {line: 'e10_c11_plan'}, {beat: 'shared', len: 24}],
+  plan: [{beat: 'phone', len: 12}, {line: 'e10_h03_maps'}, {line: 'e10_p07_back', gap: 9}, {beat: 'card', len: 14}, {line: 'e10_c11_plan'}, {beat: 'shared', len: 40}],
   // 6. Departure at first light, the Classic rider's message on screen (no speech)
   depart: [{beat: 'dawn', len: 54}, {beat: 'message', len: 78}, {beat: 'rollout', len: 42}],
   // 7. The highway: four demonstrations
