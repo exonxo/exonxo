@@ -1,6 +1,6 @@
 # Ep11: "Clutch In or Clutch Out?" (script, source check, storyboard)
 
-State: DRAFT for the client's approval, 25 December 2026. No voices recorded, nothing drawn.
+State: the client approved the proposed lines at about 2:05 on 25 December 2026. Recorded, drawn and rendered as a half-size preview (2:08.6) the same day; waiting for the client's approval of the preview. Three lines were reworded after recording because the voice garbled them (c01 "…our braking Reel went too fast. So we checked four claims.", c07 "With the clutch pulled in, the average was the shortest: 39.95 metres…", c08 "…stops had the clutch pulled in…"); the lines as recorded are in `src/episodes/ep11/vo-script.json`. Scene 1 shows three comments in the commenters' own words with "…" for omissions (the third is the criticism that Ep04 crammed too much in); the hostile comment is not shown.
 Brief as received: `docs/EP11-BRIEF.md`. It answers comments under Ep04 ("Emergency Braking 101"), which was posted whole at 2:41.
 
 ## Where this draft comes from
