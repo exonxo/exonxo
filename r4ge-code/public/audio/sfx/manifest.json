@@ -825,6 +825,73 @@
   "category": "foley",
   "episode": "ep09"
  },
+ "ep10_gauge": {
+  "file": "audio/sfx/ep10_gauge.wav",
+  "durationSec": 0.73,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -24.09,
+  "peakSec": 0.0003,
+  "description": "a tyre pressure gauge pressed on a valve: hiss, two beeps",
+  "category": "foley",
+  "episode": "ep10"
+ },
+ "ep10_helmet": {
+  "file": "audio/sfx/ep10_helmet.wav",
+  "durationSec": 0.54,
+  "energyPeakSec": 0.175,
+  "peakDb": -3.0,
+  "rmsDb": -18.56,
+  "peakSec": 0.0303,
+  "description": "a helmet strap unclipped and the helmet lifted off",
+  "category": "foley",
+  "episode": "ep10"
+ },
+ "ep10_horn": {
+  "file": "audio/sfx/ep10_horn.wav",
+  "durationSec": 0.24,
+  "energyPeakSec": 0.055,
+  "peakDb": -3.0,
+  "rmsDb": -8.37,
+  "peakSec": 0.0062,
+  "description": "one short tap of a motorcycle horn",
+  "category": "foley",
+  "episode": "ep10"
+ },
+ "ep10_snap": {
+  "file": "audio/sfx/ep10_snap.wav",
+  "durationSec": 0.28,
+  "energyPeakSec": 0.145,
+  "peakDb": -3.0,
+  "rmsDb": -25.58,
+  "peakSec": 0.1401,
+  "description": "a throttle grip twisted and released: it snaps shut",
+  "category": "foley",
+  "episode": "ep10"
+ },
+ "ep10_wind": {
+  "file": "audio/sfx/ep10_wind.wav",
+  "durationSec": 5.5,
+  "energyPeakSec": 3.795,
+  "peakDb": -3.0,
+  "rmsDb": -18.01,
+  "peakSec": 0.0,
+  "description": "wind and road noise at a steady cruise (loop)",
+  "category": "ambience",
+  "episode": "ep10",
+  "loop": true
+ },
+ "ep10_zip": {
+  "file": "audio/sfx/ep10_zip.wav",
+  "durationSec": 0.42,
+  "energyPeakSec": 0.195,
+  "peakDb": -3.0,
+  "rmsDb": -18.58,
+  "peakSec": 0.0117,
+  "description": "a bag zip pulled closed",
+  "category": "foley",
+  "episode": "ep10"
+ },
  "error_soft": {
   "file": "audio/sfx/error_soft.wav",
   "durationSec": 0.827,

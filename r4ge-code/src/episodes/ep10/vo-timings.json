@@ -163,13 +163,18 @@
      "endSec": 0.42
     },
     {
-     "text": "YOU'RE",
+     "text": "YOU",
      "startSec": 0.75,
-     "endSec": 0.873
+     "endSec": 0.855
+    },
+    {
+     "text": "ARE",
+     "startSec": 0.855,
+     "endSec": 1.035
     },
     {
      "text": "PLANNING",
-     "startSec": 0.873,
+     "startSec": 1.035,
      "endSec": 1.323
     },
     {
@@ -209,7 +214,7 @@
     }
    ],
    "whisperText": "Bye, you are planning a motorcycle trip, not booking a cab.",
-   "matchScore": 0.935
+   "matchScore": 0.946
   },
   {
    "id": "e10_p04_clean",
@@ -326,16 +331,21 @@
     {
      "text": "PRESSURE",
      "startSec": 0.73,
-     "endSec": 0.988
+     "endSec": 0.958
     },
     {
      "text": "WHEN",
-     "startSec": 0.988,
-     "endSec": 1.228
+     "startSec": 0.958,
+     "endSec": 1.198
     },
     {
-     "text": "THEY'RE",
-     "startSec": 1.228,
+     "text": "THEY",
+     "startSec": 1.198,
+     "endSec": 1.438
+    },
+    {
+     "text": "ARE",
+     "startSec": 1.438,
      "endSec": 1.588
     },
     {
@@ -395,7 +405,7 @@
     }
    ],
    "whisperText": "tires. Check pressure when they are cold. Set for your load. Look for cuts, cracks and bulges.",
-   "matchScore": 0.979
+   "matchScore": 0.986
   },
   {
    "id": "e10_c03_controls",
@@ -1481,16 +1491,21 @@
     {
      "text": "STOP",
      "startSec": 0.02,
-     "endSec": 0.193
+     "endSec": 0.155
     },
     {
      "text": "BEFORE",
-     "startSec": 0.193,
-     "endSec": 0.553
+     "startSec": 0.155,
+     "endSec": 0.515
     },
     {
-     "text": "YOU'RE",
-     "startSec": 0.553,
+     "text": "YOU",
+     "startSec": 0.515,
+     "endSec": 0.695
+    },
+    {
+     "text": "ARE",
+     "startSec": 0.695,
      "endSec": 0.853
     },
     {
@@ -1548,11 +1563,11 @@
     {
      "text": "CHAI",
      "startSec": 5.0,
-     "endSec": 5.221
+     "endSec": 5.148
     },
     {
-     "text": "CAN'T",
-     "startSec": 5.221,
+     "text": "CANNOT",
+     "startSec": 5.148,
      "endSec": 5.508
     },
     {
@@ -1567,7 +1582,7 @@
     }
    ],
    "whisperText": "Stop before you are tired. Every 90 minutes to 2 hours, water, a stretch, chai cannot replace sleep.",
-   "matchScore": 0.906
+   "matchScore": 0.926
   },
   {
    "id": "e10_h06_well",

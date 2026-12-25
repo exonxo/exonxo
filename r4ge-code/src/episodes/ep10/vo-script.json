@@ -35,7 +35,7 @@
    "id": "e10_h01_solo",
    "who": "HUNTER",
    "scene": "stall",
-   "text": "Bhai, first solo ride. Siliguri. Five fifty kilometres. I'll reach by lunchtime.",
+   "text": "Bhai, first solo ride. Siliguri. 550 kilometres. I'll reach by lunchtime.",
    "caption": "BHAI, FIRST SOLO RIDE. SILIGURI. 550 KILOMETRES. I'LL REACH BY LUNCHTIME.",
    "highlight": [
     "LUNCHTIME."
@@ -77,8 +77,8 @@
    "id": "e10_p03_cab",
    "who": "PLAN",
    "scene": "stall",
-   "text": "Bhai, you're planning a motorcycle trip, not booking a cab.",
-   "caption": "BHAI, YOU'RE PLANNING A MOTORCYCLE TRIP, NOT BOOKING A CAB.",
+   "text": "Bhai, you are planning a motorcycle trip, not booking a cab.",
+   "caption": "BHAI, YOU ARE PLANNING A MOTORCYCLE TRIP, NOT BOOKING A CAB.",
    "highlight": [
     "CAB."
    ],
@@ -109,8 +109,8 @@
    "id": "e10_c02_tyres",
    "who": "CAPTAIN",
    "scene": "garage",
-   "text": "Tyres. Check pressure when they're cold, set for your load. Look for cuts, cracks and bulges.",
-   "caption": "TYRES. CHECK PRESSURE WHEN THEY'RE COLD, SET FOR YOUR LOAD. LOOK FOR CUTS, CRACKS AND BULGES.",
+   "text": "Tyres. Check pressure when they are cold, set for your load. Look for cuts, cracks and bulges.",
+   "caption": "TYRES. CHECK PRESSURE WHEN THEY ARE COLD, SET FOR YOUR LOAD. LOOK FOR CUTS, CRACKS AND BULGES.",
    "highlight": [
     "TYRES.",
     "COLD,"
@@ -305,8 +305,8 @@
    "id": "e10_c16_rest",
    "who": "CAPTAIN",
    "scene": "rest",
-   "text": "Stop before you're tired: every ninety minutes to two hours. Water, a stretch. Chai can't replace sleep.",
-   "caption": "STOP BEFORE YOU'RE TIRED: EVERY NINETY MINUTES TO TWO HOURS. WATER, A STRETCH. CHAI CAN'T REPLACE SLEEP.",
+   "text": "Stop before you are tired: every ninety minutes to two hours. Water, a stretch. Chai cannot replace sleep.",
+   "caption": "STOP BEFORE YOU ARE TIRED: EVERY NINETY MINUTES TO TWO HOURS. WATER, A STRETCH. CHAI CANNOT REPLACE SLEEP.",
    "highlight": [
     "BEFORE",
     "SLEEP."

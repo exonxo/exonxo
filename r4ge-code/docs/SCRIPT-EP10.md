@@ -1,6 +1,6 @@
 # Ep10 "Your First Long-Distance Solo Ride": dialogue, storyboard, safety check
 
-State: THIRD DRAFT for the client's approval, 24 December 2026. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
+State: APPROVED by the client on 25 December 2026 ("Yes" to the third draft's 32 lines). Voices recorded and the timeline locked the same day: 34 lines, 2:56.0. The section "As recorded" below is what is in the film; the draft table and the storyboard's clock times are kept as approved and are superseded by it. Nothing is recorded or drawn. Per the rule for long episodes, no voices or renders before the client approves this.
 
 ## Where this draft comes from
 - The client's full brief is in `docs/EP10-BRIEF.md`: eleven scenes, the Captain as narrator, Newbie ("Hunter Guy") and the Classic rider as the story, an overnight stop, and a screenshot checklist at the end. (The first paste was cut off after the fourth check; the first draft of this file was written from it and is replaced by this one.)
@@ -76,6 +76,52 @@ Lines marked * are the client's, unchanged or shortened. Times are plans and wil
 **If the recorded voices run over 2:59, cut in this order:** line 13b; line 6; line 22 (the overtake stays as picture and ticks). Never shorten a reading beat, a check or the checklist's eight seconds.
 
 **Lines of the client's still out, in the order we would put them back if the recordings come in short:** "Don't turn the remaining kilometres into a race."; "Your first long-distance ride doesn't begin when you start the engine. It begins with preparation."; "A long-distance ride is not the place to discover that your brakes need servicing."
+
+## As recorded (25 December 2026)
+34 lines, 327 spoken words, 118 s of speech, 2:56.0 in all (limit 2:59). Times are from the recorded takes (`src/episodes/ep10/timeline.ts`).
+
+- All 32 approved lines are in. Three are spoken without their contractions, because the voice engine reads a contraction badly: "you are planning", "when they are cold", "before you are tired … chai cannot replace sleep". The captions and subtitles print what is spoken.
+- The recordings came in shorter than estimated, so, as the draft said it would, the first of the client's cut lines went back: the rest-stop phone call (Newbie: "Bhai, everything's going well." Classic: "Good. Keep it that way. Don't turn the remaining kilometres into a race."). The next in the order, the Captain's "Your first long-distance ride doesn't begin when you start the engine. It begins with preparation.", was recorded and measured and does not fit (it brought the film to 3:01), so it stays out.
+- Voices: Captain `aditya` 1.15, Classic `varun` 1.0, Newbie `dev` 1.15 lifted in pitch as in Ep07; the Classic rider's three lines on the phone go through a phone-speaker filter (`scripts/ep10_vo_fx.py`).
+- Word check (two speech recognisers; the English-only one mishears "Bhai" and "Siliguri"): every line matches its text. Re-takes were needed for "Tyres checked?" (nine takes, one clear), the tyres, chassis and rest lines, and the Hindi line.
+- Nobody has listened to the takes yet: the checks above are by machine.
+
+| Time | Scene | Who | Line |
+|---|---|---|---|
+| 0:00.3–0:05.5 | stall | Newbie | Bhai, first solo ride. Siliguri. 550 kilometres. I'll reach by lunchtime. |
+| 0:05.9–0:07.2 | stall | Classic | Tyres checked? |
+| 0:07.5–0:07.9 | stall | Newbie | Umm… |
+| 0:08.4–0:13.8 | stall | Classic | Fuel stops? Route? Puncture kit? Weather? Emergency contacts? |
+| 0:14.2–0:18.1 | stall | Classic | Bhai, you are planning a motorcycle trip, not booking a cab. |
+| 0:19.8–0:23.8 | garage | Classic | Looking clean and being ready are two different things. |
+| 0:24.1–0:27.2 | garage | Captain | Any bike, same six letters. T-CLOCS. |
+| 0:27.6–0:32.8 | garage | Captain | Tyres. Check pressure when they are cold, set for your load. Look for cuts, cracks and bulges. |
+| 0:33.4–0:39.3 | garage | Captain | Controls. The throttle snaps back, the clutch is smooth, and both brakes respond. |
+| 0:39.8–0:44.4 | garage | Captain | Lights. Headlight, indicators, tail light. Test the brake light with each brake. |
+| 0:44.9–0:48.5 | garage | Captain | Oil and brake fluid, the way your manual says. Look underneath for leaks. |
+| 0:49.0–0:54.2 | garage | Captain | Chassis. Chain tensioned and lubricated, sprockets, suspension. |
+| 0:54.7–0:57.5 | garage | Captain | Stands. They hold firm and spring back. |
+| 0:58.2–1:00.4 | garage | Captain | Found a defect? Fix it before you leave. |
+| 1:00.8–1:03.9 | garage | Classic | Check your bike before it decides to check your patience. |
+| 1:06.2–1:10.0 | pack | Classic | Siliguri ja raha hai ya permanently shift ho raha hai? |
+| 1:10.7–1:17.7 | pack | Captain | Pack what you need, not what you might. Heavy things low, close and balanced. Straps clear of the chain. |
+| 1:18.9–1:23.9 | gear | Captain | Certified helmet, strap fastened. Armour, gloves, boots over the ankle. |
+| 1:25.1–1:26.9 | plan | Newbie | Maps says I can reach in one day. |
+| 1:27.2–1:29.8 | plan | Classic | Maps doesn't know when your back starts hurting. |
+| 1:30.2–1:37.6 | plan | Captain | Navigation time is only an estimate. Check the weather, mark fuel and rest stops, share your route, keep an overnight backup. |
+| 1:45.2–1:47.5 | highway | Captain | Ride your own pace, within the limit. |
+| 1:48.2–1:51.8 | highway | Captain | Keep a three-second gap. More when conditions get worse. |
+| 1:53.0–1:55.2 | highway | Captain | Overtake only when it's legal and clear. |
+| 1:57.5–2:01.7 | highway | Captain | Don't linger beside trucks. Slow down before villages and junctions. |
+| 2:04.3–2:10.8 | rest | Captain | Stop before you are tired: every ninety minutes to two hours. Water, a stretch. Chai cannot replace sleep. |
+| 2:11.7–2:13.3 | rest | Newbie | Bhai, everything's going well. |
+| 2:13.6–2:18.2 | rest | Classic | Good. Keep it that way. Don't turn the remaining kilometres into a race. |
+| 2:20.8–2:22.4 | night | Newbie | I think I should stop for the night. |
+| 2:22.7–2:27.9 | night | Classic | Perfect. Nobody's waiting at Siliguri with a Guinness World Record certificate. |
+| 2:28.3–2:31.3 | night | Captain | Knowing when to stop is part of being a good rider. |
+| 2:36.3–2:37.8 | arrive | Newbie | Bhai, reached Siliguri. |
+| 2:38.1–2:41.3 | arrive | Classic | Good. Inform your family and get some rest. |
+| 2:42.1–2:44.1 | arrive | Captain | Screenshot this before your first solo ride. |
 
 ## Storyboard
 
