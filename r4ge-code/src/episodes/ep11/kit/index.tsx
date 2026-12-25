@@ -1,7 +1,6 @@
 import React from 'react';
 import {C4, T, faceWidth} from '../../../components/edu4/kit';
 import {VerdictMark} from '../../../components/hud/ep03/common';
-import {textWidth} from '../../../components/hud/metrics';
 import {FONTS} from '../../../brand/tokens';
 import {EASE, ramp} from '../../../lib/anim';
 
@@ -94,7 +93,6 @@ export const Note: React.FC<{x: number; y: number; t: string; k?: number; rc: st
 
 /** One run of a comment's text; a run with `hot: n` belongs to highlight group n (1, 2…). */
 export type Seg = {t: string; hot?: number};
-const segW = (t: string, size: number) => textWidth(t, 'inter800', size) * 0.955; // drawn in Inter 600: a little narrower than the 800 table
 export const commentH = (rows: number, size = 32) => 100 + rows * Math.round(size * 1.38) + 30;
 
 /**
@@ -120,24 +118,19 @@ export const CommentCard: React.FC<{x: number; y: number; w: number; rows: Seg[]
       {/* the heart and its count */}
       <path d="M 0 8 C -16 -6 -11 -18 0 -9 C 11 -18 16 -6 0 8 Z" transform={`translate(${w - 48} 54) scale(1.25)`} fill="none" stroke="#8E8E96" strokeWidth={2.4} strokeLinejoin="round" />
       <text data-rc={`${rc}-n`} x={w - 48} y={92} textAnchor="middle" fontSize={20} fill="#8E8E96" style={BODY(600)}>{likes}</text>
-      {rows.map((row, i) => {
-        let cx = tx;
-        const yy = 100 + i * lh;
-        return (
-          <g key={i}>
-            {row.map((s, j) => {
-              const sw = segW(s.t, size);
-              const x0 = cx;
-              cx += sw;
-              const kk = hk(s);
-              return kk > 0 ? <rect key={j} x={x0 - 5} y={yy - size * 0.88} width={(sw + 10) * kk} height={size * 1.2} rx={6} fill={C4.amber} /> : null;
-            })}
-            <text data-rc={`${rc}-${i}`} x={tx} y={yy} fontSize={size} style={BODY(600)} xmlSpace="preserve">
-              {row.map((s, j) => <tspan key={j} fill={hk(s) > 0.5 ? C4.ink : '#F2F2F4'}>{s.t}</tspan>)}
-            </text>
-          </g>
-        );
-      })}
+      {/* the words: real HTML text, so the highlighter sits exactly behind its phrase */}
+      <foreignObject x={tx} y={100 - size} width={w - tx - 84} height={rows.length * lh + 12}>
+        <div style={{...BODY(600), fontSize: size, lineHeight: `${lh}px`, color: '#F2F2F4', whiteSpace: 'pre'}}>
+          {rows.map((row, i) => (
+            <div key={i} data-rc={`${rc}-${i}`}>
+              {row.map((s, j) => {
+                const kk = hk(s);
+                return kk > 0 ? <span key={j} style={{color: kk > 0.5 ? C4.ink : '#F2F2F4', backgroundImage: `linear-gradient(${C4.amber}, ${C4.amber})`, backgroundRepeat: 'no-repeat', backgroundSize: `${(kk * 100).toFixed(1)}% 86%`, backgroundPosition: '0 60%', borderRadius: 6, padding: '0 5px', margin: '0 -5px'}}>{s.t}</span> : <span key={j}>{s.t}</span>;
+              })}
+            </div>
+          ))}
+        </div>
+      </foreignObject>
       <rect x={tx} y={h - 30} width={62} height={14} rx={7} fill="#3C3C42" />
       {tick > 0 ? <VerdictMark x={w - 14} y={10} r={44} kind="good" k={tick} /> : null}
     </g>
@@ -151,6 +144,6 @@ export const CommentCard: React.FC<{x: number; y: number; w: number; rows: Seg[]
  */
 export const COMMENTS: Record<'first' | 'stall' | 'fast', Seg[][]> = {
   first: [[{t: '… '}, {t: 'Brakes first, clutch in right after', hot: 1}, {t: ' …'}], [{t: 'No stall, and you’re ready to move.'}]],
-  stall: [[{t: 'The most common mistake … IS pulling in'}], [{t: 'the clutch while braking … '}, {t: 'Better to stall', hot: 1}], [{t: 'the bike', hot: 1}, {t: ' than '}, {t: 'increasing the braking distance', hot: 2}, {t: ' …'}]],
-  fast: [[{t: '… it crams '}, {t: 'way too much technical info', hot: 1}], [{t: 'into 2:41. This topic needs a much deeper'}], [{t: 'explanation.'}]],
+  stall: [[{t: 'The most common mistake … IS pulling'}], [{t: 'in the clutch while braking … '}, {t: 'Better to', hot: 1}], [{t: 'stall the bike', hot: 1}, {t: ' than '}, {t: 'increasing the', hot: 2}], [{t: 'braking distance', hot: 2}, {t: ' …'}]],
+  fast: [[{t: '… it crams '}, {t: 'way too much technical info', hot: 1}], [{t: 'into 2:41 …'}]],
 };
