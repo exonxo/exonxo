@@ -1,6 +1,6 @@
 # Ep11: "Clutch In or Clutch Out?" (script, source check, storyboard)
 
-State: SECOND CUT sent as a half-size preview on 26 December 2026 (2:57.6), waiting for the client's approval. The first preview (2:08.6, 25 December) followed the script approved that day. First cut: the client approved the proposed lines at about 2:05 on 25 December 2026. Recorded, drawn and rendered as a half-size preview (2:08.6) the same day. Three lines were reworded after recording because the voice garbled them (c01 "…our braking Reel went too fast. So we checked four claims.", c07 "With the clutch pulled in, the average was the shortest: 39.95 metres…", c08 "…stops had the clutch pulled in…"); the lines as recorded are in `src/episodes/ep11/vo-script.json`. Scene 1 shows three comments in the commenters' own words with "…" for omissions (the third is the criticism that Ep04 crammed too much in); the hostile comment is not shown.
+State: DELIVERED at full quality on 26 December 2026 (2:48.9, `docs/EP11-PACKAGE.md`), after the client approved the second preview (2:57.6) and asked for the long pauses at the end to be cut. The first preview (2:08.6, 25 December) followed the script approved that day. First cut: the client approved the proposed lines at about 2:05 on 25 December 2026. Recorded, drawn and rendered as a half-size preview (2:08.6) the same day. Three lines were reworded after recording because the voice garbled them (c01 "…our braking Reel went too fast. So we checked four claims.", c07 "With the clutch pulled in, the average was the shortest: 39.95 metres…", c08 "…stops had the clutch pulled in…"); the lines as recorded are in `src/episodes/ep11/vo-script.json`. Scene 1 shows three comments in the commenters' own words with "…" for omissions (the third is the criticism that Ep04 crammed too much in); the hostile comment is not shown.
 Brief as received: `docs/EP11-BRIEF.md`. It answers comments under Ep04 ("Emergency Braking 101"), which was posted whole at 2:41.
 
 ## Where this draft comes from
@@ -98,7 +98,7 @@ The client watched the preview: "it's not showing what exactly the comments were
 
 **How far the evidence goes on the follow-up comment.** The Victorian, Queensland and Western Australian guides say to pull the clutch in just before you stop. None of them gives engine braking or higher speed as the reason, so the film does not say they "teach exactly that" (an earlier draft of the line did, and was corrected before recording). The study's clutch-out stops averaged 41.51 m (35 tests) against 39.95 m clutch in (11 tests), from 100 km/h, with no margin of error; the commenter's exact sequence was not a separate test, and the film says so on screen. "Never pull the clutch first and coast" is the film's own advice and the commenter's, not a quotation from a handbook.
 
-Length: 2:57.6, 5,327 frames (limit 2:59).
+Length: 2:57.6 as previewed; 2:48.9 (5,067 frames) as delivered, after the pauses at the end were cut.
 
 **Fixes from an independent frame-by-frame review of the first preview** (the reviewer had not worked on it):
 
