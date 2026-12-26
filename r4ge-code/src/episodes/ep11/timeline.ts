@@ -58,7 +58,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 6. Two official handbooks, two moments, one thing in common; the silent beat is reading time for the quotations
   handbooks: [{beat: 'in', len: 12}, {line: 'e11_c13_handbooks'}, {beat: 'both', len: 75}],
   // The commenter's follow-up (brakes first; at higher speeds let engine braking assist, then clutch in), answered fairly
-  reply: [{beat: 'in', len: 14}, {line: 'e11_r1_added'}, {line: 'e11_r2_evidence', gap: 12}, {line: 'e11_r3_agree', gap: 14}, {beat: 'agree', len: 56}],
+  reply: [{beat: 'in', len: 14}, {line: 'e11_r1_added'}, {line: 'e11_r2_evidence', gap: 12}, {line: 'e11_r3_agree', gap: 30}, {beat: 'agree', len: 72}],
   // 7. The last line's first half over a two-row statement; the screenshot card comes in on "Sources…" and stands still; the series outro
   summary: [{beat: 'lead', len: 6}, {line: 'e11_c14_close'}, {beat: 'hold', len: HOLD_AFTER}, {beat: 'outro', len: OUTRO.LEN}],
 };
