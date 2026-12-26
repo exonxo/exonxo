@@ -79,6 +79,27 @@ A reply from the group's account says "Even MSF recommends using both brakes wit
 7. **Series rules.** The title is the red intro band over the first shot ("CLUTCH IN OR CLUTCH OUT?"), no separate title card. The end is the series outro: "RIDE SAFE." (white) and "RIDE INFORMED." (red) as its two closing lines, then Episode 1's logo page. Headlines in Archivo at width 125 (Horizon cannot be exported from Canva).
 8. **"Linked below"** becomes "in the pinned comment": links in a caption cannot be tapped.
 
+## Second cut (client's feedback, 26 December 2026)
+
+The client watched the preview: "it's not showing what exactly the comments were", and sent a follow-up comment to be answered at the end. Changes:
+
+1. **Comments in full.** The opening shows two whole comments instead of three excerpts, and each myth is now preceded by the comment it comes from (`claim1`, `claim2`, `claim3`). Words, spelling and punctuation are the commenters' own (`FULL` in `src/episodes/ep11/kit`). Left out: account names, mentions, emoji, and one insult, marked with "…".
+2. **An answer to the follow-up comment** (`reply`, after the handbooks). The comment says: at lower speeds, brakes first and clutch in right after; at higher speeds, brakes first, let engine braking assist, then clutch in as the speed drops; never pull the clutch first and coast.
+3. New lines (Captain):
+
+| Line | Scene | Text |
+|---|---|---|
+| s1 | claim1 | One comment said: press the clutch, and the bike will accelerate. |
+| s2 | claim2 | Another said: better to stall the bike than increase the braking distance. |
+| s3 | claim3 | Two more said engine braking is a must, and so is rev matching, which comes with a downshift. |
+| r1 | reply | One of you added: at higher speeds, let engine braking assist, then pull the clutch as your speed drops. |
+| r2 | reply | Some official handbooks also leave the clutch until just before you stop. But in the Quebec tests, from 100 kilometres an hour, keeping the clutch out did not give a shorter average. |
+| r3 | reply | On the main point, we agree with you. Never pull the clutch first and coast. The brakes do the real stopping. |
+
+**How far the evidence goes on the follow-up comment.** The Victorian, Queensland and Western Australian guides say to pull the clutch in just before you stop. None of them gives engine braking or higher speed as the reason, so the film does not say they "teach exactly that" (an earlier draft of the line did, and was corrected before recording). The study's clutch-out stops averaged 41.51 m (35 tests) against 39.95 m clutch in (11 tests), from 100 km/h, with no margin of error; the commenter's exact sequence was not a separate test, and the film says so on screen. "Never pull the clutch first and coast" is the film's own advice and the commenter's, not a quotation from a handbook.
+
+Length: 2:56.9 (limit 2:59).
+
 ## Dialogue (first draft; Captain only)
 
 | # | Scene | Brief | Proposed |
