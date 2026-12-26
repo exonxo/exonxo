@@ -30,6 +30,12 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 
 Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research; the version without music keeps R15 Guy's song, because the story needs it.
 
+## Checks on the second cut's half-size preview (26 December 2026)
+- Layout check on every changed scene (every 15th frame from 0:59.9 to the end): 0 failures, 0 warnings after one fix (a camera move in `roast` still had the old scene's length and crashed the last 1.5 s). The scenes before that are the first cut's.
+- 5,348 frames, none blank. Loudness -14.1 LUFS, peak -2.5 dBFS. No silence over 0.9 s.
+- Voice over everything else in the finished file: median 12 dB; lowest `a1_switch` 8.1, `v4_low` 8.4 (the taxi's horn sounds in it on purpose).
+- Not done by a person yet: listening to the voices and music, checking the map outline, a legal read.
+
 ## Checks on the first half-size preview (26 December 2026; before the second cut)
 - Layout check: 350 frames (every 15th) of 5,236, 0 failures, 0 warnings; the two closing cards stand still on purpose so they can be read.
 - No blank or flashing frames. Loudness -14.0 LUFS, peak -2.1 dBFS. No silence over a second; 1.0 s after the last word.
