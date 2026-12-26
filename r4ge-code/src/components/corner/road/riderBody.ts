@@ -4,6 +4,7 @@ import {box, gridMesh, loft, mapMesh, merge, prism} from '../../moto/views/mesh'
 import type {Mesh} from '../../moto/views/mesh';
 import {flat, gloss, matte, ring3} from '../../moto/views/Model';
 import type {Mark, Mat, SteerAxis} from '../../moto/views/Model';
+import type {RiderLook} from '../../characters/looks';
 import type {FastPart} from './fastModel';
 import {SEATING, WHO, blob, clamp, cloth, elbowOf, lerp, lerp3, rad, ring, shade, spow, tube, tubeRows, turnAbout} from './riderParts';
 import type {ChaseWho, RiderPose} from './riderParts';
@@ -86,8 +87,9 @@ const VISOR = {
   mirror: {pane: '#0E1426', lit: '#15254A', sky: '#1D4C8C', glint: '#6FD0DE'},
 } as const;
 
-export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis): FastPart[] => {
-  const {look, bike} = WHO[who];
+/** `dress` = other clothes on the same body (nyr27's guest riders); default = the rider's own look */
+export const riderBody = (who: ChaseWho, pose: RiderPose, axis: SteerAxis, dress?: RiderLook): FastPart[] => {
+  const {look: own, bike} = WHO[who], look = dress ?? own;
   const seat = SEATING[bike], B = BODY[who];
   const stiff = clamp(pose.stiff, 0, 1);
   const P: FastPart[] = [];

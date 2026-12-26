@@ -1441,6 +1441,73 @@
   "description": "Playful two-tone notification 'bloop-bling' (outro 'send this')",
   "category": "ui"
  },
+ "nyr27_breath": {
+  "file": "audio/sfx/nyr27_breath.wav",
+  "durationSec": 0.9,
+  "energyPeakSec": 0.245,
+  "peakDb": -3.0,
+  "rmsDb": -19.83,
+  "peakSec": 0.1515,
+  "description": "one breath out inside a helmet",
+  "category": "foley",
+  "episode": "nyr27"
+ },
+ "nyr27_click": {
+  "file": "audio/sfx/nyr27_click.wav",
+  "durationSec": 0.242,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -26.91,
+  "peakSec": 0.0003,
+  "description": "one click of a helmet strap's ratchet buckle",
+  "category": "foley",
+  "episode": "nyr27"
+ },
+ "nyr27_engines": {
+  "file": "audio/sfx/nyr27_engines.wav",
+  "durationSec": 42.467,
+  "energyPeakSec": 3.825,
+  "peakDb": -3.0,
+  "rmsDb": -15.85,
+  "peakSec": 0,
+  "description": "all bikes of the New Year film: start, idle, cruise, arrival, idle, away",
+  "category": "engine",
+  "episode": "nyr27",
+  "loop": false
+ },
+ "nyr27_ignition": {
+  "file": "audio/sfx/nyr27_ignition.wav",
+  "durationSec": 0.75,
+  "energyPeakSec": 0.005,
+  "peakDb": -3.0,
+  "rmsDb": -18.72,
+  "peakSec": 0.0002,
+  "description": "ignition on: key, relay, fuel pump",
+  "category": "foley",
+  "episode": "nyr27"
+ },
+ "nyr27_lamp": {
+  "file": "audio/sfx/nyr27_lamp.wav",
+  "durationSec": 0.924,
+  "energyPeakSec": 0.015,
+  "peakDb": -3.0,
+  "rmsDb": -19.12,
+  "peakSec": 0.0023,
+  "description": "a headlamp coming on in the mist",
+  "category": "impact",
+  "episode": "nyr27"
+ },
+ "nyr27_starter": {
+  "file": "audio/sfx/nyr27_starter.wav",
+  "durationSec": 0.52,
+  "energyPeakSec": 0.155,
+  "peakDb": -3.0,
+  "rmsDb": -9.11,
+  "peakSec": 0.0,
+  "description": "an electric starter turning a single-cylinder engine",
+  "category": "engine",
+  "episode": "nyr27"
+ },
  "outdoor_ambience_loop": {
   "file": "audio/sfx/outdoor_ambience_loop.wav",
   "durationSec": 20.0,

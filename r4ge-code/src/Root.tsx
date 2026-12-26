@@ -36,6 +36,9 @@ import {Episode11, Episode11Audio, EPISODE11_DEFAULTS} from './episodes/ep11/Epi
 import {EP11_DURATION} from './episodes/ep11/timeline';
 import {Ep11Cover} from './episodes/ep11/Cover';
 import {Ep12Cover} from './episodes/ep12/Cover';
+import {NewYearRide2027, NewYearRide2027Audio, NYR_DEFAULTS} from './episodes/nyr27/NewYearRide2027';
+import {Cover as NewYearRide2027Cover} from './episodes/nyr27/Cover';
+import {NYR_DURATION} from './episodes/nyr27/timeline';
 import {EP08_DURATION} from './episodes/ep08/timeline';
 import {EP06_DURATION} from './episodes/ep06/timeline';
 import {EP07_DURATION} from './episodes/ep07/timeline';
@@ -171,6 +174,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode12" component={Episode12} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
     <Composition id="Episode12Audio" component={Episode12Audio} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
     <Composition id="Ep12Cover" component={Ep12Cover} durationInFrames={1} {...VIDEO} />
+    {/* Announcement film "NEW YEAR RIDE 2027" (not an episode): npx remotion render NewYearRide2027 out/R4GE-New-Year-Ride-2027.mp4 */}
+    <Composition id="NewYearRide2027" component={NewYearRide2027} durationInFrames={NYR_DURATION} defaultProps={NYR_DEFAULTS} {...VIDEO} />
+    <Composition id="NewYearRide2027Audio" component={NewYearRide2027Audio} durationInFrames={NYR_DURATION} defaultProps={NYR_DEFAULTS} {...VIDEO} />
+    <Composition id="NewYearRide2027Cover" component={NewYearRide2027Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep11Cover" component={Ep11Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep09Meetup" lazyComponent={() => import('./episodes/ep09/devMeetup')} durationInFrames={EP09_DURATION} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />
