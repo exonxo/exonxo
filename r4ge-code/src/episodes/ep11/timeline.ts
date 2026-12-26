@@ -33,12 +33,10 @@ const wordAt = (id: string, prefix: string) => {
   return Math.round(w.startSec * FPS);
 };
 
-/** The summary card must stand perfectly still at least this long (the brief: long enough to screenshot; Ep10 used 8 s). */
-export const CARD_STILL = 246;
 /** The card slides in on "Sources…" of the last line and is still 10 frames later; the rest of that line plays over it. */
 export const CARD_IN = wordAt('e11_c14_close', 'SOURCES') - 4;
-const CARD_SETTLE = 10;
-const HOLD_AFTER = Math.max(30, CARD_STILL - (lineLen('e11_c14_close') - CARD_IN - CARD_SETTLE));
+/** The still card after the last word. The client found the 4.9 s of silence here too long (26 December 2026); with the words spoken over it the card still shows for about 5 s. */
+const HOLD_AFTER = 45;
 
 const STEPS: Record<SceneKey, Step[]> = {
   // 1. The comments under Ep04, redrawn; the red series band carries the title from frame 1
@@ -54,11 +52,11 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 4. Myths 03 and 04: the paper, the test track, the limits
   research: [{beat: 'myth', len: 40}, {line: 'e11_c06_study'}, {beat: 'track', len: 20}, {line: 'e11_c07_result'}, {beat: 'result', len: 60}, {line: 'e11_c08_limits'}, {beat: 'limits', len: 60}],
   // 5. The technique: slow motion with three insets, the timing chart, the commenter's line, the engine still running
-  technique: [{beat: 'setup', len: 24}, {line: 'e11_c09_steps'}, {line: 'e11_c10_never', gap: 8}, {beat: 'chart', len: 24}, {line: 'e11_c11_credit'}, {line: 'e11_c12_stall', gap: 8}, {beat: 'stopped', len: 40}],
-  // 6. Two official handbooks, two moments, one thing in common; the silent beat is reading time for the quotations
-  handbooks: [{beat: 'in', len: 12}, {line: 'e11_c13_handbooks'}, {beat: 'both', len: 75}],
+  technique: [{beat: 'setup', len: 24}, {line: 'e11_c09_steps'}, {line: 'e11_c10_never', gap: 8}, {beat: 'chart', len: 24}, {line: 'e11_c11_credit'}, {line: 'e11_c12_stall', gap: 8}, {beat: 'stopped', len: 22}],
+  // 6. Two official handbooks, two moments, one thing in common. From here to the end no silence is longer than about a second (client, 26 December 2026)
+  handbooks: [{beat: 'in', len: 10}, {line: 'e11_c13_handbooks'}, {beat: 'both', len: 18}],
   // The commenter's follow-up (brakes first; at higher speeds let engine braking assist, then clutch in), answered fairly
-  reply: [{beat: 'in', len: 14}, {line: 'e11_r1_added'}, {line: 'e11_r2_evidence', gap: 12}, {line: 'e11_r3_agree', gap: 30}, {beat: 'agree', len: 72}],
+  reply: [{beat: 'in', len: 8}, {line: 'e11_r1_added'}, {line: 'e11_r2_evidence', gap: 12}, {line: 'e11_r3_agree', gap: 12}, {beat: 'agree', len: 14}],
   // 7. The last line's first half over a two-row statement; the screenshot card comes in on "Sources…" and stands still; the series outro
   summary: [{beat: 'lead', len: 6}, {line: 'e11_c14_close'}, {beat: 'hold', len: HOLD_AFTER}, {beat: 'outro', len: OUTRO.LEN}],
 };

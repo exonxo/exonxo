@@ -12,8 +12,7 @@ import {bt, mix, useSF, w, type Cue} from './common';
  * matters; never a "myth busted" (no MYTH tab, no strike, no cross).
  *   1  the whole comment; the highlighter follows the Captain's words over its second bullet
  *   2  that bullet alone, and two pieces of evidence: a handbook that supports it, the tests that do not show it
- *   3  the comment's last sentences, and the one thing everyone agrees on; its last words light up silently and lead
- *      into the summary ("the brakes, for stopping")
+ *   3  the comment's last sentences, and the one thing everyone agrees on
  * The words of the comment come straight from FULL.speeds; nothing in them is changed.
  */
 const S = 'reply' as const;
@@ -30,11 +29,10 @@ const F = {
   tests: w(S, R2, 'BUT') - 10,
   bars: w(S, R2, 'TESTS') - 3,
   out: w(S, R2, 'KEEPING'),
-  limit: w(S, R2, 'NOT') - 2,
+  limit: w(S, R2, 'TESTS') + 28, // as soon as both bars stand, so that it is read under the voice
   agree: w(S, R3, 'AGREE') - 4,
   swap: w(S, R3, 'NEVER') - 3, // the evidence has had its reading time; the agreement takes its place
   never: w(S, R3, 'NEVER') + 4,
-  own: w(S, R3, 'COAST') + 6, // the comment's last words, lit in silence
 };
 
 export const CUES_REPLY: Cue[] = [
@@ -48,18 +46,15 @@ export const CUES_REPLY: Cue[] = [
   {at: F.agree, kind: 'tick'},
   {at: F.swap, kind: 'whoosh'},
   {at: F.never + 4, kind: 'done'},
-  {at: F.own, kind: 'tick'},
 ];
 
 // ---------- the comment, with a highlighter that follows the spoken words ----------
-/** For each highlight group, the frame at which each of its words is lit, in the comment's own word order; groups 2 and 3 are spoken. */
+/** For each highlight group, the frame at which each of its words is lit, in the comment's own word order; only the spoken groups, 2 and 3, are lit. */
 const LIT: Record<number, number[]> = {
   // let | engine braking assist, then clutch in as | your speed drops
   2: [...['LET', 'ENGINE', 'BRAKING', 'ASSIST', 'THEN', 'CLUTCH'].map((p) => w(S, R1, p, 7)), w(S, R1, 'CLUTCH') + 7, ...['AS', 'YOUR', 'SPEED', 'DROPS'].map((p) => w(S, R1, p, 15))],
   // NEVER pull the clutch first and coast (not before the card shows it)
   3: ['NEVER', 'PULL', 'THE', 'CLUTCH', 'FIRST', 'AND', 'COAST'].map((p, i) => Math.max(w(S, R3, p, 8), F.swap + 8 + i * 2)),
-  // your | brakes do the real stopping
-  4: [0, 1, 2, 3, 4, 5].map((i) => F.own + i * 2),
 };
 /** The same rows with every lit phrase cut into words, so that each word has its own highlight group; punctuation that touches the end of a phrase is marked with it (as in Said.tsx). */
 const {rows: ROWS, at: LIT_AT} = (() => {

@@ -184,84 +184,84 @@ the engine from stalling,
 so you can move again.
 
 41
-00:01:58,677 --> 00:02:00,767
+00:01:58,010 --> 00:02:00,100
 Official handbooks
 differ on the moment.
 
 42
-00:02:00,807 --> 00:02:03,137
+00:02:00,140 --> 00:02:02,470
 Ontario's says clutch
 in as you brake.
 
 43
-00:02:03,177 --> 00:02:06,617
+00:02:02,510 --> 00:02:05,950
 Victoria's, in Australia,
 says just before you stop.
 
 44
-00:02:06,657 --> 00:02:08,887
+00:02:05,990 --> 00:02:08,220
 Every one of them
 says: both brakes.
 
 45
-00:02:11,677 --> 00:02:14,297
+00:02:08,910 --> 00:02:11,530
 One of you added:
 at higher speeds,
 
 46
-00:02:14,447 --> 00:02:18,536
+00:02:11,680 --> 00:02:15,769
 let engine braking assist, then
 pull the clutch as your speed
 
 47
-00:02:18,576 --> 00:02:19,337
+00:02:15,809 --> 00:02:16,570
 drops.
 
 48
-00:02:19,377 --> 00:02:22,887
+00:02:16,610 --> 00:02:20,120
 Some official handbooks also
 leave the clutch until just
 
 49
-00:02:22,927 --> 00:02:23,957
+00:02:20,160 --> 00:02:21,190
 before you stop.
 
 50
-00:02:23,997 --> 00:02:27,827
+00:02:21,230 --> 00:02:25,060
 But in the Quebec tests,
 from 100 kilometres an hour,
 
 51
-00:02:27,887 --> 00:02:31,357
+00:02:25,120 --> 00:02:28,590
 keeping the clutch out did
 not give a shorter average.
 
 52
-00:02:32,197 --> 00:02:34,647
+00:02:28,830 --> 00:02:31,280
 On the main point,
 we agree with you.
 
 53
-00:02:34,837 --> 00:02:37,607
+00:02:31,470 --> 00:02:34,240
 Never pull the clutch
 first and coast.
 
 54
-00:02:40,030 --> 00:02:42,290
+00:02:34,730 --> 00:02:36,990
 Engine braking is
 useful for slowing down.
 
 55
-00:02:42,370 --> 00:02:44,710
+00:02:37,070 --> 00:02:39,410
 In an emergency, the
 brakes do the stopping.
 
 56
-00:02:44,750 --> 00:02:46,620
+00:02:39,450 --> 00:02:41,320
 Sources are in the
 pinned comment.
 
 57
-00:02:46,660 --> 00:02:48,480
+00:02:41,360 --> 00:02:43,180
 Practise with a
 qualified instructor.
