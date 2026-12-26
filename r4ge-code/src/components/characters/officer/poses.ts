@@ -1,12 +1,12 @@
 import type {OfficerPose, OfficerProps} from '../Officer';
 import {V, add, angleOf, lerp, mul, sub} from '../parts/geom';
 import {solveArm} from './rig';
-import {clamp} from './shade';
+import {clamp, smooth} from './shade';
 
 /** Fingers index, middle, ring, little: 0 = straight, 1 = closed. `thumb` 0 = tucked, 1 = out. `roll` 0 = back of the hand to us, 1 = palm to us. */
 export type HandShape = {c: readonly [number, number, number, number]; thumb: number; spread: number; roll: number};
 /** `to` = wrist (cm, x from the centre line, y up negative); `e` = elbow: 1 full bend outwards, 0 pointing at us, -1 inwards; `wr` = wrist bend (deg). */
-export type ArmP = {to: V; e: number; hand: HandShape; wr: number; hs: number; z: number};
+export type ArmP = {to: V; e: number; hand: HandShape; wr: number; hs: number; z: number; /** a blend: the elbow glides between the two poses' own elbows (`w` 1) or the arm swings out (`w` 0) */ mix?: {p: ArmP; q: ArmP; t: number; w: number}};
 export type Pose = {a: ArmP; b: ArmP; lean: number; yaw: number; turn: number; tilt: number; pitch: number; sh: number; hip: number};
 
 const H = {
@@ -65,8 +65,14 @@ const mixHand = (p: HandShape, q: HandShape, t: number): HandShape => ({
 const mixArm = (p: ArmP, q: ArmP, t: number): ArmP => {
   // the hand travels on a slight arc in front of the body, not on a ruler line
   const far = Math.hypot(q.to[0] - p.to[0], q.to[1] - p.to[1]);
-  const arc = Math.sin(Math.PI * t) * far * 0.1 * Math.sign(p.to[0] + q.to[0] || 1);
-  return {to: add([lerp(p.to[0], q.to[0], t), lerp(p.to[1], q.to[1], t)], mul([1, 0], arc)), e: lerp(p.e, q.e, t), hand: mixHand(p.hand, q.hand, t), wr: lerp(p.wr, q.wr, t), hs: lerp(p.hs, q.hs, t), z: t < 0.5 ? Math.max(p.z, q.z) : q.z};
+  const side = (p.to[0] + q.to[0] || 1) < 0 ? -1 : 1;
+  const fa = (r: ArmP) => { const o = solveArm(side, [side * 20, -139.6], r.to, r.e); return angleOf(sub(o.W, o.E)); };
+  const apart = Math.abs(((((fa(q) - fa(p)) % 360) + 540) % 360) - 180);
+  // elbow on the same side in both poses: it glides across, and a forearm that turns right over folds in front of the
+  // body on the way. Elbow outside in one and low in the other (an arm raised sideways): the arm swings out.
+  const w = p.e * q.e > 0 ? 1 : 0;
+  const arc = Math.sin(Math.PI * t) * side * (w ? -13 * smooth((apart - 110) / 50) : far * 0.1);
+  return {to: add([lerp(p.to[0], q.to[0], t), lerp(p.to[1], q.to[1], t)], mul([1, 0], arc)), e: lerp(p.e, q.e, t), hand: mixHand(p.hand, q.hand, t), wr: lerp(p.wr, q.wr, t), hs: lerp(p.hs, q.hs, t), z: t < 0.5 ? Math.max(p.z, q.z) : q.z, mix: {p, q, t, w}};
 };
 /** The same arm steered to another place: `k` 0..1 from the pose's own arm. */
 export const reachArm = (s: 1 | -1, p: ArmP, r: {to: readonly [number, number]; elbow?: number; dir?: number; k?: number}): ArmP => {

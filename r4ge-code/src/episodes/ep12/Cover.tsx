@@ -21,11 +21,11 @@ const F = 11;
 const TOP = 640;
 const BASE = 1600; // the charcoal foot, as on every cover
 /** feet so that the head sits at (x, y) */
-const HEAD = {officer: {x: 922, y: 905, s: 7.4}, r15: {x: 204, y: 945, s: 7.6}, classic: {x: 474, y: 812, s: 6.3}};
+const HEAD = {officer: {x: 922, y: 905, s: 7.4}, r15: {x: 212, y: 978, s: 7.6}, classic: {x: 528, y: 826, s: 6.4}};
 const feet = (h: {x: number; y: number; s: number}, headY: number) => `translate(${h.x} ${h.y - headY * h.s}) scale(${h.s})`;
 /** the lightning edge between his red half and the officer's black half */
 const SPLIT = 'M 760 620 L 668 830 L 742 850 L 640 1120 L 742 1140 L 600 1700 L 1100 1700 L 1100 620 Z';
-const UNIT = {x: 470, y: 1436, r: 172};
+const UNIT = {x: 372, y: 1444, r: 172};
 
 export const Ep12Cover: React.FC = () => {
   const on = {x: HEAD.r15.x + 106, y: HEAD.r15.y + 26, r: 62}; // the unit on his helmet
@@ -47,13 +47,13 @@ export const Ep12Cover: React.FC = () => {
         <g transform={feet(HEAD.r15, frontAnchors(R15_GUY).headY)}>
           <RiderFront look={R15_GUY} frame={F} pose="idle" headTurn={0.1} headTilt={-5} shrug={0.7} tic={false} contactShadow={false} reach={{a: {to: [-12, -103], k: 1, hand: 'open', habs: 172, hs: 1.1, z: 2}, b: {to: [13, -103], k: 1, hand: 'open', habs: 186, hs: 1.1, z: 2}}} />
         </g>
-        {/* the magnifier: a ring round the unit on the helmet, its cone, the unit large */}
-        <path d={`M ${on.x - on.r} ${on.y + 6} L ${UNIT.x - UNIT.r} ${UNIT.y - 14} L ${UNIT.x + UNIT.r} ${UNIT.y - 14} L ${on.x + on.r} ${on.y + 6} Z`} fill="#FFFFFF" opacity={0.34} />
+        {/* the magnifier: a ring round the unit on the helmet, two lines down to the unit drawn large */}
+        {[[POST.ink, 20], ['#FFFFFF', 9]].map(([c, w]) => <path key={c} d={`M ${on.x - on.r} ${on.y + 14} L ${UNIT.x - UNIT.r - 6} ${UNIT.y - 40} M ${on.x + on.r - 6} ${on.y + 26} L ${UNIT.x + 150} ${UNIT.y - 96}`} fill="none" stroke={String(c)} strokeWidth={w} />)}
         <circle cx={on.x} cy={on.y} r={on.r} fill="none" stroke={POST.ink} strokeWidth={20} />
         <circle cx={on.x} cy={on.y} r={on.r} fill="none" stroke="#FFFFFF" strokeWidth={10} />
         {/* the officer is mirrored: he points at the side of the helmet that carries the unit */}
         <g transform={`translate(${HEAD.officer.x} ${HEAD.officer.y + 161 * HEAD.officer.s}) scale(${-HEAD.officer.s} ${HEAD.officer.s})`}>
-          <Officer frame={F} pose="point" mood="angry" mouth={1} shadow={false} />
+          <Officer frame={F} pose="point" mood="angry" mouth={1} shadow={false} reach={{to: [47, -156], elbow: -0.42, dir: -3}} />
         </g>
       </svg>
       <AbsoluteFill style={{top: BASE, height: 1920 - BASE, background: POST.charcoal, borderTop: `14px solid ${POST.ink}`, overflow: 'hidden'}}><WordmarkWall /></AbsoluteFill>

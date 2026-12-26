@@ -46,7 +46,7 @@ const Sheet: React.FC = () => {
         {POSES.map((p, i) => body(i % 6, Math.floor(i / 6), p.toUpperCase(), <g transform={`translate(${DX[p] ?? 0} 0)`}><Officer frame={f} pose={p} mood={MOODS[p] ?? 'stern'} mouth={TALK[p] ?? 0} /></g>))}
         {body(3, 1, 'BACK', <Officer frame={f} pose="stand" view="back" />)}
         {body(4, 1, 'BACK · HIPS', <Officer frame={f} pose="hips" view="back" />)}
-        {body(5, 1, 'WITH R15 GUY', <g transform="scale(0.8)"><g transform="translate(-34 0)"><Officer frame={f} pose="point" mood="angry" mouth={0.6} /></g><g transform="translate(46 0)"><RiderFront look={R15_GUY} frame={f} pose="idle" /></g></g>)}
+        {body(5, 1, 'WITH R15 GUY', <g transform="scale(0.8)"><g transform="translate(-48 0)"><Officer frame={f} pose="point" mood="angry" mouth={0.6} /></g><g transform="translate(54 0)"><RiderFront look={R15_GUY} frame={f} pose="idle" /></g></g>)}
       </svg>
       {/* blends: every 1/6 of the way from one pose to the next */}
       <svg x={0} y={2320} width={W} height={680} viewBox={`0 0 ${W} 680`} style={{position: 'absolute', top: 2320, left: 0}}>
@@ -72,5 +72,19 @@ const Close: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const Dev: React.FC = () => (useCurrentFrame() >= 200 ? <Close /> : <Sheet />);
+/** Blends that cross the body: eight steps each, to catch a hand that pops. */
+const PAIRS: [OfficerPose, OfficerPose][] = [['stand', 'stop'], ['explain', 'smirk'], ['explain', 'count'], ['point', 'count'], ['stand', 'hips']];
+const Blends: React.FC = () => {
+  const f = useCurrentFrame() + 11;
+  return (
+    <AbsoluteFill style={{background: '#F3EEE2'}}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        {PAIRS.map(([a, b], r) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <Cell key={`${a}${i}`} x={i * 300 + 4} y={r * 600 + 4} w={292} h={592} s={3} cy={-128} label={i === 0 ? a.toUpperCase() : i === 7 ? b.toUpperCase() : ' '}><Officer frame={f + i} poseFrom={a} pose={b} poseMix={i / 7} mood="calm" /></Cell>
+        )))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+const Dev: React.FC = () => (useCurrentFrame() >= 250 ? <Blends /> : useCurrentFrame() >= 200 ? <Close /> : <Sheet />);
 registerRoot(() => <Composition id="Dev" component={Dev} durationInFrames={300} fps={30} width={W} height={H} />);

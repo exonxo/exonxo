@@ -38,6 +38,7 @@ type Pt = {x: number; y: number};
 type Foot = {dx: number; up: number};
 export type Stride = Pt & {l: Foot; r: Foot; bob: number; on: boolean};
 const REST: Foot = {dx: 0, up: 0};
+const standing = (p: Pt): Stride => ({x: p.x, y: p.y, l: REST, r: REST, bob: 0, on: false});
 /**
  * Real steps from p to q between frames a and b: n steps and one closing step. The standing foot never moves on the
  * ground, the other swings past it, the body travels over both. `lead` = which foot goes first (-1 = viewer's left). s = px per cm.
@@ -89,21 +90,25 @@ export const Stepping: React.FC<{st: Stride; s: number; hipY: number; children: 
     </>,
   );
 };
-/** R15 Guy's bike exactly as the stage parks it (kit/Stage.tsx, R15_SPOT), for the shot in which the Captain walks between him and the bike */
+/** where the stage parks R15 Guy's bike: MUST equal R15_SPOT in kit/Stage.tsx (not exported there) */
+const BIKE_AT = {x: 394, y: 1326};
+/** his bike exactly as the stage draws it, for the shot in which the Captain walks between him and the bike */
 const HisBike: React.FC = React.memo(() => (
-  <g transform={`translate(${412 - (BIKE.r15.wheelbase / 2) * sc(1326)} 1326) scale(${sc(1326)})`}><SideStand /><Motorcycle variant="r15" frame={0} bob={0} speed={0} headlight={false} /></g>
+  <g transform={`translate(${BIKE_AT.x - (BIKE.r15.wheelbase / 2) * sc(BIKE_AT.y)} ${BIKE_AT.y}) scale(${sc(BIKE_AT.y)})`}><SideStand /><Motorcycle variant="r15" frame={0} bob={0} speed={0} headlight={false} /></g>
 ));
 HisBike.displayName = 'HisBike';
 export const hipOf = (look: typeof CAP) => skelOf(look).hipY;
 export const OFFICER_HIP = -92;
 
+/** where everybody stands at the freeze of scene 1 (Argue.tsx) */
+const START = {officer: {x: MARKS.officer.x - 32, y: MARKS.officer.y}, r15: {x: MARKS.r15.x, y: MARKS.r15.y}, classic: {x: MARKS.classic.x + 14, y: MARKS.classic.y}, captain: {x: MARKS.captain.x + 14, y: MARKS.captain.y}};
 /* ================================================================ where they stand once the Captain is between them (Roast.tsx starts from here) ================================================================ */
 const M = MARKS;
 export const SPOT = {
-  officer: {x: M.officer.x - 42, y: M.officer.y},
-  captain: {x: (M.officer.x + M.r15.x) / 2 + 32, y: M.r15.y - 8},
-  r15: {x: M.r15.x + 78, y: M.r15.y},
-  classic: {x: M.classic.x + 58, y: M.classic.y},
+  officer: START.officer,
+  captain: {x: (M.officer.x + M.r15.x) / 2 + 50, y: M.r15.y - 8},
+  r15: {x: M.r15.x + 92, y: M.r15.y},
+  classic: {x: M.classic.x + 72, y: M.classic.y},
 };
 
 /** the shot that puts somebody's head at frame point (sx, sy) once they stand at SPOT */
@@ -150,7 +155,7 @@ const ROOM: [number, number] = [THERE - 25, THERE - 5];
 const L = (name: string, chip: string, src: string, c: keyof typeof CLASS, at: number, out: number): Row => ({name, chip, src, color: CLASS[c].color, ink: CLASS[c].ink, at, out});
 const LOUD = [L('LOUD MUSIC', CLASS.red.label, 'DRIVING REGULATION 5(10)', 'red', W('i3_missed', 'MUSIC'), CUT.ask)];
 const THREE = [
-  L('OWNING', CLASS.green.label, 'NO BAN FOUND', 'green', W('i5_court', 'OWNING'), CUT.wide),
+  L('OWNING', 'NO BAN FOUND', 'NOT THE SAME AS USING IT', 'green', W('i5_court', 'OWNING'), CUT.wide),
   L('EARPHONES', CLASS.red.label, 'WEST BENGAL RULE 218(2)', 'red', W('i5_court', 'EARPHONES'), CUT.wide),
   L('HELMET SPEAKER', CLASS.amber.label, 'NO COURT RULING FOUND', 'amber', W('i5_court', 'HELMET'), CUT.wide),
 ];
@@ -171,7 +176,7 @@ export const BackScene: React.FC = () => {
 
   /* -------------------------------------------------- the camera */
   // scene 1 ends on R15 Guy's intercom (Argue.tsx, `unit`); from there back to all four, then slowly closer while the Captain walks
-  const unit: Shot = {x: M.r15.x + 40, y: 916, z: 3.42};
+  const unit: Shot = {x: M.r15.x + 40, y: 919.8, z: 3.27};
   const all: Shot = {x: 545, y: 985, z: 1.06}, two: Shot = {x: mix(SPOT.officer.x, SPOT.r15.x, 0.5) + 28, y: 955, z: 1.3};
   const medL: Shot = {x: mix(SPOT.officer.x, SPOT.captain.x, 0.5), y: 930, z: 1.95};
   const medR: Shot = {x: mix(SPOT.captain.x, SPOT.r15.x, 0.52), y: 930, z: 1.95};
@@ -183,7 +188,7 @@ export const BackScene: React.FC = () => {
     : mixShot({...two, z: 1.36}, onHead('r15', 1.9, 610, 700), ramp(f, I7.from - 8, I7.from + 14, EASE.inOut));
 
   /* -------------------------------------------------- the Captain */
-  const walk = stride(f, GO, THERE, M.captain, SPOT.captain, 4, -1, M.captain.s);
+  const walk = stride(f, GO, THERE, START.captain, SPOT.captain, 4, -1, M.captain.s);
   const capTurn = tr(f, [[0, -0.3], [GO, -0.85, 8], [THERE - 8, -0.2, 10], [W('i1_moment', 'MOMENT') - 2, 0.35, 9], [CUT.medium - 1, -0.75, 1], [I3.from - 6, 0.75, 11], [W('i3_missed', 'OFFICER') - 4, -0.7, 10], [W('i3_missed', 'SIGNAL') + 14, 0.55, 12], [CUT.wide - 1, -0.7, 1], [W('i6_stop', 'YOU') + 2, 0.6, 12]]);
   const capNod = nods(f, [W('i1_moment', 'SIR'), W('i2_shouting', 'FIRST'), W('i2_shouting', 'STOP'), W('i2_shouting', 'SHOUTING'), W('i3_missed', 'SECOND'), W('i3_missed', 'MUSIC'), W('i3_missed', 'LOUD'), W('i3_missed', 'MISSED'), W('i3_missed', 'SIGNAL'), W('i6_stop', 'STOP') + 6], 0.34) + nods(f, [CALM.from + 5], 0.22, 22);
   // both hands up at chest height, one open palm to each side; they press down twice on the words, then one hand at a time
@@ -202,15 +207,14 @@ export const BackScene: React.FC = () => {
   /* -------------------------------------------------- the officer */
   const calm = ramp(f, CALM.from - 14, end(CALM) - 2, EASE.inOut);
   const breath = Math.sin(ramp(f, CALM.from - 6, end(CALM) + 10, (x) => x) * Math.PI);
-  const offStep = stride(f, ROOM[0], ROOM[1], M.officer, SPOT.officer, 1, -1, M.officer.s, 5);
   const officer: OfficerCast & {pose: OfficerPose} = {
-    ...arms<OfficerPose>(f, [[0, 'shout'], [THERE - 22, 'hips', 13], [CALM.from - 8, 'stand', 20], [I5.from - 6, 'explain', 12], [W('i5_court', 'EARPHONES') - 8, 'count', 12], [W('i5_court', 'SPEAKER') + 2, 'explain', 13], [CUT.wide - 14, 'stand', 12], [W('i6_stop', 'SIGNAL') - 13, 'stop', 12], [W('i7_sorry', 'SIR') + 2, 'stand', 14]]),
+    ...arms<OfficerPose>(f, [[0, 'shout'], [THERE - 31, 'hips', 13], [CALM.from - 8, 'stand', 20], [I5.from - 6, 'explain', 12], [W('i5_court', 'EARPHONES') - 8, 'count', 12], [W('i5_court', 'SPEAKER') + 2, 'explain', 13], [CUT.wide - 14, 'stand', 12], [W('i6_stop', 'SIGNAL') - 13, 'stop', 12], [W('i7_sorry', 'SIR') + 2, 'stand', 14]]),
     mouth: officerMouth(SCENES.back.from + f),
     moodFrom: 'angry', mood: 'calm', moodMix: calm,
     headTurn: tr(f, [[0, 0.6], [THERE - 20, 0.75, 10], [CUT.officer - 1, 0.25, 1], [W('i5_court', 'EARPHONES') - 3, 0.05, 10], [W('i5_court', 'YOUR') - 3, 0.5, 11], [W('i5_court', 'FOR') - 4, 0.1, 12], [CUT.wide - 1, 0.6, 1]]),
-    headTilt: tr(f, [[0, 3], [THERE - 22, 0, 12], [CALM.from, -3, 16], [CUT.officer - 1, 2, 1], [W('i5_court', 'SPEAKER'), 6, 12], [W('i5_court', 'FOR') - 2, -2, 12], [CUT.wide - 1, 0, 1]]),
+    headTilt: tr(f, [[0, 3], [THERE - 31, 0, 12], [CALM.from, -3, 16], [CUT.officer - 1, 2, 1], [W('i5_court', 'SPEAKER'), 6, 12], [W('i5_court', 'FOR') - 2, -2, 12], [CUT.wide - 1, 0, 1]]),
     headPitch: 0.16 * calm - 0.3 * breath + nods(f, [W('i5_court', 'NOT'), W('i5_court', 'BANNED'), W('i5_court', 'COURT'), W('i5_court', 'NOT', 14), W('i5_court', 'ROADSIDE'), W('i6_stop', 'SIGNAL'), W('i6_stop', 'STOP'), W('i7_sorry', 'SORRY') + 6], 0.3),
-    lean: tr(f, [[0, 9], [THERE - 22, 3, 13], [CALM.from - 8, 0, 20]]) - 1.6 * breath,
+    lean: tr(f, [[0, 5], [THERE - 31, 2, 13], [CALM.from - 8, 0, 20]]) - 1.6 * breath,
   };
 
   /* -------------------------------------------------- R15 Guy */
@@ -218,14 +222,14 @@ export const BackScene: React.FC = () => {
   const ground = tr(f, [[0, 0], [W('i3_missed', 'LOUD') + 7, 0.95, 13], [CUT.ask - 1, 0.1, 1]]);
   const bow = tr(f, [[0, 0], [I7.from - 1, 1, 12]]);
   const r15: RiderCast & {pose: ArmPose} = {
-    ...arms<ArmPose>(f, [[0, 'shrug'], [THERE - 26, 'idle', 13], [I7.from - 3, 'scolded', 12]]),
+    ...arms<ArmPose>(f, [[0, 'handsOnHips'], [W('i3_missed', 'LOUD') + 5, 'idle', 14], [I7.from - 3, 'scolded', 12]]),
     mood: 'neutral',
     headTurn: tr(f, [[0, -0.42], [THERE - 16, -0.8, 10], [I3.from + 8, -0.55, 10], [W('i3_missed', 'LOUD') + 7, 0.12, 14], [CUT.ask - 1, -0.42, 1], [CUT.wide - 1, -0.6, 1], [I7.from, -0.2, 12]]),
     headPitch: ground + 0.6 * bow + nods(f, [CALM.from + 9], 0.25, 22) + nods(f, [W('i4_itself', 'BUT'), W('i4_itself', 'INTERCOM'), W('i7_sorry', 'SIR'), W('i7_sorry', 'SORRY')], 0.22),
     headTilt: tr(f, [[0, 2], [W('i3_missed', 'LOUD') + 9, 8, 14], [CUT.ask - 1, -2, 1], [W('i4_itself', 'ITSELF') - 2, 7, 10], [CUT.wide - 1, 0, 1]]),
     shrug: tr(f, [[0, 0], [W('i3_missed', 'MISSED') + 5, -0.35, 14], [CUT.ask - 1, 0.1, 1], [I7.from, 0, 10]]),
     tic: false, energy: f < I7.from ? 1 : 0.5,
-    reach: {b: {to: [40, -129], k: tr(f, [[0, 0], [W('i4_itself', 'THE') - 8, 1, 13], [CUT.officer, 0, 1]]), hand: 'point', habs: 104, hs: 1.02, elbow: -1}},
+    reach: {b: {to: [45, -128], k: tr(f, [[0, 0], [W('i4_itself', 'THE') - 8, 1, 13], [CUT.officer, 0, 1]]), hand: 'point', habs: 104, hs: 1.02, elbow: -1}},
   };
 
   const classic: RiderCast & {pose: ArmPose} = {
@@ -241,12 +245,12 @@ export const BackScene: React.FC = () => {
   return (
     <AbsoluteFill>
       {f <= GO ? (
-        <Stage frame={t} shot={shot} grey={grey} cast={{officer, r15, classic, captain}} />
+        <Stage frame={t} shot={shot} grey={grey} cast={{officer: {...officer, ...START.officer}, r15: {...r15, ...START.r15}, classic: {...classic, ...START.classic}, captain: {...captain, ...START.captain}}} />
       ) : f < CUT.medium ? (
         // the walk: the same stage, but the four are drawn here so that the Captain passes in front of the two riders and behind the bike
         <Stage frame={t} shot={shot} bike={false} cast={{officer: {hide: true}, r15: {hide: true}, classic: {hide: true}, captain: {hide: true}}}>
-          <Stepping st={{...M.classic, l: REST, r: REST, bob: 0, on: false}} s={M.classic.s} hipY={hipOf(CLASSIC_GUY)}><RiderFront {...classic} look={CLASSIC_GUY} frame={t} /></Stepping>
-          <Stepping st={offStep} s={M.officer.s} hipY={OFFICER_HIP}><Officer {...officer} frame={t} /></Stepping>
+          <Stepping st={standing(START.classic)} s={M.classic.s} hipY={hipOf(CLASSIC_GUY)}><RiderFront {...classic} look={CLASSIC_GUY} frame={t} /></Stepping>
+          <Stepping st={standing(START.officer)} s={M.officer.s} hipY={OFFICER_HIP}><Officer {...officer} frame={t} /></Stepping>
           <Stepping st={r15Step} s={M.r15.s} hipY={hipOf(R15_GUY)}><RiderFront {...r15} look={R15_GUY} frame={t} /></Stepping>
           <Stepping st={walk} s={M.captain.s} hipY={hipOf(CAP)}><RiderFront {...captain} look={CAP} frame={t} /></Stepping>
           <HisBike />

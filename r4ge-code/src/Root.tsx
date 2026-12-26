@@ -35,6 +35,7 @@ import {EP12_DURATION} from './episodes/ep12/timeline';
 import {Episode11, Episode11Audio, EPISODE11_DEFAULTS} from './episodes/ep11/Episode11';
 import {EP11_DURATION} from './episodes/ep11/timeline';
 import {Ep11Cover} from './episodes/ep11/Cover';
+import {Ep12Cover} from './episodes/ep12/Cover';
 import {EP08_DURATION} from './episodes/ep08/timeline';
 import {EP06_DURATION} from './episodes/ep06/timeline';
 import {EP07_DURATION} from './episodes/ep07/timeline';
@@ -169,6 +170,7 @@ export const RemotionRoot: React.FC = () => (
     {/* Ep12 "Can Traffic Police Fine You for Using an Intercom?": npx remotion render Episode12 out/R4GE-Code-Ep12.mp4 */}
     <Composition id="Episode12" component={Episode12} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
     <Composition id="Episode12Audio" component={Episode12Audio} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
+    <Composition id="Ep12Cover" component={Ep12Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep11Cover" component={Ep11Cover} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep09Meetup" lazyComponent={() => import('./episodes/ep09/devMeetup')} durationInFrames={EP09_DURATION} {...VIDEO} />
     <Composition id="Short02Audio" component={Short02Audio} durationInFrames={SHORT02_DURATION} defaultProps={SHORT02_DEFAULTS} {...VIDEO} />

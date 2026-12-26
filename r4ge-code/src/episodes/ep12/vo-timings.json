@@ -20,16 +20,16 @@
     {
      "text": "SWITCH",
      "startSec": 0.6,
-     "endSec": 0.995
+     "endSec": 0.85
     },
     {
      "text": "IT",
-     "startSec": 0.995,
-     "endSec": 1.202
+     "startSec": 0.85,
+     "endSec": 1.0
     },
     {
      "text": "OFF!",
-     "startSec": 1.202,
+     "startSec": 1.0,
      "endSec": 1.41
     }
    ],
@@ -204,27 +204,27 @@
    "words": [
     {
      "text": "DON'T",
-     "startSec": 0.01,
-     "endSec": 0.391
+     "startSec": 0.05,
+     "endSec": 0.3
     },
     {
      "text": "TEACH",
-     "startSec": 0.391,
-     "endSec": 0.691
+     "startSec": 0.34,
+     "endSec": 0.58
     },
     {
      "text": "ME",
-     "startSec": 0.691,
-     "endSec": 1.018
+     "startSec": 0.58,
+     "endSec": 0.72
     },
     {
      "text": "THE",
-     "startSec": 1.018,
-     "endSec": 1.236
+     "startSec": 0.72,
+     "endSec": 0.81
     },
     {
      "text": "LAW!",
-     "startSec": 1.236,
+     "startSec": 0.82,
      "endSec": 1.59
     }
    ],

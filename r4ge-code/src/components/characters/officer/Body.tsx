@@ -1,6 +1,6 @@
 import React from 'react';
 import {CONTOUR, DETAIL, INK} from '../parts/ink';
-import {V, add, angleOf, len, lerp, mul, norm, perpCW, sub} from '../parts/geom';
+import {V, add, angleOf, len, lerp, lerpV, mul, norm, perpCW, sub} from '../parts/geom';
 import type {ArmP} from './poses';
 import {solveArm} from './rig';
 import {Hand} from './Hand';
@@ -191,7 +191,13 @@ export const Vest: React.FC<BodyP> = (q) => {
 };
 
 export type ArmRig = {s: 1 | -1; S: V; E: V; W: V; p: ArmP};
-export const solve = (s: 1 | -1, sh: V, p: ArmP): ArmRig => ({s, S: sh, p, ...solveArm(s, sh, p.to, p.e)});
+const joints = (s: 1 | -1, sh: V, p: ArmP): {E: V; W: V} => {
+  const own = solveArm(s, sh, p.to, p.e);
+  if (!p.mix || p.mix.w <= 0) return own;
+  const a = joints(s, sh, p.mix.p), b = joints(s, sh, p.mix.q);
+  return {W: own.W, E: lerpV(own.E, lerpV(a.E, b.E, p.mix.t), p.mix.w)};
+};
+export const solve = (s: 1 | -1, sh: V, p: ArmP): ArmRig => ({s, S: sh, p, ...joints(s, sh, p)});
 
 export const SleeveArm: React.FC<{r: ArmRig; uid: string}> = ({r, uid}) => {
   const id = `${uid}-sl${r.s}`;

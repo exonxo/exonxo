@@ -182,7 +182,7 @@ export const ThreeScene: React.FC = () => {
               <RiderFront
                 look={CLASSIC_GUY} frame={f} contactShadow={false} mood="deadpan"
                 poseFrom={pointing ? 'shrug' : 'idle'} pose={pointing ? 'idle' : 'shrug'} poseMix={pointing ? toPoint : toShrug}
-                reach={{a: {to: [-45, -104], k: toPoint, hand: 'point', habs: 0, hs: 1.12, z: 2}}}
+                reach={{a: {to: [-48, -100], k: toPoint, hand: 'point', habs: 0, hs: 1.12, z: 2}}}
                 headTurn={lerp(-0.12, -0.34, toPoint)} headTilt={2 * Math.sin((f - RISE) / 9)} headPitch={lerp(0, 0.45, toPoint)}
               />
             </g>
