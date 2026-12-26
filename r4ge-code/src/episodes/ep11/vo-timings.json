@@ -113,6 +113,71 @@
    "matchScore": 0.914
   },
   {
+   "id": "e11_s1_accelerate",
+   "file": "audio/vo/e11_s1_accelerate.wav",
+   "durationSec": 3.83,
+   "durationFrames": 115,
+   "words": [
+    {
+     "text": "ONE",
+     "startSec": 0.01,
+     "endSec": 0.148
+    },
+    {
+     "text": "COMMENT",
+     "startSec": 0.148,
+     "endSec": 0.568
+    },
+    {
+     "text": "SAID:",
+     "startSec": 0.568,
+     "endSec": 0.88
+    },
+    {
+     "text": "PRESS",
+     "startSec": 1.25,
+     "endSec": 1.47
+    },
+    {
+     "text": "THE",
+     "startSec": 1.47,
+     "endSec": 1.65
+    },
+    {
+     "text": "CLUTCH,",
+     "startSec": 1.65,
+     "endSec": 2.01
+    },
+    {
+     "text": "AND",
+     "startSec": 2.38,
+     "endSec": 2.807
+    },
+    {
+     "text": "THE",
+     "startSec": 2.807,
+     "endSec": 2.987
+    },
+    {
+     "text": "BIKE",
+     "startSec": 2.987,
+     "endSec": 3.1
+    },
+    {
+     "text": "WILL",
+     "startSec": 3.1,
+     "endSec": 3.34
+    },
+    {
+     "text": "ACCELERATE.",
+     "startSec": 3.34,
+     "endSec": 3.79
+    }
+   ],
+   "whisperText": "One comment said, press the clutch and the bike will accelerate.",
+   "matchScore": 1.0
+  },
+  {
    "id": "e11_c02_disconnect",
    "file": "audio/vo/e11_c02_disconnect.wav",
    "durationSec": 9.65,
@@ -131,11 +196,11 @@
     {
      "text": "CLUTCH",
      "startSec": 0.396,
-     "endSec": 0.643
+     "endSec": 0.622
     },
     {
      "text": "DISCONNECTS",
-     "startSec": 0.643,
+     "startSec": 0.622,
      "endSec": 1.198
     },
     {
@@ -216,31 +281,31 @@
     {
      "text": "LOSING",
      "startSec": 5.91,
-     "endSec": 6.051
+     "endSec": 6.039
     },
     {
      "text": "ENGINE",
-     "startSec": 6.051,
-     "endSec": 6.411
+     "startSec": 6.039,
+     "endSec": 6.399
     },
     {
      "text": "BRAKING",
-     "startSec": 6.411,
-     "endSec": 6.831
+     "startSec": 6.399,
+     "endSec": 6.819
     },
     {
      "text": "AND",
-     "startSec": 6.831,
-     "endSec": 7.079
+     "startSec": 6.819,
+     "endSec": 7.051
     },
     {
      "text": "GAINING",
-     "startSec": 7.079,
-     "endSec": 7.499
+     "startSec": 7.051,
+     "endSec": 7.471
     },
     {
      "text": "SPEED",
-     "startSec": 7.499,
+     "startSec": 7.471,
      "endSec": 7.96
     },
     {
@@ -330,6 +395,76 @@
     }
    ],
    "whisperText": "Downhill, gravity can increase your speed when engine braking is removed.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e11_s2_stall",
+   "file": "audio/vo/e11_s2_stall.wav",
+   "durationSec": 4.4,
+   "durationFrames": 132,
+   "words": [
+    {
+     "text": "ANOTHER",
+     "startSec": 0.03,
+     "endSec": 0.292
+    },
+    {
+     "text": "SAID:",
+     "startSec": 0.292,
+     "endSec": 0.62
+    },
+    {
+     "text": "BETTER",
+     "startSec": 0.87,
+     "endSec": 1.049
+    },
+    {
+     "text": "TO",
+     "startSec": 1.049,
+     "endSec": 1.303
+    },
+    {
+     "text": "STALL",
+     "startSec": 1.303,
+     "endSec": 1.603
+    },
+    {
+     "text": "THE",
+     "startSec": 1.603,
+     "endSec": 1.783
+    },
+    {
+     "text": "BIKE",
+     "startSec": 1.783,
+     "endSec": 2.24
+    },
+    {
+     "text": "THAN",
+     "startSec": 2.49,
+     "endSec": 2.836
+    },
+    {
+     "text": "INCREASE",
+     "startSec": 2.836,
+     "endSec": 3.313
+    },
+    {
+     "text": "THE",
+     "startSec": 3.313,
+     "endSec": 3.493
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 3.493,
+     "endSec": 3.91
+    },
+    {
+     "text": "DISTANCE.",
+     "startSec": 3.91,
+     "endSec": 4.36
+    }
+   ],
+   "whisperText": "Another said, better to stall the bike than increase the braking distance.",
    "matchScore": 1.0
   },
   {
@@ -512,16 +647,16 @@
     {
      "text": "REAR",
      "startSec": 2.51,
-     "endSec": 2.77
+     "endSec": 2.79
     },
     {
      "text": "TYRE",
-     "startSec": 2.77,
-     "endSec": 3.01
+     "startSec": 2.79,
+     "endSec": 3.03
     },
     {
      "text": "GRIP.",
-     "startSec": 3.01,
+     "startSec": 3.03,
      "endSec": 3.37
     },
     {
@@ -547,6 +682,106 @@
    ],
    "whisperText": "Engine braking and rear brake share the same rear tyre grip. Engine braking adds none.",
    "matchScore": 0.979
+  },
+  {
+   "id": "e11_s3_must",
+   "file": "audio/vo/e11_s3_must.wav",
+   "durationSec": 5.76,
+   "durationFrames": 173,
+   "words": [
+    {
+     "text": "TWO",
+     "startSec": 0.03,
+     "endSec": 0.11
+    },
+    {
+     "text": "MORE",
+     "startSec": 0.11,
+     "endSec": 0.253
+    },
+    {
+     "text": "SAID",
+     "startSec": 0.253,
+     "endSec": 0.445
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 0.445,
+     "endSec": 0.604
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 0.604,
+     "endSec": 0.97
+    },
+    {
+     "text": "IS",
+     "startSec": 0.97,
+     "endSec": 1.209
+    },
+    {
+     "text": "A",
+     "startSec": 1.209,
+     "endSec": 1.304
+    },
+    {
+     "text": "MUST,",
+     "startSec": 1.304,
+     "endSec": 1.544
+    },
+    {
+     "text": "AND",
+     "startSec": 1.544,
+     "endSec": 2.07
+    },
+    {
+     "text": "SO",
+     "startSec": 2.44,
+     "endSec": 2.817
+    },
+    {
+     "text": "IS",
+     "startSec": 2.817,
+     "endSec": 3.22
+    },
+    {
+     "text": "REV",
+     "startSec": 3.38,
+     "endSec": 3.61
+    },
+    {
+     "text": "MATCHING,",
+     "startSec": 3.61,
+     "endSec": 4.06
+    },
+    {
+     "text": "WHICH",
+     "startSec": 4.38,
+     "endSec": 4.716
+    },
+    {
+     "text": "COMES",
+     "startSec": 4.716,
+     "endSec": 5.016
+    },
+    {
+     "text": "WITH",
+     "startSec": 5.016,
+     "endSec": 5.256
+    },
+    {
+     "text": "A",
+     "startSec": 5.256,
+     "endSec": 5.336
+    },
+    {
+     "text": "DOWNSHIFT.",
+     "startSec": 5.336,
+     "endSec": 5.72
+    }
+   ],
+   "whisperText": "Two more said engine braking is a must and so is rev matching which comes with a downshift.",
+   "matchScore": 1.0
   },
   {
    "id": "e11_c06_study",
@@ -801,11 +1036,11 @@
     {
      "text": "PULLED",
      "startSec": 2.43,
-     "endSec": 2.767
+     "endSec": 2.773
     },
     {
      "text": "IN,",
-     "startSec": 2.767,
+     "startSec": 2.773,
      "endSec": 3.05
     },
     {
@@ -866,21 +1101,21 @@
     {
      "text": "NOT",
      "startSec": 7.25,
-     "endSec": 7.322
+     "endSec": 7.336
     },
     {
      "text": "A",
-     "startSec": 7.322,
-     "endSec": 7.402
+     "startSec": 7.336,
+     "endSec": 7.416
     },
     {
      "text": "GUARANTEE",
-     "startSec": 7.402,
-     "endSec": 7.714
+     "startSec": 7.416,
+     "endSec": 7.721
     },
     {
      "text": "FOR",
-     "startSec": 7.714,
+     "startSec": 7.721,
      "endSec": 8.12
     },
     {
@@ -906,41 +1141,41 @@
     {
      "text": "CLOSE",
      "startSec": 0.03,
-     "endSec": 0.174
+     "endSec": 0.181
     },
     {
      "text": "THE",
-     "startSec": 0.174,
-     "endSec": 0.354
+     "startSec": 0.181,
+     "endSec": 0.361
     },
     {
      "text": "THROTTLE.",
-     "startSec": 0.354,
+     "startSec": 0.361,
      "endSec": 0.72
     },
     {
      "text": "APPLY",
      "startSec": 1.07,
-     "endSec": 1.381
+     "endSec": 1.355
     },
     {
      "text": "BOTH",
-     "startSec": 1.381,
-     "endSec": 1.817
+     "startSec": 1.355,
+     "endSec": 1.795
     },
     {
      "text": "BRAKES",
-     "startSec": 1.817,
+     "startSec": 1.795,
      "endSec": 2.19
     },
     {
      "text": "QUICKLY",
      "startSec": 2.27,
-     "endSec": 2.451
+     "endSec": 2.456
     },
     {
      "text": "AND",
-     "startSec": 2.451,
+     "startSec": 2.456,
      "endSec": 2.68
     },
     {
@@ -951,36 +1186,36 @@
     {
      "text": "PULLING",
      "startSec": 3.91,
-     "endSec": 4.115
+     "endSec": 4.132
     },
     {
      "text": "IN",
-     "startSec": 4.115,
-     "endSec": 4.235
+     "startSec": 4.132,
+     "endSec": 4.252
     },
     {
      "text": "THE",
-     "startSec": 4.235,
-     "endSec": 4.399
+     "startSec": 4.252,
+     "endSec": 4.413
     },
     {
      "text": "CLUTCH",
-     "startSec": 4.399,
-     "endSec": 4.646
+     "startSec": 4.413,
+     "endSec": 4.655
     },
     {
      "text": "AS",
-     "startSec": 4.646,
-     "endSec": 4.853
+     "startSec": 4.655,
+     "endSec": 4.858
     },
     {
      "text": "YOU",
-     "startSec": 4.853,
-     "endSec": 5.033
+     "startSec": 4.858,
+     "endSec": 5.038
     },
     {
      "text": "BRAKE.",
-     "startSec": 5.033,
+     "startSec": 5.038,
      "endSec": 5.3
     },
     {
@@ -1009,7 +1244,7 @@
      "endSec": 7.92
     }
    ],
-   "whisperText": "Close the throttle, apply both brakes quickly and progressively, pulling in the clutch as you brake. These actions happen almost together.",
+   "whisperText": "Close the throttle. Apply both brakes quickly and progressively, pulling in the clutch as you brake. These actions happen almost together.",
    "matchScore": 1.0
   },
   {
@@ -1096,11 +1331,11 @@
     {
      "text": "STOPS",
      "startSec": 0.623,
-     "endSec": 0.958
+     "endSec": 0.941
     },
     {
      "text": "DID",
-     "startSec": 0.958,
+     "startSec": 0.941,
      "endSec": 1.175
     },
     {
@@ -1131,26 +1366,26 @@
     {
      "text": "BRAKES",
      "startSec": 2.76,
-     "endSec": 3.024
+     "endSec": 3.159
     },
     {
      "text": "FIRST,",
-     "startSec": 3.024,
+     "startSec": 3.159,
      "endSec": 3.47
     },
     {
      "text": "CLUTCH",
      "startSec": 3.83,
-     "endSec": 4.036
+     "endSec": 4.062
     },
     {
      "text": "IN",
      "startSec": 3.83,
-     "endSec": 4.036
+     "endSec": 4.062
     },
     {
      "text": "RIGHT",
-     "startSec": 4.036,
+     "startSec": 4.062,
      "endSec": 4.423
     },
     {
@@ -1159,7 +1394,7 @@
      "endSec": 4.81
     }
    ],
-   "whisperText": "The study's best stops did what one of you wrote, breaks first, clutching right after.",
+   "whisperText": "The study's best stops did what one of you wrote. Breaks first, clutching right after.",
    "matchScore": 0.978
   },
   {
@@ -1216,30 +1451,30 @@
     {
      "text": "SO",
      "startSec": 2.87,
-     "endSec": 3.089
+     "endSec": 2.95
     },
     {
      "text": "YOU",
-     "startSec": 3.089,
-     "endSec": 3.269
+     "startSec": 2.95,
+     "endSec": 3.077
     },
     {
      "text": "CAN",
-     "startSec": 3.269,
-     "endSec": 3.381
+     "startSec": 3.077,
+     "endSec": 3.24
     },
     {
      "text": "MOVE",
-     "startSec": 3.381,
-     "endSec": 3.493
+     "startSec": 3.24,
+     "endSec": 3.48
     },
     {
      "text": "AGAIN.",
-     "startSec": 3.493,
+     "startSec": 3.48,
      "endSec": 3.78
     }
    ],
-   "whisperText": "Pulling the clutch also keeps the engine from stalling so you can move again.",
+   "whisperText": "Pulling the clutch also keeps the engine from stalling, so you can move again.",
    "matchScore": 1.0
   },
   {
@@ -1393,6 +1628,396 @@
    "matchScore": 0.996
   },
   {
+   "id": "e11_r1_added",
+   "file": "audio/vo/e11_r1_added.wav",
+   "durationSec": 7.29,
+   "durationFrames": 219,
+   "words": [
+    {
+     "text": "ONE",
+     "startSec": 0.01,
+     "endSec": 0.262
+    },
+    {
+     "text": "OF",
+     "startSec": 0.262,
+     "endSec": 0.382
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.382,
+     "endSec": 0.562
+    },
+    {
+     "text": "ADDED:",
+     "startSec": 0.562,
+     "endSec": 0.93
+    },
+    {
+     "text": "AT",
+     "startSec": 1.34,
+     "endSec": 1.539
+    },
+    {
+     "text": "HIGHER",
+     "startSec": 1.539,
+     "endSec": 1.899
+    },
+    {
+     "text": "SPEEDS,",
+     "startSec": 1.899,
+     "endSec": 2.38
+    },
+    {
+     "text": "LET",
+     "startSec": 2.78,
+     "endSec": 2.98
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 2.98,
+     "endSec": 3.379
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 3.379,
+     "endSec": 3.89
+    },
+    {
+     "text": "ASSIST,",
+     "startSec": 4.04,
+     "endSec": 4.49
+    },
+    {
+     "text": "THEN",
+     "startSec": 4.85,
+     "endSec": 4.928
+    },
+    {
+     "text": "PULL",
+     "startSec": 4.928,
+     "endSec": 5.341
+    },
+    {
+     "text": "THE",
+     "startSec": 5.341,
+     "endSec": 5.55
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 5.55,
+     "endSec": 5.91
+    },
+    {
+     "text": "AS",
+     "startSec": 6.02,
+     "endSec": 6.369
+    },
+    {
+     "text": "YOUR",
+     "startSec": 6.369,
+     "endSec": 6.609
+    },
+    {
+     "text": "SPEED",
+     "startSec": 6.609,
+     "endSec": 6.909
+    },
+    {
+     "text": "DROPS.",
+     "startSec": 6.909,
+     "endSec": 7.25
+    }
+   ],
+   "whisperText": "One of you added, at higher speeds, let engine braking assist, then pull the clutch as your speed drops.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e11_r2_evidence",
+   "file": "audio/vo/e11_r2_evidence.wav",
+   "durationSec": 11.78,
+   "durationFrames": 354,
+   "words": [
+    {
+     "text": "SOME",
+     "startSec": 0.01,
+     "endSec": 0.252
+    },
+    {
+     "text": "OFFICIAL",
+     "startSec": 0.252,
+     "endSec": 0.702
+    },
+    {
+     "text": "HANDBOOKS",
+     "startSec": 0.702,
+     "endSec": 1.29
+    },
+    {
+     "text": "ALSO",
+     "startSec": 1.38,
+     "endSec": 1.605
+    },
+    {
+     "text": "LEAVE",
+     "startSec": 1.605,
+     "endSec": 1.905
+    },
+    {
+     "text": "THE",
+     "startSec": 1.905,
+     "endSec": 2.085
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 2.085,
+     "endSec": 2.44
+    },
+    {
+     "text": "UNTIL",
+     "startSec": 2.82,
+     "endSec": 3.32
+    },
+    {
+     "text": "JUST",
+     "startSec": 3.32,
+     "endSec": 3.56
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 3.56,
+     "endSec": 3.92
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.92,
+     "endSec": 4.1
+    },
+    {
+     "text": "STOP.",
+     "startSec": 4.1,
+     "endSec": 4.34
+    },
+    {
+     "text": "BUT",
+     "startSec": 4.63,
+     "endSec": 4.701
+    },
+    {
+     "text": "IN",
+     "startSec": 4.686,
+     "endSec": 4.912
+    },
+    {
+     "text": "THE",
+     "startSec": 4.912,
+     "endSec": 5.138
+    },
+    {
+     "text": "QUEBEC",
+     "startSec": 5.138,
+     "endSec": 5.59
+    },
+    {
+     "text": "TESTS,",
+     "startSec": 5.67,
+     "endSec": 6.15
+    },
+    {
+     "text": "FROM",
+     "startSec": 6.43,
+     "endSec": 6.612
+    },
+    {
+     "text": "100",
+     "startSec": 6.612,
+     "endSec": 7.153
+    },
+    {
+     "text": "KILOMETRES",
+     "startSec": 7.153,
+     "endSec": 7.603
+    },
+    {
+     "text": "AN",
+     "startSec": 7.603,
+     "endSec": 7.927
+    },
+    {
+     "text": "HOUR,",
+     "startSec": 7.927,
+     "endSec": 8.21
+    },
+    {
+     "text": "KEEPING",
+     "startSec": 8.52,
+     "endSec": 8.738
+    },
+    {
+     "text": "THE",
+     "startSec": 8.738,
+     "endSec": 9.0
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 9.08,
+     "endSec": 9.368
+    },
+    {
+     "text": "OUT",
+     "startSec": 9.368,
+     "endSec": 9.697
+    },
+    {
+     "text": "DID",
+     "startSec": 9.697,
+     "endSec": 9.923
+    },
+    {
+     "text": "NOT",
+     "startSec": 9.923,
+     "endSec": 10.272
+    },
+    {
+     "text": "GIVE",
+     "startSec": 10.272,
+     "endSec": 10.56
+    },
+    {
+     "text": "A",
+     "startSec": 10.64,
+     "endSec": 10.9
+    },
+    {
+     "text": "SHORTER",
+     "startSec": 10.9,
+     "endSec": 11.32
+    },
+    {
+     "text": "AVERAGE.",
+     "startSec": 11.32,
+     "endSec": 11.74
+    }
+   ],
+   "whisperText": "Some official handbooks also leave the clutch until just before you stop. But in the Quebec tests, from 100 kilometres an hour, keeping the clutch out did not give a shorter average.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e11_r3_agree",
+   "file": "audio/vo/e11_r3_agree.wav",
+   "durationSec": 7.3,
+   "durationFrames": 219,
+   "words": [
+    {
+     "text": "ON",
+     "startSec": 0.01,
+     "endSec": 0.133
+    },
+    {
+     "text": "THE",
+     "startSec": 0.133,
+     "endSec": 0.313
+    },
+    {
+     "text": "MAIN",
+     "startSec": 0.313,
+     "endSec": 0.556
+    },
+    {
+     "text": "POINT,",
+     "startSec": 0.556,
+     "endSec": 0.92
+    },
+    {
+     "text": "WE",
+     "startSec": 1.24,
+     "endSec": 1.344
+    },
+    {
+     "text": "AGREE",
+     "startSec": 1.344,
+     "endSec": 1.644
+    },
+    {
+     "text": "WITH",
+     "startSec": 1.644,
+     "endSec": 1.884
+    },
+    {
+     "text": "YOU.",
+     "startSec": 1.884,
+     "endSec": 2.16
+    },
+    {
+     "text": "NEVER",
+     "startSec": 2.57,
+     "endSec": 2.914
+    },
+    {
+     "text": "PULL",
+     "startSec": 2.914,
+     "endSec": 3.179
+    },
+    {
+     "text": "THE",
+     "startSec": 3.179,
+     "endSec": 3.359
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 3.359,
+     "endSec": 3.705
+    },
+    {
+     "text": "FIRST",
+     "startSec": 3.705,
+     "endSec": 4.13
+    },
+    {
+     "text": "AND",
+     "startSec": 4.41,
+     "endSec": 4.885
+    },
+    {
+     "text": "COAST.",
+     "startSec": 4.885,
+     "endSec": 5.19
+    },
+    {
+     "text": "THE",
+     "startSec": 5.6,
+     "endSec": 5.701
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 5.701,
+     "endSec": 6.061
+    },
+    {
+     "text": "DO",
+     "startSec": 6.061,
+     "endSec": 6.384
+    },
+    {
+     "text": "THE",
+     "startSec": 6.384,
+     "endSec": 6.57
+    },
+    {
+     "text": "REAL",
+     "startSec": 6.57,
+     "endSec": 6.81
+    },
+    {
+     "text": "STOPPING.",
+     "startSec": 6.81,
+     "endSec": 7.26
+    }
+   ],
+   "whisperText": "On the main point, we agree with you, never pull the clutch first and coast, the brakes do the real stopping.",
+   "matchScore": 1.0
+  },
+  {
    "id": "e11_c14_close",
    "file": "audio/vo/e11_c14_close.wav",
    "durationSec": 8.27,
@@ -1401,51 +2026,51 @@
     {
      "text": "ENGINE",
      "startSec": 0.03,
-     "endSec": 0.169
+     "endSec": 0.175
     },
     {
      "text": "BRAKING",
-     "startSec": 0.169,
-     "endSec": 0.589
+     "startSec": 0.175,
+     "endSec": 0.595
     },
     {
      "text": "IS",
-     "startSec": 0.589,
-     "endSec": 0.71
+     "startSec": 0.595,
+     "endSec": 0.724
     },
     {
      "text": "USEFUL",
-     "startSec": 0.71,
-     "endSec": 1.07
+     "startSec": 0.724,
+     "endSec": 1.084
     },
     {
      "text": "FOR",
-     "startSec": 1.07,
-     "endSec": 1.25
+     "startSec": 1.084,
+     "endSec": 1.264
     },
     {
      "text": "SLOWING",
-     "startSec": 1.25,
-     "endSec": 1.667
+     "startSec": 1.264,
+     "endSec": 1.684
     },
     {
      "text": "DOWN.",
-     "startSec": 1.667,
+     "startSec": 1.684,
      "endSec": 2.04
     },
     {
      "text": "IN",
      "startSec": 2.37,
-     "endSec": 2.512
+     "endSec": 2.508
     },
     {
      "text": "AN",
-     "startSec": 2.512,
-     "endSec": 2.654
+     "startSec": 2.508,
+     "endSec": 2.645
     },
     {
      "text": "EMERGENCY,",
-     "startSec": 2.654,
+     "startSec": 2.645,
      "endSec": 3.25
     },
     {
@@ -1476,16 +2101,16 @@
     {
      "text": "SOURCES",
      "startSec": 4.75,
-     "endSec": 4.82
+     "endSec": 4.842
     },
     {
      "text": "ARE",
-     "startSec": 4.82,
-     "endSec": 5.384
+     "startSec": 4.842,
+     "endSec": 5.39
     },
     {
      "text": "IN",
-     "startSec": 5.384,
+     "startSec": 5.39,
      "endSec": 5.51
     },
     {

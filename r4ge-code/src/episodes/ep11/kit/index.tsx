@@ -147,3 +147,31 @@ export const COMMENTS: Record<'first' | 'stall' | 'fast', Seg[][]> = {
   stall: [[{t: 'The most common mistake … IS pulling'}], [{t: 'in the clutch while braking … '}, {t: 'Better to', hot: 1}], [{t: 'stall the bike', hot: 1}, {t: ' than '}, {t: 'increasing the', hot: 2}], [{t: 'braking distance', hot: 2}, {t: ' …'}]],
   fast: [[{t: '… it crams '}, {t: 'way too much technical info', hot: 1}], [{t: 'into 2:41 …'}]],
 };
+
+/**
+ * The comments IN FULL, word for word from the client's screenshots of 25 and 26 December 2026 (client: "it's not
+ * showing what exactly the comments were"). Spelling and punctuation are the commenters' own. Left out, and nothing
+ * else: account names, @mentions, emoji, and (in `always`, marked "…") an insult before the quoted sentence.
+ * `hot` groups are the phrases the Captain reads or answers.
+ */
+export const FULL: Record<'cloud' | 'mistake' | 'free' | 'always' | 'speeds', Seg[][]> = {
+  cloud: [
+    [{t: 'I think to clear the cloud, best way to'}], [{t: 'sum this up would be - Engine braking is'}], [{t: 'for slowing down. Emergency braking is'}],
+    [{t: 'for stopping NOW. '}, {t: 'Brakes first, clutch', hot: 1}], [{t: 'in right after', hot: 1}, {t: ', NOT clutch first & breaks'}], [{t: 'after. No stall, and you’re ready to'}], [{t: 'move. Cheers!'}],
+  ],
+  mistake: [
+    [{t: 'The most common mistake people do in'}], [{t: 'emergency braking IS pulling in the'}], [{t: 'clutch while braking, freeing the bike'}],
+    [{t: 'from engine braking. '}, {t: 'Better to stall', hot: 1}], [{t: 'the bike', hot: 1}, {t: ' than '}, {t: 'increasing the braking', hot: 2}], [{t: 'distance', hot: 2}, {t: ' through something.'}],
+  ],
+  free: [
+    [{t: 'in emergency braking u have to do', hot: 1}], [{t: 'engine braking', hot: 1}, {t: '...for every level we'}], [{t: 'should follow this...'}, {t: 'if u press clutch', hot: 2}],
+    [{t: 'engine will be free and it will', hot: 2}], [{t: 'accelerate', hot: 2}, {t: '...don’t misjudge people..'}],
+  ],
+  always: [[{t: '… for every riders or in any situation'}], [{t: 'engine brake and revv matching is', hot: 1}], [{t: 'always important', hot: 1}, {t: '..'}]],
+  speeds: [
+    [{t: 'Thanks for pinning my comment! Just to'}], [{t: 'make one thing clear:'}],
+    [{t: '◆ Lower speeds: '}, {t: 'brakes first, clutch in', hot: 1}], [{t: 'right after.', hot: 1}],
+    [{t: '◆ Higher speeds: brakes first, '}, {t: 'let', hot: 2}], [{t: 'engine braking assist, then clutch in as', hot: 2}], [{t: 'your speed drops', hot: 2}, {t: ', before the engine stalls.'}],
+    [{t: 'NEVER pull the clutch first and coast', hot: 3}, {t: ' at'}], [{t: 'high speed. You could be meeting God in'}], [{t: 'no time! Engine braking helps, but '}, {t: 'your', hot: 4}], [{t: 'brakes do the real stopping', hot: 4}, {t: '. Ride safe!'}],
+  ],
+};

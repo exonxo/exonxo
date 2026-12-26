@@ -6,7 +6,8 @@ import timings from './vo-timings.json';
 /**
  * Ep11 "Clutch In or Clutch Out?" master timeline (30 fps). Every scene is a list of STEPS (a VO line `gap` frames
  * after the previous step, or a named silent BEAT). Lengths come from the real takes in vo-timings.json.
- * The client approved about 2:05 (docs/SCRIPT-EP11.md).
+ * The client approved about 2:05, then asked on 26 December 2026 for the comments themselves and an answer to the
+ * follow-up comment: the claim scenes and `reply` were added without changing the other scenes (docs/SCRIPT-EP11.md).
  */
 export type VoLine = (typeof script.lines)[number];
 export const VO_LINES: VoLine[] = script.lines;
@@ -14,7 +15,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['comments', 'clutch', 'grip', 'research', 'technique', 'handbooks', 'summary'] as const;
+export const SCENE_ORDER = ['comments', 'claim1', 'clutch', 'claim2', 'grip', 'claim3', 'research', 'technique', 'handbooks', 'reply', 'summary'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step = {line: string; gap?: number} | {beat: string; len: number};
@@ -42,6 +43,10 @@ const HOLD_AFTER = Math.max(30, CARD_STILL - (lineLen('e11_c14_close') - CARD_IN
 const STEPS: Record<SceneKey, Step[]> = {
   // 1. The comments under Ep04, redrawn; the red series band carries the title from frame 1
   comments: [{beat: 'cards', len: 10}, {line: 'e11_c01_question'}, {beat: 'title', len: 14}],
+  // The comment behind each claim, in the commenter's own words, just before the claim is tested (client, 26 December 2026)
+  claim1: [{beat: 'in', len: 10}, {line: 'e11_s1_accelerate'}, {beat: 'read', len: 44}],
+  claim2: [{beat: 'in', len: 10}, {line: 'e11_s2_stall'}, {beat: 'read', len: 24}],
+  claim3: [{beat: 'in', len: 10}, {line: 'e11_s3_must'}, {beat: 'read', len: 60}],
   // 2. Myth 01: the clutch makes the bike accelerate. The see-through drivetrain, then three coasting lanes
   clutch: [{beat: 'myth', len: 40}, {line: 'e11_c02_disconnect'}, {line: 'e11_c03_downhill', gap: 10}, {beat: 'verdict', len: 60}],
   // 3. Myth 02: clutch in means less braking. Load transfer, then the rear tyre's one ring of grip
@@ -52,6 +57,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   technique: [{beat: 'setup', len: 24}, {line: 'e11_c09_steps'}, {line: 'e11_c10_never', gap: 8}, {beat: 'chart', len: 24}, {line: 'e11_c11_credit'}, {line: 'e11_c12_stall', gap: 8}, {beat: 'stopped', len: 40}],
   // 6. Two official handbooks, two moments, one thing in common; the silent beat is reading time for the quotations
   handbooks: [{beat: 'in', len: 12}, {line: 'e11_c13_handbooks'}, {beat: 'both', len: 75}],
+  // The commenter's follow-up (brakes first; at higher speeds let engine braking assist, then clutch in), answered fairly
+  reply: [{beat: 'in', len: 14}, {line: 'e11_r1_added'}, {line: 'e11_r2_evidence', gap: 12}, {line: 'e11_r3_agree', gap: 14}, {beat: 'agree', len: 40}],
   // 7. The last line's first half over a two-row statement; the screenshot card comes in on "Sources…" and stands still; the series outro
   summary: [{beat: 'lead', len: 6}, {line: 'e11_c14_close'}, {beat: 'hold', len: HOLD_AFTER}, {beat: 'outro', len: OUTRO.LEN}],
 };
