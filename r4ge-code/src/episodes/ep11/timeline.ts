@@ -50,7 +50,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 2. Myth 01: the clutch makes the bike accelerate. The see-through drivetrain, then three coasting lanes
   clutch: [{beat: 'myth', len: 40}, {line: 'e11_c02_disconnect'}, {line: 'e11_c03_downhill', gap: 10}, {beat: 'verdict', len: 60}],
   // 3. Myth 02: clutch in means less braking. Load transfer, then the rear tyre's one ring of grip
-  grip: [{beat: 'myth', len: 36}, {line: 'e11_c04_grip'}, {line: 'e11_c05_share', gap: 8}, {beat: 'verdict', len: 50}],
+  grip: [{beat: 'myth', len: 36}, {line: 'e11_c04_grip'}, {line: 'e11_c05_share', gap: 8}, {beat: 'verdict', len: 76}],
   // 4. Myths 03 and 04: the paper, the test track, the limits
   research: [{beat: 'myth', len: 40}, {line: 'e11_c06_study'}, {beat: 'track', len: 20}, {line: 'e11_c07_result'}, {beat: 'result', len: 60}, {line: 'e11_c08_limits'}, {beat: 'limits', len: 60}],
   // 5. The technique: slow motion with three insets, the timing chart, the commenter's line, the engine still running
