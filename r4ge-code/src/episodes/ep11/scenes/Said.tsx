@@ -93,7 +93,7 @@ export const Claim1Scene: React.FC = () => {
   const f = useSF();
   return (
     <Opener f={f} dur={SCENES.claim1.dur}>
-      <ClaimCard f={f} n={1} at={-2} y={MID - blockH(FULL.free, C1.SIZE) / 2} rows={FULL.free} hot={[OFF, OFF, C1.PRESS, C1.FREE, C1.ACC]} size={C1.SIZE} nameW={170} likes={0} rc="q1" />
+      <ClaimCard f={f} n={1} at={-14} y={MID - blockH(FULL.free, C1.SIZE) / 2} rows={FULL.free} hot={[OFF, OFF, C1.PRESS, C1.FREE, C1.ACC]} size={C1.SIZE} nameW={170} likes={0} rc="q1" />
     </Opener>
   );
 };
@@ -106,7 +106,7 @@ export const Claim2Scene: React.FC = () => {
   const f = useSF();
   return (
     <Opener f={f} dur={SCENES.claim2.dur}>
-      <ClaimCard f={f} n={2} at={-2} y={MID - blockH(FULL.mistake, C2.SIZE) / 2} rows={FULL.mistake} hot={[C2.STALL, C2.BIKE, C2.INCR, C2.DIST]} size={C2.SIZE} nameW={150} likes={2} rc="q2" />
+      <ClaimCard f={f} n={2} at={-14} y={MID - blockH(FULL.mistake, C2.SIZE) / 2} rows={FULL.mistake} hot={[C2.STALL, C2.BIKE, C2.INCR, C2.DIST]} size={C2.SIZE} nameW={150} likes={2} rc="q2" />
     </Opener>
   );
 };
@@ -125,7 +125,7 @@ export const Claim3Scene: React.FC = () => {
   const y0 = MID - (hA + C3.GAP + hB) / 2;
   return (
     <Opener f={f} dur={SCENES.claim3.dur}>
-      <ClaimCard f={f} n={3} at={-2} y={y0} rows={FULL.free} hot={[C3.DO, C3.ENG, OFF, OFF, OFF]} size={C3.SIZE} nameW={170} likes={0} rc="q3" />
+      <ClaimCard f={f} n={3} at={-14} y={y0} rows={FULL.free} hot={[C3.DO, C3.ENG, OFF, OFF, OFF]} size={C3.SIZE} nameW={170} likes={0} rc="q3" />
       <g opacity={0.5 + 0.5 * ramp(f, C3.NEXT, C3.NEXT + 12, EASE.inOut)}>
         <ClaimCard f={f} n={4} at={C3.TWO} y={y0 + hA + C3.GAP} rows={FULL.always} hot={[C3.REV, C3.ALW]} size={C3.SIZE} nameW={170} likes={0} rc="q4" />
       </g>
