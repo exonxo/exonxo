@@ -318,7 +318,7 @@ const Track: React.FC<{f: number}> = ({f}) => {
               return (
                 <g key={L.label}>
                   {/* the front tyre, at the enlargement's own scale, and the stop mark at its leading edge */}
-                  <rect x={Math.max(zx(38) + 3, x - 81)} y={ZY + ZR * i + 8} width={Math.min(81, x - zx(38) - 3)} height={ZR - 16} rx={6} fill="#1B1C1F" stroke="#F2EFE4" strokeWidth={2} />
+                  <rect x={Math.max(zx(38) + 3, x - 81)} y={ZY + ZR * i + 8} width={Math.max(0, Math.min(81, x - zx(38) - 3))} height={ZR - 16} rx={6} fill="#1B1C1F" stroke="#F2EFE4" strokeWidth={2} />
                   <rect x={x - 3} y={ZY + ZR * i + 3} width={6} height={ZR - 6} fill={L.color} />
                 </g>
               );
