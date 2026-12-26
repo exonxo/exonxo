@@ -62,6 +62,36 @@ So both men at the checkpoint are partly wrong. R15 Guy is wrong that being sold
 - The six use cases are one picture with one spoken line; the details are on the summary cards.
 - "Full research and official references are available through the link in our bio" is left out until that link exists.
 
+## Second cut (PROPOSED, 26 December 2026, waiting for the client's yes; nothing recorded)
+
+Client, after the half-size preview: the Captain cannot tell a policeman to stop shouting, only ask politely; the film gives no final verdict; add the safe way to use an intercom, what it has over earphones, and how careful to be with music.
+
+Why the verdict was missing: scene 4 asks three questions (buy, mount, use) and the film never answers all three in one place. The new scene does, at the checkpoint, because R15 Guy asks.
+
+| # | Who | New line | Replaces |
+|---|---|---|---|
+| i1 | Captain, to the officer | Sir, sorry for the shouting. Could we please talk calmly? | i1, i2 |
+| i3 | Captain, to R15 Guy | R15, your music was so loud, you missed his signal. | i3 |
+| v1 | R15 Guy | So what's the final verdict? | new, after i7 |
+| v2 | Captain | Buying it: no ban found. Mounting it: no rule found. Using it: a grey area, at your own risk. | g1 |
+| v3 | Captain | Why not earphones? They plug your ears, and they're banned here. Helmet speakers sit outside. | new |
+| v4 | Captain | Keep music low enough to hear a horn. In traffic, switch it off. | e4 |
+| v5 | Captain | Set it up before you ride, and keep talk short. | new |
+| v6 | Classic Guy | Says the man who's talked for three minutes. | new |
+
+Cut to make room (34 s freed, about 37 s used, estimated length 2:57): e4 (regulation 5(10) stays on screen under i3 and v4), f1 (Maharashtra and Odisha move to the last card), scene 7 with g1 (the tiles are on the summary card), h2 (the recorded warning stays on the challan as text). The law part goes from 68 to about 43 seconds.
+
+Last card becomes a checklist to save: EARPHONES OUT · SET UP BEFORE YOU RIDE · MUSIC LOW, OFF IN TRAFFIC · TALK SHORT · STOP FOR CALLS (MAHARASHTRA, ODISHA: NO PHONE USE AT ALL) · POLICE SIGNAL: STOP · SAFER IS NOT THE SAME AS LEGAL.
+
+### What the safety lines rest on (read 26 December 2026 unless marked)
+
+- Wind at the helmet is about 90 dB(A) at 60 km/h and 110 at 160: McCombe, J R Soc Med 2003, 96(1):7-9 ([PMC539364](https://pmc.ncbi.nlm.nih.gov/articles/PMC539364)). So music has to be loud to be heard at speed, which is why the advice is a horn test and not a number.
+- A helmet by itself does not stop a rider hearing a warning tone: McKnight and McKnight, 24 riders on the road ([MSF copy](https://msf-usa.org/wp-content/uploads/2021/07/HOW-DO-MOTORCYCLE-HELMETS-AFFECT-VISION-AND-HEARING.pdf)).
+- Speakers off the ear: Florida bans headsets but exempts one "installed in a helmet and worn so as to prevent the speakers from making direct contact with the user's ears so that the user can hear surrounding sounds" (s. 316.304(2)(c), in the state's motorcycle handbook). California's handbook: earphones "must not inhibit the wearer's ability to hear a siren or horn". Both are foreign; neither may be shown as Indian law.
+- Loud music slowed reactions to signals at the side, quiet music did not: Beh and Hirst, Ergonomics 1999, 42(8):1087-1098. A driving-type laboratory task, not riding; known from later papers that describe it, the original was not read.
+- Turning music off in high-traffic areas: Cycle World, 2021. A magazine, not an official body.
+- **Not to be claimed:** that intercoms are proven safer than earphones. No study comparing the two on the road was found. The one side-by-side review that could be read prefers in-ear phones for comfort and for needing less volume.
+
 ## Storyboard
 
 | Scene | Starts | Picture | On screen |

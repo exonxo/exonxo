@@ -2,7 +2,7 @@
 
 A checkpoint argument, then what the law says, then the argument again with everybody calmer. Dialogue, storyboard and research: `docs/SCRIPT-EP12.md`. Brief: `docs/EP12-BRIEF.md`. Research data: `research/ep12/`.
 
-State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. All 38 lines are recorded and all eleven scenes are drawn. No full-quality render before the client approves the preview. The officer's voice is a first choice (Sarvam `gokul`); three samples are with the client.
+State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. All 38 lines are recorded and all eleven scenes are drawn. The client asked for changes to the preview the same day; the second cut is proposed in `docs/SCRIPT-EP12.md` and waits for a yes. No full-quality render before that. The officer's voice is a first choice (Sarvam `gokul`); three samples are with the client.
 Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cover `Ep12Cover`.
 
 ## Before posting
