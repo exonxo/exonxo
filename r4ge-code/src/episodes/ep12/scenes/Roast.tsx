@@ -49,7 +49,7 @@ export const RoastScene: React.FC = () => {
     : f < CUT.group ? headAt(2.7, 690, 700)
     : f < CUT.smile ? four
     : f < CUT.bhai ? mixShot(SMILE, {...SMILE, z: SMILE.z * 1.04}, ramp(f, CUT.smile, CUT.bhai, (x) => x))
-    : mixShot(headAt(2.15, 800, 710), headAt(2.27, 806, 710), ramp(f, CUT.bhai, 291, (x) => x));
+    : mixShot(headAt(2.15, 800, 710), headAt(2.27, 806, 710), ramp(f, CUT.bhai, b.cut.from + b.cut.len, (x) => x));
 
   /* -------------------------------------------------- Classic Guy: one step forward, palms together, very sincere; then dead still */
   const s = mix(M.classic.s, FRONT_S, ramp(f, GO, GO + 16, EASE.inOut));
