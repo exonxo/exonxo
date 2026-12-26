@@ -1,6 +1,6 @@
-# Ep12: "Can Traffic Police Fine You for Using an Intercom?" (research, script and storyboard for approval)
+# Ep12: "Can Traffic Police Fine You for Using an Intercom?" (research, script and storyboard)
 
-State: DIALOGUE WAITING FOR THE CLIENT'S APPROVAL, 26 December 2026. Nothing has been recorded or drawn. Decided by the client the same day: the Captain says ₹5,000; the three intercom makers are named; the look is the series' 2D. Brief as received: `docs/EP12-BRIEF.md`. All findings with their exact wording and links: `research/ep12/intercom-law.json` (104 entries, all 28 states and 8 union territories). This is a riding group's research, not legal advice.
+State: APPROVED by the client, 26 December 2026 ("Yes, record the Episode 12 voices"). All lines are recorded; the film is in production (`docs/EP12-PACKAGE.md`). Decided by the client the same day: the Captain says ₹5,000; the three intercom makers are named; the look is the series' 2D. Brief as received: `docs/EP12-BRIEF.md`. All findings with their exact wording and links: `research/ep12/intercom-law.json` (104 entries, all 28 states and 8 union territories). This is a riding group's research, not legal advice.
 
 ## The short answer
 
