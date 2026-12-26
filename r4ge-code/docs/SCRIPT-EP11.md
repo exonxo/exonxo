@@ -98,7 +98,7 @@ The client watched the preview: "it's not showing what exactly the comments were
 
 **How far the evidence goes on the follow-up comment.** The Victorian, Queensland and Western Australian guides say to pull the clutch in just before you stop. None of them gives engine braking or higher speed as the reason, so the film does not say they "teach exactly that" (an earlier draft of the line did, and was corrected before recording). The study's clutch-out stops averaged 41.51 m (35 tests) against 39.95 m clutch in (11 tests), from 100 km/h, with no margin of error; the commenter's exact sequence was not a separate test, and the film says so on screen. "Never pull the clutch first and coast" is the film's own advice and the commenter's, not a quotation from a handbook.
 
-Length: 2:55.6 (limit 2:59).
+Length: 2:57.6, 5,327 frames (limit 2:59).
 
 **Fixes from an independent frame-by-frame review of the first preview** (the reviewer had not worked on it):
 
