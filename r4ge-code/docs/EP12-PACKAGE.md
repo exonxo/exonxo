@@ -30,6 +30,13 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 
 Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research (the storyboard had all six tiles amber); the version without music keeps R15 Guy's song, because the story needs it.
 
+## Checks on the half-size preview (26 December 2026)
+- Layout check: 350 frames (every 15th) of 5,236, 0 failures, 0 warnings; the two closing cards stand still on purpose so they can be read.
+- No blank or flashing frames. Loudness -14.0 LUFS, peak -2.1 dBFS. No silence over a second; 1.0 s after the last word.
+- Voice over everything else in the finished file: median 12 dB; lowest `a1_switch` 8.1, `g1_nowhere` 8.7, `i1_moment` 8.8.
+- Older episodes: 12 Episode 10 frames before and after the intercom was added to the helmets, 8 identical, 4 with a few edge pixels slightly different; nothing visible.
+- Not done by a person yet: listening to the voices and music, checking the map outline, a legal read.
+
 ## Caption
 Can traffic police actually fine you for using a helmet intercom?
 
