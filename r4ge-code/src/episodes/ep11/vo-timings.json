@@ -686,101 +686,111 @@
   {
    "id": "e11_s3_must",
    "file": "audio/vo/e11_s3_must.wav",
-   "durationSec": 5.76,
-   "durationFrames": 173,
+   "durationSec": 5.97,
+   "durationFrames": 180,
    "words": [
     {
-     "text": "TWO",
+     "text": "THE",
      "startSec": 0.03,
-     "endSec": 0.11
+     "endSec": 0.113
     },
     {
-     "text": "MORE",
-     "startSec": 0.11,
-     "endSec": 0.253
+     "text": "FIRST",
+     "startSec": 0.113,
+     "endSec": 0.413
+    },
+    {
+     "text": "RIDER",
+     "startSec": 0.413,
+     "endSec": 0.713
+    },
+    {
+     "text": "ALSO",
+     "startSec": 0.713,
+     "endSec": 1.011
     },
     {
      "text": "SAID",
-     "startSec": 0.253,
-     "endSec": 0.445
+     "startSec": 1.011,
+     "endSec": 1.31
     },
     {
      "text": "ENGINE",
-     "startSec": 0.445,
-     "endSec": 0.604
+     "startSec": 1.44,
+     "endSec": 1.774
     },
     {
      "text": "BRAKING",
-     "startSec": 0.604,
-     "endSec": 0.97
+     "startSec": 1.774,
+     "endSec": 2.194
     },
     {
      "text": "IS",
-     "startSec": 0.97,
-     "endSec": 1.209
+     "startSec": 2.194,
+     "endSec": 2.378
     },
     {
      "text": "A",
-     "startSec": 1.209,
-     "endSec": 1.304
+     "startSec": 2.378,
+     "endSec": 2.458
     },
     {
      "text": "MUST,",
-     "startSec": 1.304,
-     "endSec": 1.544
+     "startSec": 2.458,
+     "endSec": 2.69
     },
     {
      "text": "AND",
-     "startSec": 1.544,
-     "endSec": 2.07
+     "startSec": 3.02,
+     "endSec": 3.5
     },
     {
      "text": "SO",
-     "startSec": 2.44,
-     "endSec": 2.817
+     "startSec": 3.5,
+     "endSec": 3.636
     },
     {
      "text": "IS",
-     "startSec": 2.817,
-     "endSec": 3.22
+     "startSec": 3.636,
+     "endSec": 3.756
     },
     {
      "text": "REV",
-     "startSec": 3.38,
-     "endSec": 3.61
+     "startSec": 3.756,
+     "endSec": 3.936
     },
     {
      "text": "MATCHING,",
-     "startSec": 3.61,
-     "endSec": 4.06
+     "startSec": 3.936,
+     "endSec": 4.32
     },
     {
      "text": "WHICH",
-     "startSec": 4.38,
-     "endSec": 4.716
+     "startSec": 4.77,
+     "endSec": 4.85
     },
     {
      "text": "COMES",
-     "startSec": 4.716,
-     "endSec": 5.016
+     "startSec": 4.85,
+     "endSec": 5.132
     },
     {
      "text": "WITH",
-     "startSec": 5.016,
-     "endSec": 5.256
+     "startSec": 5.132,
+     "endSec": 5.372
     },
     {
      "text": "A",
-     "startSec": 5.256,
-     "endSec": 5.336
+     "startSec": 5.372,
+     "endSec": 5.48
     },
     {
      "text": "DOWNSHIFT.",
-     "startSec": 5.336,
-     "endSec": 5.72
+     "startSec": 5.48,
+     "endSec": 5.93
     }
    ],
-   "whisperText": "Two more said engine braking is a must and so is rev matching which comes with a downshift.",
+   "whisperText": "The first rider also said engine braking is a must and so is rev matching, which comes with a downshift.",
    "matchScore": 1.0
   },
   {
@@ -1905,116 +1915,86 @@
   {
    "id": "e11_r3_agree",
    "file": "audio/vo/e11_r3_agree.wav",
-   "durationSec": 7.3,
-   "durationFrames": 219,
+   "durationSec": 5.23,
+   "durationFrames": 157,
    "words": [
     {
      "text": "ON",
-     "startSec": 0.01,
-     "endSec": 0.133
+     "startSec": 0.03,
+     "endSec": 0.164
     },
     {
      "text": "THE",
-     "startSec": 0.133,
-     "endSec": 0.313
+     "startSec": 0.164,
+     "endSec": 0.344
     },
     {
      "text": "MAIN",
-     "startSec": 0.313,
-     "endSec": 0.556
+     "startSec": 0.344,
+     "endSec": 0.598
     },
     {
      "text": "POINT,",
-     "startSec": 0.556,
-     "endSec": 0.92
+     "startSec": 0.598,
+     "endSec": 1.01
     },
     {
      "text": "WE",
-     "startSec": 1.24,
-     "endSec": 1.344
+     "startSec": 1.29,
+     "endSec": 1.394
     },
     {
      "text": "AGREE",
-     "startSec": 1.344,
-     "endSec": 1.644
+     "startSec": 1.394,
+     "endSec": 1.694
     },
     {
      "text": "WITH",
-     "startSec": 1.644,
-     "endSec": 1.884
+     "startSec": 1.694,
+     "endSec": 1.934
     },
     {
      "text": "YOU.",
-     "startSec": 1.884,
-     "endSec": 2.16
+     "startSec": 1.934,
+     "endSec": 2.23
     },
     {
      "text": "NEVER",
-     "startSec": 2.57,
-     "endSec": 2.914
+     "startSec": 2.67,
+     "endSec": 2.941
     },
     {
      "text": "PULL",
-     "startSec": 2.914,
-     "endSec": 3.179
+     "startSec": 2.941,
+     "endSec": 3.259
     },
     {
      "text": "THE",
-     "startSec": 3.179,
-     "endSec": 3.359
+     "startSec": 3.259,
+     "endSec": 3.439
     },
     {
      "text": "CLUTCH",
-     "startSec": 3.359,
-     "endSec": 3.705
+     "startSec": 3.439,
+     "endSec": 3.799
     },
     {
      "text": "FIRST",
-     "startSec": 3.705,
-     "endSec": 4.13
+     "startSec": 3.799,
+     "endSec": 4.25
     },
     {
      "text": "AND",
-     "startSec": 4.41,
-     "endSec": 4.885
+     "startSec": 4.52,
+     "endSec": 4.89
     },
     {
      "text": "COAST.",
-     "startSec": 4.885,
+     "startSec": 4.89,
      "endSec": 5.19
-    },
-    {
-     "text": "THE",
-     "startSec": 5.6,
-     "endSec": 5.701
-    },
-    {
-     "text": "BRAKES",
-     "startSec": 5.701,
-     "endSec": 6.061
-    },
-    {
-     "text": "DO",
-     "startSec": 6.061,
-     "endSec": 6.384
-    },
-    {
-     "text": "THE",
-     "startSec": 6.384,
-     "endSec": 6.57
-    },
-    {
-     "text": "REAL",
-     "startSec": 6.57,
-     "endSec": 6.81
-    },
-    {
-     "text": "STOPPING.",
-     "startSec": 6.81,
-     "endSec": 7.26
     }
    ],
-   "whisperText": "On the main point, we agree with you, never pull the clutch first and coast, the brakes do the real stopping.",
+   "whisperText": "On the main point, we agree with you. Never pull the clutch first and coast.",
    "matchScore": 1.0
   },
   {

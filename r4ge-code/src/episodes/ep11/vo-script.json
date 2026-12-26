@@ -102,8 +102,8 @@
    "id": "e11_s3_must",
    "who": "CAPTAIN",
    "scene": "claim3",
-   "text": "Two more said engine braking is a must, and so is rev matching, which comes with a downshift.",
-   "caption": "TWO MORE SAID ENGINE BRAKING IS A MUST, AND SO IS REV MATCHING, WHICH COMES WITH A DOWNSHIFT.",
+   "text": "The first rider also said engine braking is a must, and so is rev matching, which comes with a downshift.",
+   "caption": "THE FIRST RIDER ALSO SAID ENGINE BRAKING IS A MUST, AND SO IS REV MATCHING, WHICH COMES WITH A DOWNSHIFT.",
    "highlight": [
     "MUST,",
     "DOWNSHIFT."
@@ -230,11 +230,11 @@
    "id": "e11_r3_agree",
    "who": "CAPTAIN",
    "scene": "reply",
-   "text": "On the main point, we agree with you. Never pull the clutch first and coast. The brakes do the real stopping.",
-   "caption": "ON THE MAIN POINT, WE AGREE WITH YOU. NEVER PULL THE CLUTCH FIRST AND COAST. THE BRAKES DO THE REAL STOPPING.",
+   "text": "On the main point, we agree with you. Never pull the clutch first and coast.",
+   "caption": "ON THE MAIN POINT, WE AGREE WITH YOU. NEVER PULL THE CLUTCH FIRST AND COAST.",
    "highlight": [
     "AGREE",
-    "BRAKES"
+    "NEVER"
    ]
   },
   {

@@ -91,7 +91,7 @@ The client watched the preview: "it's not showing what exactly the comments were
 |---|---|---|
 | s1 | claim1 | One comment said: press the clutch, and the bike will accelerate. |
 | s2 | claim2 | Another said: better to stall the bike than increase the braking distance. |
-| s3 | claim3 | Two more said engine braking is a must, and so is rev matching, which comes with a downshift. |
+| s3 | claim3 | The first rider also said engine braking is a must, and so is rev matching, which comes with a downshift. (Corrected: claims 1, 3 and 4 are by one person, over two comments.) |
 | r1 | reply | One of you added: at higher speeds, let engine braking assist, then pull the clutch as your speed drops. |
 | r2 | reply | Some official handbooks also leave the clutch until just before you stop. But in the Quebec tests, from 100 kilometres an hour, keeping the clutch out did not give a shorter average. |
 | r3 | reply | On the main point, we agree with you. Never pull the clutch first and coast. The brakes do the real stopping. |

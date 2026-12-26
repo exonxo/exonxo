@@ -117,7 +117,7 @@ export const CommentCard: React.FC<{x: number; y: number; w: number; rows: Seg[]
       <rect x={tx + nameW + 14} y={34} width={44} height={16} rx={8} fill="#3C3C42" />
       {/* the heart and its count */}
       <path d="M 0 8 C -16 -6 -11 -18 0 -9 C 11 -18 16 -6 0 8 Z" transform={`translate(${w - 48} 54) scale(1.25)`} fill="none" stroke="#8E8E96" strokeWidth={2.4} strokeLinejoin="round" />
-      <text data-rc={`${rc}-n`} x={w - 48} y={92} textAnchor="middle" fontSize={20} fill="#8E8E96" style={BODY(600)}>{likes}</text>
+      <text data-rc={`${rc}-n`} x={w - 48} y={92} textAnchor="middle" fontSize={20} fill="#8E8E96" style={BODY(600)}>{likes || ''}</text>
       {/* the words: real HTML text, so the highlighter sits exactly behind its phrase */}
       <foreignObject x={tx} y={100 - size} width={w - tx - 84} height={rows.length * lh + 12}>
         <div style={{...BODY(600), fontSize: size, lineHeight: `${lh}px`, color: '#F2F2F4', whiteSpace: 'pre'}}>
