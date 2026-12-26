@@ -41,6 +41,15 @@ Its limits: 77 stops, two riders, one motorcycle without ABS, only 11 stops with
 
 Learnt it differently? Tell us which book or which test. We read every comment.
 
+## Checks
+26 December 2026, on the half-size preview (`out/R4GE-Code-Ep11-preview2.mp4`, 540x960, 5,327 frames, 2:57.6).
+- Type check clean. Layout check on 357 frames: passed, no failing frame (four warnings for a red strike-through line starting at the left edge).
+- Blank frames: none. `scripts/flashcheck.py` lists three short dark runs, at 0:08.7, 0:31.7 and 0:56.0: they are the claim cards on their dark background, just under its limit. One planned light change, at the summary card.
+- Loudness -14.1 LUFS with music, -14.0 without; true peak -2.3 dBFS. Every one of the 20 lines is at least 9.3 dB over the bed (median 15.7 dB).
+- Words: every line matches the script in the speech aligner. Every sound cue has a file.
+- Looked at by the lead: a frame every 2.5 s of the whole film and both sides of all ten scene cuts.
+- Not done: nobody has listened to it; no riding instructor has reviewed it; the full-quality file does not exist yet.
+
 ## Rebuild
 ```
 python3 scripts/gen_vo.py ep11 && python3 scripts/align_vo.py ep11
