@@ -20,7 +20,8 @@ const d2 = (p: string) => lWordOf('three', 'e12_d2_first', p);
 const NUM = [d1('THREE'), d1('DIFFERENT'), d1('QUESTIONS')];
 const BUY = d1('BUY'), MOUNT = d1('MOUNT'), USE = d1('USE');
 const RISE = B.three.e12_d2_first.from - 13;
-const SHRUG = d2('PROBABLY'), THIRD = d2('THIRD');
+const SHRUG = d2('PROBABLY'), THIRD = d2('THIRD'), POINT = THIRD - 14;
+const SOFT = (t: number) => t * t * (3 - 2 * t);
 
 /** Sounds this scene asks for, LOCAL frames; `kind` is mapped to a file in ../sound.ts. */
 export const CUES: {at: number; kind: string}[] = [
@@ -161,8 +162,8 @@ export const ThreeScene: React.FC = () => {
   const lit = [ramp(f, BUY - 2, BUY + 3) * (1 - dark), ramp(f, MOUNT - 4, MOUNT + 1) * (1 - dark), ramp(f, USE - 3, USE + 2)];
   const pulse = Math.sin(ramp(f, THIRD, THIRD + 16, (t) => t) * Math.PI);
   const rise = ramp(f, RISE, RISE + 14, EASE.out);
-  const toShrug = ramp(f, SHRUG, SHRUG + 11, EASE.inOut), toPoint = ramp(f, THIRD - 9, THIRD + 3, EASE.inOut);
-  const pointing = f >= THIRD - 9;
+  const toShrug = ramp(f, SHRUG, SHRUG + 11, EASE.inOut), toPoint = ramp(f, POINT, POINT + 17, SOFT);
+  const pointing = f >= POINT;
   const num = NUM.map((a, i) => ramp(f, a, a + 5) * (i < 2 ? 1 - dark * 0.75 : 1));
   return (
     <AbsoluteFill style={{background: '#1B1B1E'}}>

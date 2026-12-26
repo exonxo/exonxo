@@ -103,6 +103,7 @@ All seven cast bikes are drawn in full detail from every angle. `BikeSheet` show
 - India rides on the left. No riding instructor has reviewed any episode; say so.
 
 ## 6. Names, logos, licences
+- **Map of India:** only `src/episodes/ep12/kit/map` (`IndiaMap`, 36 states and territories, the full boundary India claims). Never draw or download another outline. Credit in the caption: "Map: DataMeet India community, CC BY 4.0, simplified and coloured."
 - No real brand logos. Number plates blank. Never copy the client's bike photos into the repository.
 - The dhaba is "Aazad Hind Dhaba", with a petrol pump, spelling kept on purpose.
 - Sarvam needs a plan that allows commercial use. ElevenLabs' free plan does not, so it isn't used.

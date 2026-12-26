@@ -11,7 +11,7 @@ import {HelmetRear} from '../../../../components/signals/HelmetRear';
  * of a close shot, so that both sides of an argument are felt. `x`, `y` = the middle of the head in FRAME pixels, `s` = px per cm.
  */
 const Fore: React.FC<{blur?: number; children: React.ReactNode}> = ({blur = 5, children}) => (
-  <AbsoluteFill style={{filter: `blur(${blur}px) brightness(0.86)`}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}>{children}</svg></AbsoluteFill>
+  <AbsoluteFill style={{filter: `blur(${blur}px) brightness(0.86)`}}><svg viewBox="-40 -40 1160 2000" width={1160} height={2000} style={{position: 'absolute', left: -40, top: -40}}>{children}</svg></AbsoluteFill>
 );
 export const RiderShoulder: React.FC<{look: RiderLook; frame: number; x: number; y: number; s: number; turn?: number; tilt?: number; lean?: number; blur?: number}> = ({look, frame, x, y, s, turn = 0, tilt = 0, lean = 0, blur}) => {
   const uid = cleanId(useId()), hwS = 21, hwW = 15.5, j = look.jacket;

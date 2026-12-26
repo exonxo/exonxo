@@ -16,7 +16,7 @@ const W = (id: string, p: string) => lWordOf('roast', `e12_${id}`, p);
 /** hard cuts: close on Classic Guy; all four, dead silence; R15 Guy and Classic Guy */
 const CUT = {close: J2.from - 6, group: Q.from, bhai: J3.from - 2};
 /** the silence: one thing at a time, local frames */
-const GAG = {turn: Q.from + 9, hand: Q.from + 13, shake: Q.from + 25, sky: Q.from + 20, crow: Q.from + 27, look: Q.from + 30};
+const GAG = {turn: Q.from + 9, hand: Q.from + 13, shake: Q.from + 25, sky: Q.from + 20, crow: Q.from + 24, look: Q.from + 30};
 /** Classic Guy's one step forward: past the front wheel of the R15 */
 const FRONT = {x: M.classic.x + 14, y: 1342}, FRONT_S = (M.classic.s * sc(1342)) / sc(M.classic.y);
 
@@ -28,18 +28,18 @@ export const CUES: {at: number; kind: string}[] = [
   {at: 8, kind: 'footstep'},
   {at: 15, kind: 'footstep'},
   {at: Q.from + 6, kind: 'crickets'},
-  {at: GAG.crow, kind: 'crow'},
+  {at: GAG.crow + 22, kind: 'crow'},
 ];
 
 const INK = '#161516';
 /** A Kolkata house crow (cm, origin on the ground between its feet, facing right): grey neck, black wings, a big beak. */
-const Crow: React.FC<{f: number; hop: number}> = ({f, hop}) => {
-  const up = f > hop && f < hop + 8 ? Math.sin(((f - hop) / 8) * Math.PI) : 0;
-  const k = ramp(f, hop, hop + 8, (x) => x);
-  const cock = tr(f, [[0, 0], [hop + 9, -16, 4]]);
+const Crow: React.FC<{f: number; hops: number[]}> = ({f, hops}) => {
+  const u = hops.map((h) => ramp(f, h, h + 8, (x) => x));
+  const up = u.reduce((m, x) => Math.max(m, Math.sin(x * Math.PI)), 0), k = u.reduce((m, x) => m + x, 0);
+  const cock = tr(f, [[0, 0], [hops[hops.length - 1] + 9, -18, 4]]);
   return (
-    <g transform={`translate(${(k * 17).toFixed(2)} ${(-up * 7).toFixed(2)})`} stroke={INK} strokeWidth={1} strokeLinejoin="round" strokeLinecap="round">
-      <ellipse cx={0} cy={up * 7 + 0.6} rx={13} ry={1.8} fill="#1E1812" stroke="none" opacity={0.25} />
+    <g transform={`translate(${(k * 33).toFixed(2)} ${(-up * 9).toFixed(2)})`} stroke={INK} strokeWidth={1} strokeLinejoin="round" strokeLinecap="round">
+      <ellipse cx={0} cy={up * 9 + 0.6} rx={13} ry={1.8} fill="#1E1812" stroke="none" opacity={0.25} />
       <path d="M -1 -9 L -2 -1 M -2 -1 l 4 0.6 M -2 -1 l 3 1.6 M 4 -9 L 4 -1 M 4 -1 l 4 0.6 M 4 -1 l 3 1.6" fill="none" strokeWidth={1.3} />
       <path d="M -26 -8 L -12 -15 L -8 -9 L -24 -4 Z" fill="#232329" />
       <path d="M -15 -12 C -13 -21 -2 -26 8 -25 C 14 -22 13 -12 6 -8 C -2 -5 -12 -6 -15 -12 Z" fill="#2B2B32" />
@@ -102,19 +102,19 @@ export const RoastScene: React.FC = () => {
   /* -------------------------------------------------- R15 Guy: hopeful, insulted, then the slow turn */
   const drop = ramp(f, W('j3_bhai', 'BHAI') + 3, W('j3_bhai', 'BHAI') + 15, EASE.inOut);
   const r15: RiderCast & {pose: ArmPose} = {
-    pose: 'idle',
+    pose: 'slump', poseFrom: 'idle', poseMix: 0.6 * drop,
     tic: false, energy: f >= CUT.close ? 0 : 1, breathe: f < CUT.close,
     headTurn: tr(f, [[0, -0.6], [12, 0.55, 14], [W('j1_confiscate', 'INTERCOM') + 6, -0.55, 12], [GAG.look, 0.72, 30]]),
-    headPitch: tr(f, [[0, 0.25], [12, 0, 12]]) + 0.34 * drop,
+    headPitch: tr(f, [[0, 0.25], [12, 0, 12]]) + 0.1 * drop,
     headTilt: tr(f, [[0, 0], [GAG.look + 8, -2, 20]]) - 5 * drop,
-    shrug: 0.3 * (1 - drop) - 0.8 * drop,
+    shrug: 0.34 * (1 - drop) - 0.5 * drop,
   };
 
   return (
     <AbsoluteFill>
       <Stage frame={t} shot={shot} cast={{officer: {...officer, ...SPOT.officer}, captain: {...captain, ...SPOT.captain}, r15: {...r15, ...SPOT.r15, x: SPOT.r15.x - (f < CUT.bhai ? 0 : 26)}, classic: {hide: true}}}>
         <Stepping st={step} s={s} hipY={hipOf(CLASSIC_GUY)}><RiderFront {...classic} look={CLASSIC_GUY} frame={t} /></Stepping>
-        {f >= CUT.group && <g transform="translate(196 1430) scale(3.1)"><Crow f={f} hop={GAG.crow} /></g>}
+        {f >= GAG.crow && f < CUT.bhai && <g transform="translate(-30 1430) scale(3.1)"><Crow f={f} hops={[GAG.crow, GAG.crow + 12]} /></g>}
       </Stage>
       <FictionalTag />
     </AbsoluteFill>

@@ -8,6 +8,7 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 ## Before posting
 - **Open the official Kolkata list** (`https://www.kolkatatrafficpolice.gov.in/offences.pdf`) and check that the earphone line still says ₹5,000. It could not be opened from the production machine; the figure comes from a third-party copy. If it differs, line `e12_h1_challan` must be recorded again.
 - A person has to listen to the voices and the music.
+- The map's licence (CC BY) asks for the credit line that stands in the caption. Its outline shows the full boundary India claims; it was checked by eye and against a second outline, not against an original Survey of India sheet. Somebody should make that comparison before posting: a wrong outline is an offence in India.
 - No lawyer has read the script. It says so on the summary cards: education, not legal advice.
 - The reference PDF needs a public address before the pinned comment can link to it.
 - Voices are Sarvam text-to-speech: check its licence terms for commercial use before any paid promotion.
@@ -30,6 +31,8 @@ Rules differ by state, so check yours. This is education, not legal advice.
 Have you ever been stopped for your intercom? Which city, and what did the officer say?
 
 Send this to your riding group before the next ride. Want to ride with us? Link in bio.
+
+Map: DataMeet India community, CC BY 4.0, simplified and coloured.
 
 @r4ge.crew
 
