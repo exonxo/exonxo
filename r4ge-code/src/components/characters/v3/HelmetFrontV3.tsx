@@ -31,6 +31,42 @@ export const HELMET_V3_COLORS = {
 
 const has = (look: RiderLook, k: string) => !!look.traits && (look.traits.accessories.includes(k) || look.traits.detail.includes(k));
 
+/** Ep12: the helmet intercom, accessory 'intercom' (light off) or 'intercom-on' (small green light). A generic unit: no maker's shape, no lettering. */
+export const INTERCOM_C = {body: '#26292F', face: '#33373F', lit: '#8E96A2', edge: '#D3D8DF', dial: '#4A505A', on: '#3BE08B', off: '#50555E', foam: '#1B1D21'} as const;
+/** null = this look carries no intercom; else whether its light is on. */
+export const intercomOf = (look: RiderLook): null | boolean => (has(look, 'intercom-on') ? true : has(look, 'intercom') ? false : null);
+
+/**
+ * The intercom in the FRONT view, in helmet space (origin = helmet centre): on the rider's left, the viewer's right.
+ * `turn` < 0 (looking to the viewer's left) brings that side of the shell round, so more of the unit shows; > 0 hides part of it.
+ */
+export const IntercomFront: React.FC<{on: boolean; turn?: number; pitch?: number}> = ({on, turn = 0, pitch = 0}) => {
+  const t = Math.max(-1, Math.min(1, turn));
+  const p = Math.max(-1, Math.min(1, pitch));
+  const k = t < 0 ? 1 - t * 0.5 : 1 - t * 0.3;
+  const body = 'M 12.2 1.4 C 14 0.9 16 1.1 17 2 C 18 3 18 5 17.8 7 C 17.6 9.2 17.2 11.2 15.8 11.9 C 14.6 12.4 12.8 12 11.8 11.4 C 11.4 8 11.6 4.4 12.2 1.4 Z';
+  const cable = `M 12.6 11.4 C 12 14.6 ${9.8 + t * 1.6} 17.4 ${6 + t * 3} 17.3`;
+  return (
+    <g {...S} transform={`translate(${(t < 0 ? t * 3.4 : -t * 0.9).toFixed(2)} ${(p * 2).toFixed(2)})`}>
+      <path d={cable} fill="none" stroke={INK} strokeWidth={1.7} />
+      <path d={cable} fill="none" stroke={INTERCOM_C.lit} strokeWidth={0.6} />
+      <ellipse cx={5.4 + t * 3} cy={17} rx={1.9} ry={1.35} fill={INTERCOM_C.foam} stroke={INTERCOM_C.lit} strokeWidth={0.35} />
+      <g transform={`translate(${(12 * (1 - k)).toFixed(2)} 0) scale(${k.toFixed(3)} 1)`}>
+        <path d={body} fill="none" stroke={INTERCOM_C.edge} strokeWidth={1.6} />
+        <path d="M 17 4.2 L 18.3 4.5 C 18.9 4.7 19 5.4 19 6.2 C 19 7.2 18.8 8 18.2 8.2 L 16.8 8.4 Z" fill={INTERCOM_C.dial} stroke={INTERCOM_C.edge} strokeWidth={0.45} />
+        <path d={body} fill={INTERCOM_C.body} strokeWidth={0.7} />
+        <path d="M 13 2.6 C 14.4 2.1 15.7 2.2 16.3 2.9 C 17 3.8 17 5.4 16.8 7" fill="none" stroke={INTERCOM_C.lit} strokeWidth={0.6} />
+        <path d="M 13 8.6 L 16 8.9 M 12.9 10 L 15.6 10.3" stroke={INTERCOM_C.dial} strokeWidth={0.55} />
+      </g>
+      <g transform={`translate(${(14.6 * k + 12 * (1 - k)).toFixed(2)} 5.4)`}>
+        {on && <circle r={2.7} fill={INTERCOM_C.on} opacity={0.3} stroke="none" />}
+        <circle r={1.05} fill={on ? INTERCOM_C.on : INTERCOM_C.off} strokeWidth={0.3} />
+        {on && <circle r={0.45} fill="#E4FFF1" stroke="none" />}
+      </g>
+    </g>
+  );
+};
+
 /**
  * V3 full-face helmet, front view. Opaque visor with a live reflection (never any eyes), cut shadow,
  * warm rim, vents and screws, plus each rider's helmet signature: Captain's comms unit, Plan's retro
@@ -257,8 +293,10 @@ export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: num
               ))}
             </g>
           )}
+          {/* Ep12: helmet intercom (takes the place of the Captain's comms unit: one unit, never two) */}
+          {intercomOf(look) !== null && <IntercomFront on={!!intercomOf(look)} turn={turn} pitch={pc} />}
           {/* Captain: comms unit on the cheek, boom mic to the chin bar */}
-          {has(look, 'comms-unit') && (
+          {has(look, 'comms-unit') && intercomOf(look) === null && (
             <g transform={`translate(${turn * 2.2} ${pc * 2})`}>
               <path d="M 15.4 4 L 16.6 -2.6" stroke={INK} strokeWidth={1.5} />
               <path d="M 15.4 4 L 16.6 -2.6" stroke="#3A3C42" strokeWidth={0.7} />

@@ -569,6 +569,123 @@
   "voiceBand": "1-4 kHz almost empty: no guitar or snare; kick/pulse/pad low-passed under 1 kHz, only a soft rim and light hats above",
   "notes": "Bar grid, chords and sections identical to ep04_groove: play both from the same start frame and crossfade on any bar line. Deliberately ~3.5 LU quieter than the groove: use the SAME volume multiplier on both."
  },
+ "ep12_curious": {
+  "file": "audio/music/ep12_curious.wav",
+  "durationSec": 76.633,
+  "energyPeakSec": 58.915,
+  "peakDb": -2.66,
+  "rmsDb": -20.01,
+  "description": "The explainer bed: round bass, soft electric piano, small wooden notes, 100 BPM; each scene cut is a bar line; 1-4 kHz left to the voice",
+  "loudnessLufs": -18.0,
+  "episode": "ep12",
+  "bpm": {
+   "three": 102.3,
+   "central": 100.6,
+   "states": 101.1,
+   "uses": 98.6,
+   "challan": 102.0
+  },
+  "key": "E minor (dorian)",
+  "sections": [
+   {
+    "name": "three",
+    "startSec": 0.0
+   },
+   {
+    "name": "central",
+    "startSec": 8.8
+   },
+   {
+    "name": "states",
+    "startSec": 35.033
+   },
+   {
+    "name": "uses",
+    "startSec": 54.033
+   },
+   {
+    "name": "challan",
+    "startSec": 61.333
+   }
+  ]
+ },
+ "ep12_ease": {
+  "file": "audio/music/ep12_ease.wav",
+  "durationSec": 30.933,
+  "energyPeakSec": 14.445,
+  "peakDb": -5.9,
+  "rmsDb": -21.9,
+  "description": "Back at the checkpoint: the pulse, quiet, relaxes into G major as he calms down; a sly walking bass under the roast, stopped dead",
+  "loudnessLufs": -20.0,
+  "episode": "ep12",
+  "key": "E minor to G major",
+  "roastSec": 24.167
+ },
+ "ep12_party": {
+  "file": "audio/music/ep12_party.wav",
+  "durationSec": 16.0,
+  "energyPeakSec": 0.005,
+  "peakDb": -4.82,
+  "rmsDb": -16.13,
+  "description": "R15 Guy's song: an original upbeat party groove (dhol, one-string riff, crowd shouts), full and wide; loops on 8 bars",
+  "loudnessLufs": -14.0,
+  "episode": "ep12",
+  "bpm": 120.0,
+  "key": "A minor",
+  "barFrames": 60.0,
+  "loop": true
+ },
+ "ep12_party_helmet": {
+  "file": "audio/music/ep12_party_helmet.wav",
+  "durationSec": 16.0,
+  "energyPeakSec": 15.535,
+  "peakDb": -13.41,
+  "rmsDb": -22.01,
+  "description": "R15 Guy's song as it leaks out of his helmet: mono, thin, no bass; same bars as ep12_party",
+  "loudnessLufs": -18.0,
+  "episode": "ep12",
+  "bpm": 120.0,
+  "key": "A minor",
+  "barFrames": 60.0,
+  "loop": true
+ },
+ "ep12_pulse": {
+  "file": "audio/music/ep12_pulse.wav",
+  "durationSec": 15.6,
+  "energyPeakSec": 12.015,
+  "peakDb": -2.83,
+  "rmsDb": -21.78,
+  "description": "Cold open: a low eighth-note pulse on E under the shouting, 100 BPM; nothing after the freeze",
+  "loudnessLufs": -20.5,
+  "episode": "ep12",
+  "bpm": 100,
+  "key": "E"
+ },
+ "ep12_question": {
+  "file": "audio/music/ep12_question.wav",
+  "durationSec": 13.133,
+  "energyPeakSec": 12.115,
+  "peakDb": -4.56,
+  "rmsDb": -17.49,
+  "description": "The question: the cold open's pulse becomes a groove with a hook (E G A Bb); the title is its sixth bar line",
+  "loudnessLufs": -16.0,
+  "episode": "ep12",
+  "bpm": 100.0,
+  "key": "E minor",
+  "titleSec": 12.0
+ },
+ "ep12_resolve": {
+  "file": "audio/music/ep12_resolve.wav",
+  "durationSec": 10.233,
+  "energyPeakSec": 8.615,
+  "peakDb": -3.49,
+  "rmsDb": -20.39,
+  "description": "The summary: C, D, Em, D, home to G on the first frame of the outro; the hook answered with a B; gone before the logo",
+  "loudnessLufs": -18.3,
+  "episode": "ep12",
+  "key": "G major",
+  "homeSec": 8.567
+ },
  "groove_bed": {
   "file": "audio/music/groove_bed.wav",
   "durationSec": 60.467,

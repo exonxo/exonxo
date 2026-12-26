@@ -9,6 +9,7 @@ import {lookSeed} from './acting';
 import {HelmetX} from '../parts/HelmetX';
 import {HelmetSideEp08} from './HelmetSideEp08';
 import {PriyaHelmetSide} from './Ep09PriyaSide';
+import {INTERCOM_C, intercomOf} from '../v3/HelmetFrontV3';
 
 /**
  * ART-V3 side helmet (facing RIGHT, origin = head centre, same size / neck pivot as parts/HelmetSide).
@@ -74,6 +75,31 @@ export const VisorPaint: React.FC<{kind: VisorKind; frame: number; seed: number;
       <path d={`M ${12.8 + slide} -10 L ${13.8 + slide} -10 L ${8.8 + slide} 5 L ${7.8 + slide} 5 Z`} fill={RIM} opacity={0.32} />
       <ellipse cx={12.4} cy={-5.2} rx={1.5} ry={0.7} fill="#FFFFFF" opacity={0.85} transform="rotate(32 12.4 -5.2)" />
       <path d="M 0 -6.4 C 4.4 -8.2 10.6 -7.9 14.8 -4.2" fill="none" stroke={RIM} strokeWidth={0.6} opacity={0.6} />
+    </g>
+  );
+};
+
+/** Ep12: the helmet intercom in the SIDE view, in helmet space, low on the shell with its microphone cable under the chin bar. */
+export const IntercomSide: React.FC<{on: boolean; /** false = the unit alone, no microphone cable */ cable?: boolean}> = ({on, cable = true}) => {
+  const body = 'M -10.2 3 C -7 2.4 -3 2.7 0.4 3.7 C 2.2 4.3 2.7 5.6 2.5 7 C 2.3 8.8 1.4 10 -0.6 10.2 C -4 10.4 -7.6 9.9 -10.4 9 C -12 8.4 -12.5 7.2 -12.3 5.7 C -12.1 4.2 -11.6 3.3 -10.2 3 Z';
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {cable && (
+        <g>
+          <path d="M 0.6 9.8 C 3 13.4 7.4 14.6 11.4 13.4" fill="none" stroke={INK} strokeWidth={1.7} />
+          <path d="M 0.6 9.8 C 3 13.4 7.4 14.6 11.4 13.4" fill="none" stroke={INTERCOM_C.lit} strokeWidth={0.65} />
+          <ellipse cx={12.2} cy={13} rx={1.9} ry={1.35} fill={INTERCOM_C.foam} stroke={INTERCOM_C.lit} strokeWidth={0.35} transform="rotate(-14 12.2 13)" />
+        </g>
+      )}
+      <path d={body} fill="none" stroke={INTERCOM_C.edge} strokeWidth={1.6} />
+      <path d={body} fill={INTERCOM_C.body} stroke={INK} strokeWidth={0.7} />
+      <path d="M -10.6 4.5 C -7 3.7 -3 4 0 4.8" fill="none" stroke={INTERCOM_C.lit} strokeWidth={0.65} />
+      <path d="M -10.6 6.2 L -7.6 6.5 M -10.6 7.6 L -7.6 7.9" stroke={INTERCOM_C.dial} strokeWidth={0.6} />
+      <circle cx={-0.5} cy={7} r={2.15} fill={INTERCOM_C.dial} stroke={INK} strokeWidth={0.5} />
+      <path d="M -2 6 A 1.8 1.8 0 0 1 0.6 5.6" fill="none" stroke={INTERCOM_C.edge} strokeWidth={0.45} />
+      {on && <circle cx={-4.9} cy={6.8} r={2.7} fill={INTERCOM_C.on} opacity={0.3} />}
+      <circle cx={-4.9} cy={6.8} r={1.05} fill={on ? INTERCOM_C.on : INTERCOM_C.off} stroke={INK} strokeWidth={0.3} />
+      {on && <circle cx={-4.9} cy={6.8} r={0.45} fill="#E4FFF1" />}
     </g>
   );
 };
@@ -228,7 +254,7 @@ export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: numb
       <path d="M -9.4 -11.4 C -4.6 -15.2 3.6 -15.4 8.8 -11.6 C 11.6 -9.4 13.2 -6.8 14 -4.4" fill="none" stroke={isDark(h.base) ? rimC : RIM} strokeWidth={0.95} opacity={0.95} />
 
       {/* ---- Captain: comms unit low on the shell + boom mic along the chin bar, tiny status LED */}
-      {has(look, 'comms-unit') && (
+      {has(look, 'comms-unit') && intercomOf(look) === null && (
         <g>
           <path d="M -4.4 8.8 C -1 9.4 3 10.6 6.4 10.4" fill="none" stroke={INK} strokeWidth={1.5} />
           <path d="M -4.4 8.8 C -1 9.4 3 10.6 6.4 10.4" fill="none" stroke="#3A3C41" strokeWidth={0.7} />
@@ -284,6 +310,9 @@ export const HelmetSideV3: React.FC<{look: RiderLook; frame: number; tilt?: numb
           {rec && <circle cx={1.2} cy={-1.2} r={1.4} fill={V3C.rec} opacity={0.25} />}
         </g>
       )}
+
+      {/* ---- Ep12: helmet intercom (in place of the comms unit) */}
+      {intercomOf(look) !== null && <IntercomSide on={!!intercomOf(look)} />}
 
       {/* ---- peak (ADV / MX) */}
       {adv && (

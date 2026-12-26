@@ -9,6 +9,7 @@ import {rideIdle} from './build';
 import {HelmetX} from '../parts/HelmetX';
 import {gearOf} from './gear';
 import {MICRO, Stitch, V3C, coolShadow, has, stitchOf, warmRim} from './kit';
+import {INTERCOM_C, intercomOf} from '../v3/HelmetFrontV3';
 
 /**
  * ART-V3 rider seen from straight above (MotoTopDown). Same space as the bike: cm, bike centre at the
@@ -329,7 +330,16 @@ export const RiderTopV3: React.FC<RiderTopV3Props> = ({look, frame, yHip, yKnee,
             ))}
           </g>
         )}
-        {has(look, 'comms-unit') && (
+        {intercomOf(look) !== null && (
+          // Ep12: helmet intercom from above, on the rider's left
+          <g>
+            <rect x={-16.4} y={-4} width={4.6} height={9.6} rx={2} fill="none" stroke={INTERCOM_C.edge} strokeWidth={1.6} />
+            <rect x={-16.4} y={-4} width={4.6} height={9.6} rx={2} fill={INTERCOM_C.body} stroke={INK} strokeWidth={0.7} />
+            <path d="M -15.3 -2.4 L -15.3 3.8" stroke={INTERCOM_C.lit} strokeWidth={0.7} />
+            <circle cx={-13.4} cy={-1} r={1} fill={intercomOf(look) ? INTERCOM_C.on : INTERCOM_C.off} stroke={INK} strokeWidth={0.3} />
+          </g>
+        )}
+        {has(look, 'comms-unit') && intercomOf(look) === null && (
           <g>
             <rect x={-15.4} y={-2} width={3.8} height={7} rx={1.2} fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} />
             <circle cx={-13.6} cy={-0.2} r={0.6} fill={V3C.led} opacity={0.6 + 0.4 * Math.sin((frame + seed) / 9)} />

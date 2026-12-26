@@ -9,6 +9,7 @@ import {rideIdle} from './build';
 import {HelmetX} from '../parts/HelmetX';
 import {gearOf} from './gear';
 import {Flecks, MICRO, Stitch, V3C, Zip, coolShadow, has, stitchOf, warmRim} from './kit';
+import {INTERCOM_C, intercomOf} from '../v3/HelmetFrontV3';
 
 /**
  * ART-V3 rear view (RiderRear): per-character BUILD, back-of-jacket art and worn gear.
@@ -416,7 +417,18 @@ export const RearHelmetExtras: React.FC<{look: RiderLook; frame: number; turn?: 
   return (
     <g {...S}>
       {has(look, 'helmet-x') && <HelmetX x={fx} y={-1.6} w={6} h={6.6} s={3.2} />}
-      {has(look, 'comms-unit') && (
+      {intercomOf(look) !== null && (
+        // Ep12: helmet intercom, edge-on from behind on the rider's left
+        <g transform="translate(-14.2 5.6)">
+          <path d="M 2 -5 C 0 -5.6 -2.4 -5.2 -3.2 -4 C -4 -2.4 -4 2 -3 4 C -2.2 5.4 0.4 5.8 2.6 5.2 Z" fill="none" stroke={INTERCOM_C.edge} strokeWidth={1.6} />
+          <rect x={-5} y={-2} width={2.4} height={3.8} rx={0.9} fill={INTERCOM_C.dial} stroke={INTERCOM_C.edge} strokeWidth={0.4} />
+          <path d="M 2 -5 C 0 -5.6 -2.4 -5.2 -3.2 -4 C -4 -2.4 -4 2 -3 4 C -2.2 5.4 0.4 5.8 2.6 5.2 Z" fill={INTERCOM_C.body} stroke={INK} strokeWidth={0.7} />
+          <path d="M 1 -4 C -0.8 -4.3 -2 -3.8 -2.5 -2.8 C -3 -1.4 -2.9 0.8 -2.5 2.4" fill="none" stroke={INTERCOM_C.lit} strokeWidth={0.6} />
+          {intercomOf(look) && <circle cx={-0.2} cy={-1.2} r={2.6} fill={INTERCOM_C.on} opacity={0.3} />}
+          <circle cx={-0.2} cy={-1.2} r={1} fill={intercomOf(look) ? INTERCOM_C.on : INTERCOM_C.off} stroke={INK} strokeWidth={0.3} />
+        </g>
+      )}
+      {has(look, 'comms-unit') && intercomOf(look) === null && (
         <g transform="translate(-14.6 6.4)">
           <rect x={-2.4} y={-3.4} width={4.4} height={7.6} rx={1.2} fill="#1B1C1F" stroke={INK} strokeWidth={DETAIL} />
           <path d="M -1.4 -2.4 L -1.4 3" stroke="#3A3C41" strokeWidth={0.6} />
