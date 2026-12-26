@@ -1,0 +1,371 @@
+{
+ "episode": "ep08",
+ "title": "100% Coming, Bro.",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "polite organiser, patience running out"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: deep, dry, short-tempered"
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9,
+   "note": "early for once, confused"
+  },
+  "CANCELLER": {
+   "speaker": "mani",
+   "pace": 1.0,
+   "note": "Serial Canceller: deep, friendly, convincing (client chose test A)"
+  },
+  "SCIENTIST": {
+   "speaker": "amit",
+   "pace": 1.0,
+   "note": "Weather Scientist: serious, technical (client chose test B)"
+  },
+  "WIFE": {
+   "speaker": "kavitha",
+   "pace": 1.0,
+   "note": "heard from another room, never seen (client chose test C)"
+  },
+  "PENDING": {
+   "speaker": "manan",
+   "pace": 0.9,
+   "note": "Permission Pending Guy: one whispered word"
+  },
+  "PENDING_CHAT": {
+   "speaker": "manan",
+   "pace": 1.0,
+   "note": "Permission Pending Guy typing in the group: his normal voice, loud in the chat (third cut; same speaker as his whisper)"
+  }
+ },
+ "delivery": "Comedy from pauses. The words under the censor beeps are mild stand-ins, fully covered by the beep (scripts/ep08_vo_fx.py) and printed as [BEEP]. Third cut: the opening chat is spoken slowly by each sender; lines marked fx 'phone' go through a phone speaker, 'room' through a wall, 'quiet' are lowered.",
+ "beeps": {
+  "e8_p03_confirm": [
+   {
+    "word": "HELL"
+   },
+   {
+    "word": "IDIOT."
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "e8_c05_ride",
+   "who": "CAPTAIN",
+   "scene": "chat",
+   "text": "Sunday breakfast ride. Six A.M. sharp.",
+   "caption": "SUNDAY BREAKFAST RIDE. SIX A.M. SHARP.",
+   "highlight": [
+    "SIX",
+    "A.M."
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "e8_s02_hundred",
+   "who": "CANCELLER",
+   "scene": "chat",
+   "text": "100% coming, bro!",
+   "caption": "100% COMING, BRO!",
+   "highlight": [
+    "100%"
+   ],
+   "tts": "Hundred percent coming, bro."
+  },
+  {
+   "id": "e8_w02_checked",
+   "who": "SCIENTIST",
+   "scene": "chat",
+   "text": "Weather looks good. I checked twice.",
+   "caption": "WEATHER LOOKS GOOD. I CHECKED TWICE.",
+   "highlight": [
+    "TWICE."
+   ]
+  },
+  {
+   "id": "e8_g02_stop",
+   "who": "PENDING_CHAT",
+   "scene": "chat",
+   "text": "Confirmed, bhai! Nothing can stop me.",
+   "caption": "CONFIRMED, BHAI! NOTHING CAN STOP ME.",
+   "highlight": [
+    "NOTHING"
+   ],
+   "tts": "Confirmed, bhaai! Nothing can stop me."
+  },
+  {
+   "id": "e8_p05_count",
+   "who": "PLAN",
+   "scene": "chat",
+   "text": "Twenty-five. I'll count again at six.",
+   "caption": "TWENTY-FIVE. I'LL COUNT AGAIN AT SIX.",
+   "highlight": [
+    "AGAIN"
+   ]
+  },
+  {
+   "id": "e8_c01_early",
+   "who": "CAPTAIN",
+   "scene": "reality",
+   "text": "You're early?",
+   "caption": "YOU'RE EARLY?",
+   "highlight": [
+    "EARLY?"
+   ]
+  },
+  {
+   "id": "e8_l01_wrong",
+   "who": "LATIF",
+   "scene": "reality",
+   "text": "Am I at the wrong meetup point?",
+   "caption": "AM I AT THE WRONG MEETUP POINT?",
+   "highlight": [
+    "WRONG"
+   ]
+  },
+  {
+   "id": "e8_s01_bike",
+   "who": "CANCELLER",
+   "scene": "canceller",
+   "text": "Bhai, bike isn't starting. You guys carry on.",
+   "caption": "BHAI, BIKE ISN'T STARTING. YOU GUYS CARRY ON.",
+   "highlight": [
+    "ISN'T",
+    "STARTING."
+   ],
+   "fx": "phone"
+  },
+  {
+   "id": "e8_c02_noworries",
+   "who": "CAPTAIN",
+   "scene": "canceller",
+   "text": "No worries, bro. Next time.",
+   "caption": "NO WORRIES, BRO. NEXT TIME.",
+   "highlight": [
+    "NEXT",
+    "TIME."
+   ]
+  },
+  {
+   "id": "e8_p01_owner",
+   "who": "PLAN",
+   "scene": "canceller",
+   "text": "Bike isn't starting, or its owner?",
+   "caption": "BIKE ISN'T STARTING, OR ITS OWNER?",
+   "highlight": [
+    "OWNER?"
+   ]
+  },
+  {
+   "id": "e8_w01_radar",
+   "who": "SCIENTIST",
+   "scene": "scientist",
+   "text": "According to this radar, there's a developing cloud system 87 kilometres away. Not taking any chances, bro.",
+   "caption": "ACCORDING TO THIS RADAR, THERE'S A DEVELOPING CLOUD SYSTEM 87 KILOMETRES AWAY. NOT TAKING ANY CHANCES, BRO.",
+   "highlight": [
+    "87",
+    "KILOMETRES"
+   ]
+  },
+  {
+   "id": "e8_p02_launch",
+   "who": "PLAN",
+   "scene": "scientist",
+   "text": "Bhai, it's a breakfast ride. Not a satellite launch.",
+   "caption": "BHAI, IT'S A BREAKFAST RIDE. NOT A SATELLITE LAUNCH.",
+   "highlight": [
+    "BREAKFAST",
+    "SATELLITE",
+    "LAUNCH."
+   ]
+  },
+  {
+   "id": "e8_f01_where",
+   "who": "WIFE",
+   "scene": "pending",
+   "text": "Where are you going? We're going to my parents' place today.",
+   "caption": "WHERE ARE YOU GOING? WE'RE GOING TO MY PARENTS' PLACE TODAY.",
+   "highlight": [
+    "PARENTS'"
+   ],
+   "fx": "room"
+  },
+  {
+   "id": "e8_g01_nowhere",
+   "who": "PENDING",
+   "scene": "pending",
+   "text": "Nowhere.",
+   "caption": "NOWHERE.",
+   "highlight": [],
+   "fx": "quiet"
+  },
+  {
+   "id": "e8_p03_confirm",
+   "who": "PLAN",
+   "scene": "pending",
+   "text": "Then why the hell did you confirm last night? Check your schedule first, you idiot.",
+   "caption": "THEN WHY THE HELL DID YOU CONFIRM LAST NIGHT? CHECK YOUR SCHEDULE FIRST, YOU IDIOT.",
+   "highlight": [
+    "HELL",
+    "CONFIRM",
+    "IDIOT."
+   ]
+  },
+  {
+   "id": "e8_c03_leaving",
+   "who": "CAPTAIN",
+   "scene": "enough",
+   "text": "Right. We're leaving.",
+   "caption": "RIGHT. WE'RE LEAVING.",
+   "highlight": [
+    "LEAVING."
+   ]
+  },
+  {
+   "id": "e8_c08_rule",
+   "who": "CAPTAIN",
+   "scene": "code",
+   "text": "New rule. Not coming? Say not coming.",
+   "caption": "NEW RULE. NOT COMING? SAY NOT COMING.",
+   "highlight": [
+    "NOT",
+    "COMING."
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "e8_p06_advanced",
+   "who": "PLAN",
+   "scene": "code",
+   "text": "Too advanced for them.",
+   "caption": "TOO ADVANCED FOR THEM.",
+   "highlight": [
+    "ADVANCED"
+   ],
+   "tts": "Too advanced, for them."
+  },
+  {
+   "id": "e8_c09_who",
+   "who": "CAPTAIN",
+   "scene": "again",
+   "text": "Sunday ride. Who's really coming?",
+   "caption": "SUNDAY RIDE. WHO'S REALLY COMING?",
+   "highlight": [
+    "REALLY"
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "e8_s03_asleep",
+   "who": "CANCELLER",
+   "scene": "again",
+   "text": "Not coming, bhai. I'll be asleep.",
+   "caption": "NOT COMING, BHAI. I'LL BE ASLEEP.",
+   "highlight": [
+    "ASLEEP."
+   ],
+   "fx": "phone",
+   "tts": "Not coming, bhaai. I'll be asleep."
+  },
+  {
+   "id": "e8_w03_clear",
+   "who": "SCIENTIST",
+   "scene": "again",
+   "text": "Clear skies. Still not coming.",
+   "caption": "CLEAR SKIES. STILL NOT COMING.",
+   "highlight": [
+    "STILL"
+   ]
+  },
+  {
+   "id": "e8_g03_home",
+   "who": "PENDING_CHAT",
+   "scene": "again",
+   "text": "Asked at home. It's a no.",
+   "caption": "ASKED AT HOME. IT'S A NO.",
+   "highlight": [
+    "NO."
+   ]
+  },
+  {
+   "id": "e8_p07_honest",
+   "who": "PLAN",
+   "scene": "again",
+   "text": "Three honest men. I need chai.",
+   "caption": "THREE HONEST MEN. I NEED CHAI.",
+   "highlight": [
+    "HONEST"
+   ]
+  },
+  {
+   "id": "e8_c10_five",
+   "who": "CAPTAIN",
+   "scene": "six",
+   "text": "Five said yes. Five came.",
+   "caption": "FIVE SAID YES. FIVE CAME.",
+   "highlight": [
+    "CAME."
+   ],
+   "pace": 1.0
+  },
+  {
+   "id": "e8_s04_started",
+   "who": "CANCELLER",
+   "scene": "six",
+   "text": "Bike started, bro!",
+   "caption": "BIKE STARTED, BRO!",
+   "highlight": [
+    "STARTED,"
+   ]
+  },
+  {
+   "id": "e8_p08_now",
+   "who": "PLAN",
+   "scene": "six",
+   "text": "Now it starts.",
+   "caption": "NOW IT STARTS.",
+   "highlight": [
+    "NOW"
+   ]
+  },
+  {
+   "id": "e8_c11_fallin",
+   "who": "CAPTAIN",
+   "scene": "six",
+   "text": "Fine. Fall in. Breakfast is on you.",
+   "caption": "FINE. FALL IN. BREAKFAST IS ON YOU.",
+   "highlight": [
+    "YOU."
+   ],
+   "pace": 1.0,
+   "tts": "Fine. Fall in... Breakfast is on you."
+  },
+  {
+   "id": "e8_c12_close",
+   "who": "CAPTAIN",
+   "scene": "six",
+   "text": "We don't count confirmations. We count helmets.",
+   "caption": "WE DON'T COUNT CONFIRMATIONS. WE COUNT HELMETS.",
+   "highlight": [
+    "HELMETS."
+   ],
+   "pace": 1.0,
+   "tts": "We dont count confirmations. We count helmets."
+  }
+ ]
+}

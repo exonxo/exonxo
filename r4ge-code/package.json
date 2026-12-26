@@ -1,0 +1,31 @@
+{
+  "name": "r4ge-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The R4GE Code: animated motorcycle-safety meme series built with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Ep01 out/R4GE-Code-Ep01.mp4",
+    "cover": "remotion still Ep01Cover out/R4GE-Code-Ep01-cover.png",
+    "subs": "node scripts/make-subs.mjs ep01",
+    "audio:sfx": "python3 scripts/gen_audio.py",
+    "audio:vo": "python3 scripts/gen_vo.py ep01",
+    "audio:align": "python3 scripts/align_vo.py ep01",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@remotion/cli": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

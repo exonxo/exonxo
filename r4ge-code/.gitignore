@@ -1,0 +1,11 @@
+node_modules
+out
+.cache
+*.log
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Ep11: the study page shown in the research scene (third-party material, built locally by scripts/ep11-paper.sh)
+public/ep11-local/

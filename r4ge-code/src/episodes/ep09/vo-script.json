@@ -1,0 +1,536 @@
+{
+ "episode": "ep09",
+ "title": "When a Female Rider Joins the Group",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "ride leader: trying to run a normal briefing"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: deep, dry; calm, then irritated, one outburst, calm again"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "R15 rider: eager to impress, then awkward"
+  },
+  "CREATOR": {
+   "speaker": "sunny",
+   "pace": 1.15,
+   "note": "fast, excited, takes the photoshoot seriously"
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9,
+   "note": "eager, over-helpful"
+  },
+  "PRIYA": {
+   "speaker": "neha",
+   "pace": 1.0,
+   "note": "client's pick (voice test C): mature, confident, playful, dry"
+  }
+ },
+ "delivery": "Sketch. Nobody rushes; silences are part of the timing and are added in the timeline, not in the takes.",
+ "beeps": {
+  "e9_p07_rant": [
+   {
+    "word": "IDIOTS"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "e9_c00_notice",
+   "who": "CAPTAIN",
+   "scene": "chat",
+   "text": "Sunday ride. Five thirty sharp. New rider joining us: Priya.",
+   "caption": "SUNDAY RIDE. FIVE THIRTY SHARP. NEW RIDER JOINING US: PRIYA.",
+   "highlight": [
+    "PRIYA."
+   ]
+  },
+  {
+   "id": "e9_r00_five",
+   "who": "CHAPRII",
+   "scene": "chat",
+   "text": "I'll be there at five.",
+   "caption": "I'LL BE THERE AT FIVE.",
+   "highlight": [
+    "FIVE."
+   ]
+  },
+  {
+   "id": "e9_k00_side",
+   "who": "CREATOR",
+   "scene": "chat",
+   "text": "Which is her good side? Asking for lighting.",
+   "caption": "WHICH IS HER GOOD SIDE? ASKING FOR LIGHTING.",
+   "highlight": [
+    "GOOD SIDE?"
+   ]
+  },
+  {
+   "id": "e9_l00_here",
+   "who": "LATIF",
+   "scene": "chat",
+   "text": "I'll be there first.",
+   "caption": "I'LL BE THERE FIRST.",
+   "highlight": [
+    "FIRST."
+   ]
+  },
+  {
+   "id": "e9_c00b_saturday",
+   "who": "CAPTAIN",
+   "scene": "chat",
+   "text": "Latif? Is that really you?",
+   "caption": "LATIF? IS THAT REALLY YOU?",
+   "highlight": [
+    "REALLY"
+   ]
+  },
+  {
+   "id": "e9_c03_before",
+   "who": "CAPTAIN",
+   "scene": "meet",
+   "text": "Latif? Before me?",
+   "caption": "LATIF? BEFORE ME?",
+   "highlight": [
+    "BEFORE"
+   ]
+  },
+  {
+   "id": "e9_p01_ontime",
+   "who": "PLAN",
+   "scene": "meet",
+   "text": "So this is what it takes to get you here on time?",
+   "caption": "SO THIS IS WHAT IT TAKES TO GET YOU HERE ON TIME?",
+   "highlight": [
+    "ON TIME?"
+   ]
+  },
+  {
+   "id": "e9_r11_her",
+   "who": "CHAPRII",
+   "scene": "meet",
+   "text": "That's her!",
+   "caption": "THAT'S HER!",
+   "highlight": [
+    "HER!"
+   ]
+  },
+  {
+   "id": "e9_p13_milkman",
+   "who": "PLAN",
+   "scene": "meet",
+   "text": "That's the milkman.",
+   "caption": "THAT'S THE MILKMAN.",
+   "highlight": [
+    "MILKMAN."
+   ]
+  },
+  {
+   "id": "e9_y01_morning",
+   "who": "PRIYA",
+   "scene": "arrival",
+   "text": "Hey, guys! Good morning.",
+   "caption": "HEY, GUYS! GOOD MORNING.",
+   "highlight": []
+  },
+  {
+   "id": "e9_k01_million",
+   "who": "CREATOR",
+   "scene": "arrival",
+   "text": "Bhai... that's Dharma Priya. One million followers!",
+   "caption": "BHAI… THAT'S DHARMA PRIYA. ONE MILLION FOLLOWERS!",
+   "highlight": [
+    "ONE MILLION"
+   ]
+  },
+  {
+   "id": "e9_r04_million",
+   "who": "CHAPRII",
+   "scene": "arrival",
+   "text": "I also have followers.",
+   "caption": "I ALSO HAVE FOLLOWERS.",
+   "highlight": [
+    "FOLLOWERS."
+   ]
+  },
+  {
+   "id": "e9_p08_unread",
+   "who": "PLAN",
+   "scene": "arrival",
+   "text": "Loan recovery agents don't count.",
+   "caption": "LOAN RECOVERY AGENTS DON'T COUNT.",
+   "highlight": [
+    "RECOVERY",
+    "AGENTS"
+   ]
+  },
+  {
+   "id": "e9_p02_auditions",
+   "who": "PLAN",
+   "scene": "arrival",
+   "text": "Relax. She's here for breakfast, not auditions.",
+   "caption": "RELAX. SHE'S HERE FOR BREAKFAST, NOT AUDITIONS.",
+   "highlight": [
+    "AUDITIONS."
+   ]
+  },
+  {
+   "id": "e9_r01_coincidence",
+   "who": "CHAPRII",
+   "scene": "connection",
+   "text": "You ride an R15 too? Crazy coincidence, right?",
+   "caption": "YOU RIDE AN R15 TOO? CRAZY COINCIDENCE, RIGHT?",
+   "highlight": [
+    "COINCIDENCE,"
+   ]
+  },
+  {
+   "id": "e9_y02_common",
+   "who": "PRIYA",
+   "scene": "connection",
+   "text": "Yeah. It's a pretty common bike.",
+   "caption": "YEAH. IT'S A PRETTY COMMON BIKE.",
+   "highlight": [
+    "COMMON"
+   ]
+  },
+  {
+   "id": "e9_r10_inside",
+   "who": "CHAPRII",
+   "scene": "connection",
+   "text": "Let me. I know this bike inside out.",
+   "caption": "LET ME. I KNOW THIS BIKE INSIDE OUT.",
+   "highlight": [
+    "INSIDE",
+    "OUT."
+   ]
+  },
+  {
+   "id": "e9_y09_pressure",
+   "who": "PRIYA",
+   "scene": "connection",
+   "text": "What's your tyre pressure?",
+   "caption": "WHAT'S YOUR TYRE PRESSURE?",
+   "highlight": [
+    "PRESSURE?"
+   ]
+  },
+  {
+   "id": "e9_r05_full",
+   "who": "CHAPRII",
+   "scene": "connection",
+   "text": "Umm... full.",
+   "caption": "UMM… FULL.",
+   "highlight": [
+    "FULL."
+   ]
+  },
+  {
+   "id": "e9_y10_low",
+   "who": "PRIYA",
+   "scene": "connection",
+   "text": "Front's low. I can see it from here.",
+   "caption": "FRONT'S LOW. I CAN SEE IT FROM HERE.",
+   "highlight": [
+    "LOW."
+   ]
+  },
+  {
+   "id": "e9_p03_chain",
+   "who": "PLAN",
+   "scene": "connection",
+   "text": "He doesn't even clean his own chain.",
+   "caption": "HE DOESN'T EVEN CLEAN HIS OWN CHAIN.",
+   "highlight": [
+    "OWN CHAIN."
+   ]
+  },
+  {
+   "id": "e9_r07_lines",
+   "who": "CHAPRII",
+   "scene": "ride",
+   "text": "Stay behind me. I'll show you the lines.",
+   "caption": "STAY BEHIND ME. I'LL SHOW YOU THE LINES.",
+   "highlight": [
+    "BEHIND ME."
+   ]
+  },
+  {
+   "id": "e9_r06_twice",
+   "who": "CHAPRII",
+   "scene": "ride",
+   "text": "She waited for me. Twice.",
+   "caption": "SHE WAITED FOR ME. TWICE.",
+   "highlight": [
+    "TWICE."
+   ]
+  },
+  {
+   "id": "e9_c02_sweep",
+   "who": "CAPTAIN",
+   "scene": "ride",
+   "text": "Priya, you're sweep from now on.",
+   "caption": "PRIYA, YOU'RE SWEEP FROM NOW ON.",
+   "highlight": [
+    "SWEEP"
+   ]
+  },
+  {
+   "id": "e9_k03_shot",
+   "who": "CREATOR",
+   "scene": "shoot",
+   "text": "One quick shot with the bike?",
+   "caption": "ONE QUICK SHOT WITH THE BIKE?",
+   "highlight": [
+    "QUICK"
+   ]
+  },
+  {
+   "id": "e9_y11_hold",
+   "who": "PRIYA",
+   "scene": "shoot",
+   "text": "Sure. Hold this.",
+   "caption": "SURE. HOLD THIS.",
+   "highlight": [
+    "HOLD THIS."
+   ]
+  },
+  {
+   "id": "e9_y12_left",
+   "who": "PRIYA",
+   "scene": "shoot",
+   "text": "Left. Perfect. Don't move.",
+   "caption": "LEFT. PERFECT. DON'T MOVE.",
+   "highlight": [
+    "DON'T MOVE."
+   ]
+  },
+  {
+   "id": "e9_y17_posted",
+   "who": "PRIYA",
+   "scene": "shoot",
+   "text": "Posted.",
+   "caption": "POSTED.",
+   "highlight": [
+    "POSTED."
+   ]
+  },
+  {
+   "id": "e9_k06_likes",
+   "who": "CREATOR",
+   "scene": "shoot",
+   "text": "Forty thousand likes? I got only four likes.",
+   "caption": "FORTY THOUSAND LIKES? I GOT ONLY FOUR LIKES.",
+   "highlight": [
+    "FOUR"
+   ]
+  },
+  {
+   "id": "e9_p12_why",
+   "who": "PLAN",
+   "scene": "shoot",
+   "text": "Three are from me, Captain and Latif.",
+   "caption": "THREE ARE FROM ME, CAPTAIN AND LATIF.",
+   "highlight": [
+    "THREE"
+   ]
+  },
+  {
+   "id": "e9_l01_menu",
+   "who": "LATIF",
+   "scene": "concierge",
+   "text": "Water? Chai? Paratha? Anything else?",
+   "caption": "WATER? CHAI? PARATHA? ANYTHING ELSE?",
+   "highlight": [
+    "ANYTHING ELSE?"
+   ]
+  },
+  {
+   "id": "e9_y13_chai",
+   "who": "PRIYA",
+   "scene": "concierge",
+   "text": "Oh. I don't drink chai.",
+   "caption": "OH. I DON'T DRINK CHAI.",
+   "highlight": [
+    "DON'T"
+   ]
+  },
+  {
+   "id": "e9_p05_forty",
+   "who": "PLAN",
+   "scene": "concierge",
+   "text": "Last Sunday, I asked him to bring me a chai. Man disappeared for forty minutes.",
+   "caption": "LAST SUNDAY, I ASKED HIM TO BRING ME A CHAI. MAN DISAPPEARED FOR FORTY MINUTES.",
+   "highlight": [
+    "FORTY MINUTES."
+   ]
+  },
+  {
+   "id": "e9_p06_hand",
+   "who": "PLAN",
+   "scene": "breaking",
+   "text": "Someone give me a hand with this luggage.",
+   "caption": "SOMEONE GIVE ME A HAND WITH THIS LUGGAGE.",
+   "highlight": [
+    "LUGGAGE."
+   ]
+  },
+  {
+   "id": "e9_y06_tissue",
+   "who": "PRIYA",
+   "scene": "breaking",
+   "text": "Does anyone have a tissue?",
+   "caption": "DOES ANYONE HAVE A TISSUE?",
+   "highlight": [
+    "TISSUE?"
+   ]
+  },
+  {
+   "id": "e9_p07_rant",
+   "who": "PLAN",
+   "scene": "breaking",
+   "text": "I've been riding with you idiots for years! Nobody's ever offered me a tissue!",
+   "caption": "I'VE BEEN RIDING WITH YOU IDIOTS FOR YEARS! NOBODY'S EVER OFFERED ME A TISSUE!",
+   "highlight": [
+    "IDIOTS",
+    "TISSUE!"
+   ]
+  },
+  {
+   "id": "e9_y14_gethim",
+   "who": "PRIYA",
+   "scene": "breaking",
+   "text": "Guys. Help him with his luggage.",
+   "caption": "GUYS. HELP HIM WITH HIS LUGGAGE.",
+   "highlight": [
+    "LUGGAGE."
+   ]
+  },
+  {
+   "id": "e9_p10_pakoras",
+   "who": "PLAN",
+   "scene": "breaking",
+   "text": "Now say you want pakoras.",
+   "caption": "NOW SAY YOU WANT PAKORAS.",
+   "highlight": [
+    "PAKORAS."
+   ]
+  },
+  {
+   "id": "e9_y07_boyfriend",
+   "who": "PRIYA",
+   "scene": "twist",
+   "text": "Oh, my boyfriend's calling. One second, guys.",
+   "caption": "OH, MY BOYFRIEND'S CALLING. ONE SECOND, GUYS.",
+   "highlight": [
+    "BOYFRIEND'S"
+   ]
+  },
+  {
+   "id": "e9_r08_ride",
+   "who": "CHAPRII",
+   "scene": "twist",
+   "text": "Does he... ride?",
+   "caption": "DOES HE… RIDE?",
+   "highlight": [
+    "RIDE?"
+   ]
+  },
+  {
+   "id": "e9_y15_sunday",
+   "who": "PRIYA",
+   "scene": "twist",
+   "text": "He's joining next Sunday.",
+   "caption": "HE'S JOINING NEXT SUNDAY.",
+   "highlight": [
+    "NEXT SUNDAY."
+   ]
+  },
+  {
+   "id": "e9_l02_share",
+   "who": "LATIF",
+   "scene": "support",
+   "text": "Your share is one forty.",
+   "caption": "YOUR SHARE IS ONE FORTY.",
+   "highlight": [
+    "ONE FORTY."
+   ]
+  },
+  {
+   "id": "e9_k04_storage",
+   "who": "CREATOR",
+   "scene": "support",
+   "text": "Storage full.",
+   "caption": "STORAGE FULL.",
+   "highlight": [
+    "FULL."
+   ]
+  },
+  {
+   "id": "e9_y16_next",
+   "who": "PRIYA",
+   "scene": "support",
+   "text": "So, same time next Sunday?",
+   "caption": "SO, SAME TIME NEXT SUNDAY?",
+   "highlight": [
+    "NEXT SUNDAY?"
+   ]
+  },
+  {
+   "id": "e9_r09_rain",
+   "who": "CHAPRII",
+   "scene": "support",
+   "text": "Might rain.",
+   "caption": "MIGHT RAIN.",
+   "highlight": [
+    "RAIN."
+   ]
+  },
+  {
+   "id": "e9_k05_service",
+   "who": "CREATOR",
+   "scene": "support",
+   "text": "Camera's in service.",
+   "caption": "CAMERA'S IN SERVICE.",
+   "highlight": [
+    "SERVICE."
+   ]
+  },
+  {
+   "id": "e9_l03_late",
+   "who": "LATIF",
+   "scene": "support",
+   "text": "Might be late.",
+   "caption": "MIGHT BE LATE.",
+   "highlight": [
+    "LATE."
+   ]
+  },
+  {
+   "id": "e9_p11_back",
+   "who": "PLAN",
+   "scene": "support",
+   "text": "And we're back.",
+   "caption": "AND WE'RE BACK.",
+   "highlight": [
+    "BACK."
+   ]
+  }
+ ]
+}

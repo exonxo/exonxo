@@ -1,0 +1,2352 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e12_a1_switch",
+   "file": "audio/vo/e12_a1_switch.wav",
+   "durationSec": 1.477,
+   "durationFrames": 45,
+   "words": [
+    {
+     "text": "I",
+     "startSec": 0.04,
+     "endSec": 0.158
+    },
+    {
+     "text": "SAID",
+     "startSec": 0.158,
+     "endSec": 0.41
+    },
+    {
+     "text": "SWITCH",
+     "startSec": 0.6,
+     "endSec": 0.995
+    },
+    {
+     "text": "IT",
+     "startSec": 0.995,
+     "endSec": 1.202
+    },
+    {
+     "text": "OFF!",
+     "startSec": 1.202,
+     "endSec": 1.41
+    }
+   ],
+   "whisperText": "I said switch it off.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_a2_why",
+   "file": "audio/vo/e12_a2_why.wav",
+   "durationSec": 2.85,
+   "durationFrames": 86,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.04,
+     "endSec": 0.268
+    },
+    {
+     "text": "WHY,",
+     "startSec": 0.268,
+     "endSec": 0.538
+    },
+    {
+     "text": "SIR?",
+     "startSec": 0.538,
+     "endSec": 0.85
+    },
+    {
+     "text": "I",
+     "startSec": 1.08,
+     "endSec": 1.138
+    },
+    {
+     "text": "AM",
+     "startSec": 1.16,
+     "endSec": 1.243
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.243,
+     "endSec": 1.522
+    },
+    {
+     "text": "EVEN",
+     "startSec": 1.522,
+     "endSec": 1.801
+    },
+    {
+     "text": "USING",
+     "startSec": 1.801,
+     "endSec": 2.196
+    },
+    {
+     "text": "MY",
+     "startSec": 2.196,
+     "endSec": 2.451
+    },
+    {
+     "text": "PHONE!",
+     "startSec": 2.451,
+     "endSec": 2.8
+    }
+   ],
+   "whisperText": "But why sir, I am not even using my phone.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_a3_phone",
+   "file": "audio/vo/e12_a3_phone.wav",
+   "durationSec": 2.17,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "DID",
+     "startSec": 0.04,
+     "endSec": 0.213
+    },
+    {
+     "text": "I",
+     "startSec": 0.213,
+     "endSec": 0.366
+    },
+    {
+     "text": "ASK",
+     "startSec": 0.366,
+     "endSec": 0.616
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.616,
+     "endSec": 1.0
+    },
+    {
+     "text": "ABOUT",
+     "startSec": 1.24,
+     "endSec": 1.58
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.58,
+     "endSec": 1.82
+    },
+    {
+     "text": "PHONE?",
+     "startSec": 1.82,
+     "endSec": 2.12
+    }
+   ],
+   "whisperText": "Did I ask you about your phone?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_a4_show",
+   "file": "audio/vo/e12_a4_show.wav",
+   "durationSec": 3.15,
+   "durationFrames": 95,
+   "words": [
+    {
+     "text": "THEN",
+     "startSec": 0.04,
+     "endSec": 0.225
+    },
+    {
+     "text": "SHOW",
+     "startSec": 0.225,
+     "endSec": 0.493
+    },
+    {
+     "text": "ME",
+     "startSec": 0.493,
+     "endSec": 0.646
+    },
+    {
+     "text": "WHERE",
+     "startSec": 0.646,
+     "endSec": 0.946
+    },
+    {
+     "text": "IT",
+     "startSec": 0.946,
+     "endSec": 1.09
+    },
+    {
+     "text": "SAYS",
+     "startSec": 1.09,
+     "endSec": 1.44
+    },
+    {
+     "text": "INTERCOMS",
+     "startSec": 1.68,
+     "endSec": 2.552
+    },
+    {
+     "text": "ARE",
+     "startSec": 2.552,
+     "endSec": 2.732
+    },
+    {
+     "text": "ILLEGAL!",
+     "startSec": 2.732,
+     "endSec": 3.1
+    }
+   ],
+   "whisperText": "then show me where it says intercoms are illegal.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_a5_law",
+   "file": "audio/vo/e12_a5_law.wav",
+   "durationSec": 1.63,
+   "durationFrames": 49,
+   "words": [
+    {
+     "text": "DON'T",
+     "startSec": 0.01,
+     "endSec": 0.391
+    },
+    {
+     "text": "TEACH",
+     "startSec": 0.391,
+     "endSec": 0.691
+    },
+    {
+     "text": "ME",
+     "startSec": 0.691,
+     "endSec": 1.018
+    },
+    {
+     "text": "THE",
+     "startSec": 1.018,
+     "endSec": 1.236
+    },
+    {
+     "text": "LAW!",
+     "startSec": 1.236,
+     "endSec": 1.59
+    }
+   ],
+   "whisperText": "Don't teach me the law.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_a6_allday",
+   "file": "audio/vo/e12_a6_allday.wav",
+   "durationSec": 2.94,
+   "durationFrames": 89,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.02,
+     "endSec": 0.37
+    },
+    {
+     "text": "WE'RE",
+     "startSec": 0.83,
+     "endSec": 0.946
+    },
+    {
+     "text": "GOING",
+     "startSec": 0.946,
+     "endSec": 1.246
+    },
+    {
+     "text": "TO",
+     "startSec": 1.246,
+     "endSec": 1.425
+    },
+    {
+     "text": "BE",
+     "startSec": 1.425,
+     "endSec": 1.563
+    },
+    {
+     "text": "HERE",
+     "startSec": 1.563,
+     "endSec": 1.94
+    },
+    {
+     "text": "ALL",
+     "startSec": 2.32,
+     "endSec": 2.61
+    },
+    {
+     "text": "DAY.",
+     "startSec": 2.61,
+     "endSec": 2.9
+    }
+   ],
+   "whisperText": "Bro, we're going to be here, all day.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_b1_fifteen",
+   "file": "audio/vo/e12_b1_fifteen.wav",
+   "durationSec": 7.13,
+   "durationFrames": 214,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.03,
+     "endSec": 0.26
+    },
+    {
+     "text": "SPENT",
+     "startSec": 0.26,
+     "endSec": 0.575
+    },
+    {
+     "text": "FIFTEEN",
+     "startSec": 0.575,
+     "endSec": 1.161,
+     "interpolated": true
+    },
+    {
+     "text": "THOUSAND",
+     "startSec": 1.161,
+     "endSec": 1.831,
+     "interpolated": true
+    },
+    {
+     "text": "RUPEES",
+     "startSec": 1.831,
+     "endSec": 2.271
+    },
+    {
+     "text": "ON",
+     "startSec": 2.271,
+     "endSec": 2.439
+    },
+    {
+     "text": "A",
+     "startSec": 2.439,
+     "endSec": 2.519
+    },
+    {
+     "text": "HELMET",
+     "startSec": 2.519,
+     "endSec": 2.858
+    },
+    {
+     "text": "INTERCOM.",
+     "startSec": 2.858,
+     "endSec": 3.57
+    },
+    {
+     "text": "BUT",
+     "startSec": 3.72,
+     "endSec": 3.797
+    },
+    {
+     "text": "CAN",
+     "startSec": 3.797,
+     "endSec": 4.079
+    },
+    {
+     "text": "YOU",
+     "startSec": 4.079,
+     "endSec": 4.54
+    },
+    {
+     "text": "LEGALLY",
+     "startSec": 4.77,
+     "endSec": 5.174
+    },
+    {
+     "text": "USE",
+     "startSec": 5.174,
+     "endSec": 5.492
+    },
+    {
+     "text": "IT",
+     "startSec": 5.492,
+     "endSec": 5.68
+    },
+    {
+     "text": "ON",
+     "startSec": 5.98,
+     "endSec": 6.413
+    },
+    {
+     "text": "INDIAN",
+     "startSec": 6.413,
+     "endSec": 6.773
+    },
+    {
+     "text": "ROADS?",
+     "startSec": 6.773,
+     "endSec": 7.09
+    }
+   ],
+   "whisperText": "You spent 15,000 rupees on a helmet intercom, but can you legally use it on Indian roads?",
+   "matchScore": 0.867
+  },
+  {
+   "id": "e12_b2_sell",
+   "file": "audio/vo/e12_b2_sell.wav",
+   "durationSec": 4.45,
+   "durationFrames": 134,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.04,
+     "endSec": 0.279
+    },
+    {
+     "text": "IF",
+     "startSec": 0.279,
+     "endSec": 0.561
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 0.561,
+     "endSec": 1.03
+    },
+    {
+     "text": "ILLEGAL,",
+     "startSec": 1.03,
+     "endSec": 1.45
+    },
+    {
+     "text": "WHY",
+     "startSec": 1.7,
+     "endSec": 1.891
+    },
+    {
+     "text": "ARE",
+     "startSec": 1.891,
+     "endSec": 2.071
+    },
+    {
+     "text": "COMPANIES",
+     "startSec": 2.071,
+     "endSec": 2.521
+    },
+    {
+     "text": "ALLOWED",
+     "startSec": 2.521,
+     "endSec": 3.018
+    },
+    {
+     "text": "TO",
+     "startSec": 3.018,
+     "endSec": 3.277
+    },
+    {
+     "text": "SELL",
+     "startSec": 3.277,
+     "endSec": 3.558
+    },
+    {
+     "text": "THEM",
+     "startSec": 3.558,
+     "endSec": 3.817
+    },
+    {
+     "text": "IN",
+     "startSec": 3.817,
+     "endSec": 4.098
+    },
+    {
+     "text": "INDIA?",
+     "startSec": 4.098,
+     "endSec": 4.4
+    }
+   ],
+   "whisperText": "And if that's illegal, why are companies allowed to sell them in India?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c1_ahead",
+   "file": "audio/vo/e12_c1_ahead.wav",
+   "durationSec": 2.81,
+   "durationFrames": 85,
+   "words": [
+    {
+     "text": "R15,",
+     "startSec": 0.03,
+     "endSec": 0.73
+    },
+    {
+     "text": "TRAFFIC",
+     "startSec": 0.95,
+     "endSec": 1.131
+    },
+    {
+     "text": "CHECKPOINT",
+     "startSec": 1.131,
+     "endSec": 1.583
+    },
+    {
+     "text": "AHEAD.",
+     "startSec": 1.583,
+     "endSec": 1.99
+    },
+    {
+     "text": "SLOW",
+     "startSec": 2.17,
+     "endSec": 2.27
+    },
+    {
+     "text": "DOWN.",
+     "startSec": 2.25,
+     "endSec": 2.77
+    }
+   ],
+   "whisperText": "R15, traffic checkpoint ahead, slow down.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c2_hear",
+   "file": "audio/vo/e12_c2_hear.wav",
+   "durationSec": 1.63,
+   "durationFrames": 49,
+   "words": [
+    {
+     "text": "CAN",
+     "startSec": 0.04,
+     "endSec": 0.25
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.25,
+     "endSec": 0.507
+    },
+    {
+     "text": "GUY",
+     "startSec": 0.507,
+     "endSec": 0.833
+    },
+    {
+     "text": "HEAR",
+     "startSec": 0.833,
+     "endSec": 1.13
+    },
+    {
+     "text": "ANYTHING?",
+     "startSec": 1.13,
+     "endSec": 1.58
+    }
+   ],
+   "whisperText": "Can this guy hear anything?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c3_signal",
+   "file": "audio/vo/e12_c3_signal.wav",
+   "durationSec": 3.05,
+   "durationFrames": 92,
+   "words": [
+    {
+     "text": "I'VE",
+     "startSec": 0.05,
+     "endSec": 0.3
+    },
+    {
+     "text": "BEEN",
+     "startSec": 0.3,
+     "endSec": 0.54
+    },
+    {
+     "text": "SIGNALLING",
+     "startSec": 0.54,
+     "endSec": 1.1
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.1,
+     "endSec": 1.52
+    },
+    {
+     "text": "TO",
+     "startSec": 1.6,
+     "endSec": 1.75
+    },
+    {
+     "text": "STOP!",
+     "startSec": 1.85,
+     "endSec": 1.9
+    },
+    {
+     "text": "COULDN'T",
+     "startSec": 2.06,
+     "endSec": 2.302
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.302,
+     "endSec": 2.482
+    },
+    {
+     "text": "HEAR",
+     "startSec": 2.482,
+     "endSec": 2.757
+    },
+    {
+     "text": "ME?",
+     "startSec": 2.757,
+     "endSec": 3.01
+    }
+   ],
+   "whisperText": "I've been signalling you to stop, couldn't you hear me?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c4_music",
+   "file": "audio/vo/e12_c4_music.wav",
+   "durationSec": 2.31,
+   "durationFrames": 70,
+   "words": [
+    {
+     "text": "SORRY,",
+     "startSec": 0.01,
+     "endSec": 0.349
+    },
+    {
+     "text": "SIR.",
+     "startSec": 0.53,
+     "endSec": 0.71
+    },
+    {
+     "text": "I",
+     "startSec": 0.95,
+     "endSec": 1.067
+    },
+    {
+     "text": "WAS",
+     "startSec": 1.067,
+     "endSec": 1.247
+    },
+    {
+     "text": "LISTENING",
+     "startSec": 1.247,
+     "endSec": 1.697
+    },
+    {
+     "text": "TO",
+     "startSec": 1.697,
+     "endSec": 1.97
+    },
+    {
+     "text": "MUSIC.",
+     "startSec": 1.97,
+     "endSec": 2.27
+    }
+   ],
+   "whisperText": "Sorry, sir. I was listening to music.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c5_riding",
+   "file": "audio/vo/e12_c5_riding.wav",
+   "durationSec": 0.7,
+   "durationFrames": 21,
+   "words": [
+    {
+     "text": "WHILE",
+     "startSec": 0.03,
+     "endSec": 0.282
+    },
+    {
+     "text": "RIDING?",
+     "startSec": 0.282,
+     "endSec": 0.66
+    }
+   ],
+   "whisperText": "while riding?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c6_bluetooth",
+   "file": "audio/vo/e12_c6_bluetooth.wav",
+   "durationSec": 3.08,
+   "durationFrames": 93,
+   "words": [
+    {
+     "text": "SIR,",
+     "startSec": 0.03,
+     "endSec": 0.34
+    },
+    {
+     "text": "IT'S",
+     "startSec": 0.51,
+     "endSec": 0.663
+    },
+    {
+     "text": "A",
+     "startSec": 0.663,
+     "endSec": 0.743
+    },
+    {
+     "text": "BLUETOOTH",
+     "startSec": 0.743,
+     "endSec": 1.078
+    },
+    {
+     "text": "INTERCOM.",
+     "startSec": 1.078,
+     "endSec": 1.69
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.82,
+     "endSec": 1.936
+    },
+    {
+     "text": "COMPLETELY",
+     "startSec": 1.936,
+     "endSec": 2.386
+    },
+    {
+     "text": "HANDS-FREE.",
+     "startSec": 2.386,
+     "endSec": 3.04
+    }
+   ],
+   "whisperText": "Sir, it's a Bluetooth intercom. It's completely hands-free.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_c7_who",
+   "file": "audio/vo/e12_c7_who.wav",
+   "durationSec": 1.89,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "WHO",
+     "startSec": 0.03,
+     "endSec": 0.11
+    },
+    {
+     "text": "TOLD",
+     "startSec": 0.11,
+     "endSec": 0.348
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.348,
+     "endSec": 0.56
+    },
+    {
+     "text": "HANDS-FREE",
+     "startSec": 0.74,
+     "endSec": 1.185
+    },
+    {
+     "text": "MEANS",
+     "startSec": 1.185,
+     "endSec": 1.5
+    },
+    {
+     "text": "LEGAL?",
+     "startSec": 1.5,
+     "endSec": 1.84
+    }
+   ],
+   "whisperText": "Who told you? Hands-free means legal.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_d1_three",
+   "file": "audio/vo/e12_d1_three.wav",
+   "durationSec": 5.08,
+   "durationFrames": 153,
+   "words": [
+    {
+     "text": "THREE",
+     "startSec": 0.04,
+     "endSec": 0.239
+    },
+    {
+     "text": "DIFFERENT",
+     "startSec": 0.239,
+     "endSec": 0.689
+    },
+    {
+     "text": "QUESTIONS.",
+     "startSec": 0.689,
+     "endSec": 1.17
+    },
+    {
+     "text": "CAN",
+     "startSec": 1.5,
+     "endSec": 1.658
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.658,
+     "endSec": 1.861
+    },
+    {
+     "text": "BUY",
+     "startSec": 1.861,
+     "endSec": 2.11
+    },
+    {
+     "text": "IT?",
+     "startSec": 2.19,
+     "endSec": 2.28
+    },
+    {
+     "text": "MOUNT",
+     "startSec": 2.84,
+     "endSec": 3.088
+    },
+    {
+     "text": "IT?",
+     "startSec": 3.088,
+     "endSec": 3.54
+    },
+    {
+     "text": "USE",
+     "startSec": 3.99,
+     "endSec": 4.278
+    },
+    {
+     "text": "IT",
+     "startSec": 4.278,
+     "endSec": 4.398
+    },
+    {
+     "text": "WHILE",
+     "startSec": 4.398,
+     "endSec": 4.68
+    },
+    {
+     "text": "RIDING?",
+     "startSec": 4.68,
+     "endSec": 5.04
+    }
+   ],
+   "whisperText": "Three different questions, can you buy it, mount it, use it while riding?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_d2_first",
+   "file": "audio/vo/e12_d2_first.wav",
+   "durationSec": 2.69,
+   "durationFrames": 81,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.0,
+     "endSec": 0.08
+    },
+    {
+     "text": "PROBABLY",
+     "startSec": 0.08,
+     "endSec": 0.372
+    },
+    {
+     "text": "SHOULD'VE",
+     "startSec": 0.372,
+     "endSec": 0.93
+    },
+    {
+     "text": "ASKED",
+     "startSec": 0.93,
+     "endSec": 1.23
+    },
+    {
+     "text": "THAT",
+     "startSec": 1.23,
+     "endSec": 1.47
+    },
+    {
+     "text": "THIRD",
+     "startSec": 1.55,
+     "endSec": 1.779
+    },
+    {
+     "text": "QUESTION",
+     "startSec": 1.779,
+     "endSec": 2.229
+    },
+    {
+     "text": "FIRST.",
+     "startSec": 2.229,
+     "endSec": 2.65
+    }
+   ],
+   "whisperText": "You probably should have asked that third question first.",
+   "matchScore": 0.979
+  },
+  {
+   "id": "e12_e1_buying",
+   "file": "audio/vo/e12_e1_buying.wav",
+   "durationSec": 4.66,
+   "durationFrames": 140,
+   "words": [
+    {
+     "text": "BUYING",
+     "startSec": 0.01,
+     "endSec": 0.396
+    },
+    {
+     "text": "ONE?",
+     "startSec": 0.396,
+     "endSec": 0.61
+    },
+    {
+     "text": "WE",
+     "startSec": 0.91,
+     "endSec": 0.99
+    },
+    {
+     "text": "FOUND",
+     "startSec": 0.99,
+     "endSec": 1.275
+    },
+    {
+     "text": "NO",
+     "startSec": 1.275,
+     "endSec": 1.412
+    },
+    {
+     "text": "LAW",
+     "startSec": 1.412,
+     "endSec": 1.592
+    },
+    {
+     "text": "AGAINST",
+     "startSec": 1.592,
+     "endSec": 2.004
+    },
+    {
+     "text": "IT.",
+     "startSec": 2.004,
+     "endSec": 2.35
+    },
+    {
+     "text": "BUT",
+     "startSec": 2.57,
+     "endSec": 2.857
+    },
+    {
+     "text": "SOLD",
+     "startSec": 2.857,
+     "endSec": 3.3
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 3.4,
+     "endSec": 3.928
+    },
+    {
+     "text": "MEAN",
+     "startSec": 3.928,
+     "endSec": 4.168
+    },
+    {
+     "text": "ALLOWED.",
+     "startSec": 4.168,
+     "endSec": 4.61
+    }
+   ],
+   "whisperText": "Buying one, we found no law against it, but sold doesn't mean allowed.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_e2_handheld",
+   "file": "audio/vo/e12_e2_handheld.wav",
+   "durationSec": 6.73,
+   "durationFrames": 202,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.01,
+     "endSec": 0.187
+    },
+    {
+     "text": "MOTOR",
+     "startSec": 0.187,
+     "endSec": 0.487
+    },
+    {
+     "text": "VEHICLES",
+     "startSec": 0.487,
+     "endSec": 0.937
+    },
+    {
+     "text": "ACT",
+     "startSec": 0.937,
+     "endSec": 1.45
+    },
+    {
+     "text": "PUNISHES",
+     "startSec": 1.8,
+     "endSec": 2.404
+    },
+    {
+     "text": "HANDHELD",
+     "startSec": 2.404,
+     "endSec": 2.865
+    },
+    {
+     "text": "DEVICES.",
+     "startSec": 2.865,
+     "endSec": 3.38
+    },
+    {
+     "text": "IT",
+     "startSec": 3.77,
+     "endSec": 3.839
+    },
+    {
+     "text": "NEVER",
+     "startSec": 3.85,
+     "endSec": 4.023
+    },
+    {
+     "text": "MENTIONS",
+     "startSec": 4.023,
+     "endSec": 4.473
+    },
+    {
+     "text": "INTERCOMS,",
+     "startSec": 4.473,
+     "endSec": 5.4
+    },
+    {
+     "text": "OR",
+     "startSec": 5.82,
+     "endSec": 6.057
+    },
+    {
+     "text": "HANDS-FREE.",
+     "startSec": 6.057,
+     "endSec": 6.69
+    }
+   ],
+   "whisperText": "The Motor Vehicles Act punishes handheld devices. It never mentions intercoms or hands-free.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_e3_other",
+   "file": "audio/vo/e12_e3_other.wav",
+   "durationSec": 8.55,
+   "durationFrames": 257,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.01,
+     "endSec": 0.32
+    },
+    {
+     "text": "A",
+     "startSec": 0.67,
+     "endSec": 1.102
+    },
+    {
+     "text": "DRIVING",
+     "startSec": 1.102,
+     "endSec": 1.522
+    },
+    {
+     "text": "REGULATION",
+     "startSec": 1.522,
+     "endSec": 2.055
+    },
+    {
+     "text": "BANS",
+     "startSec": 2.055,
+     "endSec": 2.445
+    },
+    {
+     "text": "ANY",
+     "startSec": 2.445,
+     "endSec": 2.8
+    },
+    {
+     "text": "HAND",
+     "startSec": 2.8,
+     "endSec": 3.244
+    },
+    {
+     "text": "HELD",
+     "startSec": 2.8,
+     "endSec": 3.204
+    },
+    {
+     "text": "MOBILE",
+     "startSec": 3.204,
+     "endSec": 3.564
+    },
+    {
+     "text": "PHONE,",
+     "startSec": 3.564,
+     "endSec": 3.99
+    },
+    {
+     "text": "OR",
+     "startSec": 4.31,
+     "endSec": 4.623
+    },
+    {
+     "text": "OTHER",
+     "startSec": 4.623,
+     "endSec": 4.923
+    },
+    {
+     "text": "COMMUNICATION",
+     "startSec": 4.923,
+     "endSec": 5.373
+    },
+    {
+     "text": "DEVICE.",
+     "startSec": 5.373,
+     "endSec": 5.82
+    },
+    {
+     "text": "IS",
+     "startSec": 6.2,
+     "endSec": 6.504
+    },
+    {
+     "text": "AN",
+     "startSec": 6.504,
+     "endSec": 6.624
+    },
+    {
+     "text": "INTERCOM",
+     "startSec": 6.624,
+     "endSec": 6.975
+    },
+    {
+     "text": "ONE",
+     "startSec": 6.975,
+     "endSec": 7.155
+    },
+    {
+     "text": "OF",
+     "startSec": 7.155,
+     "endSec": 7.275
+    },
+    {
+     "text": "THOSE?",
+     "startSec": 7.275,
+     "endSec": 7.52
+    },
+    {
+     "text": "IT",
+     "startSec": 7.8,
+     "endSec": 7.872
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 7.872,
+     "endSec": 8.259
+    },
+    {
+     "text": "SAY.",
+     "startSec": 8.259,
+     "endSec": 8.5
+    }
+   ],
+   "whisperText": "But a driving regulation bans any handheld mobile phone or other communication device is an intercom one of those? It doesn't say.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_e4_loud",
+   "file": "audio/vo/e12_e4_loud.wav",
+   "durationSec": 4.24,
+   "durationFrames": 128,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.01,
+     "endSec": 0.151
+    },
+    {
+     "text": "SAME",
+     "startSec": 0.151,
+     "endSec": 0.503
+    },
+    {
+     "text": "REGULATIONS",
+     "startSec": 0.503,
+     "endSec": 1.043
+    },
+    {
+     "text": "DO",
+     "startSec": 1.043,
+     "endSec": 1.395
+    },
+    {
+     "text": "SAY:",
+     "startSec": 1.395,
+     "endSec": 1.77
+    },
+    {
+     "text": "NO",
+     "startSec": 1.87,
+     "endSec": 1.993
+    },
+    {
+     "text": "DISTRACTIONS,",
+     "startSec": 1.993,
+     "endSec": 2.443
+    },
+    {
+     "text": "AND",
+     "startSec": 2.443,
+     "endSec": 2.89
+    },
+    {
+     "text": "NO",
+     "startSec": 3.13,
+     "endSec": 3.453
+    },
+    {
+     "text": "LOUD",
+     "startSec": 3.453,
+     "endSec": 3.857
+    },
+    {
+     "text": "MUSIC.",
+     "startSec": 3.857,
+     "endSec": 4.18
+    }
+   ],
+   "whisperText": "The same regulations do say, no distractions and no loud music.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_f1_phones",
+   "file": "audio/vo/e12_f1_phones.wav",
+   "durationSec": 5.54,
+   "durationFrames": 167,
+   "words": [
+    {
+     "text": "THEN",
+     "startSec": 0.03,
+     "endSec": 0.36
+    },
+    {
+     "text": "THE",
+     "startSec": 0.63,
+     "endSec": 0.741
+    },
+    {
+     "text": "STATES.",
+     "startSec": 0.741,
+     "endSec": 1.24
+    },
+    {
+     "text": "MAHARASHTRA",
+     "startSec": 1.48,
+     "endSec": 1.683
+    },
+    {
+     "text": "AND",
+     "startSec": 1.683,
+     "endSec": 2.089
+    },
+    {
+     "text": "ODISHA",
+     "startSec": 2.089,
+     "endSec": 2.449
+    },
+    {
+     "text": "SAY",
+     "startSec": 2.449,
+     "endSec": 2.81
+    },
+    {
+     "text": "A",
+     "startSec": 3.17,
+     "endSec": 3.369
+    },
+    {
+     "text": "RIDER",
+     "startSec": 3.369,
+     "endSec": 3.7
+    },
+    {
+     "text": "CAN'T",
+     "startSec": 3.79,
+     "endSec": 4.268
+    },
+    {
+     "text": "USE",
+     "startSec": 4.268,
+     "endSec": 4.489
+    },
+    {
+     "text": "A",
+     "startSec": 4.489,
+     "endSec": 4.569
+    },
+    {
+     "text": "MOBILE",
+     "startSec": 4.569,
+     "endSec": 4.851
+    },
+    {
+     "text": "PHONE",
+     "startSec": 4.851,
+     "endSec": 5.151
+    },
+    {
+     "text": "AT",
+     "startSec": 5.151,
+     "endSec": 5.279
+    },
+    {
+     "text": "ALL.",
+     "startSec": 5.279,
+     "endSec": 5.5
+    }
+   ],
+   "whisperText": "Then, the states, Maharashtra and Odisha say, a rider can't use a mobile phone at all.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_f2_rule218",
+   "file": "audio/vo/e12_f2_rule218.wav",
+   "durationSec": 6.49,
+   "durationFrames": 195,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.01,
+     "endSec": 0.19
+    },
+    {
+     "text": "HERE",
+     "startSec": 0.19,
+     "endSec": 0.46
+    },
+    {
+     "text": "IN",
+     "startSec": 0.46,
+     "endSec": 0.67
+    },
+    {
+     "text": "WEST",
+     "startSec": 0.67,
+     "endSec": 0.91
+    },
+    {
+     "text": "BENGAL,",
+     "startSec": 0.91,
+     "endSec": 1.27
+    },
+    {
+     "text": "RULE",
+     "startSec": 1.55,
+     "endSec": 1.678
+    },
+    {
+     "text": "218.",
+     "startSec": 1.678,
+     "endSec": 2.67
+    },
+    {
+     "text": "NO",
+     "startSec": 3.08,
+     "endSec": 3.223
+    },
+    {
+     "text": "PERSON",
+     "startSec": 3.223,
+     "endSec": 3.583
+    },
+    {
+     "text": "SHALL",
+     "startSec": 3.583,
+     "endSec": 3.898
+    },
+    {
+     "text": "WEAR",
+     "startSec": 3.898,
+     "endSec": 4.212
+    },
+    {
+     "text": "EARPHONES",
+     "startSec": 4.212,
+     "endSec": 4.75
+    },
+    {
+     "text": "WHILE",
+     "startSec": 4.75,
+     "endSec": 5.05
+    },
+    {
+     "text": "DRIVING",
+     "startSec": 5.05,
+     "endSec": 5.47
+    },
+    {
+     "text": "ANY",
+     "startSec": 5.56,
+     "endSec": 5.73
+    },
+    {
+     "text": "MOTOR",
+     "startSec": 5.73,
+     "endSec": 6.03
+    },
+    {
+     "text": "VEHICLE.",
+     "startSec": 6.03,
+     "endSec": 6.45
+    }
+   ],
+   "whisperText": "And here in West Bengal, rule 218, no person shall wear earphones while driving any motor vehicle.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_f3_speakers",
+   "file": "audio/vo/e12_f3_speakers.wav",
+   "durationSec": 5.2,
+   "durationFrames": 156,
+   "words": [
+    {
+     "text": "ARE",
+     "startSec": 0.03,
+     "endSec": 0.243
+    },
+    {
+     "text": "HELMET",
+     "startSec": 0.243,
+     "endSec": 0.812
+    },
+    {
+     "text": "SPEAKERS",
+     "startSec": 0.812,
+     "endSec": 1.5
+    },
+    {
+     "text": "EARPHONES?",
+     "startSec": 1.68,
+     "endSec": 2.25
+    },
+    {
+     "text": "IT",
+     "startSec": 2.5,
+     "endSec": 2.58
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 2.58,
+     "endSec": 2.872
+    },
+    {
+     "text": "SAY,",
+     "startSec": 2.872,
+     "endSec": 3.12
+    },
+    {
+     "text": "AND",
+     "startSec": 3.38,
+     "endSec": 3.64
+    },
+    {
+     "text": "WE",
+     "startSec": 3.79,
+     "endSec": 4.03
+    },
+    {
+     "text": "FOUND",
+     "startSec": 4.03,
+     "endSec": 4.33
+    },
+    {
+     "text": "NO",
+     "startSec": 4.33,
+     "endSec": 4.49
+    },
+    {
+     "text": "COURT",
+     "startSec": 4.49,
+     "endSec": 4.79
+    },
+    {
+     "text": "RULING.",
+     "startSec": 4.79,
+     "endSec": 5.15
+    }
+   ],
+   "whisperText": "are helmet speakers' earphones, it doesn't say, and we found no court ruling.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_g1_nowhere",
+   "file": "audio/vo/e12_g1_nowhere.wav",
+   "durationSec": 5.49,
+   "durationFrames": 165,
+   "words": [
+    {
+     "text": "SO,",
+     "startSec": 0.02,
+     "endSec": 0.3
+    },
+    {
+     "text": "RIDING",
+     "startSec": 0.45,
+     "endSec": 0.824
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.824,
+     "endSec": 1.135
+    },
+    {
+     "text": "AN",
+     "startSec": 1.135,
+     "endSec": 1.302
+    },
+    {
+     "text": "INTERCOM.",
+     "startSec": 1.302,
+     "endSec": 1.8
+    },
+    {
+     "text": "NOWHERE",
+     "startSec": 1.92,
+     "endSec": 2.156
+    },
+    {
+     "text": "DID",
+     "startSec": 2.156,
+     "endSec": 2.542
+    },
+    {
+     "text": "WE",
+     "startSec": 2.542,
+     "endSec": 2.71
+    },
+    {
+     "text": "FIND",
+     "startSec": 2.71,
+     "endSec": 2.95
+    },
+    {
+     "text": "A",
+     "startSec": 2.95,
+     "endSec": 3.25
+    },
+    {
+     "text": "CLEAR",
+     "startSec": 3.34,
+     "endSec": 3.664
+    },
+    {
+     "text": "YES.",
+     "startSec": 3.664,
+     "endSec": 4.07
+    },
+    {
+     "text": "OR",
+     "startSec": 4.28,
+     "endSec": 4.6
+    },
+    {
+     "text": "A",
+     "startSec": 4.8,
+     "endSec": 4.942
+    },
+    {
+     "text": "CLEAR",
+     "startSec": 4.942,
+     "endSec": 5.242
+    },
+    {
+     "text": "NO.",
+     "startSec": 5.242,
+     "endSec": 5.44
+    }
+   ],
+   "whisperText": "So, riding with an intercom, nowhere did we find a clear yes or a clear no.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_h1_challan",
+   "file": "audio/vo/e12_h1_challan.wav",
+   "durationSec": 7.01,
+   "durationFrames": 211,
+   "words": [
+    {
+     "text": "CAN",
+     "startSec": 0.04,
+     "endSec": 0.129
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.129,
+     "endSec": 0.309
+    },
+    {
+     "text": "STILL",
+     "startSec": 0.309,
+     "endSec": 0.513
+    },
+    {
+     "text": "GET",
+     "startSec": 0.513,
+     "endSec": 0.702
+    },
+    {
+     "text": "A",
+     "startSec": 0.702,
+     "endSec": 0.782
+    },
+    {
+     "text": "CHALLAN?",
+     "startSec": 0.782,
+     "endSec": 1.08
+    },
+    {
+     "text": "YES.",
+     "startSec": 1.35,
+     "endSec": 1.7
+    },
+    {
+     "text": "KOLKATA'S",
+     "startSec": 2.21,
+     "endSec": 2.495
+    },
+    {
+     "text": "LIST",
+     "startSec": 2.495,
+     "endSec": 2.735
+    },
+    {
+     "text": "PUTS",
+     "startSec": 2.735,
+     "endSec": 3.025
+    },
+    {
+     "text": "EARPHONES",
+     "startSec": 3.025,
+     "endSec": 3.514
+    },
+    {
+     "text": "AT",
+     "startSec": 3.514,
+     "endSec": 3.858
+    },
+    {
+     "text": "\u20b95,000.",
+     "startSec": 3.858,
+     "endSec": 4.256
+    },
+    {
+     "text": "IT",
+     "startSec": 5.06,
+     "endSec": 5.18
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 5.46,
+     "endSec": 5.687
+    },
+    {
+     "text": "MENTION",
+     "startSec": 5.687,
+     "endSec": 6.107
+    },
+    {
+     "text": "INTERCOMS.",
+     "startSec": 6.107,
+     "endSec": 6.97
+    }
+   ],
+   "whisperText": "Can you still get a chalan? Yes. Kolkata's list puts earphones at 5000 rupees. It doesn't mention intercoms.",
+   "matchScore": 0.958
+  },
+  {
+   "id": "e12_h2_warning",
+   "file": "audio/vo/e12_h2_warning.wav",
+   "durationSec": 6.77,
+   "durationFrames": 204,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.03,
+     "endSec": 0.119
+    },
+    {
+     "text": "SINCE",
+     "startSec": 0.119,
+     "endSec": 0.419
+    },
+    {
+     "text": "A",
+     "startSec": 0.419,
+     "endSec": 0.645
+    },
+    {
+     "text": "2026",
+     "startSec": 0.645,
+     "endSec": 1.628
+    },
+    {
+     "text": "CHANGE,",
+     "startSec": 1.628,
+     "endSec": 2.12
+    },
+    {
+     "text": "A",
+     "startSec": 2.49,
+     "endSec": 2.544
+    },
+    {
+     "text": "RULE",
+     "startSec": 2.57,
+     "endSec": 2.747
+    },
+    {
+     "text": "WITH",
+     "startSec": 2.747,
+     "endSec": 3.047
+    },
+    {
+     "text": "NO",
+     "startSec": 3.047,
+     "endSec": 3.313
+    },
+    {
+     "text": "PENALTY",
+     "startSec": 3.313,
+     "endSec": 3.733
+    },
+    {
+     "text": "OF",
+     "startSec": 3.733,
+     "endSec": 3.99
+    },
+    {
+     "text": "ITS",
+     "startSec": 3.99,
+     "endSec": 4.183
+    },
+    {
+     "text": "OWN",
+     "startSec": 4.183,
+     "endSec": 4.44
+    },
+    {
+     "text": "MEANS",
+     "startSec": 4.7,
+     "endSec": 4.923
+    },
+    {
+     "text": "A",
+     "startSec": 4.923,
+     "endSec": 5.08
+    },
+    {
+     "text": "RECORDED",
+     "startSec": 5.2,
+     "endSec": 5.644
+    },
+    {
+     "text": "WARNING",
+     "startSec": 5.644,
+     "endSec": 6.261
+    },
+    {
+     "text": "FIRST.",
+     "startSec": 6.261,
+     "endSec": 6.73
+    }
+   ],
+   "whisperText": "And since a 2026 change, a rule with no penalty of its own means a recorded warning first.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i1_moment",
+   "file": "audio/vo/e12_i1_moment.wav",
+   "durationSec": 1.92,
+   "durationFrames": 58,
+   "words": [
+    {
+     "text": "SIR,",
+     "startSec": 0.01,
+     "endSec": 0.61
+    },
+    {
+     "text": "GIVE",
+     "startSec": 0.97,
+     "endSec": 1.273
+    },
+    {
+     "text": "US",
+     "startSec": 1.273,
+     "endSec": 1.494
+    },
+    {
+     "text": "A",
+     "startSec": 1.494,
+     "endSec": 1.574
+    },
+    {
+     "text": "MOMENT.",
+     "startSec": 1.574,
+     "endSec": 1.88
+    }
+   ],
+   "whisperText": "Sir, give us a moment.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i2_shouting",
+   "file": "audio/vo/e12_i2_shouting.wav",
+   "durationSec": 1.89,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "FIRST",
+     "startSec": 0.02,
+     "endSec": 0.279
+    },
+    {
+     "text": "OF",
+     "startSec": 0.279,
+     "endSec": 0.43
+    },
+    {
+     "text": "ALL,",
+     "startSec": 0.43,
+     "endSec": 0.71
+    },
+    {
+     "text": "STOP",
+     "startSec": 0.86,
+     "endSec": 1.13
+    },
+    {
+     "text": "SHOUTING.",
+     "startSec": 1.13,
+     "endSec": 1.84
+    }
+   ],
+   "whisperText": "First of all, stop shouting.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i3_missed",
+   "file": "audio/vo/e12_i3_missed.wav",
+   "durationSec": 4.55,
+   "durationFrames": 137,
+   "words": [
+    {
+     "text": "SECOND,",
+     "startSec": 0.01,
+     "endSec": 0.33
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.89,
+     "endSec": 1.051
+    },
+    {
+     "text": "MUSIC",
+     "startSec": 1.051,
+     "endSec": 1.413
+    },
+    {
+     "text": "WAS",
+     "startSec": 1.413,
+     "endSec": 1.675
+    },
+    {
+     "text": "SO",
+     "startSec": 1.675,
+     "endSec": 2.037
+    },
+    {
+     "text": "LOUD",
+     "startSec": 2.037,
+     "endSec": 2.48
+    },
+    {
+     "text": "THAT",
+     "startSec": 2.83,
+     "endSec": 3.168
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.168,
+     "endSec": 3.348
+    },
+    {
+     "text": "MISSED",
+     "startSec": 3.348,
+     "endSec": 3.535
+    },
+    {
+     "text": "THE",
+     "startSec": 3.535,
+     "endSec": 3.715
+    },
+    {
+     "text": "OFFICER'S",
+     "startSec": 3.715,
+     "endSec": 4.15
+    },
+    {
+     "text": "SIGNAL.",
+     "startSec": 4.15,
+     "endSec": 4.51
+    }
+   ],
+   "whisperText": "Second, your music was so loud that you missed the officer's signal.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i4_itself",
+   "file": "audio/vo/e12_i4_itself.wav",
+   "durationSec": 2.04,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.04,
+     "endSec": 0.21
+    },
+    {
+     "text": "WHAT",
+     "startSec": 0.4,
+     "endSec": 0.7
+    },
+    {
+     "text": "ABOUT",
+     "startSec": 0.7,
+     "endSec": 1.0
+    },
+    {
+     "text": "THE",
+     "startSec": 1.0,
+     "endSec": 1.18
+    },
+    {
+     "text": "INTERCOM",
+     "startSec": 1.18,
+     "endSec": 1.63
+    },
+    {
+     "text": "ITSELF?",
+     "startSec": 1.63,
+     "endSec": 1.99
+    }
+   ],
+   "whisperText": "But what about the intercom itself?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i5_court",
+   "file": "audio/vo/e12_i5_court.wav",
+   "durationSec": 7.005,
+   "durationFrames": 211,
+   "words": [
+    {
+     "text": "OWNING",
+     "startSec": 0.01,
+     "endSec": 0.33
+    },
+    {
+     "text": "IT",
+     "startSec": 0.33,
+     "endSec": 0.45
+    },
+    {
+     "text": "IS",
+     "startSec": 0.45,
+     "endSec": 0.57
+    },
+    {
+     "text": "NOT",
+     "startSec": 0.57,
+     "endSec": 0.75
+    },
+    {
+     "text": "THE",
+     "startSec": 0.75,
+     "endSec": 0.93
+    },
+    {
+     "text": "ISSUE.",
+     "startSec": 0.93,
+     "endSec": 1.23
+    },
+    {
+     "text": "EARPHONES",
+     "startSec": 1.44,
+     "endSec": 1.662
+    },
+    {
+     "text": "ARE",
+     "startSec": 1.662,
+     "endSec": 1.842
+    },
+    {
+     "text": "BANNED",
+     "startSec": 1.842,
+     "endSec": 2.202
+    },
+    {
+     "text": "HERE.",
+     "startSec": 2.202,
+     "endSec": 2.56
+    },
+    {
+     "text": "IS",
+     "startSec": 2.69,
+     "endSec": 2.77
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.77,
+     "endSec": 2.851
+    },
+    {
+     "text": "HELMET",
+     "startSec": 2.851,
+     "endSec": 3.187
+    },
+    {
+     "text": "SPEAKER",
+     "startSec": 3.187,
+     "endSec": 3.607
+    },
+    {
+     "text": "AN",
+     "startSec": 3.607,
+     "endSec": 3.871
+    },
+    {
+     "text": "EARPHONE?",
+     "startSec": 3.871,
+     "endSec": 4.34
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 4.72,
+     "endSec": 5.03
+    },
+    {
+     "text": "FOR",
+     "startSec": 5.03,
+     "endSec": 5.229
+    },
+    {
+     "text": "A",
+     "startSec": 5.229,
+     "endSec": 5.46
+    },
+    {
+     "text": "COURT,",
+     "startSec": 5.46,
+     "endSec": 5.76
+    },
+    {
+     "text": "NOT",
+     "startSec": 6.01,
+     "endSec": 6.2
+    },
+    {
+     "text": "THE",
+     "startSec": 6.2,
+     "endSec": 6.484
+    },
+    {
+     "text": "ROADSIDE.",
+     "startSec": 6.484,
+     "endSec": 6.99
+    }
+   ],
+   "whisperText": "Owning it is not the issue. Earphones are banned here. Is your helmet, speaker and earphone? That's for a court, not the roadside.",
+   "matchScore": 0.995
+  },
+  {
+   "id": "e12_i6_stop",
+   "file": "audio/vo/e12_i6_stop.wav",
+   "durationSec": 2.06,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.01,
+     "endSec": 0.19
+    },
+    {
+     "text": "WHEN",
+     "startSec": 0.3,
+     "endSec": 0.643
+    },
+    {
+     "text": "I",
+     "startSec": 0.643,
+     "endSec": 0.921
+    },
+    {
+     "text": "SIGNAL,",
+     "startSec": 0.921,
+     "endSec": 1.35
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.54,
+     "endSec": 1.666
+    },
+    {
+     "text": "STOP.",
+     "startSec": 1.666,
+     "endSec": 2.02
+    }
+   ],
+   "whisperText": "But when I signal, you stop.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_i7_sorry",
+   "file": "audio/vo/e12_i7_sorry.wav",
+   "durationSec": 1.14,
+   "durationFrames": 35,
+   "words": [
+    {
+     "text": "UNDERSTOOD,",
+     "startSec": 0.04,
+     "endSec": 0.396
+    },
+    {
+     "text": "SIR.",
+     "startSec": 0.396,
+     "endSec": 0.64
+    },
+    {
+     "text": "SORRY.",
+     "startSec": 0.78,
+     "endSec": 1.1
+    }
+   ],
+   "whisperText": "Understood sir, sorry.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_j1_confiscate",
+   "file": "audio/vo/e12_j1_confiscate.wav",
+   "durationSec": 2.18,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "SIR,",
+     "startSec": 0.01,
+     "endSec": 0.39
+    },
+    {
+     "text": "PLEASE",
+     "startSec": 0.55,
+     "endSec": 0.647
+    },
+    {
+     "text": "DON'T",
+     "startSec": 0.647,
+     "endSec": 0.963
+    },
+    {
+     "text": "CONFISCATE",
+     "startSec": 0.963,
+     "endSec": 1.52
+    },
+    {
+     "text": "THE",
+     "startSec": 1.52,
+     "endSec": 1.7
+    },
+    {
+     "text": "INTERCOM.",
+     "startSec": 1.7,
+     "endSec": 2.13
+    }
+   ],
+   "whisperText": "Sir, please don't confiscate the intercom.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_j2_works",
+   "file": "audio/vo/e12_j2_works.wav",
+   "durationSec": 3.31,
+   "durationFrames": 100,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.0,
+     "endSec": 0.263
+    },
+    {
+     "text": "THE",
+     "startSec": 0.263,
+     "endSec": 0.443
+    },
+    {
+     "text": "ONLY",
+     "startSec": 0.443,
+     "endSec": 0.739
+    },
+    {
+     "text": "EXPENSIVE",
+     "startSec": 0.739,
+     "endSec": 1.224
+    },
+    {
+     "text": "THING",
+     "startSec": 1.224,
+     "endSec": 1.583
+    },
+    {
+     "text": "ON",
+     "startSec": 1.583,
+     "endSec": 1.76
+    },
+    {
+     "text": "HIS",
+     "startSec": 1.76,
+     "endSec": 1.94
+    },
+    {
+     "text": "HELMET",
+     "startSec": 1.94,
+     "endSec": 2.3
+    },
+    {
+     "text": "THAT",
+     "startSec": 2.62,
+     "endSec": 2.97
+    },
+    {
+     "text": "WORKS.",
+     "startSec": 2.97,
+     "endSec": 3.27
+    }
+   ],
+   "whisperText": "That's the only expensive thing on his helmet that works.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e12_j3_bhai",
+   "file": "audio/vo/e12_j3_bhai.wav",
+   "durationSec": 0.98,
+   "durationFrames": 30,
+   "words": [
+    {
+     "text": "BHAI...",
+     "startSec": 0.04,
+     "endSec": 0.93
+    }
+   ],
+   "whisperText": "Bye!",
+   "matchScore": 0.286
+  },
+  {
+   "id": "e12_k1_check",
+   "file": "audio/vo/e12_k1_check.wav",
+   "durationSec": 6.11,
+   "durationFrames": 184,
+   "words": [
+    {
+     "text": "CHECK",
+     "startSec": 0.03,
+     "endSec": 0.236
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.236,
+     "endSec": 0.476
+    },
+    {
+     "text": "STATE'S",
+     "startSec": 0.476,
+     "endSec": 0.88
+    },
+    {
+     "text": "RULES,",
+     "startSec": 0.88,
+     "endSec": 1.18
+    },
+    {
+     "text": "KEEP",
+     "startSec": 1.53,
+     "endSec": 1.61
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.61,
+     "endSec": 1.784
+    },
+    {
+     "text": "ATTENTION",
+     "startSec": 1.784,
+     "endSec": 2.234
+    },
+    {
+     "text": "ON",
+     "startSec": 2.234,
+     "endSec": 2.516
+    },
+    {
+     "text": "THE",
+     "startSec": 2.516,
+     "endSec": 2.696
+    },
+    {
+     "text": "ROAD,",
+     "startSec": 2.696,
+     "endSec": 2.96
+    },
+    {
+     "text": "AND",
+     "startSec": 3.36,
+     "endSec": 3.751
+    },
+    {
+     "text": "MAKE",
+     "startSec": 3.751,
+     "endSec": 3.991
+    },
+    {
+     "text": "SURE",
+     "startSec": 3.991,
+     "endSec": 4.231
+    },
+    {
+     "text": "YOU",
+     "startSec": 4.231,
+     "endSec": 4.424
+    },
+    {
+     "text": "CAN",
+     "startSec": 4.424,
+     "endSec": 4.604
+    },
+    {
+     "text": "HEAR",
+     "startSec": 4.604,
+     "endSec": 4.9
+    },
+    {
+     "text": "WHAT'S",
+     "startSec": 5.18,
+     "endSec": 5.509
+    },
+    {
+     "text": "AROUND",
+     "startSec": 5.509,
+     "endSec": 5.869
+    },
+    {
+     "text": "YOU.",
+     "startSec": 5.869,
+     "endSec": 6.07
+    }
+   ],
+   "whisperText": "Check your state's rules, keep your attention on the road and make sure you can hear what's around you.",
+   "matchScore": 1.0
+  }
+ ]
+}

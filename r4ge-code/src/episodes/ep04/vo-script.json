@@ -1,0 +1,297 @@
+{
+ "episode": "ep04",
+ "title": "Everyone Can Accelerate. Can You Stop?",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "The Chaprii: young, overconfident (widest pitch swing)"
+  }
+ },
+ "delivery": "Captain: energetic Indian English; clear and serious on the braking instructions. Chaprii: overconfident, later genuinely pleased.",
+ "lines": [
+  {
+   "id": "e4_r01_easy",
+   "who": "CHAPRII",
+   "scene": 1,
+   "text": "Bro, my bike has dual-channel ABS. Emergency braking? Easy.",
+   "caption": "BRO, MY BIKE HAS DUAL-CHANNEL ABS. EMERGENCY BRAKING? EASY.",
+   "highlight": [
+    "ABS.",
+    "EASY."
+   ]
+  },
+  {
+   "id": "e4_c01_wake",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "Nice. ABS works after you brake. Who's going to wake you up before that?",
+   "caption": "NICE. ABS WORKS AFTER YOU BRAKE. WHO'S GOING TO WAKE YOU UP BEFORE THAT?",
+   "highlight": [
+    "AFTER",
+    "WAKE"
+   ]
+  },
+  {
+   "id": "e4_c02_right",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "Right. Let's talk about stopping.",
+   "caption": "RIGHT. LET'S TALK ABOUT STOPPING.",
+   "highlight": [
+    "STOPPING."
+   ]
+  },
+  {
+   "id": "e4_c03_moving",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Your bike doesn't start stopping the moment you see danger. First, your brain processes it. Then you react. Only then does braking begin.",
+   "caption": "YOUR BIKE DOESN'T START STOPPING THE MOMENT YOU SEE DANGER. FIRST, YOUR BRAIN PROCESSES IT. THEN YOU REACT. ONLY THEN DOES BRAKING BEGIN.",
+   "highlight": [
+    "BRAIN",
+    "REACT.",
+    "BRAKING"
+   ]
+  },
+  {
+   "id": "e4_c04_sixty",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "At sixty kilometres per hour, even one second of delay means travelling nearly seventeen metres before braking.",
+   "caption": "AT 60 KM/H, EVEN ONE SECOND OF DELAY MEANS TRAVELLING NEARLY SEVENTEEN METRES BEFORE BRAKING.",
+   "highlight": [
+    "ONE",
+    "SECOND",
+    "SEVENTEEN",
+    "METRES"
+   ]
+  },
+  {
+   "id": "e4_c05_double",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Double your speed, and under the same braking conditions, you'll need roughly four times the braking distance.",
+   "caption": "DOUBLE YOUR SPEED, AND UNDER THE SAME BRAKING CONDITIONS, YOU'LL NEED ROUGHLY FOUR TIMES THE BRAKING DISTANCE.",
+   "highlight": [
+    "FOUR",
+    "TIMES",
+    "BRAKING",
+    "DISTANCE."
+   ]
+  },
+  {
+   "id": "e4_c06_twice",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "So no, bhai. Twice the speed doesn't mean twice the stopping distance.",
+   "caption": "SO NO, BHAI. TWICE THE SPEED DOESN'T MEAN TWICE THE STOPPING DISTANCE.",
+   "highlight": [
+    "STOPPING",
+    "DISTANCE."
+   ]
+  },
+  {
+   "id": "e4_c07_load",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "When you brake, load transfers forward. Your front tyre gains more available braking grip, while the rear becomes lighter.",
+   "caption": "WHEN YOU BRAKE, LOAD TRANSFERS FORWARD. YOUR FRONT TYRE GAINS MORE AVAILABLE BRAKING GRIP, WHILE THE REAR BECOMES LIGHTER.",
+   "highlight": [
+    "LOAD",
+    "TRANSFERS"
+   ]
+  },
+  {
+   "id": "e4_c08_both",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "That's why the front brake does most of the work. But both brakes matter.",
+   "caption": "THAT'S WHY THE FRONT BRAKE DOES MOST OF THE WORK. BUT BOTH BRAKES MATTER.",
+   "highlight": [
+    "BOTH",
+    "BRAKES"
+   ]
+  },
+  {
+   "id": "e4_c09_here",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Here's how to perform a controlled emergency stop.",
+   "caption": "HERE'S HOW TO PERFORM A CONTROLLED EMERGENCY STOP.",
+   "highlight": [
+    "CONTROLLED"
+   ]
+  },
+  {
+   "id": "e4_c10_steps",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Close the throttle. Apply both brakes quickly but progressively. Pull in the clutch while braking.",
+   "caption": "CLOSE THE THROTTLE. APPLY BOTH BRAKES QUICKLY BUT PROGRESSIVELY. PULL IN THE CLUTCH WHILE BRAKING.",
+   "highlight": [
+    "THROTTLE.",
+    "BOTH",
+    "BRAKES",
+    "CLUTCH"
+   ],
+   "pace": 1.05
+  },
+  {
+   "id": "e4_c11_body",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Eyes up, knees against the tank, arms relaxed and keep the motorcycle upright.",
+   "caption": "EYES UP, KNEES AGAINST THE TANK, ARMS RELAXED AND KEEP THE MOTORCYCLE UPRIGHT.",
+   "highlight": [
+    "UPRIGHT."
+   ],
+   "pace": 1.05
+  },
+  {
+   "id": "e4_c12_together",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "These actions happen almost together. Don't grab the front brake, stomp on the rear or waste time changing gears.",
+   "caption": "THESE ACTIONS HAPPEN ALMOST TOGETHER. DON'T GRAB THE FRONT BRAKE, STOMP ON THE REAR OR WASTE TIME CHANGING GEARS.",
+   "highlight": [
+    "TOGETHER."
+   ],
+   "pace": 1.05
+  },
+  {
+   "id": "e4_c13_abs",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Now, ABS. It's designed to detect impending wheel lock and automatically adjust brake pressure.",
+   "caption": "NOW, ABS. IT'S DESIGNED TO DETECT IMPENDING WHEEL LOCK AND AUTOMATICALLY ADJUST BRAKE PRESSURE.",
+   "highlight": [
+    "ABS."
+   ]
+  },
+  {
+   "id": "e4_c14_channels",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Single-channel ABS usually protects the front. Dual-channel protects both.",
+   "caption": "SINGLE-CHANNEL ABS USUALLY PROTECTS THE FRONT. DUAL-CHANNEL PROTECTS BOTH.",
+   "highlight": [
+    "ABS",
+    "FRONT.",
+    "BOTH."
+   ]
+  },
+  {
+   "id": "e4_c15_pump",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "If ABS activates, maintain appropriate braking pressure on the protected brake. Don't pump it.",
+   "caption": "IF ABS ACTIVATES, MAINTAIN APPROPRIATE BRAKING PRESSURE ON THE PROTECTED BRAKE. DON'T PUMP IT.",
+   "highlight": [
+    "ABS",
+    "DON'T",
+    "PUMP"
+   ]
+  },
+  {
+   "id": "e4_c16_grip",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "But ABS cannot create extra grip or guarantee that you'll stop in time.",
+   "caption": "BUT ABS CANNOT CREATE EXTRA GRIP OR GUARANTEE THAT YOU'LL STOP IN TIME.",
+   "highlight": [
+    "ABS",
+    "CANNOT"
+   ]
+  },
+  {
+   "id": "e4_c17_wrong",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Rear brake only? Not enough. Grabbing the front? Dangerous. Stiff arms? Less control.",
+   "caption": "REAR BRAKE ONLY? NOT ENOUGH. GRABBING THE FRONT? DANGEROUS. STIFF ARMS? LESS CONTROL.",
+   "highlight": [
+    "DANGEROUS."
+   ]
+  },
+  {
+   "id": "e4_c18_lean",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "And braking while leaned over leaves less grip available for stopping.",
+   "caption": "AND BRAKING WHILE LEANED OVER LEAVES LESS GRIP AVAILABLE FOR STOPPING.",
+   "highlight": [
+    "LESS",
+    "GRIP"
+   ]
+  },
+  {
+   "id": "e4_c19_practice",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "Practice at low speeds in a safe, traffic-free training area. Build control and consistency before increasing your speed.",
+   "caption": "PRACTICE AT LOW SPEEDS IN A SAFE, TRAFFIC-FREE TRAINING AREA. BUILD CONTROL AND CONSISTENCY BEFORE INCREASING YOUR SPEED.",
+   "highlight": [
+    "LOW",
+    "SPEEDS",
+    "CONTROL"
+   ]
+  },
+  {
+   "id": "e4_r02_control",
+   "who": "CHAPRII",
+   "scene": 8,
+   "text": "See, bro? Everything was under control.",
+   "caption": "SEE, BRO? EVERYTHING WAS UNDER CONTROL.",
+   "highlight": [
+    "CONTROL."
+   ]
+  },
+  {
+   "id": "e4_c20_yes",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "This time? Actually, yes.",
+   "caption": "THIS TIME? ACTUALLY, YES.",
+   "highlight": [
+    "YES."
+   ]
+  },
+  {
+   "id": "e4_r03_engine",
+   "who": "CHAPRII",
+   "scene": 8,
+   "text": "Bro, one doubt. What is engine braking?",
+   "caption": "BRO, ONE DOUBT. WHAT IS ENGINE BRAKING?",
+   "highlight": [
+    "ENGINE",
+    "BRAKING?"
+   ]
+  },
+  {
+   "id": "e4_c21_next",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "Slowing down without touching the brakes. But that's our next reel.",
+   "caption": "SLOWING DOWN WITHOUT TOUCHING THE BRAKES. BUT THAT'S OUR NEXT REEL.",
+   "highlight": [
+    "NEXT",
+    "REEL."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "s2_c01_ahead",
+   "file": "audio/vo/s2_c01_ahead.wav",
+   "durationSec": 2.91,
+   "durationFrames": 88,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.261
+    },
+    {
+     "text": "CAR",
+     "startSec": 0.261,
+     "endSec": 0.441
+    },
+    {
+     "text": "AHEAD",
+     "startSec": 0.441,
+     "endSec": 0.741
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 0.741,
+     "endSec": 1.101
+    },
+    {
+     "text": "HARD.",
+     "startSec": 1.101,
+     "endSec": 1.55
+    },
+    {
+     "text": "WHAT",
+     "startSec": 2.02,
+     "endSec": 2.107
+    },
+    {
+     "text": "DO",
+     "startSec": 2.107,
+     "endSec": 2.227
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.227,
+     "endSec": 2.376
+    },
+    {
+     "text": "DO",
+     "startSec": 2.376,
+     "endSec": 2.56
+    },
+    {
+     "text": "FIRST?",
+     "startSec": 2.56,
+     "endSec": 2.86
+    }
+   ],
+   "whisperText": "The car ahead breaks hard. What do you do first?",
+   "matchScore": 0.973
+  },
+  {
+   "id": "s2_r01_grab",
+   "file": "audio/vo/s2_r01_grab.wav",
+   "durationSec": 1.75,
+   "durationFrames": 53,
+   "words": [
+    {
+     "text": "GRAB",
+     "startSec": 0.04,
+     "endSec": 0.313
+    },
+    {
+     "text": "THE",
+     "startSec": 0.313,
+     "endSec": 0.493
+    },
+    {
+     "text": "FRONT",
+     "startSec": 0.493,
+     "endSec": 0.793
+    },
+    {
+     "text": "BRAKE,",
+     "startSec": 0.793,
+     "endSec": 1.19
+    },
+    {
+     "text": "BRO!",
+     "startSec": 1.35,
+     "endSec": 1.7
+    }
+   ],
+   "whisperText": "Grab the front brake, bro.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c02_lock",
+   "file": "audio/vo/s2_c02_lock.wav",
+   "durationSec": 3.01,
+   "durationFrames": 91,
+   "words": [
+    {
+     "text": "NO!",
+     "startSec": 0.02,
+     "endSec": 0.5
+    },
+    {
+     "text": "WITHOUT",
+     "startSec": 0.68,
+     "endSec": 0.995
+    },
+    {
+     "text": "ABS,",
+     "startSec": 0.995,
+     "endSec": 1.54
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.72,
+     "endSec": 1.864
+    },
+    {
+     "text": "FRONT",
+     "startSec": 1.864,
+     "endSec": 2.165
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 2.165,
+     "endSec": 2.465
+    },
+    {
+     "text": "CAN",
+     "startSec": 2.465,
+     "endSec": 2.706
+    },
+    {
+     "text": "LOCK.",
+     "startSec": 2.706,
+     "endSec": 2.97
+    }
+   ],
+   "whisperText": "No, without ABS, your front wheel can lock.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c02b_lift",
+   "file": "audio/vo/s2_c02b_lift.wav",
+   "durationSec": 2.98,
+   "durationFrames": 90,
+   "words": [
+    {
+     "text": "EVEN",
+     "startSec": 0.03,
+     "endSec": 0.21
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.21,
+     "endSec": 0.45
+    },
+    {
+     "text": "ABS,",
+     "startSec": 0.53,
+     "endSec": 1.27
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.45,
+     "endSec": 1.599
+    },
+    {
+     "text": "REAR",
+     "startSec": 1.599,
+     "endSec": 2.021
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 2.021,
+     "endSec": 2.369
+    },
+    {
+     "text": "CAN",
+     "startSec": 2.369,
+     "endSec": 2.642
+    },
+    {
+     "text": "LIFT.",
+     "startSec": 2.642,
+     "endSec": 2.94
+    }
+   ],
+   "whisperText": "Even with ABS, your rear wheel can lift.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c02c_weight",
+   "file": "audio/vo/s2_c02c_weight.wav",
+   "durationSec": 1.54,
+   "durationFrames": 47,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.02,
+     "endSec": 0.1
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.1,
+     "endSec": 0.268
+    },
+    {
+     "text": "WEIGHT",
+     "startSec": 0.268,
+     "endSec": 0.47
+    },
+    {
+     "text": "GETS",
+     "startSec": 0.47,
+     "endSec": 0.71
+    },
+    {
+     "text": "THROWN",
+     "startSec": 0.71,
+     "endSec": 1.07
+    },
+    {
+     "text": "FORWARD.",
+     "startSec": 1.07,
+     "endSec": 1.49
+    }
+   ],
+   "whisperText": "and your weight gets thrown forward.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c03_throttle",
+   "file": "audio/vo/s2_c03_throttle.wav",
+   "durationSec": 1.943,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "DO",
+     "startSec": 0.01,
+     "endSec": 0.25
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.25,
+     "endSec": 0.49
+    },
+    {
+     "text": "INSTEAD.",
+     "startSec": 0.49,
+     "endSec": 0.91
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 1.22,
+     "endSec": 1.492
+    },
+    {
+     "text": "OFF.",
+     "startSec": 1.492,
+     "endSec": 1.9
+    }
+   ],
+   "whisperText": "Do this instead, throttle off.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c04_both",
+   "file": "audio/vo/s2_c04_both.wav",
+   "durationSec": 2.54,
+   "durationFrames": 77,
+   "words": [
+    {
+     "text": "BOTH",
+     "startSec": 0.01,
+     "endSec": 0.337
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 0.337,
+     "endSec": 0.71
+    },
+    {
+     "text": "SQUEEZE",
+     "startSec": 0.87,
+     "endSec": 1.121
+    },
+    {
+     "text": "QUICKLY,",
+     "startSec": 1.121,
+     "endSec": 1.56
+    },
+    {
+     "text": "THEN",
+     "startSec": 1.74,
+     "endSec": 1.84
+    },
+    {
+     "text": "PRESS",
+     "startSec": 1.84,
+     "endSec": 2.14
+    },
+    {
+     "text": "HARDER.",
+     "startSec": 2.14,
+     "endSec": 2.5
+    }
+   ],
+   "whisperText": "Both brakes. Squeeze quickly, then press harder.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c05_clutch",
+   "file": "audio/vo/s2_c05_clutch.wav",
+   "durationSec": 1.53,
+   "durationFrames": 46,
+   "words": [
+    {
+     "text": "CLUTCH",
+     "startSec": 0.01,
+     "endSec": 0.24
+    },
+    {
+     "text": "IN,",
+     "startSec": 0.24,
+     "endSec": 0.47
+    },
+    {
+     "text": "WHILE",
+     "startSec": 0.71,
+     "endSec": 0.861
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 0.861,
+     "endSec": 1.161
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 1.161,
+     "endSec": 1.49
+    }
+   ],
+   "whisperText": "Clutch in while you are breaking.",
+   "matchScore": 0.962
+  },
+  {
+   "id": "s2_c06_body",
+   "file": "audio/vo/s2_c06_body.wav",
+   "durationSec": 2.84,
+   "durationFrames": 86,
+   "words": [
+    {
+     "text": "EYES",
+     "startSec": 0.03,
+     "endSec": 0.241
+    },
+    {
+     "text": "UP.",
+     "startSec": 0.241,
+     "endSec": 0.54
+    },
+    {
+     "text": "KNEES",
+     "startSec": 0.78,
+     "endSec": 1.007
+    },
+    {
+     "text": "ON",
+     "startSec": 1.007,
+     "endSec": 1.145
+    },
+    {
+     "text": "THE",
+     "startSec": 1.145,
+     "endSec": 1.325
+    },
+    {
+     "text": "TANK.",
+     "startSec": 1.325,
+     "endSec": 1.62
+    },
+    {
+     "text": "KEEP",
+     "startSec": 1.83,
+     "endSec": 1.986
+    },
+    {
+     "text": "THE",
+     "startSec": 1.986,
+     "endSec": 2.299
+    },
+    {
+     "text": "BIKE",
+     "startSec": 2.299,
+     "endSec": 2.69
+    },
+    {
+     "text": "STRAIGHT.",
+     "startSec": 2.77,
+     "endSec": 2.82
+    }
+   ],
+   "whisperText": "Eyes up, knees on the tank, keep the bike straight.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c07_follow",
+   "file": "audio/vo/s2_c07_follow.wav",
+   "durationSec": 3.21,
+   "durationFrames": 97,
+   "words": [
+    {
+     "text": "FOLLOW,",
+     "startSec": 0.03,
+     "endSec": 0.33
+    },
+    {
+     "text": "BECAUSE",
+     "startSec": 0.62,
+     "endSec": 1.016
+    },
+    {
+     "text": "NEXT",
+     "startSec": 1.016,
+     "endSec": 1.256
+    },
+    {
+     "text": "IS",
+     "startSec": 1.256,
+     "endSec": 1.376
+    },
+    {
+     "text": "WHAT",
+     "startSec": 1.376,
+     "endSec": 1.59
+    },
+    {
+     "text": "ABS",
+     "startSec": 1.85,
+     "endSec": 2.421
+    },
+    {
+     "text": "CAN'T",
+     "startSec": 2.421,
+     "endSec": 2.908
+    },
+    {
+     "text": "DO.",
+     "startSec": 2.908,
+     "endSec": 3.16
+    }
+   ],
+   "whisperText": "Follow because next is what ABS cannot do.",
+   "matchScore": 0.97
+  },
+  {
+   "id": "s2_c08_watch",
+   "file": "audio/vo/s2_c08_watch.wav",
+   "durationSec": 2.74,
+   "durationFrames": 83,
+   "words": [
+    {
+     "text": "NOW",
+     "startSec": 0.01,
+     "endSec": 0.09
+    },
+    {
+     "text": "WATCH",
+     "startSec": 0.09,
+     "endSec": 0.335
+    },
+    {
+     "text": "IT",
+     "startSec": 0.335,
+     "endSec": 0.48
+    },
+    {
+     "text": "ALL",
+     "startSec": 0.57,
+     "endSec": 0.76
+    },
+    {
+     "text": "TOGETHER.",
+     "startSec": 0.76,
+     "endSec": 1.21
+    },
+    {
+     "text": "ONE",
+     "startSec": 1.59,
+     "endSec": 1.865
+    },
+    {
+     "text": "SMOOTH",
+     "startSec": 1.865,
+     "endSec": 2.237
+    },
+    {
+     "text": "STOP.",
+     "startSec": 2.237,
+     "endSec": 2.61
+    }
+   ],
+   "whisperText": "Now watch it all together, one smooth stop.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s2_c09_practice",
+   "file": "audio/vo/s2_c09_practice.wav",
+   "durationSec": 2.95,
+   "durationFrames": 89,
+   "words": [
+    {
+     "text": "PRACTISE",
+     "startSec": 0.03,
+     "endSec": 0.231
+    },
+    {
+     "text": "IT",
+     "startSec": 0.231,
+     "endSec": 0.351
+    },
+    {
+     "text": "SLOWLY,",
+     "startSec": 0.351,
+     "endSec": 0.663
+    },
+    {
+     "text": "IN",
+     "startSec": 0.663,
+     "endSec": 0.98
+    },
+    {
+     "text": "AN",
+     "startSec": 1.16,
+     "endSec": 1.344
+    },
+    {
+     "text": "EMPTY,",
+     "startSec": 1.344,
+     "endSec": 1.79
+    },
+    {
+     "text": "SAFE",
+     "startSec": 1.93,
+     "endSec": 2.37
+    },
+    {
+     "text": "AREA.",
+     "startSec": 2.53,
+     "endSec": 2.91
+    }
+   ],
+   "whisperText": "Practice it slowly in an empty, safe area.",
+   "matchScore": 0.97
+  },
+  {
+   "id": "s2_c10_save",
+   "file": "audio/vo/s2_c10_save.wav",
+   "durationSec": 2.42,
+   "durationFrames": 73,
+   "words": [
+    {
+     "text": "SAVE",
+     "startSec": 0.04,
+     "endSec": 0.278
+    },
+    {
+     "text": "THIS,",
+     "startSec": 0.278,
+     "endSec": 0.68
+    },
+    {
+     "text": "AND",
+     "startSec": 1.05,
+     "endSec": 1.303
+    },
+    {
+     "text": "SEND",
+     "startSec": 1.303,
+     "endSec": 1.543
+    },
+    {
+     "text": "IT",
+     "startSec": 1.543,
+     "endSec": 1.698
+    },
+    {
+     "text": "TO",
+     "startSec": 1.698,
+     "endSec": 1.818
+    },
+    {
+     "text": "A",
+     "startSec": 1.818,
+     "endSec": 1.898
+    },
+    {
+     "text": "NEW",
+     "startSec": 1.898,
+     "endSec": 2.07
+    },
+    {
+     "text": "RIDER.",
+     "startSec": 2.07,
+     "endSec": 2.37
+    }
+   ],
+   "whisperText": "Save this and send it to a new rider.",
+   "matchScore": 1.0
+  }
+ ]
+}

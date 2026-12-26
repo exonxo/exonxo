@@ -1,0 +1,406 @@
+{
+ "episode": "ep10",
+ "title": "Your First Long-Distance Solo Ride",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "narrator: an experienced riding instructor, energetic, clear, never reading a manual"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: experienced tourer, protective, dry"
+  },
+  "HUNTER": {
+   "speaker": "dev",
+   "pace": 1.15,
+   "temperature": 0.85,
+   "note": "Newbie: excited at the start, calmer and surer by the end; pitch lifted afterwards (scripts/ep10_vo_fx.py)"
+  }
+ },
+ "delivery": "A masterclass with a story. The Captain's lines are short commands spoken over demonstrations. Lines with fx 'phone' are the Classic rider heard over the phone.",
+ "beeps": {},
+ "lines": [
+  {
+   "id": "e10_h01_solo",
+   "who": "HUNTER",
+   "scene": "stall",
+   "text": "Bhai, first solo ride. Siliguri. 550 kilometres. I'll reach by lunchtime.",
+   "caption": "BHAI, FIRST SOLO RIDE. SILIGURI. 550 KILOMETRES. I'LL REACH BY LUNCHTIME.",
+   "highlight": [
+    "LUNCHTIME."
+   ],
+   "tts": "Bhaai, first solo ride. Siliguri. Five hundred and fifty kilometres. I'll reach by lunchtime!"
+  },
+  {
+   "id": "e10_p01_tyres",
+   "who": "PLAN",
+   "scene": "stall",
+   "text": "Tyres checked?",
+   "caption": "TYRES CHECKED?",
+   "highlight": [
+    "TYRES"
+   ],
+   "tts": "Tyres, checked?"
+  },
+  {
+   "id": "e10_h02_umm",
+   "who": "HUNTER",
+   "scene": "stall",
+   "text": "Umm…",
+   "caption": "UMM...",
+   "highlight": [],
+   "tts": "Ummm..."
+  },
+  {
+   "id": "e10_p02_list",
+   "who": "PLAN",
+   "scene": "stall",
+   "text": "Fuel stops? Route? Puncture kit? Weather? Emergency contacts?",
+   "caption": "FUEL STOPS? ROUTE? PUNCTURE KIT? WEATHER? EMERGENCY CONTACTS?",
+   "highlight": [
+    "EMERGENCY",
+    "CONTACTS?"
+   ]
+  },
+  {
+   "id": "e10_p03_cab",
+   "who": "PLAN",
+   "scene": "stall",
+   "text": "Bhai, you are planning a motorcycle trip, not booking a cab.",
+   "caption": "BHAI, YOU ARE PLANNING A MOTORCYCLE TRIP, NOT BOOKING A CAB.",
+   "highlight": [
+    "CAB."
+   ],
+   "tts": "Bhaai, you are planning a motorcycle trip, not booking a cab."
+  },
+  {
+   "id": "e10_p04_clean",
+   "who": "PLAN",
+   "scene": "garage",
+   "text": "Looking clean and being ready are two different things.",
+   "caption": "LOOKING CLEAN AND BEING READY ARE TWO DIFFERENT THINGS.",
+   "highlight": [
+    "READY"
+   ]
+  },
+  {
+   "id": "e10_c01_tclocs",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Any bike, same six letters. T-CLOCS.",
+   "caption": "ANY BIKE, SAME SIX LETTERS. T-CLOCS.",
+   "highlight": [
+    "T-CLOCS."
+   ],
+   "tts": "Any bike, same six letters. Tee clocks."
+  },
+  {
+   "id": "e10_c02_tyres",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Tyres. Check pressure when they are cold, set for your load. Look for cuts, cracks and bulges.",
+   "caption": "TYRES. CHECK PRESSURE WHEN THEY ARE COLD, SET FOR YOUR LOAD. LOOK FOR CUTS, CRACKS AND BULGES.",
+   "highlight": [
+    "TYRES.",
+    "COLD,"
+   ],
+   "tts": "Tyres. Check pressure when they are cold, set for your load. Look for cuts, cracks, and bulges."
+  },
+  {
+   "id": "e10_c03_controls",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Controls. The throttle snaps back, the clutch is smooth, and both brakes respond.",
+   "caption": "CONTROLS. THE THROTTLE SNAPS BACK, THE CLUTCH IS SMOOTH, AND BOTH BRAKES RESPOND.",
+   "highlight": [
+    "CONTROLS."
+   ]
+  },
+  {
+   "id": "e10_c04_lights",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Lights. Headlight, indicators, tail light. Test the brake light with each brake.",
+   "caption": "LIGHTS. HEADLIGHT, INDICATORS, TAIL LIGHT. TEST THE BRAKE LIGHT WITH EACH BRAKE.",
+   "highlight": [
+    "LIGHTS.",
+    "EACH"
+   ]
+  },
+  {
+   "id": "e10_c05_oil",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Oil and brake fluid, the way your manual says. Look underneath for leaks.",
+   "caption": "OIL AND BRAKE FLUID, THE WAY YOUR MANUAL SAYS. LOOK UNDERNEATH FOR LEAKS.",
+   "highlight": [
+    "OIL",
+    "LEAKS."
+   ]
+  },
+  {
+   "id": "e10_c06_chassis",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Chassis. Chain tensioned and lubricated, sprockets, suspension.",
+   "caption": "CHASSIS. CHAIN TENSIONED AND LUBRICATED, SPROCKETS, SUSPENSION.",
+   "highlight": [
+    "CHASSIS."
+   ],
+   "tts": "Chassis. The chain: tensioned, and lubricated. Sprockets. Suspension."
+  },
+  {
+   "id": "e10_c07_stands",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Stands. They hold firm and spring back.",
+   "caption": "STANDS. THEY HOLD FIRM AND SPRING BACK.",
+   "highlight": [
+    "STANDS."
+   ]
+  },
+  {
+   "id": "e10_c08_defect",
+   "who": "CAPTAIN",
+   "scene": "garage",
+   "text": "Found a defect? Fix it before you leave.",
+   "caption": "FOUND A DEFECT? FIX IT BEFORE YOU LEAVE.",
+   "highlight": [
+    "BEFORE"
+   ]
+  },
+  {
+   "id": "e10_p05_patience",
+   "who": "PLAN",
+   "scene": "garage",
+   "text": "Check your bike before it decides to check your patience.",
+   "caption": "CHECK YOUR BIKE BEFORE IT DECIDES TO CHECK YOUR PATIENCE.",
+   "highlight": [
+    "PATIENCE."
+   ]
+  },
+  {
+   "id": "e10_p06_shift",
+   "who": "PLAN",
+   "scene": "pack",
+   "text": "Siliguri ja raha hai ya permanently shift ho raha hai?",
+   "caption": "SILIGURI JA RAHA HAI YA PERMANENTLY SHIFT HO RAHA HAI?",
+   "highlight": [
+    "PERMANENTLY",
+    "SHIFT"
+   ],
+   "tts": "Siliguri jaa raha hai, ya permanently shift ho raha hai?"
+  },
+  {
+   "id": "e10_c09_pack",
+   "who": "CAPTAIN",
+   "scene": "pack",
+   "text": "Pack what you need, not what you might. Heavy things low, close and balanced. Straps clear of the chain.",
+   "caption": "PACK WHAT YOU NEED, NOT WHAT YOU MIGHT. HEAVY THINGS LOW, CLOSE AND BALANCED. STRAPS CLEAR OF THE CHAIN.",
+   "highlight": [
+    "LOW,",
+    "CLOSE",
+    "BALANCED."
+   ]
+  },
+  {
+   "id": "e10_c10_gear",
+   "who": "CAPTAIN",
+   "scene": "gear",
+   "text": "Certified helmet, strap fastened. Armour, gloves, boots over the ankle.",
+   "caption": "CERTIFIED HELMET, STRAP FASTENED. ARMOUR, GLOVES, BOOTS OVER THE ANKLE.",
+   "highlight": [
+    "CERTIFIED"
+   ]
+  },
+  {
+   "id": "e10_h03_maps",
+   "who": "HUNTER",
+   "scene": "plan",
+   "text": "Maps says I can reach in one day.",
+   "caption": "MAPS SAYS I CAN REACH IN ONE DAY.",
+   "highlight": [
+    "ONE",
+    "DAY."
+   ]
+  },
+  {
+   "id": "e10_p07_back",
+   "who": "PLAN",
+   "scene": "plan",
+   "text": "Maps doesn't know when your back starts hurting.",
+   "caption": "MAPS DOESN'T KNOW WHEN YOUR BACK STARTS HURTING.",
+   "highlight": [
+    "BACK"
+   ],
+   "tts": "Maps doesnt know when your back starts hurting."
+  },
+  {
+   "id": "e10_c11_plan",
+   "who": "CAPTAIN",
+   "scene": "plan",
+   "text": "Navigation time is only an estimate. Check the weather, mark fuel and rest stops, share your route, keep an overnight backup.",
+   "caption": "NAVIGATION TIME IS ONLY AN ESTIMATE. CHECK THE WEATHER, MARK FUEL AND REST STOPS, SHARE YOUR ROUTE, KEEP AN OVERNIGHT BACKUP.",
+   "highlight": [
+    "ESTIMATE.",
+    "BACKUP."
+   ]
+  },
+  {
+   "id": "e10_c12_pace",
+   "who": "CAPTAIN",
+   "scene": "highway",
+   "text": "Ride your own pace, within the limit.",
+   "caption": "RIDE YOUR OWN PACE, WITHIN THE LIMIT.",
+   "highlight": [
+    "OWN",
+    "PACE,"
+   ]
+  },
+  {
+   "id": "e10_c13_gap",
+   "who": "CAPTAIN",
+   "scene": "highway",
+   "text": "Keep a three-second gap. More when conditions get worse.",
+   "caption": "KEEP A THREE-SECOND GAP. MORE WHEN CONDITIONS GET WORSE.",
+   "highlight": [
+    "THREE-SECOND"
+   ]
+  },
+  {
+   "id": "e10_c14_overtake",
+   "who": "CAPTAIN",
+   "scene": "highway",
+   "text": "Overtake only when it's legal and clear.",
+   "caption": "OVERTAKE ONLY WHEN IT'S LEGAL AND CLEAR.",
+   "highlight": [
+    "LEGAL",
+    "CLEAR."
+   ]
+  },
+  {
+   "id": "e10_c15_trucks",
+   "who": "CAPTAIN",
+   "scene": "highway",
+   "text": "Don't linger beside trucks. Slow down before villages and junctions.",
+   "caption": "DON'T LINGER BESIDE TRUCKS. SLOW DOWN BEFORE VILLAGES AND JUNCTIONS.",
+   "highlight": [
+    "TRUCKS.",
+    "SLOW"
+   ],
+   "tts": "Dont linger beside trucks. Slow down before villages and junctions."
+  },
+  {
+   "id": "e10_c16_rest",
+   "who": "CAPTAIN",
+   "scene": "rest",
+   "text": "Stop before you are tired: every ninety minutes to two hours. Water, a stretch. Chai cannot replace sleep.",
+   "caption": "STOP BEFORE YOU ARE TIRED: EVERY NINETY MINUTES TO TWO HOURS. WATER, A STRETCH. CHAI CANNOT REPLACE SLEEP.",
+   "highlight": [
+    "BEFORE",
+    "SLEEP."
+   ],
+   "tts": "Stop before you are tired. Every ninety minutes to two hours. Water, a stretch. Chai cannot replace sleep."
+  },
+  {
+   "id": "e10_h06_well",
+   "who": "HUNTER",
+   "scene": "rest",
+   "text": "Bhai, everything's going well.",
+   "caption": "BHAI, EVERYTHING'S GOING WELL.",
+   "highlight": [
+    "WELL."
+   ],
+   "tts": "Bhaai, everything's going well!"
+  },
+  {
+   "id": "e10_p10_race",
+   "who": "PLAN",
+   "scene": "rest",
+   "text": "Good. Keep it that way. Don't turn the remaining kilometres into a race.",
+   "caption": "GOOD. KEEP IT THAT WAY. DON'T TURN THE REMAINING KILOMETRES INTO A RACE.",
+   "highlight": [
+    "RACE."
+   ],
+   "tts": "Good. Keep it that way. Dont turn the remaining kilometres into a race.",
+   "fx": "phone"
+  },
+  {
+   "id": "e10_h04_night",
+   "who": "HUNTER",
+   "scene": "night",
+   "text": "I think I should stop for the night.",
+   "caption": "I THINK I SHOULD STOP FOR THE NIGHT.",
+   "highlight": [
+    "STOP"
+   ]
+  },
+  {
+   "id": "e10_p08_record",
+   "who": "PLAN",
+   "scene": "night",
+   "text": "Perfect. Nobody's waiting at Siliguri with a Guinness World Record certificate.",
+   "caption": "PERFECT. NOBODY'S WAITING AT SILIGURI WITH A GUINNESS WORLD RECORD CERTIFICATE.",
+   "highlight": [
+    "WORLD",
+    "RECORD"
+   ],
+   "fx": "phone"
+  },
+  {
+   "id": "e10_c17_stop",
+   "who": "CAPTAIN",
+   "scene": "night",
+   "text": "Knowing when to stop is part of being a good rider.",
+   "caption": "KNOWING WHEN TO STOP IS PART OF BEING A GOOD RIDER.",
+   "highlight": [
+    "WHEN",
+    "TO",
+    "STOP"
+   ]
+  },
+  {
+   "id": "e10_h05_reached",
+   "who": "HUNTER",
+   "scene": "arrive",
+   "text": "Bhai, reached Siliguri.",
+   "caption": "BHAI, REACHED SILIGURI.",
+   "highlight": [
+    "SILIGURI."
+   ],
+   "tts": "Bhaai, reached Siliguri!"
+  },
+  {
+   "id": "e10_p09_family",
+   "who": "PLAN",
+   "scene": "arrive",
+   "text": "Good. Inform your family and get some rest.",
+   "caption": "GOOD. INFORM YOUR FAMILY AND GET SOME REST.",
+   "highlight": [
+    "REST."
+   ],
+   "fx": "phone"
+  },
+  {
+   "id": "e10_c18_screenshot",
+   "who": "CAPTAIN",
+   "scene": "arrive",
+   "text": "Screenshot this before your first solo ride.",
+   "caption": "SCREENSHOT THIS BEFORE YOUR FIRST SOLO RIDE.",
+   "highlight": [
+    "SCREENSHOT"
+   ]
+  }
+ ]
+}

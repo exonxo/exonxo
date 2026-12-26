@@ -1,0 +1,1762 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e4_r01_easy",
+   "file": "audio/vo/e4_r01_easy.wav",
+   "durationSec": 4.94,
+   "durationFrames": 149,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.04,
+     "endSec": 0.38
+    },
+    {
+     "text": "MY",
+     "startSec": 0.55,
+     "endSec": 0.824
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.824,
+     "endSec": 1.064
+    },
+    {
+     "text": "HAS",
+     "startSec": 1.064,
+     "endSec": 1.36
+    },
+    {
+     "text": "DUAL-CHANNEL",
+     "startSec": 1.6,
+     "endSec": 2.47
+    },
+    {
+     "text": "ABS.",
+     "startSec": 2.55,
+     "endSec": 3.11
+    },
+    {
+     "text": "EMERGENCY",
+     "startSec": 3.22,
+     "endSec": 3.74
+    },
+    {
+     "text": "BRAKING?",
+     "startSec": 3.74,
+     "endSec": 4.17
+    },
+    {
+     "text": "EASY.",
+     "startSec": 4.5,
+     "endSec": 4.9
+    }
+   ],
+   "whisperText": "Bro my bike has dual channel abs emergency braking easy.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c01_wake",
+   "file": "audio/vo/e4_c01_wake.wav",
+   "durationSec": 4.32,
+   "durationFrames": 130,
+   "words": [
+    {
+     "text": "NICE.",
+     "startSec": 0.01,
+     "endSec": 0.54
+    },
+    {
+     "text": "ABS",
+     "startSec": 0.71,
+     "endSec": 1.048
+    },
+    {
+     "text": "WORKS",
+     "startSec": 1.048,
+     "endSec": 1.61
+    },
+    {
+     "text": "AFTER",
+     "startSec": 1.69,
+     "endSec": 2.001
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.001,
+     "endSec": 2.181
+    },
+    {
+     "text": "BRAKE.",
+     "startSec": 2.181,
+     "endSec": 2.46
+    },
+    {
+     "text": "WHO'S",
+     "startSec": 2.62,
+     "endSec": 2.7
+    },
+    {
+     "text": "GOING",
+     "startSec": 2.7,
+     "endSec": 2.966
+    },
+    {
+     "text": "TO",
+     "startSec": 2.966,
+     "endSec": 3.086
+    },
+    {
+     "text": "WAKE",
+     "startSec": 3.086,
+     "endSec": 3.289
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.289,
+     "endSec": 3.469
+    },
+    {
+     "text": "UP",
+     "startSec": 3.469,
+     "endSec": 3.589
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 3.589,
+     "endSec": 3.949
+    },
+    {
+     "text": "THAT?",
+     "startSec": 3.949,
+     "endSec": 4.27
+    }
+   ],
+   "whisperText": "Nice. ABS works after you break. Who's going to wake you up before that?",
+   "matchScore": 0.982
+  },
+  {
+   "id": "e4_c02_right",
+   "file": "audio/vo/e4_c02_right.wav",
+   "durationSec": 2.28,
+   "durationFrames": 69,
+   "words": [
+    {
+     "text": "RIGHT.",
+     "startSec": 0.02,
+     "endSec": 0.42
+    },
+    {
+     "text": "LET'S",
+     "startSec": 0.98,
+     "endSec": 1.233
+    },
+    {
+     "text": "TALK",
+     "startSec": 1.233,
+     "endSec": 1.473
+    },
+    {
+     "text": "ABOUT",
+     "startSec": 1.473,
+     "endSec": 1.77
+    },
+    {
+     "text": "STOPPING.",
+     "startSec": 1.77,
+     "endSec": 2.22
+    }
+   ],
+   "whisperText": "Right, let's talk about stopping.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c03_moving",
+   "file": "audio/vo/e4_c03_moving.wav",
+   "durationSec": 8.21,
+   "durationFrames": 247,
+   "words": [
+    {
+     "text": "YOUR",
+     "startSec": 0.01,
+     "endSec": 0.217
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.217,
+     "endSec": 0.507
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 0.507,
+     "endSec": 0.935
+    },
+    {
+     "text": "START",
+     "startSec": 0.935,
+     "endSec": 1.235
+    },
+    {
+     "text": "STOPPING",
+     "startSec": 1.235,
+     "endSec": 1.685
+    },
+    {
+     "text": "THE",
+     "startSec": 1.685,
+     "endSec": 1.865
+    },
+    {
+     "text": "MOMENT",
+     "startSec": 1.865,
+     "endSec": 2.225
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.225,
+     "endSec": 2.43
+    },
+    {
+     "text": "SEE",
+     "startSec": 2.43,
+     "endSec": 2.61
+    },
+    {
+     "text": "DANGER.",
+     "startSec": 2.61,
+     "endSec": 2.97
+    },
+    {
+     "text": "FIRST,",
+     "startSec": 3.34,
+     "endSec": 3.69
+    },
+    {
+     "text": "YOUR",
+     "startSec": 4.04,
+     "endSec": 4.12
+    },
+    {
+     "text": "BRAIN",
+     "startSec": 4.12,
+     "endSec": 4.38
+    },
+    {
+     "text": "PROCESSES",
+     "startSec": 4.38,
+     "endSec": 4.83
+    },
+    {
+     "text": "IT.",
+     "startSec": 4.83,
+     "endSec": 5.15
+    },
+    {
+     "text": "THEN",
+     "startSec": 5.35,
+     "endSec": 5.66
+    },
+    {
+     "text": "YOU",
+     "startSec": 5.92,
+     "endSec": 6.31
+    },
+    {
+     "text": "REACT.",
+     "startSec": 6.39,
+     "endSec": 6.45
+    },
+    {
+     "text": "ONLY",
+     "startSec": 6.69,
+     "endSec": 6.91
+    },
+    {
+     "text": "THEN",
+     "startSec": 6.91,
+     "endSec": 7.15
+    },
+    {
+     "text": "DOES",
+     "startSec": 7.15,
+     "endSec": 7.39
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 7.39,
+     "endSec": 7.81
+    },
+    {
+     "text": "BEGIN.",
+     "startSec": 7.81,
+     "endSec": 8.14
+    }
+   ],
+   "whisperText": "Your bike does not start stopping the moment you see danger. First, your brain processes it. Then, you react. Only then does brain begin.",
+   "matchScore": 0.986
+  },
+  {
+   "id": "e4_c04_sixty",
+   "file": "audio/vo/e4_c04_sixty.wav",
+   "durationSec": 6.73,
+   "durationFrames": 202,
+   "words": [
+    {
+     "text": "AT",
+     "startSec": 0.05,
+     "endSec": 0.279
+    },
+    {
+     "text": "60",
+     "startSec": 0.279,
+     "endSec": 0.775
+    },
+    {
+     "text": "KM/H,",
+     "startSec": 0.775,
+     "endSec": 1.71
+    },
+    {
+     "text": "EVEN",
+     "startSec": 1.97,
+     "endSec": 2.182
+    },
+    {
+     "text": "ONE",
+     "startSec": 2.182,
+     "endSec": 2.545
+    },
+    {
+     "text": "SECOND",
+     "startSec": 2.545,
+     "endSec": 2.905
+    },
+    {
+     "text": "OF",
+     "startSec": 2.905,
+     "endSec": 3.16
+    },
+    {
+     "text": "DELAY",
+     "startSec": 3.16,
+     "endSec": 3.5
+    },
+    {
+     "text": "MEANS",
+     "startSec": 3.79,
+     "endSec": 4.238
+    },
+    {
+     "text": "TRAVELLING",
+     "startSec": 4.238,
+     "endSec": 4.688
+    },
+    {
+     "text": "NEARLY",
+     "startSec": 4.688,
+     "endSec": 5.081
+    },
+    {
+     "text": "SEVENTEEN",
+     "startSec": 5.081,
+     "endSec": 5.55,
+     "interpolated": true
+    },
+    {
+     "text": "METRES",
+     "startSec": 5.55,
+     "endSec": 5.91
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 5.91,
+     "endSec": 6.27
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 6.27,
+     "endSec": 6.69
+    }
+   ],
+   "whisperText": "at 60 km per hour. Even one second of delay means travelling nearly 17 meters before braking.",
+   "matchScore": 0.874
+  },
+  {
+   "id": "e4_c05_double",
+   "file": "audio/vo/e4_c05_double.wav",
+   "durationSec": 6.71,
+   "durationFrames": 202,
+   "words": [
+    {
+     "text": "DOUBLE",
+     "startSec": 0.01,
+     "endSec": 0.295
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.295,
+     "endSec": 0.535
+    },
+    {
+     "text": "SPEED,",
+     "startSec": 0.535,
+     "endSec": 0.9
+    },
+    {
+     "text": "AND",
+     "startSec": 1.26,
+     "endSec": 1.34
+    },
+    {
+     "text": "UNDER",
+     "startSec": 1.34,
+     "endSec": 1.64
+    },
+    {
+     "text": "THE",
+     "startSec": 1.64,
+     "endSec": 1.82
+    },
+    {
+     "text": "SAME",
+     "startSec": 1.82,
+     "endSec": 2.117
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 2.117,
+     "endSec": 2.537
+    },
+    {
+     "text": "CONDITIONS,",
+     "startSec": 2.537,
+     "endSec": 3.12
+    },
+    {
+     "text": "YOU'LL",
+     "startSec": 3.43,
+     "endSec": 3.939
+    },
+    {
+     "text": "NEED",
+     "startSec": 3.939,
+     "endSec": 4.194
+    },
+    {
+     "text": "ROUGHLY",
+     "startSec": 4.194,
+     "endSec": 4.64
+    },
+    {
+     "text": "FOUR",
+     "startSec": 5.04,
+     "endSec": 5.657,
+     "interpolated": true
+    },
+    {
+     "text": "TIMES",
+     "startSec": 5.657,
+     "endSec": 5.957
+    },
+    {
+     "text": "THE",
+     "startSec": 5.957,
+     "endSec": 6.137
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 6.137,
+     "endSec": 6.294
+    },
+    {
+     "text": "DISTANCE.",
+     "startSec": 6.294,
+     "endSec": 6.67
+    }
+   ],
+   "whisperText": "double your speed, and under the same braking conditions, you will need roughly 4 times the braking distance.",
+   "matchScore": 0.961
+  },
+  {
+   "id": "e4_c06_twice",
+   "file": "audio/vo/e4_c06_twice.wav",
+   "durationSec": 4.27,
+   "durationFrames": 129,
+   "words": [
+    {
+     "text": "SO",
+     "startSec": 0.02,
+     "endSec": 0.29
+    },
+    {
+     "text": "NO,",
+     "startSec": 0.29,
+     "endSec": 0.56
+    },
+    {
+     "text": "BHAI.",
+     "startSec": 0.56,
+     "endSec": 0.83
+    },
+    {
+     "text": "TWICE",
+     "startSec": 1.16,
+     "endSec": 1.403
+    },
+    {
+     "text": "THE",
+     "startSec": 1.403,
+     "endSec": 1.611
+    },
+    {
+     "text": "SPEED",
+     "startSec": 1.611,
+     "endSec": 1.911
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 1.911,
+     "endSec": 2.463
+    },
+    {
+     "text": "MEAN",
+     "startSec": 2.463,
+     "endSec": 2.794
+    },
+    {
+     "text": "TWICE",
+     "startSec": 2.794,
+     "endSec": 3.15
+    },
+    {
+     "text": "THE",
+     "startSec": 3.15,
+     "endSec": 3.33
+    },
+    {
+     "text": "STOPPING",
+     "startSec": 3.33,
+     "endSec": 3.78
+    },
+    {
+     "text": "DISTANCE.",
+     "startSec": 3.78,
+     "endSec": 4.23
+    }
+   ],
+   "whisperText": "So no bye, twice the speed does not mean twice the stopping distance.",
+   "matchScore": 0.945
+  },
+  {
+   "id": "e4_c07_load",
+   "file": "audio/vo/e4_c07_load.wav",
+   "durationSec": 6.58,
+   "durationFrames": 198,
+   "words": [
+    {
+     "text": "WHEN",
+     "startSec": 0.04,
+     "endSec": 0.17
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.17,
+     "endSec": 0.35
+    },
+    {
+     "text": "BRAKE,",
+     "startSec": 0.35,
+     "endSec": 0.65
+    },
+    {
+     "text": "LOAD",
+     "startSec": 0.93,
+     "endSec": 1.273
+    },
+    {
+     "text": "TRANSFERS",
+     "startSec": 1.273,
+     "endSec": 1.797
+    },
+    {
+     "text": "FORWARD.",
+     "startSec": 1.797,
+     "endSec": 2.24
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.63,
+     "endSec": 2.71
+    },
+    {
+     "text": "FRONT",
+     "startSec": 2.71,
+     "endSec": 2.949
+    },
+    {
+     "text": "TYRE",
+     "startSec": 2.949,
+     "endSec": 3.189
+    },
+    {
+     "text": "GAINS",
+     "startSec": 3.189,
+     "endSec": 3.489
+    },
+    {
+     "text": "MORE",
+     "startSec": 3.489,
+     "endSec": 3.729
+    },
+    {
+     "text": "AVAILABLE",
+     "startSec": 3.729,
+     "endSec": 4.179
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 4.179,
+     "endSec": 4.599
+    },
+    {
+     "text": "GRIP,",
+     "startSec": 4.599,
+     "endSec": 4.88
+    },
+    {
+     "text": "WHILE",
+     "startSec": 5.29,
+     "endSec": 5.645
+    },
+    {
+     "text": "THE",
+     "startSec": 5.645,
+     "endSec": 5.825
+    },
+    {
+     "text": "REAR",
+     "startSec": 5.825,
+     "endSec": 5.954
+    },
+    {
+     "text": "BECOMES",
+     "startSec": 5.954,
+     "endSec": 6.12
+    },
+    {
+     "text": "LIGHTER.",
+     "startSec": 6.12,
+     "endSec": 6.54
+    }
+   ],
+   "whisperText": "When you brake, load transfers forward. Your front tyre gains more available braking grip while the rear becomes lighter.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c08_both",
+   "file": "audio/vo/e4_c08_both.wav",
+   "durationSec": 4.23,
+   "durationFrames": 127,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.01,
+     "endSec": 0.478
+    },
+    {
+     "text": "WHY",
+     "startSec": 0.478,
+     "endSec": 0.7
+    },
+    {
+     "text": "THE",
+     "startSec": 0.78,
+     "endSec": 0.976
+    },
+    {
+     "text": "FRONT",
+     "startSec": 0.976,
+     "endSec": 1.276
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 1.276,
+     "endSec": 1.576
+    },
+    {
+     "text": "DOES",
+     "startSec": 1.576,
+     "endSec": 1.816
+    },
+    {
+     "text": "MOST",
+     "startSec": 1.816,
+     "endSec": 2.067
+    },
+    {
+     "text": "OF",
+     "startSec": 2.067,
+     "endSec": 2.187
+    },
+    {
+     "text": "THE",
+     "startSec": 2.187,
+     "endSec": 2.351
+    },
+    {
+     "text": "WORK.",
+     "startSec": 2.351,
+     "endSec": 2.58
+    },
+    {
+     "text": "BUT",
+     "startSec": 2.74,
+     "endSec": 3.012
+    },
+    {
+     "text": "BOTH",
+     "startSec": 3.012,
+     "endSec": 3.374
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 3.374,
+     "endSec": 3.805
+    },
+    {
+     "text": "MATTER.",
+     "startSec": 3.805,
+     "endSec": 4.19
+    }
+   ],
+   "whisperText": "That's why the front brake does most of the work, but both brakes matter.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c09_here",
+   "file": "audio/vo/e4_c09_here.wav",
+   "durationSec": 2.8,
+   "durationFrames": 84,
+   "words": [
+    {
+     "text": "HERE'S",
+     "startSec": 0.03,
+     "endSec": 0.289
+    },
+    {
+     "text": "HOW",
+     "startSec": 0.289,
+     "endSec": 0.469
+    },
+    {
+     "text": "TO",
+     "startSec": 0.469,
+     "endSec": 0.588
+    },
+    {
+     "text": "PERFORM",
+     "startSec": 0.588,
+     "endSec": 0.966
+    },
+    {
+     "text": "A",
+     "startSec": 0.966,
+     "endSec": 1.214
+    },
+    {
+     "text": "CONTROLLED",
+     "startSec": 1.214,
+     "endSec": 1.664
+    },
+    {
+     "text": "EMERGENCY",
+     "startSec": 1.664,
+     "endSec": 2.282
+    },
+    {
+     "text": "STOP.",
+     "startSec": 2.282,
+     "endSec": 2.68
+    }
+   ],
+   "whisperText": "Here's how to perform a controlled emergency stop.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c10_steps",
+   "file": "audio/vo/e4_c10_steps.wav",
+   "durationSec": 5.65,
+   "durationFrames": 170,
+   "words": [
+    {
+     "text": "CLOSE",
+     "startSec": 0.03,
+     "endSec": 0.178
+    },
+    {
+     "text": "THE",
+     "startSec": 0.178,
+     "endSec": 0.358
+    },
+    {
+     "text": "THROTTLE.",
+     "startSec": 0.358,
+     "endSec": 0.67
+    },
+    {
+     "text": "APPLY",
+     "startSec": 1.13,
+     "endSec": 1.538
+    },
+    {
+     "text": "BOTH",
+     "startSec": 1.538,
+     "endSec": 1.924
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 1.924,
+     "endSec": 2.31
+    },
+    {
+     "text": "QUICKLY",
+     "startSec": 2.4,
+     "endSec": 2.735
+    },
+    {
+     "text": "BUT",
+     "startSec": 2.735,
+     "endSec": 2.99
+    },
+    {
+     "text": "PROGRESSIVELY.",
+     "startSec": 3.1,
+     "endSec": 3.66
+    },
+    {
+     "text": "PULL",
+     "startSec": 4.14,
+     "endSec": 4.334
+    },
+    {
+     "text": "IN",
+     "startSec": 4.334,
+     "endSec": 4.454
+    },
+    {
+     "text": "THE",
+     "startSec": 4.454,
+     "endSec": 4.634
+    },
+    {
+     "text": "CLUTCH",
+     "startSec": 4.634,
+     "endSec": 4.875
+    },
+    {
+     "text": "WHILE",
+     "startSec": 4.875,
+     "endSec": 5.175
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 5.175,
+     "endSec": 5.61
+    }
+   ],
+   "whisperText": "Close the throttle. Apply both brakes quickly but progressively. Pull in the clutch while braking.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c11_body",
+   "file": "audio/vo/e4_c11_body.wav",
+   "durationSec": 5.49,
+   "durationFrames": 165,
+   "words": [
+    {
+     "text": "EYES",
+     "startSec": 0.03,
+     "endSec": 0.27
+    },
+    {
+     "text": "UP,",
+     "startSec": 0.27,
+     "endSec": 0.51
+    },
+    {
+     "text": "KNEES",
+     "startSec": 0.76,
+     "endSec": 0.945
+    },
+    {
+     "text": "AGAINST",
+     "startSec": 0.945,
+     "endSec": 1.365
+    },
+    {
+     "text": "THE",
+     "startSec": 1.365,
+     "endSec": 1.589
+    },
+    {
+     "text": "TANK,",
+     "startSec": 1.589,
+     "endSec": 1.97
+    },
+    {
+     "text": "ARMS",
+     "startSec": 2.27,
+     "endSec": 2.356
+    },
+    {
+     "text": "RELAXED",
+     "startSec": 2.27,
+     "endSec": 3.2
+    },
+    {
+     "text": "AND",
+     "startSec": 3.54,
+     "endSec": 3.96
+    },
+    {
+     "text": "KEEP",
+     "startSec": 3.96,
+     "endSec": 4.2
+    },
+    {
+     "text": "THE",
+     "startSec": 4.2,
+     "endSec": 4.38
+    },
+    {
+     "text": "MOTORCYCLE",
+     "startSec": 4.38,
+     "endSec": 4.83
+    },
+    {
+     "text": "UPRIGHT.",
+     "startSec": 4.91,
+     "endSec": 5.45
+    }
+   ],
+   "whisperText": "Eyes up, knees against the tank, arms relaxed and keep the motorcycle upright.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c12_together",
+   "file": "audio/vo/e4_c12_together.wav",
+   "durationSec": 8.08,
+   "durationFrames": 243,
+   "words": [
+    {
+     "text": "THESE",
+     "startSec": 0.01,
+     "endSec": 0.367
+    },
+    {
+     "text": "ACTIONS",
+     "startSec": 0.367,
+     "endSec": 0.859
+    },
+    {
+     "text": "HAPPEN",
+     "startSec": 0.859,
+     "endSec": 1.35
+    },
+    {
+     "text": "ALMOST",
+     "startSec": 1.62,
+     "endSec": 2.18
+    },
+    {
+     "text": "TOGETHER.",
+     "startSec": 2.18,
+     "endSec": 2.63
+    },
+    {
+     "text": "DON'T",
+     "startSec": 2.83,
+     "endSec": 3.217
+    },
+    {
+     "text": "GRAB",
+     "startSec": 3.217,
+     "endSec": 3.535
+    },
+    {
+     "text": "THE",
+     "startSec": 3.535,
+     "endSec": 3.781
+    },
+    {
+     "text": "FRONT",
+     "startSec": 3.781,
+     "endSec": 4.081
+    },
+    {
+     "text": "BRAKE,",
+     "startSec": 4.081,
+     "endSec": 4.49
+    },
+    {
+     "text": "STOMP",
+     "startSec": 4.85,
+     "endSec": 5.132
+    },
+    {
+     "text": "ON",
+     "startSec": 5.132,
+     "endSec": 5.351
+    },
+    {
+     "text": "THE",
+     "startSec": 5.351,
+     "endSec": 5.531
+    },
+    {
+     "text": "REAR",
+     "startSec": 5.531,
+     "endSec": 5.86
+    },
+    {
+     "text": "OR",
+     "startSec": 6.15,
+     "endSec": 6.608
+    },
+    {
+     "text": "WASTE",
+     "startSec": 6.608,
+     "endSec": 6.914
+    },
+    {
+     "text": "TIME",
+     "startSec": 6.914,
+     "endSec": 7.227
+    },
+    {
+     "text": "CHANGING",
+     "startSec": 7.227,
+     "endSec": 7.677
+    },
+    {
+     "text": "GEARS.",
+     "startSec": 7.677,
+     "endSec": 8.04
+    }
+   ],
+   "whisperText": "These actions happen almost together. Do not grab the front brake, stomp on the rear or waste time changing gears.",
+   "matchScore": 0.995
+  },
+  {
+   "id": "e4_c13_abs",
+   "file": "audio/vo/e4_c13_abs.wav",
+   "durationSec": 6.76,
+   "durationFrames": 203,
+   "words": [
+    {
+     "text": "NOW,",
+     "startSec": 0.01,
+     "endSec": 0.41
+    },
+    {
+     "text": "ABS.",
+     "startSec": 0.76,
+     "endSec": 1.59
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.91,
+     "endSec": 2.226
+    },
+    {
+     "text": "DESIGNED",
+     "startSec": 2.226,
+     "endSec": 2.676
+    },
+    {
+     "text": "TO",
+     "startSec": 2.676,
+     "endSec": 2.96
+    },
+    {
+     "text": "DETECT",
+     "startSec": 3.04,
+     "endSec": 3.09
+    },
+    {
+     "text": "IMPENDING",
+     "startSec": 3.21,
+     "endSec": 3.746
+    },
+    {
+     "text": "WHEEL",
+     "startSec": 3.746,
+     "endSec": 4.14
+    },
+    {
+     "text": "LOCK",
+     "startSec": 4.14,
+     "endSec": 4.39
+    },
+    {
+     "text": "AND",
+     "startSec": 4.51,
+     "endSec": 4.72
+    },
+    {
+     "text": "AUTOMATICALLY",
+     "startSec": 4.83,
+     "endSec": 5.403
+    },
+    {
+     "text": "ADJUST",
+     "startSec": 5.403,
+     "endSec": 5.957
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 5.957,
+     "endSec": 6.32
+    },
+    {
+     "text": "PRESSURE.",
+     "startSec": 6.41,
+     "endSec": 6.72
+    }
+   ],
+   "whisperText": "Now, ABS, it's designed to detect impending wheel lock and automatically adjust brake pressure.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c14_channels",
+   "file": "audio/vo/e4_c14_channels.wav",
+   "durationSec": 5.12,
+   "durationFrames": 154,
+   "words": [
+    {
+     "text": "SINGLE-CHANNEL",
+     "startSec": 0.01,
+     "endSec": 0.733
+    },
+    {
+     "text": "ABS",
+     "startSec": 0.733,
+     "endSec": 1.55
+    },
+    {
+     "text": "USUALLY",
+     "startSec": 1.83,
+     "endSec": 2.232
+    },
+    {
+     "text": "PROTECTS",
+     "startSec": 2.232,
+     "endSec": 2.682
+    },
+    {
+     "text": "THE",
+     "startSec": 2.682,
+     "endSec": 2.862
+    },
+    {
+     "text": "FRONT.",
+     "startSec": 2.862,
+     "endSec": 3.16
+    },
+    {
+     "text": "DUAL-CHANNEL",
+     "startSec": 3.51,
+     "endSec": 4.099
+    },
+    {
+     "text": "PROTECTS",
+     "startSec": 4.099,
+     "endSec": 4.589
+    },
+    {
+     "text": "BOTH.",
+     "startSec": 4.589,
+     "endSec": 5.08
+    }
+   ],
+   "whisperText": "Single channel ABS usually protects the front. Dual channel protects both.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c15_pump",
+   "file": "audio/vo/e4_c15_pump.wav",
+   "durationSec": 6.03,
+   "durationFrames": 181,
+   "words": [
+    {
+     "text": "IF",
+     "startSec": 0.02,
+     "endSec": 0.281
+    },
+    {
+     "text": "ABS",
+     "startSec": 0.281,
+     "endSec": 1.12
+    },
+    {
+     "text": "ACTIVATES,",
+     "startSec": 1.21,
+     "endSec": 1.73
+    },
+    {
+     "text": "MAINTAIN",
+     "startSec": 1.81,
+     "endSec": 2.103
+    },
+    {
+     "text": "APPROPRIATE",
+     "startSec": 2.103,
+     "endSec": 2.647
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 2.647,
+     "endSec": 3.118
+    },
+    {
+     "text": "PRESSURE",
+     "startSec": 3.118,
+     "endSec": 3.568
+    },
+    {
+     "text": "ON",
+     "startSec": 3.568,
+     "endSec": 3.74
+    },
+    {
+     "text": "THE",
+     "startSec": 3.74,
+     "endSec": 3.92
+    },
+    {
+     "text": "PROTECTED",
+     "startSec": 3.92,
+     "endSec": 4.3
+    },
+    {
+     "text": "BRAKE.",
+     "startSec": 4.3,
+     "endSec": 4.74
+    },
+    {
+     "text": "DON'T",
+     "startSec": 5.08,
+     "endSec": 5.53
+    },
+    {
+     "text": "PUMP",
+     "startSec": 5.62,
+     "endSec": 5.824
+    },
+    {
+     "text": "IT.",
+     "startSec": 5.824,
+     "endSec": 5.99
+    }
+   ],
+   "whisperText": "If ABS activates, maintain appropriate braking pressure on the protected brake. Do not pump it.",
+   "matchScore": 0.994
+  },
+  {
+   "id": "e4_c16_grip",
+   "file": "audio/vo/e4_c16_grip.wav",
+   "durationSec": 5.53,
+   "durationFrames": 166,
+   "words": [
+    {
+     "text": "BUT",
+     "startSec": 0.01,
+     "endSec": 0.21
+    },
+    {
+     "text": "ABS",
+     "startSec": 0.4,
+     "endSec": 0.711
+    },
+    {
+     "text": "CANNOT",
+     "startSec": 0.711,
+     "endSec": 1.11
+    },
+    {
+     "text": "CREATE",
+     "startSec": 1.25,
+     "endSec": 2.14
+    },
+    {
+     "text": "EXTRA",
+     "startSec": 2.33,
+     "endSec": 2.855
+    },
+    {
+     "text": "GRIP",
+     "startSec": 2.855,
+     "endSec": 3.11
+    },
+    {
+     "text": "OR",
+     "startSec": 3.3,
+     "endSec": 3.623
+    },
+    {
+     "text": "GUARANTEE",
+     "startSec": 3.623,
+     "endSec": 4.073
+    },
+    {
+     "text": "THAT",
+     "startSec": 4.073,
+     "endSec": 4.484
+    },
+    {
+     "text": "YOU'LL",
+     "startSec": 4.484,
+     "endSec": 4.784
+    },
+    {
+     "text": "STOP",
+     "startSec": 4.784,
+     "endSec": 5.024
+    },
+    {
+     "text": "IN",
+     "startSec": 5.024,
+     "endSec": 5.222
+    },
+    {
+     "text": "TIME.",
+     "startSec": 5.222,
+     "endSec": 5.48
+    }
+   ],
+   "whisperText": "but ABS cannot create extra grip or guarantee that you will stop in time.",
+   "matchScore": 0.983
+  },
+  {
+   "id": "e4_c17_wrong",
+   "file": "audio/vo/e4_c17_wrong.wav",
+   "durationSec": 6.4,
+   "durationFrames": 192,
+   "words": [
+    {
+     "text": "REAR",
+     "startSec": 0.05,
+     "endSec": 0.31
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 0.31,
+     "endSec": 0.61
+    },
+    {
+     "text": "ONLY?",
+     "startSec": 0.71,
+     "endSec": 1.07
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.34,
+     "endSec": 1.485
+    },
+    {
+     "text": "ENOUGH.",
+     "startSec": 1.485,
+     "endSec": 1.89
+    },
+    {
+     "text": "GRABBING",
+     "startSec": 2.21,
+     "endSec": 2.563
+    },
+    {
+     "text": "THE",
+     "startSec": 2.563,
+     "endSec": 2.849
+    },
+    {
+     "text": "FRONT?",
+     "startSec": 2.849,
+     "endSec": 3.18
+    },
+    {
+     "text": "DANGEROUS.",
+     "startSec": 3.43,
+     "endSec": 4.14
+    },
+    {
+     "text": "STIFF",
+     "startSec": 4.45,
+     "endSec": 4.643
+    },
+    {
+     "text": "ARMS?",
+     "startSec": 4.643,
+     "endSec": 5.32
+    },
+    {
+     "text": "LESS",
+     "startSec": 5.6,
+     "endSec": 5.737
+    },
+    {
+     "text": "CONTROL.",
+     "startSec": 5.737,
+     "endSec": 6.34
+    }
+   ],
+   "whisperText": "Rear bake only, not enough, grabbing the front, dangerous, stiff arms, less control.",
+   "matchScore": 0.992
+  },
+  {
+   "id": "e4_c18_lean",
+   "file": "audio/vo/e4_c18_lean.wav",
+   "durationSec": 3.93,
+   "durationFrames": 118,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.03,
+     "endSec": 0.11
+    },
+    {
+     "text": "BRAKING",
+     "startSec": 0.11,
+     "endSec": 0.469
+    },
+    {
+     "text": "WHILE",
+     "startSec": 0.469,
+     "endSec": 0.769
+    },
+    {
+     "text": "LEANED",
+     "startSec": 0.769,
+     "endSec": 1.129
+    },
+    {
+     "text": "OVER",
+     "startSec": 1.129,
+     "endSec": 1.369
+    },
+    {
+     "text": "LEAVES",
+     "startSec": 1.369,
+     "endSec": 1.729
+    },
+    {
+     "text": "LESS",
+     "startSec": 1.729,
+     "endSec": 2.08
+    },
+    {
+     "text": "GRIP",
+     "startSec": 2.08,
+     "endSec": 2.56
+    },
+    {
+     "text": "AVAILABLE",
+     "startSec": 2.84,
+     "endSec": 3.222
+    },
+    {
+     "text": "FOR",
+     "startSec": 3.222,
+     "endSec": 3.43
+    },
+    {
+     "text": "STOPPING.",
+     "startSec": 3.43,
+     "endSec": 3.88
+    }
+   ],
+   "whisperText": "and braking while leaned over leaves less grip available for stopping.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c19_practice",
+   "file": "audio/vo/e4_c19_practice.wav",
+   "durationSec": 6.95,
+   "durationFrames": 209,
+   "words": [
+    {
+     "text": "PRACTICE",
+     "startSec": 0.04,
+     "endSec": 0.358
+    },
+    {
+     "text": "AT",
+     "startSec": 0.358,
+     "endSec": 0.654
+    },
+    {
+     "text": "LOW",
+     "startSec": 0.654,
+     "endSec": 0.845
+    },
+    {
+     "text": "SPEEDS",
+     "startSec": 0.845,
+     "endSec": 1.205
+    },
+    {
+     "text": "IN",
+     "startSec": 1.205,
+     "endSec": 1.502
+    },
+    {
+     "text": "A",
+     "startSec": 1.502,
+     "endSec": 1.629
+    },
+    {
+     "text": "SAFE,",
+     "startSec": 1.629,
+     "endSec": 2.01
+    },
+    {
+     "text": "TRAFFIC-FREE",
+     "startSec": 2.17,
+     "endSec": 2.655
+    },
+    {
+     "text": "TRAINING",
+     "startSec": 2.655,
+     "endSec": 3.105
+    },
+    {
+     "text": "AREA.",
+     "startSec": 3.105,
+     "endSec": 3.52
+    },
+    {
+     "text": "BUILD",
+     "startSec": 3.68,
+     "endSec": 3.927
+    },
+    {
+     "text": "CONTROL",
+     "startSec": 3.927,
+     "endSec": 4.446
+    },
+    {
+     "text": "AND",
+     "startSec": 4.446,
+     "endSec": 4.693
+    },
+    {
+     "text": "CONSISTENCY",
+     "startSec": 4.693,
+     "endSec": 5.41
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 5.51,
+     "endSec": 5.92
+    },
+    {
+     "text": "INCREASING",
+     "startSec": 5.92,
+     "endSec": 6.37
+    },
+    {
+     "text": "YOUR",
+     "startSec": 6.37,
+     "endSec": 6.61
+    },
+    {
+     "text": "SPEED.",
+     "startSec": 6.61,
+     "endSec": 6.91
+    }
+   ],
+   "whisperText": "Practice at low speeds in a safe, traffic-free training area. Build control and consistency before increasing your speed.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_r02_control",
+   "file": "audio/vo/e4_r02_control.wav",
+   "durationSec": 1.89,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "SEE,",
+     "startSec": 0.03,
+     "endSec": 0.235
+    },
+    {
+     "text": "BRO?",
+     "startSec": 0.235,
+     "endSec": 0.44
+    },
+    {
+     "text": "EVERYTHING",
+     "startSec": 0.66,
+     "endSec": 0.922
+    },
+    {
+     "text": "WAS",
+     "startSec": 0.922,
+     "endSec": 1.122
+    },
+    {
+     "text": "UNDER",
+     "startSec": 1.122,
+     "endSec": 1.422
+    },
+    {
+     "text": "CONTROL.",
+     "startSec": 1.422,
+     "endSec": 1.85
+    }
+   ],
+   "whisperText": "See bro, everything was under control.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_c20_yes",
+   "file": "audio/vo/e4_c20_yes.wav",
+   "durationSec": 1.95,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "THIS",
+     "startSec": 0.04,
+     "endSec": 0.271
+    },
+    {
+     "text": "TIME?",
+     "startSec": 0.271,
+     "endSec": 0.54
+    },
+    {
+     "text": "ACTUALLY,",
+     "startSec": 0.78,
+     "endSec": 1.28
+    },
+    {
+     "text": "YES.",
+     "startSec": 1.46,
+     "endSec": 1.91
+    }
+   ],
+   "whisperText": "This time, actually, yes.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e4_r03_engine",
+   "file": "audio/vo/e4_r03_engine.wav",
+   "durationSec": 2.52,
+   "durationFrames": 76,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.05,
+     "endSec": 0.32
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.32,
+     "endSec": 0.54
+    },
+    {
+     "text": "DOUBT.",
+     "startSec": 0.54,
+     "endSec": 0.84
+    },
+    {
+     "text": "WHAT",
+     "startSec": 1.2,
+     "endSec": 1.446
+    },
+    {
+     "text": "IS",
+     "startSec": 1.446,
+     "endSec": 1.668
+    },
+    {
+     "text": "ENGINE",
+     "startSec": 1.668,
+     "endSec": 2.06
+    },
+    {
+     "text": "BRAKING?",
+     "startSec": 2.06,
+     "endSec": 2.48
+    }
+   ],
+   "whisperText": "Bro one doubt, what is engine breaking?",
+   "matchScore": 0.984
+  },
+  {
+   "id": "e4_c21_next",
+   "file": "audio/vo/e4_c21_next.wav",
+   "durationSec": 3.69,
+   "durationFrames": 111,
+   "words": [
+    {
+     "text": "SLOWING",
+     "startSec": 0.02,
+     "endSec": 0.56
+    },
+    {
+     "text": "DOWN",
+     "startSec": 0.56,
+     "endSec": 0.8
+    },
+    {
+     "text": "WITHOUT",
+     "startSec": 0.8,
+     "endSec": 1.22
+    },
+    {
+     "text": "TOUCHING",
+     "startSec": 1.31,
+     "endSec": 1.62
+    },
+    {
+     "text": "THE",
+     "startSec": 1.62,
+     "endSec": 1.8
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 1.8,
+     "endSec": 2.13
+    },
+    {
+     "text": "BUT",
+     "startSec": 2.55,
+     "endSec": 2.675
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 2.675,
+     "endSec": 2.975
+    },
+    {
+     "text": "OUR",
+     "startSec": 2.975,
+     "endSec": 3.155
+    },
+    {
+     "text": "NEXT",
+     "startSec": 3.155,
+     "endSec": 3.378
+    },
+    {
+     "text": "REEL.",
+     "startSec": 3.378,
+     "endSec": 3.64
+    }
+   ],
+   "whisperText": "Slowing down without touching the bricks, but that's our next reel.",
+   "matchScore": 0.963
+  }
+ ]
+}

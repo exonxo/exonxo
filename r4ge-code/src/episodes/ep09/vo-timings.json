@@ -1,0 +1,1845 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e9_c00_notice",
+   "file": "audio/vo/e9_c00_notice.wav",
+   "durationSec": 4.17,
+   "durationFrames": 126,
+   "words": [
+    {
+     "text": "SUNDAY",
+     "startSec": 0.01,
+     "endSec": 0.386
+    },
+    {
+     "text": "RIDE.",
+     "startSec": 0.386,
+     "endSec": 0.7
+    },
+    {
+     "text": "FIVE",
+     "startSec": 0.95,
+     "endSec": 1.235,
+     "interpolated": true
+    },
+    {
+     "text": "THIRTY",
+     "startSec": 1.235,
+     "endSec": 1.66,
+     "interpolated": true
+    },
+    {
+     "text": "SHARP.",
+     "startSec": 1.66,
+     "endSec": 1.96
+    },
+    {
+     "text": "NEW",
+     "startSec": 2.4,
+     "endSec": 2.506
+    },
+    {
+     "text": "RIDER",
+     "startSec": 2.506,
+     "endSec": 2.806
+    },
+    {
+     "text": "JOINING",
+     "startSec": 2.806,
+     "endSec": 3.226
+    },
+    {
+     "text": "US:",
+     "startSec": 3.226,
+     "endSec": 3.62
+    },
+    {
+     "text": "PRIYA.",
+     "startSec": 3.83,
+     "endSec": 4.13
+    }
+   ],
+   "whisperText": "Sunday Ride, 5.30 sharp, new rider joining us, Priya.",
+   "matchScore": 0.851
+  },
+  {
+   "id": "e9_r00_five",
+   "file": "audio/vo/e9_r00_five.wav",
+   "durationSec": 1.27,
+   "durationFrames": 39,
+   "words": [
+    {
+     "text": "I'LL",
+     "startSec": 0.04,
+     "endSec": 0.317
+    },
+    {
+     "text": "BE",
+     "startSec": 0.317,
+     "endSec": 0.437
+    },
+    {
+     "text": "THERE",
+     "startSec": 0.437,
+     "endSec": 0.737
+    },
+    {
+     "text": "AT",
+     "startSec": 0.737,
+     "endSec": 0.891
+    },
+    {
+     "text": "FIVE.",
+     "startSec": 0.891,
+     "endSec": 1.23,
+     "interpolated": true
+    }
+   ],
+   "whisperText": "I'll be there at 5.",
+   "matchScore": 0.828
+  },
+  {
+   "id": "e9_k00_side",
+   "file": "audio/vo/e9_k00_side.wav",
+   "durationSec": 2.91,
+   "durationFrames": 88,
+   "words": [
+    {
+     "text": "WHICH",
+     "startSec": 0.01,
+     "endSec": 0.143
+    },
+    {
+     "text": "IS",
+     "startSec": 0.143,
+     "endSec": 0.263
+    },
+    {
+     "text": "HER",
+     "startSec": 0.263,
+     "endSec": 0.397
+    },
+    {
+     "text": "GOOD",
+     "startSec": 0.397,
+     "endSec": 0.637
+    },
+    {
+     "text": "SIDE?",
+     "startSec": 0.637,
+     "endSec": 0.94
+    },
+    {
+     "text": "ASKING",
+     "startSec": 1.38,
+     "endSec": 2.11
+    },
+    {
+     "text": "FOR",
+     "startSec": 2.11,
+     "endSec": 2.39
+    },
+    {
+     "text": "LIGHTING.",
+     "startSec": 2.39,
+     "endSec": 2.84
+    }
+   ],
+   "whisperText": "which is her good side asking for lighting",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_l00_here",
+   "file": "audio/vo/e9_l00_here.wav",
+   "durationSec": 1.43,
+   "durationFrames": 43,
+   "words": [
+    {
+     "text": "I'LL",
+     "startSec": 0.04,
+     "endSec": 0.339
+    },
+    {
+     "text": "BE",
+     "startSec": 0.339,
+     "endSec": 0.605
+    },
+    {
+     "text": "THERE",
+     "startSec": 0.605,
+     "endSec": 0.971
+    },
+    {
+     "text": "FIRST.",
+     "startSec": 0.971,
+     "endSec": 1.37
+    }
+   ],
+   "whisperText": "I will be there first.",
+   "matchScore": 0.938
+  },
+  {
+   "id": "e9_c00b_saturday",
+   "file": "audio/vo/e9_c00b_saturday.wav",
+   "durationSec": 2.31,
+   "durationFrames": 70,
+   "words": [
+    {
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.63
+    },
+    {
+     "text": "IS",
+     "startSec": 0.91,
+     "endSec": 1.07
+    },
+    {
+     "text": "THAT",
+     "startSec": 1.07,
+     "endSec": 1.391
+    },
+    {
+     "text": "REALLY",
+     "startSec": 1.391,
+     "endSec": 1.825
+    },
+    {
+     "text": "YOU?",
+     "startSec": 1.825,
+     "endSec": 2.26
+    }
+   ],
+   "whisperText": "Latif, is that really you?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_c03_before",
+   "file": "audio/vo/e9_c03_before.wav",
+   "durationSec": 1.53,
+   "durationFrames": 46,
+   "words": [
+    {
+     "text": "LATIF?",
+     "startSec": 0.04,
+     "endSec": 0.54
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 0.89,
+     "endSec": 1.227
+    },
+    {
+     "text": "ME?",
+     "startSec": 1.227,
+     "endSec": 1.48
+    }
+   ],
+   "whisperText": "Lateef, before me?",
+   "matchScore": 0.889
+  },
+  {
+   "id": "e9_p01_ontime",
+   "file": "audio/vo/e9_p01_ontime.wav",
+   "durationSec": 3.03,
+   "durationFrames": 91,
+   "words": [
+    {
+     "text": "SO",
+     "startSec": 0.01,
+     "endSec": 0.09
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.09,
+     "endSec": 0.261
+    },
+    {
+     "text": "IS",
+     "startSec": 0.261,
+     "endSec": 0.381
+    },
+    {
+     "text": "WHAT",
+     "startSec": 0.381,
+     "endSec": 0.577
+    },
+    {
+     "text": "IT",
+     "startSec": 0.577,
+     "endSec": 0.706
+    },
+    {
+     "text": "TAKES",
+     "startSec": 0.706,
+     "endSec": 1.006
+    },
+    {
+     "text": "TO",
+     "startSec": 1.006,
+     "endSec": 1.45
+    },
+    {
+     "text": "GET",
+     "startSec": 1.77,
+     "endSec": 1.939
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.939,
+     "endSec": 2.157
+    },
+    {
+     "text": "HERE",
+     "startSec": 2.157,
+     "endSec": 2.423
+    },
+    {
+     "text": "ON",
+     "startSec": 2.423,
+     "endSec": 2.665
+    },
+    {
+     "text": "TIME?",
+     "startSec": 2.665,
+     "endSec": 2.98
+    }
+   ],
+   "whisperText": "So this is what it takes to get you here on time.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r11_her",
+   "file": "audio/vo/e9_r11_her.wav",
+   "durationSec": 0.58,
+   "durationFrames": 18,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.05,
+     "endSec": 0.33
+    },
+    {
+     "text": "HER!",
+     "startSec": 0.33,
+     "endSec": 0.54,
+     "interpolated": true
+    }
+   ],
+   "whisperText": "That's it.",
+   "matchScore": 0.667
+  },
+  {
+   "id": "e9_p13_milkman",
+   "file": "audio/vo/e9_p13_milkman.wav",
+   "durationSec": 1.18,
+   "durationFrames": 36,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.02,
+     "endSec": 0.333
+    },
+    {
+     "text": "THE",
+     "startSec": 0.333,
+     "endSec": 0.513
+    },
+    {
+     "text": "MILKMAN.",
+     "startSec": 0.513,
+     "endSec": 1.14
+    }
+   ],
+   "whisperText": "That's the milk man.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y01_morning",
+   "file": "audio/vo/e9_y01_morning.wav",
+   "durationSec": 2.304,
+   "durationFrames": 70,
+   "words": [
+    {
+     "text": "HEY,",
+     "startSec": 0.01,
+     "endSec": 0.273
+    },
+    {
+     "text": "GUYS!",
+     "startSec": 0.273,
+     "endSec": 0.8
+    },
+    {
+     "text": "GOOD",
+     "startSec": 1.24,
+     "endSec": 1.455
+    },
+    {
+     "text": "MORNING.",
+     "startSec": 1.455,
+     "endSec": 2.27
+    }
+   ],
+   "whisperText": "Hey guys! Good morning!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_k01_million",
+   "file": "audio/vo/e9_k01_million.wav",
+   "durationSec": 3.44,
+   "durationFrames": 104,
+   "words": [
+    {
+     "text": "BHAI\u2026",
+     "startSec": 0.01,
+     "endSec": 0.52
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 0.82,
+     "endSec": 1.186
+    },
+    {
+     "text": "DHARMA",
+     "startSec": 1.186,
+     "endSec": 1.84
+    },
+    {
+     "text": "PRIYA.",
+     "startSec": 1.186,
+     "endSec": 1.84
+    },
+    {
+     "text": "ONE",
+     "startSec": 2.19,
+     "endSec": 2.37
+    },
+    {
+     "text": "MILLION",
+     "startSec": 2.37,
+     "endSec": 2.79
+    },
+    {
+     "text": "FOLLOWERS!",
+     "startSec": 2.79,
+     "endSec": 3.39
+    }
+   ],
+   "whisperText": "Bhai, that's Dharmapriya, one million followers.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r04_million",
+   "file": "audio/vo/e9_r04_million.wav",
+   "durationSec": 1.43,
+   "durationFrames": 43,
+   "words": [
+    {
+     "text": "I",
+     "startSec": 0.04,
+     "endSec": 0.24
+    },
+    {
+     "text": "ALSO",
+     "startSec": 0.24,
+     "endSec": 0.59
+    },
+    {
+     "text": "HAVE",
+     "startSec": 0.59,
+     "endSec": 0.865
+    },
+    {
+     "text": "FOLLOWERS.",
+     "startSec": 0.865,
+     "endSec": 1.39
+    }
+   ],
+   "whisperText": "I also have followers",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_p08_unread",
+   "file": "audio/vo/e9_p08_unread.wav",
+   "durationSec": 2.54,
+   "durationFrames": 77,
+   "words": [
+    {
+     "text": "LOAN",
+     "startSec": 0.01,
+     "endSec": 0.353
+    },
+    {
+     "text": "RECOVERY",
+     "startSec": 0.353,
+     "endSec": 0.889
+    },
+    {
+     "text": "AGENTS",
+     "startSec": 0.889,
+     "endSec": 1.49
+    },
+    {
+     "text": "DON'T",
+     "startSec": 1.59,
+     "endSec": 2.153
+    },
+    {
+     "text": "COUNT.",
+     "startSec": 2.153,
+     "endSec": 2.5
+    }
+   ],
+   "whisperText": "Loan recovery agents do not count.",
+   "matchScore": 0.982
+  },
+  {
+   "id": "e9_p02_auditions",
+   "file": "audio/vo/e9_p02_auditions.wav",
+   "durationSec": 3.9,
+   "durationFrames": 117,
+   "words": [
+    {
+     "text": "RELAX.",
+     "startSec": 0.01,
+     "endSec": 0.68
+    },
+    {
+     "text": "SHE'S",
+     "startSec": 1.04,
+     "endSec": 1.463
+    },
+    {
+     "text": "HERE",
+     "startSec": 1.463,
+     "endSec": 1.707
+    },
+    {
+     "text": "FOR",
+     "startSec": 1.707,
+     "endSec": 1.952
+    },
+    {
+     "text": "BREAKFAST,",
+     "startSec": 1.952,
+     "endSec": 2.53
+    },
+    {
+     "text": "NOT",
+     "startSec": 2.88,
+     "endSec": 2.981
+    },
+    {
+     "text": "AUDITIONS.",
+     "startSec": 2.981,
+     "endSec": 3.86
+    }
+   ],
+   "whisperText": "Relax, she is here for breakfast, not auditions.",
+   "matchScore": 0.987
+  },
+  {
+   "id": "e9_r01_coincidence",
+   "file": "audio/vo/e9_r01_coincidence.wav",
+   "durationSec": 2.913,
+   "durationFrames": 88,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.04,
+     "endSec": 0.177
+    },
+    {
+     "text": "RIDE",
+     "startSec": 0.177,
+     "endSec": 0.417
+    },
+    {
+     "text": "AN",
+     "startSec": 0.417,
+     "endSec": 0.636
+    },
+    {
+     "text": "R15",
+     "startSec": 0.636,
+     "endSec": 1.033
+    },
+    {
+     "text": "TOO?",
+     "startSec": 1.033,
+     "endSec": 1.39
+    },
+    {
+     "text": "CRAZY",
+     "startSec": 1.54,
+     "endSec": 1.629
+    },
+    {
+     "text": "COINCIDENCE,",
+     "startSec": 1.54,
+     "endSec": 2.292
+    },
+    {
+     "text": "RIGHT?",
+     "startSec": 2.578,
+     "endSec": 2.9
+    }
+   ],
+   "whisperText": "You ride an R15 too? Crazy coincidence, right?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y02_common",
+   "file": "audio/vo/e9_y02_common.wav",
+   "durationSec": 2.4,
+   "durationFrames": 72,
+   "words": [
+    {
+     "text": "YEAH.",
+     "startSec": 0.03,
+     "endSec": 0.51
+    },
+    {
+     "text": "IT'S",
+     "startSec": 0.71,
+     "endSec": 0.893
+    },
+    {
+     "text": "A",
+     "startSec": 0.893,
+     "endSec": 1.0
+    },
+    {
+     "text": "PRETTY",
+     "startSec": 1.1,
+     "endSec": 1.375
+    },
+    {
+     "text": "COMMON",
+     "startSec": 1.375,
+     "endSec": 1.902
+    },
+    {
+     "text": "BIKE.",
+     "startSec": 1.902,
+     "endSec": 2.36
+    }
+   ],
+   "whisperText": "Yeah, it's a pretty common bike.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r10_inside",
+   "file": "audio/vo/e9_r10_inside.wav",
+   "durationSec": 1.95,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "LET",
+     "startSec": 0.03,
+     "endSec": 0.269
+    },
+    {
+     "text": "ME.",
+     "startSec": 0.269,
+     "endSec": 0.46
+    },
+    {
+     "text": "I",
+     "startSec": 0.63,
+     "endSec": 0.71
+    },
+    {
+     "text": "KNOW",
+     "startSec": 0.71,
+     "endSec": 0.855
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.855,
+     "endSec": 1.042
+    },
+    {
+     "text": "BIKE",
+     "startSec": 1.042,
+     "endSec": 1.282
+    },
+    {
+     "text": "INSIDE",
+     "startSec": 1.282,
+     "endSec": 1.642
+    },
+    {
+     "text": "OUT.",
+     "startSec": 1.642,
+     "endSec": 1.91
+    }
+   ],
+   "whisperText": "Let me, I know this bike inside out.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y09_pressure",
+   "file": "audio/vo/e9_y09_pressure.wav",
+   "durationSec": 2.048,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "WHAT'S",
+     "startSec": 0.0,
+     "endSec": 0.584
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.584,
+     "endSec": 0.83
+    },
+    {
+     "text": "TYRE",
+     "startSec": 0.83,
+     "endSec": 1.261
+    },
+    {
+     "text": "PRESSURE?",
+     "startSec": 1.261,
+     "endSec": 2.03
+    }
+   ],
+   "whisperText": "What is your tire pressure?",
+   "matchScore": 0.93
+  },
+  {
+   "id": "e9_r05_full",
+   "file": "audio/vo/e9_r05_full.wav",
+   "durationSec": 0.73,
+   "durationFrames": 22,
+   "words": [
+    {
+     "text": "UMM\u2026",
+     "startSec": 0.04,
+     "endSec": 0.3
+    },
+    {
+     "text": "FULL.",
+     "startSec": 0.47,
+     "endSec": 0.69
+    }
+   ],
+   "whisperText": "Hmm, full?",
+   "matchScore": 0.857
+  },
+  {
+   "id": "e9_y10_low",
+   "file": "audio/vo/e9_y10_low.wav",
+   "durationSec": 3.925,
+   "durationFrames": 118,
+   "words": [
+    {
+     "text": "FRONT'S",
+     "startSec": 0.0,
+     "endSec": 0.81
+    },
+    {
+     "text": "LOW.",
+     "startSec": 0.81,
+     "endSec": 1.28
+    },
+    {
+     "text": "I",
+     "startSec": 1.62,
+     "endSec": 1.737
+    },
+    {
+     "text": "CAN",
+     "startSec": 1.737,
+     "endSec": 1.917
+    },
+    {
+     "text": "SEE",
+     "startSec": 1.917,
+     "endSec": 2.283
+    },
+    {
+     "text": "IT",
+     "startSec": 2.283,
+     "endSec": 2.65
+    },
+    {
+     "text": "FROM",
+     "startSec": 2.82,
+     "endSec": 2.92
+    },
+    {
+     "text": "HERE.",
+     "startSec": 3.03,
+     "endSec": 3.91
+    }
+   ],
+   "whisperText": "The front is low. I can see it from here.",
+   "matchScore": 0.929
+  },
+  {
+   "id": "e9_p03_chain",
+   "file": "audio/vo/e9_p03_chain.wav",
+   "durationSec": 1.92,
+   "durationFrames": 58,
+   "words": [
+    {
+     "text": "HE",
+     "startSec": 0.02,
+     "endSec": 0.1
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 0.1,
+     "endSec": 0.422
+    },
+    {
+     "text": "EVEN",
+     "startSec": 0.422,
+     "endSec": 0.662
+    },
+    {
+     "text": "CLEAN",
+     "startSec": 0.662,
+     "endSec": 1.039
+    },
+    {
+     "text": "HIS",
+     "startSec": 1.039,
+     "endSec": 1.282
+    },
+    {
+     "text": "OWN",
+     "startSec": 1.282,
+     "endSec": 1.526
+    },
+    {
+     "text": "CHAIN.",
+     "startSec": 1.526,
+     "endSec": 1.88
+    }
+   ],
+   "whisperText": "He doesn't even clean his own chain.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r07_lines",
+   "file": "audio/vo/e9_r07_lines.wav",
+   "durationSec": 2.2,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "STAY",
+     "startSec": 0.02,
+     "endSec": 0.207
+    },
+    {
+     "text": "BEHIND",
+     "startSec": 0.207,
+     "endSec": 0.567
+    },
+    {
+     "text": "ME.",
+     "startSec": 0.567,
+     "endSec": 0.82
+    },
+    {
+     "text": "I'LL",
+     "startSec": 0.99,
+     "endSec": 1.19
+    },
+    {
+     "text": "SHOW",
+     "startSec": 1.19,
+     "endSec": 1.475
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.475,
+     "endSec": 1.666
+    },
+    {
+     "text": "THE",
+     "startSec": 1.666,
+     "endSec": 1.846
+    },
+    {
+     "text": "LINES.",
+     "startSec": 1.846,
+     "endSec": 2.16
+    }
+   ],
+   "whisperText": "Stay behind me. I will show you the lines.",
+   "matchScore": 0.968
+  },
+  {
+   "id": "e9_r06_twice",
+   "file": "audio/vo/e9_r06_twice.wav",
+   "durationSec": 1.69,
+   "durationFrames": 51,
+   "words": [
+    {
+     "text": "SHE",
+     "startSec": 0.02,
+     "endSec": 0.11
+    },
+    {
+     "text": "WAITED",
+     "startSec": 0.11,
+     "endSec": 0.47
+    },
+    {
+     "text": "FOR",
+     "startSec": 0.47,
+     "endSec": 0.725
+    },
+    {
+     "text": "ME.",
+     "startSec": 0.725,
+     "endSec": 0.96
+    },
+    {
+     "text": "TWICE.",
+     "startSec": 1.12,
+     "endSec": 1.65
+    }
+   ],
+   "whisperText": "She waited for me, twice.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_c02_sweep",
+   "file": "audio/vo/e9_c02_sweep.wav",
+   "durationSec": 3.05,
+   "durationFrames": 92,
+   "words": [
+    {
+     "text": "PRIYA,",
+     "startSec": 0.03,
+     "endSec": 0.47
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 1.04,
+     "endSec": 1.55
+    },
+    {
+     "text": "SWEEP",
+     "startSec": 1.89,
+     "endSec": 2.36
+    },
+    {
+     "text": "FROM",
+     "startSec": 2.36,
+     "endSec": 2.6
+    },
+    {
+     "text": "NOW",
+     "startSec": 2.6,
+     "endSec": 2.789
+    },
+    {
+     "text": "ON.",
+     "startSec": 2.789,
+     "endSec": 3.01
+    }
+   ],
+   "whisperText": "Rhea, you are sweet from now on.",
+   "matchScore": 0.833
+  },
+  {
+   "id": "e9_k03_shot",
+   "file": "audio/vo/e9_k03_shot.wav",
+   "durationSec": 1.27,
+   "durationFrames": 39,
+   "words": [
+    {
+     "text": "ONE",
+     "startSec": 0.04,
+     "endSec": 0.12
+    },
+    {
+     "text": "QUICK",
+     "startSec": 0.12,
+     "endSec": 0.36
+    },
+    {
+     "text": "SHOT",
+     "startSec": 0.36,
+     "endSec": 0.56
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.56,
+     "endSec": 0.8
+    },
+    {
+     "text": "THE",
+     "startSec": 0.8,
+     "endSec": 0.98
+    },
+    {
+     "text": "BIKE?",
+     "startSec": 0.98,
+     "endSec": 1.22
+    }
+   ],
+   "whisperText": "One quick shot with the bike?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y11_hold",
+   "file": "audio/vo/e9_y11_hold.wav",
+   "durationSec": 1.62,
+   "durationFrames": 49,
+   "words": [
+    {
+     "text": "SURE.",
+     "startSec": 0.02,
+     "endSec": 0.58
+    },
+    {
+     "text": "HOLD",
+     "startSec": 0.81,
+     "endSec": 1.011
+    },
+    {
+     "text": "THIS.",
+     "startSec": 1.011,
+     "endSec": 1.58
+    }
+   ],
+   "whisperText": "Sure, hold this.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y12_left",
+   "file": "audio/vo/e9_y12_left.wav",
+   "durationSec": 3.24,
+   "durationFrames": 98,
+   "words": [
+    {
+     "text": "LEFT.",
+     "startSec": 0.03,
+     "endSec": 0.62
+    },
+    {
+     "text": "PERFECT.",
+     "startSec": 0.96,
+     "endSec": 1.64
+    },
+    {
+     "text": "DON'T",
+     "startSec": 1.94,
+     "endSec": 2.408
+    },
+    {
+     "text": "MOVE.",
+     "startSec": 2.408,
+     "endSec": 3.18
+    }
+   ],
+   "whisperText": "Left, perfect, do not move.",
+   "matchScore": 0.974
+  },
+  {
+   "id": "e9_y17_posted",
+   "file": "audio/vo/e9_y17_posted.wav",
+   "durationSec": 0.74,
+   "durationFrames": 23,
+   "words": [
+    {
+     "text": "POSTED.",
+     "startSec": 0.04,
+     "endSec": 0.68
+    }
+   ],
+   "whisperText": "posted!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_k06_likes",
+   "file": "audio/vo/e9_k06_likes.wav",
+   "durationSec": 2.51,
+   "durationFrames": 76,
+   "words": [
+    {
+     "text": "FORTY",
+     "startSec": 0.03,
+     "endSec": 0.2,
+     "interpolated": true
+    },
+    {
+     "text": "THOUSAND",
+     "startSec": 0.2,
+     "endSec": 0.65,
+     "interpolated": true
+    },
+    {
+     "text": "LIKES?",
+     "startSec": 0.65,
+     "endSec": 0.95
+    },
+    {
+     "text": "I",
+     "startSec": 1.4,
+     "endSec": 1.48
+    },
+    {
+     "text": "GOT",
+     "startSec": 1.48,
+     "endSec": 1.642
+    },
+    {
+     "text": "ONLY",
+     "startSec": 1.642,
+     "endSec": 1.882
+    },
+    {
+     "text": "FOUR",
+     "startSec": 1.882,
+     "endSec": 2.16,
+     "interpolated": true
+    },
+    {
+     "text": "LIKES.",
+     "startSec": 2.16,
+     "endSec": 2.46
+    }
+   ],
+   "whisperText": "40,000 likes? I got only 4 likes.",
+   "matchScore": 0.61
+  },
+  {
+   "id": "e9_p12_why",
+   "file": "audio/vo/e9_p12_why.wav",
+   "durationSec": 3.82,
+   "durationFrames": 115,
+   "words": [
+    {
+     "text": "THREE",
+     "startSec": 0.02,
+     "endSec": 0.24
+    },
+    {
+     "text": "ARE",
+     "startSec": 0.24,
+     "endSec": 0.42
+    },
+    {
+     "text": "FROM",
+     "startSec": 0.42,
+     "endSec": 0.66
+    },
+    {
+     "text": "ME,",
+     "startSec": 0.66,
+     "endSec": 1.14
+    },
+    {
+     "text": "CAPTAIN",
+     "startSec": 1.51,
+     "endSec": 2.07
+    },
+    {
+     "text": "AND",
+     "startSec": 2.37,
+     "endSec": 2.79
+    },
+    {
+     "text": "LATIF.",
+     "startSec": 3.16,
+     "endSec": 3.77
+    }
+   ],
+   "whisperText": "Free are from me, Captain and Latif.",
+   "matchScore": 0.947
+  },
+  {
+   "id": "e9_l01_menu",
+   "file": "audio/vo/e9_l01_menu.wav",
+   "durationSec": 3.61,
+   "durationFrames": 109,
+   "words": [
+    {
+     "text": "WATER?",
+     "startSec": 0.01,
+     "endSec": 0.64
+    },
+    {
+     "text": "CHAI?",
+     "startSec": 1.06,
+     "endSec": 1.429
+    },
+    {
+     "text": "PARATHA?",
+     "startSec": 1.429,
+     "endSec": 1.849
+    },
+    {
+     "text": "ANYTHING",
+     "startSec": 1.86,
+     "endSec": 2.34
+    },
+    {
+     "text": "ELSE?",
+     "startSec": 2.7,
+     "endSec": 3.53
+    }
+   ],
+   "whisperText": "water, chai, paratha, anything else?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y13_chai",
+   "file": "audio/vo/e9_y13_chai.wav",
+   "durationSec": 2.18,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "OH.",
+     "startSec": 0.01,
+     "endSec": 0.28
+    },
+    {
+     "text": "I",
+     "startSec": 0.56,
+     "endSec": 0.759
+    },
+    {
+     "text": "DON'T",
+     "startSec": 0.759,
+     "endSec": 1.268
+    },
+    {
+     "text": "DRINK",
+     "startSec": 1.268,
+     "endSec": 1.644
+    },
+    {
+     "text": "CHAI.",
+     "startSec": 1.644,
+     "endSec": 2.13
+    }
+   ],
+   "whisperText": "Oh, I do not drink chai.",
+   "matchScore": 0.97
+  },
+  {
+   "id": "e9_p05_forty",
+   "file": "audio/vo/e9_p05_forty.wav",
+   "durationSec": 6.059,
+   "durationFrames": 182,
+   "words": [
+    {
+     "text": "LAST",
+     "startSec": 0.01,
+     "endSec": 0.438
+    },
+    {
+     "text": "SUNDAY,",
+     "startSec": 0.438,
+     "endSec": 1.03
+    },
+    {
+     "text": "I",
+     "startSec": 1.13,
+     "endSec": 1.345
+    },
+    {
+     "text": "ASKED",
+     "startSec": 1.345,
+     "endSec": 1.645
+    },
+    {
+     "text": "HIM",
+     "startSec": 1.645,
+     "endSec": 1.862
+    },
+    {
+     "text": "TO",
+     "startSec": 1.862,
+     "endSec": 1.998
+    },
+    {
+     "text": "BRING",
+     "startSec": 1.998,
+     "endSec": 2.298
+    },
+    {
+     "text": "ME",
+     "startSec": 2.298,
+     "endSec": 2.516
+    },
+    {
+     "text": "A",
+     "startSec": 2.516,
+     "endSec": 2.773
+    },
+    {
+     "text": "CHAI.",
+     "startSec": 2.773,
+     "endSec": 3.07
+    },
+    {
+     "text": "MAN",
+     "startSec": 3.31,
+     "endSec": 3.86
+    },
+    {
+     "text": "DISAPPEARED",
+     "startSec": 4.25,
+     "endSec": 5.12
+    },
+    {
+     "text": "FOR",
+     "startSec": 5.12,
+     "endSec": 5.3
+    },
+    {
+     "text": "FORTY",
+     "startSec": 5.3,
+     "endSec": 5.6,
+     "interpolated": true
+    },
+    {
+     "text": "MINUTES.",
+     "startSec": 5.6,
+     "endSec": 6.02
+    }
+   ],
+   "whisperText": "Last Sunday, I asked him to bring me a chai. Man disappeared for 40 minutes.",
+   "matchScore": 0.942
+  },
+  {
+   "id": "e9_p06_hand",
+   "file": "audio/vo/e9_p06_hand.wav",
+   "durationSec": 2.2,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "SOMEONE",
+     "startSec": 0.01,
+     "endSec": 0.328
+    },
+    {
+     "text": "GIVE",
+     "startSec": 0.328,
+     "endSec": 0.568
+    },
+    {
+     "text": "ME",
+     "startSec": 0.568,
+     "endSec": 0.778
+    },
+    {
+     "text": "A",
+     "startSec": 0.778,
+     "endSec": 0.964
+    },
+    {
+     "text": "HAND",
+     "startSec": 0.964,
+     "endSec": 1.243
+    },
+    {
+     "text": "WITH",
+     "startSec": 1.243,
+     "endSec": 1.49
+    },
+    {
+     "text": "THIS",
+     "startSec": 1.49,
+     "endSec": 1.73
+    },
+    {
+     "text": "LUGGAGE.",
+     "startSec": 1.73,
+     "endSec": 2.15
+    }
+   ],
+   "whisperText": "Someone give me a hand with this luggage.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y06_tissue",
+   "file": "audio/vo/e9_y06_tissue.wav",
+   "durationSec": 1.87,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "DOES",
+     "startSec": 0.0,
+     "endSec": 0.25
+    },
+    {
+     "text": "ANYONE",
+     "startSec": 0.33,
+     "endSec": 0.652
+    },
+    {
+     "text": "HAVE",
+     "startSec": 0.652,
+     "endSec": 1.041
+    },
+    {
+     "text": "A",
+     "startSec": 1.041,
+     "endSec": 1.16
+    },
+    {
+     "text": "TISSUE?",
+     "startSec": 1.24,
+     "endSec": 1.78
+    }
+   ],
+   "whisperText": "Does anyone have a tissue?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_p07_rant",
+   "file": "audio/vo/e9_p07_rant.wav",
+   "durationSec": 5.12,
+   "durationFrames": 154,
+   "words": [
+    {
+     "text": "I'VE",
+     "startSec": 0.0,
+     "endSec": 0.08
+    },
+    {
+     "text": "BEEN",
+     "startSec": 0.08,
+     "endSec": 0.318
+    },
+    {
+     "text": "RIDING",
+     "startSec": 0.318,
+     "endSec": 0.674
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.674,
+     "endSec": 0.932
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.932,
+     "endSec": 1.13
+    },
+    {
+     "text": "IDIOTS",
+     "startSec": 1.22,
+     "endSec": 1.594
+    },
+    {
+     "text": "FOR",
+     "startSec": 1.594,
+     "endSec": 1.922
+    },
+    {
+     "text": "YEARS!",
+     "startSec": 1.922,
+     "endSec": 2.39
+    },
+    {
+     "text": "NOBODY'S",
+     "startSec": 2.9,
+     "endSec": 3.53
+    },
+    {
+     "text": "EVER",
+     "startSec": 3.62,
+     "endSec": 3.926
+    },
+    {
+     "text": "OFFERED",
+     "startSec": 3.926,
+     "endSec": 4.374
+    },
+    {
+     "text": "ME",
+     "startSec": 4.374,
+     "endSec": 4.68
+    },
+    {
+     "text": "A",
+     "startSec": 4.68,
+     "endSec": 4.76
+    },
+    {
+     "text": "TISSUE!",
+     "startSec": 4.76,
+     "endSec": 5.08
+    }
+   ],
+   "whisperText": "I've been riding with you idiots for years, nobody's ever offered me a tissue.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y14_gethim",
+   "file": "audio/vo/e9_y14_gethim.wav",
+   "durationSec": 3.02,
+   "durationFrames": 91,
+   "words": [
+    {
+     "text": "GUYS.",
+     "startSec": 0.01,
+     "endSec": 0.65
+    },
+    {
+     "text": "HELP",
+     "startSec": 1.03,
+     "endSec": 1.623
+    },
+    {
+     "text": "HIM",
+     "startSec": 1.623,
+     "endSec": 1.949
+    },
+    {
+     "text": "WITH",
+     "startSec": 1.949,
+     "endSec": 2.189
+    },
+    {
+     "text": "HIS",
+     "startSec": 2.189,
+     "endSec": 2.458
+    },
+    {
+     "text": "LUGGAGE.",
+     "startSec": 2.458,
+     "endSec": 2.97
+    }
+   ],
+   "whisperText": "Guys, help him with his luggage.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_p10_pakoras",
+   "file": "audio/vo/e9_p10_pakoras.wav",
+   "durationSec": 1.99,
+   "durationFrames": 60,
+   "words": [
+    {
+     "text": "NOW",
+     "startSec": 0.19,
+     "endSec": 0.591
+    },
+    {
+     "text": "SAY",
+     "startSec": 0.591,
+     "endSec": 0.881
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.881,
+     "endSec": 1.126
+    },
+    {
+     "text": "WANT",
+     "startSec": 1.126,
+     "endSec": 1.393
+    },
+    {
+     "text": "PAKORAS.",
+     "startSec": 1.393,
+     "endSec": 1.95
+    }
+   ],
+   "whisperText": "Now say you want pakoras.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y07_boyfriend",
+   "file": "audio/vo/e9_y07_boyfriend.wav",
+   "durationSec": 4.19,
+   "durationFrames": 126,
+   "words": [
+    {
+     "text": "OH,",
+     "startSec": 0.01,
+     "endSec": 0.6
+    },
+    {
+     "text": "MY",
+     "startSec": 0.92,
+     "endSec": 1.188
+    },
+    {
+     "text": "BOYFRIEND'S",
+     "startSec": 1.188,
+     "endSec": 1.96
+    },
+    {
+     "text": "CALLING.",
+     "startSec": 1.96,
+     "endSec": 2.38
+    },
+    {
+     "text": "ONE",
+     "startSec": 2.78,
+     "endSec": 3.062
+    },
+    {
+     "text": "SECOND,",
+     "startSec": 3.062,
+     "endSec": 3.498
+    },
+    {
+     "text": "GUYS.",
+     "startSec": 3.678,
+     "endSec": 4.14
+    }
+   ],
+   "whisperText": "Oh, my boyfriend's calling. One second, guys.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r08_ride",
+   "file": "audio/vo/e9_r08_ride.wav",
+   "durationSec": 0.77,
+   "durationFrames": 24,
+   "words": [
+    {
+     "text": "DOES",
+     "startSec": 0.05,
+     "endSec": 0.318
+    },
+    {
+     "text": "HE\u2026",
+     "startSec": 0.318,
+     "endSec": 0.48
+    },
+    {
+     "text": "RIDE?",
+     "startSec": 0.48,
+     "endSec": 0.72
+    }
+   ],
+   "whisperText": "Does he write?",
+   "matchScore": 0.857
+  },
+  {
+   "id": "e9_y15_sunday",
+   "file": "audio/vo/e9_y15_sunday.wav",
+   "durationSec": 1.92,
+   "durationFrames": 58,
+   "words": [
+    {
+     "text": "HE'S",
+     "startSec": 0.04,
+     "endSec": 0.421
+    },
+    {
+     "text": "JOINING",
+     "startSec": 0.421,
+     "endSec": 0.847
+    },
+    {
+     "text": "NEXT",
+     "startSec": 0.847,
+     "endSec": 1.272
+    },
+    {
+     "text": "SUNDAY.",
+     "startSec": 1.272,
+     "endSec": 1.81
+    }
+   ],
+   "whisperText": "He's joining next Sunday.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_l02_share",
+   "file": "audio/vo/e9_l02_share.wav",
+   "durationSec": 1.9,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "YOUR",
+     "startSec": 0.03,
+     "endSec": 0.242
+    },
+    {
+     "text": "SHARE",
+     "startSec": 0.242,
+     "endSec": 0.542
+    },
+    {
+     "text": "IS",
+     "startSec": 0.542,
+     "endSec": 0.876
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.876,
+     "endSec": 1.245,
+     "interpolated": true
+    },
+    {
+     "text": "FORTY.",
+     "startSec": 1.245,
+     "endSec": 1.86,
+     "interpolated": true
+    }
+   ],
+   "whisperText": "Your share is 140",
+   "matchScore": 0.667
+  },
+  {
+   "id": "e9_k04_storage",
+   "file": "audio/vo/e9_k04_storage.wav",
+   "durationSec": 1.02,
+   "durationFrames": 31,
+   "words": [
+    {
+     "text": "STORAGE",
+     "startSec": 0.05,
+     "endSec": 0.53
+    },
+    {
+     "text": "FULL.",
+     "startSec": 0.71,
+     "endSec": 0.97
+    }
+   ],
+   "whisperText": "Storage Full",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_y16_next",
+   "file": "audio/vo/e9_y16_next.wav",
+   "durationSec": 2.63,
+   "durationFrames": 79,
+   "words": [
+    {
+     "text": "SO,",
+     "startSec": 0.0,
+     "endSec": 0.47
+    },
+    {
+     "text": "SAME",
+     "startSec": 0.76,
+     "endSec": 1.224
+    },
+    {
+     "text": "TIME",
+     "startSec": 1.224,
+     "endSec": 1.687
+    },
+    {
+     "text": "NEXT",
+     "startSec": 1.687,
+     "endSec": 2.053
+    },
+    {
+     "text": "SUNDAY?",
+     "startSec": 2.053,
+     "endSec": 2.59
+    }
+   ],
+   "whisperText": "So, same time next Sunday.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_r09_rain",
+   "file": "audio/vo/e9_r09_rain.wav",
+   "durationSec": 0.81,
+   "durationFrames": 25,
+   "words": [
+    {
+     "text": "MIGHT",
+     "startSec": 0.05,
+     "endSec": 0.3
+    },
+    {
+     "text": "RAIN.",
+     "startSec": 0.3,
+     "endSec": 0.77
+    }
+   ],
+   "whisperText": "It might rain.",
+   "matchScore": 0.9
+  },
+  {
+   "id": "e9_k05_service",
+   "file": "audio/vo/e9_k05_service.wav",
+   "durationSec": 1.02,
+   "durationFrames": 31,
+   "words": [
+    {
+     "text": "CAMERA'S",
+     "startSec": 0.04,
+     "endSec": 0.43
+    },
+    {
+     "text": "IN",
+     "startSec": 0.43,
+     "endSec": 0.55
+    },
+    {
+     "text": "SERVICE.",
+     "startSec": 0.55,
+     "endSec": 0.97
+    }
+   ],
+   "whisperText": "cameras and service.",
+   "matchScore": 0.909
+  },
+  {
+   "id": "e9_l03_late",
+   "file": "audio/vo/e9_l03_late.wav",
+   "durationSec": 0.89,
+   "durationFrames": 27,
+   "words": [
+    {
+     "text": "MIGHT",
+     "startSec": 0.02,
+     "endSec": 0.337
+    },
+    {
+     "text": "BE",
+     "startSec": 0.337,
+     "endSec": 0.606
+    },
+    {
+     "text": "LATE.",
+     "startSec": 0.606,
+     "endSec": 0.85
+    }
+   ],
+   "whisperText": "Might be late.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_p11_back",
+   "file": "audio/vo/e9_p11_back.wav",
+   "durationSec": 0.87,
+   "durationFrames": 27,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.0,
+     "endSec": 0.218
+    },
+    {
+     "text": "WE'RE",
+     "startSec": 0.218,
+     "endSec": 0.568
+    },
+    {
+     "text": "BACK.",
+     "startSec": 0.568,
+     "endSec": 0.83
+    }
+   ],
+   "whisperText": "And we are back.",
+   "matchScore": 0.957
+  }
+ ]
+}

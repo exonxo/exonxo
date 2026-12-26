@@ -1,0 +1,120 @@
+{
+ "episode": "short01",
+ "title": "One Second",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "The Chaprii: young, overconfident (widest pitch swing)"
+  }
+ },
+ "delivery": "Captain: direct, energetic, short punchy lines. R15 rider: overconfident, quick.",
+ "lines": [
+  {
+   "id": "s1_c01_phone",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "Check your phone while riding?",
+   "caption": "CHECK YOUR PHONE WHILE RIDING?",
+   "highlight": [
+    "PHONE"
+   ]
+  },
+  {
+   "id": "s1_c02_metres",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "At sixty, one second means nearly seventeen metres, without looking.",
+   "caption": "AT SIXTY, ONE SECOND MEANS NEARLY SEVENTEEN METRES, WITHOUT LOOKING.",
+   "highlight": [
+    "SEVENTEEN",
+    "METRES,"
+   ]
+  },
+  {
+   "id": "s1_c03_brakes",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "And you haven't even touched the brakes.",
+   "caption": "AND YOU HAVEN'T EVEN TOUCHED THE BRAKES.",
+   "highlight": [
+    "BRAKES."
+   ]
+  },
+  {
+   "id": "s1_c04_same",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Same speed. Same brakes. Only one rider was looking.",
+   "caption": "SAME SPEED. SAME BRAKES. ONLY ONE RIDER WAS LOOKING.",
+   "highlight": [
+    "LOOKING."
+   ]
+  },
+  {
+   "id": "s1_r01_abs",
+   "who": "CHAPRII",
+   "scene": 4,
+   "text": "Bro, but I have ABS!",
+   "caption": "BRO, BUT I HAVE ABS!",
+   "highlight": [
+    "ABS!"
+   ]
+  },
+  {
+   "id": "s1_c05_after",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "ABS works after you brake. It can't give those metres back.",
+   "caption": "ABS WORKS AFTER YOU BRAKE. IT CAN'T GIVE THOSE METRES BACK.",
+   "highlight": [
+    "AFTER"
+   ]
+  },
+  {
+   "id": "s1_c06_follow",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Want to learn how to stop properly? Follow. That's next.",
+   "caption": "WANT TO LEARN HOW TO STOP PROPERLY? FOLLOW. THAT'S NEXT.",
+   "highlight": [
+    "FOLLOW."
+   ]
+  },
+  {
+   "id": "s1_c07_eyes",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Till then, phone away. Eyes up.",
+   "caption": "TILL THEN, PHONE AWAY. EYES UP.",
+   "highlight": [
+    "EYES",
+    "UP."
+   ]
+  },
+  {
+   "id": "s1_c08_send",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "And send this to the friend who replies while riding.",
+   "caption": "AND SEND THIS TO THE FRIEND WHO REPLIES WHILE RIDING.",
+   "highlight": [
+    "SEND"
+   ]
+  }
+ ]
+}

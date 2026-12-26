@@ -1,0 +1,1518 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e6_l01_turn",
+   "file": "audio/vo/e6_l01_turn.wav",
+   "durationSec": 1.73,
+   "durationFrames": 52,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.01,
+     "endSec": 0.351
+    },
+    {
+     "text": "IT'S",
+     "startSec": 0.351,
+     "endSec": 1.056
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.056,
+     "endSec": 1.236
+    },
+    {
+     "text": "TURNING!",
+     "startSec": 1.236,
+     "endSec": 1.69
+    }
+   ],
+   "whisperText": "Bro it's not turning",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c01_late",
+   "file": "audio/vo/e6_c01_late.wav",
+   "durationSec": 5.24,
+   "durationFrames": 158,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.0,
+     "endSec": 0.143
+    },
+    {
+     "text": "BIKE'S",
+     "startSec": 0.143,
+     "endSec": 0.443
+    },
+    {
+     "text": "FINE,",
+     "startSec": 0.443,
+     "endSec": 0.806
+    },
+    {
+     "text": "LATIF.",
+     "startSec": 0.806,
+     "endSec": 1.29
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 1.49,
+     "endSec": 1.792
+    },
+    {
+     "text": "LATE",
+     "startSec": 1.792,
+     "endSec": 2.032
+    },
+    {
+     "text": "AGAIN.",
+     "startSec": 2.032,
+     "endSec": 2.4
+    },
+    {
+     "text": "LATE",
+     "startSec": 2.85,
+     "endSec": 2.925
+    },
+    {
+     "text": "ON",
+     "startSec": 2.91,
+     "endSec": 3.15
+    },
+    {
+     "text": "THE",
+     "startSec": 3.15,
+     "endSec": 3.33
+    },
+    {
+     "text": "BRAKES,",
+     "startSec": 3.33,
+     "endSec": 3.81
+    },
+    {
+     "text": "LATE",
+     "startSec": 4.17,
+     "endSec": 4.362
+    },
+    {
+     "text": "WITH",
+     "startSec": 4.362,
+     "endSec": 4.602
+    },
+    {
+     "text": "YOUR",
+     "startSec": 4.602,
+     "endSec": 4.842
+    },
+    {
+     "text": "EYES.",
+     "startSec": 4.842,
+     "endSec": 5.19
+    }
+   ],
+   "whisperText": "The bikes fine Latif, you are late again, late on the brakes, late with your eyes.",
+   "matchScore": 0.992
+  },
+  {
+   "id": "e6_c02_two",
+   "file": "audio/vo/e6_c02_two.wav",
+   "durationSec": 7.28,
+   "durationFrames": 219,
+   "words": [
+    {
+     "text": "A",
+     "startSec": 0.03,
+     "endSec": 0.11
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.11,
+     "endSec": 0.206
+    },
+    {
+     "text": "FOLLOWS",
+     "startSec": 0.206,
+     "endSec": 0.484
+    },
+    {
+     "text": "TWO",
+     "startSec": 0.484,
+     "endSec": 0.8
+    },
+    {
+     "text": "THINGS:",
+     "startSec": 1.0,
+     "endSec": 1.55
+    },
+    {
+     "text": "WHERE",
+     "startSec": 1.75,
+     "endSec": 1.948
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.948,
+     "endSec": 2.128
+    },
+    {
+     "text": "LOOK,",
+     "startSec": 2.128,
+     "endSec": 2.44
+    },
+    {
+     "text": "AND",
+     "startSec": 2.83,
+     "endSec": 3.319
+    },
+    {
+     "text": "WHAT",
+     "startSec": 3.319,
+     "endSec": 3.559
+    },
+    {
+     "text": "YOUR",
+     "startSec": 3.559,
+     "endSec": 3.799
+    },
+    {
+     "text": "HANDS",
+     "startSec": 3.799,
+     "endSec": 4.059
+    },
+    {
+     "text": "TELL",
+     "startSec": 4.059,
+     "endSec": 4.299
+    },
+    {
+     "text": "THE",
+     "startSec": 4.299,
+     "endSec": 4.479
+    },
+    {
+     "text": "HANDLEBAR.",
+     "startSec": 4.479,
+     "endSec": 4.9
+    },
+    {
+     "text": "GET",
+     "startSec": 5.23,
+     "endSec": 5.31
+    },
+    {
+     "text": "THEM",
+     "startSec": 5.31,
+     "endSec": 5.505
+    },
+    {
+     "text": "WRONG,",
+     "startSec": 5.505,
+     "endSec": 5.805
+    },
+    {
+     "text": "AND",
+     "startSec": 5.805,
+     "endSec": 6.13
+    },
+    {
+     "text": "IT",
+     "startSec": 6.33,
+     "endSec": 6.495
+    },
+    {
+     "text": "RUNS",
+     "startSec": 6.495,
+     "endSec": 6.799
+    },
+    {
+     "text": "WIDE.",
+     "startSec": 6.799,
+     "endSec": 7.24
+    }
+   ],
+   "whisperText": "A bike follows two things, where you look and what your hands tell the handlebar. Get them wrong and it runs wide.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c03_four",
+   "file": "audio/vo/e6_c03_four.wav",
+   "durationSec": 3.12,
+   "durationFrames": 94,
+   "words": [
+    {
+     "text": "FOUR",
+     "startSec": 0.03,
+     "endSec": 0.216
+    },
+    {
+     "text": "STEPS",
+     "startSec": 0.216,
+     "endSec": 0.516
+    },
+    {
+     "text": "FIX",
+     "startSec": 0.618,
+     "endSec": 0.798
+    },
+    {
+     "text": "IT.",
+     "startSec": 0.768,
+     "endSec": 1.06
+    },
+    {
+     "text": "SLOW.",
+     "startSec": 1.2,
+     "endSec": 1.56
+    },
+    {
+     "text": "LOOK.",
+     "startSec": 1.78,
+     "endSec": 2.1
+    },
+    {
+     "text": "PRESS.",
+     "startSec": 2.25,
+     "endSec": 2.59
+    },
+    {
+     "text": "ROLL.",
+     "startSec": 2.72,
+     "endSec": 3.08
+    }
+   ],
+   "whisperText": "Four steps, fix it, slow, look, press, roll.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c04_slow",
+   "file": "audio/vo/e6_c04_slow.wav",
+   "durationSec": 6.37,
+   "durationFrames": 192,
+   "words": [
+    {
+     "text": "ONE.",
+     "startSec": 0.03,
+     "endSec": 0.32,
+     "interpolated": true
+    },
+    {
+     "text": "SLOW.",
+     "startSec": 0.52,
+     "endSec": 0.92
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 1.31,
+     "endSec": 1.631
+    },
+    {
+     "text": "THE",
+     "startSec": 1.631,
+     "endSec": 1.859
+    },
+    {
+     "text": "BEND:",
+     "startSec": 1.859,
+     "endSec": 2.18
+    },
+    {
+     "text": "ROLL",
+     "startSec": 2.4,
+     "endSec": 2.506
+    },
+    {
+     "text": "OFF",
+     "startSec": 2.506,
+     "endSec": 2.75
+    },
+    {
+     "text": "THE",
+     "startSec": 2.75,
+     "endSec": 2.93
+    },
+    {
+     "text": "THROTTLE,",
+     "startSec": 2.93,
+     "endSec": 3.38
+    },
+    {
+     "text": "USE",
+     "startSec": 3.54,
+     "endSec": 3.733
+    },
+    {
+     "text": "BOTH",
+     "startSec": 3.733,
+     "endSec": 4.118
+    },
+    {
+     "text": "BRAKES,",
+     "startSec": 4.118,
+     "endSec": 4.48
+    },
+    {
+     "text": "AND",
+     "startSec": 4.9,
+     "endSec": 5.267
+    },
+    {
+     "text": "PICK",
+     "startSec": 5.267,
+     "endSec": 5.507
+    },
+    {
+     "text": "THE",
+     "startSec": 5.507,
+     "endSec": 5.642
+    },
+    {
+     "text": "GEAR",
+     "startSec": 5.642,
+     "endSec": 5.793
+    },
+    {
+     "text": "YOU'LL",
+     "startSec": 5.793,
+     "endSec": 6.09
+    },
+    {
+     "text": "NEED.",
+     "startSec": 6.09,
+     "endSec": 6.33
+    }
+   ],
+   "whisperText": "1. Slow. Before the bend, roll off the throttle, use both brakes and pick the gear you will need.",
+   "matchScore": 0.959
+  },
+  {
+   "id": "e6_c05_grip",
+   "file": "audio/vo/e6_c05_grip.wav",
+   "durationSec": 6.08,
+   "durationFrames": 183,
+   "words": [
+    {
+     "text": "WHY",
+     "startSec": 0.01,
+     "endSec": 0.15
+    },
+    {
+     "text": "BEFORE?",
+     "startSec": 0.15,
+     "endSec": 0.51
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.72,
+     "endSec": 0.884
+    },
+    {
+     "text": "TYRES",
+     "startSec": 0.884,
+     "endSec": 1.184
+    },
+    {
+     "text": "HAVE",
+     "startSec": 1.184,
+     "endSec": 1.502
+    },
+    {
+     "text": "LIMITED",
+     "startSec": 1.502,
+     "endSec": 1.922
+    },
+    {
+     "text": "GRIP.",
+     "startSec": 1.922,
+     "endSec": 2.28
+    },
+    {
+     "text": "LEANING",
+     "startSec": 2.57,
+     "endSec": 2.725
+    },
+    {
+     "text": "USES",
+     "startSec": 2.725,
+     "endSec": 3.125
+    },
+    {
+     "text": "SOME",
+     "startSec": 3.125,
+     "endSec": 3.457
+    },
+    {
+     "text": "OF",
+     "startSec": 3.457,
+     "endSec": 3.613
+    },
+    {
+     "text": "IT.",
+     "startSec": 3.613,
+     "endSec": 3.79
+    },
+    {
+     "text": "WHAT'S",
+     "startSec": 4.0,
+     "endSec": 4.184
+    },
+    {
+     "text": "LEFT",
+     "startSec": 4.184,
+     "endSec": 4.424
+    },
+    {
+     "text": "IS",
+     "startSec": 4.424,
+     "endSec": 4.692
+    },
+    {
+     "text": "ALL",
+     "startSec": 4.692,
+     "endSec": 5.019
+    },
+    {
+     "text": "YOU",
+     "startSec": 5.019,
+     "endSec": 5.199
+    },
+    {
+     "text": "HAVE",
+     "startSec": 5.199,
+     "endSec": 5.439
+    },
+    {
+     "text": "FOR",
+     "startSec": 5.439,
+     "endSec": 5.619
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 5.619,
+     "endSec": 6.03
+    }
+   ],
+   "whisperText": "Why before? Your tires have limited grip, leaning uses some of it. What's left is all you have for braking.",
+   "matchScore": 0.988
+  },
+  {
+   "id": "e6_c06_upright",
+   "file": "audio/vo/e6_c06_upright.wav",
+   "durationSec": 2.13,
+   "durationFrames": 64,
+   "words": [
+    {
+     "text": "SO",
+     "startSec": 0.01,
+     "endSec": 0.227
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 0.23,
+     "endSec": 0.53
+    },
+    {
+     "text": "WHILE",
+     "startSec": 0.53,
+     "endSec": 0.83
+    },
+    {
+     "text": "THE",
+     "startSec": 0.83,
+     "endSec": 1.01
+    },
+    {
+     "text": "BIKE",
+     "startSec": 1.01,
+     "endSec": 1.25
+    },
+    {
+     "text": "IS",
+     "startSec": 1.25,
+     "endSec": 1.37
+    },
+    {
+     "text": "STILL",
+     "startSec": 1.37,
+     "endSec": 1.67
+    },
+    {
+     "text": "UPRIGHT.",
+     "startSec": 1.67,
+     "endSec": 2.09
+    }
+   ],
+   "whisperText": "So, brake while the bike is still upright.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c07_look",
+   "file": "audio/vo/e6_c07_look.wav",
+   "durationSec": 4.75,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "TWO.",
+     "startSec": 0.04,
+     "endSec": 0.82,
+     "interpolated": true
+    },
+    {
+     "text": "LOOK.",
+     "startSec": 0.9,
+     "endSec": 0.95
+    },
+    {
+     "text": "TURN",
+     "startSec": 1.52,
+     "endSec": 1.577
+    },
+    {
+     "text": "YOUR",
+     "startSec": 1.6,
+     "endSec": 1.733
+    },
+    {
+     "text": "HEAD",
+     "startSec": 1.733,
+     "endSec": 1.973
+    },
+    {
+     "text": "AND",
+     "startSec": 1.973,
+     "endSec": 2.153
+    },
+    {
+     "text": "LOOK",
+     "startSec": 2.153,
+     "endSec": 2.393
+    },
+    {
+     "text": "THROUGH",
+     "startSec": 2.393,
+     "endSec": 2.745
+    },
+    {
+     "text": "THE",
+     "startSec": 2.745,
+     "endSec": 2.925
+    },
+    {
+     "text": "BEND,",
+     "startSec": 2.925,
+     "endSec": 3.22
+    },
+    {
+     "text": "TO",
+     "startSec": 3.59,
+     "endSec": 3.76
+    },
+    {
+     "text": "WHERE",
+     "startSec": 3.76,
+     "endSec": 4.06
+    },
+    {
+     "text": "YOU",
+     "startSec": 4.06,
+     "endSec": 4.21
+    },
+    {
+     "text": "WANT",
+     "startSec": 4.21,
+     "endSec": 4.445
+    },
+    {
+     "text": "TO",
+     "startSec": 4.445,
+     "endSec": 4.58
+    },
+    {
+     "text": "GO.",
+     "startSec": 4.58,
+     "endSec": 4.7
+    }
+   ],
+   "whisperText": "2. Look. Turn your head and look through the bend to where you want to go.",
+   "matchScore": 0.965
+  },
+  {
+   "id": "e6_c08_see",
+   "file": "audio/vo/e6_c08_see.wav",
+   "durationSec": 4.06,
+   "durationFrames": 122,
+   "words": [
+    {
+     "text": "CAN'T",
+     "startSec": 0.04,
+     "endSec": 0.231
+    },
+    {
+     "text": "SEE",
+     "startSec": 0.231,
+     "endSec": 0.411
+    },
+    {
+     "text": "THE",
+     "startSec": 0.411,
+     "endSec": 0.56
+    },
+    {
+     "text": "EXIT?",
+     "startSec": 0.56,
+     "endSec": 0.83
+    },
+    {
+     "text": "STAY",
+     "startSec": 1.14,
+     "endSec": 1.399
+    },
+    {
+     "text": "SLOW",
+     "startSec": 1.399,
+     "endSec": 1.91
+    },
+    {
+     "text": "ENOUGH",
+     "startSec": 1.91,
+     "endSec": 2.27
+    },
+    {
+     "text": "TO",
+     "startSec": 2.64,
+     "endSec": 2.99
+    },
+    {
+     "text": "STOP",
+     "startSec": 2.99,
+     "endSec": 3.23
+    },
+    {
+     "text": "IN",
+     "startSec": 3.23,
+     "endSec": 3.35
+    },
+    {
+     "text": "THE",
+     "startSec": 3.35,
+     "endSec": 3.476
+    },
+    {
+     "text": "ROAD",
+     "startSec": 3.476,
+     "endSec": 3.602
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.602,
+     "endSec": 3.782
+    },
+    {
+     "text": "CAN",
+     "startSec": 3.822,
+     "endSec": 3.872
+    },
+    {
+     "text": "SEE.",
+     "startSec": 3.838,
+     "endSec": 4.01
+    }
+   ],
+   "whisperText": "Can't see the exit? Stay slow enough to stop in the road, you can see.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c09_press",
+   "file": "audio/vo/e6_c09_press.wav",
+   "durationSec": 5.42,
+   "durationFrames": 163,
+   "words": [
+    {
+     "text": "THREE.",
+     "startSec": 0.04,
+     "endSec": 0.31
+    },
+    {
+     "text": "PRESS.",
+     "startSec": 0.53,
+     "endSec": 0.82
+    },
+    {
+     "text": "PUSH",
+     "startSec": 1.03,
+     "endSec": 1.151
+    },
+    {
+     "text": "FORWARD",
+     "startSec": 1.151,
+     "endSec": 1.571
+    },
+    {
+     "text": "ON",
+     "startSec": 1.571,
+     "endSec": 1.769
+    },
+    {
+     "text": "THE",
+     "startSec": 1.769,
+     "endSec": 1.949
+    },
+    {
+     "text": "LEFT",
+     "startSec": 1.949,
+     "endSec": 2.189
+    },
+    {
+     "text": "GRIP",
+     "startSec": 2.189,
+     "endSec": 2.46
+    },
+    {
+     "text": "TO",
+     "startSec": 2.92,
+     "endSec": 2.998
+    },
+    {
+     "text": "LEAN",
+     "startSec": 2.998,
+     "endSec": 3.283
+    },
+    {
+     "text": "LEFT.",
+     "startSec": 3.283,
+     "endSec": 3.62
+    },
+    {
+     "text": "RIGHT",
+     "startSec": 3.95,
+     "endSec": 4.198
+    },
+    {
+     "text": "GRIP",
+     "startSec": 4.198,
+     "endSec": 4.49
+    },
+    {
+     "text": "TO",
+     "startSec": 4.69,
+     "endSec": 4.84
+    },
+    {
+     "text": "LEAN",
+     "startSec": 4.84,
+     "endSec": 5.08
+    },
+    {
+     "text": "RIGHT.",
+     "startSec": 5.08,
+     "endSec": 5.38
+    }
+   ],
+   "whisperText": "Three, press, push forward on the left grip, to lean left, right grip to lean right.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_l02_back",
+   "file": "audio/vo/e6_l02_back.wav",
+   "durationSec": 3.03,
+   "durationFrames": 91,
+   "words": [
+    {
+     "text": "PUSH",
+     "startSec": 0.03,
+     "endSec": 0.281
+    },
+    {
+     "text": "LEFT",
+     "startSec": 0.281,
+     "endSec": 0.623
+    },
+    {
+     "text": "TO",
+     "startSec": 0.623,
+     "endSec": 0.851
+    },
+    {
+     "text": "GO",
+     "startSec": 0.851,
+     "endSec": 1.079
+    },
+    {
+     "text": "LEFT?",
+     "startSec": 1.079,
+     "endSec": 1.49
+    },
+    {
+     "text": "SOUNDS",
+     "startSec": 1.974,
+     "endSec": 2.334
+    },
+    {
+     "text": "BACKWARDS.",
+     "startSec": 2.334,
+     "endSec": 2.95
+    }
+   ],
+   "whisperText": "Push left to go left, sounds backwards.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c10_counter",
+   "file": "audio/vo/e6_c10_counter.wav",
+   "durationSec": 5.79,
+   "durationFrames": 174,
+   "words": [
+    {
+     "text": "IT",
+     "startSec": 0.03,
+     "endSec": 0.181
+    },
+    {
+     "text": "DOES.",
+     "startSec": 0.181,
+     "endSec": 0.59
+    },
+    {
+     "text": "ABOVE",
+     "startSec": 0.93,
+     "endSec": 1.177
+    },
+    {
+     "text": "WALKING",
+     "startSec": 1.177,
+     "endSec": 1.646
+    },
+    {
+     "text": "SPEED,",
+     "startSec": 1.646,
+     "endSec": 2.09
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 2.3,
+     "endSec": 2.462
+    },
+    {
+     "text": "HOW",
+     "startSec": 2.462,
+     "endSec": 2.648
+    },
+    {
+     "text": "EVERY",
+     "startSec": 2.648,
+     "endSec": 3.227
+    },
+    {
+     "text": "MOTORCYCLE",
+     "startSec": 3.227,
+     "endSec": 3.737
+    },
+    {
+     "text": "LEANS.",
+     "startSec": 3.737,
+     "endSec": 4.2
+    },
+    {
+     "text": "IT'S",
+     "startSec": 4.37,
+     "endSec": 4.45
+    },
+    {
+     "text": "CALLED",
+     "startSec": 4.45,
+     "endSec": 4.8
+    },
+    {
+     "text": "COUNTERSTEERING.",
+     "startSec": 5.02,
+     "endSec": 5.75
+    }
+   ],
+   "whisperText": "it does. Above walking speed, that's how every motorcycle leans, it's called countersteering.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c11_arms",
+   "file": "audio/vo/e6_c11_arms.wav",
+   "durationSec": 2.93,
+   "durationFrames": 88,
+   "words": [
+    {
+     "text": "KEEP",
+     "startSec": 0.04,
+     "endSec": 0.277
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.277,
+     "endSec": 0.517
+    },
+    {
+     "text": "ARMS",
+     "startSec": 0.517,
+     "endSec": 0.813
+    },
+    {
+     "text": "RELAXED,",
+     "startSec": 0.813,
+     "endSec": 1.29
+    },
+    {
+     "text": "AND",
+     "startSec": 1.37,
+     "endSec": 1.895
+    },
+    {
+     "text": "LET",
+     "startSec": 1.895,
+     "endSec": 2.128
+    },
+    {
+     "text": "THE",
+     "startSec": 2.128,
+     "endSec": 2.308
+    },
+    {
+     "text": "BIKE",
+     "startSec": 2.308,
+     "endSec": 2.571
+    },
+    {
+     "text": "LEAN.",
+     "startSec": 2.571,
+     "endSec": 2.89
+    }
+   ],
+   "whisperText": "Keep your arms relaxed and let the bike lean.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c12_roll",
+   "file": "audio/vo/e6_c12_roll.wav",
+   "durationSec": 7.33,
+   "durationFrames": 220,
+   "words": [
+    {
+     "text": "FOUR.",
+     "startSec": 0.04,
+     "endSec": 0.79,
+     "interpolated": true
+    },
+    {
+     "text": "ROLL.",
+     "startSec": 0.79,
+     "endSec": 1.03
+    },
+    {
+     "text": "EASE",
+     "startSec": 1.31,
+     "endSec": 1.475
+    },
+    {
+     "text": "THE",
+     "startSec": 1.475,
+     "endSec": 1.655
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 1.655,
+     "endSec": 2.061
+    },
+    {
+     "text": "ON",
+     "startSec": 2.061,
+     "endSec": 2.502
+    },
+    {
+     "text": "SMOOTHLY,",
+     "startSec": 2.502,
+     "endSec": 3.01
+    },
+    {
+     "text": "JUST",
+     "startSec": 3.28,
+     "endSec": 3.386
+    },
+    {
+     "text": "ENOUGH",
+     "startSec": 3.386,
+     "endSec": 3.746
+    },
+    {
+     "text": "TO",
+     "startSec": 3.746,
+     "endSec": 3.866
+    },
+    {
+     "text": "HOLD",
+     "startSec": 3.866,
+     "endSec": 4.09
+    },
+    {
+     "text": "YOUR",
+     "startSec": 4.09,
+     "endSec": 4.33
+    },
+    {
+     "text": "SPEED.",
+     "startSec": 4.33,
+     "endSec": 4.63
+    },
+    {
+     "text": "NO",
+     "startSec": 5.06,
+     "endSec": 5.289
+    },
+    {
+     "text": "SUDDEN",
+     "startSec": 5.289,
+     "endSec": 5.649
+    },
+    {
+     "text": "TWIST,",
+     "startSec": 5.649,
+     "endSec": 6.05
+    },
+    {
+     "text": "NO",
+     "startSec": 6.28,
+     "endSec": 6.418
+    },
+    {
+     "text": "SNAPPING",
+     "startSec": 6.418,
+     "endSec": 6.877
+    },
+    {
+     "text": "IT",
+     "startSec": 6.877,
+     "endSec": 7.05
+    },
+    {
+     "text": "SHUT.",
+     "startSec": 7.05,
+     "endSec": 7.29
+    }
+   ],
+   "whisperText": "4. Roll. Ease the throttle on smoothly, just enough to hold your speed. No sudden twist, no snapping it shut.",
+   "matchScore": 0.971
+  },
+  {
+   "id": "e6_c13_blind",
+   "file": "audio/vo/e6_c13_blind.wav",
+   "durationSec": 4.45,
+   "durationFrames": 134,
+   "words": [
+    {
+     "text": "ON",
+     "startSec": 0.01,
+     "endSec": 0.149
+    },
+    {
+     "text": "A",
+     "startSec": 0.149,
+     "endSec": 0.229
+    },
+    {
+     "text": "BLIND",
+     "startSec": 0.229,
+     "endSec": 0.445
+    },
+    {
+     "text": "BEND,",
+     "startSec": 0.445,
+     "endSec": 0.88
+    },
+    {
+     "text": "HOLD",
+     "startSec": 1.25,
+     "endSec": 1.424
+    },
+    {
+     "text": "IT",
+     "startSec": 1.424,
+     "endSec": 1.61
+    },
+    {
+     "text": "STEADY.",
+     "startSec": 1.61,
+     "endSec": 1.97
+    },
+    {
+     "text": "SPEED",
+     "startSec": 2.21,
+     "endSec": 2.436
+    },
+    {
+     "text": "CAN",
+     "startSec": 2.436,
+     "endSec": 2.763
+    },
+    {
+     "text": "WAIT",
+     "startSec": 2.763,
+     "endSec": 3.04
+    },
+    {
+     "text": "UNTIL",
+     "startSec": 3.17,
+     "endSec": 3.586
+    },
+    {
+     "text": "YOU",
+     "startSec": 3.586,
+     "endSec": 3.776
+    },
+    {
+     "text": "SEE",
+     "startSec": 3.776,
+     "endSec": 3.974
+    },
+    {
+     "text": "THE",
+     "startSec": 3.974,
+     "endSec": 4.154
+    },
+    {
+     "text": "EXIT.",
+     "startSec": 4.154,
+     "endSec": 4.4
+    }
+   ],
+   "whisperText": "On a blind bend, hold it steady, speed can wait until you see the exit.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c14_fast",
+   "file": "audio/vo/e6_c14_fast.wav",
+   "durationSec": 6.34,
+   "durationFrames": 191,
+   "words": [
+    {
+     "text": "TOO",
+     "startSec": 0.03,
+     "endSec": 0.192
+    },
+    {
+     "text": "FAST",
+     "startSec": 0.192,
+     "endSec": 0.454
+    },
+    {
+     "text": "MID-CORNER?",
+     "startSec": 0.454,
+     "endSec": 1.1
+    },
+    {
+     "text": "DON'T",
+     "startSec": 1.25,
+     "endSec": 1.745
+    },
+    {
+     "text": "GRAB",
+     "startSec": 1.745,
+     "endSec": 2.03
+    },
+    {
+     "text": "THE",
+     "startSec": 2.03,
+     "endSec": 2.21
+    },
+    {
+     "text": "BRAKE.",
+     "startSec": 2.21,
+     "endSec": 2.51
+    },
+    {
+     "text": "SQUEEZE",
+     "startSec": 2.7,
+     "endSec": 2.965
+    },
+    {
+     "text": "GENTLY,",
+     "startSec": 2.965,
+     "endSec": 3.43
+    },
+    {
+     "text": "AND",
+     "startSec": 3.66,
+     "endSec": 4.03
+    },
+    {
+     "text": "AS",
+     "startSec": 4.03,
+     "endSec": 4.15
+    },
+    {
+     "text": "THE",
+     "startSec": 4.15,
+     "endSec": 4.33
+    },
+    {
+     "text": "BIKE",
+     "startSec": 4.33,
+     "endSec": 4.465
+    },
+    {
+     "text": "SLOWS",
+     "startSec": 4.465,
+     "endSec": 4.74
+    },
+    {
+     "text": "AND",
+     "startSec": 4.74,
+     "endSec": 4.92
+    },
+    {
+     "text": "STANDS",
+     "startSec": 4.92,
+     "endSec": 5.261
+    },
+    {
+     "text": "UP,",
+     "startSec": 5.261,
+     "endSec": 5.43
+    },
+    {
+     "text": "BRAKE",
+     "startSec": 5.65,
+     "endSec": 5.884
+    },
+    {
+     "text": "MORE.",
+     "startSec": 5.884,
+     "endSec": 6.3
+    }
+   ],
+   "whisperText": "Too fast mid-corner, do not grab the brake. Squeeze gently and as the bike slows and stands up, brake more.",
+   "matchScore": 0.994
+  },
+  {
+   "id": "e6_c15_lane",
+   "file": "audio/vo/e6_c15_lane.wav",
+   "durationSec": 4.75,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.01,
+     "endSec": 0.22
+    },
+    {
+     "text": "STAY",
+     "startSec": 0.22,
+     "endSec": 0.47
+    },
+    {
+     "text": "INSIDE",
+     "startSec": 0.47,
+     "endSec": 0.83
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.83,
+     "endSec": 1.07
+    },
+    {
+     "text": "LANE.",
+     "startSec": 1.07,
+     "endSec": 1.31
+    },
+    {
+     "text": "ALL",
+     "startSec": 1.54,
+     "endSec": 1.659
+    },
+    {
+     "text": "OF",
+     "startSec": 1.659,
+     "endSec": 1.792
+    },
+    {
+     "text": "YOU.",
+     "startSec": 1.792,
+     "endSec": 2.0
+    },
+    {
+     "text": "YOUR",
+     "startSec": 2.44,
+     "endSec": 2.699
+    },
+    {
+     "text": "HELMET",
+     "startSec": 2.699,
+     "endSec": 3.067
+    },
+    {
+     "text": "LEANS",
+     "startSec": 3.067,
+     "endSec": 3.447
+    },
+    {
+     "text": "FURTHER",
+     "startSec": 3.447,
+     "endSec": 3.867
+    },
+    {
+     "text": "THAN",
+     "startSec": 3.867,
+     "endSec": 4.167
+    },
+    {
+     "text": "YOUR",
+     "startSec": 4.167,
+     "endSec": 4.407
+    },
+    {
+     "text": "TYRES.",
+     "startSec": 4.407,
+     "endSec": 4.71
+    }
+   ],
+   "whisperText": "And stay inside your lane, all of you, your helmet leans further than your tyres.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e6_c16_practise",
+   "file": "audio/vo/e6_c16_practise.wav",
+   "durationSec": 4.02,
+   "durationFrames": 121,
+   "words": [
+    {
+     "text": "PRACTISE",
+     "startSec": 0.03,
+     "endSec": 0.374
+    },
+    {
+     "text": "SLOWLY,",
+     "startSec": 0.374,
+     "endSec": 0.82
+    },
+    {
+     "text": "ON",
+     "startSec": 1.01,
+     "endSec": 1.206
+    },
+    {
+     "text": "CLOSED,",
+     "startSec": 1.206,
+     "endSec": 1.72
+    },
+    {
+     "text": "DRY,",
+     "startSec": 1.91,
+     "endSec": 2.42
+    },
+    {
+     "text": "LEVEL",
+     "startSec": 2.62,
+     "endSec": 2.86
+    },
+    {
+     "text": "GROUND",
+     "startSec": 2.86,
+     "endSec": 3.22
+    },
+    {
+     "text": "WITH",
+     "startSec": 3.22,
+     "endSec": 3.46
+    },
+    {
+     "text": "NO",
+     "startSec": 3.46,
+     "endSec": 3.58
+    },
+    {
+     "text": "TRAFFIC.",
+     "startSec": 3.58,
+     "endSec": 3.98
+    }
+   ],
+   "whisperText": "Practice slowly, on closed, dry, level ground with no traffic.",
+   "matchScore": 0.98
+  },
+  {
+   "id": "e6_l03_smooth",
+   "file": "audio/vo/e6_l03_smooth.wav",
+   "durationSec": 3.23,
+   "durationFrames": 97,
+   "words": [
+    {
+     "text": "ARRE!",
+     "startSec": 0.01,
+     "endSec": 0.722
+    },
+    {
+     "text": "THAT",
+     "startSec": 1.166,
+     "endSec": 1.656
+    },
+    {
+     "text": "WAS",
+     "startSec": 1.656,
+     "endSec": 2.145
+    },
+    {
+     "text": "ACTUALLY",
+     "startSec": 2.145,
+     "endSec": 2.679
+    },
+    {
+     "text": "SMOOTH.",
+     "startSec": 2.679,
+     "endSec": 3.19
+    }
+   ],
+   "whisperText": "Hooray! That was actually smooth!",
+   "matchScore": 0.846
+  },
+  {
+   "id": "e6_c17_time",
+   "file": "audio/vo/e6_c17_time.wav",
+   "durationSec": 2.55,
+   "durationFrames": 77,
+   "words": [
+    {
+     "text": "FINALLY.",
+     "startSec": 0.02,
+     "endSec": 0.56
+    },
+    {
+     "text": "SOMETHING",
+     "startSec": 0.72,
+     "endSec": 0.953
+    },
+    {
+     "text": "OF",
+     "startSec": 0.953,
+     "endSec": 1.188
+    },
+    {
+     "text": "YOURS",
+     "startSec": 1.188,
+     "endSec": 1.488
+    },
+    {
+     "text": "ARRIVED",
+     "startSec": 1.488,
+     "endSec": 1.908
+    },
+    {
+     "text": "ON",
+     "startSec": 1.908,
+     "endSec": 2.164
+    },
+    {
+     "text": "TIME.",
+     "startSec": 2.164,
+     "endSec": 2.49
+    }
+   ],
+   "whisperText": "Finally, something of yours arrived on time.",
+   "matchScore": 1.0
+  }
+ ]
+}

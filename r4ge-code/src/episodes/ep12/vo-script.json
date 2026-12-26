@@ -1,0 +1,470 @@
+{
+  "episode": "ep12",
+  "title": "Can Traffic Police Fine You for Using an Intercom?",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 1.15,
+    "temperature": 0.7,
+    "sampleRate": 48000
+  },
+  "cast": {
+    "CAPTAIN": {
+      "speaker": "aditya",
+      "pace": 1.15,
+      "note": "narrator and referee: calm, exact, fair to both sides"
+    },
+    "PLAN": {
+      "speaker": "varun",
+      "pace": 1.0,
+      "note": "Classic Guy: deep, dry"
+    },
+    "CHAPRII": {
+      "speaker": "vijay",
+      "pace": 1.2,
+      "temperature": 0.85,
+      "note": "R15 Guy: loud and sure of himself, then embarrassed"
+    },
+    "OFFICER": {
+      "speaker": "gokul",
+      "pace": 1.1,
+      "temperature": 0.85,
+      "note": "fictional traffic officer: shouts in the cold open, calm and fair at the end"
+    }
+  },
+  "delivery": "An argument, an explanation, an apology, a roast. The officer is never a villain. Law lines are spoken clearly and not rushed.",
+  "beeps": {},
+  "lines": [
+    {
+      "id": "e12_a1_switch",
+      "who": "OFFICER",
+      "scene": "argue",
+      "text": "I said switch it off!",
+      "caption": "I SAID SWITCH IT OFF!",
+      "highlight": [
+        "OFF!"
+      ],
+      "tts": "I said, switch it off!",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_a2_why",
+      "who": "CHAPRII",
+      "scene": "argue",
+      "text": "But why, sir? I am not even using my phone!",
+      "caption": "BUT WHY, SIR? I AM NOT EVEN USING MY PHONE!",
+      "highlight": [
+        "PHONE!"
+      ],
+      "tts": "But why, sir? I'm not even using my phone!",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_a3_phone",
+      "who": "OFFICER",
+      "scene": "argue",
+      "text": "Did I ask you about your phone?",
+      "caption": "DID I ASK YOU ABOUT YOUR PHONE?",
+      "highlight": [
+        "PHONE?"
+      ],
+      "tts": "Did I ask you, about your phone?",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_a4_show",
+      "who": "CHAPRII",
+      "scene": "argue",
+      "text": "Then show me where it says intercoms are illegal!",
+      "caption": "THEN SHOW ME WHERE IT SAYS INTERCOMS ARE ILLEGAL!",
+      "highlight": [
+        "ILLEGAL!"
+      ],
+      "tts": "Then show me where it says intercoms are illegal!",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_a5_law",
+      "who": "OFFICER",
+      "scene": "argue",
+      "text": "Don't teach me the law!",
+      "caption": "DON'T TEACH ME THE LAW!",
+      "highlight": [
+        "LAW!"
+      ],
+      "tts": "Dont teach me the law!",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_a6_allday",
+      "who": "PLAN",
+      "scene": "argue",
+      "text": "Bro, we're going to be here all day.",
+      "caption": "BRO, WE'RE GOING TO BE HERE ALL DAY.",
+      "highlight": [
+        "ALL",
+        "DAY."
+      ],
+      "tts": "Bro... were going to be here, all day."
+    },
+    {
+      "id": "e12_b1_fifteen",
+      "who": "CAPTAIN",
+      "scene": "question",
+      "text": "You spent fifteen thousand rupees on a helmet intercom. But can you legally use it on Indian roads?",
+      "caption": "YOU SPENT FIFTEEN THOUSAND RUPEES ON A HELMET INTERCOM. BUT CAN YOU LEGALLY USE IT ON INDIAN ROADS?",
+      "highlight": [
+        "LEGALLY"
+      ],
+      "tts": "You spent fifteen thousand rupees on a helmet intercom. But can you, legally, use it on Indian roads?"
+    },
+    {
+      "id": "e12_b2_sell",
+      "who": "CAPTAIN",
+      "scene": "question",
+      "text": "And if that's illegal, why are companies allowed to sell them in India?",
+      "caption": "AND IF THAT'S ILLEGAL, WHY ARE COMPANIES ALLOWED TO SELL THEM IN INDIA?",
+      "highlight": [
+        "ILLEGAL,"
+      ],
+      "tts": "And if that's illegal, why are companies allowed to sell them in India?"
+    },
+    {
+      "id": "e12_c1_ahead",
+      "who": "CAPTAIN",
+      "scene": "earlier",
+      "text": "R15, traffic checkpoint ahead. Slow down.",
+      "caption": "R15, TRAFFIC CHECKPOINT AHEAD. SLOW DOWN.",
+      "highlight": [
+        "CHECKPOINT"
+      ],
+      "tts": "R fifteen, traffic checkpoint ahead. Slow down."
+    },
+    {
+      "id": "e12_c2_hear",
+      "who": "PLAN",
+      "scene": "earlier",
+      "text": "Can this guy hear anything?",
+      "caption": "CAN THIS GUY HEAR ANYTHING?",
+      "highlight": [
+        "HEAR"
+      ]
+    },
+    {
+      "id": "e12_c3_signal",
+      "who": "OFFICER",
+      "scene": "earlier",
+      "text": "I've been signalling you to stop! Couldn't you hear me?",
+      "caption": "I'VE BEEN SIGNALLING YOU TO STOP! COULDN'T YOU HEAR ME?",
+      "highlight": [
+        "STOP!"
+      ],
+      "tts": "Ive been signalling you to stop! Couldnt you hear me?",
+      "temperature": 0.85
+    },
+    {
+      "id": "e12_c4_music",
+      "who": "CHAPRII",
+      "scene": "earlier",
+      "text": "Sorry, sir. I was listening to music.",
+      "caption": "SORRY, SIR. I WAS LISTENING TO MUSIC.",
+      "highlight": [
+        "MUSIC."
+      ]
+    },
+    {
+      "id": "e12_c5_riding",
+      "who": "OFFICER",
+      "scene": "earlier",
+      "text": "While riding?",
+      "caption": "WHILE RIDING?",
+      "highlight": [
+        "RIDING?"
+      ],
+      "tts": "While riding?",
+      "temperature": 0.9
+    },
+    {
+      "id": "e12_c6_bluetooth",
+      "who": "CHAPRII",
+      "scene": "earlier",
+      "text": "Sir, it's a Bluetooth intercom. It's completely hands-free.",
+      "caption": "SIR, IT'S A BLUETOOTH INTERCOM. IT'S COMPLETELY HANDS-FREE.",
+      "highlight": [
+        "HANDS-FREE."
+      ],
+      "tts": "Sir, it's a Bluetooth intercom. It's completely hands free."
+    },
+    {
+      "id": "e12_c7_who",
+      "who": "OFFICER",
+      "scene": "earlier",
+      "text": "Who told you hands-free means legal?",
+      "caption": "WHO TOLD YOU HANDS-FREE MEANS LEGAL?",
+      "highlight": [
+        "LEGAL?"
+      ],
+      "tts": "Who told you, hands free means legal?"
+    },
+    {
+      "id": "e12_d1_three",
+      "who": "CAPTAIN",
+      "scene": "three",
+      "text": "Three different questions. Can you buy it? Mount it? Use it while riding?",
+      "caption": "THREE DIFFERENT QUESTIONS. CAN YOU BUY IT? MOUNT IT? USE IT WHILE RIDING?",
+      "highlight": [
+        "BUY",
+        "MOUNT",
+        "USE"
+      ]
+    },
+    {
+      "id": "e12_d2_first",
+      "who": "PLAN",
+      "scene": "three",
+      "text": "You probably should've asked that third question first.",
+      "caption": "YOU PROBABLY SHOULD'VE ASKED THAT THIRD QUESTION FIRST.",
+      "highlight": [
+        "FIRST."
+      ],
+      "tts": "You probably should have asked that third question first."
+    },
+    {
+      "id": "e12_e1_buying",
+      "who": "CAPTAIN",
+      "scene": "central",
+      "text": "Buying one? We found no law against it. But sold doesn't mean allowed.",
+      "caption": "BUYING ONE? WE FOUND NO LAW AGAINST IT. BUT SOLD DOESN'T MEAN ALLOWED.",
+      "highlight": [
+        "SOLD",
+        "ALLOWED."
+      ],
+      "tts": "Buying one? We found no law against it. But sold, doesnt mean allowed."
+    },
+    {
+      "id": "e12_e2_handheld",
+      "who": "CAPTAIN",
+      "scene": "central",
+      "text": "The Motor Vehicles Act punishes handheld devices. It never mentions intercoms, or hands-free.",
+      "caption": "THE MOTOR VEHICLES ACT PUNISHES HANDHELD DEVICES. IT NEVER MENTIONS INTERCOMS, OR HANDS-FREE.",
+      "highlight": [
+        "HANDHELD",
+        "NEVER"
+      ],
+      "tts": "The Motor Vehicles Act punishes handheld devices. It never mentions intercoms, or hands free."
+    },
+    {
+      "id": "e12_e3_other",
+      "who": "CAPTAIN",
+      "scene": "central",
+      "text": "But a driving regulation bans any hand held mobile phone, or other communication device. Is an intercom one of those? It doesn't say.",
+      "caption": "BUT A DRIVING REGULATION BANS ANY HAND HELD MOBILE PHONE, OR OTHER COMMUNICATION DEVICE. IS AN INTERCOM ONE OF THOSE? IT DOESN'T SAY.",
+      "highlight": [
+        "OTHER"
+      ],
+      "tts": "But a driving regulation bans any hand held mobile phone, or other communication device. Is an intercom one of those? It doesnt say."
+    },
+    {
+      "id": "e12_e4_loud",
+      "who": "CAPTAIN",
+      "scene": "central",
+      "text": "The same regulations do say: no distractions, and no loud music.",
+      "caption": "THE SAME REGULATIONS DO SAY: NO DISTRACTIONS, AND NO LOUD MUSIC.",
+      "highlight": [
+        "DISTRACTIONS,",
+        "LOUD"
+      ],
+      "tts": "The same regulations do say: no distractions, and no loud music."
+    },
+    {
+      "id": "e12_f1_phones",
+      "who": "CAPTAIN",
+      "scene": "states",
+      "text": "Then the states. Maharashtra and Odisha say a rider can't use a mobile phone at all.",
+      "caption": "THEN THE STATES. MAHARASHTRA AND ODISHA SAY A RIDER CAN'T USE A MOBILE PHONE AT ALL.",
+      "highlight": [
+        "MAHARASHTRA",
+        "ODISHA"
+      ],
+      "tts": "Then, the states. Maharashtra and Odisha say, a rider cant use a mobile phone at all."
+    },
+    {
+      "id": "e12_f2_rule218",
+      "who": "CAPTAIN",
+      "scene": "states",
+      "text": "And here in West Bengal, Rule 218. No person shall wear earphones while driving any motor vehicle.",
+      "caption": "AND HERE IN WEST BENGAL, RULE 218. NO PERSON SHALL WEAR EARPHONES WHILE DRIVING ANY MOTOR VEHICLE.",
+      "highlight": [
+        "218.",
+        "EARPHONES"
+      ],
+      "tts": "And here in West Bengal, rule two one eight. No person shall wear earphones while driving any motor vehicle."
+    },
+    {
+      "id": "e12_f3_speakers",
+      "who": "CAPTAIN",
+      "scene": "states",
+      "text": "Are helmet speakers earphones? It doesn't say, and we found no court ruling.",
+      "caption": "ARE HELMET SPEAKERS EARPHONES? IT DOESN'T SAY, AND WE FOUND NO COURT RULING.",
+      "highlight": [
+        "EARPHONES?",
+        "NO"
+      ],
+      "tts": "Are helmet speakers... earphones? It doesnt say. And, we found no court ruling."
+    },
+    {
+      "id": "e12_g1_nowhere",
+      "who": "CAPTAIN",
+      "scene": "uses",
+      "text": "So, riding with an intercom. Nowhere did we find a clear yes. Or a clear no.",
+      "caption": "SO, RIDING WITH AN INTERCOM. NOWHERE DID WE FIND A CLEAR YES. OR A CLEAR NO.",
+      "highlight": [
+        "YES.",
+        "NO."
+      ],
+      "tts": "So, riding with an intercom. Nowhere did we find a clear yes. Or, a clear no."
+    },
+    {
+      "id": "e12_h1_challan",
+      "who": "CAPTAIN",
+      "scene": "challan",
+      "text": "Can you still get a challan? Yes. Kolkata's list puts earphones at five thousand rupees. It doesn't mention intercoms.",
+      "caption": "CAN YOU STILL GET A CHALLAN? YES. KOLKATA'S LIST PUTS EARPHONES AT ₹5,000. IT DOESN'T MENTION INTERCOMS.",
+      "highlight": [
+        "YES.",
+        "₹5,000."
+      ],
+      "tts": "Can you still get a challaan? Yes. Kolkata's list puts earphones at five thousand rupees. It doesnt mention intercoms."
+    },
+    {
+      "id": "e12_h2_warning",
+      "who": "CAPTAIN",
+      "scene": "challan",
+      "text": "And since a 2026 change, a rule with no penalty of its own means a recorded warning first.",
+      "caption": "AND SINCE A 2026 CHANGE, A RULE WITH NO PENALTY OF ITS OWN MEANS A RECORDED WARNING FIRST.",
+      "highlight": [
+        "WARNING"
+      ],
+      "tts": "And since a twenty twenty-six change, a rule with no penalty of its own, means a recorded warning first."
+    },
+    {
+      "id": "e12_i1_moment",
+      "who": "CAPTAIN",
+      "scene": "back",
+      "text": "Sir, give us a moment.",
+      "caption": "SIR, GIVE US A MOMENT.",
+      "highlight": []
+    },
+    {
+      "id": "e12_i2_shouting",
+      "who": "CAPTAIN",
+      "scene": "back",
+      "text": "First of all, stop shouting.",
+      "caption": "FIRST OF ALL, STOP SHOUTING.",
+      "highlight": [
+        "STOP"
+      ]
+    },
+    {
+      "id": "e12_i3_missed",
+      "who": "CAPTAIN",
+      "scene": "back",
+      "text": "Second, your music was so loud that you missed the officer's signal.",
+      "caption": "SECOND, YOUR MUSIC WAS SO LOUD THAT YOU MISSED THE OFFICER'S SIGNAL.",
+      "highlight": [
+        "MISSED"
+      ],
+      "tts": "Second. Your music was so loud, that you missed the officer's signal."
+    },
+    {
+      "id": "e12_i4_itself",
+      "who": "CHAPRII",
+      "scene": "back",
+      "text": "But what about the intercom itself?",
+      "caption": "BUT WHAT ABOUT THE INTERCOM ITSELF?",
+      "highlight": [
+        "INTERCOM"
+      ],
+      "tts": "But, what about the intercom itself?"
+    },
+    {
+      "id": "e12_i5_court",
+      "who": "OFFICER",
+      "scene": "back",
+      "text": "Owning it is not the issue. Earphones are banned here. Is your helmet speaker an earphone? That's for a court, not the roadside.",
+      "caption": "OWNING IT IS NOT THE ISSUE. EARPHONES ARE BANNED HERE. IS YOUR HELMET SPEAKER AN EARPHONE? THAT'S FOR A COURT, NOT THE ROADSIDE.",
+      "highlight": [
+        "BANNED",
+        "COURT,"
+      ],
+      "tts": "Owning it is not the issue. Earphones are banned here. Is your helmet speaker an earphone? That's for a court, not the roadside.",
+      "temperature": 0.6,
+      "pace": 1.0
+    },
+    {
+      "id": "e12_i6_stop",
+      "who": "OFFICER",
+      "scene": "back",
+      "text": "But when I signal, you stop.",
+      "caption": "BUT WHEN I SIGNAL, YOU STOP.",
+      "highlight": [
+        "STOP."
+      ],
+      "tts": "But when I signal, you stop.",
+      "temperature": 0.6,
+      "pace": 1.0
+    },
+    {
+      "id": "e12_i7_sorry",
+      "who": "CHAPRII",
+      "scene": "back",
+      "text": "Understood, sir. Sorry.",
+      "caption": "UNDERSTOOD, SIR. SORRY.",
+      "highlight": []
+    },
+    {
+      "id": "e12_j1_confiscate",
+      "who": "PLAN",
+      "scene": "roast",
+      "text": "Sir, please don't confiscate the intercom.",
+      "caption": "SIR, PLEASE DON'T CONFISCATE THE INTERCOM.",
+      "highlight": [
+        "DON'T"
+      ],
+      "tts": "Sir... please dont confiscate the intercom."
+    },
+    {
+      "id": "e12_j2_works",
+      "who": "PLAN",
+      "scene": "roast",
+      "text": "That's the only expensive thing on his helmet that works.",
+      "caption": "THAT'S THE ONLY EXPENSIVE THING ON HIS HELMET THAT WORKS.",
+      "highlight": [
+        "WORKS."
+      ],
+      "tts": "That's the only expensive thing on his helmet, that works."
+    },
+    {
+      "id": "e12_j3_bhai",
+      "who": "CHAPRII",
+      "scene": "roast",
+      "text": "Bhai...",
+      "caption": "BHAI...",
+      "highlight": [],
+      "tts": "Bhaaai..."
+    },
+    {
+      "id": "e12_k1_check",
+      "who": "CAPTAIN",
+      "scene": "summary",
+      "text": "Check your state's rules, keep your attention on the road, and make sure you can hear what's around you.",
+      "caption": "CHECK YOUR STATE'S RULES, KEEP YOUR ATTENTION ON THE ROAD, AND MAKE SURE YOU CAN HEAR WHAT'S AROUND YOU.",
+      "highlight": [
+        "ATTENTION",
+        "HEAR"
+      ]
+    }
+  ]
+}

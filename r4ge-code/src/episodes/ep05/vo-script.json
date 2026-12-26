@@ -1,0 +1,257 @@
+{
+ "episode": "ep05",
+ "title": "Engine Braking & Rev Matching",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "The Chaprii: young, overconfident (widest pitch swing)"
+  }
+ },
+ "delivery": "Captain: energetic Indian English, clear on the four steps. Chaprii: confused, then genuinely pleased.",
+ "lines": [
+  {
+   "id": "e5_r01_what",
+   "who": "CHAPRII",
+   "scene": 1,
+   "text": "Bro, what exactly is engine braking?",
+   "caption": "BRO, WHAT EXACTLY IS ENGINE BRAKING?",
+   "highlight": [
+    "ENGINE",
+    "BRAKING?"
+   ]
+  },
+  {
+   "id": "e5_c01_smooth",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "Smooth? Not quite. Let's understand what's happening inside your bike.",
+   "caption": "SMOOTH? NOT QUITE. LET'S UNDERSTAND WHAT'S HAPPENING INSIDE YOUR BIKE.",
+   "highlight": [
+    "SMOOTH?"
+   ]
+  },
+  {
+   "id": "e5_c02_close",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Close the throttle while you're in gear, and your rear wheel drives the engine through the transmission.",
+   "caption": "CLOSE THE THROTTLE WHILE YOU'RE IN GEAR, AND YOUR REAR WHEEL DRIVES THE ENGINE THROUGH THE TRANSMISSION.",
+   "highlight": [
+    "REAR",
+    "WHEEL"
+   ]
+  },
+  {
+   "id": "e5_c03_resist",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Resistance inside the engine slows the motorcycle. That's engine braking.",
+   "caption": "RESISTANCE INSIDE THE ENGINE SLOWS THE MOTORCYCLE. THAT'S ENGINE BRAKING.",
+   "highlight": [
+    "ENGINE",
+    "BRAKING."
+   ]
+  },
+  {
+   "id": "e5_c04_when",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Use it when approaching traffic signals, controlling downhill speed or preparing for corners.",
+   "caption": "USE IT WHEN APPROACHING TRAFFIC SIGNALS, CONTROLLING DOWNHILL SPEED OR PREPARING FOR CORNERS.",
+   "highlight": [
+    "SIGNALS,",
+    "DOWNHILL",
+    "CORNERS."
+   ]
+  },
+  {
+   "id": "e5_c05_light",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "But remember, engine braking usually doesn't activate your brake light, and it's not a replacement for your brakes.",
+   "caption": "BUT REMEMBER, ENGINE BRAKING USUALLY DOESN'T ACTIVATE YOUR BRAKE LIGHT, AND IT'S NOT A REPLACEMENT FOR YOUR BRAKES.",
+   "highlight": [
+    "BRAKE",
+    "LIGHT,",
+    "NOT"
+   ]
+  },
+  {
+   "id": "e5_c06_rpm",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "At the same road speed, a lower gear requires higher engine RPM.",
+   "caption": "AT THE SAME ROAD SPEED, A LOWER GEAR REQUIRES HIGHER ENGINE RPM.",
+   "highlight": [
+    "LOWER",
+    "GEAR",
+    "HIGHER",
+    "RPM."
+   ]
+  },
+  {
+   "id": "e5_c07_mismatch",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "Release the clutch with mismatched RPM, and the rear wheel suddenly forces the engine to speed up.",
+   "caption": "RELEASE THE CLUTCH WITH MISMATCHED RPM, AND THE REAR WHEEL SUDDENLY FORCES THE ENGINE TO SPEED UP.",
+   "highlight": [
+    "MISMATCHED",
+    "RPM,"
+   ]
+  },
+  {
+   "id": "e5_c08_jerk",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "That's the jerk you feel.",
+   "caption": "THAT'S THE JERK YOU FEEL.",
+   "highlight": [
+    "JERK"
+   ]
+  },
+  {
+   "id": "e5_c09_fix",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Here's how to fix it.",
+   "caption": "HERE'S HOW TO FIX IT.",
+   "highlight": [
+    "FIX"
+   ]
+  },
+  {
+   "id": "e5_c10_steps",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Slow to a suitable speed. Clutch in. Select the lower gear. Give a small throttle blip, then smoothly release the clutch.",
+   "caption": "SLOW TO A SUITABLE SPEED. CLUTCH IN. SELECT THE LOWER GEAR. GIVE A SMALL THROTTLE BLIP, THEN SMOOTHLY RELEASE THE CLUTCH.",
+   "highlight": [
+    "CLUTCH",
+    "LOWER",
+    "GEAR.",
+    "SMALL",
+    "BLIP,",
+    "SMOOTHLY"
+   ],
+   "pace": 1.05
+  },
+  {
+   "id": "e5_c11_noise",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "You're matching RPM, not making noise.",
+   "caption": "YOU'RE MATCHING RPM, NOT MAKING NOISE.",
+   "highlight": [
+    "MATCHING",
+    "RPM,"
+   ]
+  },
+  {
+   "id": "e5_c12_mistakes",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Too much throttle, releasing the clutch abruptly or selecting a gear that's too low can upset the bike.",
+   "caption": "TOO MUCH THROTTLE, RELEASING THE CLUTCH ABRUPTLY OR SELECTING A GEAR THAT'S TOO LOW CAN UPSET THE BIKE.",
+   "highlight": [
+    "TOO",
+    "MUCH",
+    "ABRUPTLY",
+    "LOW"
+   ]
+  },
+  {
+   "id": "e5_c13_range",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Never force the engine beyond its safe RPM range.",
+   "caption": "NEVER FORCE THE ENGINE BEYOND ITS SAFE RPM RANGE.",
+   "highlight": [
+    "NEVER",
+    "SAFE"
+   ]
+  },
+  {
+   "id": "e5_c14_practice",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Practice single downshifts at low speeds in a closed training area, under experienced supervision. Focus on smoothness, not speed.",
+   "caption": "PRACTICE SINGLE DOWNSHIFTS AT LOW SPEEDS IN A CLOSED TRAINING AREA, UNDER EXPERIENCED SUPERVISION. FOCUS ON SMOOTHNESS, NOT SPEED.",
+   "highlight": [
+    "LOW",
+    "SPEEDS",
+    "SMOOTHNESS,"
+   ]
+  },
+  {
+   "id": "e5_r02_arre",
+   "who": "CHAPRII",
+   "scene": 7,
+   "text": "Arre! That's actually smooth.",
+   "caption": "ARRE! THAT'S ACTUALLY SMOOTH.",
+   "highlight": [
+    "SMOOTH."
+   ]
+  },
+  {
+   "id": "e5_c15_congrats",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Congratulations. That's rev matching.",
+   "caption": "CONGRATULATIONS. THAT'S REV MATCHING.",
+   "highlight": [
+    "REV",
+    "MATCHING."
+   ]
+  },
+  {
+   "id": "e5_r03_newrider",
+   "who": "CHAPRII",
+   "scene": 8,
+   "text": "Bro, I'm bringing a new rider next Sunday. Should we put him at the back?",
+   "caption": "BRO, I'M BRINGING A NEW RIDER NEXT SUNDAY. SHOULD WE PUT HIM AT THE BACK?",
+   "highlight": [
+    "NEW",
+    "RIDER",
+    "BACK?"
+   ]
+  },
+  {
+   "id": "e5_c16_hardest",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "You want to give him the hardest job on his first group ride?",
+   "caption": "YOU WANT TO GIVE HIM THE HARDEST JOB ON HIS FIRST GROUP RIDE?",
+   "highlight": [
+    "HARDEST",
+    "JOB"
+   ]
+  },
+  {
+   "id": "e5_c17_next",
+   "who": "CAPTAIN",
+   "scene": 8,
+   "text": "That's our next reel.",
+   "caption": "THAT'S OUR NEXT REEL.",
+   "highlight": [
+    "NEXT",
+    "REEL."
+   ]
+  }
+ ]
+}

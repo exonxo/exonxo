@@ -1,0 +1,22 @@
+{
+  "e6_l01_turn": 9,
+  "e6_c01_late": 103,
+  "e6_c02_two": 269,
+  "e6_c03_four": 493,
+  "e6_c04_slow": 597,
+  "e6_c05_grip": 795,
+  "e6_c06_upright": 983,
+  "e6_c07_look": 1059,
+  "e6_c08_see": 1208,
+  "e6_c09_press": 1346,
+  "e6_l02_back": 1515,
+  "e6_c10_counter": 1613,
+  "e6_c11_arms": 1792,
+  "e6_c12_roll": 1890,
+  "e6_c13_blind": 2116,
+  "e6_c14_fast": 2262,
+  "e6_c15_lane": 2459,
+  "e6_c16_practise": 2612,
+  "e6_l03_smooth": 2851,
+  "e6_c17_time": 2955
+}
