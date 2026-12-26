@@ -2,7 +2,7 @@
 
 A checkpoint argument, then what the law says, then the argument again with everybody calmer. Dialogue, storyboard and research: `docs/SCRIPT-EP12.md`. Brief: `docs/EP12-BRIEF.md`. Research data: `research/ep12/`.
 
-State: IN PRODUCTION, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"). All 38 lines are recorded. The officer's voice is a first choice (Sarvam `gokul`); three samples are with the client.
+State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. All 38 lines are recorded and all eleven scenes are drawn. No full-quality render before the client approves the preview. The officer's voice is a first choice (Sarvam `gokul`); three samples are with the client.
 Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cover `Ep12Cover`.
 
 ## Before posting
@@ -12,6 +12,23 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 - No lawyer has read the script. It says so on the summary cards: education, not legal advice.
 - The reference PDF needs a public address before the pinned comment can link to it.
 - Voices are Sarvam text-to-speech: check its licence terms for commercial use before any paid promotion.
+
+## Scenes (as built)
+| # | Key | Starts | What happens |
+|---|---|---|---|
+| 1 | `argue` | 0:00 | No title. The officer and R15 Guy shout across the R15; Classic Guy's dry line; everything freezes to grey except the green intercom |
+| 2 | `question` | 0:16.8 | Rewind; the red series band; three plain units with BLUARMOR, CARDO, SENA and SOLD IN INDIA (gone before "legally"); a shelf of unnamed boxes |
+| 3 | `earlier` | 0:30.4 | The ride: R15 Guy's music drowns the Captain's call; the officer signals, two pull in, R15 Guy stops late and safely; the checkpoint talk |
+| 4 | `three` | 0:51.1 | 1 BUY, 2 MOUNT, 3 USE; Classic Guy points at the third |
+| 5 | `central` | 0:59.9 | Section 184, regulation 37, regulations 5(3) and 5(10) in their own words |
+| 6 | `states` | 1:26.1 | The map: phones (Maharashtra, Odisha), earphones (West Bengal, Bihar), rule 218(2); earphone beside helmet speaker |
+| 7 | `uses` | 1:45.1 | Five uses UNCLEAR, switched off NO RULE FOUND |
+| 8 | `challan` | 1:52.4 | The challan is filled in: ₹5,000; the second card does not fit it |
+| 9 | `back` | 2:07.7 | The colour returns; the Captain steps in; each point gets its class as it is named |
+| 10 | `roast` | 2:31.9 | Classic Guy's line, the silence, the officer hides his smile, "Bhai..." |
+| 11 | `summary` | 2:41.6 | Two still cards under the last line, then the series outro |
+
+Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research (the storyboard had all six tiles amber); the version without music keeps R15 Guy's song, because the story needs it.
 
 ## Caption
 Can traffic police actually fine you for using a helmet intercom?
