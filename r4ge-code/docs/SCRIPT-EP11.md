@@ -94,11 +94,19 @@ The client watched the preview: "it's not showing what exactly the comments were
 | s3 | claim3 | The first rider also said engine braking is a must, and so is rev matching, which comes with a downshift. (Corrected: claims 1, 3 and 4 are by one person, over two comments.) |
 | r1 | reply | One of you added: at higher speeds, let engine braking assist, then pull the clutch as your speed drops. |
 | r2 | reply | Some official handbooks also leave the clutch until just before you stop. But in the Quebec tests, from 100 kilometres an hour, keeping the clutch out did not give a shorter average. |
-| r3 | reply | On the main point, we agree with you. Never pull the clutch first and coast. The brakes do the real stopping. |
+| r3 | reply | On the main point, we agree with you. Never pull the clutch first and coast. (Its last sentence was cut: the summary says the same thing right after.) |
 
 **How far the evidence goes on the follow-up comment.** The Victorian, Queensland and Western Australian guides say to pull the clutch in just before you stop. None of them gives engine braking or higher speed as the reason, so the film does not say they "teach exactly that" (an earlier draft of the line did, and was corrected before recording). The study's clutch-out stops averaged 41.51 m (35 tests) against 39.95 m clutch in (11 tests), from 100 km/h, with no margin of error; the commenter's exact sequence was not a separate test, and the film says so on screen. "Never pull the clutch first and coast" is the film's own advice and the commenter's, not a quotation from a handbook.
 
-Length: 2:56.9 (limit 2:59).
+Length: 2:55.6 (limit 2:59).
+
+**Fixes from an independent frame-by-frame review of the first preview** (the reviewer had not worked on it):
+
+- Stop in slow motion: the road sped up on screen as the clutch went in (the slow-motion factor changed between phrases), which acted out Myth 01. One slow-motion factor now; the road speed on screen never rises.
+- Timing chart: THROTTLE CLOSED now runs to the end; the delayed-braking version is marked DELAY with a red cross; the struck icon is a gear pattern, not a boot (it could be read as "no rear brake"); BOTH BRAKES ticks before CLUTCH IN.
+- Myth 02 is struck out only once the rear brake has taken up the grip that engine braking was using.
+- Handbooks: headed RIDER HANDBOOKS (the MSF's is a training body's book, not a government one). Ontario's quotation keeps "without locking the wheels". Queensland and Western Australia moved to the reply scene: "every one of them: both brakes" is only shown for books in which that line was read.
+- Summary card: the second fact now carries its limits (2003, only 11 clutch-in stops, no margin of error), and the first says that downhill gravity can still speed you up. The card has to be fair without the film.
 
 ## Dialogue (first draft; Captain only)
 
