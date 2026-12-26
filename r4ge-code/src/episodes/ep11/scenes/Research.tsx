@@ -16,7 +16,8 @@ const S = 'research' as const;
 const c06 = bt(S, 'c06_study');
 const c07 = bt(S, 'c07_result');
 const c08 = bt(S, 'c08_limits');
-const SOURCE = 'PROMOCYCLE FOUNDATION, 2004 · HOSTED BY MSF';
+const track = bt(S, 'track');
+const SOURCE = 'PROMOCYCLE FOUNDATION, PUBLISHED 2004 · HOSTED BY MSF';
 
 // ---------- the published averages (Table 1, column "100 km/h to 0") ----------
 type Lane = {label: string; n: number; d: number; fig: string; color: string};
@@ -25,6 +26,8 @@ const LANES: Lane[] = [
   {label: 'CLUTCH OUT', n: 35, d: 41.51, fig: '41.51 m', color: '#FFFFFF'},
   {label: 'CLUTCH IN', n: 11, d: 39.95, fig: '39.95 m', color: CLUTCH_BLUE},
 ];
+
+const V = 100 / 3.6 / 30; // 100 km/h in metres per frame (the film runs at 30 frames a second)
 
 // ---------- timing (local frames) ----------
 const F = {
@@ -39,12 +42,13 @@ const F = {
   kmh: w(S, 'c06_study', '100'),
   riders: w(S, 'c06_study', 'TWO'),
   moto: w(S, 'c06_study', 'ONE') - 3,
-  pageOut: c06.end - 2,
-  trackIn: c06.end + 4,
-  cross: c07.from + 2, // the three front tyres are on the start line
+  pageOut: track.from - 12, // the page has done its work once the cells are boxed; the chips stay for "two riders, one motorcycle"
+  trackIn: track.from - 6, // the empty track; no bike is seen before the line "…one motorcycle" has ended
+  chipsOut: w(S, 'c06_study', 'ONE') + 41,
+  cross: track.from + 8, // the three front tyres are on the start line
   shortest: w(S, 'c07_result', 'SHORTEST'),
   result: w(S, 'c07_result', '39.95'),
-  zoom: w(S, 'c07_result', '39.95') + 30,
+  zoom: w(S, 'c07_result', 'METRES'),
   longest: w(S, 'c07_result', 'LONGEST'),
   strike3: c07.end + 4,
   strike4: c07.end + 18,
@@ -60,6 +64,13 @@ const F = {
   closing: w(S, 'c08_limits', 'FOR') + 2,
 };
 
+/** The frame each lane's bike comes to rest: it crosses the line at 100 km/h and brakes steadily to its published distance, in real time. */
+const STOP_F = LANES.map((l) => F.cross + (2 * l.d) / V);
+/** SHORTEST AVERAGE lands when the clutch-in bike is at rest (that is inside the spoken word), never before. */
+const TAG_SHORT = Math.max(F.shortest, Math.ceil(STOP_F[2]));
+/** Each figure appears once its bike has stopped: 39.95 on the spoken number, the other two after it, one at a time. */
+const FIG_F = [Math.max(F.result + 32, Math.ceil(STOP_F[0])), Math.max(F.result + 18, Math.ceil(STOP_F[1])), Math.max(F.result, Math.ceil(STOP_F[2]))];
+
 export const CUES_RESEARCH: Cue[] = [
   {at: F.pageIn, kind: 'page'},
   {at: F.source, kind: 'tick'},
@@ -72,8 +83,10 @@ export const CUES_RESEARCH: Cue[] = [
   {at: F.pageOut, kind: 'whoosh'},
   {at: F.cross - 12, kind: 'roll'},
   {at: F.cross, kind: 'brake'},
-  {at: F.shortest, kind: 'tick'},
-  {at: F.result, kind: 'bass'},
+  {at: TAG_SHORT, kind: 'tick'},
+  {at: FIG_F[2], kind: 'bass'},
+  {at: FIG_F[1], kind: 'tick'},
+  {at: FIG_F[0], kind: 'tick'},
   {at: F.zoom, kind: 'tick'},
   {at: F.longest, kind: 'tick'},
   {at: F.strike3, kind: 'strike'},
@@ -94,12 +107,12 @@ const mixN = (a: number, b: number, k: number) => a + (b - a) * k;
 // A. The paper
 // =====================================================================================================
 const PAGE = {w: 1701, h: 1610};
-const WIN = {top: 660, h: 540}; // the strip of the frame the page lives in (full width)
+const WIN = {top: 686, h: 514}; // the strip of the frame the page lives in (full width)
 /** Camera stops: scale, and the page point that sits in the middle of the strip. */
 const STOPS = [
-  {s: 0.31, cx: 850, cy: 805}, // the whole sheet
-  {s: 0.565, cx: 850, cy: 570}, // heading, the "77 tests" sentence and Table 1
-  {s: 0.93, cx: 620, cy: 828}, // Table 1, left part: Variable, N, G and the 100 km/h columns
+  {s: 0.3, cx: 850, cy: 805}, // the whole sheet
+  {s: 0.555, cx: 850, cy: 567}, // heading, the "77 tests" sentence and Table 1
+  {s: 0.8, cx: 615.4, cy: 906}, // Table 1 from its left border (x 84) to the end of the 100 km/h columns (x 996): inside the safe type area
 ];
 
 /** A marker stroke over a region of the page (page pixels), wiped from the left, with an ink outline. */
@@ -169,7 +182,7 @@ const Paper: React.FC<{f: number}> = ({f}) => {
 
 /** The four facts the Captain says about the tests, as chips under the page. */
 const Chips: React.FC<{f: number}> = ({f}) => {
-  const out = 1 - ramp(f, F.pageOut + 10, F.pageOut + 16, EASE.in);
+  const out = 1 - ramp(f, F.chipsOut, F.chipsOut + 6, EASE.in);
   if (out <= 0) return null;
   const chips: [string, number][] = [['77 TESTS', F.n77], ['100 KM/H', F.kmh], ['TWO RIDERS', F.riders], ['ONE MOTORCYCLE', F.moto]];
   const size = 28;
@@ -193,18 +206,16 @@ const Chips: React.FC<{f: number}> = ({f}) => {
 const X0 = 150; // 0 m: the start line
 const PX = 18; // pixels per metre
 const mx = (m: number) => X0 + m * PX;
-const TOP = 606; // top of the block in phase B
+const TOP = 632; // top of the block in phase B
 const LANE_Y = 100; // first lane's top, inside the block
 const LANE_H = 92;
 const RULER_Y = LANE_Y + LANE_H * 3;
-const V = 100 / 3.6 / 30; // 100 km/h in metres per frame (the film runs at 30 frames a second)
 /** Distance past the start line, in metres, `t` frames after crossing it: steady speed, then steady braking to a stop at `d`. */
 const travel = (t: number, d: number) => {
   if (t <= 0) return V * t;
   const stop = (2 * d) / V;
   return t >= stop ? d : V * t - (V * t * t) / (2 * stop);
 };
-const stopFrame = (d: number) => F.cross + (2 * d) / V;
 
 /** One motorcycle and rider from above, facing right; (0,0) is the front tyre's leading edge. No make, no marks. Drawn larger than the metre scale. */
 const BikeTop: React.FC<{brake: boolean}> = ({brake}) => (
@@ -228,12 +239,12 @@ const Track: React.FC<{f: number}> = ({f}) => {
   const y0 = TOP - up * (TOP - 270);
   const dim = 1 - 0.12 * up;
   const zk = ramp(f, F.zoom, F.zoom + 10, EASE.out) * (1 - ramp(f, F.up - 8, F.up, EASE.in));
-  const noteK = ramp(f, F.pageOut + 16, F.pageOut + 24, EASE.out) * (1 - ramp(f, F.up - 8, F.up, EASE.in));
+  const noteK = ramp(f, F.chipsOut + 6, F.chipsOut + 14, EASE.out) * (1 - ramp(f, F.up - 8, F.up, EASE.in));
   const ZX0 = 150;
   const ZPX = 135; // the enlargement: 38 m to 44 m over the same width as the whole scale
   const zx = (m: number) => ZX0 + (m - 38) * ZPX;
   const ZY = 474; // top of the enlarged strip, inside the block
-  const ZR = 30;
+  const ZR = 28;
   const lim11 = ramp(f, F.l11, F.l11 + 9, EASE.out);
   return (
     <g>
@@ -254,12 +265,13 @@ const Track: React.FC<{f: number}> = ({f}) => {
           const ly = LANE_Y + LANE_H * i;
           const t = f - F.cross;
           const m = travel(t, L.d);
-          const sf = stopFrame(L.d);
+          const sf = STOP_F[i];
           const stopped = f >= sf;
-          const figK = ramp(f, sf, sf + 7, EASE.out);
+          const markK = ramp(f, sf, sf + 5, EASE.out);
+          const figK = ramp(f, FIG_F[i], FIG_F[i] + 7, EASE.out);
           const front = mx(m);
           const lab = `${L.label} · ${L.n} TESTS`;
-          const tag = i === 2 ? ramp(f, F.shortest, F.shortest + 8, EASE.out) : i === 0 ? ramp(f, F.longest, F.longest + 8, EASE.out) : 0;
+          const tag = i === 2 ? ramp(f, TAG_SHORT, TAG_SHORT + 8, EASE.out) : i === 0 ? ramp(f, F.longest, F.longest + 8, EASE.out) : 0;
           const tagT = i === 2 ? 'SHORTEST AVERAGE' : 'LONGEST AVERAGE';
           const tagW = faceWidth(tagT, 'label', 26) + 28.6;
           return (
@@ -271,7 +283,7 @@ const Track: React.FC<{f: number}> = ({f}) => {
               ) : null}
               {tag > 0 ? <Pill x={996 - tagW / 2} y={ly + 24} t={tagT} size={26} bg="#FFFFFF" fg={C4.ink} k={tag} rc={`rs-tag${i}`} /> : null}
               {/* the stop mark and its figure */}
-              {stopped ? <rect x={front - 2.5} y={ly + 48} width={5} height={LANE_H - 52} fill={L.color} opacity={figK} /> : null}
+              {stopped ? <rect x={front - 2.5} y={ly + 48} width={5} height={LANE_H - 52} fill={L.color} opacity={markK} /> : null}
               <T x={front - 116} y={ly + 82} t={L.fig} size={38} face="mono" anchor="end" fill="#FFFFFF" rc={`rs-fig${i}`} k={figK} rise={0} />
               {front > 60 ? (
                 <g clipPath="url(#rs-track-clip)"><g transform={`translate(${front.toFixed(2)} ${ly + 67}) scale(1.2)`}>
@@ -290,6 +302,8 @@ const Track: React.FC<{f: number}> = ({f}) => {
           </g>
         ))}
         <T x={mx(45) + 24} y={RULER_Y + 44} t="m" size={26} face="mono" anchor="start" rc="rs-munit" />
+        {/* the bikes are drawn larger than the scale so that they can be seen; only the front tyre's leading edge is to scale */}
+        <T x={72} y={RULER_Y + 73} t="BIKES NOT TO SCALE" size={26} anchor="start" rc="rs-nts" />
         {/* the enlargement of 38 m to 44 m */}
         {zk > 0 ? (
           <g opacity={zk}>
@@ -318,7 +332,7 @@ const Track: React.FC<{f: number}> = ({f}) => {
           </g>
         ) : null}
       </g>
-      <Note x={540} y={1250} t="BRAKING DISTANCE ONLY · REACTION DISTANCE NOT INCLUDED" size={26} k={noteK} rc="rs-brk" />
+      <Note x={540} y={1268} t="BRAKING DISTANCE ONLY · REACTION DISTANCE NOT INCLUDED" size={26} k={noteK} rc="rs-brk" />
     </g>
   );
 };
@@ -329,10 +343,10 @@ const Track: React.FC<{f: number}> = ({f}) => {
 const Limits: React.FC<{f: number}> = ({f}) => {
   if (f < F.l11) return null;
   const rows: {y: number; parts: [string, number][]}[] = [
-    {y: 762, parts: [['ONLY 11 CLUTCH-IN STOPS', F.l11]]},
-    {y: 836, parts: [['TWO RIDERS, ONE MOTORCYCLE', F.lRiders]]},
-    {y: 910, parts: [['NO ABS', F.lAbs], ['· TESTED IN 2003', F.l2003]]},
-    {y: 984, parts: [['NO MARGIN OF ERROR GIVEN', F.lMargin]]},
+    {y: 780, parts: [['ONLY 11 CLUTCH-IN STOPS', F.l11]]},
+    {y: 850, parts: [['TWO RIDERS, ONE MOTORCYCLE', F.lRiders]]},
+    {y: 920, parts: [['NO ABS', F.lAbs], ['· TESTED IN 2003', F.l2003]]},
+    {y: 990, parts: [['NO MARGIN OF ERROR GIVEN', F.lMargin]]},
   ];
   const size = 44;
   const ev = ramp(f, F.evidence, F.evidence + 9, EASE.out);
@@ -378,13 +392,13 @@ const Limits: React.FC<{f: number}> = ({f}) => {
 
 export const ResearchScene: React.FC = () => {
   const f = useSF();
-  const srcA = ramp(f, F.source, F.source + 8, EASE.out) * (1 - ramp(f, F.trackIn, F.trackIn + 8));
+  const srcA = ramp(f, F.source, F.source + 8, EASE.out) * (1 - ramp(f, F.trackIn + 4, F.trackIn + 12));
   return (
     <AbsoluteFill>
       <Stage roadY={1306}>
         <MythHead f={f} at={F.myth3} n="03" claim={['ENGINE BRAKING IS COMPULSORY', 'IN AN EMERGENCY STOP.']} size={34} strikeAt={F.strike3} out={F.mythOut} />
-        <MythHead f={f} at={F.myth4} n="04" claim={['DOWNSHIFTING ALWAYS SHORTENS THE STOP.']} size={34} y={456} strikeAt={F.strike4} out={F.mythOut} />
-        <Note x={540} y={626} t={SOURCE} size={26} k={srcA} rc="rs-src-a" tone="light" />
+        <MythHead f={f} at={F.myth4} n="04" claim={['DOWNSHIFTING ALWAYS SHORTENS THE STOP.']} size={34} y={482} strikeAt={F.strike4} out={F.mythOut} />
+        <Note x={540} y={652} t={SOURCE} size={26} k={srcA} rc="rs-src-a" tone="light" />
         <Chips f={f} />
         <Track f={f} />
         <Limits f={f} />

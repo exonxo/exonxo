@@ -31,7 +31,7 @@ const DT_OUT = AT.level + 4; // the drivetrain starts to leave (its last label h
 const LANES_IN = AT.level + 14;
 
 export const CUES_CLUTCH: Cue[] = [
-  {at: 8, kind: 'tick'}, // ENGINE BRAKING
+  {at: 2, kind: 'tick'}, // THROTTLE CLOSED: ENGINE BRAKING
   {at: AT.pull - 2, kind: 'clutch'},
   {at: AT.pull + 6, kind: 'rpm_drop'},
   {at: AT.pull + 10, kind: 'tick'}, // CLUTCH IN: ENGINE DISCONNECTED
@@ -216,11 +216,11 @@ const DrivetrainPhase: React.FC<{f: number}> = ({f}) => {
       </g>
       <ClutchPack x={PACK[0]} y={PACK[1]} gap={clutch} aHub={a.wheel * HUB} aBasket={a.crank * BASKET} flow={f * 2.4} k={pk0} />
       {/* Episode 4's close-up of the left hand on the lever */}
-      <Inset cx={172} cy={706} r={90} k={ramp(f, AT.pull - 10, AT.pull - 3, EASE.out)} gauge={pull} gaugeColor={CLUTCH_BLUE}>
+      <Inset cx={187} cy={706} r={76} k={ramp(f, AT.pull - 10, AT.pull - 3, EASE.out)} gauge={pull} gaugeColor={CLUTCH_BLUE}>
         <ClutchLeverCloseup look={LOOK.CAPTAIN} reach={1} pull={pull} />
       </Inset>
-      <Pill x={540} y={524} t="ENGINE BRAKING" size={34} bg={C4.amber} fg={C4.ink} rc="cl-eb" k={ramp(f, 6, 14, EASE.out) * (1 - ramp(f, AT.pull + 4, AT.pull + 9))} />
-      <Pill x={540} y={524} t="CLUTCH IN: ENGINE DISCONNECTED" size={34} bg={CLUTCH_BLUE} fg={C4.ink} rc="cl-ci" k={ramp(f, AT.pull + 8, AT.pull + 16, EASE.out)} />
+      <Pill x={540} y={524} t="THROTTLE CLOSED: ENGINE BRAKING" size={34} bg={C4.amber} fg={C4.ink} rc="cl-eb" k={ramp(f, 0, 4, EASE.out) * (1 - ramp(f, AT.pull + 6, AT.pull + 10))} />
+      <Pill x={540} y={524} t="CLUTCH IN: ENGINE DISCONNECTED" size={34} bg={CLUTCH_BLUE} fg={C4.ink} rc="cl-ci" k={ramp(f, AT.pull + 9, AT.pull + 17, EASE.out)} />
     </g>
   );
 };
