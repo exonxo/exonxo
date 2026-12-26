@@ -14,13 +14,17 @@ const outDir = path.join(root, process.env.OUT || `out/frames/${id}`);
 fs.mkdirSync(outDir, {recursive: true});
 // ENTRY = another entry file (a dev root that imports only part of the project); SLIM=1 leaves the 600 MB of sound out of the bundle.
 // One stills run at a time on this machine: a lock in out/ makes a second run wait for the first.
-const lock = path.join(root, 'out/.stills.lock');
+// Two at most with R4GE_SLOTS=2 (several people drawing at once): the second slot is a second lock.
+const locks = ['out/.stills.lock', 'out/.stills.lock2'].slice(0, Number(process.env.R4GE_SLOTS || 1)).map((l) => path.join(root, l));
 fs.mkdirSync(path.join(root, 'out'), {recursive: true});
-for (;;) {
-  try { fs.mkdirSync(lock); break; } catch {
-    try { if (Date.now() - fs.statSync(lock).mtimeMs > 12 * 60 * 1000) fs.rmSync(lock, {recursive: true, force: true}); } catch {}
-    await new Promise((r) => setTimeout(r, 2000));
+let lock = null;
+while (!lock) {
+  for (const l of locks) {
+    try { fs.mkdirSync(l); lock = l; break; } catch {
+      try { if (Date.now() - fs.statSync(l).mtimeMs > 12 * 60 * 1000) fs.rmSync(l, {recursive: true, force: true}); } catch {}
+    }
   }
+  if (!lock) await new Promise((r) => setTimeout(r, 1500));
 }
 const unlock = () => { try { fs.rmSync(lock, {recursive: true, force: true}); } catch {} };
 process.on('exit', unlock);
