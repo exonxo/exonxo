@@ -238,14 +238,14 @@ def party_helmet():
 CH = {"Em9": (("G3", "B3", "D4", "F#4"), "E2"), "Em7": (("G3", "B3", "D4", "E4"), "E2"), "A7": (("G3", "C#4", "E4"), "A2"), "Cmaj7": (("G3", "B3", "E4"), "C3"), "Am7": (("G3", "C4", "E4"), "A2"),
       "Bsus": (("F#3", "A3", "E4"), "B2"), "B7": (("F#3", "A3", "D#4"), "B2"), "Gmaj7": (("F#3", "B3", "D4"), "G2"), "D9": (("F#3", "C4", "E4"), "D3"), "Esus": (("A3", "B3", "E4"), "E2"), "Asus": (("A3", "B3", "E4"), "A2")}
 PLAN = {  # chords per bar; the bar count is stretched by a percent or two so that each scene starts on a bar line
-    "three": ["Em9", "Cmaj7", "Em9", "Asus"], "central": ["Em7", "A7", "Em7", "A7", "Cmaj7", "Am7", "Em7", "A7", "Cmaj7", "Am7", "Bsus"],
-    "states": ["Gmaj7", "Cmaj7", "Am7", "D9", "Em7", "A7", "Cmaj7", "Bsus"], "uses": ["Asus", "Esus", "Asus"], "challan": ["Em7", "A7", "Cmaj7", "Am7", "Em7", "A7", "B7"]}
+    "three": ["Em9", "Cmaj7", "Em9", "Asus"], "central": ["Em7", "A7", "Em7", "A7", "Cmaj7", "Am7", "Em7", "A7", "Bsus"],
+    "states": ["Gmaj7", "Cmaj7", "Am7", "D9", "Cmaj7", "Bsus"], "challan": ["Em7", "A7", "Cmaj7", "B7"]}
 WALK = [(0, 0, 1.0), (6, 0, 0.55), (8, 7, 0.75), (14, 10, 0.5)]  # (16th, semitones over the root, velocity)
 
 def semis(nm, k): return hz(nm) * 2 ** (k / 12)
 
 def music_curious(T):
-    order = ["three", "central", "states", "uses", "challan"]; S = T["SCENES"]; f0 = S["three"]["from"]
+    order = ["three", "central", "states", "challan"]; S = T["SCENES"]; f0 = S["three"]["from"]
     total = (S["challan"]["from"] + S["challan"]["dur"] - f0) * F
     b = {k: np.zeros((2, N(total + 1.5))) for k in ("low", "keys", "mal", "perc", "pad")}
     H = g.lp(g.hat(), 11000); marks = []; bpms = {}
@@ -273,7 +273,7 @@ def music_curious(T):
             ost = ((0, 0), (3, 1), (6, 2), (10, 1), (12, 0)) if full else ((0, 0), (6, 1), (10, 2))  # small wooden notes, in and out of the chord
             for i, (s, k) in enumerate(ost):
                 if live(s): g.place(b["mal"], g.stereo(marimba(notes[k % len(notes)], 0.5 if s else 0.62), 0.45 if i % 2 else -0.45), at(br, s))
-            if br % 4 == 3 and sc != "uses" and top == 16:  # the question again, small, at the end of each four bars
+            if br % 4 == 3 and top == 16:  # the question again, small, at the end of each four bars
                 for s, nm, ln in HOOK: g.place(b["mal"], g.stereo(pizz(nm, 0.55, seed=s), 0.1), at(br, 8 + s))
         if sc == "three":  # one, two, three: a rising note on each question; then dry plucks alone under Classic Guy, walking into the next scene
             q = [x for x in T["lines"] if x["id"] == "e12_d1_three"][0]; w = {x["text"].strip("?,.").upper(): q["from"] - f0 + x["startSec"] * 30 for x in q["words"]}
@@ -281,8 +281,6 @@ def music_curious(T):
                 if key in w: g.place(b["mal"], marimba(nm, 0.9, 0.8), w[key] * F)
             for s, nm in ((38, "E2"), (42, "Bb2"), (46, "A2"), (50, "G2"), (54, "E2"), (56, "G2"), (58, "A2")):
                 if s < beats * 4: g.place(b["low"], ubass(nm, 0.35, 1.0, tau=0.2), at(0, s)); g.place(b["mal"], g.stereo(pizz(nm.replace("2", "3"), 0.5, seed=s), 0.2), at(0, s))
-        if sc == "uses":  # six tiles: nothing but an open chord and slow steps
-            for s in range(0, beats * 4, 4): g.place(b["perc"], g.stereo(g.lp(rim(0.3), 2200), 0.2), at(0, s))
     y = 0.42 * b["low"] + 0.55 * b["keys"] + 0.95 * b["mal"] + 0.5 * b["perc"] + 1.0 * b["pad"]
     y = g.reverb(y, rt=1.1, wet=0.15, damp=3500)[:, : N(total)]
     y = e4_dip(y); n = N(0.06); y[:, -n:] *= np.linspace(1, 0, n)

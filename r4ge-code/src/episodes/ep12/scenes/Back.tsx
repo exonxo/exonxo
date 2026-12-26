@@ -144,22 +144,22 @@ const Rows: React.FC<{f: number; rows: Row[]}> = ({f, rows}) => (
 /* ================================================================ timing ================================================================ */
 const b = B.back;
 const W = (id: string, p: string, after = 0) => lWordOf('back', `e12_${id}`, p, after);
-const I1 = b.e12_i1_moment, I2 = b.e12_i2_shouting, CALM = b.calm, I3 = b.e12_i3_missed, I4 = b.e12_i4_itself, I5 = b.e12_i5_court, I6 = b.e12_i6_stop, I7 = b.e12_i7_sorry;
+const I1 = b.e12_i1_calm, CALM = b.calm, I3 = b.e12_i3_loud, I4 = b.e12_i4_itself, I5 = b.e12_i5_court, I6 = b.e12_i6_stop, I7 = b.e12_i7_sorry, V1 = b.e12_v1_verdict;
 const end = (x: {from: number; len: number}) => x.from + x.len;
-/** hard cuts: medium on the officer and the Captain, close on R15 Guy, close on the officer, wide */
-const CUT = {medium: I2.from - 5, ask: I4.from - 8, officer: I5.from - 5, wide: I6.from - 5};
+/** hard cuts: medium on the officer and the Captain ("Could we please …"), close on R15 Guy, close on the officer, wide */
+const CUT = {medium: W('i1_calm', 'COULD') - 3, ask: I4.from - 8, officer: I5.from - 5, wide: I6.from - 5};
 /** the Captain's walk */
-const GO = 10, THERE = I1.from + 47;
+const GO = 8, THERE = CUT.medium - 4;
 /** the two others make room for him */
 const ROOM: [number, number] = [THERE - 25, THERE - 5];
 const L = (name: string, chip: string, src: string, c: keyof typeof CLASS, at: number, out: number): Row => ({name, chip, src, color: CLASS[c].color, ink: CLASS[c].ink, at, out});
-const LOUD = [L('LOUD MUSIC', CLASS.red.label, 'DRIVING REGULATION 5(10)', 'red', W('i3_missed', 'MUSIC'), CUT.ask)];
+const LOUD = [L('LOUD MUSIC', CLASS.red.label, 'DRIVING REGULATION 5(10)', 'red', W('i3_loud', 'MUSIC'), CUT.ask)];
 const THREE = [
   L('OWNING', 'NO BAN FOUND', 'NOT THE SAME AS USING IT', 'green', W('i5_court', 'OWNING'), CUT.wide),
   L('EARPHONES', CLASS.red.label, 'WEST BENGAL RULE 218(2)', 'red', W('i5_court', 'EARPHONES'), CUT.wide),
   L('HELMET SPEAKER', CLASS.amber.label, 'NO COURT RULING FOUND', 'amber', W('i5_court', 'HELMET'), CUT.wide),
 ];
-const SIGNAL = [L('STOP SIGNAL', 'MUST STOP', 'DRIVING REGULATION 13', 'red', W('i6_stop', 'SIGNAL'), 9999)];
+const SIGNAL = [L('STOP SIGNAL', 'MUST STOP', 'DRIVING REGULATION 13', 'red', W('i6_stop', 'SIGNAL'), V1.from - 4)];
 
 /** Sounds this scene asks for, LOCAL frames; `kind` is mapped to a file in ../sound.ts. */
 export const CUES: {at: number; kind: string}[] = [
@@ -189,51 +189,50 @@ export const BackScene: React.FC = () => {
 
   /* -------------------------------------------------- the Captain */
   const walk = stride(f, GO, THERE, START.captain, SPOT.captain, 4, -1, M.captain.s);
-  const capTurn = tr(f, [[0, -0.3], [GO, -0.85, 8], [THERE - 8, -0.2, 10], [W('i1_moment', 'MOMENT') - 2, 0.35, 9], [CUT.medium - 1, -0.75, 1], [I3.from - 6, 0.75, 11], [W('i3_missed', 'OFFICER') - 4, -0.7, 10], [W('i3_missed', 'SIGNAL') + 14, 0.55, 12], [CUT.wide - 1, -0.7, 1], [W('i6_stop', 'YOU') + 2, 0.6, 12]]);
-  const capNod = nods(f, [W('i1_moment', 'SIR'), W('i2_shouting', 'FIRST'), W('i2_shouting', 'STOP'), W('i2_shouting', 'SHOUTING'), W('i3_missed', 'SECOND'), W('i3_missed', 'MUSIC'), W('i3_missed', 'LOUD'), W('i3_missed', 'MISSED'), W('i3_missed', 'SIGNAL'), W('i6_stop', 'STOP') + 6], 0.34) + nods(f, [CALM.from + 5], 0.22, 22);
-  // both hands up at chest height, one open palm to each side; they press down twice on the words, then one hand at a time
-  const out = tr(f, [[0, 0], [THERE - 18, 1, 15]]);
-  const press = (at: number) => (f > at && f < at + 14 ? Math.sin(((f - at) / 14) * Math.PI) ** 2 * 5 : 0);
-  const pat = press(W('i1_moment', 'MOMENT') - 2) + press(W('i2_shouting', 'STOP') - 3) + press(W('i2_shouting', 'SHOUTING') + 1) + press(CALM.from - 2);
-  const handL = out * tr(f, [[0, 1], [I3.from - 4, 0, 13], [W('i3_missed', 'THE') - 3, 1, 12], [W('i3_missed', 'SIGNAL') + 13, 0, 12]]);
-  const handR = out * tr(f, [[0, 1], [W('i3_missed', 'SIGNAL') + 13, 0, 12]]);
+  // he speaks to the officer, never at him: helmet lowered, palms together on "please"; only then he turns to R15 Guy
+  const capTurn = tr(f, [[0, -0.3], [GO, -0.85, 8], [THERE - 8, -0.7, 10], [I3.from - 8, 0.75, 12], [W('i3_loud', 'HIS') - 5, -0.7, 10], [W('i3_loud', 'SIGNAL') + 12, 0.55, 12], [CUT.wide - 1, -0.7, 1], [W('i6_stop', 'YOU') + 2, 0.6, 12], [V1.from + 4, 0.75, 10]]);
+  const bow = tr(f, [[0, 0], [W('i1_calm', 'SORRY') - 4, 0.42, 12], [W('i1_calm', 'SHOUTING') + 14, 0.12, 12], [W('i1_calm', 'PLEASE') - 6, 0.5, 11], [CALM.from + 6, 0, 16]]);
+  const capNod = nods(f, [W('i3_loud', 'R15') + 4, W('i3_loud', 'MUSIC'), W('i3_loud', 'LOUD'), W('i3_loud', 'MISSED'), W('i3_loud', 'SIGNAL'), W('i6_stop', 'STOP') + 6], 0.3) + nods(f, [W('v1_verdict', 'VERDICT') + 8], 0.3, 16);
+  // one open palm asks R15 Guy to wait while he walks in; one points out the officer on "his signal"
+  const handR = tr(f, [[0, 0], [THERE - 20, 1, 15], [CUT.medium - 1, 0, 1]]);
+  const handL = tr(f, [[0, 0], [W('i3_loud', 'HIS') - 9, 1, 12], [W('i3_loud', 'SIGNAL') + 12, 0, 12]]);
   const captain: RiderCast & {pose: ArmPose} = {
-    ...arms<ArmPose>(f, [[0, 'idle'], [I4.from, 'crossed', 12]]),
-    headTurn: capTurn, headPitch: capNod + tr(f, [[0, 0.1], [GO, 0, 10]]), headTilt: tr(f, [[0, -4], [GO, 0, 12], [I3.from + 4, 3], [I4.from, 0]]), tic: false, mood: 'neutral', energy: f < I2.from ? 0 : 1,
-    sway: {lean: walk.on ? -2 : 0},
-    reach: {a: {to: [-35, -131 + pat], k: handL, hand: 'open', habs: 166 - pat * 3, hs: 1.08, elbow: -1}, b: {to: [35, -131 + pat], k: handR, hand: 'open', habs: -166 + pat * 3, hs: 1.08, elbow: -1}},
+    ...arms<ArmPose>(f, [[0, 'idle'], [CUT.medium - 8, 'clap', 12], [CALM.from + 4, 'idle', 14], [I4.from, 'crossed', 12]]),
+    headTurn: capTurn, headPitch: capNod + bow + tr(f, [[0, 0.1], [GO, 0, 10]]), headTilt: tr(f, [[0, -4], [GO, 0, 12], [I3.from + 4, 3], [I4.from, 0]]), tic: false, mood: 'neutral', energy: f < I3.from ? 0 : 1,
+    sway: {lean: walk.on ? -2 : -5 * bow},
+    reach: {a: {to: [-37, -124], k: handL, hand: 'open', habs: 152, hs: 1.08, elbow: -1}, b: {to: [35, -131], k: handR, hand: 'open', habs: -166, hs: 1.08, elbow: -1}},
   };
 
   /* -------------------------------------------------- the officer */
-  const calm = ramp(f, CALM.from - 14, end(CALM) - 2, EASE.inOut);
+  const calm = ramp(f, W('i1_calm', 'PLEASE'), end(CALM) - 4, EASE.inOut);
   const breath = Math.sin(ramp(f, CALM.from - 6, end(CALM) + 10, (x) => x) * Math.PI);
   const officer: OfficerCast & {pose: OfficerPose} = {
-    ...arms<OfficerPose>(f, [[0, 'shout'], [THERE - 31, 'hips', 13], [CALM.from - 8, 'stand', 20], [I5.from - 6, 'explain', 12], [W('i5_court', 'EARPHONES') - 8, 'count', 12], [W('i5_court', 'SPEAKER') + 2, 'explain', 13], [CUT.wide - 14, 'stand', 12], [W('i6_stop', 'SIGNAL') - 13, 'stop', 12], [W('i7_sorry', 'SIR') + 2, 'stand', 14]]),
+    ...arms<OfficerPose>(f, [[0, 'shout'], [THERE - 31, 'hips', 13], [CALM.from - 6, 'stand', 20], [I5.from - 6, 'explain', 12], [W('i5_court', 'EARPHONES') - 8, 'count', 12], [W('i5_court', 'SPEAKER') + 2, 'explain', 13], [CUT.wide - 14, 'stand', 12], [W('i6_stop', 'SIGNAL') - 13, 'stop', 12], [W('i7_sorry', 'SIR') + 2, 'stand', 14]]),
     mouth: officerMouth(SCENES.back.from + f),
     moodFrom: 'angry', mood: 'calm', moodMix: calm,
     headTurn: tr(f, [[0, 0.6], [THERE - 20, 0.75, 10], [CUT.officer - 1, 0.25, 1], [W('i5_court', 'EARPHONES') - 3, 0.05, 10], [W('i5_court', 'YOUR') - 3, 0.5, 11], [W('i5_court', 'FOR') - 4, 0.1, 12], [CUT.wide - 1, 0.6, 1]]),
     headTilt: tr(f, [[0, 3], [THERE - 31, 0, 12], [CALM.from, -3, 16], [CUT.officer - 1, 2, 1], [W('i5_court', 'SPEAKER'), 6, 12], [W('i5_court', 'FOR') - 2, -2, 12], [CUT.wide - 1, 0, 1]]),
-    headPitch: 0.16 * calm - 0.3 * breath + nods(f, [W('i5_court', 'NOT'), W('i5_court', 'BANNED'), W('i5_court', 'COURT'), W('i5_court', 'NOT', 14), W('i5_court', 'ROADSIDE'), W('i6_stop', 'SIGNAL'), W('i6_stop', 'STOP'), W('i7_sorry', 'SORRY') + 6], 0.3),
+    headPitch: 0.16 * calm - 0.3 * breath + nods(f, [W('i5_court', 'NOT'), W('i5_court', 'BANNED'), W('i5_court', 'COURT'), W('i5_court', 'NOT', 14), W('i5_court', 'ROADSIDE'), W('i6_stop', 'SIGNAL'), W('i6_stop', 'STOP'), W('i7_sorry', 'SORRY') + 6], 0.3) + nods(f, [CALM.from + 10], 0.34, 18),
     lean: tr(f, [[0, 5], [THERE - 31, 2, 13], [CALM.from - 8, 0, 20]]) - 1.6 * breath,
   };
 
   /* -------------------------------------------------- R15 Guy */
   const r15Step = stride(f, ROOM[0] + 3, ROOM[1] + 4, M.r15, SPOT.r15, 1, 1, M.r15.s, 5);
-  const ground = tr(f, [[0, 0], [W('i3_missed', 'LOUD') + 7, 0.95, 13], [CUT.ask - 1, 0.1, 1]]);
-  const bow = tr(f, [[0, 0], [I7.from - 1, 1, 12]]);
+  const ground = tr(f, [[0, 0], [W('i3_loud', 'LOUD') + 7, 0.95, 13], [CUT.ask - 1, 0.1, 1]]);
+  const sorry = tr(f, [[0, 0], [I7.from - 1, 1, 12], [V1.from - 8, 0, 12]]);
   const r15: RiderCast & {pose: ArmPose} = {
-    ...arms<ArmPose>(f, [[0, 'handsOnHips'], [W('i3_missed', 'LOUD') + 5, 'idle', 14], [I7.from - 3, 'scolded', 12]]),
+    ...arms<ArmPose>(f, [[0, 'handsOnHips'], [W('i3_loud', 'LOUD') + 5, 'idle', 14], [I7.from - 3, 'scolded', 12], [V1.from - 9, 'idle', 12]]),
     mood: 'neutral',
-    headTurn: tr(f, [[0, -0.42], [THERE - 16, -0.8, 10], [I3.from + 8, -0.55, 10], [W('i3_missed', 'LOUD') + 7, 0.12, 14], [CUT.ask - 1, -0.42, 1], [CUT.wide - 1, -0.6, 1], [I7.from, -0.2, 12]]),
-    headPitch: ground + 0.6 * bow + nods(f, [CALM.from + 9], 0.25, 22) + nods(f, [W('i4_itself', 'BUT'), W('i4_itself', 'INTERCOM'), W('i7_sorry', 'SIR'), W('i7_sorry', 'SORRY')], 0.22),
-    headTilt: tr(f, [[0, 2], [W('i3_missed', 'LOUD') + 9, 8, 14], [CUT.ask - 1, -2, 1], [W('i4_itself', 'ITSELF') - 2, 7, 10], [CUT.wide - 1, 0, 1]]),
-    shrug: tr(f, [[0, 0], [W('i3_missed', 'MISSED') + 5, -0.35, 14], [CUT.ask - 1, 0.1, 1], [I7.from, 0, 10]]),
+    headTurn: tr(f, [[0, -0.42], [THERE - 16, -0.8, 10], [I3.from + 8, -0.55, 10], [W('i3_loud', 'LOUD') + 7, 0.12, 14], [CUT.ask - 1, -0.42, 1], [CUT.wide - 1, -0.6, 1], [I7.from, -0.2, 12], [V1.from - 6, -0.62, 12]]),
+    headPitch: ground + 0.6 * sorry + nods(f, [CALM.from + 9], 0.25, 22) + nods(f, [W('i4_itself', 'BUT'), W('i4_itself', 'INTERCOM'), W('i7_sorry', 'SIR'), W('i7_sorry', 'SORRY'), W('v1_verdict', 'FINAL'), W('v1_verdict', 'VERDICT')], 0.22),
+    headTilt: tr(f, [[0, 2], [W('i3_loud', 'LOUD') + 9, 8, 14], [CUT.ask - 1, -2, 1], [W('i4_itself', 'ITSELF') - 2, 7, 10], [CUT.wide - 1, 0, 1], [W('v1_verdict', 'FINAL') - 4, 7, 11]]),
+    shrug: tr(f, [[0, 0], [W('i3_loud', 'MISSED') + 5, -0.35, 14], [CUT.ask - 1, 0.1, 1], [I7.from, 0, 10], [W('v1_verdict', 'FINAL') - 6, 0.55, 10]]),
     tic: false, energy: f < I7.from ? 1 : 0.5,
     reach: {b: {to: [45, -128], k: tr(f, [[0, 0], [W('i4_itself', 'THE') - 8, 1, 13], [CUT.officer, 0, 1]]), hand: 'point', habs: 104, hs: 1.02, elbow: -1}},
   };
 
   const classic: RiderCast & {pose: ArmPose} = {
-    ...arms<ArmPose>(f, [[0, 'crossed'], [I2.from, 'idle', 14]]), tic: false,
+    ...arms<ArmPose>(f, [[0, 'crossed'], [CUT.medium - 6, 'idle', 14]]), tic: false,
     headTurn: tr(f, [[0, 0.7], [GO + 10, -0.45, 20]]), headTilt: tr(f, [[0, 7], [GO + 8, 0, 14]]), headPitch: tr(f, [[0, 0.2], [GO + 8, 0, 14]]),
   };
 

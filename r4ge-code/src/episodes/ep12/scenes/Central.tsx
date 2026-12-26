@@ -4,23 +4,22 @@ import {C4, Header, Pill, Stage, T, faceWidth, pk} from '../../../components/edu
 import {EASE, ramp} from '../../../lib/anim';
 import {Neq} from '../../ep11/kit';
 import {CLASS} from '../kit/classes';
-import {Band, LawCard, QuoteText, SectionNo, TAB_H} from '../kit/law/Text';
-import {BellIcon, Earbud, HelmetUnit, LoudIcon, OpenBox, PhoneInHand, SearchIcon} from '../kit/law/Things';
+import {Band, LawCard, QuoteText, SectionNo} from '../kit/law/Text';
+import {Earbud, HelmetUnit, OpenBox, PhoneInHand, SearchIcon} from '../kit/law/Things';
 import {lWordOf} from '../timeline';
 
 /**
  * Scene 5, the central law, one idea per spoken line:
  *   e1 buying (a plain box), sold is not allowed   e2 the Act, section 184, and the two words it never uses
- *   e3 regulation 37, its open words under a glass  e4 regulations 5(3) and 5(10)
- * Quotes: research/ep12/intercom-law.json (s.184 Explanation (c); Driving Regulations 2017, regs 37(1), 5(3), 5(10)).
+ *   e3 regulation 37, its open words under a glass
+ * Quotes: research/ep12/intercom-law.json (s.184 Explanation (c); Driving Regulations 2017, reg 37(1)).
  */
 const w = (id: string, p: string, after = 0) => lWordOf('central', id, p, after);
-const E1 = 'e12_e1_buying', E2 = 'e12_e2_handheld', E3 = 'e12_e3_other', E4 = 'e12_e4_loud';
+const E1 = 'e12_e1_buying', E2 = 'e12_e2_handheld', E3 = 'e12_e3_other';
 const F = {
   noLaw: w(E1, 'FOUND'), sold: w(E1, 'SOLD'), neq: w(E1, "DOESN'T"), allowed: w(E1, 'ALLOWED'),
   act: w(E2, 'MOTOR'), punishes: w(E2, 'PUNISHES'), hand: w(E2, 'HANDHELD'), dev: w(E2, 'DEVICES'), it: w(E2, 'IT'), inter: w(E2, 'INTERCOMS'), or: w(E2, 'OR'), free: w(E2, 'HANDS-FREE'),
   reg: w(E3, 'A'), any: w(E3, 'ANY'), phone: w(E3, 'MOBILE'), other: w(E3, 'OR'), dev3: w(E3, 'DEVICE'), is: w(E3, 'IS'), one: w(E3, 'ONE'), say: w(E3, 'IT', 13),
-  same: w(E4, 'SAME'), no1: w(E4, 'NO'), dis: w(E4, 'DISTRACTIONS'), loud: w(E4, 'LOUD'),
 };
 const TILES = F.dev3 + 6;
 
@@ -28,7 +27,6 @@ export const CUES: {at: number; kind: string}[] = [
   {at: F.noLaw, kind: 'stamp'}, {at: F.sold, kind: 'tick'}, {at: F.allowed, kind: 'stamp'},
   {at: F.act - 4, kind: 'page'}, {at: F.punishes, kind: 'marker'}, {at: F.inter - 4, kind: 'type'}, {at: F.inter + 14, kind: 'tick'}, {at: F.free - 6, kind: 'type'}, {at: F.free + 12, kind: 'tick'},
   {at: F.reg, kind: 'page'}, {at: F.any, kind: 'marker'}, {at: F.other, kind: 'whoosh'}, {at: TILES, kind: 'tick'}, {at: TILES + 5, kind: 'tick'}, {at: TILES + 10, kind: 'tick'}, {at: F.one, kind: 'click'}, {at: F.say, kind: 'stamp'},
-  {at: F.same, kind: 'page'}, {at: F.no1, kind: 'stamp'}, {at: F.loud, kind: 'stamp'},
 ];
 
 /** Slides in from the right, leaves to the left. */
@@ -111,31 +109,23 @@ const Act: React.FC<{f: number}> = ({f}) => {
 
 const LENS = {x: 84, y: 566, w: 912, h: 330};
 const Reg37: React.FC<{f: number}> = ({f}) => {
-  // the regulations' card stays for e4 as its title bar
-  const shut = ramp(f, F.same - 4, F.same + 9, EASE.inOut);
-  const kl = ramp(f, F.other - 3, F.other + 11, EASE.out) * (1 - ramp(f, F.same - 6, F.same + 4, EASE.in));
-  const gone = 1 - ramp(f, F.same - 6, F.same + 3, EASE.in);
-  const h = 484 - (484 - TAB_H) * shut;
+  const kl = ramp(f, F.other - 3, F.other + 11, EASE.out);
   const tiles: [string, React.ReactNode][] = [
     ['PHONE', <PhoneInHand x={0} y={0} s={0.86} />],
     ['INTERCOM', <HelmetUnit x={-10} y={6} s={0.88} />],
     ['EARPHONE', <Earbud x={8} y={0} s={0.84} />],
   ];
-  const kq = pk(f, F.one, 10) * gone;
+  const kq = pk(f, F.one, 10);
   return (
     <g>
-      <LawCard y={376} h={h} title="DRIVING REGULATIONS, 2017" rc="ce-reg">
-        {gone > 0.01 ? (
-          <g opacity={gone}>
-            <SectionNo x={104} y={536} t="REGULATION 37" rc="ce-37" />
-            <QuoteText f={f} x={104} y={562} w={890} size={53} lh={68} rc="ce-q37" lines={[
-              [{t: '“The driver shall not use'}],
-              [{t: 'any hand held mobile phone', mark: [F.any, F.phone + 16]}],
-              [{t: 'or other communication'}],
-              [{t: 'device.”'}],
-            ]} />
-          </g>
-        ) : null}
+      <LawCard y={376} h={484} title="DRIVING REGULATIONS, 2017" rc="ce-reg">
+        <SectionNo x={104} y={536} t="REGULATION 37" rc="ce-37" />
+        <QuoteText f={f} x={104} y={562} w={890} size={53} lh={68} rc="ce-q37" lines={[
+          [{t: '“The driver shall not use'}],
+          [{t: 'any hand held mobile phone', mark: [F.any, F.phone + 16]}],
+          [{t: 'or other communication'}],
+          [{t: 'device.”'}],
+        ]} />
       </LawCard>
       {/* the glass: the open words, enlarged out of their place in the sentence */}
       {kl > 0.01 ? (
@@ -152,8 +142,8 @@ const Reg37: React.FC<{f: number}> = ({f}) => {
           ]} />
         </g>
       ) : null}
-      {gone > 0.01 && f >= TILES ? (
-        <g opacity={gone}>
+      {f >= TILES ? (
+        <g>
           {tiles.map(([t, pic], i) => {
             const k = ramp(f, TILES + i * 5, TILES + i * 5 + 9, EASE.out);
             if (k <= 0.01) return null;
@@ -180,24 +170,6 @@ const Reg37: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const RuleCard: React.FC<{f: number; at: number; hit: number; y: number; no: string; lines: Parameters<typeof QuoteText>[0]['lines']; icon: (k: number) => React.ReactNode; rc: string}> = ({f, at, hit, y, no, lines, icon, rc}) => {
-  const k = ramp(f, at, at + 10, EASE.out);
-  if (k <= 0.01) return null;
-  const b = ramp(f, hit, hit + 8, EASE.out);
-  const H = 366;
-  return (
-    <g opacity={k} transform={`translate(0 ${((1 - k) * 34).toFixed(1)})`}>
-      <rect x={72} y={y + 7} width={936} height={H} rx={20} fill="rgba(22,21,22,0.18)" />
-      <rect x={72} y={y} width={936} height={H} rx={20} fill="#FFFFFF" stroke={C4.ink} strokeWidth={5} />
-      <clipPath id={`${rc}-c`}><rect x={74.5} y={y + 2.5} width={931} height={H - 5} rx={17.5} /></clipPath>
-      <g clipPath={`url(#${rc}-c)`}><rect x={72} y={y} width={30} height={H * b} fill={C4.red} /></g>
-      <SectionNo x={132} y={y + 88} t={no} size={54} rc={rc} />
-      <QuoteText f={f} x={132} y={y + 134} w={870} size={64} lh={92} lines={lines} rc={`${rc}-q`} />
-      {icon(b)}
-    </g>
-  );
-};
-
 export const CentralScene: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -206,10 +178,6 @@ export const CentralScene: React.FC = () => {
       {f < F.act + 12 ? <Slide f={f} at={-20} out={F.act - 5}><Buying f={f} /></Slide> : null}
       <Slide f={f} at={F.act - 4} out={F.reg - 3}><Act f={f} /></Slide>
       <Slide f={f} at={F.reg - 2}><Reg37 f={f} /></Slide>
-      <RuleCard f={f} at={F.same + 5} hit={F.no1} y={486} no="REGULATION 5(3)" rc="ce-53"
-        lines={[[{t: '“… avoid any activity'}], [{t: 'which distracts', mark: [F.dis - 2, F.dis + 14]}, {t: ' …”'}]]} icon={(k) => <BellIcon x={912} y={582} s={1.02} k={k} />} />
-      <RuleCard f={f} at={F.same + 13} hit={F.loud - 6} y={886} no="REGULATION 5(10)" rc="ce-510"
-        lines={[[{t: '“… '}, {t: 'loud music', mark: [F.loud, F.loud + 14]}, {t: ' is not'}], [{t: 'played in the vehicle.”'}]]} icon={(k) => <LoudIcon x={900} y={982} s={1.02} k={k} />} />
     </Stage>
   );
 };

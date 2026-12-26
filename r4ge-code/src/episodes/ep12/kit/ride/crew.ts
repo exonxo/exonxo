@@ -20,6 +20,7 @@ export type CrewSample = ChaseSample & {
   /** helmet, degrees: + = tipped to the rider's right */ tip?: number;
   /** 0..1 feet off the pegs and flat on the ground */ feet?: number;
   /** shoulders up, 0..1 */ shrug?: number;
+  /** the light on the intercom; default: lit for R15 Guy only */ led?: boolean;
 };
 export type CrewDraw = {svg: string; depth: number; /** screen points */ unit: [number, number]; head: [number, number]; top: [number, number]; /** px per metre */ scale: number};
 const LED = {on: '#35E07A', off: '#4A5A52'};
@@ -77,7 +78,7 @@ export const crewSvg = (who: CrewWho, s: CrewSample, cam: RoadCam, uid: string):
     parts.push({...p, at: p.at && nod(p.at), mesh: p.mesh && mapMesh(p.mesh, nod), marks: p.marks?.map((m) => ({...m, pts: m.pts.map(nod), n: m.n && dir(m.n)}))});
   }
   parts.push(...legs(who, clamp(s.feet ?? 0, 0, 1)));
-  const on = who === 'CHAPRII', at = inHelmet(UNIT_AT);
+  const on = s.led ?? who === 'CHAPRII', at = inHelmet(UNIT_AT);
   const unit = (name: string, c: P3, rx: number, ry: number, rz: number, mat: ReturnType<typeof matte>, bias: number, edge: number) =>
     parts.push({id: name, seg: 'mid', live: true, at, bias, mesh: mapMesh(blob(c, rx, ry, rz, 3.2, 7, 14), inHelmet), mat, edge});
   unit('iBody', UNIT_AT, 2.7, 6.2, 5.4, matte('#24272D', '#3A3F48', '#8A93A0'), 9, 0.6);

@@ -23,9 +23,9 @@ const BEAT = 15;
 const groove = (f: number) => { const p = (f / BEAT) * Math.PI * 2; return {nod: 0.5 - 0.5 * Math.cos(p), hit: Math.sin(p / 2), roll: Math.sin(p)}; };
 
 /** a camera on the street; `hy` = screen height of the horizon, `dx` = everything moved this many px to the right */
-const camAt = (o: {x: number; y: number; h: number; f: number; hy: number; dx: number; back?: boolean}): RoadCam => ({x: o.x, y: o.y, height: o.h, yaw: (o.back ? 180 : 0) + deg(Math.atan(o.dx / o.f)), pitch: deg(Math.atan((960 - o.hy) / o.f)), focal: o.f});
+export const camAt = (o: {x: number; y: number; h: number; f: number; hy: number; dx: number; back?: boolean}): RoadCam => ({x: o.x, y: o.y, height: o.h, yaw: (o.back ? 180 : 0) + deg(Math.atan(o.dx / o.f)), pitch: deg(Math.atan((960 - o.hy) / o.f)), focal: o.f});
 
-const useCrew = (cam: RoadCam, riders: [CrewWho, CrewSample][]) => {
+export const useCrew = (cam: RoadCam, riders: [CrewWho, CrewSample][]) => {
   const uid = useSafeId(), out = {} as Record<CrewWho, CrewDraw>;
   for (const [who, s] of riders) out[who] = crewSvg(who, s, cam, `${uid}${who[1]}`);
   const things: Thing[] = riders.map(([who]) => ({key: who, depth: out[who].depth, node: <g dangerouslySetInnerHTML={{__html: out[who].svg}} />}));

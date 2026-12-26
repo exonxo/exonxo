@@ -1,8 +1,8 @@
-# Ep12: "Can Traffic Police Fine You for Using an Intercom?" (2:54.5)
+# Ep12: "Can Traffic Police Fine You for Using an Intercom?" (2:58.3, second cut)
 
 A checkpoint argument, then what the law says, then the argument again with everybody calmer. Dialogue, storyboard and research: `docs/SCRIPT-EP12.md`. Brief: `docs/EP12-BRIEF.md`. Research data: `research/ep12/`.
 
-State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. All 38 lines are recorded and all eleven scenes are drawn. The client asked for changes to the preview the same day; the second cut is proposed in `docs/SCRIPT-EP12.md` and waits for a yes. No full-quality render before that. The officer's voice is a first choice (Sarvam `gokul`); three samples are with the client.
+State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. After the first preview the client asked for a polite Captain, a final verdict and the safe way to use an intercom; the second cut (eight new lines, five cut; `docs/SCRIPT-EP12.md`) was approved with "Go". No full-quality render before the client's yes to its preview. The officer's voice is a first choice (Sarvam `gokul`); the client has not asked for another.
 Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cover `Ep12Cover`.
 
 ## Before posting
@@ -13,24 +13,24 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 - The reference PDF needs a public address before the pinned comment can link to it.
 - Voices are Sarvam text-to-speech: check its licence terms for commercial use before any paid promotion.
 
-## Scenes (as built)
+## Scenes (second cut, as built)
 | # | Key | Starts | What happens |
 |---|---|---|---|
 | 1 | `argue` | 0:00 | No title. The officer and R15 Guy shout across the R15; Classic Guy's dry line; everything freezes to grey except the green intercom |
 | 2 | `question` | 0:16.8 | Rewind; the red series band; three plain units with BLUARMOR, CARDO, SENA and SOLD IN INDIA (gone before "legally"); a shelf of unnamed boxes |
 | 3 | `earlier` | 0:30.4 | The ride: R15 Guy's music drowns the Captain's call; the officer signals, two pull in, R15 Guy stops late and safely; the checkpoint talk |
 | 4 | `three` | 0:51.1 | 1 BUY, 2 MOUNT, 3 USE; Classic Guy points at the third |
-| 5 | `central` | 0:59.9 | Section 184, regulation 37, regulations 5(3) and 5(10) in their own words |
-| 6 | `states` | 1:26.1 | The map: phones (Maharashtra, Odisha), earphones (West Bengal, Bihar), rule 218(2); earphone beside helmet speaker |
-| 7 | `uses` | 1:45.1 | Five uses UNCLEAR, switched off NO RULE FOUND |
-| 8 | `challan` | 1:52.4 | The challan is filled in: ₹5,000; the second card does not fit it |
-| 9 | `back` | 2:07.7 | The colour returns; the Captain steps in; each point gets its class as it is named |
-| 10 | `roast` | 2:31.9 | Classic Guy's line, the silence, the officer hides his smile, "Bhai..." |
-| 11 | `summary` | 2:41.6 | Two still cards under the last line, then the series outro |
+| 5 | `central` | 0:59.9 | Section 184 and regulation 37 in their own words |
+| 6 | `states` | 1:21.6 | The map: earphones (West Bengal, Bihar), rule 218(2); earphone beside helmet speaker |
+| 7 | `challan` | 1:34.9 | The challan is filled in: ₹5,000; a note beside it: since 15 August 2026, warning first |
+| 8 | `back` | 1:44.4 | The colour returns; the Captain asks the officer politely to talk calmly, then tells R15 Guy what went wrong; each point gets its class; R15 Guy asks for the verdict |
+| 9 | `verdict` | 2:08.9 | The three panels of scene 4 are answered; why not earphones; music low, off in traffic; set it up parked, talk short |
+| 10 | `roast` | 2:32.3 | Classic Guy on the Captain, then on R15 Guy's helmet; the silence, the officer hides his smile, "Bhai..." |
+| 11 | `summary` | 2:45.3 | Two still cards under the last line: the uses with their classes, then the safe-use checklist to save; the series outro |
 
-Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research (the storyboard had all six tiles amber); the version without music keeps R15 Guy's song, because the story needs it.
+Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research; the version without music keeps R15 Guy's song, because the story needs it.
 
-## Checks on the half-size preview (26 December 2026)
+## Checks on the first half-size preview (26 December 2026; before the second cut)
 - Layout check: 350 frames (every 15th) of 5,236, 0 failures, 0 warnings; the two closing cards stand still on purpose so they can be read.
 - No blank or flashing frames. Loudness -14.0 LUFS, peak -2.1 dBFS. No silence over a second; 1.0 s after the last word.
 - Voice over everything else in the finished file: median 12 dB; lowest `a1_switch` 8.1, `g1_nowhere` 8.7, `i1_moment` 8.8.
@@ -49,6 +49,8 @@ What we found, last checked 26 December 2026:
 • Earphones while riding: banned in West Bengal (Rule 218) and Bihar (Rule 173).
 • Helmet intercoms: no rule we could read names them, and we found no court ruling. Not a yes. Not a no.
 • If an officer signals, stop. Music that hides that signal is the real problem.
+
+If you use one, use it with care: set it up while parked, keep music low enough to hear a horn, switch it off in traffic, keep talk short, stop for calls. Safer is not the same as legal.
 
 Rules differ by state, so check yours. This is education, not legal advice.
 

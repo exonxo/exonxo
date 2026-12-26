@@ -64,35 +64,31 @@ export const UsesCard: React.FC = () => {
   );
 };
 
-/** Place and section first, then the rule in a few words of our own; quotation marks only round exact words. */
-const RULES: {place: string; rule: string; more?: string}[] = [
-  {place: 'ALL INDIA · MOTOR VEHICLES ACT, S. 184', rule: 'NO HANDHELD DEVICES'},
-  {place: 'ALL INDIA · DRIVING REGULATION 37', rule: 'NO HAND HELD PHONE', more: '“OR OTHER COMMUNICATION DEVICE”'},
-  {place: 'WEST BENGAL · RULE 218(2)', rule: 'NO EARPHONES'},
-  {place: 'BIHAR · RULE 173(5)', rule: 'NO HEADPHONES'},
-  {place: 'MAHARASHTRA 250-A · ODISHA 164A', rule: 'NO MOBILE PHONE USE'},
+/** The card to save: what to do, and why in a few words. Sources: docs/SCRIPT-EP12.md, "Second cut". */
+const SAFE: [string, string][] = [
+  ['EARPHONES OUT', 'BANNED IN WEST BENGAL AND BIHAR'],
+  ['SET IT UP PARKED', 'GROUP, VOLUME, ROUTE'],
+  ['MUSIC LOW', 'LOW ENOUGH TO HEAR A HORN'],
+  ['IN TRAFFIC, MUSIC OFF', 'EYES AND EARS ON THE ROAD'],
+  ['KEEP TALK SHORT', 'WARNINGS, TURNS, STOPS'],
+  ['STOP FOR CALLS', 'MAHARASHTRA, ODISHA: NO PHONE USE AT ALL'],
+  ['POLICE SIGNAL? STOP', "AND CHECK YOUR STATE'S RULES"],
 ];
-const LAST = ["CHECK YOUR STATE'S RULES.", 'KEEP YOUR ATTENTION ON THE ROAD.', "MAKE SURE YOU CAN HEAR", "WHAT'S AROUND YOU."];
-export const RulesCard: React.FC = () => {
-  let y = 418;
-  return (
-  <Sheet title={['WHAT THE', 'RULES SAY']} rc="su-b">
-    {RULES.map((r, i) => {
-      const y0 = y;
-      y += r.more ? 172 : 124;
+export const SafeCard: React.FC = () => (
+  <Sheet title={['USE IT SAFELY.', 'SAVE THIS.']} rc="su-b">
+    {SAFE.map(([t, why], i) => {
+      const y = 424 + i * 132;
       return (
-        <g key={r.place}>
-          {i ? <rect x={72} y={y0} width={858} height={2} fill="#3A3836" /> : null}
-          <T x={72} y={y0 + 44} t={r.place} size={32} anchor="start" fill={DIM} maxW={858} rc={`su-p${i}`} />
-          <T x={72} y={y0 + 98} t={r.rule} size={48} face="head" anchor="start" fill="#FFFFFF" maxW={858} rc={`su-r${i}`} />
-          {r.more ? <T x={72} y={y0 + 146} t={r.more} size={38} anchor="start" fill={CLASS.amber.color} maxW={858} rc={`su-m${i}`} /> : null}
+        <g key={t}>
+          {i ? <rect x={72} y={y} width={858} height={2} fill="#3A3836" /> : null}
+          <rect x={72} y={y + 34} width={64} height={64} rx={14} fill={C4.red} />
+          <path d={`M 87 ${y + 67} l 13 14 l 23 -30`} fill="none" stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+          <T x={164} y={y + 66} t={t} size={46} face="head" anchor="start" fill="#FFFFFF" maxW={766} rc={`su-s${i}`} />
+          <T x={164} y={y + 110} t={why} size={32} anchor="start" fill={DIM} maxW={766} rc={`su-w${i}`} />
         </g>
       );
     })}
-    <rect x={72} y={1100} width={858} height={76} rx={14} fill={CLASS.amber.color} />
-    <T x={501} y={1153} t="NONE OF THEM NAMES AN INTERCOM" size={40} fill={CLASS.amber.ink} maxW={820} rc="su-none" />
-    <rect x={72} y={1206} width={12} height={276} rx={6} fill={C4.red} />
-    {LAST.map((t, i) => <T key={t} x={112} y={1250 + i * 70} t={t} size={42} anchor="start" fill="#FFFFFF" maxW={818} rc={`su-l${i}`} />)}
+    <rect x={72} y={1376} width={858} height={96} rx={14} fill={CLASS.amber.color} />
+    <T x={501} y={1440} t="SAFER IS NOT THE SAME AS LEGAL" size={44} fill={CLASS.amber.ink} maxW={820} rc="su-legal" />
   </Sheet>
-  );
-};
+);

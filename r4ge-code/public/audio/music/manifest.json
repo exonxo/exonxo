@@ -571,19 +571,18 @@
  },
  "ep12_curious": {
   "file": "audio/music/ep12_curious.wav",
-  "durationSec": 76.633,
-  "energyPeakSec": 58.915,
-  "peakDb": -2.66,
+  "durationSec": 53.333,
+  "energyPeakSec": 40.235,
+  "peakDb": -2.46,
   "rmsDb": -20.01,
   "description": "The explainer bed: round bass, soft electric piano, small wooden notes, 100 BPM; each scene cut is a bar line; 1-4 kHz left to the voice",
   "loudnessLufs": -18.0,
   "episode": "ep12",
   "bpm": {
    "three": 102.3,
-   "central": 100.6,
-   "states": 101.1,
-   "uses": 98.6,
-   "challan": 102.0
+   "central": 99.4,
+   "states": 99.2,
+   "challan": 101.1
   },
   "key": "E minor (dorian)",
   "sections": [
@@ -597,29 +596,25 @@
    },
    {
     "name": "states",
-    "startSec": 35.033
-   },
-   {
-    "name": "uses",
-    "startSec": 54.033
+    "startSec": 30.533
    },
    {
     "name": "challan",
-    "startSec": 61.333
+    "startSec": 43.833
    }
   ]
  },
  "ep12_ease": {
   "file": "audio/music/ep12_ease.wav",
-  "durationSec": 30.933,
-  "energyPeakSec": 14.445,
-  "peakDb": -5.9,
-  "rmsDb": -21.9,
+  "durationSec": 57.967,
+  "energyPeakSec": 30.395,
+  "peakDb": -5.82,
+  "rmsDb": -21.89,
   "description": "Back at the checkpoint: the pulse, quiet, relaxes into G major as he calms down; a sly walking bass under the roast, stopped dead",
   "loudnessLufs": -20.0,
   "episode": "ep12",
   "key": "E minor to G major",
-  "roastSec": 24.167
+  "roastSec": 47.867
  },
  "ep12_party": {
   "file": "audio/music/ep12_party.wav",

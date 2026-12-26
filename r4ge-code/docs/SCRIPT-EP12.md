@@ -10,7 +10,7 @@ So both men at the checkpoint are partly wrong. R15 Guy is wrong that being sold
 
 **What most articles get wrong.** Since 15 August 2026, breaking a rule that has no penalty of its own is met with a recorded warning the first time, not a fine. Fine lists printed before that are out of date on this point.
 
-## Dialogue
+## Dialogue (first cut; eight lines were replaced or added, five cut: see "Second cut")
 
 398 spoken words, about 2:58 with pauses, the summary card and the logo. That is an estimate from word counts; the real length is known only after recording, and small trims keep it at or under 2:59. Lines marked * are the client's own, unchanged.
 
@@ -62,7 +62,9 @@ So both men at the checkpoint are partly wrong. R15 Guy is wrong that being sold
 - The six use cases are one picture with one spoken line; the details are on the summary cards.
 - "Full research and official references are available through the link in our bio" is left out until that link exists.
 
-## Second cut (PROPOSED, 26 December 2026, waiting for the client's yes; nothing recorded)
+## Second cut (APPROVED by the client, 26 December 2026: "Go"; recorded and built)
+
+This section overrides the dialogue table above and the storyboard below wherever they differ.
 
 Client, after the half-size preview: the Captain cannot tell a policeman to stop shouting, only ask politely; the film gives no final verdict; add the safe way to use an intercom, what it has over earphones, and how careful to be with music.
 
@@ -74,12 +76,12 @@ Why the verdict was missing: scene 4 asks three questions (buy, mount, use) and 
 | i3 | Captain, to R15 Guy | R15, your music was so loud, you missed his signal. | i3 |
 | v1 | R15 Guy | So what's the final verdict? | new, after i7 |
 | v2 | Captain | Buying it: no ban found. Mounting it: no rule found. Using it: a grey area, at your own risk. | g1 |
-| v3 | Captain | Why not earphones? They plug your ears, and they're banned here. Helmet speakers sit outside. | new |
+| v3 | Captain | Why not earphones? They plug your ears, and they are banned here. Helmet speakers sit outside. | new |
 | v4 | Captain | Keep music low enough to hear a horn. In traffic, switch it off. | e4 |
 | v5 | Captain | Set it up before you ride, and keep talk short. | new |
-| v6 | Classic Guy | Says the man who's talked for three minutes. | new |
+| v6 | Classic Guy | Says the man who has talked for three minutes. | new |
 
-Cut to make room (34 s freed, about 37 s used, estimated length 2:57): e4 (regulation 5(10) stays on screen under i3 and v4), f1 (Maharashtra and Odisha move to the last card), scene 7 with g1 (the tiles are on the summary card), h2 (the recorded warning stays on the challan as text). The law part goes from 68 to about 43 seconds.
+Cut to make room (34 s freed; finished length 2:58.3): e4 (regulation 5(10) stays on screen under i3 and v4), f1 (Maharashtra and Odisha move to the last card), scene 7 with g1 (the tiles are on the summary card), h2 (the recorded warning stays on the challan as text). The law part goes from 68 to about 43 seconds.
 
 Last card becomes a checklist to save: EARPHONES OUT · SET UP BEFORE YOU RIDE · MUSIC LOW, OFF IN TRAFFIC · TALK SHORT · STOP FOR CALLS (MAHARASHTRA, ODISHA: NO PHONE USE AT ALL) · POLICE SIGNAL: STOP · SAFER IS NOT THE SAME AS LEGAL.
 
@@ -120,7 +122,7 @@ By the client, 26 December 2026:
 2. **BluArmor, Cardo and Sena are named**, as the brief asks. An exception to the series rule for this episode. Names in ordinary type, no logos, no copied designs, under SOLD IN INDIA only, and never in the same shot as "illegal", "challan" or a class. The Captain does not say the names. Indian motoring press reports all three as on sale in India ([BluArmor](https://www.autocarindia.com/bike-news/new-bluarmor-range-of-intercoms-launched-from-rs-3499-439320)).
 3. **2D**, like every episode so far.
 
-Still open: **the dialogue**. Recording starts only after a yes.
+The dialogue was approved on 26 December 2026, the second cut the same day.
 
 Decided by the lead unless the client objects: no episode over 2:59; the cold open has no band, and the red series band comes in with the title at 0:18; no QR code until the research has a public address; the R15 keeps its series paint, with no energy-drink branding.
 

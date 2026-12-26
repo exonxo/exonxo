@@ -6,9 +6,9 @@ import {CUES as EARLIER} from './scenes/Earlier';
 import {CUES as THREE} from './scenes/Three';
 import {CUES as CENTRAL} from './scenes/Central';
 import {CUES as STATES} from './scenes/States';
-import {CUES as USES} from './scenes/Uses';
 import {CUES as CHALLAN} from './scenes/Challan';
 import {CUES as BACK} from './scenes/Back';
+import {CUES as VERDICT} from './scenes/Verdict';
 import {CUES as ROAST} from './scenes/Roast';
 import {CUES as SUMMARY} from './scenes/Summary';
 import {RIDE, STOP_CUES} from './kit/ride/shots';
@@ -20,7 +20,7 @@ import {B, CARD_FROM, SCENES, VO_LINES, VO_TIMINGS, at, voEnd, voStart, type Sce
  *   argue      a low pulse under the shouting, cut dead on the freeze together with the street
  *   question   the pulse turns into a groove; its hook (E G A Bb, a question) lands on the title
  *   earlier    R15 Guy's song: thin through his helmet, full when we are close to him, dead when he sees the officer
- *   three..challan   one calm bed. back: the pulse again, quiet, relaxing. roast: stops dead. summary: the hook answered
+ *   three..challan   one calm bed. back, verdict: the pulse again, quiet, relaxing. roast: stops dead. summary: the hook answered
  * The Captain's c1 and Classic Guy's c2 come over the intercom (audio/vo/fx, a light radio filter); everybody else is direct.
  */
 const RADIO = new Set(['e12_c1_ahead', 'e12_c2_hear']);
@@ -67,9 +67,9 @@ export const MUSIC: MusicCue[] = [
   ...amb('ep12_street', at('earlier', RIDE.stop), end('earlier'), 0.2, {fadeIn: 24}),
   // the pulse of the cold open creeps back in under "While riding?"
   mus('ep12_pulse', g('earlier', 'e12_c5_riding'), end('earlier'), 0.3, {offset: 90, fadeIn: 20}),
-  // 4-8. the explainer, one piece from cut to cut
+  // 4-7. the explainer, one piece from cut to cut
   mus('ep12_curious', S.three.from, end('challan'), 0.47, {fadeIn: 3}),
-  // 9-10. back at the checkpoint; dead at the end of the punchline
+  // 8-10. back at the checkpoint, the verdict, the first joke; dead at the end of the punchline
   mus('ep12_ease', S.back.from, g('roast', 'silence'), 0.44, {fadeIn: 8}),
   // 11. the summary, home on the first frame of the outro, gone before the logo
   mus('ep12_resolve', CARD_FROM, OUTRO_FROM + OUTRO.LOGO, 0.44, {fadeIn: 6}),
@@ -84,7 +84,7 @@ const KIND: Record<string, Def> = {
   // the ride
   ride_by: ['ep12_passby', 0.12], radio: ['ep12_unit_on', 0.05], whistle: ['ep12_whistle', 0.24], music_stop: ['music_stop', 0.16, {duration: 8, fadeOut: 5}], brake: ['brake_squeeze', 0.26, {duration: 22, fadeOut: 8}], feet_down: ['ep12_step', 0.34],
   // not asked for yet, ready for a scene that wants them
-  step: ['ep12_step', 0.32], cloth: ['ep12_cloth', 0.22], horn: ['ep12_horns', 0.1], tram: ['ep12_tram', 0.12], tea: ['ep12_tea', 0.18], swell: ['ep12_map', 0.26], beep_on: ['ep12_unit_on', 0.16], beep_off: ['ep12_unit_off', 0.16],
+  step: ['ep12_step', 0.32], cloth: ['ep12_cloth', 0.22], horn: ['ep12_horns', 0.1], horn_near: ['ep12_horns', 0.42, {duration: 19, fadeOut: 5}], tram: ['ep12_tram', 0.12], tea: ['ep12_tea', 0.18], swell: ['ep12_map', 0.26], beep_on: ['ep12_unit_on', 0.16], beep_off: ['ep12_unit_off', 0.16],
 };
 /** the same word can mean something else in one scene */
 const KIND_IN: Partial<Record<SceneKey, Record<string, Def>>> = {
@@ -93,17 +93,15 @@ const KIND_IN: Partial<Record<SceneKey, Record<string, Def>>> = {
   states: {whoosh: ['ep12_map', 0.26], click: ['ep12_tick', 0.34]},
   three: {page: ['ep12_box', 0.34], click: ['ep12_mount', 0.42]},
 };
-const ALL: [SceneKey, {at: number; kind: string}[]][] = [['argue', ARGUE], ['question', QUESTION], ['earlier', EARLIER], ['three', THREE], ['central', CENTRAL], ['states', STATES], ['uses', USES], ['challan', CHALLAN], ['back', BACK], ['roast', ROAST], ['summary', SUMMARY]];
-/** the six uses light up on six notes: the hook up and back down, no answer */
-const TILES = ['ep12_tile_1', 'ep12_tile_2', 'ep12_tile_3', 'ep12_tile_4', 'ep12_tile_5', 'ep12_tile_6'] as const;
-const def = (s: SceneKey, kind: string, nth = 0): Def | undefined => (s === 'uses' && kind === 'tick' ? [TILES[nth % 6], 0.2] : KIND_IN[s]?.[kind] ?? KIND[kind]);
+const ALL: [SceneKey, {at: number; kind: string}[]][] = [['argue', ARGUE], ['question', QUESTION], ['earlier', EARLIER], ['three', THREE], ['central', CENTRAL], ['states', STATES], ['challan', CHALLAN], ['back', BACK], ['verdict', VERDICT], ['roast', ROAST], ['summary', SUMMARY]];
+const def = (s: SceneKey, kind: string): Def | undefined => KIND_IN[s]?.[kind] ?? KIND[kind];
 /** kinds that need no file of their own: his song is placed in MUSIC */
 const COVERED = new Set(['helmet_music']);
 /** kinds a scene asked for that have no sound yet (must be empty) */
 export const UNMAPPED = ALL.flatMap(([s, l]) => l.filter((c) => !def(s, c.kind) && !COVERED.has(c.kind)).map((c) => `${s}:${c.kind}`));
 
 export const SFX_CUES: SfxCue[] = [
-  ...ALL.flatMap(([s, list]) => list.flatMap((c, i) => { const k = def(s, c.kind, list.slice(0, i).filter((q) => q.kind === c.kind).length); return k ? [sfx(k[0], at(s, c.at), k[1], k[2] ?? {})] : []; })),
+  ...ALL.flatMap(([s, list]) => list.flatMap((c) => { const k = def(s, c.kind); return k ? [sfx(k[0], at(s, c.at), k[1], k[2] ?? {})] : []; })),
   // the street behind the shouting; the bell of a tram far away in the pause before "Bro"
   sfx('ep12_horns', g('argue', 'e12_a2_why', 40), 0.07), sfx('ep12_tram', voEnd('e12_a5_law') + 2, 0.12, {duration: 60, fadeOut: 20}), sfx('ep12_cloth', voEnd('e12_a5_law') + 5, 0.2),
   // back at the checkpoint: life goes on around them

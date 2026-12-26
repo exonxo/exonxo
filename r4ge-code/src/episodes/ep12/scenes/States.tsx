@@ -10,26 +10,18 @@ import {classesOf} from '../kit/map/law36';
 import {B, VO_TIMINGS, lWordOf} from '../timeline';
 
 /**
- * Scene 6, "states": the map of India in layers.
- *   A  PHONES: handheld is banned everywhere (the quiet tint); Maharashtra and Odisha ban any phone use (solid red)
- *   B  EARPHONES: West Bengal and Bihar turn red; the camera goes to West Bengal; rule 218(2) word for word
- *   C  HELMET SPEAKERS: an earphone and a helmet cut open; the rule does not define the word, no court ruling found
+ * Scene 6, "states": the map of India, then the two things its rule may or may not mean.
+ *   A  EARPHONES: West Bengal and Bihar turn red; the camera goes to West Bengal; rule 218(2) word for word
+ *   B  HELMET SPEAKERS: an earphone and a helmet cut open; the rule does not define the word, no court ruling found
  * Every colour comes from research/ep12/intercom-law.json through kit/map/law36.ts. A state without a rule of its own
  * is grey, "no separate rule found", never green.
  */
 const S = 'states' as const;
-const f1 = B.states.e12_f1_phones;
 const f2 = B.states.e12_f2_rule218;
 const f3 = B.states.e12_f3_speakers;
 const w = (id: string, p: string, a = 0) => lWordOf(S, `e12_${id}`, p, a);
 
 const F = {
-  borders: w('f1_phones', 'STATES'),
-  mh: w('f1_phones', 'MAHARASHTRA'),
-  od: w('f1_phones', 'ODISHA'),
-  strike: w('f1_phones', "CAN'T"),
-  all: w('f1_phones', 'ALL'),
-  layer2: f2.from - 10, // in the pause between the two lines
   wb: w('f2_rule218', 'WEST'),
   br: w('f2_rule218', 'BENGAL') + 5,
   push: w('f2_rule218', 'BENGAL') + 2,
@@ -45,10 +37,7 @@ const F = {
 const PUSH_END = F.push + 44;
 
 export const CUES: {at: number; kind: string}[] = [
-  {at: F.mh, kind: 'tick'},
-  {at: F.od, kind: 'tick'},
-  {at: F.strike, kind: 'click'},
-  {at: F.layer2, kind: 'page'},
+  {at: 0, kind: 'page'},
   {at: F.wb, kind: 'tick'},
   {at: F.push, kind: 'whoosh'},
   {at: F.rule, kind: 'page'},
@@ -64,23 +53,12 @@ export const CUES: {at: number; kind: string}[] = [
 const RED = CLASS.red.color;
 const AMBER = CLASS.amber.color;
 const GREY = CLASS.grey.color;
-/** the quiet tint of the first layer: the central ban on a phone in the hand, true in all 36 */
-const TINT = '#EFC3B8';
-const PHONE = classesOf('any_mobile_phone_use');
 const EAR = classesOf('earphones_while_riding');
 /** the frame each red state takes its colour (all other colours stand from the layer's first frame) */
-const RED1: Partial<Record<StateId, number>> = {MH: F.mh, OD: F.od};
 const RED2: Partial<Record<StateId, number>> = {WB: F.wb, BR: F.br};
 
 const layerFills = (f: number): StateFills =>
-  Object.fromEntries(STATE_IDS.map((id) => {
-    const one = PHONE[id] === 'amber' ? AMBER : PHONE[id] === 'red' ? interpolateColors(ramp(f, RED1[id]!, RED1[id]! + 5), [0, 1], [TINT, RED]) : TINT;
-    // the second layer washes over the map from north to south
-    const at = F.layer2 + (centre(id)[1] / 10000) * 9;
-    const base2 = EAR[id] === 'amber' ? AMBER : GREY;
-    const two = EAR[id] === 'red' ? interpolateColors(ramp(f, RED2[id]!, RED2[id]! + 5), [0, 1], [GREY, RED]) : base2;
-    return [id, interpolateColors(ramp(f, at, at + 7), [0, 1], [one, two])];
-  }));
+  Object.fromEntries(STATE_IDS.map((id) => [id, EAR[id] === 'amber' ? AMBER : EAR[id] === 'red' ? interpolateColors(ramp(f, RED2[id]!, RED2[id]! + 5), [0, 1], [GREY, RED]) : GREY]));
 
 // ---------- the camera ----------
 const WHOLE = fitView({x: 72, y: 456, w: 936, h: 836}, 1);
@@ -140,35 +118,15 @@ const Tag: React.FC<{box: [number, number, number, number]; to: [number, number]
   );
 };
 
-/** What the layer is about, in the empty corner north-east of the map: a phone, then an earphone pair. Turns over like a coin. */
-const LayerIcon: React.FC<{f: number; out: number}> = ({f, out}) => {
-  const turn = ramp(f, F.layer2, F.layer2 + 14, EASE.inOut);
-  const phone = turn < 0.5;
-  const sx = Math.abs(Math.cos(turn * Math.PI));
-  const strike = ramp(f, F.strike, F.strike + 8, EASE.out);
-  if (out <= 0.01) return null;
-  return (
-    <g transform={`translate(836 548) scale(${Math.max(0.02, sx).toFixed(3)} 1)`} opacity={out}>
+/** What the layer is about, in the empty corner north-east of the map: an earphone pair. */
+const LayerIcon: React.FC<{out: number}> = ({out}) =>
+  out <= 0.01 ? null : (
+    <g transform="translate(836 548)" opacity={out}>
       <defs><clipPath id="st-coin"><circle r={83} /></clipPath></defs>
       <circle r={86} fill="#FFFFFF" stroke={C4.ink} strokeWidth={6} />
-      {phone ? (
-        <g>
-          <g transform="rotate(9)">
-            <rect x={-33} y={-60} width={66} height={120} rx={13} fill="#2A2C31" stroke={C4.ink} strokeWidth={5} />
-            <rect x={-25} y={-47} width={50} height={86} rx={4} fill="#A9CFEA" />
-            <path d="M -25 -47 H 25 V -20 L -25 14 Z" fill="#C9E3F5" />
-            <path d="M -13 -14 C -13 -22 -5 -24 -2 -18 C 0 -13 -4 -10 -2 -5 C 0 1 4 4 8 3 C 13 1 18 8 12 13 C 4 20 -13 4 -13 -14 Z" fill={C4.ink} />
-            <rect x={-10} y={46} width={20} height={5} rx={2.5} fill="#8D949E" />
-          </g>
-          <path d="M -61 61 L 61 -61" stroke="#FFFFFF" strokeWidth={24} {...drawOn(strike)} />
-          <path d="M -61 61 L 61 -61" stroke={RED} strokeWidth={14} {...drawOn(strike)} />
-        </g>
-      ) : (
-        <g clipPath="url(#st-coin)"><g transform="translate(-8 -8) scale(0.47)"><EarphoneArt /></g></g>
-      )}
+      <g clipPath="url(#st-coin)"><g transform="translate(-8 -8) scale(0.47)"><EarphoneArt /></g></g>
     </g>
   );
-};
 
 const Pin: React.FC<{at: [number, number]; f: number; from: number}> = ({at, f, from}) => {
   const k = ramp(f, from, from + 9, EASE.in);
@@ -254,7 +212,7 @@ const RuleCard: React.FC<{f: number}> = ({f}) => {
 // ---------- the two things of the last question ----------
 const INK = C4.ink;
 /** One in-ear earphone on a cable, seen from the side, the soft tip to the right. About 300 wide. No maker's shape. */
-const EarphoneArt: React.FC = () => (
+export const EarphoneArt: React.FC = () => (
   <g strokeLinejoin="round" strokeLinecap="round">
     <path d="M 1 112 C 8 158 -40 168 -70 196 C -92 216 -104 240 -106 340" fill="none" stroke={INK} strokeWidth={17} />
     <path d="M 1 112 C 8 158 -40 168 -70 196 C -92 216 -104 240 -106 340" fill="none" stroke="#5A6069" strokeWidth={8} />
@@ -387,9 +345,6 @@ export const StatesScene: React.FC = () => {
   const gone = ramp(f, F.layer3, F.layer3 + 13, EASE.inOut);
   const lay = (a: number, b?: number) => (a <= 0 ? 1 : ramp(f, a + 6, a + 13)) * (b === undefined ? 1 : 1 - ramp(f, b, b + 6));
   const pulse = (a: number, len = 16) => (f < a || f > a + len ? 0 : Math.sin(((f - a) / len) * Math.PI));
-  const tagOut = 1 - ramp(f, F.layer2 - 2, F.layer2 + 5, EASE.in);
-  const [mhx, mhy] = toScreen(v, centre('MH'));
-  const [odx, ody] = toScreen(v, centre('OD'));
   const wb = toScreen(v, WB_MID);
   const wbTo: [number, number] = [mix(wb[0] + 8, toScreen(v, centre('WB'))[0] + 24, z), mix(wb[1] + 16, wb[1] + 26, z)];
   const wbBoxAt: [number, number, number, number] = [830, mix(884, 636, z), 178, 106];
@@ -412,24 +367,20 @@ export const StatesScene: React.FC = () => {
             view={v}
             fills={layerFills(f)}
             border="#FFFFFF"
-            borderW={mix(1.7, 2.6, z) + 1.9 * pulse(F.borders, 22)}
+            borderW={mix(1.7, 2.6, z)}
             edge={C4.ink}
             edgeW={mix(3, 4, z)}
             dotR={mix(4.5, 6, z)}
             strong={{
-              MH: ramp(f, F.mh, F.mh + 6) * tagOut * (1 + 1.1 * pulse(F.mh) + pulse(F.all)),
-              OD: ramp(f, F.od, F.od + 6) * tagOut * (1 + 1.1 * pulse(F.od) + pulse(F.all)),
               BR: ramp(f, F.br, F.br + 6),
               WB: ramp(f, F.wb, F.wb + 6) * (1.15 + pulse(F.wb)),
             }}
           />
         </g>
       ) : null}
-      <LayerIcon f={f} out={1 - ramp(f, F.push - 4, F.push + 10)} />
+      <LayerIcon out={1 - ramp(f, F.push - 4, F.push + 10)} />
 
       {/* labels: their size does not follow the camera */}
-      <Tag box={[72, 948, 292, 106]} from={[364, 992]} to={[mhx - 44, mhy + 6]} name="MAHARASHTRA" rule="RULE 250-A" k={pk(f, F.mh + 2) * tagOut} line={ramp(f, F.mh, F.mh + 9, EASE.out) * tagOut} rc="st-mh" />
-      <Tag box={[776, 948, 232, 106]} from={[776, 992]} to={[odx + 14, ody + 10]} name="ODISHA" rule="RULE 164A" k={pk(f, F.od + 2) * tagOut} line={ramp(f, F.od, F.od + 9, EASE.out) * tagOut} rc="st-od" />
       <Tag box={wbBoxAt} from={[wbBoxAt[0], wbBoxAt[1] + mix(34, 53, z)]} to={wbTo} name="WEST" rule="BENGAL" two k={wbK} line={ramp(f, F.wb, F.wb + 9, EASE.out) * (1 - gone)} rc="st-wb" />
       {brK > 0.01 ? (
         <g opacity={brK}>
@@ -450,12 +401,9 @@ export const StatesScene: React.FC = () => {
       <RuleCard f={f} />
 
       {/* the layer's name and its key */}
-      <Header f={f} at={-20} out={F.layer2} t="PHONES" rc="st-t1" y={326} size={78} />
-      <Header f={f} at={F.layer2 + 6} out={F.layer3} t="EARPHONES" rc="st-t2" y={326} size={78} />
+      <Header f={f} at={-20} out={F.layer3} t="EARPHONES" rc="st-t2" y={326} size={78} />
       <Header f={f} at={F.layer3 + 6} t="HELMET SPEAKERS" rc="st-t3" y={326} size={78} />
-      <Key y={396} items={[[TINT, 'HANDHELD PHONE: BANNED EVERYWHERE']]} k={lay(0, F.layer2)} rc="st-k1" />
-      <Key y={436} items={[[RED, 'ANY PHONE USE: BANNED'], [AMBER, 'UNCLEAR']]} k={lay(0, F.layer2)} rc="st-k1b" />
-      <Key y={404} items={[[RED, 'BANNED'], [AMBER, 'UNCLEAR'], [GREY, 'NO SEPARATE RULE FOUND']]} k={lay(F.layer2, F.layer3)} rc="st-k2" />
+      <Key y={404} items={[[RED, 'BANNED'], [AMBER, 'UNCLEAR'], [GREY, 'NO SEPARATE RULE FOUND']]} k={lay(0, F.layer3)} rc="st-k2" />
       <Key y={404} items={[[AMBER, 'UNCLEAR']]} k={lay(F.layer3)} rc="st-k3" />
     </Stage>
   );

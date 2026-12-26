@@ -35,7 +35,7 @@ export const CUES: {at: number; kind: string}[] = [
 
 const INK = '#161516';
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const X = 72, W = 936;
+export const X = 72, W = 936;
 const P = [{y: 270, h: 300}, {y: 590, h: 300}, {y: 910, h: 380}] as const;
 
 const Panel: React.FC<{i: 0 | 1 | 2; word: string; lit: number; num: number; dim: number; pulse?: number; bg: string; children: React.ReactNode}> = ({i, word, lit, num, dim, pulse = 0, bg, children}) => {
@@ -58,7 +58,8 @@ const Panel: React.FC<{i: 0 | 1 | 2; word: string; lit: number; num: number; dim
 };
 
 // ───────────────────────── 1 BUY: the parcel ─────────────────────────
-const Parcel: React.FC<{f: number}> = ({f}) => {
+/** Parcel, Mount and Ride come back in scene 9 (verdict/Cards.tsx) with the answers; x, y and s are for the smaller panels there. */
+export const Parcel: React.FC<{f: number; x?: number; y?: number; s?: number}> = ({f, x = 722, y = 556, s = 1}) => {
   const open = ramp(f, BUY - 3, BUY + 10, EASE.inOut);
   const up = ramp(f, BUY + 5, BUY + 21, EASE.out);
   const th = open * 2.6;
@@ -66,7 +67,7 @@ const Parcel: React.FC<{f: number}> = ({f}) => {
   const st = {stroke: INK, strokeWidth: 6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
   const flap = (s: number) => <path d={`M ${s * -150} -138 L ${s * -122} -184 L ${s * (-122 + vx)} ${-184 + vy} L ${s * (-150 + vx * 1.12)} ${-138 + vy} Z`} fill={th > 1.57 ? '#B98750' : '#D7A871'} {...st} />;
   return (
-    <g transform="translate(722 556)">
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx={0} cy={2} rx={210} ry={16} fill="#000" opacity={0.16} />
       <path d="M -150 -138 L -122 -184 H 122 L 150 -138 Z" fill="#6E4A26" {...st} />
       {open > 0.5 && <g>{flap(1)}{flap(-1)}</g>}
@@ -85,17 +86,17 @@ const Parcel: React.FC<{f: number}> = ({f}) => {
 
 // ───────────────────────── 2 MOUNT: the unit clicks on ─────────────────────────
 const HIT = MOUNT + 11;
-const Mount: React.FC<{f: number}> = ({f}) => {
+export const Mount: React.FC<{f: number; x?: number; s?: number}> = ({f, x = 836, s = 1}) => {
   const k = ramp(f, MOUNT - 2, HIT, EASE.inOut);
   const dx = lerp(-34, 0, k), dy = lerp(6.6, 0, k) - Math.sin(k * Math.PI) * 7;
   const hit = ramp(f, HIT, HIT + 13, EASE.out);
   const nudge = f > HIT ? Math.exp(-(f - HIT) / 3) * 5 * Math.sin((f - HIT) / 1.6) : 0;
-  const S = 6.7, hx = 836 + nudge, hy = 747;
+  const S = 6.7 * s, hx = x + nudge, hy = 868 - 121 * s;
   return (
     <g>
       <rect x={X} y={862} width={W} height={60} fill="#CFC4AE" />
       <path d={`M ${X} 862 H ${X + W}`} stroke={INK} strokeWidth={5} />
-      <ellipse cx={836} cy={868} rx={120} ry={9} fill="#000" opacity={0.25} />
+      <ellipse cx={x} cy={868} rx={120 * s} ry={9} fill="#000" opacity={0.25} />
       <g transform={`translate(${hx} ${hy}) scale(${S})`}>
         <HelmetSideV3 look={CHAPRII} frame={f} />
         <g transform={`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`}><IntercomSide on={false} /></g>
@@ -111,13 +112,13 @@ const Mount: React.FC<{f: number}> = ({f}) => {
 
 // ───────────────────────── 3 USE: talking on the move ─────────────────────────
 const HOUSES: [number, number, number, string][] = [[0, 150, 150, '#E7C9A0'], [150, 120, 205, '#D9A58B'], [270, 170, 130, '#C9D3C2'], [440, 110, 185, '#E3D3B4'], [550, 160, 145, '#D8B79C'], [710, 130, 215, '#BFCBD6'], [840, 160, 160, '#E6CFA9']];
-const Ride: React.FC<{f: number}> = ({f}) => {
+export const Ride: React.FC<{f: number; x?: number; s?: number}> = ({f, x: rx = 616, s = 2.12}) => {
   const y0 = P[2].y, gy = y0 + 334, sc = f * 13;
   const far = (sc * 0.22) % 1000, near = (sc * 0.62) % 520;
   const talk = ramp(f, USE, USE + 8);
-  const s = 2.12, rx = 616;
   return (
     <g>
+      <defs><linearGradient id="ep12t-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.45" stopColor="#EAF4F8" stopOpacity={0.94} /><stop offset="1" stopColor="#EAF4F8" stopOpacity={0} /></linearGradient></defs>
       <rect x={X} y={y0} width={W} height={300} fill="#BFE0F2" />
       {[0, 1, 2].map((t) => (
         <g key={t} transform={`translate(${(X - 100 + t * 1000 - far).toFixed(1)} 0)`}>
@@ -146,7 +147,7 @@ const Ride: React.FC<{f: number}> = ({f}) => {
       <rect x={X} y={y0} width={470} height={284} fill="url(#ep12t-fade)" />
       <g transform={`translate(${rx} ${gy}) scale(${s})`}><MotoRider variant="r15" look={R15_GUY} frame={f} speed={42} headTilt={talk * (2.4 * Math.sin(f / 4.6) + 1.2 * Math.sin(f / 2.9))} /></g>
       {/* his voice */}
-      <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`translate(${rx + 262} ${gy - 252})`}>
+      <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`translate(${rx + (262 * s) / 2.12} ${gy - (252 * s) / 2.12})`}>
         {[0, 1, 2].map((i) => {
           const a = talk * Math.max(0, Math.sin(f / 3.4 - i * 0.9)) ;
           return <path key={i} d={`M ${i * 17} ${-12 - i * 9} Q ${12 + i * 21} 0 ${i * 17} ${12 + i * 9}`} opacity={talk * (0.35 + 0.65 * a)} />;
@@ -170,7 +171,6 @@ export const ThreeScene: React.FC = () => {
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
         <defs>
           <linearGradient id="ep12t-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A2A2E" /><stop offset="1" stopColor="#131315" /></linearGradient>
-          <linearGradient id="ep12t-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.45" stopColor="#EAF4F8" stopOpacity={0.94} /><stop offset="1" stopColor="#EAF4F8" stopOpacity={0} /></linearGradient>
           <clipPath id="ep12t-wall"><rect x={0} y={0} width={1080} height={P[2].y + 30} /></clipPath>
         </defs>
         <rect width={1080} height={1920} fill="url(#ep12t-bg)" />

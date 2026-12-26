@@ -68,57 +68,19 @@ export const ChallanSlip: React.FC<{f: number; fields: Field[]; src: number; non
   </g>
 );
 
-// ---------- the two cards ----------
-const TOP = 392, H = 716;
-/** Left card: a round knob on its right edge. */
-const LEFT_D = `M 92 ${TOP} H 492 V 626 C 486 612 548 604 552 652 C 548 700 486 692 492 678 V ${TOP + H} H 92 a 20 20 0 0 1 -20 -20 V ${TOP + 20} a 20 20 0 0 1 20 -20 Z`;
-/** Right card: its opening is square, smaller, and in another place. */
-const RIGHT_D = `M 560 ${TOP} H 988 a 20 20 0 0 1 20 20 V ${TOP + H - 20} a 20 20 0 0 1 -20 20 H 560 V 932 H 596 V 876 H 560 Z`;
-/** The x that must be added to the right card for the knob to touch it. */
-export const TOUCH = -8;
-const Card: React.FC<{d: string; id: string; tone: string; children: React.ReactNode}> = ({d, id, tone, children}) => (
-  <g>
-    <path d={d} transform="translate(0 8)" fill="rgba(22,21,22,0.2)" />
-    <path d={d} fill="#FFFFFF" />
-    <clipPath id={id}><path d={d} /></clipPath>
-    <g clipPath={`url(#${id})`}><rect x={60} y={TOP} width={970} height={118} fill={INK} /><rect x={60} y={TOP + H - 20} width={970} height={20} fill={tone} /></g>
-    <path d={d} fill="none" {...S} strokeWidth={6} />
-    {children}
-  </g>
-);
-export const ListCard: React.FC = () => (
-  <Card d={LEFT_D} id="ch-lc" tone={C4.red}>
-    <T x={98} y={440} t="KOLKATA POLICE LIST," size={32} anchor="start" fill="#FFFFFF" maxW={376} rc="ch-a0" />
-    <T x={98} y={486} t="AUGUST 2024" size={36} anchor="start" fill="#FFFFFF" maxW={376} rc="ch-a1" />
-    <T x={98} y={582} t="EARPHONE" size={48} face="head" anchor="start" maxW={370} rc="ch-a2" />
-    <Earbud x={176} y={676} s={0.62} />
-    <T x={98} y={790} t="SECTION 184" size={43} face="head" anchor="start" maxW={370} rc="ch-a3" />
-    <path d="M 98 822 H 466" stroke="#B9B1A0" strokeWidth={4} />
-    <T x={98} y={896} t="FIRST TIME:" size={36} anchor="start" fill={C4.muted} rc="ch-a4" />
-    <T x={98} y={996} t="₹5,000" size={84} face="head" anchor="start" fill={C4.red} maxW={372} rc="ch-a5" />
-  </Card>
-);
-export const WarningCard: React.FC<{rule: number; own: number; sec: number; warn: number}> = ({rule, own, sec, warn}) => (
-  <Card d={RIGHT_D} id="ch-rc" tone={C4.amber}>
-    <T x={590} y={440} t="SINCE" size={32} anchor="start" fill="#FFFFFF" rc="ch-b0" />
-    <T x={590} y={486} t="15 AUGUST 2026" size={36} anchor="start" fill="#FFFFFF" maxW={396} rc="ch-b1" />
-    {['A RULE WITH', 'NO PENALTY', 'OF ITS OWN'].map((t, i) => <T key={t} x={590} y={572 + i * 50} t={t} size={42} face="head" anchor="start" maxW={386} k={rule} rc={`ch-br${i}`} />)}
-    <T x={590} y={732} t="LIKE RULE 218(2)" size={34} anchor="start" fill={C4.muted} maxW={390} k={own} rc="ch-b2" />
-    <T x={590} y={790} t="SECTION 177" size={43} face="head" anchor="start" maxW={390} k={sec} rc="ch-b3" />
-    <path d="M 590 822 H 984" stroke="#B9B1A0" strokeWidth={4} />
-    <T x={618} y={896} t="FIRST TIME:" size={36} anchor="start" fill={C4.muted} k={warn} rc="ch-b4" />
-    <T x={618} y={968} t="RECORDED" size={48} face="head" anchor="start" maxW={372} k={warn} rc="ch-b5" />
-    <T x={618} y={1026} t="WARNING" size={48} face="head" anchor="start" maxW={372} k={warn} rc="ch-b6" />
-  </Card>
-);
-/** Short strokes where the two edges meet. */
-export const Clash: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) =>
+/** A note stuck to the right of the written lines, covering none of them: what has changed since the list was printed. */
+const NOTE = ['A RULE WITH', 'NO PENALTY', 'OF ITS OWN:'];
+export const WarningNote: React.FC<{k: number}> = ({k}) =>
   k <= 0.01 ? null : (
-    <g transform={`translate(${x} ${y})`} stroke={C4.red} strokeWidth={11} strokeLinecap="round">
-      {[-74, -90, -106, 74, 90, 106].map((a) => {
-        const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180);
-        const r0 = 64, r1 = 64 + 40 * EASE.out(Math.min(1, k));
-        return <path key={a} d={`M ${(c * r0).toFixed(1)} ${(s * r0).toFixed(1)} L ${(c * r1).toFixed(1)} ${(s * r1).toFixed(1)}`} />;
-      })}
+    <g transform={`translate(${(880 + (1 - k) * 380).toFixed(1)} 850) rotate(${(1.6 + (1 - k) * 9).toFixed(2)})`}>
+      <rect x={-119} y={-222} width={250} height={464} rx={6} fill="rgba(22,21,22,0.24)" />
+      <rect x={-125} y={-230} width={250} height={464} rx={6} fill="#FFE08A" {...S} strokeWidth={5} />
+      <rect x={-56} y={-252} width={112} height={42} fill="#F3EDDC" opacity={0.92} stroke={INK} strokeWidth={3} />
+      <T x={-107} y={-164} t="SINCE" size={34} anchor="start" maxW={214} rc="ch-n0" />
+      <T x={-107} y={-122} t="15 AUG 2026" size={36} anchor="start" maxW={214} rc="ch-n6" />
+      <path d="M -107 -100 H 107" stroke={INK} strokeWidth={4} />
+      {NOTE.map((t, i) => <T key={t} x={-107} y={-50 + i * 44} t={t} size={36} anchor="start" maxW={214} rc={`ch-n${i + 1}`} />)}
+      <T x={-107} y={122} t="WARNING" size={48} face="head" anchor="start" fill="#B4210F" maxW={214} rc="ch-n4" />
+      <T x={-107} y={176} t="FIRST" size={48} face="head" anchor="start" fill="#B4210F" maxW={214} rc="ch-n5" />
     </g>
   );
