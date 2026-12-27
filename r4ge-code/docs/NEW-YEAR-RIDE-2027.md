@@ -30,7 +30,7 @@ Voice: the Captain (Sarvam `aditya`). In the third line the take says "we are he
 ## Shots
 | Time (s) | Picture | On screen |
 |---|---|---|
-| 0.0–0.7 | Close-up: the chin strap of the Captain's red helmet goes through its buckle, three pulls, three clicks; cold breath | |
+| 0.0–0.7 | Head and shoulders of the Captain, the whole helmet in the frame, no neck showing, his own jacket with the red R4GE badge (client's notes); he pulls the chin strap through its buckle, three pulls, three clicks; cold breath | |
 | 0.7–1.5 | The dash wakes up: 5:41, neutral, full tank, starter | |
 | 1.5–5.5 | Low front view, slow push: the engine catches, the headlight cuts the mist, then one lamp after another behind | captions |
 | 5.5–6.2 | Close-up: Classic Guy pulls the wrist strap of a glove tight | captions |

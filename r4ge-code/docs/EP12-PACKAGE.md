@@ -2,7 +2,7 @@
 
 A checkpoint argument, then what the law says, then the argument again with everybody calmer. Dialogue, storyboard and research: `docs/SCRIPT-EP12.md`. Brief: `docs/EP12-BRIEF.md`. Research data: `research/ep12/`.
 
-State: HALF-SIZE PREVIEW, 26 December 2026. The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. After the first preview the client asked for a polite Captain, a final verdict and the safe way to use an intercom; the second cut (eight new lines, five cut; `docs/SCRIPT-EP12.md`) was approved with "Go". No full-quality render before the client's yes to its preview. The officer's voice is a first choice (Sarvam `gokul`); the client has not asked for another.
+State: DELIVERED in full quality, 27 December 2026 (second cut; the client: "Render Episode 12 in full quality"). The client approved the dialogue ("Yes, record the Episode 12 voices"), described the officer ("a typical indian trafic police wearing white half face helmet and googles with a moustache visible") and asked for several agents at once. After the first preview the client asked for a polite Captain, a final verdict and the safe way to use an intercom; the second cut (eight new lines, five cut; `docs/SCRIPT-EP12.md`) was approved with "Go". No full-quality render before the client's yes to its preview. The officer's voice is a first choice (Sarvam `gokul`); the client has not asked for another.
 Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cover `Ep12Cover`.
 
 ## Before posting
@@ -29,6 +29,12 @@ Composition `Episode12`; sound alone `Episode12Audio` (`bgm` true or false); cov
 | 11 | `summary` | 2:45.3 | Two still cards under the last line: the uses with their classes, then the safe-use checklist to save; the series outro |
 
 Decided while building: buying is labelled NO BAN FOUND, not ALLOWED, so that it does not contradict SOLD ≠ ALLOWED; "switched off" is NO RULE FOUND as in the research; the version without music keeps R15 Guy's song, because the story needs it.
+
+## Checks on the full-quality film (27 December 2026)
+- 1080x1920, 30 fps, 5,348 frames (2:58.3), no blank frames; contact sheet of the whole film looked at.
+- Sound: -14.1 LUFS, peak -2.4 dBFS (without music -14.0 / -2.5). Lowest voice above everything else 8.2 dB (`a1_switch`), median 12.0 dB.
+- Files: `out/R4GE-Code-Ep12.mp4`, `-no-music.mp4`, `.srt`, `-cover.png`, and `-1080p-light.mp4` (98 MB, same size and length, easier to open on a phone).
+- Not done by a person: listening to the voices and the music, the map outline against an official sheet, a legal read.
 
 ## Checks on the second cut's half-size preview (26 December 2026)
 - Layout check on every changed scene (every 15th frame from 0:59.9 to the end): 0 failures, 0 warnings after one fix (a camera move in `roast` still had the old scene's length and crashed the last 1.5 s). The scenes before that are the first cut's.
