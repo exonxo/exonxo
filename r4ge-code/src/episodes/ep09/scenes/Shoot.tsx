@@ -516,7 +516,7 @@ export const RideStop: React.FC = () => {
     const l = f - (C2.from - 4), him = io(f, C5.from - 6, C5.from + 6), nod = Math.sin(Math.PI * ramp(f, C2.end - 34, C2.end - 14));
     const zig = f > C5.from + 10 ? 0.22 * Math.sin((f - C5.from - 10) / 3.2) : 0; // his head goes left, right, left, right with the words
     return (
-      <Focus s={mix(mix(2.2, 2.3, ramp(l, 0, C2.len)), 1.86, him)} px={mix(800, 800, him)} py={mix(1250, 1330, him)} cy={mix(1195, 1090, him)}>
+      <Focus s={mix(mix(2.2, 2.3, ramp(l, 0, C2.len)), 1.92, him)} px={800} py={mix(1250, 1330, him)} cy={mix(1195, 830, him)}>
         <Stage f={f} bikes={false} items={[...five, seatedR15(f, sl.x, 1, 1, [-0.4 * him, 0.5 * (1 - him)], 1 - 0.5 * him),
           ...crowd({turn: mix(-0.5, 0.15, him) + zig, tilt: mix(-2, 0, him) + 20 * zig, pitch: 0.25 * him}, {turn: mix(mix(0.2, 0.5, io(l, 4, 14)), -0.1, him), tilt: 0, pitch: 0.24 * nod + 0.15 * him})]} />
       </Focus>

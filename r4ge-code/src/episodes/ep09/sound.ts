@@ -96,7 +96,7 @@ export const SFX_CUES: SfxCue[] = [
   // 5. he rolls in last
   sfx('ep08_pop_c', L('ride', STOP_CUES.drop) - 4, 0.4), sfx('engine_stop_settle', L('ride', STOP_CUES.stopped), 0.4), sfx('ep09_stand', L('ride', STOP_CUES.stopped) + 6, 0.4),
   // 6. the reflector, her one photo
-  sfx('whoosh_short', L('shoot', SHOOT_CUES.handed) - 6, 0.2), ...SHUTTERS.map((k) => sfx('camera_shutter', L('shoot', k), 0.4)), sfx('ep08_send', b('shoot', 'y17_posted') + 4, 0.3), sfx('notification_ping', L('shoot', BUZZ_AT), 0.4), sfx('tick_typing', L('shoot', POST_AT) + 2, 0.24, {duration: LIKES_AT - POST_AT - 2}), sfx('soft_chime', L('shoot', LIKES_AT), 0.18, {duration: 12}), sfx('ep09_steps', b('shoot', 'still') + 2, 0.3),
+  sfx('whoosh_short', L('shoot', SHOOT_CUES.handed) - 6, 0.2), ...SHUTTERS.map((k) => sfx('camera_shutter', L('shoot', k), 0.4)), sfx('ep08_send', b('shoot', 'y17_posted') + 4, 0.24), sfx('notification_ping', L('shoot', BUZZ_AT), 0.4), sfx('tick_typing', L('shoot', POST_AT) + 2, 0.24, {duration: LIKES_AT - POST_AT - 2}), sfx('soft_chime', L('shoot', LIKES_AT), 0.18, {duration: 12}), sfx('ep09_steps', b('shoot', 'still') + 2, 0.3),
   // 7. three chais down, three chais slid away
   ...CHAI_LAND.map((f) => sfx('tea_clink', L('concierge', f), 0.36)), ...SLIDE_AT.map((f) => sfx('ep09_plate', L('concierge', f), 0.34)),
   // 8. the tissue, the rant, the service
