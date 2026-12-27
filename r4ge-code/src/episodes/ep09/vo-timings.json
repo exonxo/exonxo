@@ -936,41 +936,6 @@
    "matchScore": 0.968
   },
   {
-   "id": "e9_r06_twice",
-   "file": "audio/vo/e9_r06_twice.wav",
-   "durationSec": 1.69,
-   "durationFrames": 51,
-   "words": [
-    {
-     "text": "SHE",
-     "startSec": 0.02,
-     "endSec": 0.11
-    },
-    {
-     "text": "WAITED",
-     "startSec": 0.11,
-     "endSec": 0.47
-    },
-    {
-     "text": "FOR",
-     "startSec": 0.47,
-     "endSec": 0.725
-    },
-    {
-     "text": "ME.",
-     "startSec": 0.725,
-     "endSec": 0.96
-    },
-    {
-     "text": "TWICE.",
-     "startSec": 1.12,
-     "endSec": 1.65
-    }
-   ],
-   "whisperText": "She waited for me, twice.",
-   "matchScore": 1.0
-  },
-  {
    "id": "e9_c02_sweep",
    "file": "audio/vo/e9_c02_sweep.wav",
    "durationSec": 3.05,

@@ -34,9 +34,9 @@ const STEPS: Record<SceneKey, Step[]> = {
   // except the freeze after the call. Messages in the chat are SPOKEN by their senders.
   // Sixth cut (client, 27 December 2026): a dramatic opening before the chat, a hero entry, hearts on the visors.
   // The Captain alone in a storm, the phone, her text (spoken by her), "Oh no." Slowed down (client: "starting is too fast"): no flash-forward, no time card
-  night: [{beat: 'buzz', len: 80}, {line: 'e9_h01_join', gap: 10}, {beat: 'hold', len: 10}, {beat: 'push', len: 22}, {line: 'e9_h02_ohno', gap: 0}, {beat: 'thunder', len: 28}],
+  night: [{beat: 'buzz', len: 86}, {line: 'e9_h01_join', gap: 10}, {beat: 'hold', len: 16}, {beat: 'push', len: 22}, {line: 'e9_h02_ohno', gap: 0}, {beat: 'thunder', len: 28}],
   // 0. The notice in the chat; then each reply is heard over its sender's own midnight; a cheer; cut dead for the Captain
-  chat: [{beat: 'idle', len: 10}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 12}, {line: 'e9_k00_wedding', gap: 12}, {line: 'e9_l00_here', gap: 10}, {beat: 'party', len: 42}, {line: 'e9_c00b_saturday', gap: 0}, {beat: 'beat', len: 7}],
+  chat: [{beat: 'idle', len: 10}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 18}, {line: 'e9_k00_wedding', gap: 18}, {line: 'e9_l00_here', gap: 17}, {beat: 'party', len: 42}, {line: 'e9_c00b_saturday', gap: 0}, {beat: 'beat', len: 7}],
   // 1. 5:00 AM: Latif asleep on his bike
   meet: [{beat: 'card', len: 40}, {beat: 'first', len: 24}, {beat: 'cap', len: 36}, {line: 'e9_c03_before', gap: 0}, {line: 'e9_p01_ontime', gap: 8}, {beat: 'others', len: 40}, {beat: 'wait', len: 32},
     {beat: 'engine', len: 22}, {line: 'e9_r11_her', gap: 0}, {beat: 'milk', len: 36}, {line: 'e9_p13_milkman', gap: 0}, {beat: 'sag', len: 14}],
@@ -48,7 +48,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {beat: 'tyre', len: 24}, {line: 'e9_p03_chain', gap: 6}, {beat: 'glance', len: 22}],
   // 5. The ride: "stay behind me", five set-ups, he arrives last
   ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 24}, {beat: 'r1', len: 56}, {beat: 'stop', len: 40},
-    {beat: 'last', len: 34}, {line: 'e9_r06_twice', gap: 0}, {line: 'e9_c02_sweep', gap: 10}, {beat: 'react', len: 16}],
+    {beat: 'last', len: 34}, {beat: 'late', len: 30}, {line: 'e9_c02_sweep', gap: 0}, {beat: 'react', len: 16}],
   // 6. The photo: she hands him the reflector and shoots the bike herself
   shoot: [{beat: 'park', len: 12}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y17_posted', gap: 0},
     {beat: 'buzz', len: 58}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],

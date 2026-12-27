@@ -21,6 +21,8 @@ Corrected: the Captain says "reporting time, five thirty sharp", but the meetup 
 
 Client on the first preview: "Starting is too fast". The flash-forward to Priya and the "Earlier that night" card (2.5 s and 1.3 s, our additions) are gone, which also keeps her entry unspoiled; their time went to the storm and to the gaps between the chat replies. Rule: open on one place and one person; no shot under about a second and a half in the first ten seconds.
 
+Client, second preview: "Drop the she waited for me twice line". `e9_r06_twice` is out; he still rolls in last, one silent second (`ride.late`: he looks at her, his head drops), then the Captain's "Priya, you're sweep from now on." The time went to the opening.
+
 New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
 The real rider must see THIS version, not only the fifth cut, and say yes in writing.
 

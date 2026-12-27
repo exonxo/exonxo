@@ -434,8 +434,8 @@ const ORDER_IN: Who9[] = ['CAPTAIN', 'PRIYA', 'CREATOR', 'LATIF', 'PLAN'];
 /** Cue frames for the sound map (ride-scene frames): his engine arrives and stops; his helmet drops. */
 export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 24, drop: bt('ride', 'react').from + 3};
 const R_ = {
-  ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'r06_twice'), C2: bt('ride', 'c02_sweep'), RE: bt('ride', 'react'),
-  YOU: w('ride', 'c02_sweep', 'YOU'), SWEEP: w('ride', 'c02_sweep', 'SWEEP'), TW: w('ride', 'r06_twice', 'TWICE'),
+  ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'late'), C2: bt('ride', 'c02_sweep'), RE: bt('ride', 'react'),
+  YOU: w('ride', 'c02_sweep', 'YOU'), SWEEP: w('ride', 'c02_sweep', 'SWEEP'), TW: bt('ride', 'late').from + 12,
 };
 /** Captain at the stop: the watch while they wait for him; down as he arrives; an open hand to her from "you're" to "from now on". */
 const K_CAP_STOP: Key[] = [{at: 0, pose: 'idle'}, {at: R_.LA.from + 3, pose: 'watch'}, {at: R_.LA.from + 28, pose: 'idle'}, {at: R_.YOU - 5, pose: 'offer'}, {at: R_.SWEEP + 26, pose: 'idle'}];
@@ -521,7 +521,7 @@ export const RideStop: React.FC = () => {
       </Focus>
     );
   }
-  // him, in front, on his bike, a boot on the ground: "She waited for me. Twice." Later the word "sweep" lands on him too
+  // him, in front, on his bike, a boot on the ground: he looks at her, off her bike long ago; his head drops. No words (client cut the line). Later the word "sweep" lands on him too
   const late = f >= SWEEP - 2;
   const drop = io(f, RE.from + 1, RE.from + 10);
   const sad = late ? 0.5 + 0.5 * drop : 0.5 + 0.5 * io(f, TW - 3, TW + 6);
