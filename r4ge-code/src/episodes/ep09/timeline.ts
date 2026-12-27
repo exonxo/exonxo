@@ -39,7 +39,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   night: [{beat: 'card', len: 38}, {beat: 'buzz', len: 30}, {line: 'e9_h01_join', gap: 6}, {beat: 'push', len: 10}, {line: 'e9_h02_ohno', gap: 0}, {beat: 'thunder', len: 12}],
   // 0. The notice in the chat; then each reply is heard over its sender's own midnight; a cheer; cut dead for the Captain
   chat: [{beat: 'idle', len: 4}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 4}, {line: 'e9_k00_wedding', gap: 5}, {line: 'e9_l00_here', gap: 4}, {beat: 'party', len: 42}, {line: 'e9_c00b_saturday', gap: 0}, {beat: 'beat', len: 4}],
-  // 1. 5:30 AM: Latif asleep on his bike
+  // 1. 5:00 AM: Latif asleep on his bike
   meet: [{beat: 'card', len: 40}, {beat: 'first', len: 24}, {beat: 'cap', len: 36}, {line: 'e9_c03_before', gap: 0}, {line: 'e9_p01_ontime', gap: 8}, {beat: 'others', len: 40}, {beat: 'wait', len: 32},
     {beat: 'engine', len: 22}, {line: 'e9_r11_her', gap: 0}, {beat: 'milk', len: 36}, {line: 'e9_p13_milkman', gap: 0}, {beat: 'sag', len: 14}],
   // 2. The arrival (kept from the first cut, tightened), the two new lines, the title

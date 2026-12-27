@@ -16,7 +16,7 @@ import {VisorHearts} from './heroHearts';
 import {Focus, FrameSvg, Parked, Place, Stander, bt, mix, useSF, w, type Act} from './common';
 
 /**
- * Ep09 scenes 1b to 3 at the Kolkata meetup point: 5:30 AM, the arrival, the "special connection".
+ * Ep09 scenes 1b to 3 at the Kolkata meetup point: 5:00 AM, the arrival, the "special connection".
  *
  * One world for all three. The six bikes stand in one angled line at the far kerb, facing right, leader first
  * (index = riding order: Captain, Priya, R15 rider, Creator, Latif, Classic). The riders stand on the near side of
@@ -146,7 +146,7 @@ const steps = (f: number, a: number, b: number, p: Pt, q: Pt): {p: Pt; sway?: RF
 };
 const only = (people: Person[], drop: Who9[] = []) => people.filter((p) => !drop.includes(p.who));
 
-/* ================================================================== 1b. 5:30 AM ================================================================== */
+/* ================================================================== 1b. 5:00 AM ================================================================== */
 /** where Latif stands (the same mark in the arrival scene) */
 const H_LATIF: Pt = {x: 335, y: 1502};
 const MB = (b: string) => bt('meet', b);
@@ -227,8 +227,8 @@ export const MeetScene: React.FC = () => {
   const cardOut = 1 - ramp(f, 68, 74);
   const card = (
     <FrameSvg>
-      <Pill x={540} y={330} t="5:30 AM" size={96} face="head" bg={C4.ink} k={pk(f, 3, 6) * cardOut} rc="m9-t" />
-      <Pill x={540} y={452} t="REPORTING TIME: 6:00 AM" size={40} face="head" bg={C4.red} k={pk(f, 9, 6) * cardOut} rc="m9-r" />
+      <Pill x={540} y={330} t="5:00 AM" size={96} face="head" bg={C4.ink} k={pk(f, 3, 6) * cardOut} rc="m9-t" />
+      <Pill x={540} y={452} t="REPORTING TIME: 5:30 AM" size={40} face="head" bg={C4.red} k={pk(f, 9, 6) * cardOut} rc="m9-r" />
     </FrameSvg>
   );
   /* ---- what the three do with an engine that is not hers: snap, follow the moped across, droop, sag ---- */

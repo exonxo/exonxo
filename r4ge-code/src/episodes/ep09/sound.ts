@@ -46,7 +46,7 @@ export const MUSIC: MusicCue[] = [
   // 0. the notice, then three midnights: the theme under them; the party beat for the cheer; dead for "Latif? Is that really you?"
   funk(b('chat', 'c00_notice') + 6, L('chat', PARTY_AT), 0, 0.26, 4),
   cue('ep09_party', L('chat', PARTY_AT), b('chat', 'c00b_saturday') - 1, 0.62, {fadeIn: 0, duck: 1}),
-  // 1. 5:30 AM: only birds until the roast is done; the theme comes in as he wakes
+  // 1. 5:00 AM: only birds until the roast is done; the theme comes in as he wakes
   funk(b('meet', 'others'), b('meet', 'engine') - 2, 8, 0.24, 4),
   funk(b('meet', 'sag'), b('arrival', 'approach') + 6, 10, 0.22, 3, 5),
   // 2. she arrives: the hero theme swells out of the birds and drops on the second shot; cut for her first word; the theme under the talk, cut for "Unread messages don't count."
@@ -87,7 +87,7 @@ export const SFX_CUES: SfxCue[] = [
   ...HERO_CUTS.slice(1).map((f) => sfx('whoosh_long', L('arrival', b0('arrival', 'hero') + f) - 8, 0.2)), sfx('soft_chime', L('arrival', b0('arrival', 'hero') + GLEAM_AT), 0.2),
   // 0. each spoken message pops
   ...POPS.map((f, i) => sfx(POP[i % 4], Math.max(0, f - 2), 0.34)),
-  // 1. 5:30 AM
+  // 1. 5:00 AM
   sfx('dry_percussion_hit', S.meet.from, 0.4), sfx('motorcycle_arrival', Math.max(S.meet.from, L('meet', ARRIVE_AT[0]) - 40), 0.4, {duration: 60}), sfx('ep09_stand', L('meet', ARRIVE_AT[0]) + 6, 0.4), sfx('engine_rev_r15', L('meet', ARRIVE_AT[2]) - 24, 0.34, {duration: 34}), sfx('ep09_stand', L('meet', ARRIVE_AT[3]) + 4, 0.36),
   sfx('engine_idle_single', b('meet', 'engine'), 0.4, {duration: 22}), sfx('dry_percussion_hit', L('meet', SNAP_AT), 0.4), sfx('engine_passby', L('meet', MOPED_AT[0]) - 4, 0.34, {duration: MOPED_AT[1] - MOPED_AT[0] + 16}), sfx('descending_tone', b('meet', 'sag'), 0.2),
   sfx('whoosh_short', L('arrival', TAKE_AT) - 3, 0.3), 

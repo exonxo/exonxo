@@ -56,7 +56,7 @@ export const ChatOpen: React.FC = () => {
   const chat = (
     <AbsoluteFill>
       <ChatGround />
-      <FrameSvg><Feed f={f} msgs={MSGS} top={400} bottom={1340} /></FrameSvg>
+      <FrameSvg><Feed f={f} msgs={MSGS} top={400} bottom={1292} /></FrameSvg>
       <ChatHeader sub="42 MEMBERS" />
     </AbsoluteFill>
   );

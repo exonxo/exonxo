@@ -18,6 +18,8 @@ The client asked for a dramatic hook before the chat, a funnier line for the pho
 | `arrival` | `hero` beat: silhouette in the sun, colours arrive, the sunrise slides over her visor. The hearts are ON the men's visors, never eyes behind them (`visorArt` prop of `RiderFront`) |
 | Cut to pay for it | "Which is her good side?", the forty-minutes chai story (the Classic rider's silent sip is now the punchline), "Storage full.", the aerial riding shot, parts of the wait at the meetup |
 
+Corrected: the Captain says "reporting time, five thirty sharp", but the meetup card said 6:00 AM (also in the delivered fifth cut). The card is now 5:00 AM, reporting time 5:30 AM, so Latif is half an hour early.
+
 New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
 The real rider must see THIS version, not only the fifth cut, and say yes in writing.
 
