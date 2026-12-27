@@ -48,7 +48,7 @@ Voice: the Captain (Sarvam `aditya`). In the third line the take says "we are he
 
 The pictures follow the ride's own rules: helmets fastened and full gear on everyone, a full tank on the dash, a staggered group with clear gaps, calm speed, headlights on. Nobody raises a fist.
 
-VIIKAARA's riders are four ordinary riders in plain gear on plain bikes: no lettering, no logo and no colours of theirs. Their logo is used once, small, in the credit on end card 1. The file is `public/nyr27-local/viikaara-logo.png`; it is their mark, so it is kept out of this public repository. If the file is missing, the card shows the name in plain type.
+VIIKAARA's leader (V1, `kit/leads.tsx` + `kit/rider.ts`) is drawn after a picture the client supplied: matt black helmet, orange and lime mirror visor, round-lens camera on the chin, comms unit on their left, black body armour, wide belt, yellow armband on the left arm. They ride a black Pulsar N160 with yellow daytime strips (`views/n1603d.tsx`; shape and sizes checked against the maker's brochure; no badges, blank plate). The other three are ordinary riders in plain gear on plain bikes: no lettering, no logo and no colours of theirs. **One exception to "no logo on riders":** the leader's armband carries VIIKAARA's emblem, cut from the client's own logo file, never redrawn (`public/nyr27-local/viikaara-emblem-black.png`, not in the repository; without it the band is plain yellow). Their full logo is used once, small, in the credit on end card 1. The file is `public/nyr27-local/viikaara-logo.png`; it is their mark, so it is kept out of this public repository. If the file is missing, the card shows the name in plain type.
 
 ## Facts and where they come from
 | Fact | Source |

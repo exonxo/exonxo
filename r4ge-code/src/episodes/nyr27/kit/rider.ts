@@ -3,30 +3,34 @@ import {CAPTAIN, CHAPRII, CREATOR, HUNTER, LATIF, PLAN, RIDER_ADV, RIDER_CLASSIC
 import {bikeFrame, bikePoint, type ChaseSample} from '../../../components/corner/road/ChaseRider';
 import {H, W, groundPath, project, toCamera, type RoadCam, type WorldPoint} from '../../../components/corner/road/camera';
 import {drawFast, type FastPart, type M34} from '../../../components/corner/road/fastModel';
-import {headCentre, riderBody} from '../../../components/corner/road/riderBody';
+import {headCentre, riderBody, sheetOf, torsoOf} from '../../../components/corner/road/riderBody';
 import {SEATING, WHO, blob, clamp, cloth, lerp3, rad, shade, tube, type ChaseWho} from '../../../components/corner/road/riderParts';
 import {INK} from '../../../components/moto/ink';
 import {BIKE_MODELS} from '../../../components/moto/views/BikeView';
 import {loft, mapMesh} from '../../../components/moto/views/mesh';
 import {matte, type Mark, type Mat} from '../../../components/moto/views/Model';
 import {a3, m3, n3, s3, type P3} from '../../../components/signals/cam';
+import {FIT, HEAD_AT, leadSvg} from './leads';
 import type {Grade} from './light';
 
 /**
  * Every rider of the film on their bike, from any side, in any light: the solid riders of the group-ride kit (Ep07)
  * with what this film needs on top: feet that come down when the bike stands, a helmet that nods, a colour grade for
  * the dark morning and the golden one, a rim of light, and four guest riders. R4GE's crew wear their own looks and
- * paint, unchanged. The guests (VIIKAARA) use the same bodies in plain gear and plain paint: no lettering, no logo,
- * no colours of theirs are known. Metres on the road, cm on the bike (+x the rider's right, +y down, +z forward).
+ * paint, unchanged. The guests (VIIKAARA) use the same bodies in plain gear and plain paint. Their leader V1 is dressed
+ * after the client's photo (see leads.tsx); in front views from close up both leaders get their detailed drawing (`front`). Metres on the road, cm on the bike (+x the rider's right, +y down, +z forward).
  */
 export type Who = 'CAPTAIN' | 'PLAN' | 'CHAPRII' | 'CREATOR' | 'LATIF' | 'HUNTER' | 'V1' | 'V2' | 'V3' | 'V4';
 type Paint = {from: [string, string]; to: [string, string, string]}[];
-type Dress = {body: ChaseWho; look: RiderLook; /** parts of that body left off */ off?: RegExp; paint?: Paint; /** single colours of decals */ dye?: Record<string, string>; limb: number};
+type Dress = {body: ChaseWho; look: RiderLook; /** parts of that body left off */ off?: RegExp; paint?: Paint; /** single colours of decals */ dye?: Record<string, string>; /** other material for a part of the body */ skin?: Record<string, Mat>; limb: number};
 const own = (body: ChaseWho, look: RiderLook, limb: number): Dress => ({body, look, limb});
+/** VIIKAARA's leader: all black, grey armour, sunset mirror visor */
+const LEAD: RiderLook = {...RIDER_SPEED, helmet: {...RIDER_SPEED.helmet, base: '#1B1D23', accent: '#2A2D35', stripe: undefined}, jacket: {base: '#16181D', panel: '#2F333C', trim: '#202329'}, pants: '#15171C', boots: {base: '#111216', accent: '#3A3E48'}, gloves: {base: '#15171C', knuckle: '#3A3E48'}};
+const MIRROR = {hVisor: matte('#CF4A2E', '#E2702F', '#D9B62B'), hSky: matte('#B9C23A', '#B9C23A', '#9ED8B4'), hGlint: matte('#F0B392', '#F0B392', '#F0B392')};
 const CAST: Record<Who, Dress> = {
   CAPTAIN: own('CAPTAIN', CAPTAIN, 1.06), PLAN: own('PLAN', PLAN, 1.06), CHAPRII: own('CHAPRII', CHAPRII, 0.88), CREATOR: own('CREATOR', CREATOR, 0.9), LATIF: own('LATIF', LATIF, 0.97), HUNTER: own('HUNTER', HUNTER, 0.96),
   // the guests: four ordinary riders on four ordinary bikes
-  V1: {body: 'LATIF', look: RIDER_SPEED, limb: 0.97, off: /^(rHood|rPack|sR|sL|hStripe)/, paint: [{from: ['#18191C', '#26282C'], to: ['#7E1F22', '#A62C2C', '#E08A7C']}], dye: {'#F2C230': '#E7E2D6', '#8A6A10': '#8C8878'}},
+  V1: {body: 'GUEST', look: LEAD, skin: MIRROR, limb: 0.96, off: /^(p(Strip|Side|Pipe)|hStripe)/},
   V2: {body: 'CREATOR', look: RIDER_ADV, limb: 0.94, off: /^(rPack|rTripod|sR|sL|cMount|cBody)/, paint: [{from: ['#101113', '#1B1C1F'], to: ['#B9BCBC', '#DADCDA', '#F4F6F6']}, {from: ['#1E1F22', '#3A3C41'], to: ['#6D7478', '#8E9599', '#B9BFC2']}]},
   V3: {body: 'PLAN', look: RIDER_CLASSIC, limb: 1.02, off: /^(rPouch|hStrap|hChinBand)/, paint: [{from: ['#1C3026', '#2F4A3A'], to: ['#22344E', '#34507A', '#87A4C8']}]},
   V4: {body: 'HUNTER', look: {...RIDER_TOUR, pants: '#2A2D33'}, limb: 0.96, off: /^(hX|rHood)/, paint: [{from: ['#A81615', '#D0211C'], to: ['#8F8A7C', '#B9B3A2', '#E6E1D2']}], dye: {'#D0211C': '#B9B3A2', '#A81615': '#8F8A7C'}},
@@ -41,6 +45,7 @@ export type Sample = ChaseSample & {
   /** 0..1 feet off the pegs and flat on the ground */ feet?: number;
   /** shoulders up, 0..1 */ shrug?: number;
   /** headlamp on (default true) */ lamp?: boolean;
+  /** a leader seen from the front, close up: torso, arms and helmet are the detailed drawing */ front?: boolean;
   /** brightness of the whole rider, 1 = as graded (a rider still in the dark) */ dim?: number;
 };
 export type Drawn = {svg: string; depth: number; /** px per metre */ scale: number; ground: [number, number]; head: [number, number]; lampAt: [number, number]; /** how squarely the headlamp faces the lens, −1..1 */ facing: number; tailAt: [number, number]; lamp: boolean};
@@ -89,7 +94,29 @@ const legs = (who: Who, feet: number, footLift: number): FastPart[] => {
   });
   return out;
 };
-const HEADISH = /^(h[A-Z]|rHelmet$|c(Mount|Body)$)/, LEG = /^r(Thigh|Shin|Shaft|Boot|Sole|Knee|Slider)/;
+/** what V1 wears over the jacket: chest and back plates, shoulder and elbow cups, belt, chin camera, yellow armband */
+const armour = (body: FastPart[], stiff: number, yaw: number): FastPart[] => {
+  const T = torsoOf('GUEST', stiff * 3.2, stiff * 4.5), out: FastPart[] = [], mid = T.map([0, -112, 47]), plate = cloth('#3A3E48'), dark = cloth('#23262D');
+  const add = (p: Omit<FastPart, 'seg'>) => { out.push({seg: 'mid', live: true, ...p}); };
+  const sheet = (id: string, t0: number, t1: number, y0: number, y1: number, mat: Mat, off: number, bias: number, marks?: Mark[]) => add({id, at: mid, bias, mat, edge: 0.5, marks, mesh: sheetOf([0, 1, 2, 3, 4].map((i) => y0 + ((y1 - y0) * i) / 4).map((y) => [0, 1, 2, 3, 4].map((j) => T.pt(t0 + ((t1 - t0) * j) / 4, y, off))), mid)});
+  const seam = (pts: [number, number][], c: string, w: number): Mark => { const m = pts[pts.length >> 1]; return {pts: pts.map(([t, y]) => T.pt(t, y, 1.7)), n: s3(T.pt(m[0], m[1], 2), T.pt(m[0], m[1], 0)), open: true, round: true, c, w}; };
+  for (const [a, b] of [[52, 84], [96, 128]] as const) sheet('vChest' + a, a, b, -106, -134, plate, 1.4, 1.4, [seam([[a + 4, -131], [(a + b) / 2, -118], [b - 4, -131]], '#15171C', 1.1), seam([[a + 5, -112], [b - 5, -112]], '#15171C', 0.9), seam([[a + 5, -108.6], [b - 5, -108.6]], '#15171C', 0.9)]);
+  sheet('vSpine', 254, 286, -96, -136, plate, 1.8, 1.4, [-102, -109, -116, -123, -130].map((y) => seam([[257, y], [270, y + 1.6], [283, y]], '#15171C', 1)));
+  sheet('vBelt', 0, 360, -88, -97, dark, 0.8, 0.9);
+  const centre = (id: string): P3 | null => { const v = body.find((q) => q.id === id)?.mesh?.v; if (!v?.length) return null; const c: P3 = [0, 0, 0]; for (const q of v) { c[0] += q[0]; c[1] += q[1]; c[2] += q[2]; } return m3(c, 1 / v.length); };
+  for (const s of [1, -1]) {
+    const S = centre('rShould' + s), E = centre('rElbow' + s);
+    if (!S || !E) continue;
+    add({id: 'vShould' + s, bias: 3, mesh: blob(a3(S, [s * 0.8, -0.8, 0]), 7.6, 6.2, 7.6, 2.5, 6, 14), mat: plate, edge: 0.6});
+    add({id: 'vElbow' + s, bias: 2.4, mesh: blob(E, 5.6, 6, 5.6, 2.6, 5, 12), mat: plate, edge: 0.6});
+    if (s < 0) add({id: 'vBand', bias: 2.2, at: lerp3(S, E, 0.55), mesh: tube([lerp3(S, E, 0.4), lerp3(S, E, 0.66)], [6.9, 6.5], 14), mat: matte('#D9AE1E', '#D9AE1E', '#D9B62B'), edge: 0.6});
+  }
+  const hc = headCentre('GUEST'), Y = rad(yaw), h = (q: P3): P3 => [hc[0] + q[0] * Math.cos(Y) - q[2] * Math.sin(Y), hc[1] + 9 + q[1], hc[2] - 2 + q[0] * Math.sin(Y) + q[2] * Math.cos(Y)];
+  const ringAt = (r: number, z: number) => Array.from({length: 16}, (_, i): P3 => h([-1.4 + r * Math.cos((i / 8) * Math.PI), 2 + r * Math.sin((i / 8) * Math.PI), z]));
+  add({id: 'cBodyV', at: h([0, 1, 22]), bias: 5, mesh: mapMesh(blob([0, 1.6, 20.4], 4.8, 3.6, 2.8, 5, 6, 14), h), mat: dark, edge: 0.6, marks: [{pts: ringAt(3.6, 23.4), n: s3(h([0, 0, 1]), h([0, 0, 0])), round: true, fill: '#0B0C10', c: '#77808F', w: 0.6}, {pts: ringAt(1.3, 23.5), n: s3(h([0, 0, 1]), h([0, 0, 0])), round: true, fill: '#2C4A74'}]});
+  return out;
+};
+const HEADISH = /^(h[A-Z]|rHelmet$|c(Mount|Body|BodyV)$)/, LEG = /^r(Thigh|Shin|Shaft|Boot|Sole|Knee|Slider)/;
 
 /** One rider on their bike, projected through the road camera. */
 export const drawRider = (who: Who, s: Sample, cam: RoadCam, uid: string, light: Grade): Drawn => {
@@ -100,8 +127,11 @@ export const drawRider = (who: Who, s: Sample, cam: RoadCam, uid: string, light:
   const dir = (q: P3): P3 => { const y = q[1] * Math.cos(P) + q[2] * Math.sin(P), z = q[2] * Math.cos(P) - q[1] * Math.sin(P); return [q[0] * Math.cos(R) - y * Math.sin(R), q[0] * Math.sin(R) + y * Math.cos(R), z]; };
   const nod = (q: P3): P3 => a3(pivot, dir(s3(q, pivot)));
   const parts: FastPart[] = [...bikeParts(who, !!s.brakeLight, lamp)];
-  for (const p of body) {
+  const front = !!s.front && (who === 'CAPTAIN' || who === 'V1');
+  for (const p0 of who === 'V1' && !front ? [...body, ...armour(body, stiff, yaw)] : body) {
+    const p = d.skin?.[p0.id] ? {...p0, mat: d.skin[p0.id]} : p0;
     if (d.off?.test(p.id)) continue;
+    if (front && !/^r(Glove|Fingers|Knuckle|Cuff|Thigh|Shin|Shaft|Boot|Sole|Knee)/.test(p.id)) continue;
     // feet up on the pegs: riderBody's own legs; otherwise legs that can reach the ground
     if (LEG.test(p.id) && s.feet !== undefined) continue;
     if (!HEADISH.test(p.id) || (!P && !R)) { parts.push(p); continue; }
@@ -130,8 +160,15 @@ export const drawRider = (who: Who, s: Sample, cam: RoadCam, uid: string, light:
   const L0 = cm(seat.headLamp), L1 = cm([seat.headLamp[0], seat.headLamp[1], seat.headLamp[2] + 100]), dl = Math.hypot(...L0) || 1;
   const facing = -((L1[0] - L0[0]) * L0[0] + (L1[1] - L0[1]) * L0[1] + (L1[2] - L0[2]) * L0[2]) / dl;
   const ink = fog < 0.05 ? light.ink : light.gradeAt(1, fog)('#0D0D0D');
+  // the detailed leader stands behind their own bike; every colour passes through the same light
+  let lead = '';
+  if (front) {
+    const q = project(cam, bikePoint(id, s, hc)), u = (q.scale / 100) * FIT, top = q.y - HEAD_AT * u, [gx, gy, gz] = seat.grip, tone = light.gradeAt(s.dim ?? 1, fog);
+    const hand = (k: number): [number, number] => { const g1 = scr([k * gx, gy - 1.5, gz - 3]); return [(g1[0] - q.x) / u, (g1[1] - top) / u]; };
+    lead = `<clipPath id="${uid}lc"><rect x="-95" y="-235" width="190" height="${-seat.hipY + 73}"/></clipPath><g transform="translate(${q.x.toFixed(2)} ${top.toFixed(2)}) scale(${u.toFixed(5)})"><g clip-path="url(#${uid}lc)">${leadSvg(who as 'CAPTAIN' | 'V1', {a: hand(1), b: hand(-1), turn: clamp(yaw / 32, -1, 1)}).replace(/(?<!url\()#[0-9a-fA-F]{6}\b/g, (c) => tone(c.toUpperCase()))}</g></g>`;
+  }
   return {
-    svg: `<g transform="translate(${r.ox.toFixed(2)} ${r.oy.toFixed(2)}) scale(${r.k.toFixed(5)})" stroke-linejoin="round" stroke-linecap="round">${r.svg.split(`stroke="${INK}"`).join(`stroke="${ink}"`)}</g>`,
+    svg: `${lead}<g transform="translate(${r.ox.toFixed(2)} ${r.oy.toFixed(2)}) scale(${r.k.toFixed(5)})" stroke-linejoin="round" stroke-linecap="round">${r.svg.split(`stroke="${INK}"`).join(`stroke="${ink}"`)}</g>`,
     depth: g.depth, scale: g.scale, ground: [g.x, g.y], head: scr([hc[0], hc[1], hc[2]]), lampAt: scr(seat.headLamp), facing, tailAt: scr(seat.tailLamp), lamp,
   };
 };

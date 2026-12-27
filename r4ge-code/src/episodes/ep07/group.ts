@@ -22,6 +22,7 @@ const GEARS: Record<ChaseWho, {k: number[]; idle: number; up: number}> = {
   PRIYA: {k: [0, 4.9, 7.4, 9.9, 12.2], idle: 1500, up: 6800},
   HUNTER: {k: [0, 7.7, 12.0, 16.2, 20.3], idle: 1150, up: 3300},
   PLAN: {k: [0, 8.0, 12.4, 16.8, 21.2], idle: 1050, up: 3000},
+  GUEST: {k: [0, 7.7, 12.0, 16.2, 20.3], idle: 1150, up: 3300},
 };
 type Key = [t: number, kmh: number];
 const speedAt = (keys: Key[], t: number) => {

@@ -11,12 +11,13 @@ import {CLASSIC_AXIS, classicParts} from './classic3d';
 import {HIMALAYAN_AXIS, himalayanParts} from './himalayan3d';
 import {XPULSE_AXIS, xpulseParts} from './xpulse3d';
 import {HUNTER_AXIS, hunterParts} from './hunter3d';
+import {N160_AXIS, n160Parts} from './n1603d';
 import type {BikeLights} from './ronin3d';
 import type {Part, SteerAxis} from './Model';
 
 export type ViewBike = 'ronin' | 'r15' | 'cb350rs' | 'classic' | 'himalayan' | 'xpulse210' | 'hunter350';
 /** the solid model of each bike: its parts and the steering axis */
-export const BIKE_MODELS: Record<ViewBike, {parts: (l?: BikeLights) => Part[]; axis: SteerAxis}> = {
+export const BIKE_MODELS: Record<ViewBike | 'n160', {parts: (l?: BikeLights) => Part[]; axis: SteerAxis}> = {
   ronin: {parts: roninParts, axis: RONIN_AXIS},
   r15: {parts: r15Parts, axis: R15_AXIS},
   cb350rs: {parts: cb350rsParts, axis: CB350_AXIS},
@@ -24,6 +25,7 @@ export const BIKE_MODELS: Record<ViewBike, {parts: (l?: BikeLights) => Part[]; a
   himalayan: {parts: himalayanParts, axis: HIMALAYAN_AXIS},
   xpulse210: {parts: xpulseParts, axis: XPULSE_AXIS},
   hunter350: {parts: hunterParts, axis: HUNTER_AXIS},
+  n160: {parts: n160Parts, axis: N160_AXIS}, // road scenes only: no side drawing or sheet yet
 };
 export const BIKE_VIEWS = {
   front: {yaw: 180, pitch: 5},

@@ -8,7 +8,7 @@ import {sampleOf, type GroupRider} from '../group';
 import {B, lWordOf, type SceneKey} from '../timeline';
 
 export {Cam, Place, FrameSvg} from '../../ep01/scenes/common';
-export type Who = Exclude<ChaseWho, 'PRIYA'>;
+export type Who = Exclude<ChaseWho, 'PRIYA' | 'GUEST'>;
 export const LOOK: Record<Who, RiderLook> = {CAPTAIN, LATIF, CHAPRII, CREATOR, PLAN, HUNTER};
 export const BIKE_OF: Record<Who, {variant: BikeVariant; livery?: string}> = {
   CAPTAIN: {variant: 'ronin'}, LATIF: {variant: 'cb350rs'}, CHAPRII: {variant: 'r15'},

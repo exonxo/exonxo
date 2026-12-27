@@ -12,8 +12,8 @@ import type {Mark, Mat, Part, SteerAxis} from '../../moto/views/Model';
  * origin = rear tyre contact), so he is painted, sorted and leaned by the same renderer as the bike (moto/views/Model).
  * Helmet on, visor opaque, no eyes, full gear. No knee out: knees stay on the tank, body in line with the bike.
  */
-export type ChaseWho = 'LATIF' | 'CAPTAIN' | 'CHAPRII' | 'CREATOR' | 'PLAN' | 'HUNTER' | 'PRIYA';
-export type ChaseBike = 'cb350rs' | 'ronin' | 'r15' | 'himalayan' | 'classic' | 'hunter350';
+export type ChaseWho = 'LATIF' | 'CAPTAIN' | 'CHAPRII' | 'CREATOR' | 'PLAN' | 'HUNTER' | 'PRIYA' | 'GUEST';
+export type ChaseBike = 'cb350rs' | 'ronin' | 'r15' | 'himalayan' | 'classic' | 'hunter350' | 'n160';
 export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {
   LATIF: {look: LATIF, bike: 'cb350rs'},
   CAPTAIN: {look: CAPTAIN, bike: 'ronin'},
@@ -22,6 +22,7 @@ export const WHO: Record<ChaseWho, {look: RiderLook; bike: ChaseBike}> = {
   PLAN: {look: PLAN, bike: 'classic'},
   HUNTER: {look: HUNTER, bike: 'hunter350'},
   PRIYA: {look: PRIYA, bike: 'r15'}, // Ep09; her bike's paint is the `livery` of her GroupRiderDef
+  GUEST: {look: HUNTER, bike: 'n160'}, // New Year Ride 2027: a partner crew's leader, always dressed by the scene
 };
 
 /** where the rider meets each bike (cm) */
@@ -32,6 +33,7 @@ export const SEATING: Record<ChaseBike, {hipY: number; hipZ: number; grip: P3; k
   himalayan: {hipY: -89, hipZ: 43, grip: [38.5, -116.3, 99.6], knee: [20.5, -84, 82], ankle: [17.5, -46.5, 57], tailLamp: [0, -85.7, -26.8], headLamp: [0, -103, 140], foot: [18, -49.4, 50], wheelbase: 151},
   classic: {hipY: -87.5, hipZ: 38, grip: [34.5, -100, 89.6], knee: [19.5, -82, 76], ankle: [17, -37.5, 62], tailLamp: [0, -61.6, -43.4], headLamp: [0, -90, 127.6], foot: [17.5, -40.4, 55], wheelbase: 139},
   hunter350: {hipY: -88.5, hipZ: 39, grip: [30.5, -103.7, 91.6], knee: [19.5, -84.5, 77], ankle: [17, -43, 54], tailLamp: [0, -82.4, -17.8], headLamp: [0, -87.8, 128.6], foot: [17.5, -46.2, 46], wheelbase: 137},
+  n160: {hipY: -88.5, hipZ: 36, grip: [34, -103.8, 90], knee: [20.5, -85, 74], ankle: [17, -45.5, 50], tailLamp: [0, -91, -30], headLamp: [0, -80.4, 125], foot: [17.5, -48.4, 43], wheelbase: 134.8},
 };
 
 export type RiderPose = {

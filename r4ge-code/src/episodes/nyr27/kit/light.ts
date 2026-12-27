@@ -14,7 +14,9 @@ export type Grade = {
 const hex = (c: string) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const two = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
 /** lamps and lenses keep their own light */
-const LIT = new Set(['#FFF6D8', '#FFF7DD', '#FFE07A', '#E9F4FF', '#EAF6FF', '#FFF4DC', '#FF2A1F', '#FFD2CA', '#FF5A3C', '#FF3B2A', '#FFB81F']);
+const LIT = new Set(['#FFF6D8', '#FFF7DD', '#FFE07A', '#E9F4FF', '#EAF6FF', '#FFF4DC', '#FF2A1F', '#FFD2CA', '#FF5A3C', '#FF3B2A', '#FFB81F',
+  // the mirror visor and the armband of VIIKAARA's leader: already mixed for the night
+  '#B9C23A', '#D9B62B', '#E2702F', '#CF4A2E', '#E2703A', '#E09A2B', '#CFC233', '#8FB548', '#F0B392', '#9ED8B4', '#D9AE1E', '#FFC21A', '#FFF0B0']);
 const memo = new Map<string, Map<string, string>>();
 export const gradeBy = (key: string, mul: P3, add: P3, haze: string, fog: number) => {
   const h = hex(haze);

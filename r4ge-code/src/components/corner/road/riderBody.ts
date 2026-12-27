@@ -29,6 +29,7 @@ const BODY: Record<ChaseWho, Body> = {
   CREATOR: {sh: 0.92, w: 0.92, d: 0.9, limb: 0.9, torso: 1.02, tilt: -11, slump: 0.2, neck: 1.6},
   PLAN: {sh: 1.05, w: 1.08, d: 1.1, limb: 1.06, torso: 0.99, tilt: -10, slump: 0.1, neck: -0.8},
   HUNTER: {sh: 0.98, w: 0.96, d: 0.94, limb: 0.96, torso: 0.99, tilt: -7, slump: 0, neck: 0.4},
+  GUEST: {sh: 0.99, w: 0.95, d: 0.94, limb: 0.96, torso: 1, tilt: 2, slump: 0, neck: -1},
   PRIYA: {sh: 0.9, w: 0.9, d: 0.92, limb: 0.92, torso: 0.95, tilt: 16, slump: 0, neck: 0},
 };
 /** jacket rings from the seat up, about a hip at y −90, z 40 */
@@ -38,7 +39,7 @@ const ROWS: [y: number, z: number, rx: number, rz: number, n: number, shoulder: 
 ];
 
 /** a piece of a surface as its own thin shell, wound outward from `c` */
-const sheetOf = (rows: P3[][], c: P3): Mesh => {
+export const sheetOf = (rows: P3[][], c: P3): Mesh => {
   const m = gridMesh(rows, false, false, true);
   const f = m.f[Math.floor(m.f.length / 2)];
   let n: P3 = [0, 0, 0];
@@ -48,8 +49,8 @@ const sheetOf = (rows: P3[][], c: P3): Mesh => {
 };
 const range = (a: number, b: number, n: number) => Array.from({length: n + 1}, (_, i) => a + ((b - a) * i) / n);
 
-type Torso = {pt: (t: number, y: number, off?: number) => P3; map: (p: P3) => P3; rows: P3[][]};
-const torsoOf = (who: ChaseWho, up: number, back: number): Torso => {
+export type Torso = {pt: (t: number, y: number, off?: number) => P3; map: (p: P3) => P3; rows: P3[][]};
+export const torsoOf = (who: ChaseWho, up: number, back: number): Torso => {
   const b = BODY[who], seat = SEATING[WHO[who].bike];
   const a = rad(b.tilt), c = Math.cos(a), s = Math.sin(a);
   const bk = back - b.slump * 0;

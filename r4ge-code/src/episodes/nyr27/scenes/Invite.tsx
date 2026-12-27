@@ -14,7 +14,7 @@ import {CUT} from '../timeline';
  * Each bike follows its own curve to its slot; a bike in front has the place farther in, so no two paths cross.
  */
 type Seat = {who: Who; x: number; y: number; /** frame at which it stands */ t: number};
-const seats = (who: Who[], side: 1 | -1, t0: number): Seat[] => who.map((w, i) => ({who: w, x: side * [1.3, 2.45, 1.85, 3.0][i], y: [0, -0.35, -3.2, -3.7][i], t: t0 + i * 15}));
+const seats = (who: Who[], side: 1 | -1, t0: number): Seat[] => who.map((w, i) => ({who: w, x: side * [1.02, 2.3, 1.7, 2.95][i], y: [0, -0.35, -3.2, -3.7][i], t: t0 + i * 15}));
 const SEATS = [...seats(['CAPTAIN', 'PLAN', 'CHAPRII', 'CREATOR'], 1, 62), ...seats(['V1', 'V2', 'V3', 'V4'], -1, 66)];
 const V0 = 0.26, TAU = 34;
 const ride = ({x, y, t}: Seat, f: number, i: number): Sample => {
@@ -48,13 +48,13 @@ export const Invite: React.FC = () => {
   const a = f / wall, b = (f - wall) / (stop - wall), c = (f - stop) / 60;
   const cam = shot === 0 ? lookAt({x: 0.5 - a, y: 7.4}, 1.15 + 0.3 * a, {x: 0, y: -6, z: 2.45}, 1360, 180)
     : shot === 1 ? lookAt({x: -5.1 + 0.7 * b, y: 4.9 + 0.2 * b}, 0.5 + 0.08 * b, {x: 0.35, y: -0.7, z: 1.5}, 1330, 225)
-      : lookAt({x: 0, y: 5.6 - 0.8 * c}, 0.95, {x: 0, y: -1, z: 1.24}, 1500, 180);
+      : lookAt({x: 0, y: 5.0 - 0.45 * c}, 0.95, {x: 0, y: -1, z: 1.24}, 1500, 180);
   const free = freePlace(cam, 'nyf' + shot, shot === 2 ? 0.55 + 0.45 * ramp(f, stop + 4, stop + 20) : shot === 1 ? 0.4 * ramp(f, wall, wall + 30) : 0);
   return (
     <AbsoluteFill>
-      <Set3 cam={cam} mood="night" f={f + 300} open light={night({ro: 0.85})} riders={SEATS.map((s, i): [Who, Sample] => [s.who, ride(s, f, i)])} power={shot === 2 ? 0.62 : 0.8} near={shot === 0 ? 9 : 8} things={[free.cone]} flat={free.flat}
+      <Set3 cam={cam} mood="night" f={f + 300} open light={night({ro: 0.85})} riders={SEATS.map((s, i): [Who, Sample] => [s.who, {...ride(s, f, i), front: shot === 2}])} power={shot === 2 ? 0.62 : 0.8} near={shot === 0 ? 9 : 8} things={[free.cone]} flat={free.flat}
         mist={shot === 0 ? [{depth: 34, y: 1130, h: 120, o: 0.9, v: 0.9}, {depth: 16.5, y: 1200, h: 90, o: 0.5, v: -1.4}, {depth: 4, y: 1600, h: 130, o: 0.4, v: 2.4}] : [{depth: 30, y: 1060, h: 130, o: 0.9, v: 0.8}, {depth: 13.4, y: 1190, h: 90, o: 0.45, v: -1.2}, {depth: 3, y: 1620, h: 140, o: 0.42, v: 2.2}]}
-        out={(d) => shot === 2 ? <>{(['CAPTAIN', 'V1'] as const).map((n, i) => { const q = d[n]; return q ? <Breath key={n} x={q.head[0]} y={q.head[1] + 40} f={f - stop} at={[-10 + i * 16, 30 + i * 14]} s={0.85} vx={i ? -2.2 : 2.2} vy={-0.1} k={0.95} /> : null; })}</> : null}>
+        out={(d) => shot === 2 ? <>{(['CAPTAIN', 'V1'] as const).map((n, i) => { const q = d[n]; return q ? <Breath key={n} x={q.head[0]} y={q.head[1] + 40} f={f - stop} at={[-10 + i * 16, 30 + i * 14]} s={0.85} vx={i ? -2.2 : 2.2} vy={-0.1} k={0.45} /> : null; })}</> : null}>
         <Motes f={f} k={0.5} />
       </Set3>
       <Flash f={f} at={wall} k={0.35} len={6} y={1100} />
