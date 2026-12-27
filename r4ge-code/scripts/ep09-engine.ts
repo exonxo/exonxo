@@ -34,6 +34,11 @@ const at = (who: W, scene: string, f: number): V => {
     const near = NEAR[sh.beat] ?? [];
     return [s.rpm, s.thr, near.includes(who) ? 0.6 : 0.16];
   }
+  if (scene === 'support' && who === 'PRIYA') {
+    // she rides off after her goodbye
+    const l = f - B.support.rideout.from;
+    return l < -8 ? off : [IDLE[who] + 2600 * cl(l / 34), 0.08 + 0.35 * cl(l / 14), 0.55 * cl((l + 8) / 8)];
+  }
   return off;
 };
 void RIDE_SHOTS;

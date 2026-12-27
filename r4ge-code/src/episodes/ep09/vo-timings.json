@@ -1724,6 +1724,36 @@
    ],
    "whisperText": "And we are back.",
    "matchScore": 0.957
+  },
+  {
+   "id": "e9_y18_bye",
+   "file": "audio/vo/e9_y18_bye.wav",
+   "durationSec": 2.05,
+   "durationFrames": 62,
+   "words": [
+    {
+     "text": "BYE,",
+     "startSec": 0.0,
+     "endSec": 0.291
+    },
+    {
+     "text": "GUYS!",
+     "startSec": 0.291,
+     "endSec": 0.79
+    },
+    {
+     "text": "RIDE",
+     "startSec": 0.97,
+     "endSec": 1.317
+    },
+    {
+     "text": "SAFE!",
+     "startSec": 1.317,
+     "endSec": 2.01
+    }
+   ],
+   "whisperText": "Bye guys! Ride safe!",
+   "matchScore": 1.0
   }
  ]
 }

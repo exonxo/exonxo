@@ -107,8 +107,8 @@ export const SFX_CUES: SfxCue[] = [
   sfx('record_scratch', L('twist', SCRATCH_AT), 0.5), sfx('ep09_cloth', L('twist', CLOTH_AT), 0.34), sfx('ep09_tray', L('twist', TRAY_TIP_AT), 0.4), sfx('ep09_lens', L('twist', CAP_AT), 0.44),
   sfx('dry_percussion_hit', L('twist', SINK_AT[0]), 0.3),
   // 10. the mirror, the laugh, the ride out
-  sfx('ep09_cloth', L('support', CLOTH_OFF_AT), 0.34), ...WIPE_AT.map((f) => sfx('ep09_cloth', L('support', f), 0.36)), ...TAKE_BACK_AT.map((f) => sfx('tea_clink', L('support', f), 0.3)), sfx('ep09_plate', L('support', BILL_AT), 0.34),
+  sfx('ep09_cloth', L('support', CLOTH_OFF_AT), 0.34), ...WIPE_AT.map((f) => sfx('ep09_cloth', L('support', f), 0.36)), sfx('tea_clink', L('support', TAKE_BACK_AT[1]) + 6, 0.24), sfx('ep09_plate', L('support', BILL_AT), 0.34),
   sfx('ep08_strap', L('support', ZIP_AT), 0.4),
-  sfx('group_laugh', LAUGH, 0.62, {duration: voStart('e9_p11_back') - LAUGH - 2}), sfx('group_laugh', voStart('e9_p11_back') + VO_TIMINGS.e9_p11_back.durationFrames + 2, 0.5), sfx('group_laugh', L('support', RIDE_AT) + 4, 0.36), ...SLAP_AT.map((f) => sfx('ep09_plate', L('support', f), 0.3)),
+  sfx('group_laugh', LAUGH, 0.62, {duration: voStart('e9_p11_back') - LAUGH - 2}), sfx('group_laugh', voStart('e9_p11_back') + VO_TIMINGS.e9_p11_back.durationFrames + 2, 0.5, {duration: voStart('e9_y18_bye') - voStart('e9_p11_back') - VO_TIMINGS.e9_p11_back.durationFrames - 4}), sfx('group_laugh', L('support', RIDE_AT) + 4, 0.36), ...SLAP_AT.map((f) => sfx('ep09_plate', L('support', f), 0.3)),
   sfx('ep09_plate', L('support', PAY_AT), 0.3), sfx('r4ge_sting', L('support', LOGO_AT), 0.5), sfx('ui_tick', L('support', LINK_AT), 0.3),
 ];

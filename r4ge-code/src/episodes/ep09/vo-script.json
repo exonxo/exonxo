@@ -502,6 +502,16 @@
    "highlight": [
     "BACK."
    ]
+  },
+  {
+   "id": "e9_y18_bye",
+   "who": "PRIYA",
+   "scene": "support",
+   "text": "Bye, guys! Ride safe!",
+   "caption": "BYE, GUYS! RIDE SAFE!",
+   "highlight": [
+    "RIDE SAFE!"
+   ]
   }
  ]
 }

@@ -59,8 +59,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 9. The call: the one long silence of the episode
   twist: [{beat: 'table', len: 14}, {beat: 'ring', len: 40}, {line: 'e9_y07_boyfriend', gap: 0}, {beat: 'scratch', len: 12}, {beat: 'freeze', len: 54}, {line: 'e9_r08_ride', gap: 0}, {line: 'e9_y15_sunday', gap: 12}, {beat: 'sink', len: 28}],
   // 10. The mirror: each man takes back what he gave; three excuses; the lead and the Classic laugh; black; the logo page
-  support: [{beat: 'chain', len: 54}, {beat: 'bill', len: 40}, {line: 'e9_l02_share', gap: 0}, {beat: 'ask', len: 12}, {line: 'e9_y16_next', gap: 0},
-    {line: 'e9_r09_rain', gap: 10}, {line: 'e9_k05_service', gap: 6}, {line: 'e9_l03_late', gap: 6}, {beat: 'look', len: 16}, {beat: 'laugh', len: 60}, {line: 'e9_p11_back', gap: 0}, {beat: 'pays', len: 44}, {beat: 'rideout', len: 40},
+  support: [{beat: 'chain', len: 54}, {beat: 'bill', len: 10}, {line: 'e9_l02_share', gap: 0}, {beat: 'ask', len: 12}, {line: 'e9_y16_next', gap: 0},
+    {line: 'e9_r09_rain', gap: 10}, {line: 'e9_k05_service', gap: 6}, {line: 'e9_l03_late', gap: 6}, {beat: 'look', len: 16}, {beat: 'laugh', len: 60}, {line: 'e9_p11_back', gap: 0}, {beat: 'pays', len: 44}, {line: 'e9_y18_bye', gap: 0}, {beat: 'rideout', len: 40},
     {beat: 'black', len: 8}, {beat: 'logo', len: 66}],
 };
 

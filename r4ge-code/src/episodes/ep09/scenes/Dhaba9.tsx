@@ -636,7 +636,7 @@ export const TwistScene: React.FC = () => {
 /* ---------- 10. The mirror ---------- */
 const C10 = {
   CN: bt('support', 'chain'), BI: bt('support', 'bill'), SH: bt('support', 'l02_share'), AS: bt('support', 'ask'), NX: bt('support', 'y16_next'),
-  RN: bt('support', 'r09_rain'), SV: bt('support', 'k05_service'), LT: bt('support', 'l03_late'), LK: bt('support', 'look'), LA: bt('support', 'laugh'), BK: bt('support', 'p11_back'), PY: bt('support', 'pays'), RO: bt('support', 'rideout'), BL: bt('support', 'black'), LG: bt('support', 'logo'),
+  RN: bt('support', 'r09_rain'), SV: bt('support', 'k05_service'), LT: bt('support', 'l03_late'), LK: bt('support', 'look'), LA: bt('support', 'laugh'), BK: bt('support', 'p11_back'), PY: bt('support', 'pays'), BY: bt('support', 'y18_bye'), RO: bt('support', 'rideout'), BL: bt('support', 'black'), LG: bt('support', 'logo'),
 };
 /** the outro starts on its logo page: its first page (two closing lines) is skipped */
 const OUTRO_SKIP = OUTRO.PAGE1_OUT;
@@ -647,8 +647,10 @@ const OUTRO_SKIP = OUTRO.PAGE1_OUT;
  */
 export const CLOTH_OFF_AT = C10.CN.from + 6;
 export const WIPE_AT = [C10.CN.from + 28, C10.CN.from + 36, C10.CN.from + 44];
-export const TAKE_BACK_AT = [C10.BI.from + 16, C10.BI.from + 30];
-export const BILL_AT = C10.BI.from + 64;
+/** the two glasses no longer fly down the table (client: it looked like the Classic rider was shooting chai at Latif): the shot opens as Latif draws the second one in, so the table's clock starts 30 frames before the cut */
+const TABLE_T0 = C10.BI.from - 30;
+export const TAKE_BACK_AT = [TABLE_T0 + 16, TABLE_T0 + 30];
+export const BILL_AT = TABLE_T0 + 64;
 export const ZIP_AT = C10.AS.from + 6;
 export const LAUGH_AT = C10.LA.from;
 export const SLAP_AT = [C10.LA.from + 14, C10.LA.from + 32, C10.LA.from + 50];
@@ -726,7 +728,7 @@ const Squat: React.FC<{who: Who9}> = ({who}) => {
 };
 export const SupportScene: React.FC = () => {
   const f = useSF();
-  const {CN, BI, SH, AS, NX, RN, SV, LT, LK, BK, PY, RO, BL, LG} = C10;
+  const {CN, BI, SH, AS, NX, RN, SV, LT, LK, BK, PY, BY, RO, BL, LG} = C10;
   if (f >= LG.from) return <SeriesOutro f={f - LG.from + OUTRO_SKIP} lines={['', '']} />;
   if (f >= BL.from) return <AbsoluteFill style={{background: '#000000'}} />;
   /* ---- the yard: his own chain, for the first time ever */
@@ -767,7 +769,20 @@ export const SupportScene: React.FC = () => {
       </Focus>
     );
   }
-  /* ---- the yard again: she rides out first */
+  /* ---- the yard again: her goodbye beside her bike; the two turn to her and nod */
+  if (f >= BY.from && f < RO.from) {
+    const l = f - BY.from, back = ramp(l, 12, 22, EASE.inOut);
+    return (
+      <Focus s={mix(1.28, 1.36, ramp(l, 0, BY.len, lin))} px={560} py={1400} cy={960}>
+        <Yard f={f} bikes={[{who: 'PRIYA', x: 640, y: 1392}]} people={[
+          {who: 'PRIYA', x: 775, y: 1580, pose: 'wave', from: 'idle', k: ramp(l, 0, 8, EASE.inOut), fo: 0, turn: -0.3, tilt: 4 * bump(f, BY.from + 26, 24), more: {energy: 0.6}},
+          {who: 'CAPTAIN', x: 280, y: 1600, pose: 'idle', fo: 5, turn: 0.45 * back, pitch: 0.3 * bump(f, BY.from + 20, 14), more: {energy: 0.6}},
+          {who: 'PLAN', x: 520, y: 1590, pose: 'idle', fo: 14, turn: 0.45 * back, pitch: 0.3 * bump(f, BY.from + 24, 14), more: {energy: 0.6}},
+        ]} />
+      </Focus>
+    );
+  }
+  /* ---- she rides out first */
   if (f >= RO.from) {
     const l = f - RO.from;
     const go = ramp(f, RIDE_AT, RO.end + 20, EASE.in);
@@ -795,7 +810,7 @@ export const SupportScene: React.FC = () => {
   /* ---- the table */
   const SW = (p: string) => w('support', 'l02_share', p);
   const NW = (p: string) => w('support', 'y16_next', p);
-  const T0 = BI.from, [TB0, TB1] = TAKE_BACK_AT;
+  const T0 = TABLE_T0, [TB0, TB1] = TAKE_BACK_AT;
   // the Classic rider: sends two of the chais back along the table, keeps his hand on the third; later he slaps the table
   const P1E: XY = [432, 1282], P0E: XY = [420, 1278], KEEP: XY = [354, 1266];
   const shove = (a: number, b: number) => cube(ramp(f, a, b, lin));
@@ -897,8 +912,7 @@ export const SupportScene: React.FC = () => {
   const early = f >= PAY_AT - 13 && f < PAY_AT - 7 ? <FrameSvg><clipPath id="notes-up"><rect x={0} y={0} width={1080} height={TB.tableY} /></clipPath><g clipPath="url(#notes-up)">{notes}</g></FrameSvg> : null;
   const sh = laughing && f < BK.end ? {x: 0, y: -9 * jump} : {x: 0, y: 0};
   const set = <AbsoluteFill><Table9 f={f} acts={acts} dx={dxK} waiter={[[SH.from - 10, 1], [NX.from + 20, -1]]} top={top}>{items}</Table9>{early}</AbsoluteFill>;
-  if (f < TB1 + 12) return <Fo s={mix(1.3, 1.38, ramp(f, T0, TB1 + 12, lin))} px={520} py={1200} cy={1010}>{set}</Fo>;
-  if (f < AS.from) return <Fo s={mix(1.74, 1.86, ramp(f, TB1 + 12, AS.from, lin))} px={PX + 150} py={1190} cy={1000}>{set}</Fo>;
+  if (f < AS.from) return <Fo s={mix(1.74, 1.86, ramp(f, BI.from, AS.from, lin))} px={PX + 150} py={1190} cy={1000}>{set}</Fo>;
   if (f < NW('SAME') - 6) return <Fo s={mix(1.36, 1.44, ramp(f, AS.from, NW('SAME'), lin))} px={700} py={1190} cy={1010}>{set}</Fo>;
   if (f < RN.from - 10) return <Fo s={mix(2.3, 2.44, ramp(f, NW('SAME') - 6, RN.from - 10, lin))} px={PX + 16} py={1180} cy={990}>{set}</Fo>;
   if (service) return <Fo s={mix(2.3, 2.4, ramp(f, SV.from - 3, LT.from - 3, lin))} px={sx('CREATOR') + 10 + dxK} py={1160} cy={980}>{set}</Fo>;
