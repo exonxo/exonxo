@@ -452,7 +452,7 @@
    "durationFrames": 104,
    "words": [
     {
-     "text": "BHAI…",
+     "text": "BHAI\u2026",
      "startSec": 0.01,
      "endSec": 0.52
     },
@@ -836,44 +836,109 @@
    "matchScore": 0.968
   },
   {
-   "id": "e9_c02_sweep",
-   "file": "audio/vo/e9_c02_sweep.wav",
-   "durationSec": 3.05,
-   "durationFrames": 92,
+   "id": "e9_c04_clean",
+   "file": "audio/vo/e9_c04_clean.wav",
+   "durationSec": 3.09,
+   "durationFrames": 93,
    "words": [
     {
      "text": "PRIYA,",
-     "startSec": 0.03,
-     "endSec": 0.47
+     "startSec": 0.04,
+     "endSec": 0.41
     },
     {
-     "text": "YOU'RE",
-     "startSec": 1.04,
-     "endSec": 1.55
+     "text": "BEAUTIFUL",
+     "startSec": 0.64,
+     "endSec": 0.949
     },
     {
-     "text": "SWEEP",
-     "startSec": 1.89,
-     "endSec": 2.36
+     "text": "RIDING.",
+     "startSec": 0.949,
+     "endSec": 1.67
     },
     {
-     "text": "FROM",
-     "startSec": 2.36,
-     "endSec": 2.6
+     "text": "VERY",
+     "startSec": 1.92,
+     "endSec": 2.085
     },
     {
-     "text": "NOW",
-     "startSec": 2.6,
-     "endSec": 2.789
+     "text": "CLEAN",
+     "startSec": 2.085,
+     "endSec": 2.546
     },
     {
-     "text": "ON.",
-     "startSec": 2.789,
-     "endSec": 3.01
+     "text": "LINES.",
+     "startSec": 2.546,
+     "endSec": 3.04
     }
    ],
-   "whisperText": "Rhea, you are sweet from now on.",
-   "matchScore": 0.833
+   "whisperText": "Priya, beautiful riding, very clean lines.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_c05_snake",
+   "file": "audio/vo/e9_c05_snake.wav",
+   "durationSec": 4.43,
+   "durationFrames": 133,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.04,
+     "endSec": 0.2
+    },
+    {
+     "text": "YOU...",
+     "startSec": 0.2,
+     "endSec": 0.42
+    },
+    {
+     "text": "ZIGZAG,",
+     "startSec": 0.45,
+     "endSec": 1.08
+    },
+    {
+     "text": "ZIGZAG.",
+     "startSec": 1.12,
+     "endSec": 1.72
+    },
+    {
+     "text": "WHO",
+     "startSec": 2.2,
+     "endSec": 2.32
+    },
+    {
+     "text": "TAUGHT",
+     "startSec": 2.32,
+     "endSec": 2.58
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.62,
+     "endSec": 2.74
+    },
+    {
+     "text": "TO",
+     "startSec": 2.78,
+     "endSec": 2.86
+    },
+    {
+     "text": "RIDE?",
+     "startSec": 2.86,
+     "endSec": 3.3
+    },
+    {
+     "text": "A",
+     "startSec": 3.66,
+     "endSec": 3.88
+    },
+    {
+     "text": "SNAKE?",
+     "startSec": 3.92,
+     "endSec": 4.36
+    }
+   ],
+   "whisperText": "and you zigzag zigzag who taught you to ride a snake",
+   "matchScore": 1.0
   },
   {
    "id": "e9_k03_shot",
@@ -1450,7 +1515,7 @@
      "endSec": 0.318
     },
     {
-     "text": "HE…",
+     "text": "HE\u2026",
      "startSec": 0.318,
      "endSec": 0.48
     },

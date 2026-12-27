@@ -136,8 +136,10 @@ export const KineticCaptions: React.FC<{
   /** highlight scale (default 1.08) */
   emphasis?: number;
   highlightColor?: string;
-}> = ({frame, words, y = 1330, size = 68, maxChars = 20, emphasis = 1.08, highlightColor = COLORS.red}) => {
-  const pages = layoutCaptions(words, {size, maxChars, emph: emphasis});
+  /** frames a page stays after its last word (default 18) */
+  linger?: number;
+}> = ({frame, words, y = 1330, size = 68, maxChars = 20, emphasis = 1.08, highlightColor = COLORS.red, linger}) => {
+  const pages = layoutCaptions(words, {size, maxChars, emph: emphasis, linger});
   const page = pages.find((p) => frame >= p.start && frame < p.end);
   if (!page) return null;
   const fadeOut = 1 - ramp(frame, page.end - 3, page.end, EASE.in);

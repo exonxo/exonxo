@@ -10,7 +10,7 @@ const IDLE: Record<string, number> = {CAPTAIN: 1400, PRIYA: 1500, CHAPRII: 1500,
 type V = [number, number, number];
 const cl = (v: number) => Math.max(0, Math.min(1, v));
 /** who is loud in each riding shot: the bike the camera is with */
-const NEAR: Record<string, W[]> = {leave: ['PLAN'], r1: ['PRIYA'], r2: ['PRIYA'], r3: ['CAPTAIN', 'PRIYA'], r5: ['CHAPRII', 'PRIYA']};
+const NEAR: Record<string, W[]> = {leave: ['PLAN'], r1: ['PRIYA'], weave: ['CHAPRII'], r2: ['PRIYA'], r3: ['CAPTAIN', 'PRIYA'], r5: ['CHAPRII', 'PRIYA']};
 const at = (who: W, scene: string, f: number): V => {
   const off: V = [IDLE[who], 0.05, 0];
   const b = (n: string) => B[scene as 'ride'][n];

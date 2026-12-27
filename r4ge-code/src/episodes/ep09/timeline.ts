@@ -46,8 +46,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 3. Same bike: the coincidence, the cloth, the chain (the tyre pressure exchange is out: client)
   connection: [{beat: 'twoshot', len: 8}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {beat: 'cloth', len: 34}, {line: 'e9_r10_inside', gap: 0}, {line: 'e9_p03_chain', gap: 10}, {beat: 'glance', len: 30}],
   // 5. The ride: "stay behind me", five set-ups, he arrives last
-  ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 24}, {beat: 'r1', len: 56}, {beat: 'stop', len: 40},
-    {beat: 'last', len: 34}, {beat: 'late', len: 30}, {line: 'e9_c02_sweep', gap: 0}, {beat: 'react', len: 16}],
+  ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 24}, {beat: 'r1', len: 50}, {beat: 'weave', len: 60}, {beat: 'stop', len: 40},
+    {beat: 'last', len: 34}, {beat: 'late', len: 30}, {line: 'e9_c04_clean', gap: 0}, {line: 'e9_c05_snake', gap: 10}, {beat: 'react', len: 26}],
   // 6. The photo: she hands him the reflector and shoots the bike herself
   shoot: [{beat: 'park', len: 12}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y17_posted', gap: 0},
     {beat: 'buzz', len: 58}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],

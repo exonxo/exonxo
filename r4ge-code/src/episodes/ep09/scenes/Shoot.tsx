@@ -432,13 +432,13 @@ const poseOf = (who: Who9): BikePose => BIKE[BIKE9[who].variant].pose;
 /* ---------- 5 (end). The viewpoint: five park, he rolls in last ---------- */
 const ORDER_IN: Who9[] = ['CAPTAIN', 'PRIYA', 'CREATOR', 'LATIF', 'PLAN'];
 /** Cue frames for the sound map (ride-scene frames): his engine arrives and stops; his helmet drops. */
-export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 24, drop: bt('ride', 'react').from + 3};
+export const STOP_CUES = {arrive: bt('ride', 'last').from, stopped: bt('ride', 'last').from + 24, drop: w('ride', 'c05_snake', 'SNAKE') + 5};
 const R_ = {
-  ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'late'), C2: bt('ride', 'c02_sweep'), RE: bt('ride', 'react'),
-  YOU: w('ride', 'c02_sweep', 'YOU'), SWEEP: w('ride', 'c02_sweep', 'SWEEP'), TW: bt('ride', 'late').from + 12,
+  ST: bt('ride', 'stop'), LA: bt('ride', 'last'), R6: bt('ride', 'late'), C2: bt('ride', 'c04_clean'), C5: bt('ride', 'c05_snake'), RE: bt('ride', 'react'),
+  BEA: w('ride', 'c04_clean', 'BEAUTIFUL'), WHO: w('ride', 'c05_snake', 'WHO'), SNAKE: w('ride', 'c05_snake', 'SNAKE'), TW: bt('ride', 'late').from + 12,
 };
-/** Captain at the stop: the watch while they wait for him; down as he arrives; an open hand to her from "you're" to "from now on". */
-const K_CAP_STOP: Key[] = [{at: 0, pose: 'idle'}, {at: R_.LA.from + 3, pose: 'watch'}, {at: R_.LA.from + 28, pose: 'idle'}, {at: R_.YOU - 5, pose: 'offer'}, {at: R_.SWEEP + 26, pose: 'idle'}];
+/** Captain at the stop: the watch while they wait for him; down as he arrives; an open hand to her on the praise; then a finger at him. */
+const K_CAP_STOP: Key[] = [{at: 0, pose: 'idle'}, {at: R_.LA.from + 3, pose: 'watch'}, {at: R_.LA.from + 28, pose: 'idle'}, {at: R_.BEA - 6, pose: 'offer'}, {at: R_.C2.end - 6, pose: 'idle'}, {at: R_.C5.from + 6, pose: 'point'}, {at: R_.WHO + 30, pose: 'crossed'}];
 const seatedR15 = (f: number, x: number, k: number, down: number, gaze: [number, number], sad: number, emote?: React.ComponentProps<typeof MotoRider>['emote']): Item => {
   const sl = SHOOT_BIKES.CHAPRII;
   return {
@@ -456,7 +456,7 @@ const seatedR15 = (f: number, x: number, k: number, down: number, gaze: [number,
 };
 export const RideStop: React.FC = () => {
   const f = useSF();
-  const {ST, LA, R6, C2, RE, SWEEP, TW} = R_;
+  const {ST, LA, R6, C2, C5, RE, WHO, SNAKE, TW} = R_;
   if (f < ST.from || f >= RE.end) return null;
   const five = (Object.keys(SHOOT_BIKES) as Who9[]).filter((b) => b !== 'CHAPRII').map((b) => bike(b, f));
   if (f < LA.from) {
@@ -493,7 +493,7 @@ export const RideStop: React.FC = () => {
   // everyone off the bikes but him. Only the Captain's arms act; they run through all three shots
   const crowd = (cap: Act = {}, her: Act = {}): Item[] => [
     priya(f, {turn: 0.3, ...her}),
-    man('CAPTAIN', SPOT.cap, f + 4, {pose: A.pose, from: A.from, k: A.k, turn: -0.3, tic: false, ...cap}, {shrug: A.settle, energy: 0, poseFlip: f >= C2.from}),
+    man('CAPTAIN', SPOT.cap, f + 4, {pose: A.pose, from: A.from, k: A.k, turn: -0.3, tic: false, ...cap}, {shrug: A.settle, energy: 0, poseFlip: f >= C2.from && f < C5.from}),
     man('PLAN', at(196, 1362), f + 9, {pose: 'crossed', turn: 0.5, tic: false}),
     man('CREATOR', at(330, 1420), f, {pose: 'idle', turn: 0.3, tic: false}),
     man('LATIF', SPOT.latif, f + 12, {pose: 'idle', turn: 0.4, tic: false}),
@@ -511,27 +511,43 @@ export const RideStop: React.FC = () => {
       </AbsoluteFill>
     );
   }
-  if (f >= C2.from - 4 && f < SWEEP - 2) {
-    // the Captain turns to her, then an open hand towards her: "Priya, you're sweep from now on."
-    const l = f - (C2.from - 4);
+  if (f >= C2.from - 4 && f < WHO - 3) {
+    // "Priya, beautiful riding. Very clean lines." An open hand to her; she nods. Then he turns on him: "And you... zigzag, zigzag."
+    const l = f - (C2.from - 4), him = io(f, C5.from - 6, C5.from + 6), nod = Math.sin(Math.PI * ramp(f, C2.end - 34, C2.end - 14));
+    const zig = f > C5.from + 10 ? 0.22 * Math.sin((f - C5.from - 10) / 3.2) : 0; // his head goes left, right, left, right with the words
     return (
-      <Focus s={mix(2.2, 2.32, ramp(l, 0, SWEEP - C2.from))} px={800} py={1250} cy={1195}>
-        <Stage f={f} bikes={false} items={[...five, seatedR15(f, sl.x, 1, 1, [0, 0.5], 1),
-          ...crowd({turn: -0.5, tilt: -2}, {turn: mix(0.2, 0.5, io(l, 4, 14)), tilt: 0})]} />
+      <Focus s={mix(mix(2.2, 2.3, ramp(l, 0, C2.len)), 1.86, him)} px={mix(800, 800, him)} py={mix(1250, 1330, him)} cy={mix(1195, 1090, him)}>
+        <Stage f={f} bikes={false} items={[...five, seatedR15(f, sl.x, 1, 1, [-0.4 * him, 0.5 * (1 - him)], 1 - 0.5 * him),
+          ...crowd({turn: mix(-0.5, 0.15, him) + zig, tilt: mix(-2, 0, him) + 20 * zig, pitch: 0.25 * him}, {turn: mix(mix(0.2, 0.5, io(l, 4, 14)), -0.1, him), tilt: 0, pitch: 0.24 * nod + 0.15 * him})]} />
       </Focus>
     );
   }
-  // him, in front, on his bike, a boot on the ground: he looks at her, off her bike long ago; his head drops. No words (client cut the line). Later the word "sweep" lands on him too
-  const late = f >= SWEEP - 2;
-  const drop = io(f, RE.from + 1, RE.from + 10);
-  const sad = late ? 0.5 + 0.5 * drop : 0.5 + 0.5 * io(f, TW - 3, TW + 6);
-  const nod = f > RE.from + 3 && f < RE.from + 15 ? Math.pow(Math.sin(((f - RE.from - 3) / 12) * Math.PI), 1.5) : 0; // down quicker than up
+  // him, in front, on his bike, a boot on the ground: he looks at her, off her bike long ago; his head drops. No words (client cut the line). Later "Who taught you to ride? A snake?" lands on him too
+  const late = f >= WHO - 3;
+  const drop = io(f, SNAKE + 4, SNAKE + 14);
+  const sad = late ? 0.3 + 0.7 * drop : 0.5 + 0.5 * io(f, TW - 3, TW + 6);
+  const amused = late ? head(priyaAmused(f, SNAKE + 6, 1, 30)) : head(priyaAmused(f, TW + 4, 1, 30));
+  const pop = ramp(f, SNAKE, SNAKE + 6, EASE.out);
   return (
-    <Focus s={late ? mix(1.56, 1.62, ramp(f, SWEEP - 2, RE.end)) : mix(1.46, 1.54, ramp(f, R6.from, C2.from))} px={late ? 790 : 760} py={1425} cy={1010}>
+    <Focus s={late ? mix(1.56, 1.64, ramp(f, WHO - 3, RE.end)) : mix(1.46, 1.54, ramp(f, R6.from, C2.from))} px={late ? 790 : 760} py={1425} cy={1010}>
       <Stage f={f} bikes={false} items={[...five,
-        seatedR15(f, sl.x, 1, 1, [late ? -0.5 * (1 - drop) : -0.4 * io(f, R6.from, R6.from + 8) * (1 - io(f, TW - 4, TW + 4)), late ? 0.9 * drop : 0.3 + 0.5 * io(f, TW - 3, TW + 6)], sad, late ? {kind: 'sweat', at: SWEEP + 4, dur: 50} : undefined),
-        ...crowd({turn: late ? -0.5 * (1 - io(f, SWEEP + 26, SWEEP + 36)) - 0.2 : -0.1}, {turn: late ? 0.45 : 0.2, pitch: 0.22 * nod, ...(late ? {} : head(priyaAmused(f, TW + 4, 1, 30)))})]} />
+        seatedR15(f, sl.x, 1, 1, [late ? -0.5 * (1 - drop) : -0.4 * io(f, R6.from, R6.from + 8) * (1 - io(f, TW - 4, TW + 4)), late ? 0.9 * drop : 0.3 + 0.5 * io(f, TW - 3, TW + 6)], sad),
+        ...(late && pop > 0 ? [{y: sl.y + 40, el: <Snake key="snake" f={f} x={sl.x + 108 * sl.s} y={sl.y - 162 * sl.s} s={1.15 * pop} />}] : []),
+        ...crowd({turn: late ? 0.1 : -0.1}, {turn: late ? 0.3 : 0.2, ...amused})]} />
     </Focus>
+  );
+};
+/** the Captain's joke as an icon over his helmet, in the house style of the emotes: a small green snake, wriggling */
+const Snake: React.FC<{f: number; x: number; y: number; s: number}> = ({f, x, y, s}) => {
+  const pts = Array.from({length: 25}, (_, i) => { const q = i / 24; return [-62 + 100 * q, 15 * Math.sin(q * 11 - f / 2.6) * (1 - 0.55 * q)] as const; });
+  const d = 'M' + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L'), [hx, hy] = pts[24];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <path d={d} stroke="#FFFFFF" strokeWidth={34} /><path d={`M${hx} ${hy}h22`} stroke="#FFFFFF" strokeWidth={46} />
+      <path d={d} stroke="#161516" strokeWidth={24} /><path d={d} stroke="#5FC04A" strokeWidth={16} /><path d={d} stroke="#2F8A2C" strokeWidth={16} strokeDasharray="1 21" />
+      <path d={`M${hx + 34} ${hy + 2}h16m0 0l8 -6m-8 6l8 6`} stroke="#FF3322" strokeWidth={4} />
+      <ellipse cx={hx + 16} cy={hy} rx={23} ry={16} fill="#5FC04A" stroke="#161516" strokeWidth={5} /><circle cx={hx + 21} cy={hy - 6} r={5} fill="#FFFFFF" stroke="#161516" strokeWidth={2.5} /><circle cx={hx + 22.5} cy={hy - 6} r={2} fill="#161516" />
+    </g>
   );
 };
 

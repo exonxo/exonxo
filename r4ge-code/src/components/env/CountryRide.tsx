@@ -32,7 +32,7 @@ const SECTIONS = [
 ];
 const starts = SECTIONS.reduce<number[]>((a, _sec, i) => [...a, i ? a[i - 1] + SECTIONS[i - 1].len : 0], []);
 const BENDS = SECTIONS.map((sec, i) => ({from: starts[i], to: starts[i] + sec.len, radius: sec.radius ?? 0})).filter((b) => b.radius);
-const TRACK = makeTrack('ep09-country', SECTIONS, {ease: 26, run: 700});
+export const TRACK = makeTrack('ep09-country', SECTIONS, {ease: 26, run: 700});
 const BRIDGE_S = 318, BRIDGE_HALF = 7;
 const MILESTONES = [60, 260, 460, 660, 860, 1060];
 /** +1 inside a left bend, −1 inside a right bend, 0 on a straight (with 30 m of run-in and run-out) */

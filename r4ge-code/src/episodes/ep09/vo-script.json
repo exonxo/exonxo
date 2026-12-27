@@ -263,13 +263,23 @@
    ]
   },
   {
-   "id": "e9_c02_sweep",
+   "id": "e9_c04_clean",
    "who": "CAPTAIN",
    "scene": "ride",
-   "text": "Priya, you're sweep from now on.",
-   "caption": "PRIYA, YOU'RE SWEEP FROM NOW ON.",
+   "text": "Priya, beautiful riding. Very clean lines.",
+   "caption": "PRIYA, BEAUTIFUL RIDING. VERY CLEAN LINES.",
    "highlight": [
-    "SWEEP"
+    "CLEAN"
+   ]
+  },
+  {
+   "id": "e9_c05_snake",
+   "who": "CAPTAIN",
+   "scene": "ride",
+   "text": "And you... zigzag, zigzag. Who taught you to ride? A snake?",
+   "caption": "AND YOU... ZIGZAG, ZIGZAG. WHO TAUGHT YOU TO RIDE? A SNAKE?",
+   "highlight": [
+    "SNAKE?"
    ]
   },
   {

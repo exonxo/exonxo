@@ -28,7 +28,7 @@ const CaptionShade: React.FC<{f: number}> = ({f}) => {
 };
 /** no caption over the cheer: the last one would linger into it */
 const PARTY = [at('chat', B.chat.party.from), at('chat', B.chat.party.from + B.chat.party.len)];
-const Overlay: React.FC = () => { const f = useCurrentFrame(); return <><Vignette strength={0.16} inner={0.7} /><CaptionShade f={f} />{f >= PARTY[0] && f < PARTY[1] ? null : <KineticCaptions frame={f} words={CAPTION_WORDS} y={1440} />}<Grain frame={f} opacity={0.02} /></>; };
+const Overlay: React.FC = () => { const f = useCurrentFrame(); return <><Vignette strength={0.16} inner={0.7} /><CaptionShade f={f} />{f >= PARTY[0] && f < PARTY[1] ? null : <KineticCaptions frame={f} words={CAPTION_WORDS} y={1440} linger={9} />}<Grain frame={f} opacity={0.02} /></>; };
 
 /** Ep09 "When a Female Rider Joins the Group": a sketch. Cold open, title card after scene 2, the outro's logo page. */
 export const Episode09Audio: React.FC<Episode09Props> = ({bgm}) => <AudioManager sfx={SFX_CUES} music={bgm ? MUSIC : MUSIC.filter((m) => m.kind === 'ambience')} vo={VO} bgm={bgm} />;
