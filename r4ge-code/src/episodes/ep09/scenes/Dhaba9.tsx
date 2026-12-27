@@ -636,7 +636,7 @@ export const TwistScene: React.FC = () => {
 /* ---------- 10. The mirror ---------- */
 const C10 = {
   CN: bt('support', 'chain'), BI: bt('support', 'bill'), SH: bt('support', 'l02_share'), AS: bt('support', 'ask'), NX: bt('support', 'y16_next'),
-  RN: bt('support', 'r09_rain'), SV: bt('support', 'k05_service'), LT: bt('support', 'l03_late'), LK: bt('support', 'look'), LA: bt('support', 'laugh'), BK: bt('support', 'p11_back'), PY: bt('support', 'pays'), BY: bt('support', 'y18_bye'), RO: bt('support', 'rideout'), BL: bt('support', 'black'), LG: bt('support', 'logo'),
+  RN: bt('support', 'r09_rain'), SV: bt('support', 'k07_appointment'), LT: bt('support', 'l03_late'), LK: bt('support', 'look'), LA: bt('support', 'laugh'), BK: bt('support', 'p11_back'), PY: bt('support', 'pays'), BY: bt('support', 'y18_bye'), RO: bt('support', 'rideout'), BL: bt('support', 'black'), LG: bt('support', 'logo'),
 };
 /** the outro starts on its logo page: its first page (two closing lines) is skipped */
 const OUTRO_SKIP = OUTRO.PAGE1_OUT;

@@ -474,13 +474,13 @@
    ]
   },
   {
-   "id": "e9_k05_service",
+   "id": "e9_k07_appointment",
    "who": "CREATOR",
    "scene": "support",
-   "text": "Camera's in service.",
-   "caption": "CAMERA'S IN SERVICE.",
+   "text": "I have an appointment.",
+   "caption": "I HAVE AN APPOINTMENT.",
    "highlight": [
-    "SERVICE."
+    "APPOINTMENT."
    ]
   },
   {

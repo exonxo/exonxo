@@ -1651,29 +1651,34 @@
    "matchScore": 0.9
   },
   {
-   "id": "e9_k05_service",
-   "file": "audio/vo/e9_k05_service.wav",
-   "durationSec": 1.02,
-   "durationFrames": 31,
+   "id": "e9_k07_appointment",
+   "file": "audio/vo/e9_k07_appointment.wav",
+   "durationSec": 1.06,
+   "durationFrames": 32,
    "words": [
     {
-     "text": "CAMERA'S",
+     "text": "I",
      "startSec": 0.04,
-     "endSec": 0.43
+     "endSec": 0.287
     },
     {
-     "text": "IN",
-     "startSec": 0.43,
-     "endSec": 0.55
+     "text": "HAVE",
+     "startSec": 0.287,
+     "endSec": 0.544
     },
     {
-     "text": "SERVICE.",
-     "startSec": 0.55,
-     "endSec": 0.97
+     "text": "AN",
+     "startSec": 0.544,
+     "endSec": 0.664
+    },
+    {
+     "text": "APPOINTMENT.",
+     "startSec": 0.664,
+     "endSec": 0.98
     }
    ],
-   "whisperText": "cameras and service.",
-   "matchScore": 0.909
+   "whisperText": "I have an appointment.",
+   "matchScore": 1.0
   },
   {
    "id": "e9_l03_late",

@@ -6,7 +6,7 @@ State: full-quality files delivered to the client on 24 December 2026 (`out/R4GE
 Subtitles: `public/subtitles/ep09.srt` and `.vtt` (74 cues). Composition `Episode09`; sound alone `Episode09Audio` (`bgm` true or false); cover `Ep09Cover`.
 
 ## Sixth cut (27 December 2026): in work, half-size preview for the client's approval
-Everything below this section describes the fifth cut (delivered 24 December) unless it is listed here. Length: 2:59.5 (5,384 frames).
+Everything below this section describes the fifth cut (delivered 24 December) unless it is listed here. Length: 2:59.5 (5,385 frames).
 
 The client asked for a dramatic hook before the chat, a funnier line for the photographer, a cheer, a stylish hero entry for Priya and hearts for the three men; the client left the details to us.
 
@@ -27,7 +27,9 @@ Client, same day: "Drop the tyre pressure joke too and cut to he don't even clea
 
 Client: "Why would captain ask Priya to be the sweep, make him compliment her riding and troll Chapri for his zigzag snake-like riding"; "show a bit of Chapri riding". `e9_c02_sweep` is out (a rider on a first ride with the group is never given the sweep's job). New, Captain: "Priya, beautiful riding. Very clean lines." / "And you... zigzag, zigzag. Who taught you to ride? A snake?" New two-second shot `ride.weave`: he snakes inside his own lane, nobody beside him and nobody passed, while she holds her line ahead; a small green snake icon over his helmet on the last word. It is mocked, never shown as skill. Length **2:58.4** (5,352 frames).
 
-Client: "Looks good, go for the full render, at the end let Priya say goodbye, and when she reveals her boyfriend it looks like Classic is shooting chai at Latif, fix that." The two glasses that flew down the table are gone: the shot now opens as Latif draws his own glass back in. New last line, Priya beside her bike, waving: "Bye, guys! Ride safe!" (`e9_y18_bye`); the Captain and the Classic rider turn and nod, then she rides out, now with her engine heard. Length **2:59.5** (5,384 frames).
+Client: "Looks good, go for the full render, at the end let Priya say goodbye, and when she reveals her boyfriend it looks like Classic is shooting chai at Latif, fix that." The two glasses that flew down the table are gone: the shot now opens as Latif draws his own glass back in. New last line, Priya beside her bike, waving: "Bye, guys! Ride safe!" (`e9_y18_bye`); the Captain and the Classic rider turn and nod, then she rides out, now with her engine heard. Length **2:59.5** (5,385 frames).
+
+Client: the Creator's excuse at the end is now "I have an appointment." (`e9_k07_appointment`), not "Camera's in service."
 
 New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
 The real rider must see THIS version, not only the fifth cut, and say yes in writing.
@@ -101,7 +103,7 @@ The "self-proclaimed expert" scene of the first cuts (formation briefing) was cu
 | 2:43.1–2:44.2 | Creator | Storage full. |
 | 2:44.6–2:47.2 | Priya | So, same time next Sunday? |
 | 2:47.5–2:48.3 | R15 rider | Might rain. |
-| 2:48.6–2:49.6 | Creator | Camera's in service. |
+| 2:48.6–2:49.6 | Creator | I have an appointment. |
 | 2:49.8–2:50.7 | Latif | Might be late. |
 | 2:53.2–2:54.1 | Classic | And we're back. |
 
