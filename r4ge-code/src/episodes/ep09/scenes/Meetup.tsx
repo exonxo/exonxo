@@ -482,74 +482,51 @@ const DirtyChain: React.FC = () => (
     {([[12, -18], [27, -21], [38, -24], [5, -15]] as [number, number][]).map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 0.8 3 0 5.5`} stroke="#3A2412" strokeWidth={1.3} strokeLinecap="round" fill="none" />)}
   </g>
 );
-/** his front tyre, soft: the carcass squashed flat on the road and bulging out at both sides (bike centimetres) */
-const FX = BIKE.r15.wheelbase;
-const SoftTyre: React.FC<{k?: number}> = ({k = 1}) => {
-  const b = 25 + 4 * k;
-  const d = `M ${FX - 24} -12 C ${FX - b} -9 ${FX - b - 5} -1 ${FX - b + 2} 0.5 L ${FX + b - 2} 0.5 C ${FX + b + 5} -1 ${FX + b} -9 ${FX + 24} -12`;
-  return (
-    <g>
-      <ellipse cx={FX} cy={0.8} rx={b + 7} ry={2.4} fill="#0D0D0D" opacity={0.3} />
-      <path d={`${d} Z`} fill="#222226" />
-      <path d={d} fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={`M ${FX - b + 1} -3.2 Q ${FX} -5.6 ${FX + b - 1} -3.2`} fill="none" stroke="#3C3C43" strokeWidth={1.1} strokeLinecap="round" />
-      {[-15, -5, 5, 15].map((x) => <path key={x} d={`M ${FX + x} -8.5 l 0 4`} stroke="#3C3C43" strokeWidth={1} strokeLinecap="round" />)}
-    </g>
-  );
-};
-/** local frames for the sound map: the close shot of the soft tyre, and his three hearts */
-export const TYRE_AT = bt('connection', 'tyre').from;
+/** local frames for the sound map: his three hearts */
 export const HEARTS_AT = [22, 46, 70].map((d) => bt('connection', 'cloth').from + d);
 export const CHAIN_AT = bt('connection', 'glance').from;
 export const ConnectionScene: React.FC = () => {
   const f = useSF();
-  const R1 = bt('connection', 'r01_coincidence'), Y2 = bt('connection', 'y02_common'), CL = bt('connection', 'cloth'), R10 = bt('connection', 'r10_inside'), Y9 = bt('connection', 'y09_pressure'), R5 = bt('connection', 'r05_full'), Y10 = bt('connection', 'y10_low');
-  const TY = bt('connection', 'tyre'), P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
+  const R1 = bt('connection', 'r01_coincidence'), Y2 = bt('connection', 'y02_common'), CL = bt('connection', 'cloth'), R10 = bt('connection', 'r10_inside');
+  const P3 = bt('connection', 'p03_chain'), GL = bt('connection', 'glance');
   const L = 0.3;
   const s0 = SLOT('CHAPRII'), s2 = {x: s0.x + SHIFT2, y: s0.y}, k2 = sc(s2.y);
-  const soft: Item[] = [{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre /></Place>}];
   const TOO = w('connection', 'r01_coincidence', 'TOO'), CR = w('connection', 'r01_coincidence', 'CRAZY'), RI = w('connection', 'r01_coincidence', 'RIGHT'), CO = w('connection', 'y02_common', 'COMMON');
-  const PRE = w('connection', 'y09_pressure', 'PRESSURE'), FU = w('connection', 'r05_full', 'FULL'), LOW = w('connection', 'y10_low', 'LOW'), HERE = w('connection', 'y10_low', 'HERE'), INS = w('connection', 'r10_inside', 'INSIDE');
-  const CUT1 = R1.end + 2, CUT2 = CL.from - 2, CUT3 = Y9.from - 6, CUT4 = R5.from - 10, CUT5 = Y10.from - 4, SEE = w('connection', 'y10_low', 'I') - 4, CHAIN_CUT = P3.from - 2;
+  const INS = w('connection', 'r10_inside', 'INSIDE');
+  const CUT1 = R1.end + 2, CUT2 = CL.from - 2, CHAIN_CUT = P3.from - 2;
 
   /* ---- the R15 rider: one continuous performance ---- */
-  const frozen = ramp(f, Y9.from + 2, Y9.from + 10, EASE.inOut); // her question stops the cloth dead
-  const um = ramp(f, R5.from - 4, R5.from + 6, EASE.inOut), full = ramp(f, FU - 4, FU + 5, EASE.inOut), unsh = 1 - ramp(f, Y10.from - 2, Y10.from + 9, EASE.inOut);
-  const sag = ramp(f, LOW + 1, LOW + 12, EASE.inOut);
-  const proud = ramp(f, R10.from - 2, R10.from + 8) * (1 - frozen);
+  const proud = ramp(f, R10.from - 2, R10.from + 8);
   const hw = steps(f, CL.from + 13, CL.from + 27, C_MARK.CHAPRII, HER_TANK);
   const he = mk('CHAPRII', hw.p, arms(f, [
     {t: 0, pose: 'idle'}, {t: R1.from - 4, pose: 'point', d: 10}, {t: CR - 4, pose: 'shrug', d: 10}, {t: RI - 5, pose: 'thumbsUp', d: 10}, {t: CO + 2, pose: 'idle', d: 16},
     // a hand into his pocket, out with the cloth, three steps, the cloth down on her tank
-    {t: CL.from - 2, pose: 'pocket', d: 9}, {t: CL.from + 8, pose: 'offer', at: 0.14, d: 9, hold: {main: HOLD.cloth()}, e: 0}, {t: CL.from + 25, pose: 'wipe', at: 0.03, d: 10, e: 1.3 * (1 - frozen)},
-    // the cloth stays where it is: half a shrug with the rest of him, then he goes down
-    {t: R5.from - 4, pose: 'shrug', from: 'wipe', kf: (0.26 * um + 0.2 * full) * unsh, at: 0.99, e: 0}, {t: LOW + 1, pose: 'slump', from: 'wipe', kf: 0.42 * sag, at: 0.99, e: 0},
+    {t: CL.from - 2, pose: 'pocket', d: 9}, {t: CL.from + 8, pose: 'offer', at: 0.14, d: 9, hold: {main: HOLD.cloth()}, e: 0}, {t: CL.from + 25, pose: 'wipe', at: 0.03, d: 10, e: 1.3},
   ]), {
-    turn: tr(f, [[0, 0.3], [R1.from - 4, 0.75], [CL.from - 2, 0.3], [CL.from + 10, 0.7], [CL.from + 25, 0.3], [R10.from - 2, 0.8], [R10.from + 30, 0.45], [Y9.from + 2, 0.85], [R5.from - 3, 0.45], [FU - 3, 0.8], [Y10.from + 6, -0.5], [LOW + 1, -0.3, 11]]),
-    pitch: tr(f, [[0, 0], [CL.from - 2, 0.3], [CL.from + 10, 0], [R10.from - 2, -0.25], [Y9.from + 2, 0], [Y10.from + 6, 0.3], [LOW + 1, 0.85, 11]]),
-    tilt: tr(f, [[0, 0], [TOO, 5], [CO + 2, 0], [R10.from - 2, -5], [Y9.from + 2, 0], [PRE + 4, -5], [R5.from - 3, 0], [FU - 3, 6], [Y10.from, 0]]),
-    mood: f >= CR - 2 && f < CO + 10 ? 'happy' : f >= R10.from && f < Y9.from ? 'proud' : f >= LOW ? 'worried' : undefined,
-    emote: f < CL.from - 4 ? {kind: 'sparkle', at: RI, dur: 26} : f < R10.from ? {kind: 'idea', at: CL.from - 3, dur: 16} : f < Y9.from ? {kind: 'sparkle', at: INS + 2, dur: 22}
-      : f < CUT4 ? {kind: 'question', at: PRE + 5, dur: 26} : f < FU ? {kind: 'dots', at: R5.from - 9, dur: FU - R5.from + 8} : f < LOW ? {kind: 'sweat', at: FU + 2, dur: 24} : {kind: 'sweat', at: LOW + 6, dur: 40},
-  }, {sway: hw.sway, shrug: -0.5 * sag});
+    turn: tr(f, [[0, 0.3], [R1.from - 4, 0.75], [CL.from - 2, 0.3], [CL.from + 10, 0.7], [CL.from + 25, 0.3], [R10.from - 2, 0.8], [R10.from + 30, 0.45]]),
+    pitch: tr(f, [[0, 0], [CL.from - 2, 0.3], [CL.from + 10, 0], [R10.from - 2, -0.25], [P3.from - 8, 0.4]]),
+    tilt: tr(f, [[0, 0], [TOO, 5], [CO + 2, 0], [R10.from - 2, -5], [P3.from - 8, 4]]),
+    mood: f >= CR - 2 && f < CO + 10 ? 'happy' : f >= R10.from ? 'proud' : undefined,
+    emote: f < CL.from - 4 ? {kind: 'sparkle', at: RI, dur: 26} : f < R10.from ? {kind: 'idea', at: CL.from - 3, dur: 16} : {kind: 'sparkle', at: INS + 2, dur: 22},
+  }, {sway: hw.sway});
 
   /* ---- Priya ---- */
   const sh = ramp(f, CO - 6, CO + 3, EASE.inOut) * (1 - ramp(f, Y2.end - 8, Y2.end + 4, EASE.inOut));
-  const am = f < R10.from ? priyaAmused(f, CO, -1, 30) : f < Y9.from ? priyaAmused(f, INS + 4, -1, 24) : priyaAmused(f, HERE + 4, -1, 30);
+  const am = f < R10.from ? priyaAmused(f, CO, -1, 30) : priyaAmused(f, INS + 4, -1, 60);
   const nod = f >= Y2.from && f < Y2.from + 14 ? 0.12 * Math.sin(((f - Y2.from) / 14) * Math.PI) : 0;
   const she = mk('PRIYA', MARK.PRIYA, arms(f, [
     {t: 0, pose: 'idle'}, {t: CO - 6, pose: 'shrug', from: 'idle', kf: 0.55 * sh},
-    // a polite hand against the cloth, then her arms fold; she unfolds one to point, and both hands go to her hips
-    {t: CL.from + 12, pose: 'calmDown', from: 'idle', flip: true, d: 10, e: 0.5}, {t: R10.from + 4, pose: 'crossed', flip: true, d: 13}, {t: Y10.from - 4, pose: 'pointDown', flip: true, d: 11}, {t: HERE - 6, pose: 'handsOnHips', flip: true, d: 13},
+    // a polite hand against the cloth, then her arms fold
+    {t: CL.from + 12, pose: 'calmDown', from: 'idle', flip: true, d: 10, e: 0.5}, {t: R10.from + 4, pose: 'crossed', flip: true, d: 13},
   ]), {
-    turn: tr(f, [[0, 0], [4, priyaListening(-1).headTurn], [CUT1, -0.95, 6], [Y2.from + 12, -0.5, 10], [Y9.from - 4, -0.95], [PRE - 8, -0.5], [Y10.from - 2, -0.75], [HERE - 6, -0.5, 10]]) + am.headTurn * 0.4,
-    tilt: am.headTilt + (f >= PRE && f < R5.from ? 4 * ramp(f, PRE, PRE + 6) * (1 - ramp(f, R5.from - 8, R5.from)) : 0),
-    pitch: nod + tr(f, [[0, 0], [Y9.from - 4, 0.35], [PRE - 8, 0], [Y10.from - 2, 0.25], [HERE - 6, 0, 10]]),
+    turn: tr(f, [[0, 0], [4, priyaListening(-1).headTurn], [CUT1, -0.95, 6], [Y2.from + 12, -0.5, 10]]) + am.headTurn * 0.4,
+    tilt: am.headTilt,
+    pitch: nod,
   });
   const pair = [he, she];
   const hp = head(HER_TANK, 150);
   const hearts = <><Heart f={f} at={HEARTS_AT[0]} x={hp.x - 34} y={hp.y} s={1.0} dur={34} /><Heart f={f} at={HEARTS_AT[1]} x={hp.x - 60} y={hp.y + 14} s={0.8} dur={30} /><Heart f={f} at={HEARTS_AT[2]} x={hp.x - 20} y={hp.y - 6} s={0.9} dur={26} /></>;
-  const W = (people: Person[], top?: React.ReactNode) => <World f={f} light={L} her="parked" shift={SHIFT} shift2={SHIFT2} people={people} items={soft} top={top} />;
+  const W = (people: Person[], top?: React.ReactNode) => <World f={f} light={L} her="parked" shift={SHIFT} shift2={SHIFT2} people={people} top={top} />;
   const two = (s: number, top?: React.ReactNode) => <Focus s={s} px={655} py={1180} cy={975}>{W(pair, top)}</Focus>;
   const close = (a: number, b: number, top?: React.ReactNode, px = 860) => <Focus s={mix(1.95, 2.08, ramp(f, a, b))} px={px} py={1175} cy={970}>{W(pair, top)}</Focus>;
 
@@ -560,44 +537,23 @@ export const ConnectionScene: React.FC = () => {
   // a hand to his pocket, the cloth, three steps to her bike
   if (f < R10.from) return two(mix(1.42, 1.5, ramp(f, CUT2, R10.from)), hearts);
   // "Let me. I know this bike inside out." Chest out, still wiping; she folds her arms
-  if (f < CUT3) return close(R10.from, CUT3, hearts, 770);
-  // so she tests him. One look down at his front wheel, then at him: "What's your tyre pressure?"
-  if (f < CUT4) return two(mix(1.5, 1.58, ramp(f, CUT3, CUT4)));
-  // "Umm... full?" The cloth has not moved
-  if (f < CUT5) return <Focus s={mix(2.2, 2.34, ramp(f, CUT4, CUT5))} px={HER_TANK.x + 30} py={1110} cy={950}>{W(pair)}</Focus>;
-  // she points; he looks at his own wheel and goes down with it
-  if (f < SEE) return two(mix(1.42, 1.52, ramp(f, CUT5, SEE)));
-  // "I can see it from here."
-  if (f < TY.from) return close(SEE, TY.from, undefined, 770);
-  if (f < CHAIN_CUT) {
-    // the evidence: his front tyre, flat on the road
-    const m = f - TY.from;
-    return (
-      <Strip>
-        <Focus s={mix(4.4, 4.9, m / (CHAIN_CUT - TY.from))} px={s2.x + FX * k2} py={s2.y - 22 * k2} cy={960}>
-          <World f={f} light={L} bikes={['CHAPRII']} shift2={SHIFT2} items={[{y: s2.y + 1, key: 'soft', node: <Place x={s2.x} y={s2.y} s={k2}><SoftTyre k={1 + 0.5 * pk(m, 2, 8)} /></Place>}]} />
-        </Focus>
-      </Strip>
-    );
-  }
+  if (f < CHAIN_CUT) return close(R10.from, CHAIN_CUT, hearts, 770);
   if (f < GL.from) {
-    // "He doesn't even clean his own chain." Nobody here moves a hand
+    // "He doesn't even clean his own chain." The Classic rider and Latif watch him, still polishing HER bike (the Captain and the Creator are out of frame)
     const OWN = w('connection', 'p03_chain', 'HIS');
     const toCap = ramp(f, OWN, OWN + 10, EASE.inOut);
     const watchers = [
-      mk('CAPTAIN', MARK.CAPTAIN, arms(f, [{t: 0, pose: 'clipboard'}]), {pitch: 0.4 * (1 - toCap), turn: 0.7 * toCap}),
-      mk('PLAN', MARK.PLAN, arms(f, [{t: 0, pose: 'crossed'}]), {turn: mix(0.75, -0.5, toCap), tilt: 3}),
+      mk('PLAN', MARK.PLAN, arms(f, [{t: 0, pose: 'crossed'}]), {turn: mix(0.85, 0.2, toCap), tilt: 3}),
       mk('LATIF', C_MARK.LATIF, arms(f, [{t: 0, pose: 'idle'}]), {turn: 0.8}),
-      mk('CREATOR', C_MARK.CREATOR, arms(f, [{t: 0, pose: 'tripodCarry'}]), {turn: 0.6}),
     ];
-    return <Focus s={mix(2.0, 2.1, ramp(f, CHAIN_CUT, GL.from))} px={150} py={1150} cy={970}><World f={f} light={L} her="parked" shift2={SHIFT2} people={watchers} /></Focus>;
+    return <Focus s={mix(1.46, 1.54, ramp(f, CHAIN_CUT, GL.from))} px={490} py={1180} cy={960}><World f={f} light={L} her="parked" shift={SHIFT} shift2={SHIFT2} people={[...watchers, ...pair]} /></Focus>;
   }
   // the evidence: his own chain
   const g = f - GL.from;
   return (
     <Strip>
       <Focus s={mix(4.6, 5.0, g / GL.len)} px={s2.x + 24 * k2} py={s2.y - 34 * k2} cy={960}>
-        <World f={f} light={L} bikes={['CHAPRII']} shift2={SHIFT2} items={[...soft, {y: s2.y + 1, key: 'dirt', node: <Place x={s2.x} y={s2.y} s={k2}><DirtyChain /></Place>}]} />
+        <World f={f} light={L} bikes={['CHAPRII']} shift2={SHIFT2} items={[{y: s2.y + 1, key: 'dirt', node: <Place x={s2.x} y={s2.y} s={k2}><DirtyChain /></Place>}]} />
       </Focus>
     </Strip>
   );

@@ -43,9 +43,8 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 2. The arrival (kept from the first cut, tightened), the two new lines, the title
   arrival: [{beat: 'approach', len: 30}, {beat: 'hero', len: 96}, {beat: 'details', len: 26}, {beat: 'park', len: 36}, {line: 'e9_y01_morning', gap: 0}, {beat: 'snap', len: 14}, {beat: 'phone', len: 48}, {line: 'e9_k01_million', gap: 0},
     {line: 'e9_r04_million', gap: 6}, {line: 'e9_p08_unread', gap: 8}, {beat: 'preen', len: 24}, {line: 'e9_p02_auditions', gap: 0}, {beat: 'stare', len: 10}, {beat: 'title', len: 48}],
-  // 3. Same bike: the coincidence, the tyre pressure, the cloth, the chain
-  connection: [{beat: 'twoshot', len: 8}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {beat: 'cloth', len: 34}, {line: 'e9_r10_inside', gap: 0}, {line: 'e9_y09_pressure', gap: 12}, {line: 'e9_r05_full', gap: 16}, {line: 'e9_y10_low', gap: 10},
-    {beat: 'tyre', len: 24}, {line: 'e9_p03_chain', gap: 6}, {beat: 'glance', len: 22}],
+  // 3. Same bike: the coincidence, the cloth, the chain (the tyre pressure exchange is out: client)
+  connection: [{beat: 'twoshot', len: 8}, {line: 'e9_r01_coincidence', gap: 0}, {line: 'e9_y02_common', gap: 10}, {beat: 'cloth', len: 34}, {line: 'e9_r10_inside', gap: 0}, {line: 'e9_p03_chain', gap: 10}, {beat: 'glance', len: 30}],
   // 5. The ride: "stay behind me", five set-ups, he arrives last
   ride: [{line: 'e9_r07_lines', gap: 6}, {beat: 'leave', len: 24}, {beat: 'r1', len: 56}, {beat: 'stop', len: 40},
     {beat: 'last', len: 34}, {beat: 'late', len: 30}, {line: 'e9_c02_sweep', gap: 0}, {beat: 'react', len: 16}],

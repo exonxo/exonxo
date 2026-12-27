@@ -6,7 +6,7 @@ State: full-quality files delivered to the client on 24 December 2026 (`out/R4GE
 Subtitles: `public/subtitles/ep09.srt` and `.vtt` (74 cues). Composition `Episode09`; sound alone `Episode09Audio` (`bgm` true or false); cover `Ep09Cover`.
 
 ## Sixth cut (27 December 2026): in work, half-size preview for the client's approval
-Everything below this section describes the fifth cut (delivered 24 December) unless it is listed here. Length stays 2:59.9 (5,396 frames).
+Everything below this section describes the fifth cut (delivered 24 December) unless it is listed here. Length: 2:51.5 (5,144 frames).
 
 The client asked for a dramatic hook before the chat, a funnier line for the photographer, a cheer, a stylish hero entry for Priya and hearts for the three men; the client left the details to us.
 
@@ -22,6 +22,8 @@ Corrected: the Captain says "reporting time, five thirty sharp", but the meetup 
 Client on the first preview: "Starting is too fast". The flash-forward to Priya and the "Earlier that night" card (2.5 s and 1.3 s, our additions) are gone, which also keeps her entry unspoiled; their time went to the storm and to the gaps between the chat replies. Rule: open on one place and one person; no shot under about a second and a half in the first ten seconds.
 
 Client, second preview: "Drop the she waited for me twice line". `e9_r06_twice` is out; he still rolls in last, one silent second (`ride.late`: he looks at her, his head drops), then the Captain's "Priya, you're sweep from now on." The time went to the opening.
+
+Client, same day: "Drop the tyre pressure joke too and cut to he don't even clean his chain, while chapri is dusting her bike". `e9_y09_pressure`, `e9_r05_full`, `e9_y10_low` and the soft-tyre close-up are out. The Classic rider now speaks in front of the R15 rider, who is still polishing her bike; then his own dirty chain. The time is not refilled: the film is **2:51.5** (5,144 frames).
 
 New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
 The real rider must see THIS version, not only the fifth cut, and say yes in writing.

@@ -3,7 +3,7 @@ import {CARD_GONE_AT, PARTY_AT, POPS, WIPES_AT} from './scenes/Chat';
 import {GLEAM_AT, HERO_CUTS} from './scenes/Hero';
 import {BUZZ_AT as PHONE_AT, LIGHTNING_AT, MSG_AT} from './scenes/Night';
 import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, GRAB_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
-import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, ARRIVE_AT, HEARTBEATS_AT, MOPED_AT, SNAP_AT, TAKE_AT} from './scenes/Meetup';
+import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, ARRIVE_AT, HEARTBEATS_AT, MOPED_AT, SNAP_AT, TAKE_AT} from './scenes/Meetup';
 import {BUZZ_AT, LIKES_AT, POST_AT, SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
 import {B, SCENES, VO_LINES, VO_TIMINGS, at, voStart, voWordOf, type SceneKey} from './timeline';
 
@@ -51,7 +51,7 @@ export const MUSIC: MusicCue[] = [
   funk(b('arrival', 'preen'), b('arrival', 'p02_auditions') - 3, 16, 0.26, 3),
   funk(L('arrival', TITLE_AT), e('arrival', 'title'), 20, 0.46),
   // 3. same bike: low under the talk, cut for "Front's low."; the motif for the cloth, cut for the chain line
-  funk(S.connection.from, b('connection', 'y10_low') - 3, 24, 0.22, 4),
+  funk(S.connection.from, b('connection', 'cloth') + 2, 24, 0.22, 4),
   cue('ep09_romance_2', b('connection', 'cloth') + 2, b('connection', 'p03_chain') - 3, 0.44),
   // 5. the ride; cut dead as he rolls in last
   funk(b('connection', 'glance') + 8, b('ride', 'leave'), 34, 0.24, 3, 6),
@@ -91,7 +91,7 @@ export const SFX_CUES: SfxCue[] = [
   sfx('ep09_stand', b('arrival', 'park') + 20, 0.5), sfx('camera_shutter', b('arrival', 'snap') + 4, 0.36), sfx('ui_tick', L('arrival', PROFILE_AT), 0.3), ...[8, 14, 20, 26].map((k) => sfx('ui_tick', L('arrival', PROFILE_AT) + k, 0.16)), sfx('soft_chime', L('arrival', PROFILE_AT) + 34, 0.22),
   sfx('music_stop', b('arrival', 'p08_unread') - 3, 0.3), sfx('r4ge_impact', L('arrival', TITLE_AT), 0.5),
   // 3. the tyre, the cloth, the chain
-  sfx('dry_percussion_hit', L('connection', TYRE_AT), 0.36), ...HEARTS_AT.map((f) => sfx('ep09_cloth', L('connection', f), 0.4)), sfx('dry_percussion_hit', L('connection', CHAIN_AT), 0.3),
+  ...HEARTS_AT.map((f) => sfx('ep09_cloth', L('connection', f), 0.24)), sfx('dry_percussion_hit', L('connection', CHAIN_AT), 0.3),
   // 4. everyone talking at once
   // 5. he rolls in last
   sfx('engine_stop_settle', L('ride', STOP_CUES.stopped), 0.4), sfx('ep09_stand', L('ride', STOP_CUES.stopped) + 6, 0.4),

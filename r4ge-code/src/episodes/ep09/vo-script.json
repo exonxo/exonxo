@@ -243,36 +243,6 @@
    ]
   },
   {
-   "id": "e9_y09_pressure",
-   "who": "PRIYA",
-   "scene": "connection",
-   "text": "What's your tyre pressure?",
-   "caption": "WHAT'S YOUR TYRE PRESSURE?",
-   "highlight": [
-    "PRESSURE?"
-   ]
-  },
-  {
-   "id": "e9_r05_full",
-   "who": "CHAPRII",
-   "scene": "connection",
-   "text": "Umm... full.",
-   "caption": "UMM… FULL.",
-   "highlight": [
-    "FULL."
-   ]
-  },
-  {
-   "id": "e9_y10_low",
-   "who": "PRIYA",
-   "scene": "connection",
-   "text": "Front's low. I can see it from here.",
-   "caption": "FRONT'S LOW. I CAN SEE IT FROM HERE.",
-   "highlight": [
-    "LOW."
-   ]
-  },
-  {
    "id": "e9_p03_chain",
    "who": "PLAN",
    "scene": "connection",
