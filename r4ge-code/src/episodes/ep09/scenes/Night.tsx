@@ -7,19 +7,18 @@ import {EASE, hash, ramp, shake} from '../../../lib/anim';
 import {CHAT, Composer} from '../../ep08/chat';
 import {LOOK9, PRIYA} from '../cast';
 import {Cam, Focus, FrameSvg, Stander, bt, mix, useSF, w} from './common';
-import {TimeCard, TyreIris} from './nightCard';
+import {TyreIris} from './nightCard';
 import {Bolt, CAP_AT, LightDefs, Rain, StormSet, StormSky} from './nightStorm';
 
-const card = bt('night', 'card'), buzz = bt('night', 'buzz'), h01 = bt('night', 'h01_join'), push = bt('night', 'push'), ohno = bt('night', 'h02_ohno'), thunder = bt('night', 'thunder');
-/** Cut points: wide -> medium -> phone -> helmet -> doom. */
-const MED = buzz.from + 17, PHONE = buzz.end, HELMET = push.from, DOOM = thunder.from;
+const buzz = bt('night', 'buzz'), h01 = bt('night', 'h01_join'), push = bt('night', 'push'), ohno = bt('night', 'h02_ohno'), thunder = bt('night', 'thunder');
+/** Cut points: wide (rain, then the phone) -> medium -> phone -> helmet -> doom. */
+const MED = buzz.from + 52, PHONE = buzz.end, HELMET = push.from, DOOM = thunder.from;
 
 /** Sound cues, LOCAL frames. */
-export const CARD_AT = card.from;
-export const BUZZ_AT = [buzz.from + 6, buzz.from + 13, PHONE + 2];
+export const BUZZ_AT = [buzz.from + 28, buzz.from + 40, PHONE + 2];
 export const MSG_AT = PHONE + 2;
 /** a crack over the wide shot; a soft far one behind the phone; the big one */
-export const LIGHTNING_AT = [buzz.from + 2, h01.from + 42, DOOM];
+export const LIGHTNING_AT = [buzz.from + 3, h01.from + 42, DOOM];
 
 /** One flash = one rise, one slow fall: never a flicker, and never closer than a second and a half apart. */
 const flashK = (f: number, at: number, tau = 4) => (f < at ? 0 : Math.exp(-(f - at) / tau));
@@ -42,7 +41,7 @@ const Storm: React.FC<{f: number}> = ({f}) => {
   return (
     <AbsoluteFill>
       {med ? <Focus s={2.3 + 0.2 * ramp(f, MED, PHONE, (t) => t)} px={285} py={735} cx={540} cy={800}>{set}</Focus>
-        : <Focus s={1.02 + 0.09 * ramp(f, card.end - 8, MED, (t) => t)} px={480} py={1000} cx={540} cy={1000}>{set}</Focus>}
+        : <Focus s={1.02 + 0.09 * ramp(f, 0, MED, (t) => t)} px={480} py={1000} cx={540} cy={1000}>{set}</Focus>}
       <Rain f={f} />
     </AbsoluteFill>
   );
@@ -167,14 +166,12 @@ const Doom: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** "Earlier that night": the card, the Captain alone in the storm, her message, "Oh no.", thunder. */
+/** The film opens here: the Captain alone in the storm, her message, "Oh no.", thunder. */
 export const NightScene: React.FC = () => {
   const f = useSF();
-  const IRIS = card.end - 9;
   return (
     <AbsoluteFill style={{background: '#0D0D0D'}}>
-      {f >= IRIS && f < PHONE ? <Storm f={f} /> : null}
-      {f < IRIS ? <TimeCard f={f} /> : f < card.end + 1 ? <TyreIris f={f} r={mix(20, 1300, ramp(f, IRIS, card.end + 1, EASE.in))} x={430} y={820}><TimeCard f={f} /></TyreIris> : null}
+      {f < PHONE ? <Storm f={f} /> : null}
       {f >= PHONE && f < HELMET ? <PhoneShot f={f} /> : null}
       {f >= HELMET && f < DOOM ? <Helmet f={f} /> : null}
       {f >= DOOM ? <Doom f={f} /> : null}

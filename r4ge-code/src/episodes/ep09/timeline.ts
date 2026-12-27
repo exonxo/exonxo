@@ -14,7 +14,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['tease', 'night', 'chat', 'meet', 'arrival', 'connection', 'ride', 'shoot', 'concierge', 'breaking', 'twist', 'support'] as const;
+export const SCENE_ORDER = ['night', 'chat', 'meet', 'arrival', 'connection', 'ride', 'shoot', 'concierge', 'breaking', 'twist', 'support'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -33,12 +33,10 @@ const STEPS: Record<SceneKey, Step[]> = {
   // Second draft (client, 23 December 2026): every scene ends on a turn; no pause longer than about half a second
   // except the freeze after the call. Messages in the chat are SPOKEN by their senders.
   // Sixth cut (client, 27 December 2026): a dramatic opening before the chat, a hero entry, hearts on the visors.
-  // A flash of the morning: she rides out of the light; three visors with hearts; the picture freezes
-  tease: [{beat: 'out', len: 34}, {beat: 'hearts', len: 30}, {beat: 'freeze', len: 10}],
-  // "Earlier that night": the Captain alone in a storm, the phone, her text (spoken by her), "Oh no."
-  night: [{beat: 'card', len: 38}, {beat: 'buzz', len: 30}, {line: 'e9_h01_join', gap: 6}, {beat: 'push', len: 10}, {line: 'e9_h02_ohno', gap: 0}, {beat: 'thunder', len: 12}],
+  // The Captain alone in a storm, the phone, her text (spoken by her), "Oh no." Slowed down (client: "starting is too fast"): no flash-forward, no time card
+  night: [{beat: 'buzz', len: 80}, {line: 'e9_h01_join', gap: 10}, {beat: 'hold', len: 10}, {beat: 'push', len: 22}, {line: 'e9_h02_ohno', gap: 0}, {beat: 'thunder', len: 28}],
   // 0. The notice in the chat; then each reply is heard over its sender's own midnight; a cheer; cut dead for the Captain
-  chat: [{beat: 'idle', len: 4}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 4}, {line: 'e9_k00_wedding', gap: 5}, {line: 'e9_l00_here', gap: 4}, {beat: 'party', len: 42}, {line: 'e9_c00b_saturday', gap: 0}, {beat: 'beat', len: 4}],
+  chat: [{beat: 'idle', len: 10}, {line: 'e9_c00_notice', gap: 0}, {line: 'e9_r00_five', gap: 12}, {line: 'e9_k00_wedding', gap: 12}, {line: 'e9_l00_here', gap: 10}, {beat: 'party', len: 42}, {line: 'e9_c00b_saturday', gap: 0}, {beat: 'beat', len: 7}],
   // 1. 5:00 AM: Latif asleep on his bike
   meet: [{beat: 'card', len: 40}, {beat: 'first', len: 24}, {beat: 'cap', len: 36}, {line: 'e9_c03_before', gap: 0}, {line: 'e9_p01_ontime', gap: 8}, {beat: 'others', len: 40}, {beat: 'wait', len: 32},
     {beat: 'engine', len: 22}, {line: 'e9_r11_her', gap: 0}, {beat: 'milk', len: 36}, {line: 'e9_p13_milkman', gap: 0}, {beat: 'sag', len: 14}],
@@ -53,7 +51,7 @@ const STEPS: Record<SceneKey, Step[]> = {
     {beat: 'last', len: 34}, {line: 'e9_r06_twice', gap: 0}, {line: 'e9_c02_sweep', gap: 10}, {beat: 'react', len: 16}],
   // 6. The photo: she hands him the reflector and shoots the bike herself
   shoot: [{beat: 'park', len: 12}, {line: 'e9_k03_shot', gap: 0}, {line: 'e9_y11_hold', gap: 8}, {beat: 'hand', len: 30}, {line: 'e9_y12_left', gap: 0}, {beat: 'snap', len: 30}, {line: 'e9_y17_posted', gap: 0},
-    {beat: 'buzz', len: 62}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],
+    {beat: 'buzz', len: 58}, {line: 'e9_k06_likes', gap: 0}, {line: 'e9_p12_why', gap: 8}, {beat: 'still', len: 18}],
   // 7. Breakfast: the menu, three chais, "I don't drink chai", the Classic takes all three
   concierge: [{beat: 'arrive', len: 12}, {line: 'e9_l01_menu', gap: 0}, {beat: 'chais', len: 60}, {line: 'e9_y13_chai', gap: 0}, {beat: 'slide', len: 44}, {beat: 'sip', len: 16}],
   // 8. Breaking point: the luggage, the tissue, the rant, "get him a tissue", the pakoras
@@ -64,7 +62,7 @@ const STEPS: Record<SceneKey, Step[]> = {
   // 10. The mirror: each man takes back what he gave; three excuses; the lead and the Classic laugh; black; the logo page
   support: [{beat: 'chain', len: 54}, {beat: 'bill', len: 40}, {line: 'e9_l02_share', gap: 0}, {beat: 'ask', len: 12}, {line: 'e9_y16_next', gap: 0},
     {line: 'e9_r09_rain', gap: 10}, {line: 'e9_k05_service', gap: 6}, {line: 'e9_l03_late', gap: 6}, {beat: 'look', len: 16}, {beat: 'laugh', len: 60}, {line: 'e9_p11_back', gap: 0}, {beat: 'pays', len: 44}, {beat: 'rideout', len: 40},
-    {beat: 'black', len: 8}, {beat: 'logo', len: 72}],
+    {beat: 'black', len: 8}, {beat: 'logo', len: 66}],
 };
 
 type Beat = {from: number; len: number};

@@ -1,7 +1,7 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {CARD_GONE_AT, PARTY_AT, POPS, WIPES_AT} from './scenes/Chat';
-import {FREEZE_AT, GLEAM_AT, HERO_CUTS, TEASE_CUTS} from './scenes/Hero';
-import {BUZZ_AT as PHONE_AT, CARD_AT, LIGHTNING_AT, MSG_AT} from './scenes/Night';
+import {GLEAM_AT, HERO_CUTS} from './scenes/Hero';
+import {BUZZ_AT as PHONE_AT, LIGHTNING_AT, MSG_AT} from './scenes/Night';
 import {BAGS_DOWN_AT, BILL_AT, CAP_AT, CHAI_LAND, CLOTH_AT, CLOTH_OFF_AT, GRAB_AT, LAUGH_AT, LINK_AT, LOGO_AT, LUNGE_AT, PAY_AT, RIDE_AT, RING_AT, SCRATCH_AT, SERVE_AT, SINK_AT, SLAP_AT, SLIDE_AT, TAKE_BACK_AT, TRAY_TIP_AT, WIPE_AT, ZIP_AT} from './scenes/Dhaba9';
 import {CHAIN_AT, HEARTS_AT, PROFILE_AT, TITLE_AT, TYRE_AT, ARRIVE_AT, HEARTBEATS_AT, MOPED_AT, SNAP_AT, TAKE_AT} from './scenes/Meetup';
 import {BUZZ_AT, LIKES_AT, POST_AT, SHOOT_CUES, SHUTTERS, STOP_CUES} from './scenes/Shoot';
@@ -37,12 +37,8 @@ export const MUSIC: MusicCue[] = [
   // three heartbeats in the take: deep_hit.wav rings for five seconds, so each is cut short and faded, and the last ends before she speaks
   ...HEARTBEATS_AT.map((f): MusicCue => ({from: L('arrival', f), to: Math.min(L('arrival', f) + 10, b('arrival', 'y01_morning') - 1), src: 'audio/sfx/deep_hit.wav', volume: 0.34, kind: 'ambience', duck: 1, fadeIn: 0, fadeOut: 5})),
   {from: L('support', RIDE_AT) - 10, to: b('support', 'black'), src: 'audio/sfx/ep09_engine.wav', volume: 0.42, kind: 'ambience', duck: 0.6, offset: L('support', RIDE_AT) - 10},
-  // the flash of the morning: straight in on the hero theme's drop, cut dead by the freeze; then the time card's silly tune
-  {from: 0, to: L('tease', FREEZE_AT), src: 'audio/music/ep09_hero.wav', volume: 0.6, offset: HERO_DROP, fadeIn: 0, fadeOut: 1},
-  {from: 0, to: L('tease', FREEZE_AT), src: 'audio/sfx/ep09_engine.wav', volume: 0.4, kind: 'ambience', offset: 0},
-  cue('ep09_card', L('night', CARD_AT), b('night', 'buzz') + 6, 0.55, {fadeIn: 0, fadeOut: 6}),
   // the storm: rain only; no music until the notice is out
-  {from: b('night', 'buzz') - 2, to: end('night'), src: 'audio/sfx/ep09_storm.wav', volume: 0.4, kind: 'ambience', duck: 0.3, fadeIn: 4, fadeOut: 2},
+  {from: 0, to: end('night'), src: 'audio/sfx/ep09_storm.wav', volume: 0.4, kind: 'ambience', duck: 0.3, fadeIn: 4, fadeOut: 2},
   // 0. the notice, then three midnights: the theme under them; the party beat for the cheer; dead for "Latif? Is that really you?"
   funk(b('chat', 'c00_notice') + 6, L('chat', PARTY_AT), 0, 0.26, 4),
   cue('ep09_party', L('chat', PARTY_AT), b('chat', 'c00b_saturday') - 1, 0.62, {fadeIn: 0, duck: 1}),
@@ -78,10 +74,10 @@ export const MUSIC: MusicCue[] = [
 ];
 const POP = ['ep08_pop_a', 'ep08_pop_b', 'ep08_pop_c', 'ep08_pop_d'] as const;
 export const SFX_CUES: SfxCue[] = [
-  // the opening: whoosh, hearts, the freeze; the card; the storm, the phone, her message, the doom
-  sfx('bass_impact', 0, 0.4), ...TEASE_CUTS.filter((f) => f > 0).map((f) => sfx('whoosh_short', Math.max(0, L('tease', f) - 3), 0.28)), ...[4, 14, 24].map((d) => sfx('deep_hit', b('tease', 'hearts') + d, 0.3, {duration: 9})), sfx('record_scratch', L('tease', FREEZE_AT), 0.44, {duration: 12}),
-  sfx('ep09_thunder', b('night', 'buzz') - 3, 0.42, {duration: 36, fadeOut: 20}), ...PHONE_AT.filter((f) => f < MSG_AT).map((f) => sfx('ep09_phonebuzz', L('night', f), 0.42, {duration: 12})), sfx('ep08_pop_a', L('night', MSG_AT), 0.36),
-  sfx('ep09_doom', b('night', 'push') - 1, 0.42, {duration: 13, fadeOut: 8}), sfx('ep09_thunder', Math.max(e('night', 'e9_h02_ohno') - 1, L('night', LIGHTNING_AT[LIGHTNING_AT.length - 1])), 0.55, {duration: 26, fadeOut: 18}),
+  // the opening: the storm, the phone, her message, the doom
+  sfx('bass_impact', L('night', LIGHTNING_AT[0]), 0.4),
+  sfx('ep09_thunder', L('night', LIGHTNING_AT[0]), 0.55, {duration: 60, fadeOut: 30}), ...PHONE_AT.filter((f) => f < MSG_AT).map((f) => sfx('ep09_phonebuzz', L('night', f), 0.42, {duration: 12})), sfx('ep08_pop_a', L('night', MSG_AT), 0.36),
+  sfx('ep09_doom', b('night', 'push') - 1, 0.42, {duration: 13, fadeOut: 8}), sfx('ep09_thunder', Math.max(e('night', 'e9_h02_ohno') - 1, L('night', LIGHTNING_AT[LIGHTNING_AT.length - 1])), 0.55, {duration: 36, fadeOut: 20}),
   ...WIPES_AT.map((f) => sfx('ep09_cloth', L('chat', f), 0.3)), sfx('whoosh_short', L('chat', CARD_GONE_AT), 0.34), sfx('ep09_woohoo', L('chat', PARTY_AT), 0.8), sfx('music_stop', b('chat', 'c00b_saturday') - 2, 0.34),
   // 2a. the hero entry: a whoosh on each cut, a glint on the visor
   ...HERO_CUTS.slice(1).map((f) => sfx('whoosh_long', L('arrival', b0('arrival', 'hero') + f) - 8, 0.2)), sfx('soft_chime', L('arrival', b0('arrival', 'hero') + GLEAM_AT), 0.2),

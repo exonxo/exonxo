@@ -14,8 +14,6 @@ const NEAR: Record<string, W[]> = {leave: ['PLAN'], r1: ['PRIYA'], r2: ['PRIYA']
 const at = (who: W, scene: string, f: number): V => {
   const off: V = [IDLE[who], 0.05, 0];
   const b = (n: string) => B[scene as 'ride'][n];
-  // the flash of the morning at the very start: she comes straight at us
-  if (scene === 'tease' && who === 'PRIYA') { const h = b('hearts').from; return [IDLE[who] + 2300, 0.4, f < h ? 0.6 : 0.6 * cl(1 - (f - h) / 8)]; }
   if (scene === 'arrival' && who === 'PRIYA') {
     // she rolls in, idles through the close-ups, parks and switches off
     const p = f - b('approach').from, stop = b('park').from + 30 - b('approach').from;

@@ -1,27 +1,18 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C4} from '../../../components/edu4/kit';
-import {KolkataMeetPoint} from '../../../components/env/KolkataMeetPoint';
 import {RiderFront} from '../../../components/characters';
-import {EASE, ramp, shake} from '../../../lib/anim';
-import {LOOK9, type Who9} from '../cast';
-import {bt, mix, useSF} from './common';
-import {VisorHearts, pulseOf} from './heroHearts';
+import {EASE, ramp} from '../../../lib/anim';
+import {LOOK9} from '../cast';
+import {mix} from './common';
 import {Drops, HER_HEAD, HeroRider, HeroShadow, Lamp, Mist, Rays, RimFilter, Street, StreetDefs, heroPoints, type Lens} from './heroSet';
 
 /**
- * Ep09 sixth cut. HeroEntry: Priya rides out of the sunrise in three shots (the `hero` beat of the arrival, 96 frames). TeaseScene: the
- * first 74 frames of the film: her, the three men with hearts on their visors, a comic freeze.
+ * Ep09 sixth cut. HeroEntry: Priya rides out of the sunrise in three shots (the `hero` beat of the arrival, 96 frames).
  * She rides normally, both hands on the bars, on the left of the street (the viewer's right).
  */
 /** local to the `hero` beat: the starts of its three shots, and the frame the sun crosses her visor */
 export const HERO_CUTS = [0, 36, 70] as const;
 export const GLEAM_AT = 84;
-/** local to the tease: her, the men, and the frame the picture freezes */
-export const TEASE_CUTS = [0, bt('tease', 'hearts').from] as const;
-export const FREEZE_AT = bt('tease', 'freeze').from;
-/** local to the tease: the thumps of the hearts */
-export const TEASE_BEATS = [4, 14, 24].map((q) => TEASE_CUTS[1] + q);
 
 const Svg: React.FC<{children: React.ReactNode; s?: number; r?: number; x?: number; y?: number; style?: React.CSSProperties}> = ({children, s = 1, r = 0, x = 0, y = 0, style}) => (
   <AbsoluteFill style={{...style}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}><g transform={`translate(${540 + x} ${960 + y}) rotate(${r.toFixed(3)}) scale(${s.toFixed(4)}) translate(-540 -960)`}>{children}</g></svg></AbsoluteFill>
@@ -113,60 +104,3 @@ export const HeroEntry: React.FC<{l: number}> = ({l}) => (
     {l < HERO_CUTS[1] ? <Shot1 l={l} /> : l < HERO_CUTS[2] ? <Shot2 l={l - HERO_CUTS[1]} /> : <Shot3 l={l - HERO_CUTS[2]} />}
   </AbsoluteFill>
 );
-
-/* ---------- the tease ---------- */
-const TRIO: {who: Who9; x: number; y: number; s: number; lag: number; lean: number}[] = [
-  {who: 'CREATOR', x: 505, y: 2370, s: 10, lag: 2, lean: 3}, {who: 'LATIF', x: 195, y: 2480, s: 9.8, lag: 4, lean: 2}, {who: 'CHAPRII', x: 805, y: 2440, s: 10, lag: 0, lean: 4},
-];
-const Trio: React.FC<{l: number}> = ({l}) => (
-  <>
-    {TRIO.map(({who, x, y, s, lag, lean}, i) => {
-      const t = l - 3 - lag, snap = ramp(t, 0, 4, EASE.out), ring = Math.exp(-Math.max(0, t) / 4) * Math.cos(Math.max(0, t) * 0.95), sq = t < 0 ? Math.sin(Math.min(1, Math.max(0, (t + 4) / 4)) * Math.PI * 0.5) : 0;
-      const thump = pulseOf(l, TEASE_BEATS.map((b) => b - TEASE_CUTS[1]));
-      const sy = t < 0 ? 1 - 0.05 * sq : 1 + 0.045 * snap * ring + 0.012 * thump, rot = lean * snap * (0.8 + 0.3 * ring);
-      return (
-        <g key={who} transform={`translate(${x} ${y}) rotate(${rot.toFixed(2)}) scale(${(s * (2 - sy)).toFixed(3)} ${(s * sy).toFixed(3)})`}>
-          <RiderFront look={LOOK9[who]} frame={l + i * 13} pose="idle" tic={false} contactShadow={false} headTurn={mix(-0.2, 0.22, snap)} headTilt={snap * (4 + i * 3)} headPitch={-0.12 * snap} shrug={0.3 * snap * (1 - ramp(t, 8, 26))} jaw={t < 0 ? 0 : snap * (1 - 0.3 * ramp(t, 12, 30))}
-            visorArt={<VisorHearts id={`tz${i}`} f={l} on={3 + lag} beats={TEASE_BEATS.map((b) => b - TEASE_CUTS[1])} />} />
-        </g>
-      );
-    })}
-  </>
-);
-const TeaseHearts: React.FC<{l: number}> = ({l}) => {
-  const k = l / 30, sh = shake(l, 7, 7, 3);
-  return (
-    <>
-      <AbsoluteFill style={{filter: 'blur(7px)', transform: `scale(${2.1 + 0.1 * k}) translate(${20 - k * 10}px, -120px)`}}><KolkataMeetPoint frame={l} light={0.3} noTaxi /></AbsoluteFill>
-      <Svg s={1.02 + 0.09 * EASE.out(k)} x={sh.x} y={sh.y}><RimFilter id="tzr" w={6} /><g filter="url(#tzr)"><Trio l={l} /></g></Svg>
-      <Flash k={0.35 * (1 - ramp(l, 0, 4))} />
-    </>
-  );
-};
-/** the picture freezes: flat colour, white cut-out line, halftone */
-const TeaseFreeze: React.FC<{l: number}> = ({l}) => {
-  const p = 1 + 0.07 * (1 - ramp(l, 0, 4, EASE.out)) + 0.0015 * l;
-  return (
-    <AbsoluteFill style={{background: C4.red}}>
-      <Svg s={1.1 * p} r={-2}>
-        <pattern id="tzd" width={44} height={44} patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx={22} cy={22} r={15} fill="#FF7FB0" /></pattern>
-        <pattern id="tzi" width={16} height={16} patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx={8} cy={8} r={4.6} fill="#161516" /></pattern>
-        <linearGradient id="tzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF" /><stop offset="0.7" stopColor="#000" /></linearGradient><mask id="tzm"><rect x={-200} y={-200} width={1480} height={2320} fill="url(#tzg)" /></mask>
-        <linearGradient id="tzh" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stopColor="#000" /><stop offset="1" stopColor="#FFF" /></linearGradient><mask id="tzn"><rect x={-200} y={-200} width={1480} height={2320} fill="url(#tzh)" /></mask>
-        <filter id="tzo" filterUnits="userSpaceOnUse" x={-200} y={-100} width={1480} height={2140} colorInterpolationFilters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius={11} result="d" /><feFlood floodColor="#FFFFFF" /><feComposite in2="d" operator="in" result="w" /><feMerge><feMergeNode in="w" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <rect x={-200} y={-200} width={1480} height={2320} fill="url(#tzd)" mask="url(#tzm)" />
-        <g filter="url(#tzo)"><g style={{filter: 'contrast(1.3) saturate(1.35) brightness(1.1)'}}><Trio l={29} /></g></g>
-        <rect x={-200} y={-200} width={1480} height={2320} fill="url(#tzi)" mask="url(#tzn)" opacity={0.42} />
-      </Svg>
-      <Flash k={0.85 * (1 - ramp(l, 0, 3))} />
-    </AbsoluteFill>
-  );
-};
-export const TeaseScene: React.FC = () => {
-  const f = useSF();
-  if (f < TEASE_CUTS[1]) {
-    const q = f / 34, dT = mix(4.1, 3.05, EASE.out(q) * 0.5 + q * 0.5);
-    return <AbsoluteFill style={{background: '#2A1B4E', overflow: 'hidden'}}><Front l={f} u="tz" L={{F: 2250, eye: mix(0.42, 0.5, q), vx: 540, hy: 1120}} d={dT} rx={-(dT - 3.2) * 0.25} lit={mix(0.75, 1, ramp(f, 0, 8))} r={mix(7.5, 4.5, q)} s={1.16} sun={[660, 760, 270]} heading={14} turn={mix(0.14, 0, q)} lampK={1.1} /></AbsoluteFill>;
-  }
-  return <AbsoluteFill style={{overflow: 'hidden', background: '#161516'}}>{f < FREEZE_AT ? <TeaseHearts l={f - TEASE_CUTS[1]} /> : <TeaseFreeze l={f - FREEZE_AT} />}</AbsoluteFill>;
-};

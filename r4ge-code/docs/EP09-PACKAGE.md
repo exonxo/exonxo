@@ -12,13 +12,14 @@ The client asked for a dramatic hook before the chat, a funnier line for the pho
 
 | Part | What is new |
 |---|---|
-| `tease` 0:00 | Flash of the morning: she rides out of the sun; three visors full of hearts; the picture freezes (`scenes/Hero.tsx`) |
-| `night` 0:02 | Our own cartoon time card "EARLIER THAT NIGHT..." (not a copy of any show's card), a tyre opens on a storm, the Captain's phone: "Hi! Can I join Sunday's ride?" (Priya's voice), "Oh no." (`scenes/Night.tsx`) |
-| `chat` 0:09 | The notice; then each reply is heard over its sender's own midnight: the R15 rider polishing, the Creator binning a wedding invitation ("I'm shooting a wedding on Sunday... Not anymore."), Latif behind eight alarm clocks; a "woo-hoo" cheer; dead cut to "Latif? Is that really you?" (`scenes/Chat.tsx`, `midnight*.tsx`) |
+| `night` 0:00 (8.6 s) | Lightning over the Captain and his bike in the rain, the phone lights up in his pocket, he lifts it: "Hi! Can I join Sunday's ride?" (Priya's voice), a hold, the message on his visor, "Oh no." (`scenes/Night.tsx`) |
+| `chat` 0:08 | The notice; then each reply is heard over its sender's own midnight: the R15 rider polishing, the Creator binning a wedding invitation ("I'm shooting a wedding on Sunday... Not anymore."), Latif behind eight alarm clocks; a "woo-hoo" cheer; dead cut to "Latif? Is that really you?" (`scenes/Chat.tsx`, `midnight*.tsx`) |
 | `arrival` | `hero` beat: silhouette in the sun, colours arrive, the sunrise slides over her visor. The hearts are ON the men's visors, never eyes behind them (`visorArt` prop of `RiderFront`) |
 | Cut to pay for it | "Which is her good side?", the forty-minutes chai story (the Classic rider's silent sip is now the punchline), "Storage full.", the aerial riding shot, parts of the wait at the meetup |
 
 Corrected: the Captain says "reporting time, five thirty sharp", but the meetup card said 6:00 AM (also in the delivered fifth cut). The card is now 5:00 AM, reporting time 5:30 AM, so Latif is half an hour early.
+
+Client on the first preview: "Starting is too fast". The flash-forward to Priya and the "Earlier that night" card (2.5 s and 1.3 s, our additions) are gone, which also keeps her entry unspoiled; their time went to the storm and to the gaps between the chat replies. Rule: open on one place and one person; no shot under about a second and a half in the first ten seconds.
 
 New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
 The real rider must see THIS version, not only the fifth cut, and say yes in writing.
