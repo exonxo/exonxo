@@ -58,6 +58,7 @@ TTS_RESPELL: dict[str, str] = {
     "10_aura": "You know what actually gives you... aura?",
     # ep09: contractions are expanded ("Do not worry, I will teach") unless written without the apostrophe;
     # "Relax." alone at the start came back slurred, and "Dharma Priya" ran together.
+    "e9_k00_wedding": "Im shooting a wedding on Sunday... Not anymore!",
     "e9_r02_teach": "Dont worry. Ill teach you how we ride in formation.",
     "e9_p03_chain": "He doesnt even clean his own chain.",
     "e9_p07_rant": "Ive been riding with you idiots for years! Nobodys ever offered me a tissue!",

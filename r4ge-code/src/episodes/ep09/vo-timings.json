@@ -2,6 +2,66 @@
  "fps": 30,
  "lines": [
   {
+   "id": "e9_h01_join",
+   "file": "audio/vo/e9_h01_join.wav",
+   "durationSec": 2.68,
+   "durationFrames": 81,
+   "words": [
+    {
+     "text": "HI!",
+     "startSec": 0.02,
+     "endSec": 0.55
+    },
+    {
+     "text": "CAN",
+     "startSec": 0.8,
+     "endSec": 1.02
+    },
+    {
+     "text": "I",
+     "startSec": 1.02,
+     "endSec": 1.219
+    },
+    {
+     "text": "JOIN",
+     "startSec": 1.219,
+     "endSec": 1.616
+    },
+    {
+     "text": "SUNDAY'S",
+     "startSec": 1.616,
+     "endSec": 2.343
+    },
+    {
+     "text": "RIDE?",
+     "startSec": 2.343,
+     "endSec": 2.63
+    }
+   ],
+   "whisperText": "Hi, can I join Sunday's ride?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e9_h02_ohno",
+   "file": "audio/vo/e9_h02_ohno.wav",
+   "durationSec": 0.84,
+   "durationFrames": 26,
+   "words": [
+    {
+     "text": "OH",
+     "startSec": 0.04,
+     "endSec": 0.403
+    },
+    {
+     "text": "NO.",
+     "startSec": 0.403,
+     "endSec": 0.79
+    }
+   ],
+   "whisperText": "Oh no!",
+   "matchScore": 1.0
+  },
+  {
    "id": "e9_c00_notice",
    "file": "audio/vo/e9_c00_notice.wav",
    "durationSec": 4.17,
@@ -100,53 +160,53 @@
    "matchScore": 0.828
   },
   {
-   "id": "e9_k00_side",
-   "file": "audio/vo/e9_k00_side.wav",
-   "durationSec": 2.91,
-   "durationFrames": 88,
+   "id": "e9_k00_wedding",
+   "file": "audio/vo/e9_k00_wedding.wav",
+   "durationSec": 2.56,
+   "durationFrames": 77,
    "words": [
     {
-     "text": "WHICH",
-     "startSec": 0.01,
-     "endSec": 0.143
+     "text": "I'M",
+     "startSec": 0.04,
+     "endSec": 0.12
     },
     {
-     "text": "IS",
-     "startSec": 0.143,
-     "endSec": 0.263
+     "text": "SHOOTING",
+     "startSec": 0.12,
+     "endSec": 0.523
     },
     {
-     "text": "HER",
-     "startSec": 0.263,
-     "endSec": 0.397
+     "text": "A",
+     "startSec": 0.523,
+     "endSec": 0.603
     },
     {
-     "text": "GOOD",
-     "startSec": 0.397,
-     "endSec": 0.637
+     "text": "WEDDING",
+     "startSec": 0.603,
+     "endSec": 0.797
     },
     {
-     "text": "SIDE?",
-     "startSec": 0.637,
-     "endSec": 0.94
+     "text": "ON",
+     "startSec": 0.797,
+     "endSec": 0.92
     },
     {
-     "text": "ASKING",
-     "startSec": 1.38,
-     "endSec": 2.11
+     "text": "SUNDAY...",
+     "startSec": 0.92,
+     "endSec": 1.28
     },
     {
-     "text": "FOR",
-     "startSec": 2.11,
-     "endSec": 2.39
+     "text": "NOT",
+     "startSec": 1.76,
+     "endSec": 2.007
     },
     {
-     "text": "LIGHTING.",
-     "startSec": 2.39,
-     "endSec": 2.84
+     "text": "ANYMORE.",
+     "startSec": 2.007,
+     "endSec": 2.5
     }
    ],
-   "whisperText": "which is her good side asking for lighting",
+   "whisperText": "Im shooting a wedding on Sunday, not anymore.",
    "matchScore": 1.0
   },
   {
@@ -392,7 +452,7 @@
    "durationFrames": 104,
    "words": [
     {
-     "text": "BHAI\u2026",
+     "text": "BHAI…",
      "startSec": 0.01,
      "endSec": 0.52
     },
@@ -717,7 +777,7 @@
    "durationFrames": 22,
    "words": [
     {
-     "text": "UMM\u2026",
+     "text": "UMM…",
      "startSec": 0.04,
      "endSec": 0.3
     },
@@ -1229,92 +1289,6 @@
    "matchScore": 0.97
   },
   {
-   "id": "e9_p05_forty",
-   "file": "audio/vo/e9_p05_forty.wav",
-   "durationSec": 6.059,
-   "durationFrames": 182,
-   "words": [
-    {
-     "text": "LAST",
-     "startSec": 0.01,
-     "endSec": 0.438
-    },
-    {
-     "text": "SUNDAY,",
-     "startSec": 0.438,
-     "endSec": 1.03
-    },
-    {
-     "text": "I",
-     "startSec": 1.13,
-     "endSec": 1.345
-    },
-    {
-     "text": "ASKED",
-     "startSec": 1.345,
-     "endSec": 1.645
-    },
-    {
-     "text": "HIM",
-     "startSec": 1.645,
-     "endSec": 1.862
-    },
-    {
-     "text": "TO",
-     "startSec": 1.862,
-     "endSec": 1.998
-    },
-    {
-     "text": "BRING",
-     "startSec": 1.998,
-     "endSec": 2.298
-    },
-    {
-     "text": "ME",
-     "startSec": 2.298,
-     "endSec": 2.516
-    },
-    {
-     "text": "A",
-     "startSec": 2.516,
-     "endSec": 2.773
-    },
-    {
-     "text": "CHAI.",
-     "startSec": 2.773,
-     "endSec": 3.07
-    },
-    {
-     "text": "MAN",
-     "startSec": 3.31,
-     "endSec": 3.86
-    },
-    {
-     "text": "DISAPPEARED",
-     "startSec": 4.25,
-     "endSec": 5.12
-    },
-    {
-     "text": "FOR",
-     "startSec": 5.12,
-     "endSec": 5.3
-    },
-    {
-     "text": "FORTY",
-     "startSec": 5.3,
-     "endSec": 5.6,
-     "interpolated": true
-    },
-    {
-     "text": "MINUTES.",
-     "startSec": 5.6,
-     "endSec": 6.02
-    }
-   ],
-   "whisperText": "Last Sunday, I asked him to bring me a chai. Man disappeared for 40 minutes.",
-   "matchScore": 0.942
-  },
-  {
    "id": "e9_p06_hand",
    "file": "audio/vo/e9_p06_hand.wav",
    "durationSec": 2.2,
@@ -1611,7 +1585,7 @@
      "endSec": 0.318
     },
     {
-     "text": "HE\u2026",
+     "text": "HE…",
      "startSec": 0.318,
      "endSec": 0.48
     },
@@ -1690,26 +1664,6 @@
    ],
    "whisperText": "Your share is 140",
    "matchScore": 0.667
-  },
-  {
-   "id": "e9_k04_storage",
-   "file": "audio/vo/e9_k04_storage.wav",
-   "durationSec": 1.02,
-   "durationFrames": 31,
-   "words": [
-    {
-     "text": "STORAGE",
-     "startSec": 0.05,
-     "endSec": 0.53
-    },
-    {
-     "text": "FULL.",
-     "startSec": 0.71,
-     "endSec": 0.97
-    }
-   ],
-   "whisperText": "Storage Full",
-   "matchScore": 1.0
   },
   {
    "id": "e9_y16_next",

@@ -5,6 +5,22 @@ A comedy sketch, not a lesson. Three men change personality when a skilled, popu
 State: full-quality files delivered to the client on 24 December 2026 (`out/R4GE-Code-Ep09.mp4`, `-no-music.mp4`, `.srt`, `-cover.png`, `-cover-grid-3x4.png`; `out/` is not in the repository). The client approved the fifth preview ("looks good") and chose to render it as it is. Storyboard history and the client's decisions: `docs/SCRIPT-EP09.md`.
 Subtitles: `public/subtitles/ep09.srt` and `.vtt` (74 cues). Composition `Episode09`; sound alone `Episode09Audio` (`bgm` true or false); cover `Ep09Cover`.
 
+## Sixth cut (27 December 2026): in work, half-size preview for the client's approval
+Everything below this section describes the fifth cut (delivered 24 December) unless it is listed here. Length stays 2:59.9 (5,396 frames).
+
+The client asked for a dramatic hook before the chat, a funnier line for the photographer, a cheer, a stylish hero entry for Priya and hearts for the three men; the client left the details to us.
+
+| Part | What is new |
+|---|---|
+| `tease` 0:00 | Flash of the morning: she rides out of the sun; three visors full of hearts; the picture freezes (`scenes/Hero.tsx`) |
+| `night` 0:02 | Our own cartoon time card "EARLIER THAT NIGHT..." (not a copy of any show's card), a tyre opens on a storm, the Captain's phone: "Hi! Can I join Sunday's ride?" (Priya's voice), "Oh no." (`scenes/Night.tsx`) |
+| `chat` 0:09 | The notice; then each reply is heard over its sender's own midnight: the R15 rider polishing, the Creator binning a wedding invitation ("I'm shooting a wedding on Sunday... Not anymore."), Latif behind eight alarm clocks; a "woo-hoo" cheer; dead cut to "Latif? Is that really you?" (`scenes/Chat.tsx`, `midnight*.tsx`) |
+| `arrival` | `hero` beat: silhouette in the sun, colours arrive, the sunrise slides over her visor. The hearts are ON the men's visors, never eyes behind them (`visorArt` prop of `RiderFront`) |
+| Cut to pay for it | "Which is her good side?", the forty-minutes chai story (the Classic rider's silent sip is now the punchline), "Storage full.", the aerial riding shot, parts of the wait at the meetup |
+
+New sound: `scripts/gen_audio_ep09b.py` (storm, thunder, phone, doom hit, card tune, hero theme, party beat), `public/audio/sfx/ep09_woohoo.wav` (three voice takes mixed). Voice clearance check: `python3 scripts/ep09_mixcheck.py`.
+The real rider must see THIS version, not only the fifth cut, and say yes in writing.
+
 ## Before posting
 - The real rider whose gear and bike were the reference must see the finished episode and say yes in writing. Her permission to use a look as reference is not approval of a sketch in which her character has a boyfriend and three admirers. Her account is not named anywhere in this repository.
 - Length: 2:59.9. Reels longer than 3:00 are reported not to be recommended to non-followers, so nothing can be added without cutting something else.

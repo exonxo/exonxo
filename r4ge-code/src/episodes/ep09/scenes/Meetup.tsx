@@ -11,6 +11,8 @@ import {EASE, ramp} from '../../../lib/anim';
 import {BIKE9, LOOK9, ORDER, type Who9} from '../cast';
 import {ProfileCard} from '../ui';
 import {TitleCard} from './Chat';
+import {HeroEntry} from './Hero';
+import {VisorHearts} from './heroHearts';
 import {Focus, FrameSvg, Parked, Place, Stander, bt, mix, useSF, w, type Act} from './common';
 
 /**
@@ -240,17 +242,14 @@ export const MeetScene: React.FC = () => {
   const bang = (lag: number): Act['emote'] => (f >= SN && f < SN + 26 ? {kind: 'exclaim', at: SN + 1 + lag, dur: 18} : undefined);
 
   // Latif: first there, and proud of it. His watch, the road, his watch; he pretends not to hear the Classic rider; then he waits like the other two
-  const H2: Pt = {x: H_LATIF.x + 46, y: H_LATIF.y};
-  const pace = f < WA.from + 30 ? steps(f, WA.from + 20, WA.from + 28, H_LATIF, H2) : steps(f, WA.from + 31, WA.from + 40, H2, H_LATIF);
-  const latif = mk('LATIF', pace.p, arms(f, [
-    {t: 0, pose: 'watch'}, {t: FI.from + 3, pose: 'handsOnHips', at: 0.03, d: 10}, {t: FI.from + 20, pose: 'watch', at: 0.97, d: 9}, {t: A_CAP - 4, pose: 'idle', at: 0.03, d: 11},
-    {t: TAKES - 4, pose: 'straighten', d: 10}, {t: HERE + 6, pose: 'idle', d: 12}, {t: WA.from + 3, pose: 'watch', at: 0.97, d: 9}, {t: WA.from + 17, pose: 'idle', at: 0.03, d: 9},
-    {t: WA.from + 41, pose: 'watch', at: 0.97, d: 8}, {t: SN, pose: 'idle', at: 0.03, d: 8}, {t: P13.from + 22, pose: 'watch', at: 0.97, d: 12},
+  const latif = mk('LATIF', H_LATIF, arms(f, [
+    {t: 0, pose: 'watch'}, {t: FI.from + 1, pose: 'handsOnHips', at: 0.03, d: 8}, {t: FI.from + 14, pose: 'watch', at: 0.97, d: 8}, {t: A_CAP - 4, pose: 'idle', at: 0.03, d: 11},
+    {t: TAKES - 4, pose: 'straighten', d: 10}, {t: HERE + 6, pose: 'idle', d: 12}, {t: WA.from + 1, pose: 'watch', at: 0.97, d: 8}, {t: WA.from + 19, pose: 'idle', at: 0.03, d: 9},
+    {t: P13.from + 22, pose: 'watch', at: 0.97, d: 12},
   ]), {
-    turn: tr(f, [[0, 0], [FI.from + 5, -0.85, 8], [FI.from + 19, 0, 8], [CA.from + 6, -0.85], [C3.from - 6, -0.6], [TAKES - 2, 0.75, 9], [WA.from, 0], [WA.from + 11, -0.85, 6], [WA.from + 17, 0.4, 6],
-      [WA.from + 30, -0.85, 6], [WA.from + 40, 0, 6], ...follow(5)]),
+    turn: tr(f, [[0, 0], [FI.from + 2, -0.85, 7], [FI.from + 14, 0, 7], [CA.from + 6, -0.85], [C3.from - 6, -0.6], [TAKES - 2, 0.75, 9], [WA.from, 0], [WA.from + 15, -0.85, 6], [WA.from + 25, 0, 6], ...follow(5)]),
     pitch: tr(f, [[0, 0], [TAKES - 2, -0.3, 9], [WA.from, 0]]) + droop(5), tilt: tr(f, [[0, 0], [TAKES - 2, 4, 9], [WA.from, 0]]), emote: bang(4),
-  }, {sway: pace.sway});
+  });
   latif.xf = body(0.035, 4);
   // the Captain: "Latif? Before me?" The clipboard sinks a little; then he reads it
   const captain = mk('CAPTAIN', MARK.CAPTAIN, arms(f, [
@@ -265,16 +264,16 @@ export const MeetScene: React.FC = () => {
     {t: 0, pose: 'wipe', flip: true, e: hard}, {t: SN + 4, pose: 'pocket', flip: true, at: 0.86, d: 9, e: 0}, {t: R11.from - 3, pose: 'straighten', flip: true, d: 8},
     {t: M0 + 2, pose: 'idle', flip: true, d: 10}, {t: P13.from + 4, pose: 'pocket', flip: true, d: 9}, {t: P13.from + 16, pose: 'wipe', flip: true, at: 0.14, d: 11, e: 0},
   ]), {
-    turn: tr(f, [[0, 0], [WA.from + 5, -0.85, 6], [WA.from + 12, 0, 6], [WA.from + 22, 0.7, 7], [WA.from + 33, -0.85, 6], [WA.from + 40, 0, 6], ...follow(0)]),
-    pitch: tr(f, [[0, 0], [WA.from + 22, -0.3, 7], [WA.from + 33, 0]]) + droop(0), tilt: tr(f, [[0, 0], [WA.from + 22, 5, 7], [WA.from + 33, 0]]), emote: bang(0),
-  }, {shrug: f >= WA.from + 24 && f < WA.from + 33 ? 0.35 * Math.sin(((f - WA.from - 36) / 14) * Math.PI) : 0});
+    turn: tr(f, [[0, 0], [WA.from + 2, 0.7, 6], [WA.from + 15, -0.85, 6], [WA.from + 26, 0, 5], ...follow(0)]),
+    pitch: tr(f, [[0, 0], [WA.from + 2, -0.3, 6], [WA.from + 15, 0]]) + droop(0), tilt: tr(f, [[0, 0], [WA.from + 2, 5, 6], [WA.from + 15, 0]]), emote: bang(0),
+  }, {shrug: f >= WA.from + 4 && f < WA.from + 18 ? 0.35 * Math.sin(((f - WA.from - 4) / 14) * Math.PI) : 0});
   chaprii.xf = body(0.05, 0);
   // the Creator: sets his tripod, and sets it again
   const fuss = 0.5 + 0.9 * ramp(f, WA.from, EN.from);
   const creator = mk('CREATOR', MARK.CREATOR, arms(f, [
     {t: 0, pose: 'inspectBike', flip: true, e: fuss}, {t: SN + 1, pose: 'idle', flip: true, d: 8}, {t: P13.from + 10, pose: 'inspectBike', flip: true, d: 13, e: 0.2},
   ]), {
-    turn: tr(f, [[0, 0], [WA.from + 15, -0.85, 6], [WA.from + 21, 0, 6], [WA.from + 37, -0.85, 6], [WA.from + 44, 0, 6], ...follow(2)]), pitch: droop(2), emote: bang(2),
+    turn: tr(f, [[0, 0], [WA.from + 9, -0.85, 6], [WA.from + 20, 0, 6], ...follow(2)]), pitch: droop(2), emote: bang(2),
   });
   creator.xf = body(0.04, 2);
 
@@ -315,23 +314,8 @@ export const MeetScene: React.FC = () => {
 };
 
 /* ================================================================== 2. The arrival ================================================================== */
+/** the line she rolls in on, behind the men and in front of the parked bikes */
 const RIDE_Y = 1424;
-/** one tracking detail of her bike as it rolls in: `p` = the point of the bike (cm) the camera holds */
-const FLECKS: Item[] = [{y: RIDE_Y - 2, key: 'flecks', node: (
-  <g>
-    {Array.from({length: 26}, (_, i) => <rect key={i} x={-60 + i * 47 + ((i * 37) % 23)} y={RIDE_Y - 26 + ((i * 53) % 44)} width={10 + ((i * 7) % 9)} height={2.2} rx={1} fill={i % 3 ? '#5B5E66' : '#2B2D32'} opacity={0.55} />)}
-  </g>
-)}];
-const Detail: React.FC<{f: number; l: number; n: number; p: [number, number]; s: number; x0: number; x1: number; speed: number; bikes?: Who9[]}> = ({f, l, n, p, s, x0, x1, speed, bikes = []}) => {
-  const x = mix(x0, x1, l / n), k = sc(RIDE_Y);
-  return (
-    <Strip>
-      <Focus s={s + 0.12 * (l / n)} px={x + p[0] * k} py={RIDE_Y + p[1] * k} cy={960}>
-        <World f={f} light={0.2} bikes={bikes} items={FLECKS} her={{x, y: RIDE_Y, speed}} />
-      </Focus>
-    </Strip>
-  );
-};
 /** where she stands beside the front wheel just after she has parked */
 const STEP: Pt = {x: 905, y: 1352};
 /** local frame the profile card comes up (the Creator's phone is out 12 frames into the beat) */
@@ -358,20 +342,6 @@ const takeOf = (f: number, who: Who9, back: number) => {
   const rot = mix(mix(t < 0 ? -1.6 * sq : c.lean * snap * ring, c.melt + sigh * 60, m), 0, r);
   return {xf: {sx: 1 + (1 - sy) * 0.55, sy, rot}, jaw: t < 0 ? 0 : mix(mix(snap, 0.4, m), 0, r), tilt: c.tilt * snap * (1 - r), sag: m * (1 - r)};
 };
-/** a heart that thumps out of a chest on the beats */
-const ChestHeart: React.FC<{f: number; p: Person; lag: number}> = ({f, p, lag}) => {
-  const b0 = HEARTBEATS_AT[0] + lag, end = HEARTBEATS_AT[HEARTBEATS_AT.length - 1] + lag + 12;
-  if (f < b0 || f >= end || !p.xf) return null;
-  const pulse = HEARTBEATS_AT.reduce((a, b) => (f >= b + lag ? Math.max(a, Math.exp(-(f - b - lag) / 3.2)) : a), 0);
-  const k = (0.42 + 0.5 * pulse) * Math.min(1, (f - b0 + 1) / 2) * (1 - ramp(f, end - 6, end));
-  const h = 102 * sc(p.y), a = (p.xf.rot * Math.PI) / 180;
-  return (
-    <g transform={`translate(${(p.x + h * Math.sin(a) + 6 + 26 * pulse).toFixed(1)} ${(p.y - h * p.xf.sy * Math.cos(a)).toFixed(1)}) scale(${k.toFixed(3)}) rotate(-8)`}>
-      <path d="M 0 22 C -38 -6 -28 -32 -11 -32 C -4 -32 0 -26 0 -20 C 0 -26 4 -32 11 -32 C 28 -32 38 -6 0 22 Z" fill="#FF4F86" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M -17 -22 C -22 -18 -22 -11 -19 -6" fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.8} />
-    </g>
-  );
-};
 export const ArrivalScene: React.FC = () => {
   const f = useSF();
   const DE = bt('arrival', 'details'), PA = bt('arrival', 'park'), Y1 = bt('arrival', 'y01_morning'), SN = bt('arrival', 'snap'), K1 = bt('arrival', 'k01_million');
@@ -383,8 +353,8 @@ export const ArrivalScene: React.FC = () => {
   const G = w('arrival', 'y01_morning', 'GOOD'), M1 = w('arrival', 'k01_million', 'ONE'), F1 = w('arrival', 'k01_million', 'FOLLOWERS'), FO = w('arrival', 'r04_million', 'FOLLOWERS');
   const FALL = w('arrival', 'p08_unread', "DON'T"), CO = w('arrival', 'p08_unread', 'COUNT'), N = w('arrival', 'p02_auditions', 'NOT');
   const CUT2 = w('arrival', 'p02_auditions', 'FOR') + 2, STARE = ST.from - 20;
-  const FOLLOW = DE.from + 60; // the frames their helmets follow her along the road
-  const TK = TAKE_AT, TAKE_CUT = FOLLOW;
+  const FOLLOW = DE.from; // the frames their helmets follow her along the road
+  const TK = TAKE_AT, HE = bt('arrival', 'hero');
   const tk = {CHAPRII: takeOf(f, 'CHAPRII', SNAP), CREATOR: takeOf(f, 'CREATOR', SNAP), LATIF: takeOf(f, 'LATIF', SNAP)};
   const WHISPER = K1.from + 22;
 
@@ -396,15 +366,15 @@ export const ArrivalScene: React.FC = () => {
     {turn: tr(f, [[0, 0], [4, -0.85], [FOLLOW - 4, 0.8, 22], [P8.from + 14, 0.5], [P2.from - 2, 0.6], [STARE, 0.2]]), pitch: tr(f, [[0, 0.3], [6, 0], [P8.from + 14, 0.3], [P2.from - 2, 0], [STARE, 0.4]])});
   // the Classic rider: arms crossed; two palms down on "Relax", and back
   const plan = mk('PLAN', MARK.PLAN, arms(f, [{t: 0, pose: 'crossed'}, {t: P2.from - 4, pose: 'calmDown', d: 10, e: 0.3}, {t: P2.from + 26, pose: 'crossed', d: 12}]),
-    {turn: tr(f, [[0, 0.55], [6, -0.85, 9], [FOLLOW - 4, 0.5, 22], [TK + 9, 0.95, 8], [TK + 22, 0.7, 6], [TK + 28, 0.95, 6], [Y1.from + 10, 0.5], [P8.from - 2, 0.3], [P2.from - 4, 0.75], [STARE + 6, 0]]),
-      tilt: tr(f, [[0, 0], [TK + 9, -5], [Y1.from + 10, 0], [P8.from, 3], [STARE + 6, 3]]),
-      emote: f >= STARE + 10 ? {kind: 'dots', at: STARE + 10, dur: 16} : f >= TK && f < Y1.from ? {kind: 'dots', at: TK + 14, dur: 22} : undefined});
+    {turn: tr(f, [[0, 0.55], [6, -0.85, 9], [FOLLOW - 4, 0.5, 22], [TK - 3, 0.95, 6], [Y1.from + 10, 0.5], [P8.from - 2, 0.3], [P2.from - 4, 0.75], [STARE + 6, 0]]),
+      tilt: tr(f, [[0, 0], [TK - 1, -6], [Y1.from + 10, 0], [P8.from, 3], [STARE + 6, 3]]),
+      emote: f >= STARE + 10 ? {kind: 'dots', at: STARE + 10, dur: 16} : f >= TK && f < Y1.from ? {kind: 'dots', at: TK, dur: 22} : undefined});
   // Latif: checking his watch; the arm comes down when she says good morning; he laughs at the R15 rider, tugs his jacket, checks himself in a mirror
   const latif = mk('LATIF', H_LATIF, arms(f, [
     {t: 0, pose: 'watch'}, {t: TK + 6, pose: 'idle', at: 0.97, d: 13}, {t: CO + 12, pose: 'laugh', flip: true, d: 10}, {t: PR.from + 12, pose: 'straighten', flip: true, d: 9},
     {t: PR.from + 26, pose: 'inspectBike', flip: true, d: 10, e: 0.4}, {t: N + 2, pose: 'idle', flip: true, d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [6, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [WHISPER, 0.7], [R4.from + 2, 0.9], [PR.from + 12, 0.3], [PR.from + 26, 0], [CUT2 + 9, -0.6]]),
+    turn: tr(f, [[0, 0], [6, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 0.42, 4], [WHISPER, 0.7], [R4.from + 2, 0.9], [PR.from + 12, 0.3], [PR.from + 26, 0], [CUT2 + 9, -0.6]]),
     pitch: tr(f, [[0, 0.5], [6, 0], [TK, -0.25, 3], [SNAP, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 5], [F1, 0], [R4.from + 2, 6], [PR.from, 0]]) + tk.LATIF.tilt,
     emote: f < 40 ? {kind: 'exclaim', at: 8, dur: 18} : f < BOAST ? {kind: 'exclaim', at: M1 + 10, dur: 22} : undefined,
   }, {shrug: laughBounce(CO + 15), jaw: tk.LATIF.jaw});
@@ -413,7 +383,7 @@ export const ArrivalScene: React.FC = () => {
     {t: 0, pose: 'inspectBike', flip: true, e: 1 - still}, {t: TK + 3, pose: 'idle', flip: true, d: 10}, {t: SNAP + 10, pose: 'pocket', d: 9}, {t: SNAP + 20, pose: 'phone', at: 0.14, d: 11, e: 0.5},
     {t: PR.from, pose: 'pocket', at: 0.86, d: 9}, {t: PR.from + 10, pose: 'straighten', d: 9}, {t: N + 2, pose: 'idle', d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [9, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [SNAP + 20, 0.1], [WHISPER, 0.75], [F1 + 14, 0.2], [R4.from + 2, 0.8], [PR.from, 0.3], [CUT2 + 6, -0.6]]),
+    turn: tr(f, [[0, 0], [9, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 0.42, 4], [SNAP + 20, 0.1], [WHISPER, 0.75], [F1 + 14, 0.2], [R4.from + 2, 0.8], [PR.from, 0.3], [CUT2 + 6, -0.6]]),
     pitch: tr(f, [[0, 0], [9, -0.3], [SNAP + 1, 0], [WHISPER, -0.5], [F1 + 14, 0], [R4.from + 2, -0.5], [PR.from, 0]]), tilt: tr(f, [[0, 0], [WHISPER, 9], [F1 + 14, 0]]) + tk.CREATOR.tilt,
     emote: f >= FO && f < ROAST + 20 ? {kind: 'question', at: FO + 4, dur: 22} : undefined,
   }, {shrug: laughBounce(CO + 11), jaw: tk.CREATOR.jaw});
@@ -423,40 +393,36 @@ export const ArrivalScene: React.FC = () => {
     {t: SNAP + 10, pose: 'pocket', from: 'wipe', flip: true, at: 0.86, d: 11, e: 0}, {t: SNAP + 22, pose: 'idle', flip: true, d: 9},
     {t: R4.from - 4, pose: 'handsOnHips', flip: true, d: 10}, {t: CO + 4, pose: 'slump', flip: true, d: 12, e: 0.4}, {t: PR.from, pose: 'straighten', flip: true, d: 10}, {t: N + 2, pose: 'idle', flip: true, d: 10},
   ]), {
-    turn: tr(f, [[0, 0], [12, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 1, 3], [WHISPER, -0.5], [F1, 0.9], [R4.from - 2, -0.35], [CO + 3, 0], [PR.from, 0.35], [CUT2 + 3, -0.6]]),
+    turn: tr(f, [[0, 0], [12, -0.85], [FOLLOW - 4, 0.8, 22], [TK, 0.42, 4], [WHISPER, -0.5], [F1, 0.9], [R4.from - 2, -0.35], [CO + 3, 0], [PR.from, 0.35], [CUT2 + 3, -0.6]]),
     pitch: tr(f, [[0, 0], [TK, -0.3, 3], [SNAP, 0], [R4.from - 2, -0.25], [CO + 3, 0.45], [PR.from, 0]]), tilt: tr(f, [[0, 0], [R4.from - 2, -4], [CO + 3, 0]]) + tk.CHAPRII.tilt,
     mood: f >= R4.from && f < CO + 3 ? 'proud' : undefined,
     emote: f < 60 ? {kind: 'exclaim', at: 16, dur: 16} : f < CARD_END ? {kind: 'exclaim', at: SNAP + 5, dur: 18} : f < BOAST ? {kind: 'exclaim', at: M1 + 6, dur: 26} : f < FALL ? {kind: 'sparkle', at: FO, dur: 22} : f < P2.from ? {kind: 'sweat', at: CO + 8, dur: 24} : {kind: 'sweat', at: N + 6, dur: 24},
   }, {jaw: tk.CHAPRII.jaw, shrug: f >= FO - 2 && f < FO + 8 ? 0.3 * Math.sin(((f - FO + 2) / 10) * Math.PI) : 0}); // the chest comes up on "followers"
   // she steps round the nose of her bike, a hand up for "Hey, guys!", and down again
-  const hw = steps(f, FOLLOW + 2, FOLLOW + 26, STEP, MARK.PRIYA);
+  const hw = steps(f, PA.from + 8, PA.from + 32, STEP, MARK.PRIYA);
   const priya = mk('PRIYA', hw.p, arms(f, [{t: 0, pose: 'idle'}, {t: Y1.from - 4, pose: 'wave', d: 10}, {t: G - 6, pose: 'idle', d: 11}]),
-    {turn: tr(f, [[FOLLOW, 0], [FOLLOW + 22, -0.2], [Y1.from - 2, priyaListening(-1).headTurn]]), tilt: tr(f, [[0, 0], [Y1.from - 2, 3], [G - 4, 0]])}, {sway: hw.sway});
+    {turn: tr(f, [[PA.from + 6, 0], [PA.from + 28, -0.2], [Y1.from - 2, priyaListening(-1).headTurn]]), tilt: tr(f, [[0, 0], [Y1.from - 2, 3], [G - 4, 0]])}, {sway: hw.sway});
   latif.xf = tk.LATIF.xf; creator.xf = tk.CREATOR.xf; chaprii.xf = tk.CHAPRII.xf;
+  // hearts on the glass of the three visors: they pop in with the take, thump on HEARTBEATS_AT, pale as the men melt, gone when they pull themselves together
+  [chaprii, creator, latif].forEach((p, i) => { p.more = {...p.more, visorArt: <VisorHearts id={`ar${p.who}`} f={f} on={TK + 2 + i * 2} beats={HEARTBEATS_AT.map((b) => b + i)} off={[TK + 28, SNAP + 2]} />}; });
   const men = [captain, plan, latif, creator, chaprii];
   const all = [...men, priya];
 
-  if (f < DE.from) {
+  if (f < HE.from) {
     // an engine nobody knows: five helmets come round, one by one
-    return <Focus s={mix(1.5, 1.58, ramp(f, 0, DE.from))} px={480} py={1185} cy={990}><World f={f} light={L} tripod people={only(men, ['CAPTAIN'])} /></Focus>;
+    return <Focus s={mix(1.5, 1.58, ramp(f, 0, HE.from))} px={480} py={1185} cy={990}><World f={f} light={L} tripod people={only(men, ['CAPTAIN'])} /></Focus>;
   }
-  if (f < PA.from) {
-    const l = f - DE.from;
-    // the pink front wheel, the slash on the fairing, the helmet
-    if (l < 30) return <Detail f={f} l={l} n={30} p={[132.5, -31]} s={3.5} x0={-110} x1={330} speed={9} />;
-    if (l < 60) return <Detail f={f} l={l - 30} n={30} p={[80, -140]} s={4.4} x0={200} x1={470} speed={7} bikes={MEN} />;
-  }
+  if (f < DE.from) return <HeroEntry l={f - HE.from} />;
   if (f < Y1.from) {
-    // three helmets follow her in; then the take: three men squash, snap up and lean her way, chin bars open; a heart thumps out of each chest; then they melt.
-    // The Classic rider looks at the three of them. She is not in the shot and does not notice.
-    const three: [Person, number][] = [[chaprii, 0], [creator, 2], [latif, 4]];
-    const top = (
-      <g>
-        {three.map(([p, lag]) => <ChestHeart key={p.who} f={f} p={p} lag={lag} />)}
-        {three.flatMap(([p, lag], i) => HEARTBEATS_AT.map((b, j) => <Heart key={`${p.who}${j}`} f={f} at={b + 3 + lag} x={head(p).x + 34 + ((i + j) % 2) * 26} y={head(p).y + 6} s={0.42} dur={24} />))}
-      </g>
+    // she rolls past behind them and out of the shot, helmets following; then the take: three men squash, snap up and lean her way, chin bars
+    // open, and the camera jumps in on three visors full of hearts. The Classic rider looks at the three of them. She does not notice.
+    const u = (f - DE.from) / 25, z = ramp(f, TK + 5, TK + 11, EASE.out);
+    const her = u < 1.05 ? {x: mix(-40, 1010, u), y: RIDE_Y, speed: 8} : null;
+    return (
+      <Focus s={mix(mix(1.6, 1.68, u), mix(2.5, 2.66, ramp(f, TK + 11, Y1.from)), z)} px={mix(470, 508, z)} py={mix(1180, 1045, z)} cy={mix(985, 860, z)}>
+        <World f={f} light={L} tripod={z < 0.01} her={her} people={only(men, ['CAPTAIN'])} />
+      </Focus>
     );
-    return <Focus s={mix(1.62, 1.72, ramp(f, TAKE_CUT, Y1.from))} px={486} py={1178} cy={985}><World f={f} light={L} tripod her="parked" people={only(men, ['CAPTAIN'])} top={top} /></Focus>;
   }
   if (f < SNAP) {
     // "Hey, guys! Good morning."

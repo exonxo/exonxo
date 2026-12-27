@@ -3,7 +3,9 @@ import {VO_LINES, VO_TIMINGS, voStart} from './timeline';
 
 /** Ep09 burned-in captions, word-synced from the aligned voices. The censored word never appears in print either. */
 export const PRINT: Record<string, string> = {IDIOTS: '[BEEP]'};
-export const CAPTION_WORDS: CaptionWord[] = VO_LINES.flatMap((l) => {
+/** her text is on the phone, lighting up word by word: no second copy of it below */
+const ON_SCREEN = new Set(['e9_h01_join']);
+export const CAPTION_WORDS: CaptionWord[] = VO_LINES.filter((l) => !ON_SCREEN.has(l.id)).flatMap((l) => {
   const t = VO_TIMINGS[l.id];
   const s0 = voStart(l.id);
   const hl = new Set(l.highlight);

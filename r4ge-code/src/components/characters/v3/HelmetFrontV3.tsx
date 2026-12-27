@@ -73,12 +73,12 @@ export const IntercomFront: React.FC<{on: boolean; turn?: number; pitch?: number
  * goggles worn up on the brow, the Creator's helmet + chin cams (REC dot), Latif's scuffs and
  * cracked-open visor, Chaprii's fin and stickers, Nomad's sun-bleached dusty peak.
  */
-export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: number; pitch?: number; extras?: boolean; pulse?: number}> = ({look, frame, turn = 0, pitch = 0, extras = true, pulse = 0}) => {
+export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: number; pitch?: number; extras?: boolean; pulse?: number; /** drawn on the glass, clipped to it */ art?: React.ReactNode}> = ({look, frame, turn = 0, pitch = 0, extras = true, pulse = 0, art}) => {
   const uid = cleanId(useId());
   const h = look.helmet;
   // the Ep08 shells (retro / motocross / sport) are their own drawings
   if (isEp08Helmet(h.style)) return <HelmetFrontEp08 look={look} frame={frame} turn={turn} pitch={pitch} pulse={pulse} />;
-  if (h.style === 'fighter') return <PriyaHelmetFront look={look} frame={frame} turn={turn} pitch={pitch} pulse={pulse} />; // Ep09
+  if (h.style === 'fighter') return <PriyaHelmetFront look={look} frame={frame} turn={turn} pitch={pitch} pulse={pulse} art={art} />; // Ep09
   const at = Math.min(1, Math.abs(turn));
   const sg = turn < 0 ? -1 : 1;
   const ex = Math.max(0, (at - 0.55) / 0.45);
@@ -208,6 +208,7 @@ export const HelmetFrontV3: React.FC<{look: RiderLook; frame: number; turn?: num
               <path d="M -11.6 0.2 C -6 2.1 6 2.1 11.6 0.2" fill="none" stroke={INK} strokeWidth={0.5} opacity={0.6} />
             </g>
           )}
+          {art}
         </g>
       </g>
       <g clipPath={`url(#${uid}-s)`}>

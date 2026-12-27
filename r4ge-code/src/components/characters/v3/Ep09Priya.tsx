@@ -79,7 +79,7 @@ const VISOR = 'M -12.7 -7.2 C -6 -9.5 6 -9.5 12.7 -7.2 C 13.5 -3.4 13.2 0.8 12 3
  * Paint: a neon band sweeping up and back from each cheek, a tapered neon panel over the crown between two grey
  * flanks. Reads at phone size as "black helmet, big blue visor, two neon slashes".
  */
-export const PriyaHelmetFront: React.FC<{look: RiderLook; frame: number; turn?: number; pitch?: number; pulse?: number}> = ({look, frame, turn = 0, pitch = 0, pulse = 0}) => {
+export const PriyaHelmetFront: React.FC<{look: RiderLook; frame: number; turn?: number; pitch?: number; pulse?: number; art?: React.ReactNode}> = ({look, frame, turn = 0, pitch = 0, pulse = 0, art}) => {
   const uid = cleanId(useId());
   const h = look.helmet;
   const at = Math.min(1, Math.abs(turn));
@@ -148,6 +148,7 @@ export const PriyaHelmetFront: React.FC<{look: RiderLook; frame: number; turn?: 
             <MirrorGlass uid={uid} frame={frame} turn={turn} pitch={pc} pulse={pulse} />
           </g>
           <path d="M -12 -6.4 C -6 -8.6 6 -8.6 12 -6.4" fill="none" stroke="#FFFFFF" strokeWidth={0.5} opacity={0.5} />
+          {art}
         </g>
       </g>
       <path d={VISOR} transform={face} fill="none" strokeWidth={CONTOUR} />

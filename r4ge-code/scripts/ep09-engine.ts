@@ -10,16 +10,19 @@ const IDLE: Record<string, number> = {CAPTAIN: 1400, PRIYA: 1500, CHAPRII: 1500,
 type V = [number, number, number];
 const cl = (v: number) => Math.max(0, Math.min(1, v));
 /** who is loud in each riding shot: the bike the camera is with */
-const NEAR: Record<string, W[]> = {leave: ['PLAN'], r1: ['PRIYA'], r2: ['PRIYA'], r3: ['CAPTAIN', 'PRIYA'], r4: [], r5: ['CHAPRII', 'PRIYA']};
+const NEAR: Record<string, W[]> = {leave: ['PLAN'], r1: ['PRIYA'], r2: ['PRIYA'], r3: ['CAPTAIN', 'PRIYA'], r5: ['CHAPRII', 'PRIYA']};
 const at = (who: W, scene: string, f: number): V => {
   const off: V = [IDLE[who], 0.05, 0];
   const b = (n: string) => B[scene as 'ride'][n];
+  // the flash of the morning at the very start: she comes straight at us
+  if (scene === 'tease' && who === 'PRIYA') { const h = b('hearts').from; return [IDLE[who] + 2300, 0.4, f < h ? 0.6 : 0.6 * cl(1 - (f - h) / 8)]; }
   if (scene === 'arrival' && who === 'PRIYA') {
     // she rolls in, idles through the close-ups, parks and switches off
     const p = f - b('approach').from, stop = b('park').from + 30 - b('approach').from;
     if (p < -12 || p > stop + 8) return off;
-    const k = cl(p / (b('approach').len + 20));
-    return [IDLE[who] + 1500 * (1 - k) ** 2, 0.07, 0.5 * cl((p + 12) / 12) * cl((stop + 8 - p) / 10)];
+    // a steady, low growl through the hero shots, then down to idle as she rolls in
+    const k = cl((f - b('hero').from - 60) / 50);
+    return [IDLE[who] + 1900 * (1 - k) ** 2, 0.07 + 0.2 * (1 - k), 0.5 * cl((p + 12) / 12) * cl((stop + 8 - p) / 10)];
   }
   if (scene === 'connection' && f >= b('glance').from + b('glance').len - 20) {
     // engines start for the ride as the scene ends
@@ -31,7 +34,7 @@ const at = (who: W, scene: string, f: number): V => {
     const {sh, c} = rideClock(f);
     const s = sampleOf(GROUP9.find((r) => r.who === who)!, c) as unknown as {rpm: number; thr: number};
     const near = NEAR[sh.beat] ?? [];
-    return [s.rpm, s.thr, near.includes(who) ? 0.6 : sh.beat === 'r4' ? 0.2 : 0.16];
+    return [s.rpm, s.thr, near.includes(who) ? 0.6 : 0.16];
   }
   return off;
 };

@@ -52,6 +52,26 @@
  },
  "lines": [
   {
+   "id": "e9_h01_join",
+   "who": "PRIYA",
+   "scene": "night",
+   "text": "Hi! Can I join Sunday's ride?",
+   "caption": "HI! CAN I JOIN SUNDAY'S RIDE?",
+   "highlight": [
+    "SUNDAY'S"
+   ]
+  },
+  {
+   "id": "e9_h02_ohno",
+   "who": "CAPTAIN",
+   "scene": "night",
+   "text": "Oh no.",
+   "caption": "OH NO.",
+   "highlight": [
+    "NO."
+   ]
+  },
+  {
    "id": "e9_c00_notice",
    "who": "CAPTAIN",
    "scene": "chat",
@@ -72,13 +92,14 @@
    ]
   },
   {
-   "id": "e9_k00_side",
+   "id": "e9_k00_wedding",
    "who": "CREATOR",
    "scene": "chat",
-   "text": "Which is her good side? Asking for lighting.",
-   "caption": "WHICH IS HER GOOD SIDE? ASKING FOR LIGHTING.",
+   "text": "I'm shooting a wedding on Sunday... Not anymore.",
+   "caption": "I'M SHOOTING A WEDDING ON SUNDAY... NOT ANYMORE.",
    "highlight": [
-    "GOOD SIDE?"
+    "WEDDING",
+    "ANYMORE."
    ]
   },
   {
@@ -372,16 +393,6 @@
    ]
   },
   {
-   "id": "e9_p05_forty",
-   "who": "PLAN",
-   "scene": "concierge",
-   "text": "Last Sunday, I asked him to bring me a chai. Man disappeared for forty minutes.",
-   "caption": "LAST SUNDAY, I ASKED HIM TO BRING ME A CHAI. MAN DISAPPEARED FOR FORTY MINUTES.",
-   "highlight": [
-    "FORTY MINUTES."
-   ]
-  },
-  {
    "id": "e9_p06_hand",
    "who": "PLAN",
    "scene": "breaking",
@@ -470,16 +481,6 @@
    "caption": "YOUR SHARE IS ONE FORTY.",
    "highlight": [
     "ONE FORTY."
-   ]
-  },
-  {
-   "id": "e9_k04_storage",
-   "who": "CREATOR",
-   "scene": "support",
-   "text": "Storage full.",
-   "caption": "STORAGE FULL.",
-   "highlight": [
-    "FULL."
    ]
   },
   {

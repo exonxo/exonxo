@@ -736,6 +736,18 @@
   "category": "foley",
   "episode": "ep09"
  },
+ "ep09_doom": {
+  "file": "audio/sfx/ep09_doom.wav",
+  "durationSec": 2.6,
+  "energyPeakSec": 0.055,
+  "peakDb": -3.1,
+  "rmsDb": -14.84,
+  "peakSec": 0,
+  "description": "low film hit",
+  "category": "effect",
+  "episode": "ep09",
+  "loop": false
+ },
  "ep09_engine": {
   "file": "audio/sfx/ep09_engine.wav",
   "durationSec": 179.867,
@@ -758,6 +770,18 @@
   "description": "a lens twisted onto a camera: fine ratchet, then the lock click",
   "category": "foley",
   "episode": "ep09"
+ },
+ "ep09_phonebuzz": {
+  "file": "audio/sfx/ep09_phonebuzz.wav",
+  "durationSec": 0.42,
+  "energyPeakSec": 0.055,
+  "peakDb": -3.1,
+  "rmsDb": -12.42,
+  "peakSec": 0,
+  "description": "phone buzzing",
+  "category": "effect",
+  "episode": "ep09",
+  "loop": false
  },
  "ep09_plate": {
   "file": "audio/sfx/ep09_plate.wav",
@@ -814,6 +838,30 @@
   "category": "foley",
   "episode": "ep09"
  },
+ "ep09_storm": {
+  "file": "audio/sfx/ep09_storm.wav",
+  "durationSec": 9.0,
+  "energyPeakSec": 5.265,
+  "peakDb": -3.1,
+  "rmsDb": -17.61,
+  "peakSec": 0,
+  "description": "rain bed",
+  "category": "effect",
+  "episode": "ep09",
+  "loop": true
+ },
+ "ep09_thunder": {
+  "file": "audio/sfx/ep09_thunder.wav",
+  "durationSec": 3.4,
+  "energyPeakSec": 0.065,
+  "peakDb": -3.1,
+  "rmsDb": -24.26,
+  "peakSec": 0,
+  "description": "thunder clap and roll",
+  "category": "effect",
+  "episode": "ep09",
+  "loop": false
+ },
  "ep09_tray": {
   "file": "audio/sfx/ep09_tray.wav",
   "durationSec": 0.7,
@@ -824,6 +872,18 @@
   "description": "a steel tray set down on a wooden table",
   "category": "foley",
   "episode": "ep09"
+ },
+ "ep09_woohoo": {
+  "file": "audio/sfx/ep09_woohoo.wav",
+  "durationSec": 2.4,
+  "energyPeakSec": 0.315,
+  "peakDb": -3.1,
+  "rmsDb": -18.64,
+  "peakSec": 0,
+  "description": "the three men cheer (Sarvam takes, mixed)",
+  "category": "voice",
+  "episode": "ep09",
+  "loop": false
  },
  "ep10_engine": {
   "file": "audio/sfx/ep10_engine.wav",

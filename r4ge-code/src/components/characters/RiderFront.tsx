@@ -168,6 +168,8 @@ type Props = {
   sway?: {hip?: number; crouch?: number; lean?: number};
   /** V3 riders: 0..1, the chin bar dropped open like a jaw (a cartoon "take"): a dark gap under the visor, nothing inside. Default 0 = closed, nothing drawn. */
   jaw?: number;
+  /** V3 riders: something that glows ON the visor glass (comic hearts, a reflection). Drawn over the opaque glass, clipped to the visor, moving with the helmet's turn, nod and tilt. Units: visor space, x ±12, y −7..4. Default: nothing. */
+  visorArt?: React.ReactNode;
 };
 /** `elbow`: 1 = elbow away from the body (default), -1 = toward it; `fs`: fixed foreshortening of the whole arm (default: by distance) */
 export type Reach = {to: readonly [number, number]; k: number; hand?: HandType; habs?: number; hs?: number; z?: number; elbow?: number; fs?: number};
@@ -1060,6 +1062,7 @@ export const RiderFront: React.FC<Props> = ({
   propAt = 0.5,
   sway,
   jaw = 0,
+  visorArt,
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -1241,7 +1244,7 @@ export const RiderFront: React.FC<Props> = ({
         <UpperArmV3 look={look} kit={kit} sk={sk} r={ra} />
         <UpperArmV3 look={look} kit={kit} sk={sk} r={rb} />
         <g transform={helmetXf}>
-          <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} />
+          <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} art={visorArt} />
           {jaw > 0.01 && <JawDrop base={look.helmet.base} k={Math.min(1, jaw)} turn={turn} pitch={pitch} />}
         </g>
         {frontItems.map((it) => it.node)}

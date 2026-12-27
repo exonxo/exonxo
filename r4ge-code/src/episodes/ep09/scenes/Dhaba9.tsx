@@ -228,7 +228,7 @@ const trayOf = (f: number, n: number, sway = 0) => ({
 const Fo: React.FC<React.ComponentProps<typeof Focus>> = (p) => <Focus {...p} s={p.s * 1.08} cy={(p.cy ?? 900) - 80} />;
 
 /* ---------- 7. The personal concierge ---------- */
-const C7 = {AR: bt('concierge', 'arrive'), ME: bt('concierge', 'l01_menu'), CH: bt('concierge', 'chais'), NO: bt('concierge', 'y13_chai'), SL: bt('concierge', 'slide'), FO: bt('concierge', 'p05_forty'), SI: bt('concierge', 'sip')};
+const C7 = {AR: bt('concierge', 'arrive'), ME: bt('concierge', 'l01_menu'), CH: bt('concierge', 'chais'), NO: bt('concierge', 'y13_chai'), SL: bt('concierge', 'slide'), SI: bt('concierge', 'sip')};
 /** scene-local frames: each of the three chais stops in front of her (R15 rider, Latif, Creator); the Classic rider starts to drag each one away */
 export const CHAI_LAND = [C7.CH.from + 14, C7.CH.from + 32, C7.CH.from + 50];
 export const SLIDE_AT = [C7.SL.from + 4, C7.SL.from + 20, C7.SL.from + 36];
@@ -247,18 +247,14 @@ const giverWrist = (f: number, g: number): XY => {
   return [mix(v.start[0], v.push[0], u) - ft + GH[0], mix(v.start[1], v.push[1], u) + GH[1]];
 };
 const giverK = (f: number, g: number) => tl(f, [[GV[g].go, 0], [GV[g].go + 9, 1], [GV[g].rel + 5, 1], [GV[g].rel + 16, 0]]);
-/** the Classic rider's right hand in the concierge scene: three drags, then the last glass stays in it */
-const SIPW: XY = [sx('PLAN') + 22, 1156];
-const planLift = (f: number) => {
-  const {FO, SI} = C7, W = (p: string) => w('concierge', 'p05_forty', p);
-  const A = W('ASKED'), C = W('CHAI.'), D = W('DISAPPEARED'), F = W('FORTY');
-  return tl(f, [[FO.from + 2, 0], [FO.from + 12, 0.4], [A - 4, 0.4], [A + 4, 0.56], [A + 16, 0.4], [C - 4, 0.4], [C + 4, 0.6], [C + 16, 0.4], [D - 4, 0.4], [D + 5, 0.22], [D + 24, 0.4], [F - 4, 0.4], [F + 4, 0.6], [F + 11, 0.4], [SI.from - 10, 0.4], [SI.from, 1]]);
-};
+/** the Classic rider's right hand in the concierge scene: three drags, then the last glass comes up with it for one calm sip */
+const SIPW: XY = [sx('PLAN') + 30, 1160];
+const planLift = (f: number) => ramp(f, C7.SI.from - 4, C7.SI.from + 6, EASE.inOut);
 const planWrist7 = (f: number): XY => {
   const S = SLIDE_AT;
-  if (f < C7.FO.from) return plus(along(f, [[S[0], ...GIFT[0]], [S[0] + DRAG, ...SLID[0]], [S[1], ...GIFT[1]], [S[1] + DRAG, ...SLID[1]], [S[2], ...GIFT[2]], [S[2] + DRAG, ...SLID[2]]]), PH);
+  const onTable = plus(along(f, [[S[0], ...GIFT[0]], [S[0] + DRAG, ...SLID[0]], [S[1], ...GIFT[1]], [S[1] + DRAG, ...SLID[1]], [S[2], ...GIFT[2]], [S[2] + DRAG, ...SLID[2]]]), PH);
   const k = planLift(f);
-  return [mix(SLID[2][0] + PH[0], SIPW[0], k), mix(SLID[2][1] + PH[1], SIPW[1], k)];
+  return [mix(onTable[0], SIPW[0], k), mix(onTable[1], SIPW[1], k)];
 };
 const planK7 = (f: number) => tl(f, [[SLIDE_AT[0] - 13, 0], [SLIDE_AT[0] - 2, 1]]);
 /** the three chais at scene-local frame f of the concierge scene */
@@ -267,14 +263,13 @@ const giftAt = (f: number, g: number): GlassAt => {
   if (f < v.grip) return {x: v.start[0], y: v.start[1]};
   if (f < v.rel) { const h = giverWrist(f, g); return {x: h[0] - GH[0], y: h[1] - GH[1]}; }
   if (f < S) { const u = 1 - (1 - ramp(f, v.rel, v.L, lin)) ** 2; return {x: mix(v.push[0], GIFT[g][0], u), y: mix(v.push[1], GIFT[g][1], u), sq: 1 - 0.14 * bump(f, v.L, 7)}; }
-  if (f < S + DRAG || g === 2) { const h = planWrist7(f), k = g === 2 ? planLift(f) : 0; return {x: h[0] - PH[0], y: h[1] - PH[1], r: -26 * ramp(k, 0.72, 1, lin), up: k > 0.03, level: 0.78 - 0.5 * ramp(f, C7.SI.from, C7.SI.from + 12, lin)}; }
+  if (f < S + DRAG || g === 2) { const h = planWrist7(f), k = g === 2 ? planLift(f) : 0; return {x: h[0] - mix(PH[0], 15, k), y: h[1] - mix(PH[1], -6, k), r: -26 * ramp(k, 0.72, 1, lin), up: k > 0.03, level: 0.78 - 0.4 * ramp(f, C7.SI.from + 6, C7.SI.end, lin)}; }
   return {x: SLID[g][0], y: SLID[g][1]};
 };
 export const ConciergeScene: React.FC = () => {
   const f = useSF();
-  const {ME, NO, SL, FO, SI} = C7;
+  const {ME, NO, SL, SI} = C7;
   const MW = (p: string) => w('concierge', 'l01_menu', p);
-  const FW = (p: string) => w('concierge', 'p05_forty', p);
   const DEFL = w('concierge', 'y13_chai', 'CHAI.') + 5;
   const word = Math.max(...['WATER', 'CHAI', 'PARATHA', 'ANYTHING', 'ELSE'].map((x) => bump(f, MW(x) - 2, 12)));
   // the three: each slides his own chai along the table to her, then the air goes out of them
@@ -285,11 +280,10 @@ export const ConciergeScene: React.FC = () => {
       ? {pose: 'clipboard', turn: -0.6, pitch: 0.14 + 0.22 * word, tilt: -4 - 3 * word, more: {energy: 0.4}}
       : {pose: 'table', turn: who === 'CHAPRII' ? -0.55 : -0.5, emote: who === 'CHAPRII' ? {kind: 'idea', at: MW('CHAI') + 6, dur: 30, side: 1} : undefined};
     const k = giverK(f, g), shove = bump(f, v.grip - 2, v.rel - v.grip + 8), proud = ramp(f, v.L, v.L + 8, EASE.out) * (1 - sag);
-    const away = who === 'LATIF' && f >= FO.from ? ramp(f, FW('HIM') - 2, FW('HIM') + 8, EASE.inOut) : 0;
     return {
-      pose: 'table', over: f < SL.from - 15, turn: mix(-0.5 - 0.12 * shove, 0.62, away) + 0.25 * sag * (1 - away), pitch: 0.3 * shove - 0.12 * proud + 0.5 * sag * (1 - 0.6 * away), tilt: -5 * shove + (g === 2 ? -4 : 4) * sag,
+      pose: 'table', over: f < SL.from - 15, turn: -0.5 - 0.12 * shove + 0.25 * sag, pitch: 0.3 * shove - 0.12 * proud + 0.5 * sag, tilt: -5 * shove + (g === 2 ? -4 : 4) * sag,
       dy: 7 * sag, sh: 0.3 * proud - 0.5 * sag, x: sx(who) - 8 * shove,
-      emote: g === 1 && f < FO.from ? {kind: 'sweat', at: DEFL + 6, dur: 40, side: 1} : away > 0 ? {kind: 'note', at: FW('HIM') + 8, dur: 40, side: 1} : undefined,
+      emote: g === 1 ? {kind: 'sweat', at: DEFL + 6, dur: 40, side: 1} : undefined,
       more: {reach: {a: rc(who, giverWrist(f, g), k, {x: sx(who) - 8 * shove, dy: 7 * sag})}, breathe: sag <= 0},
     };
   };
@@ -300,20 +294,17 @@ export const ConciergeScene: React.FC = () => {
   const priya: SA = f < UP_AT ? {pose: 'table', turn: 0.46 * ramp(f, ME.from - 6, ME.from + 4), tilt: 3 * ramp(f, MW('ANYTHING'), MW('ANYTHING') + 8)}
     : f < DEFL + 14 ? {pose: 'wave', from: 'table', k: palm, turn: 0.36 + 0.1 * Math.sin((f - NO.from) / 3.6) * palm, tilt: 3 * palm, pitch: 0.34 * look, sh: 0.1 * bump(f, NO.from + 19, 9) - 0.08 * bump(f, NO.from + 9, 7), more: {energy: 0}}
       : {pose: 'table', turn: mix(0.34, -0.3, gone) + am.headTurn, tilt: am.headTilt, pitch: 0.3 * bump(f, SL.from, 40)};
-  // the Classic rider: watches, helps himself, tells his story with a glass in his hand
-  const tell = f >= FO.from;
-  const toHim = ramp(f, FW('HIM') - 4, FW('HIM') + 4) * (1 - ramp(f, FW('MAN') - 8, FW('MAN')));
-  const beat = Math.max(...['ASKED', 'CHAI.', 'DISAPPEARED', 'FORTY'].map((x) => bump(f, FW(x) - 4, 16)));
-  const pk = planK7(f), lean = 24 * tl(f, [[SLIDE_AT[0] - 13, 0], [SLIDE_AT[0] - 2, 1], [SLIDE_AT[2] + 2, 1], [FO.from + 10, 0]]);
+  // the Classic rider: watches, helps himself to all three, says nothing, and drinks one
+  const pk = planK7(f), lean = 24 * tl(f, [[SLIDE_AT[0] - 13, 0], [SLIDE_AT[0] - 2, 1], [SLIDE_AT[2] + 2, 1], [SI.from + 6, 0]]);
   const sip = ramp(planLift(f), 0.7, 1, lin);
   const ps = seq(f, 'crossed', [[SLIDE_AT[0] - 13, 'table', 11]]);
   const plan: SA = {
     ...ps, over: f >= SLIDE_AT[0] - 14, x: sx('PLAN') + lean, fo: 8,
-    turn: tell ? (f < SI.from ? mix(-0.35, 0.6, toHim) : 0.25) : f < SL.from - 15 ? 0.5 : 0.42, tilt: 0.16 * lean - 4 * beat - 3 * sip, pitch: tell ? 0.1 * beat - 0.32 * sip : 0.05 + 0.3 * pk,
-    sh: ps.sh + 0.3 * beat, more: {reach: {b: rc('PLAN', planWrist7(f), pk, {x: sx('PLAN') + lean, elbow: -1})}},
+    turn: mix(f < SL.from - 15 ? 0.5 : 0.42, 0.12, sip), tilt: 0.16 * lean - 3 * sip, pitch: mix(0.05 + 0.3 * pk, -0.32, sip),
+    sh: ps.sh, more: {reach: {b: rc('PLAN', planWrist7(f), pk, {x: sx('PLAN') + lean, elbow: mix(-1, 1, planLift(f))})}},
   };
   const acts: Acts = {
-    CAPTAIN: {pose: 'chai', turn: tell ? 0.55 * ramp(f, FO.from - 6, FO.from + 4) : 0.3, more: {shrug: f >= FW('FORTY') ? 0.3 * bump(f, FW('FORTY') + 4, 30) : 0}},
+    CAPTAIN: {pose: 'chai', turn: mix(0.3, 0.75, ramp(f, SI.from - 4, SI.from + 4, EASE.inOut)), pitch: 0.12 * ramp(f, SI.from - 4, SI.from + 4)},
     PLAN: plan, PRIYA: priya, CHAPRII: giver(0), LATIF: giver(1), CREATOR: giver(2),
   };
   const tinks = CHAI_LAND.map((t, g) => {
@@ -324,7 +315,7 @@ export const ConciergeScene: React.FC = () => {
   const held = (g: number) => (f >= GV[g].grip && f < GV[g].rel) || (f >= SLIDE_AT[g] && (f < SLIDE_AT[g] + DRAG || g === 2));
   const items = (
     <g>
-      <Dress f={f} own={['PLAN']} eat={tell ? 0.34 : 0} water={tell ? 0.78 : 0.86} />
+      <Dress f={f} own={['PLAN']} />
       {f >= UP_AT ? <ClipFlat x={sx('LATIF') + 66} y={1304} /> : null}
       {gl.filter(({g}) => !held(g)).map(({g, at}) => <Glass key={g} {...at} f={f + g * 11} seed={g} steam />)}
       {tinks}
@@ -336,11 +327,8 @@ export const ConciergeScene: React.FC = () => {
   if (f < UP_AT) return <Fo s={mix(1.85, 1.97, ramp(f, ME.from + 18, UP_AT, lin))} px={632} py={1140} cy={1000}>{set}</Fo>;
   if (f < NO.from) return <Fo s={mix(1.42, 1.5, ramp(f, UP_AT, NO.from, lin))} px={668} py={1170} cy={1000}>{set}</Fo>;
   if (f < SL.from - 15) return <Fo s={mix(2.3, 2.44, ramp(f, NO.from, SL.from - 15, lin))} px={PX + 20} py={1210} cy={1000}>{set}</Fo>;
-  if (f < FO.from) return <Fo s={mix(1.96, 2.06, ramp(f, SL.from - 15, FO.from, lin))} px={420} py={1215} cy={1000}>{set}</Fo>;
-  if (f < FW('HIM') - 2) return <Fo s={mix(2.2, 2.3, ramp(f, FO.from, FW('HIM'), lin))} px={300} py={1190} cy={1000}>{set}</Fo>;
-  if (f < FW('MAN') - 4) return <Fo s={mix(2.2, 2.3, ramp(f, FW('HIM'), FW('MAN'), lin))} px={770} py={1150} cy={980}>{set}</Fo>;
-  if (f < SI.from) return <Fo s={mix(2.6, 2.84, ramp(f, FW('MAN') - 4, SI.from, lin))} px={sx('PLAN') + 26} py={1160} cy={960}>{set}</Fo>;
-  return <Fo s={mix(1.3, 1.37, ramp(f, SI.from, SI.end, lin))} px={540} py={1190} cy={1010}>{set}</Fo>;
+  if (f < SI.from - 4) return <Fo s={mix(1.96, 2.06, ramp(f, SL.from - 15, SI.from - 4, lin))} px={420} py={1215} cy={1000}>{set}</Fo>;
+  return <Fo s={mix(2.3, 2.42, ramp(f, SI.from - 4, SI.end, lin))} px={262} py={1180} cy={990}>{set}</Fo>; // the punchline: he drinks, the Captain looks at him
 };
 
 /* ================================================================== the yard */
@@ -647,7 +635,7 @@ export const TwistScene: React.FC = () => {
 
 /* ---------- 10. The mirror ---------- */
 const C10 = {
-  CN: bt('support', 'chain'), BI: bt('support', 'bill'), SH: bt('support', 'l02_share'), PA: bt('support', 'pack'), ST: bt('support', 'k04_storage'), AS: bt('support', 'ask'), NX: bt('support', 'y16_next'),
+  CN: bt('support', 'chain'), BI: bt('support', 'bill'), SH: bt('support', 'l02_share'), AS: bt('support', 'ask'), NX: bt('support', 'y16_next'),
   RN: bt('support', 'r09_rain'), SV: bt('support', 'k05_service'), LT: bt('support', 'l03_late'), LK: bt('support', 'look'), LA: bt('support', 'laugh'), BK: bt('support', 'p11_back'), PY: bt('support', 'pays'), RO: bt('support', 'rideout'), BL: bt('support', 'black'), LG: bt('support', 'logo'),
 };
 /** the outro starts on its logo page: its first page (two closing lines) is skipped */
@@ -661,7 +649,7 @@ export const CLOTH_OFF_AT = C10.CN.from + 6;
 export const WIPE_AT = [C10.CN.from + 28, C10.CN.from + 36, C10.CN.from + 44];
 export const TAKE_BACK_AT = [C10.BI.from + 16, C10.BI.from + 30];
 export const BILL_AT = C10.BI.from + 64;
-export const ZIP_AT = C10.ST.from + 20;
+export const ZIP_AT = C10.AS.from + 6;
 export const LAUGH_AT = C10.LA.from;
 export const SLAP_AT = [C10.LA.from + 14, C10.LA.from + 32, C10.LA.from + 50];
 export const PAY_AT = C10.PY.from + 30;
@@ -738,7 +726,7 @@ const Squat: React.FC<{who: Who9}> = ({who}) => {
 };
 export const SupportScene: React.FC = () => {
   const f = useSF();
-  const {CN, BI, SH, PA, ST, AS, NX, RN, SV, LT, LK, BK, PY, RO, BL, LG} = C10;
+  const {CN, BI, SH, AS, NX, RN, SV, LT, LK, BK, PY, RO, BL, LG} = C10;
   if (f >= LG.from) return <SeriesOutro f={f - LG.from + OUTRO_SKIP} lines={['', '']} />;
   if (f >= BL.from) return <AbsoluteFill style={{background: '#000000'}} />;
   /* ---- the yard: his own chain, for the first time ever */
@@ -842,7 +830,7 @@ export const SupportScene: React.FC = () => {
   const bagX = sx('CREATOR') + 76;
   const zipK = tl(f, [[ZIP_AT - 17, 0], [ZIP_AT - 6, 1], [ZIP_AT + 5, 1], [ZIP_AT + 11, 0]]);
   const zip = ramp(f, ZIP_AT - 5, ZIP_AT + 5, EASE.inOut);
-  const creator: SA = {pose: 'table', over: f >= PA.from - 2 && f < AS.from ? 1100 : undefined, turn: service ? 0.62 * ramp(f, SV.from - 1, SV.from + 7, EASE.inOut) : mix(-0.45, -0.2, ramp(f, PA.from, PA.from + 10)), pitch: service ? 0.1 : 0.4 * zipK, tilt: service ? 4 : 3 * bump(f, ST.from, 24),
+  const creator: SA = {pose: 'table', over: zipK > 0 ? 1100 : undefined, turn: service ? 0.62 * ramp(f, SV.from - 1, SV.from + 7, EASE.inOut) : mix(-0.45, -0.3, ramp(f, ZIP_AT - 15, ZIP_AT - 5)), pitch: service ? 0.1 : 0.4 * zipK, tilt: service ? 4 : 0,
     more: {reach: {b: rc('CREATOR', [bagX + ZIP[0] + (ZIP[2] - ZIP[0]) * zip, ZIP[1] + (ZIP[3] - ZIP[1]) * zip], zipK)}}};
   // her: reads the bill, asks about Sunday, shrugs, pays out of her pocket
   const sweep = f >= NX.from ? mix(0.1, 0.5, ramp(f, NW('SAME') - 4, NW('SUNDAY') + 4, EASE.inOut)) : 0.3 * ramp(f, AS.from, AS.from + 10);
@@ -877,7 +865,7 @@ export const SupportScene: React.FC = () => {
   const pl = seq(f, 'table', [[LAUGH_AT - 2, 'laugh', 9]]);
   const plan: SA = {...pl, over: true, dy: -shakeOf(1.2), turn: laughing ? (f >= BK.from ? mix(-0.35, 0.1, ramp(f, BK.from, BK.from + 8)) : -0.35) : f >= LK.from ? -0.72 * lookK : f < T0 + 30 ? 0.5 : 0.3, pitch: -0.2 * laughK + 0.5 * rock(2.2) + (f < T0 + 30 ? 0.2 : 0), tilt: -9 * rock(3), fo: 9,
     more: {energy: laughing ? 1.2 : 0, shrug: laughing ? 0.5 * laughK * Math.abs(Math.sin((f - LAUGH_AT) / 1.9 + 1.2)) : 0, reach: {b: rc('PLAN', f < T0 + 44 ? planHand : plus(KEEP, PH), 1, {elbow: -1, dy: -shakeOf(1.2)}), a: rc('PLAN', slapW(), slapK, {hand: 'open', dy: -shakeOf(1.2)})}}};
-  const dxK = (service || (f >= PA.from && f < AS.from)) ? -150 : 0;
+  const dxK = service ? -150 : 0;
   const acts: Acts = {CAPTAIN: captain, PLAN: plan, PRIYA: priya, CHAPRII: {hide: true}, LATIF: latif, CREATOR: creator};
   const hit = Math.max(...SLAP_AT.map((t) => bump(f, t - 1, 7)));
   const jump = Math.max(...SLAP_AT.map((t) => bump(f, t, 8)));
@@ -910,9 +898,8 @@ export const SupportScene: React.FC = () => {
   const sh = laughing && f < BK.end ? {x: 0, y: -9 * jump} : {x: 0, y: 0};
   const set = <AbsoluteFill><Table9 f={f} acts={acts} dx={dxK} waiter={[[SH.from - 10, 1], [NX.from + 20, -1]]} top={top}>{items}</Table9>{early}</AbsoluteFill>;
   if (f < TB1 + 12) return <Fo s={mix(1.3, 1.38, ramp(f, T0, TB1 + 12, lin))} px={520} py={1200} cy={1010}>{set}</Fo>;
-  if (f < PA.from) return <Fo s={mix(1.74, 1.86, ramp(f, TB1 + 12, PA.from, lin))} px={PX + 150} py={1190} cy={1000}>{set}</Fo>;
-  if (f < AS.from) return <Fo s={mix(2.1, 2.24, ramp(f, PA.from, AS.from, lin))} px={sx('CREATOR') + 16 + dxK} py={1170} cy={980}>{set}</Fo>;
-  if (f < NW('SAME') - 6) return <Fo s={mix(1.36, 1.44, ramp(f, AS.from, NW('SAME'), lin))} px={650} py={1190} cy={1010}>{set}</Fo>;
+  if (f < AS.from) return <Fo s={mix(1.74, 1.86, ramp(f, TB1 + 12, AS.from, lin))} px={PX + 150} py={1190} cy={1000}>{set}</Fo>;
+  if (f < NW('SAME') - 6) return <Fo s={mix(1.36, 1.44, ramp(f, AS.from, NW('SAME'), lin))} px={700} py={1190} cy={1010}>{set}</Fo>;
   if (f < RN.from - 10) return <Fo s={mix(2.3, 2.44, ramp(f, NW('SAME') - 6, RN.from - 10, lin))} px={PX + 16} py={1180} cy={990}>{set}</Fo>;
   if (service) return <Fo s={mix(2.3, 2.4, ramp(f, SV.from - 3, LT.from - 3, lin))} px={sx('CREATOR') + 10 + dxK} py={1160} cy={980}>{set}</Fo>;
   if (f < LK.from) return <Fo s={mix(2.2, 2.3, ramp(f, LT.from - 3, LK.from, lin))} px={LX} py={1150} cy={980}>{set}</Fo>;
