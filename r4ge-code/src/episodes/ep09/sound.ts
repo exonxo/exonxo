@@ -32,7 +32,7 @@ const RANT = voStart('e9_p07_rant');
 export const BEEP_AT = voWordOf('e9_p07_rant', 'IDIOTS') - 1;
 export const LAUGH = L('support', LAUGH_AT);
 export const MUSIC: MusicCue[] = [
-  amb('morning_ambience', S.meet.from, b('ride', 'leave'), 0.36), amb('outdoor_ambience_loop', b('ride', 'stop'), end('shoot'), 0.3), amb('dhaba_ambience', S.concierge.from, b('support', 'black'), 0.34),
+  amb('morning_ambience', S.meet.from, b('ride', 'leave'), 0.3), amb('outdoor_ambience_loop', b('ride', 'stop'), end('shoot'), 0.3), amb('dhaba_ambience', S.concierge.from, b('support', 'black'), 0.34),
   {from: S.arrival.from, to: end('ride'), src: 'audio/sfx/ep09_engine.wav', volume: 0.42, kind: 'ambience', duck: 0.4, offset: S.arrival.from},
   // three heartbeats in the take: deep_hit.wav rings for five seconds, so each is cut short and faded, and the last ends before she speaks
   ...HEARTBEATS_AT.map((f): MusicCue => ({from: L('arrival', f), to: Math.min(L('arrival', f) + 10, b('arrival', 'y01_morning') - 1), src: 'audio/sfx/deep_hit.wav', volume: 0.34, kind: 'ambience', duck: 1, fadeIn: 0, fadeOut: 5})),
@@ -50,7 +50,7 @@ export const MUSIC: MusicCue[] = [
   funk(b('arrival', 'y01_morning'), b('arrival', 'p08_unread') - 3, 12, 0.22, 4),
   funk(b('arrival', 'preen'), b('arrival', 'p02_auditions') - 3, 16, 0.26, 3),
   funk(L('arrival', TITLE_AT), e('arrival', 'title'), 20, 0.46),
-  // 3. same bike: low under the talk, cut for "Front's low."; the motif for the cloth, cut for the chain line
+  // 3. same bike: low under the talk; the motif for the cloth, cut for the chain line
   funk(S.connection.from, b('connection', 'cloth') + 2, 24, 0.22, 4),
   cue('ep09_romance_2', b('connection', 'cloth') + 2, b('connection', 'p03_chain') - 3, 0.44),
   // 5. the ride; cut dead as he rolls in last
