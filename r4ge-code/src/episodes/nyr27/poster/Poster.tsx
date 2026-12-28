@@ -20,9 +20,9 @@ export const POSTER = {
   title: 'NEW YEAR RIDE', what: 'FIRST BREAKFAST RIDE OF THE YEAR', day: 'SUN 3 JAN', report: '6:00 AM', leave: '6:30 AM',
   from: 'AIRPORT–BELGHARIA', to: "MOTHER'S HUT, KRISHNANAGAR", join: 'SIGN UP: LINK IN BIO', close: 'CLOSES FRI 1 JAN, 8 PM',
 };
-const L = 155, R = 925, MID = 540, INK = POST.ink, AMBER = '#FFC24A';
-const layer: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: 1080, height: 1080};
-const pic = (n: string) => staticFile(`nyr27/poster-${n}`);
+export const L = 155, R = 925, MID = 540, INK = POST.ink, AMBER = '#FFC24A';
+export const layer: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: 1080, height: 1080};
+export const pic = (n: string) => staticFile(`nyr27/poster-${n}`);
 
 // ───────── the crew, through the same lens as the background (scene.py: F, HY, VX, EYE, POS) ─────────
 const HY = 612, VX = 700, F = 4300, EYE = 0.9;
@@ -74,6 +74,18 @@ const Rider: React.FC<{i: number}> = ({i}) => {
 /** morning mist between the rows */
 const Mist: React.FC<{y: number; h: number; o: number}> = ({y, h, o}) => <rect x={-20} y={y - h} width={1120} height={h * 2} fill="url(#ny-mist)" opacity={o} />;
 
+/** the seven riders with their lamps and mist, on the 1080 square (also used by the tall posters) */
+export const CrewArt: React.FC = () => (
+  <svg viewBox="0 0 1080 1080" width={1080} height={1080} style={layer}>
+    <defs>
+      <radialGradient id="ny-lamp"><stop offset="0" stopColor="#FFF6DC" stopOpacity={0.95} /><stop offset="0.16" stopColor="#FFE7AE" stopOpacity={0.6} /><stop offset="0.45" stopColor="#FFC871" stopOpacity={0.2} /><stop offset="1" stopColor="#FFB55A" stopOpacity={0} /></radialGradient>
+      <linearGradient id="ny-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC98A" stopOpacity={0} /><stop offset="0.5" stopColor="#FFC98A" /><stop offset="1" stopColor="#FFC98A" stopOpacity={0} /></linearGradient>
+    </defs>
+    <SvgDefs />
+    <Rider i={6} /><Rider i={5} /><Mist y={HY + 62} h={52} o={0.3} /><Rider i={4} /><Rider i={3} /><Mist y={HY + 104} h={50} o={0.17} /><Rider i={2} /><Rider i={1} /><Rider i={0} />
+  </svg>
+);
+
 export const Poster: React.FC<{partnerLogo?: boolean}> = ({partnerLogo = true}) => {
   // 2 0 2 7: four equal cells across the safe width, the second one is the sun
   const S2 = 272, cell = (R - L) / 4, base = 398, cx = (i: number) => L + cell * (i + 0.5);
@@ -86,14 +98,7 @@ export const Poster: React.FC<{partnerLogo?: boolean}> = ({partnerLogo = true}) 
         {['2', '', '2', '7'].map((c, i) => (c ? <T key={i} x={cx(i)} y={base} t={c} size={S2} face="head" fill="#FFFFFF" rc={`po-y${i}`} /> : null))}
       </svg>
       <Img src={pic('crew.png')} style={layer} />
-      <svg viewBox="0 0 1080 1080" width={1080} height={1080} style={layer}>
-        <defs>
-          <radialGradient id="ny-lamp"><stop offset="0" stopColor="#FFF6DC" stopOpacity={0.95} /><stop offset="0.16" stopColor="#FFE7AE" stopOpacity={0.6} /><stop offset="0.45" stopColor="#FFC871" stopOpacity={0.2} /><stop offset="1" stopColor="#FFB55A" stopOpacity={0} /></radialGradient>
-          <linearGradient id="ny-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFC98A" stopOpacity={0} /><stop offset="0.5" stopColor="#FFC98A" /><stop offset="1" stopColor="#FFC98A" stopOpacity={0} /></linearGradient>
-        </defs>
-        <SvgDefs />
-        <Rider i={6} /><Rider i={5} /><Mist y={HY + 62} h={52} o={0.3} /><Rider i={4} /><Rider i={3} /><Mist y={HY + 104} h={50} o={0.17} /><Rider i={2} /><Rider i={1} /><Rider i={0} />
-      </svg>
+      <CrewArt />
       <svg viewBox="0 0 1080 1080" width={1080} height={1080} style={layer}>
         <defs>
           <pattern id="ny-dot" width={18} height={18} patternUnits="userSpaceOnUse"><circle cx={9} cy={9} r={4.4} fill={POST.halftone} /></pattern>

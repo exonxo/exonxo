@@ -15,6 +15,9 @@ Everything on screen comes from `src/episodes/nyr27/constants.ts`: the title, th
 
 What the Captain says is a recording. A new spelling needs no new take ("Belgharia" and "Belgariya" sound alike in it); another place or time does: `scripts/gen_vo.py nyr27 --only ny_4_meetup`, then `scripts/align_vo.py nyr27`.
 
+## Posters
+Three shapes, same art and same facts: square 1:1 (`poster/Poster.tsx`), Story / WhatsApp Status 9:16 and feed 4:5 (`poster/Tall.tsx`). In the Story the type that matters stays clear of the app's own buttons; in the feed one it stays inside the 3:4 profile grid crop. The texts come from `POSTER` in `poster/Poster.tsx`, not from `constants.ts`: change both. How to export: first line of `poster/entry.tsx` (compositions Dev, Story, Feed).
+
 ## Script (the client's words)
 | Time (s) | Scene | Line |
 |---|---|---|
