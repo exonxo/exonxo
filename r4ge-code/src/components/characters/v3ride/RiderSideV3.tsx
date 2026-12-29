@@ -1,3 +1,4 @@
+import {FONTS} from '../../../brand/tokens';
 import React, {useId} from 'react';
 import {RiderLook} from '../looks';
 import {V, add, angleOf, cleanId, len, lerpV, mul, norm, sub} from '../parts/geom';
@@ -65,6 +66,12 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
       <LimbV3 pts={[shoulder, elbow, wrist]} w={[wU, wF]} fill={base} rim={!far} />
       {!far && (
         <g>
+          {/* merch promo: the vendor's name down the sleeve */}
+          {look.nameTag && (
+            <g transform={`translate(${f(shoulder[0])} ${f(shoulder[1])}) rotate(${f(ua)})`}>
+              <text x={Math.hypot(upper[0], upper[1]) * 0.74} y={wU * 0.2} textAnchor="middle" textLength={Math.hypot(upper[0], upper[1]) * 0.5} lengthAdjust="spacingAndGlyphs" fontFamily={FONTS.headline} fontWeight={900} style={{fontStretch: FONTS.headlineStretch}} fontSize={4.4} fill="#F4F4F2">{look.nameTag}</text>
+            </g>
+          )}
           {/* sleeve panel on the lit side */}
           {gear.cut === 'plain' && (
             <>

@@ -42,6 +42,8 @@ const GEAR: Record<string, Gear> = {
   scientist: {cut: 'fitted', boot: 'adv', pants: 'textile', glove: 'gauntlet', chest: 0.96, waist: 0.86, back: 0.94, hem: 0},
   // Pending: short sport jacket
   pending: {cut: 'sport', boot: 'race', pants: 'race', glove: 'short', chest: 1.04, waist: 0.84, back: 0.96, hem: -1},
+  // merch promo: the vendor, tall and lean in fitted black armour
+  clatic: {cut: 'fitted', boot: 'race', pants: 'textile', glove: 'gauntlet', chest: 1.04, waist: 0.86, back: 0.98, hem: 0},
   // Ep09 Priya: relaxed riding hoodie, printed trousers, tall touring boots (drawn by Ep09PriyaSide / Ep09PriyaRear)
   priya: {cut: 'ridetop', boot: 'tall', pants: 'print', glove: 'short', chest: 0.98, waist: 0.96, back: 0.98, hem: 1},
 };

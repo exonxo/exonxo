@@ -94,6 +94,8 @@ const POSTURE: Record<string, RidePosture> = {
   scientist: {lean: -9, slump: 0, chin: 0, head: [-0.6, -0.4], elbow: -0.08, hipDx: 2, energy: 0.3, idle: 'still'},
   // Pending: forward over the wide bar, elbows out, chin up
   pending: {lean: 6, slump: 0.05, chin: -8, head: [2.4, 0.6], elbow: 0.08, hipDx: 0, energy: 0.7, idle: 'still'},
+  // Clatic: tall and still, chest up
+  clatic: {lean: -5, slump: 0, chin: -2, head: [-0.6, -0.8], elbow: 0.04, hipDx: -1, energy: 0.25, idle: 'still'},
   // Ep09 Priya on the R15: a composed sport crouch, back flat but not folded, chin level, elbows soft, hardly moves
   priya: {lean: 9, slump: 0.1, chin: -9, head: [2.2, 2.4], elbow: -0.04, hipDx: -1, energy: 0.35, idle: 'still'},
 };

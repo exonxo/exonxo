@@ -11,7 +11,7 @@ export type Kit = {
  *  panel, shoulder sliders, piping in the panel colour. pants denim = ordinary jeans, nothing worn outside.
  *  Ep09 (drawn by v3/Ep09Priya): ridetop = relaxed zip-front riding hoodie with armour inside, print = printed
  *  riding trousers (look.pantsPattern), tall = touring boot to just under the knee */
-  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain' | 'sport' | 'ridetop';
+  jacket: 'race' | 'leather' | 'adv' | 'open' | 'tight' | 'worn' | 'plain' | 'sport' | 'ridetop' | 'jersey';
   pants: 'armour' | 'classic' | 'cargo' | 'jeans' | 'race' | 'mx' | 'denim' | 'print';
   boots: 'race' | 'classic' | 'adv' | 'short' | 'mx' | 'pull' | 'tall';
   cuffs: 'gauntlet' | 'short';
@@ -36,12 +36,15 @@ const KITS: Record<string, Kit> = {
   scientist: {jacket: 'race', pants: 'armour', boots: 'adv', cuffs: 'gauntlet', knuckles: true, metal: '#B9BEC5', hem: -1.6},
   pending: {jacket: 'sport', pants: 'race', boots: 'race', cuffs: 'short', knuckles: true, metal: '#8A8F96', hem: -3.6},
   // Ep09: relaxed zip-front riding hoodie, printed trousers tucked into tall touring boots
+  // merch promo: the vendor, fitted black armour
+  clatic: {jacket: 'race', pants: 'armour', boots: 'race', cuffs: 'gauntlet', knuckles: true, metal: '#5E6269', hem: -2},
   priya: {jacket: 'ridetop', pants: 'print', boots: 'tall', cuffs: 'short', knuckles: false, metal: '#A4A9B0', hem: 2.2},
 };
 
 const DEFAULT: Kit = {jacket: 'race', pants: 'armour', boots: 'race', cuffs: 'gauntlet', knuckles: false, metal: '#8E9399', hem: -2.6};
 
-export const kitOf = (look: RiderLook): Kit => KITS[look.id] ?? DEFAULT;
+const baseKit = (look: RiderLook): Kit => KITS[look.id] ?? DEFAULT;
+export const kitOf = (look: RiderLook): Kit => (look.outfit === 'jersey' ? {...baseKit(look), jacket: 'jersey', cuffs: 'short', knuckles: false, hem: 4.4} : baseKit(look));
 
 export const hasTrait = (look: RiderLook, k: string) => !!look.traits && (look.traits.accessories.includes(k) || look.traits.detail.includes(k));
 

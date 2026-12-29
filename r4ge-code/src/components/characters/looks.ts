@@ -12,7 +12,7 @@ import {COLORS} from '../../brand/tokens';
  *  sport = sharp race full-face with a rear spoiler. Ep09 (v3/Ep09Priya, v3ride/Ep09PriyaSide): fighter = compact
  *  round street full-face with no spoiler, one chin intake, broad angular paint panels (crown and cheek bands). */
 export type HelmetStyle = 'street' | 'adventure' | 'retro' | 'motocross' | 'sport' | 'fighter';
-export type VisorStyle = 'dark' | 'iridescent' | 'clear-smoke';
+export type VisorStyle = 'dark' | 'black' | 'iridescent' | 'clear-smoke';
 
 export type RiderLook = {
   id: string;
@@ -32,6 +32,10 @@ export type RiderLook = {
   pantsPattern?: {kind: 'tiger' | 'leopard'; stripe: string; accent?: string; accentEvery?: number};
   boots: {base: string; accent: string};
   gloves: {base: string; knuckle: string};
+  /** worn over everything else in the look: the club jersey (merch promo). See `inJersey`. */
+  outfit?: 'jersey';
+  /** a name lettered on the jacket (chest, back, sleeve): the vendor in the merch promo */
+  nameTag?: string;
   /** ART-V3 personality layer (optional: looks without it render exactly as before). See docs/ART-V3.md. */
   traits?: RiderTraits;
 };
@@ -344,6 +348,31 @@ export const priyaLook = (o: {neon?: string; pants?: PriyaPants} = {}): RiderLoo
 };
 export const PRIYA: RiderLook = priyaLook();
 
+/** CLATIC (merch promo): the man who made the jersey. Client's brief: tall, all black, black full-face with a rear spoiler
+ *  and a black visor (shape after the SMK Typhoon, no maker's lettering), his name on his riding gear. White Xpulse 200 rally bike
+ *  (variant `xpulse210`, livery `rally200`). Never speaks. */
+export const CLATIC: RiderLook = {
+  id: 'clatic',
+  name: 'Clatic',
+  nameTag: 'CLATIC',
+  helmet: {style: 'sport', base: '#1D1E21', accent: '#0C0C0E', stripe: '#34363B', visor: 'black'},
+  jacket: {base: '#151517', panel: '#232427', trim: '#0E0E10'},
+  pants: '#161618',
+  boots: {base: '#111113', accent: '#2C2D31'},
+  gloves: {base: '#131315', knuckle: '#303238'},
+  traits: {build: {height: 1.12, shoulders: 1.1, torso: 1.05, legs: 1.1, waist: 0.9, limbs: 1.0, neck: 0.6}, posture: {lean: 1, slump: 0, chin: 2, feet: 16, toeOut: 1.6}, eyes: 'hidden', mood: 'deadpan', accessories: [], idle: 'slow-nod', detail: ['matte-black-armour']},
+};
+
+/** The same rider wearing the club jersey instead of the jacket (parked only: a jersey is not armour). Keeps the helmet and what
+ *  is fixed to it; packs, straps and pouches come off so the print is never covered. */
+const ON_HELMET = ['comms-unit', 'helmet-fin', 'helmet-cam', 'chin-cam', 'retro-goggles', 'helmet-x', 'wrist-watch'];
+export const inJersey = (l: RiderLook): RiderLook => ({
+  ...l,
+  outfit: 'jersey',
+  jacket: {base: '#F6F5F3', panel: '#141414', trim: '#D91A0B'},
+  traits: l.traits && {...l.traits, accessories: l.traits.accessories.filter((a) => ON_HELMET.includes(a))},
+});
+
 /** Ep08 newcomers with their bikes (variant ids drawn by components/moto). */
 export const EP08_CAST = [
   {key: 'CANCELLER', look: CANCELLER, bike: 'scrambler400x', bikeName: 'Scrambler 400 X'},
@@ -361,4 +390,4 @@ export const EP02_CAST = [
   {key: 'NOMAD', look: NOMAD, bike: 'xpulse210', bikeName: 'Xpulse 210'},
 ] as const;
 
-export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER, CANCELLER, SCIENTIST, PENDING, PRIYA};
+export const LOOKS = {CAPTAIN, BRO, RIDER_ADV, RIDER_TOUR, RIDER_CLASSIC, RIDER_XTREME, RIDER_SPEED, LATIF, CHAPRII, CREATOR, PLAN, NOMAD, HUNTER, CANCELLER, SCIENTIST, PENDING, PRIYA, CLATIC};

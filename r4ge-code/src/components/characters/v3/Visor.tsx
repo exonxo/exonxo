@@ -10,13 +10,15 @@ import {RIM} from '../parts/ink';
  * Draws in a local box centred on the visor (x ±w, y ±h, y down). The CALLER clips it to the
  * aperture shape. Shared: any view that shows a visor face-on or 3/4 can reuse it.
  */
-export type VisorKind = 'dark' | 'clear-smoke' | 'iridescent';
+export type VisorKind = 'dark' | 'black' | 'clear-smoke' | 'iridescent';
 
 /** Chaprii's look says `dark`, his trait detail says iridescent: traits win in V3. */
 export const visorKindOf = (look: RiderLook): VisorKind => (look.traits?.detail.includes('iridescent-visor') ? 'iridescent' : look.helmet.visor);
 
 const PAL: Record<VisorKind, {a: string; b: string; c: string; sky: string; skyOp: number; haze: string; ground: string; hills: string}> = {
   dark: {a: '#2C3646', b: '#0D1016', c: '#05060A', sky: '#3F7ED4', skyOp: 0.62, haze: '#CFE4FA', ground: '#0A0B0E', hills: '#0E1A2C'},
+  // a blacked-out visor: only a grey sheen (merch promo, Clatic)
+  black: {a: '#26282C', b: '#0B0C0E', c: '#040405', sky: '#8A9099', skyOp: 0.3, haze: '#C9CDD3', ground: '#050506', hills: '#0D0E10'},
   'clear-smoke': {a: '#7C8896', b: '#4A5562', c: '#2C343F', sky: '#BBD8F4', skyOp: 0.6, haze: '#F2F8FF', ground: '#232A33', hills: '#36424F'},
   iridescent: {a: '#1F5BFF', b: '#7A3BFF', c: '#FF4FD0', sky: '#FFFFFF', skyOp: 0.2, haze: '#FFFFFF', ground: '#1A1040', hills: '#2A1A6A'},
 };

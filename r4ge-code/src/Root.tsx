@@ -38,6 +38,8 @@ import {EP11_DURATION} from './episodes/ep11/timeline';
 import {Ep11Cover} from './episodes/ep11/Cover';
 import {Ep12Cover} from './episodes/ep12/Cover';
 import {NewYearRide2027, NewYearRide2027Audio, NYR_DEFAULTS} from './episodes/nyr27/NewYearRide2027';
+import {Merch01, Merch01Audio, MERCH01_DEFAULTS} from './episodes/merch01/Merch01';
+import {M1_DURATION} from './episodes/merch01/timeline';
 import {Cover as NewYearRide2027Cover} from './episodes/nyr27/Cover';
 import {NYR_DURATION} from './episodes/nyr27/timeline';
 import {EP08_DURATION} from './episodes/ep08/timeline';
@@ -176,6 +178,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode12" component={Episode12} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
     <Composition id="Episode12Audio" component={Episode12Audio} durationInFrames={EP12_DURATION} defaultProps={EPISODE12_DEFAULTS} {...VIDEO} />
     <Composition id="Ep12Cover" component={Ep12Cover} durationInFrames={1} {...VIDEO} />
+    {/* Jersey promo "THE DROP", made by Clatic (not an episode): needs public/merch-local, see docs/MERCH-01-JERSEY.md */}
+    <Composition id="Merch01" component={Merch01} durationInFrames={M1_DURATION} defaultProps={MERCH01_DEFAULTS} {...VIDEO} />
+    <Composition id="Merch01Audio" component={Merch01Audio} durationInFrames={M1_DURATION} defaultProps={MERCH01_DEFAULTS} {...VIDEO} />
     {/* Announcement film "NEW YEAR RIDE 2027" (not an episode): npx remotion render NewYearRide2027 out/R4GE-New-Year-Ride-2027.mp4 */}
     <Composition id="NewYearRide2027" component={NewYearRide2027} durationInFrames={NYR_DURATION} defaultProps={NYR_DEFAULTS} {...VIDEO} />
     <Composition id="NewYearRide2027Audio" component={NewYearRide2027Audio} durationInFrames={NYR_DURATION} defaultProps={NYR_DEFAULTS} {...VIDEO} />

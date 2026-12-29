@@ -1,0 +1,123 @@
+{
+ "episode": "merch01",
+ "title": "The Drop: R4GE jersey, made by Clatic",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2
+  },
+  "CREATOR": {
+   "speaker": "sunny",
+   "pace": 1.15
+  },
+  "LATIF": {
+   "speaker": "ashutosh",
+   "pace": 0.9
+  }
+ },
+ "beeps": {},
+ "lines": [
+  {
+   "id": "m1_l01_who",
+   "who": "LATIF",
+   "scene": "arrive",
+   "text": "Who's that?",
+   "caption": "WHO'S THAT?",
+   "highlight": [
+    "THAT?"
+   ]
+  },
+  {
+   "id": "m1_c01_clatic",
+   "who": "CAPTAIN",
+   "scene": "arrive",
+   "text": "That's Clatic. He made our jersey.",
+   "caption": "THAT'S CLATIC. HE MADE OUR JERSEY.",
+   "highlight": [
+    "CLATIC."
+   ]
+  },
+  {
+   "id": "m1_r01_mine",
+   "who": "CHAPRII",
+   "scene": "box",
+   "text": "Mine! Mine! Mine!",
+   "caption": "MINE! MINE! MINE!",
+   "highlight": [
+    "MINE!"
+   ]
+  },
+  {
+   "id": "m1_a01_ohh",
+   "who": "CHAPRII",
+   "scene": "open",
+   "text": "Ohhh!",
+   "caption": "OHHH!",
+   "highlight": []
+  },
+  {
+   "id": "m1_a02_ohh",
+   "who": "LATIF",
+   "scene": "open",
+   "text": "Ohhh!",
+   "caption": "OHHH!",
+   "highlight": []
+  },
+  {
+   "id": "m1_a03_ohh",
+   "who": "PLAN",
+   "scene": "open",
+   "text": "Ohhh!",
+   "caption": "OHHH!",
+   "highlight": []
+  },
+  {
+   "id": "m1_k01_dots",
+   "who": "CREATOR",
+   "scene": "sleeve",
+   "text": "Wait. Those dots... say rage!",
+   "caption": "WAIT. THOSE DOTS... SAY R4GE!",
+   "highlight": [
+    "DOTS...",
+    "R4GE!"
+   ]
+  },
+  {
+   "id": "m1_r02_five",
+   "who": "CHAPRII",
+   "scene": "order",
+   "text": "Bro, I need five more!",
+   "caption": "BRO, I NEED FIVE MORE!",
+   "highlight": [
+    "FIVE"
+   ]
+  },
+  {
+   "id": "m1_c02_message",
+   "who": "CAPTAIN",
+   "scene": "order",
+   "text": "Then message Clatic.",
+   "caption": "THEN MESSAGE CLATIC.",
+   "highlight": [
+    "CLATIC."
+   ]
+  }
+ ]
+}

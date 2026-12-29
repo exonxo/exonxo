@@ -21,6 +21,8 @@ import {LegsV3} from './v3/LegsV3';
 import {ForearmV3, UpperArmV3} from './v3/ArmsV3';
 import {BackV3, OverV3} from './v3/AccessoriesV3';
 import {Emote, EmoteKind} from './v3/Emote';
+import {HelmetRear} from '../signals/HelmetRear';
+import {RearHelmetExtras} from './v3ride/RearV3';
 // Episode 09
 import {Held, HeldView, Hold, SlotDef, handFor, heldUnder, resolveHeld} from './ep09/hold';
 import {Carried} from './ep09/TwoHands';
@@ -170,6 +172,8 @@ type Props = {
   jaw?: number;
   /** V3 riders: something that glows ON the visor glass (comic hearts, a reflection). Drawn over the opaque glass, clipped to the visor, moving with the helmet's turn, nod and tilt. Units: visor space, x ±12, y −7..4. Default: nothing. */
   visorArt?: React.ReactNode;
+  /** 'back' = seen from behind: rear of the helmet and of the garment (club jersey, or a jacket with a name). Frame above the knee. */
+  facing?: 'front' | 'back';
 };
 /** `elbow`: 1 = elbow away from the body (default), -1 = toward it; `fs`: fixed foreshortening of the whole arm (default: by distance) */
 export type Reach = {to: readonly [number, number]; k: number; hand?: HandType; habs?: number; hs?: number; z?: number; elbow?: number; fs?: number};
@@ -1063,6 +1067,7 @@ export const RiderFront: React.FC<Props> = ({
   sway,
   jaw = 0,
   visorArt,
+  facing = 'front',
 }) => {
   const uid = cleanId(useId());
   const seated = !!seat;
@@ -1186,8 +1191,10 @@ export const RiderFront: React.FC<Props> = ({
       pocket: false,
     };
   };
-  const a = reachOf(a0, reach?.a, -1);
-  const b = reachOf(b0, reach?.b, 1);
+  // from behind and at rest the arms hang at the sides, so that the back stays readable
+  const hang = (s: number): Reach | undefined => (facing === 'back' && pose === 'idle' ? {to: [s * sk.shoulderX * 1.42, sk.hipY + 6], k: 1, hand: 'fist'} : undefined);
+  const a = reachOf(a0, reach?.a ?? hang(-1), -1);
+  const b = reachOf(b0, reach?.b ?? hang(1), 1);
   // Episode 09: fill the pose's hand slots from `hold` (a hand that takes something becomes a fist or an open palm)
   const withHeld = (d: ArmDef): ArmDef => {
     const h = resolveHeld(d.slot, hold);
@@ -1233,7 +1240,7 @@ export const RiderFront: React.FC<Props> = ({
         {!seated && <LegsV3 look={look} kit={kit} sk={sk} px={px} py={py} uid={uid} extras={extras} contact={contactShadow && lighting === 'day'} />}
         <g transform={ub}>
           {behind.map(drawForearm)}
-          <TorsoV3 {...common} uid={uid} extras={extras} />
+          <TorsoV3 {...common} uid={uid} extras={extras} back={facing === 'back'} />
           {extras && <OverV3 {...common} />}
         </g>
       </g>
@@ -1244,8 +1251,10 @@ export const RiderFront: React.FC<Props> = ({
         <UpperArmV3 look={look} kit={kit} sk={sk} r={ra} />
         <UpperArmV3 look={look} kit={kit} sk={sk} r={rb} />
         <g transform={helmetXf}>
-          <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} art={visorArt} />
-          {jaw > 0.01 && <JawDrop base={look.helmet.base} k={Math.min(1, jaw)} turn={turn} pitch={pitch} />}
+          {facing === 'back' ? (
+            <g><HelmetRear look={look} turn={turn} />{extras && <RearHelmetExtras look={look} frame={frame} turn={turn} />}</g>
+          ) : <HelmetFrontV3 look={look} frame={frame} turn={turn} pitch={pitch} extras={extras} pulse={act.visorPulse} art={visorArt} />}
+          {jaw > 0.01 && facing !== 'back' && <JawDrop base={look.helmet.base} k={Math.min(1, jaw)} turn={turn} pitch={pitch} />}
         </g>
         {frontItems.map((it) => it.node)}
       </g>

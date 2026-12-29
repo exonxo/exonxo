@@ -38,7 +38,7 @@ export const LIVERIES: Partial<Record<BikeVariant, string[]>> = {
   himalayan: ['default', 'hanle-black'],
   cb350rs: ['default'],
   r15: ['default', 'greypink', 'pink'],
-  xpulse210: ['default'],
+  xpulse210: ['default', 'rally200'],
   hunter350: ['default'],
   scrambler400x: ['default'],
   guerrilla450: ['default'],

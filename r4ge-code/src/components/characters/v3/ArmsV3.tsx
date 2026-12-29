@@ -1,6 +1,6 @@
-import React from 'react';
+import React, {useId} from 'react';
 import {RiderLook} from '../looks';
-import {V, add, angleOf, deg, len, mul, norm, sub} from '../parts/geom';
+import {V, add, angleOf, cleanId, deg, len, mul, norm, sub} from '../parts/geom';
 import {CONTOUR, DETAIL, INK} from '../parts/ink';
 import {isDark, lightOf, mix, shadowOf} from '../parts/color';
 import {shadowSide} from '../parts/Limb';
@@ -11,6 +11,7 @@ import {LimbV3, Plate, S, Stitch, Tab, cutOf, farOf, rimOf, threadOf} from './sh
 import {Skel} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
 import {PriyaElbow, PriyaShoulder} from './Ep09Priya';
+import {SleevePrint} from './Jersey';
 // Episode 09: the generic hand slot
 import {Held, HeldView, heldUnder} from '../ep09/hold';
 
@@ -26,6 +27,7 @@ type P = {look: RiderLook; kit: Kit; sk: Skel; r: ArmRigV3};
 
 /** Upper arm + the shoulder protection of this rider's jacket. */
 export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
+  const uid = cleanId(useId());
   const j = look.jacket;
   const far = r.s < 0;
   const w = 12.6 * sk.arm;
@@ -42,6 +44,13 @@ export const UpperArmV3: React.FC<P> = ({look, kit, sk, r}) => {
   return (
     <g {...S}>
       <LimbV3 pts={[r.S, r.E]} w={w} fill={j.base} far={far} seam={kit.jacket === 'leather' || kit.jacket === 'open' ? -0.2 : undefined} />
+      {kit.jacket === 'jersey' && (
+        <g transform={`translate(${r.S[0]} ${r.S[1]}) rotate(${ua - 90})`}>
+          <SleevePrint id={`${uid}-u`} w={w} from={0} to={L} len={sk.upper + sk.fore} side={r.s} out={r.s * w * 0.12} />
+          <rect x={r.s < 0 ? -w / 2 : -w / 2} y={-w * 0.3} width={w * 0.34} height={L + w * 0.3} rx={w * 0.17} fill="#0A1022" opacity={far ? 0.16 : 0.08} stroke="none" />
+          <path d={`M ${-w * 0.5} ${L * 0.86} c 2 1.4 4.4 1.2 ${w * 0.6} -0.8`} fill="none" strokeWidth={DETAIL * 0.8} opacity={0.4} />
+        </g>
+      )}
       {/* arm-local frame: origin at the shoulder, +y down the arm, +x toward the outside of the body */}
       <g transform={`translate(${r.S[0]} ${r.S[1]}) rotate(${ua - 90}) scale(${r.s} 1)`}>
         {stripe && <path d={`M ${w * 0.27} 4 L ${w * 0.27} ${L - 2}`} stroke={pc} strokeWidth={w * 0.36} strokeLinecap="round" />}
@@ -152,6 +161,7 @@ const angDiff = (a: number, b: number) => Math.abs((((a - b) % 360) + 540) % 360
 
 /** Forearm, elbow protection, cuff, glove (gauntlet or short), knuckle guard, wrist-watch, pockets. */
 export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: boolean}> = ({look, kit, sk, r, frame, handRot, extras}) => {
+  const uid = cleanId(useId());
   const j = look.jacket;
   const d = r.def;
   const far = r.s < 0;
@@ -183,6 +193,14 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
         <LimbV3 pts={[cuffEnd, add(r.W, mul(fd, -1.5))]} w={w * 0.86} fill={EXTRA_COLORS.hoodie} far={far} />
       )}
       <LimbV3 pts={[r.E, cuffEnd]} w={w} fill={j.base} far={far} seam={kit.jacket === 'leather' || kit.jacket === 'open' ? -0.2 : undefined} />
+      {kit.jacket === 'jersey' && (
+        <g>
+          <g transform={`translate(${r.E[0]} ${r.E[1]}) rotate(${fa - 90}) translate(0 ${-sk.upper})`}>
+            <SleevePrint id={`${uid}-f`} w={w} from={sk.upper} to={sk.upper + len(sub(cuffEnd, r.E))} len={sk.upper + sk.fore + 6} side={r.s} out={r.s * w * 0.12} />
+            <rect x={-w / 2} y={sk.upper - w * 0.4} width={w * 0.34} height={len(sub(cuffEnd, r.E)) + w * 0.6} rx={w * 0.17} fill="#0A1022" opacity={far ? 0.16 : 0.08} stroke="none" />
+          </g>
+        </g>
+      )}
       {stripe && <line x1={r.E[0] + o[0]} y1={r.E[1] + o[1]} x2={cuffEnd[0] + o[0]} y2={cuffEnd[1] + o[1]} stroke={pc} strokeWidth={w * 0.33} strokeLinecap="round" />}
       {/* forearm-local frame: origin at the elbow, +x down the forearm */}
       <g transform={`translate(${r.E[0]} ${r.E[1]}) rotate(${fa})`}>

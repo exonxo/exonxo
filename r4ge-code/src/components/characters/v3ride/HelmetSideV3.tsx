@@ -25,9 +25,9 @@ const VISOR = 'M -0.6 -6.8 C 4 -8.9 11 -8.5 15.6 -4.3 L 16.3 2.4 C 11.5 3.9 5.5 
 const CHIN = 'M 11.6 5.6 C 13.6 5.4 15.4 5 16.7 4.4 C 16.9 7.2 16.4 9.4 14.6 11.1 C 13.2 9.8 12 7.8 11.6 5.6 Z';
 const PIVOT: [number, number] = [-1.6, -1.8];
 
-export type VisorKind = 'dark' | 'smoke' | 'iridescent';
+export type VisorKind = 'dark' | 'black' | 'smoke' | 'iridescent';
 export const visorKindOf = (look: RiderLook): VisorKind =>
-  look.helmet.visor === 'iridescent' || has(look, 'iridescent-visor') ? 'iridescent' : look.helmet.visor === 'dark' ? 'dark' : 'smoke';
+  look.helmet.visor === 'iridescent' || has(look, 'iridescent-visor') ? 'iridescent' : look.helmet.visor === 'black' ? 'black' : look.helmet.visor === 'dark' ? 'dark' : 'smoke';
 
 /** Opaque visor paint + moving sky / horizon reflection, clipped by the caller. Local = helmet coords. */
 export const VisorPaint: React.FC<{kind: VisorKind; frame: number; seed: number; uid: string; tilt: number}> = ({kind, frame, seed, uid, tilt}) => {
@@ -35,9 +35,9 @@ export const VisorPaint: React.FC<{kind: VisorKind; frame: number; seed: number;
   // horizon dips / rises a touch as the helmet nods
   const hy = -1.6 + Math.max(-2, Math.min(2, tilt * 0.08)) + Math.sin(t / 47) * 0.25;
   const slide = Math.sin(t / 36) * 1.3;
-  const base = kind === 'dark' ? '#0E1013' : kind === 'smoke' ? '#2B3138' : '#1A1030';
-  const sky = kind === 'dark' ? '#5F86C2' : kind === 'smoke' ? '#8FB2D8' : '#7FD0FF';
-  const skyO = kind === 'dark' ? 0.5 : kind === 'smoke' ? 0.62 : 0.3;
+  const base = kind === 'black' ? '#08090A' : kind === 'dark' ? '#0E1013' : kind === 'smoke' ? '#2B3138' : '#1A1030';
+  const sky = kind === 'black' ? '#7C828B' : kind === 'dark' ? '#5F86C2' : kind === 'smoke' ? '#8FB2D8' : '#7FD0FF';
+  const skyO = kind === 'black' ? 0.28 : kind === 'dark' ? 0.5 : kind === 'smoke' ? 0.62 : 0.3;
   // things passing in the reflection (trees / poles), drifting rearward
   const pass = [0, 1, 2, 3].map((i) => {
     const x = 17 - ((((t * 0.11 + i * 5.3 + seed) % 21) + 21) % 21);

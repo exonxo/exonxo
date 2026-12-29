@@ -8,6 +8,7 @@ import {COOL, S, Stitch, Tab, Vents, Zip, bevelOf, cutOf, rimOf, threadOf} from 
 import {Skel, hash01} from './build';
 import {Kit, V3_COLORS, hasTrait} from './kit';
 import {PriyaCollar, PriyaTop} from './Ep09Priya';
+import {JerseyBody, JerseyCollar, NameBack, NameTag} from './Jersey';
 
 const n = (v: number) => v.toFixed(2);
 
@@ -53,7 +54,7 @@ export const torsoGeo = (sk: Skel, kit: Kit, sy: number) => {
 };
 export type TorsoGeo = ReturnType<typeof torsoGeo>;
 
-type P = {look: RiderLook; kit: Kit; sk: Skel; g: TorsoGeo; uid: string; frame: number; extras: boolean};
+type P = {look: RiderLook; kit: Kit; sk: Skel; g: TorsoGeo; uid: string; frame: number; extras: boolean; /** seen from behind (jersey, or a jacket with a name) */ back?: boolean};
 
 // ───────────────────────────────────────────────────────────── jacket cuts
 
@@ -593,7 +594,9 @@ export const TorsoV3: React.FC<P> = (p) => {
       </defs>
       <path d={outline} fill={j.base} strokeWidth={CONTOUR * 2} />
       <g clipPath={`url(#${uid}-t)`}>
-        {kit.jacket === 'race' && <RaceJacket {...p} />}
+        {kit.jacket === 'jersey' && <JerseyBody g={g} back={p.back} />}
+        {kit.jacket === 'race' && p.back && <NameBack g={g} name={look.nameTag ?? ''} panel={j.panel} />}
+        {kit.jacket === 'race' && !p.back && <RaceJacket {...p} />}
         {kit.jacket === 'leather' && <LeatherJacket {...p} />}
         {kit.jacket === 'adv' && <AdvJacket {...p} />}
         {kit.jacket === 'open' && <OpenJacket {...p} />}
@@ -603,14 +606,14 @@ export const TorsoV3: React.FC<P> = (p) => {
         {kit.jacket === 'sport' && <SportJacket {...p} />}
         {kit.jacket === 'ridetop' && <PriyaTop {...p} />}
         {/* ONE cut shadow: the side away from the sun */}
-        <path d={`M -70 ${Ys(-30)} L ${-cw * 0.56} ${Ys(-30)} C ${-cw * 0.46} ${T(0.3)} ${-ww * 0.52} ${T(0.7)} ${-hw * 0.3} ${hemY + 9} L -70 ${hemY + 9} Z`} fill={shade} opacity={dark ? 0.5 : 0.3} stroke="none" />
+        <path d={`M -70 ${Ys(-30)} L ${-cw * 0.56} ${Ys(-30)} C ${-cw * 0.46} ${T(0.3)} ${-ww * 0.52} ${T(0.7)} ${-hw * 0.3} ${hemY + 9} L -70 ${hemY + 9} Z`} fill={shade} opacity={dark ? 0.5 : kit.jacket === 'jersey' ? 0.13 : 0.3} stroke="none" />
         {/* the helmet's shadow on the chest */}
-        <path d={`M -13.5 ${Ys(-9)} C -10 ${Ys(-1.4)} -4.6 ${Ys(2.6)} 0 ${Ys(3)} C 4.6 ${Ys(2.6)} 9.4 ${Ys(-2)} 12 ${Ys(-9)} Z`} fill={shade} opacity={dark ? 0.45 : 0.26} stroke="none" />
+        <path visibility={p.back ? 'hidden' : undefined} d={`M -13.5 ${Ys(-9)} C -10 ${Ys(-1.4)} -4.6 ${Ys(2.6)} 0 ${Ys(3)} C 4.6 ${Ys(2.6)} 9.4 ${Ys(-2)} 12 ${Ys(-9)} Z`} fill={shade} opacity={dark ? 0.45 : 0.26} stroke="none" />
         {/* volume: the cut under a belly, or under a puffed chest */}
         {sk.belly > 0.2 && (
           <g>
             <path d={`M ${-ww * 1.2} ${T(0.8)} C ${-ww * 0.5} ${T(1.0)} ${ww * 0.5} ${T(1.0)} ${ww * 1.2} ${T(0.78)} L ${ww * 1.2} ${hemY + 9} L ${-ww * 1.2} ${hemY + 9} Z`} fill={shade} opacity={(dark ? 0.4 : 0.22) * Math.min(1, sk.belly * 1.5)} stroke="none" />
-            <path d={`M ${ww * 0.32} ${T(0.5)} C ${ww * 0.8} ${T(0.52)} ${ww * 1.06} ${T(0.62)} ${ww * 1.05} ${T(0.74)}`} fill="none" stroke={rim} strokeWidth={0.7} opacity={0.5} />
+            <path d={`M ${ww * 0.32} ${T(0.5)} C ${ww * 0.8} ${T(0.52)} ${ww * 1.06} ${T(0.62)} ${ww * 1.05} ${T(0.74)}`} fill="none" stroke={rim} strokeWidth={0.7} opacity={kit.jacket === 'jersey' ? 0 : 0.5} />
           </g>
         )}
         {kit.jacket === 'tight' && <path d={`M ${-cw * 0.7} ${T(0.42)} L 0 ${T(0.54)} L ${cw * 0.7} ${T(0.42)} L ${cw * 0.66} ${T(0.5)} L 0 ${T(0.63)} L ${-cw * 0.66} ${T(0.5)} Z`} fill="#000" opacity={0.4} stroke="none" />}
@@ -621,9 +624,10 @@ export const TorsoV3: React.FC<P> = (p) => {
         {/* warm rim: sun-side shoulder and flank */}
         <path d={`M 9 ${Ys(-6.9)} C ${cw * 0.6} ${Ys(-6.6 + g.tip * 0.3)} ${cw * 0.9} ${Ys(-5 + g.tip * 0.7)} ${cw - 0.7} ${Ys(-2.2 + g.tip)}`} fill="none" stroke={rim} strokeWidth={1} opacity={0.95} />
         <path d={`M ${cw - 3.6} ${T(0.36)} C ${(cw + ww) / 2 - 1.2 + sk.belly * 2} ${T(0.5)} ${ww + g.bulge - 1} ${T(0.6)} ${ww + g.bulge * 0.6 - 0.9} ${T(0.74)}`} fill="none" stroke={rim} strokeWidth={0.8} opacity={0.7} />
+        {look.nameTag && !p.back && <NameTag text={look.nameTag} y={T(0.42)} w={cw * 1.16} />}
       </g>
       <path d={outline} fill="none" strokeWidth={CONTOUR} />
-      <Collar {...p} />
+      {kit.jacket === 'jersey' ? <JerseyCollar g={g} back={p.back} /> : <Collar {...p} />}
     </g>
   );
 };
