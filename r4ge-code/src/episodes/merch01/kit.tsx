@@ -33,15 +33,15 @@ export const Stage: React.FC<{f: number; children: React.ReactNode; dark?: boole
     </svg>
   </AbsoluteFill>
 );
-/** the vendor's name and handle, as a label */
-export const NamePlate: React.FC<{f: number; at: number; y?: number}> = ({f, at, y = 300}) => {
+/** a two-line label: the vendor's name and handle, or the release */
+export const NamePlate: React.FC<{f: number; at: number; y?: number; t?: string; u?: string}> = ({f, at, y = 300, t = 'CLATIC', u = '@clatic_'}) => {
   const k = ramp(f, at, at + 6, EASE.out);
   if (k <= 0) return null;
   return (
     <g transform={`translate(540 ${y + 110}) scale(${(1.25 - 0.25 * k).toFixed(3)}) translate(-540 ${-(y + 110)})`} opacity={k}>
       <rect x={110} y={y - 10} width={860} height={254} rx={26} fill={POST.ink} /><rect x={110} y={y - 10} width={18} height={254} rx={9} fill={POST.red} />
-      <Txt x={540} y={y + 128} t="CLATIC" size={148} maxW={760} rc="m1-name" />
-      <Txt x={540} y={y + 206} t="@clatic_" size={62} face="label" fill="#FFBE32" rc="m1-handle" />
+      <Txt x={540} y={y + 128} t={t} size={148} maxW={790} rc="m1-name" />
+      <Txt x={540} y={y + 206} t={u} size={62} face="label" fill="#FFBE32" rc="m1-handle" />
     </g>
   );
 };
@@ -57,7 +57,7 @@ export const Carton: React.FC<{w: number; h: number; open?: number; label?: bool
       {open > 0.05 ? [-1, 1].map((s) => <g key={s} transform={`translate(${s * w * 0.5} ${-h}) rotate(${s * (a - 90)})`}><path d={`M 0 0 L ${-s * d * 0.1} ${-w * 0.27} L ${s * d * 0.3} ${-w * 0.27} L ${s * d * 0.34} 0 Z`} fill="#DDB077" /></g>)
         : <path d={`M ${-w / 2} ${-h} L ${-w * 0.44} ${-h - d * 0.6} H ${w * 0.44} L ${w / 2} ${-h} Z`} fill="#DDB077" />}
       {open < 0.05 && <rect x={-w * 0.06} y={-h - d * 0.6} width={w * 0.12} height={d * 0.6 + h * 0.03} fill="#E9D3A8" strokeWidth={1.4 * u} />}
-      {label && <g stroke="none"><rect x={-w * 0.33} y={-h * 0.92} width={w * 0.62} height={h * 0.3} fill={POST.ink} /><Txt x={-w * 0.02} y={-h * 0.92 + h * 0.22} t="CLATIC" size={h * 0.2} maxW={w * 0.54} rc="m1-carton" /></g>}
+      {label && <g stroke="none"><rect x={-w * 0.33} y={-h * 0.92} width={w * 0.62} height={h * 0.3} fill={POST.ink} /><Txt x={-w * 0.02} y={-h * 0.92 + h * 0.22} t="R4GE JERSEY" size={h * 0.2} maxW={w * 0.54} rc="m1-carton" /></g>}
       {strap && [-0.28, 0.28].map((q) => <path key={q} d={`M ${w * q} ${-h - d * 0.6} V 0`} stroke="#D91A0B" strokeWidth={4.5 * u} />)}
     </g>
   );

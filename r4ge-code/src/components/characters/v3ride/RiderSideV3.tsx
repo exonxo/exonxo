@@ -69,7 +69,7 @@ const ArmV3: React.FC<{look: RiderLook; gear: Gear; shoulder: V; elbow: V; hand:
           {/* merch promo: the vendor's name down the sleeve */}
           {look.nameTag && (
             <g transform={`translate(${f(shoulder[0])} ${f(shoulder[1])}) rotate(${f(ua)})`}>
-              <text x={Math.hypot(upper[0], upper[1]) * 0.74} y={wU * 0.2} textAnchor="middle" textLength={Math.hypot(upper[0], upper[1]) * 0.5} lengthAdjust="spacingAndGlyphs" fontFamily={FONTS.headline} fontWeight={900} style={{fontStretch: FONTS.headlineStretch}} fontSize={4.4} fill="#F4F4F2">{look.nameTag}</text>
+              <text x={Math.hypot(upper[0], upper[1]) * 0.67} y={wU * 0.2} textAnchor="middle" textLength={Math.hypot(upper[0], upper[1]) * 0.4} lengthAdjust="spacingAndGlyphs" fontFamily={FONTS.headline} fontWeight={900} style={{fontStretch: FONTS.headlineStretch}} fontSize={3.8} fill="#F4F4F2">{look.nameTag}</text>
             </g>
           )}
           {/* sleeve panel on the lit side */}

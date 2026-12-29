@@ -37,7 +37,7 @@ export const Arrive: React.FC = () => {
           <Delivery f={f} x={x} y={1530} speed={v} />
         </KolkataMeetPoint>
       </Focus>
-      <Overlay><NamePlate f={f} at={NAMED} /></Overlay>
+      <Overlay>{f < NAMED ? <NamePlate f={f + 8} at={0} t="R4GE JERSEY" u="OFFICIAL RELEASE" /> : <NamePlate f={f} at={NAMED} />}</Overlay>
     </AbsoluteFill>
   );
 };
@@ -134,38 +134,43 @@ export const Hero: React.FC = () => {
     <Cam {...sh}><Stage f={f + 210}><g transform={`translate(540 1000) scale(${s}) translate(-540 -1000)`}>
       <Man who="PLAN" jersey f={f} x={70} y={1880} s={6.6} turn180={1} /><Man who="CREATOR" jersey f={f + 9} x={1010} y={1880} s={6.6} turn180={1} />
       <Man who="CAPTAIN" jersey f={f} x={540} y={2250} s={10} turn180={1} />
-    </g></Stage></Cam>
+    </g><rect x={100} y={222} width={880} height={124} rx={22} fill={POST.ink} /><Txt x={540} y={310} t="OFFICIAL R4GE JERSEY" size={80} maxW={800} rc="m1-hero" /></Stage></Cam>
   );
 };
 
-/* ---------------------------------------------------------------- 7. Five more; 8. the end card */
-export const Order: React.FC = () => {
-  const f = useCurrentFrame(), B = HIT.bump, x = mix(-170, 545, ramp(f, 0, B, (t) => t)) - 60 * ramp(f, B, B + 8, EASE.out), hit = f >= B ? Math.exp(-(f - B) / 5) : 0;
-  const tn = 1 - ramp(f, B + 4, B + 13, EASE.inOut), pt = ramp(f, 72, HIT.handle, EASE.out);
+/* ---------------------------------------------------------------- 7. Five more; join the group; custom orders; 8. the end card */
+const Finale: React.FC<{f: number}> = ({f}) => {
+  const B = HIT.bump, c = f - SCENES.order.dur, x = mix(-170, 545, ramp(f, 0, B, (t) => t)) - 60 * ramp(f, B, B + 8, EASE.out), hit = f >= B ? Math.exp(-(f - B) / 5) : 0;
+  const tn = 1 - ramp(f, B + 4, B + 13, EASE.inOut), pt = ramp(c, HIT.handle - 12, HIT.handle, EASE.out), talk = ramp(f, 62, 72);
   return (
     <Stage f={f + 330}>
-      <Man who="CAPTAIN" jersey f={f} x={165} y={1720} s={4.7} pose="crossed" more={{headTurn: mix(-0.6, 0.7, ramp(f, 0, 40))}} />
+      <Man who="CAPTAIN" jersey f={f} x={165} y={1720} s={4.7} pose="idle" more={{headTurn: mix(-0.6, 0.6, ramp(f, 0, 40)), headPitch: 0.12 * talk * Math.sin(f / 4), reach: {a: {to: [-31, -84], k: 1, hand: 'fist'}, b: {to: [31, -84], k: 1, hand: 'fist'}}}} />
       <Man who="CLATIC" f={f} x={830 + 14 * hit} y={1770} s={5.3} pose="crossed" more={{headTurn: -0.45 * (1 - pt), headTilt: 3 * hit, headPitch: -0.3 * pt, reach: {a: {to: [-47, -196], k: pt, hand: 'point', habs: 180, elbow: -1}, b: {to: [31, -84], k: pt, hand: 'fist'}}}} />
-      <Man who="CHAPRII" jersey f={f} x={x} y={1830 - (f < B ? Math.abs(Math.sin((f / 12) * Math.PI)) * 12 : 0)} s={5.3} turn180={tn} pose="wave" more={tn >= 0.5 ? {headTurn: 0.2} : {headTurn: 0.65, headPitch: -0.3, emote: {kind: 'exclaim', at: B + 10, dur: 24}}} />
-      {f >= HIT.handle - 2 && <Handle k={ramp(f, HIT.handle - 2, HIT.handle + 5, EASE.out)} y={420} />}
+      <Man who="CHAPRII" jersey f={f} x={x} y={1830 - (f < B ? Math.abs(Math.sin((f / 12) * Math.PI)) * 12 : 0)} s={5.3} turn180={tn} pose={f > 78 ? 'handsOnHips' : 'wave'} more={tn >= 0.5 ? {headTurn: 0.2} : {headTurn: c > 0 ? 0.65 : f > 66 ? -0.6 : 0.65, headPitch: -0.3, poseFrom: 'wave', poseMix: ramp(f, 78, 88), emote: {kind: 'exclaim', at: B + 10, dur: 24}}} />
+      {c < 0 ? f >= HIT.join - 2 && <Plate k={ramp(f, HIT.join - 2, HIT.join + 5, EASE.out)} top="JOIN THE GROUP" low="LINK IN BIO" size={110} />
+        : <Plate k={ramp(c, 6, 12, EASE.out)} top="CUSTOM ORDERS" low="@clatic_" size={104} lowSize={118} lowK={ramp(c, HIT.handle - 2, HIT.handle + 5, EASE.out)} />}
     </Stage>
   );
 };
-const Handle: React.FC<{k: number; y: number}> = ({k, y}) => (
-  <g transform={`translate(540 ${y}) scale(${mix(0.7, 1, k)})`} opacity={k}><rect x={-460} y={-116} width={920} height={210} rx={30} fill={POST.ink} /><Txt x={0} y={34} t="@clatic_" size={170} maxW={820} rc="m1-order" /></g>
+const Plate: React.FC<{k: number; top: string; low: string; size: number; lowSize?: number; lowK?: number}> = ({k, top, low, size, lowSize = 84, lowK = 1}) => (
+  <g transform={`translate(540 400) scale(${mix(0.7, 1, k)})`} opacity={k}><rect x={-460} y={-150} width={920} height={300} rx={30} fill={POST.ink} /><Txt x={0} y={-30} t={top} size={size} maxW={830} rc="m1-p1" /><Txt x={0} y={98} t={low} size={lowSize} maxW={830} fill="#FFBE32" o={lowK} rc="m1-p2" /></g>
 );
+export const Order: React.FC = () => <Finale f={useCurrentFrame()} />;
+export const Custom: React.FC = () => <Finale f={useCurrentFrame() + SCENES.order.dur} />;
 export const Card: React.FC = () => {
   const f = useCurrentFrame(), k = ramp(f, 0, 6, EASE.out);
   return (
-    <Stage f={f + 435}>
-      <g opacity={k}><Txt x={540} y={286} t="ORDER FROM" size={104} maxW={900} fill={POST.ink} rc="m1-c0" /></g>
-      <Handle k={1} y={420} />
-      <Txt x={540} y={622} t="SIZES S TO XXL" size={84} maxW={900} o={k} rc="m1-c1" />
-      <Txt x={540} y={706} t="FOR EVERY RIDER" size={64} maxW={900} fill={POST.ink} o={k} rc="m1-c2" />
-      <Man who="CAPTAIN" jersey f={f} x={225} y={1800} s={5.2} turn180={1} />
-      <Man who="CHAPRII" jersey f={f + 6} x={860} y={1800} s={5.2} pose="handsOnHips" />
-      <Man who="CLATIC" f={f} x={540} y={1850} s={5} pose="crossed" more={{headPitch: 0.35 * Math.sin(Math.min(1, Math.max(0, (f - 20) / 20)) * Math.PI)}} />
+    <Stage f={f + 570}>
+      <g opacity={k}>
+        <Txt x={540} y={286} t="GET THE R4GE JERSEY" size={84} maxW={920} fill={POST.ink} rc="m1-c0" />
+        <rect x={80} y={316} width={920} height={250} rx={30} fill={POST.ink} />
+        <Txt x={540} y={430} t="JOIN THE GROUP" size={104} maxW={830} rc="m1-c1" /><Txt x={540} y={528} t="LINK IN BIO" size={76} maxW={830} fill="#FFBE32" rc="m1-c2" />
+        <Txt x={540} y={650} t="CUSTOM ORDERS: @clatic_" size={66} maxW={920} rc="m1-c3" />
+        <Txt x={540} y={722} t="SIZES S TO XXL" size={50} maxW={900} fill={POST.ink} rc="m1-c4" />
+      </g>
+      <Man who="CAPTAIN" jersey f={f} x={225} y={1800} s={5.1} turn180={1} />
+      <Man who="CHAPRII" jersey f={f + 6} x={860} y={1800} s={5.1} pose="handsOnHips" />
+      <Man who="CLATIC" f={f} x={540} y={1850} s={4.9} pose="crossed" more={{headPitch: 0.35 * Math.sin(Math.min(1, Math.max(0, (f - 20) / 20)) * Math.PI)}} />
     </Stage>
   );
 };
-void SCENES;

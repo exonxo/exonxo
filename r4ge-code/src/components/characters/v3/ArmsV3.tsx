@@ -199,6 +199,10 @@ export const ForearmV3: React.FC<P & {frame: number; handRot: number; extras: bo
             <SleevePrint id={`${uid}-f`} w={w} from={sk.upper} to={sk.upper + len(sub(cuffEnd, r.E))} len={sk.upper + sk.fore + 6} side={r.s} out={r.s * w * 0.12} />
             <rect x={-w / 2} y={sk.upper - w * 0.4} width={w * 0.34} height={len(sub(cuffEnd, r.E)) + w * 0.6} rx={w * 0.17} fill="#0A1022" opacity={far ? 0.16 : 0.08} stroke="none" />
           </g>
+          {/* cloth runs over the elbow: the round end of the forearm must not show as a doll's joint */}
+          <g transform={`translate(${r.S[0]} ${r.S[1]}) rotate(${ua - 90})`}>
+            <SleevePrint id={`${uid}-e`} w={w * 0.98} from={len(sub(r.E, r.S)) - w * 0.2} to={len(sub(r.E, r.S)) - w * 0.04} len={sk.upper + sk.fore} side={r.s} out={r.s * w * 0.12} />
+          </g>
         </g>
       )}
       {stripe && <line x1={r.E[0] + o[0]} y1={r.E[1] + o[1]} x2={cuffEnd[0] + o[0]} y2={cuffEnd[1] + o[1]} stroke={pc} strokeWidth={w * 0.33} strokeLinecap="round" />}

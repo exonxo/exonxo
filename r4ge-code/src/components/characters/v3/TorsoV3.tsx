@@ -624,7 +624,7 @@ export const TorsoV3: React.FC<P> = (p) => {
         {/* warm rim: sun-side shoulder and flank */}
         <path d={`M 9 ${Ys(-6.9)} C ${cw * 0.6} ${Ys(-6.6 + g.tip * 0.3)} ${cw * 0.9} ${Ys(-5 + g.tip * 0.7)} ${cw - 0.7} ${Ys(-2.2 + g.tip)}`} fill="none" stroke={rim} strokeWidth={1} opacity={0.95} />
         <path d={`M ${cw - 3.6} ${T(0.36)} C ${(cw + ww) / 2 - 1.2 + sk.belly * 2} ${T(0.5)} ${ww + g.bulge - 1} ${T(0.6)} ${ww + g.bulge * 0.6 - 0.9} ${T(0.74)}`} fill="none" stroke={rim} strokeWidth={0.8} opacity={0.7} />
-        {look.nameTag && !p.back && <NameTag text={look.nameTag} y={T(0.42)} w={cw * 1.16} />}
+        {look.nameTag && !p.back && <NameTag text={look.nameTag} y={T(0.215)} w={cw * 1.02} />}
       </g>
       <path d={outline} fill="none" strokeWidth={CONTOUR} />
       {kit.jacket === 'jersey' ? <JerseyCollar g={g} back={p.back} /> : <Collar {...p} />}

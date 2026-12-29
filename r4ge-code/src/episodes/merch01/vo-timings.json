@@ -203,29 +203,84 @@
    "matchScore": 0.828
   },
   {
-   "id": "m1_c02_message",
-   "file": "audio/vo/m1_c02_message.wav",
-   "durationSec": 1.19,
-   "durationFrames": 36,
+   "id": "m1_c03_join",
+   "file": "audio/vo/m1_c03_join.wav",
+   "durationSec": 2.8,
+   "durationFrames": 84,
    "words": [
     {
      "text": "THEN",
      "startSec": 0.01,
-     "endSec": 0.21
+     "endSec": 0.39
+    },
+    {
+     "text": "JOIN",
+     "startSec": 0.73,
+     "endSec": 1.07
+    },
+    {
+     "text": "THE",
+     "startSec": 1.07,
+     "endSec": 1.25
+    },
+    {
+     "text": "GROUP.",
+     "startSec": 1.25,
+     "endSec": 1.51
+    },
+    {
+     "text": "LINK",
+     "startSec": 1.77,
+     "endSec": 2.76
+    },
+    {
+     "text": "IN",
+     "startSec": 1.77,
+     "endSec": 2.76
+    },
+    {
+     "text": "BIO.",
+     "startSec": 1.77,
+     "endSec": 2.76
+    }
+   ],
+   "whisperText": "Then join the group, Linkinbio.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "m1_c04_custom",
+   "file": "audio/vo/m1_c04_custom.wav",
+   "durationSec": 2.31,
+   "durationFrames": 70,
+   "words": [
+    {
+     "text": "FOR",
+     "startSec": 0.03,
+     "endSec": 0.16
+    },
+    {
+     "text": "CUSTOM",
+     "startSec": 0.16,
+     "endSec": 0.52
+    },
+    {
+     "text": "ORDERS,",
+     "startSec": 0.52,
+     "endSec": 0.88
     },
     {
      "text": "MESSAGE",
-     "startSec": 0.21,
-     "endSec": 0.63
+     "startSec": 1.07,
+     "endSec": 1.55
     },
     {
      "text": "CLATIC.",
-     "startSec": 0.72,
-     "endSec": 1.15
+     "startSec": 1.84,
+     "endSec": 2.27
     }
    ],
-   "whisperText": "Then message Gattic.",
-   "matchScore": 0.882
+   "whisperText": "for custom orders, message, classic.",
+   "matchScore": 0.947
   }
  ]
 }

@@ -110,12 +110,24 @@
    ]
   },
   {
-   "id": "m1_c02_message",
+   "id": "m1_c03_join",
    "who": "CAPTAIN",
    "scene": "order",
-   "text": "Then message Clatic.",
-   "caption": "THEN MESSAGE CLATIC.",
+   "text": "Then join the group. Link in bio.",
+   "caption": "THEN JOIN THE GROUP. LINK IN BIO.",
    "highlight": [
+    "GROUP.",
+    "BIO."
+   ]
+  },
+  {
+   "id": "m1_c04_custom",
+   "who": "CAPTAIN",
+   "scene": "custom",
+   "text": "For custom orders, message Clatic.",
+   "caption": "FOR CUSTOM ORDERS, MESSAGE CLATIC.",
+   "highlight": [
+    "CUSTOM",
     "CLATIC."
    ]
   }
