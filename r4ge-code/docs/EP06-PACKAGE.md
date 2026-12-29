@@ -45,7 +45,7 @@ Follow @r4ge.crew
 #r4ge #thr4gecode #motorcyclesafety #cornering #countersteering #ridersofindia #indianbikers #ridingtips #newrider #ridewithskill
 
 ## Cover text
-CORNERING 101 / SLOW. LOOK. PRESS. ROLL.
+WHY YOU RUN WIDE, with CORNERING 101 on the pill (`src/episodes/ep06/Cover.tsx`, composition `Ep06Cover`): the hook's own shot, Latif's path in red crossing into the other lane, the Captain with his arms crossed.
 
 ## Pinned comment
 Which of the four do you skip most: slow, look, press or roll?
