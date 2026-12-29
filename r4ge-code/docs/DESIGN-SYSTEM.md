@@ -39,6 +39,8 @@ Both live in `src/components/hud/series`. Never build a separate version in an e
 - No red series band, no series tag, no Episode 1 outro: they mark the lessons. An announcement has its own end cards; the first one is the New Year Ride 2027.
 - **The ride comes first, the collaboration second** (client's decision, December 2026): name, date, place and times are the largest things; the partner is a small credit with their own logo file, never redrawn, never on bikes or clothes. Partner logos stay out of this public repository (`public/nyr27-local/`, git-ignored); without the file the name appears in plain type.
 
+**Short scripts:** the client's standing 8-block format is in `docs/SCRIPT-FORMAT-8-BLOCK.md`.
+
 ## 3. Look
 - Red `#FF3B2A`, ink `#161516`, charcoal `#1E1E1E`, white. Tokens: `src/brand/tokens.ts`.
 - **Headlines always in capitals.** The posts use Horizon from Canva, which can't be exported; Archivo at width 125 stands in. "GC Horizon" is a different font: don't use it. Labels Inter, handles Poppins.
