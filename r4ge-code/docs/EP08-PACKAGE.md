@@ -1,3 +1,35 @@
+# Ep08: "100% Coming, Bro.", fifth cut (1:18, preview, waiting for the client)
+
+State, 1 January 2027: half-size preview with music. Hinglish voices, English captions. The client chose: a short opening, the raid on the Canceller's house, Hinglish, about 75 seconds, a New Year wish, the sender shown behind each message (helmets on), and a creepy moment in which the picture goes dark and the camera closes in on the Captain ("if you have the name on the list, you are coming").
+Scenes: `Promise.tsx` (three promises over their senders), `Meet.tsx` (Reality), `Excuses.tsx` (Scientist, Pending, Note with the dark moment), `Raid.tsx`, `Breakfast.tsx`. Voices: `scripts/ep08_hinglish_vo.py`, then `scripts/ep08_vo_fx.py`; picture only: composition `Episode08Picture` in `devIndex.tsx`.
+"Happy New Year" dates the film: for use after mid January it needs another take of `e8_h19_newyear` and no wish stamp.
+
+| Time | Who | Heard | Caption |
+|---|---|---|---|
+| 0:00.2–0:03.8 | CANCELLER | Kal pakka, bhai! Hundred percent coming! | Tomorrow for sure, bro! 100% coming! |
+| 0:04.1–0:06.2 | SCIENTIST | Weather check kar liya. Do baar. | Checked the weather. Twice. |
+| 0:06.5–0:08.1 | PENDING | Mujhe koi nahi rok sakta. | Nobody can stop me. |
+| 0:12.1–0:13.4 | CAPTAIN | Pachees confirm the. | Twenty-five confirmed. |
+| 0:13.8–0:16.3 | PLAN | Paanch insaan. Bees notification. | Five humans. Twenty notifications. |
+| 0:17.5–0:21.1 | SCIENTIST | Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga. | Bro, there's a cloud 87 kilometres away. Not risking it. |
+| 0:21.6–0:24.3 | PLAN | Breakfast pe ja rahe hain. Chaand pe nahi. | We're going for breakfast. Not to the moon. |
+| 0:26.3–0:27.5 | WIFE | Kahan ja rahe ho? | Where are you going? |
+| 0:28.0–0:29.0 | PENDING | Doodh lene. | To get milk. |
+| 0:29.5–0:30.7 | WIFE | Helmet pehen ke? | Wearing a helmet? |
+| 0:32.6–0:36.3 | CANCELLER | Bhai, bike start hi nahi ho rahi. Tum log niklo. | Bro, the bike won't start. You guys go. |
+| 0:36.8–0:38.5 | CAPTAIN | Tu ruk. Mechanic bhej raha hoon. | Wait there. I'm sending a mechanic. |
+| 0:38.7–0:40.2 | LATIF | Mechanic kaun? | Which mechanic? |
+| 0:40.5–0:41.2 | CAPTAIN | Hum paanch. | The five of us. |
+| 0:42.7–0:46.3 | CAPTAIN | List mein naam hai? Toh tu aa raha hai. | Your name is on the list? You are coming. |
+| 0:53.4–0:54.3 | PLAN | Chamatkar. | A miracle. |
+| 0:55.5–0:57.5 | CANCELLER | Bhai... theek kaise ho gayi? | Bro... how did it get fixed? |
+| 0:57.9–0:59.9 | CAPTAIN | Bike theek thi. Owner kharab tha. | The bike was fine. The owner was faulty. |
+| 1:01.7–1:04.9 | CANCELLER | Happy New Year, bhai! Next Sunday bhi pakka! | Happy New Year, bro! Next Sunday, for sure! |
+| 1:06.0–1:07.8 | PLAN | Ab toh address bhi pata hai. | Now we know the address too. |
+| 1:08.6–1:12.0 | CAPTAIN | (English) | We don't count confirmations. We count helmets. |
+
+---
+
 # Ep08: "100% Coming, Bro." (2:27, third cut)
 
 A comedy sketch, not a lesson: riders who confirm on Saturday night and vanish on Sunday morning. One takeaway: don't confirm a ride you won't turn up for. Closing line (the client's choice): "We don't count confirmations. We count helmets."

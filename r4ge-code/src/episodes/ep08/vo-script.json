@@ -29,7 +29,7 @@
     "CANCELLER": {
       "speaker": "mani",
       "pace": 1.0,
-      "note": "Serial Canceller: deep, friendly, convincing (client chose test A)"
+      "note": "Serial Canceller: deep, friendly, convincing (client chose test A; Hinglish test approved 1 January 2027)"
     },
     "SCIENTIST": {
       "speaker": "amit",
@@ -45,245 +45,291 @@
       "speaker": "manan",
       "pace": 0.9,
       "note": "Permission Pending Guy: one whispered word"
-    },
-    "PENDING_CHAT": {
-      "speaker": "manan",
-      "pace": 1.0,
-      "note": "Permission Pending Guy typing in the group: his normal voice, loud in the chat (third cut; same speaker as his whisper)"
     }
   },
-  "delivery": "Comedy from pauses. The words under the censor beeps are mild stand-ins, fully covered by the beep (scripts/ep08_vo_fx.py) and printed as [BEEP]. Third cut: the opening chat is spoken slowly by each sender; lines marked fx 'phone' go through a phone speaker, 'room' through a wall, 'quiet' are lowered.",
-  "beeps": {
-    "e8_p03_confirm": [
-      {
-        "word": "HELL"
-      },
-      {
-        "word": "IDIOT."
-      }
-    ]
-  },
+  "delivery": "Fifth cut: Hinglish voices (`say` = what is heard, `tts` = the text sent to the voice service), English captions (`caption`). `approved` = index of the take in the client-approved voice test. fx: phone speaker, room (through a wall), quiet, creepy (the dark moment).",
+  "beeps": {},
   "lines": [
     {
-      "id": "e8_c05_ride",
-      "who": "CAPTAIN",
-      "scene": "chat",
-      "text": "Sunday breakfast ride. Six A.M. sharp.",
-      "caption": "SUNDAY BREAKFAST RIDE. SIX A.M. SHARP.",
-      "highlight": [
-        "SIX",
-        "A.M."
-      ],
-      "pace": 1.0
-    },
-    {
-      "id": "e8_s02_hundred",
+      "id": "e8_h01_pakka",
       "who": "CANCELLER",
-      "scene": "chat",
-      "text": "100% coming, bro!",
-      "caption": "100% COMING, BRO!",
+      "scene": "promise",
+      "text": "Tomorrow for sure, bro! 100% coming!",
+      "caption": "TOMORROW FOR SURE, BRO! 100% COMING!",
       "highlight": [
         "100%"
       ],
-      "tts": "Hundred percent coming, bro."
+      "language": "hi-IN",
+      "say": "Kal pakka, bhai! Hundred percent coming!",
+      "tts": "कल पक्का, भाई! Hundred percent coming!",
+      "approved": 0
     },
     {
-      "id": "e8_w02_checked",
+      "id": "e8_h02_checked",
       "who": "SCIENTIST",
-      "scene": "chat",
-      "text": "Weather looks good. I checked twice.",
-      "caption": "WEATHER LOOKS GOOD. I CHECKED TWICE.",
+      "scene": "promise",
+      "text": "Checked the weather. Twice.",
+      "caption": "CHECKED THE WEATHER. TWICE.",
       "highlight": [
         "TWICE."
-      ]
-    },
-    {
-      "id": "e8_g02_stop",
-      "who": "PENDING_CHAT",
-      "scene": "chat",
-      "text": "Confirmed, bhai! Nothing can stop me.",
-      "caption": "CONFIRMED, BHAI! NOTHING CAN STOP ME.",
-      "highlight": [
-        "NOTHING"
       ],
-      "tts": "Confirmed, bhaai! Nothing can stop me."
+      "language": "hi-IN",
+      "say": "Weather check kar liya. Do baar.",
+      "tts": "Weather check कर लिया। दो बार।"
     },
     {
-      "id": "e8_p05_count",
-      "who": "PLAN",
-      "scene": "chat",
-      "text": "Twenty-five. I'll count again at six.",
-      "caption": "TWENTY-FIVE. I'LL COUNT AGAIN AT SIX.",
-      "highlight": [
-        "AGAIN"
-      ]
-    },
-    {
-      "id": "e8_c01_early",
-      "who": "CAPTAIN",
-      "scene": "reality",
-      "text": "You're early?",
-      "caption": "YOU'RE EARLY?",
-      "highlight": [
-        "EARLY?"
-      ]
-    },
-    {
-      "id": "e8_l01_wrong",
-      "who": "LATIF",
-      "scene": "reality",
-      "text": "Am I at the wrong meetup point?",
-      "caption": "AM I AT THE WRONG MEETUP POINT?",
-      "highlight": [
-        "WRONG"
-      ]
-    },
-    {
-      "id": "e8_s01_bike",
-      "who": "CANCELLER",
-      "scene": "canceller",
-      "text": "Bhai, bike isn't starting. You guys carry on.",
-      "caption": "BHAI, BIKE ISN'T STARTING. YOU GUYS CARRY ON.",
-      "highlight": [
-        "ISN'T",
-        "STARTING."
-      ],
-      "fx": "phone"
-    },
-    {
-      "id": "e8_c02_noworries",
-      "who": "CAPTAIN",
-      "scene": "canceller",
-      "text": "No worries, bro. Next time.",
-      "caption": "NO WORRIES, BRO. NEXT TIME.",
-      "highlight": [
-        "NEXT",
-        "TIME."
-      ]
-    },
-    {
-      "id": "e8_p01_owner",
-      "who": "PLAN",
-      "scene": "canceller",
-      "text": "Bike isn't starting, or its owner?",
-      "caption": "BIKE ISN'T STARTING, OR ITS OWNER?",
-      "highlight": [
-        "OWNER?"
-      ]
-    },
-    {
-      "id": "e8_w01_radar",
-      "who": "SCIENTIST",
-      "scene": "scientist",
-      "text": "According to this radar, there's a developing cloud system 87 kilometres away. Not taking any chances, bro.",
-      "caption": "ACCORDING TO THIS RADAR, THERE'S A DEVELOPING CLOUD SYSTEM 87 KILOMETRES AWAY. NOT TAKING ANY CHANCES, BRO.",
-      "highlight": [
-        "87",
-        "KILOMETRES"
-      ]
-    },
-    {
-      "id": "e8_p02_launch",
-      "who": "PLAN",
-      "scene": "scientist",
-      "text": "Bhai, it's a breakfast ride. Not a satellite launch.",
-      "caption": "BHAI, IT'S A BREAKFAST RIDE. NOT A SATELLITE LAUNCH.",
-      "highlight": [
-        "BREAKFAST",
-        "SATELLITE",
-        "LAUNCH."
-      ]
-    },
-    {
-      "id": "e8_f01_where",
-      "who": "WIFE",
-      "scene": "pending",
-      "text": "Where are you going? We're going to my parents' place today.",
-      "caption": "WHERE ARE YOU GOING? WE'RE GOING TO MY PARENTS' PLACE TODAY.",
-      "highlight": [
-        "PARENTS'"
-      ],
-      "fx": "room"
-    },
-    {
-      "id": "e8_g01_nowhere",
+      "id": "e8_h03_rok",
       "who": "PENDING",
-      "scene": "pending",
-      "text": "Nowhere.",
-      "caption": "NOWHERE.",
-      "highlight": [],
+      "scene": "promise",
+      "text": "Nobody can stop me.",
+      "caption": "NOBODY CAN STOP ME.",
+      "highlight": [
+        "NOBODY"
+      ],
+      "language": "hi-IN",
+      "say": "Mujhe koi nahi rok sakta.",
+      "tts": "मुझे कोई नहीं रोक सकता।",
       "fx": "quiet"
     },
     {
-      "id": "e8_p03_confirm",
-      "who": "PLAN",
-      "scene": "pending",
-      "text": "Then why the hell did you confirm last night? Check your schedule first, you idiot.",
-      "caption": "THEN WHY THE HELL DID YOU CONFIRM LAST NIGHT? CHECK YOUR SCHEDULE FIRST, YOU IDIOT.",
-      "highlight": [
-        "HELL",
-        "CONFIRM",
-        "IDIOT."
-      ]
-    },
-    {
-      "id": "e8_c03_leaving",
+      "id": "e8_h04_pachees",
       "who": "CAPTAIN",
-      "scene": "enough",
-      "text": "Right. We're leaving.",
-      "caption": "RIGHT. WE'RE LEAVING.",
+      "scene": "reality",
+      "text": "Twenty-five confirmed.",
+      "caption": "TWENTY-FIVE CONFIRMED.",
       "highlight": [
-        "LEAVING."
-      ]
+        "TWENTY-FIVE"
+      ],
+      "language": "hi-IN",
+      "say": "Pachees confirm the.",
+      "tts": "पच्चीस confirm थे।",
+      "approved": 1
     },
     {
-      "id": "e8_s05_newyear",
-      "who": "CANCELLER",
-      "scene": "code",
-      "text": "Happy New Year, bro! Great ride today!",
-      "caption": "HAPPY NEW YEAR, BRO! GREAT RIDE TODAY!",
+      "id": "e8_h05_paanch",
+      "who": "PLAN",
+      "scene": "reality",
+      "text": "Five humans. Twenty notifications.",
+      "caption": "FIVE HUMANS. TWENTY NOTIFICATIONS.",
       "highlight": [
-        "GREAT",
-        "RIDE"
+        "NOTIFICATIONS."
       ],
+      "language": "hi-IN",
+      "say": "Paanch insaan. Bees notification.",
+      "tts": "पाँच इंसान। बीस notification।",
+      "approved": 2
+    },
+    {
+      "id": "e8_h06_baadal",
+      "who": "SCIENTIST",
+      "scene": "scientist",
+      "text": "Bro, there's a cloud 87 kilometres away. Not risking it.",
+      "caption": "BRO, THERE'S A CLOUD 87 KILOMETRES AWAY. NOT RISKING IT.",
+      "highlight": [
+        "87",
+        "KILOMETRES"
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga.",
+      "tts": "भाई, सत्तासी kilometre दूर एक बादल है। Risk नहीं लूँगा।"
+    },
+    {
+      "id": "e8_h07_chaand",
+      "who": "PLAN",
+      "scene": "scientist",
+      "text": "We're going for breakfast. Not to the moon.",
+      "caption": "WE'RE GOING FOR BREAKFAST. NOT TO THE MOON.",
+      "highlight": [
+        "MOON."
+      ],
+      "language": "hi-IN",
+      "say": "Breakfast pe ja rahe hain. Chaand pe nahi.",
+      "tts": "Breakfast पे जा रहे हैं। चाँद पे नहीं।"
+    },
+    {
+      "id": "e8_h08_kahan",
+      "who": "WIFE",
+      "scene": "pending",
+      "text": "Where are you going?",
+      "caption": "WHERE ARE YOU GOING?",
+      "highlight": [
+        "WHERE"
+      ],
+      "language": "hi-IN",
+      "say": "Kahan ja rahe ho?",
+      "tts": "कहाँ जा रहे हो?",
+      "fx": "room"
+    },
+    {
+      "id": "e8_h09_doodh",
+      "who": "PENDING",
+      "scene": "pending",
+      "text": "To get milk.",
+      "caption": "TO GET MILK.",
+      "highlight": [
+        "MILK."
+      ],
+      "language": "hi-IN",
+      "say": "Doodh lene.",
+      "tts": "दूध लेने।"
+    },
+    {
+      "id": "e8_h10_helmet",
+      "who": "WIFE",
+      "scene": "pending",
+      "text": "Wearing a helmet?",
+      "caption": "WEARING A HELMET?",
+      "highlight": [
+        "HELMET?"
+      ],
+      "language": "hi-IN",
+      "say": "Helmet pehen ke?",
+      "tts": "Helmet पहन के?",
+      "fx": "room"
+    },
+    {
+      "id": "e8_h11_start",
+      "who": "CANCELLER",
+      "scene": "note",
+      "text": "Bro, the bike won't start. You guys go.",
+      "caption": "BRO, THE BIKE WON'T START. YOU GUYS GO.",
+      "highlight": [
+        "WON'T",
+        "START."
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, bike start hi nahi ho rahi. Tum log niklo.",
+      "tts": "भाई, bike start ही नहीं हो रही। तुम लोग निकलो।",
+      "approved": 3,
       "fx": "phone"
     },
     {
-      "id": "e8_c13_there",
+      "id": "e8_h12_ruk",
       "who": "CAPTAIN",
-      "scene": "code",
-      "text": "You weren't there.",
-      "caption": "YOU WEREN'T THERE.",
+      "scene": "note",
+      "text": "Wait there. I'm sending a mechanic.",
+      "caption": "WAIT THERE. I'M SENDING A MECHANIC.",
       "highlight": [
-        "WEREN'T"
+        "MECHANIC."
       ],
-      "pace": 1.0
+      "language": "hi-IN",
+      "say": "Tu ruk. Mechanic bhej raha hoon.",
+      "tts": "तू रुक। Mechanic भेज रहा हूँ।",
+      "approved": 4
     },
     {
-      "id": "e8_s06_next",
-      "who": "CANCELLER",
-      "scene": "code",
-      "text": "Next Sunday. 100% coming!",
-      "caption": "NEXT SUNDAY. 100% COMING!",
-      "highlight": [
-        "100%"
-      ],
-      "tts": "Next Sunday. Hundred percent coming!"
+      "id": "e8_h13_kaun",
+      "who": "LATIF",
+      "scene": "note",
+      "text": "Which mechanic?",
+      "caption": "WHICH MECHANIC?",
+      "highlight": [],
+      "language": "hi-IN",
+      "say": "Mechanic kaun?",
+      "tts": "Mechanic कौन?"
     },
     {
-      "id": "e8_p09_promise",
+      "id": "e8_h14_hum",
+      "who": "CAPTAIN",
+      "scene": "note",
+      "text": "The five of us.",
+      "caption": "THE FIVE OF US.",
+      "highlight": [
+        "FIVE"
+      ],
+      "language": "hi-IN",
+      "say": "Hum paanch.",
+      "tts": "हम पाँच।"
+    },
+    {
+      "id": "e8_h15_list",
+      "who": "CAPTAIN",
+      "scene": "note",
+      "text": "Your name is on the list? You are coming.",
+      "caption": "YOUR NAME IS ON THE LIST? YOU ARE COMING.",
+      "highlight": [
+        "LIST?",
+        "COMING."
+      ],
+      "language": "hi-IN",
+      "say": "List mein naam hai? Toh tu aa raha hai.",
+      "tts": "List में नाम है? तो तू आ रहा है।",
+      "fx": "creepy",
+      "pace": 0.85
+    },
+    {
+      "id": "e8_h16_chamatkar",
       "who": "PLAN",
-      "scene": "code",
-      "text": "New year. Same promise.",
-      "caption": "NEW YEAR. SAME PROMISE.",
+      "scene": "raid",
+      "text": "A miracle.",
+      "caption": "A MIRACLE.",
       "highlight": [
-        "SAME"
-      ]
+        "MIRACLE."
+      ],
+      "language": "hi-IN",
+      "say": "Chamatkar.",
+      "tts": "चमत्कार।"
+    },
+    {
+      "id": "e8_h17_theek",
+      "who": "CANCELLER",
+      "scene": "raid",
+      "text": "Bro... how did it get fixed?",
+      "caption": "BRO... HOW DID IT GET FIXED?",
+      "highlight": [
+        "FIXED?"
+      ],
+      "language": "hi-IN",
+      "say": "Bhai... theek kaise ho gayi?",
+      "tts": "भाई... ठीक कैसे हो गई?",
+      "approved": 5
+    },
+    {
+      "id": "e8_h18_owner",
+      "who": "CAPTAIN",
+      "scene": "raid",
+      "text": "The bike was fine. The owner was faulty.",
+      "caption": "THE BIKE WAS FINE. THE OWNER WAS FAULTY.",
+      "highlight": [
+        "OWNER"
+      ],
+      "language": "hi-IN",
+      "say": "Bike theek thi. Owner kharab tha.",
+      "tts": "Bike ठीक थी। Owner ख़राब था।",
+      "approved": 6
+    },
+    {
+      "id": "e8_h19_newyear",
+      "who": "CANCELLER",
+      "scene": "breakfast",
+      "text": "Happy New Year, bro! Next Sunday, for sure!",
+      "caption": "HAPPY NEW YEAR, BRO! NEXT SUNDAY, FOR SURE!",
+      "highlight": [
+        "SURE!"
+      ],
+      "language": "hi-IN",
+      "say": "Happy New Year, bhai! Next Sunday bhi pakka!",
+      "tts": "Happy New Year, भाई! Next Sunday भी पक्का!",
+      "approved": 7
+    },
+    {
+      "id": "e8_h20_address",
+      "who": "PLAN",
+      "scene": "breakfast",
+      "text": "Now we know the address too.",
+      "caption": "NOW WE KNOW THE ADDRESS TOO.",
+      "highlight": [
+        "ADDRESS"
+      ],
+      "language": "hi-IN",
+      "say": "Ab toh address bhi pata hai.",
+      "tts": "अब तो address भी पता है।",
+      "approved": 8
     },
     {
       "id": "e8_c12_close",
       "who": "CAPTAIN",
-      "scene": "code",
+      "scene": "breakfast",
       "text": "We don't count confirmations. We count helmets.",
       "caption": "WE DON'T COUNT CONFIRMATIONS. WE COUNT HELMETS.",
       "highlight": [

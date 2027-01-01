@@ -3,7 +3,7 @@ import {Composition, registerRoot} from 'remotion';
 import {ensureFonts} from '../../brand/fonts';
 import {VIDEO} from '../../brand/tokens';
 import {Ep08Cover} from './Cover';
-import {Episode08, Episode08Audio, EPISODE08_DEFAULTS} from './Episode08';
+import {Episode08, Episode08Audio, Episode08Picture, EPISODE08_DEFAULTS} from './Episode08';
 import {EP08_DURATION} from './timeline';
 
 /**
@@ -16,6 +16,7 @@ const Ep08Root: React.FC = () => (
   <>
     <Composition id="Episode08" component={Episode08} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Episode08Audio" component={Episode08Audio} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
+    <Composition id="Episode08Picture" component={Episode08Picture} durationInFrames={EP08_DURATION} {...VIDEO} />
     <Composition id="Ep08Cover" component={Ep08Cover} durationInFrames={1} {...VIDEO} />
   </>
 );

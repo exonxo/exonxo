@@ -1,7 +1,6 @@
-# Ep08, fifth cut: DRAFT, waiting for the client's approval (1 January 2027)
+# Ep08, fifth cut: script approved 1 January 2027 (lines as recorded: `EP08-PACKAGE.md`)
 
-Client's choices: the opening chat and the lines are the boring parts; the crew raids the Canceller's house; Hinglish voices with English on screen (voice test first); about 75 seconds (about 80 with the senders shown; the times below the first row move by 5 s); a New Year wish at the end. Nothing of this cut is recorded or drawn yet.
-The code in `src/episodes/ep08` is the unfinished fourth cut (breakfast ending, English, 1:59): built and type checked, never rendered. The last delivered film is the third cut, commit 63e5acb.
+Client's choices: the opening chat and the lines are the boring parts; the crew raids the Canceller's house; Hinglish voices with English on screen (voice test first); about 75 seconds (about 80 with the senders shown; the times below the first row move by 5 s); a New Year wish at the end. Added on approval: the dark moment after "Hum paanch" (CAPTAIN: List mein naam hai? Toh tu aa raha hai.). The last delivered film is the third cut, commit 63e5acb.
 
 | Time | Scene | Lines |
 |---|---|---|

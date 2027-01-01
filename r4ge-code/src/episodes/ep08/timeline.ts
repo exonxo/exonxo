@@ -6,9 +6,8 @@ import timings from './vo-timings.json';
 /**
  * Ep08 "100% Coming, Bro." master timeline (30 fps). A comedy sketch: every scene is a list of STEPS (a VO line `gap`
  * frames after the previous step, or a named silent BEAT). Lengths come from the real takes in vo-timings.json.
- * The pauses before the Classic rider's lines are beats of their own, so re-recording never eats them.
- * Third cut: the opening chat is spoken and the episode ends on the series outro like every other (second cut: c3f4e5c).
- * Fourth cut: the story ends at breakfast; "one week later" and "five confirmed, six arrived" are gone (third cut: 63e5acb).
+ * Fifth cut (client, January 2027): Hinglish voices with English captions, about 80 s, the sender shown behind each message,
+ * the crew raids the Canceller's house. Earlier cuts: second c3f4e5c, third (delivered) 63e5acb.
  */
 export type VoLine = (typeof script.lines)[number];
 export const VO_LINES: VoLine[] = script.lines;
@@ -16,7 +15,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['chat', 'reality', 'canceller', 'scientist', 'pending', 'enough', 'code', 'outro'] as const;
+export const SCENE_ORDER = ['promise', 'reality', 'scientist', 'pending', 'note', 'raid', 'breakfast', 'outro'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -32,28 +31,20 @@ const lineLen = (id: string) => {
 };
 
 const STEPS: Record<SceneKey, Step[]> = {
-  // Third cut (client, December 2026: "voice over slow, with context intro", "a better funny ending"):
-  // 1. Saturday night, SPOKEN: each message pops as its sender says it (the ride, then the three promises);
-  //    then a short background flood, 25 CONFIRMED, and the Classic rider at the tea stall with the first dry line.
-  //    Shortened from 27 s to 15 s at the client's choice (24 December 2026): the Captain's vote line and the Latif
-  //    exchange are out, so a rider is on screen before the average viewer leaves.
-  chat: [{beat: 'open', len: 6}, {line: 'e8_c05_ride', gap: 0}, {line: 'e8_s02_hundred', gap: 6}, {line: 'e8_w02_checked', gap: 4}, {line: 'e8_g02_stop', gap: 4},
-    {beat: 'flood', len: 22}, {beat: 'stamp', len: 30}, {beat: 'stall', len: 8}, {line: 'e8_p05_count', gap: 0}, {beat: 'after', len: 16}],
-  // 2. Sunday morning reality: empty meetup, Latif is early, two more arrive, 5 of 25 (the second title stamp is gone: the band carries the title)
-  reality: [{beat: 'empty', len: 50}, {beat: 'arrive', len: 46}, {beat: 'watch', len: 50}, {line: 'e8_c01_early', gap: 0}, {line: 'e8_l01_wrong', gap: 9}, {beat: 'look', len: 36}, {beat: 'two', len: 80}],
-  // 3. The Serial Canceller: voice note over phone, parked bike and bedroom; the polite reply; pause; the Classic rider
-  canceller: [{beat: 'note', len: 40}, {line: 'e8_s01_bike', gap: 0}, {beat: 'bike', len: 38}, {beat: 'sleep', len: 70}, {line: 'e8_c02_noworries', gap: 6}, {beat: 'pause', len: 20}, {line: 'e8_p01_owner', gap: 0}, {beat: 'after', len: 20}],
-  // 4. The Weather Scientist: seven screenshots, the forecast under a clear sky, the same polite reply, pause, the Classic rider
-  scientist: [{beat: 'shots', len: 84}, {line: 'e8_w01_radar', gap: 0}, {beat: 'reply', len: 54}, {beat: 'pause', len: 16}, {line: 'e8_p02_launch', gap: 0}, {beat: 'after', len: 18}],
-  // 5. Permission pending: last night's message, the sneak, the voice from the other room, the door, the boots, the message, the stare
-  pending: [{beat: 'flash', len: 52}, {beat: 'sneak', len: 84}, {beat: 'latch', len: 22}, {line: 'e8_f01_where', gap: 0}, {beat: 'hold', len: 24}, {line: 'e8_g01_nowhere', gap: 0}, {beat: 'close', len: 40}, {beat: 'boots', len: 54}, {beat: 'msg', len: 66}, {beat: 'stare', len: 30}, {line: 'e8_p03_confirm', gap: 0}, {beat: 'after', len: 14}],
-  // 6. The Captain has had enough: more cancellations, mechanical replies, phone away, five leave, three riding shots
-  enough: [{beat: 'montage', len: 165}, {beat: 'watch', len: 40}, {beat: 'pocket', len: 26}, {line: 'e8_c03_leaving', gap: 0}, {beat: 'start', len: 50}, {beat: 'ride', len: 138}],
-  // 7. Breakfast, the ending (fourth cut, client, January 2027: the old one was "too long and boring"): the one who never came
-  //    sends New Year wishes and praises the ride; the table freezes; he promises next Sunday and is asleep before the phone lands;
-  //    the verdict; five helmets counted under the closing line; the crew's own New Year wish
-  code: [{beat: 'dhaba', len: 40}, {beat: 'eat', len: 20}, {beat: 'buzz', len: 18}, {line: 'e8_s05_newyear', gap: 0}, {beat: 'freeze', len: 38}, {line: 'e8_c13_there', gap: 0}, {beat: 'cut', len: 12},
-    {line: 'e8_s06_next', gap: 0}, {beat: 'drop', len: 34}, {beat: 'pause', len: 14}, {line: 'e8_p09_promise', gap: 0}, {beat: 'after', len: 16}, {line: 'e8_c12_close', gap: 6}, {beat: 'wish', len: 62}],
+  // 1. Saturday night: each promise is heard over the person who makes it (as in Ep09's chat); then 25 CONFIRMED
+  promise: [{beat: 'open', len: 6}, {line: 'e8_h01_pakka', gap: 0}, {line: 'e8_h02_checked', gap: 9}, {line: 'e8_h03_rok', gap: 9}, {beat: 'shadow', len: 34}, {beat: 'stamp', len: 40}],
+  // 2. Sunday, 6 AM: 25 confirmed, 5 arrived
+  reality: [{beat: 'empty', len: 44}, {line: 'e8_h04_pachees', gap: 0}, {line: 'e8_h05_paanch', gap: 12}, {beat: 'after', len: 16}],
+  // 3. The Weather Scientist
+  scientist: [{beat: 'sky', len: 18}, {line: 'e8_h06_baadal', gap: 0}, {beat: 'pause', len: 14}, {line: 'e8_h07_chaand', gap: 0}, {beat: 'after', len: 14}],
+  // 4. Permission pending: caught in full gear
+  pending: [{beat: 'sneak', len: 46}, {line: 'e8_h08_kahan', gap: 0}, {beat: 'hold', len: 16}, {line: 'e8_h09_doodh', gap: 0}, {beat: 'hold2', len: 14}, {line: 'e8_h10_helmet', gap: 0}, {beat: 'caught', len: 38}],
+  // 5. The Canceller's voice note, the mechanic, and the dark moment
+  note: [{beat: 'pop', len: 18}, {line: 'e8_h11_start', gap: 0}, {line: 'e8_h12_ruk', gap: 14}, {line: 'e8_h13_kaun', gap: 6}, {line: 'e8_h14_hum', gap: 10}, {beat: 'dark', len: 44}, {line: 'e8_h15_list', gap: 0}, {beat: 'stare', len: 24}],
+  // 6. The raid
+  raid: [{beat: 'ride', len: 48}, {beat: 'arrive', len: 62}, {beat: 'key', len: 34}, {beat: 'start', len: 44}, {line: 'e8_h16_chamatkar', gap: 0}, {beat: 'curtain', len: 34}, {line: 'e8_h17_theek', gap: 0}, {line: 'e8_h18_owner', gap: 12}, {beat: 'after', len: 18}],
+  // 7. Breakfast for six: the New Year promise, the address, six helmets, the wish
+  breakfast: [{beat: 'table', len: 36}, {line: 'e8_h19_newyear', gap: 0}, {beat: 'freeze', len: 34}, {line: 'e8_h20_address', gap: 0}, {beat: 'after', len: 18}, {line: 'e8_c12_close', gap: 6}, {beat: 'wish', len: 62}],
   // 8. The series outro (Episode 1's), with the closing line as its two lines
   outro: [{beat: 'end', len: OUTRO.LEN}],
 };

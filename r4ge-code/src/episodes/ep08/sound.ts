@@ -1,17 +1,16 @@
 import {sfx, type MusicCue, type SfxCue, type VoCue} from '../../audio/AudioManager';
 import {OUTRO} from '../../components/hud/series';
 import {END} from './scenes/Breakfast';
-import {CANCEL_POPS, REPLY_SENT} from './scenes/Late';
-import {FLOOD, POLL_AT, POPS, STALL_AT, STAMP_AT, VOTE_TICKS} from './scenes/Chat';
+import {DARK} from './scenes/Excuses';
+import {STAMP_REAL} from './scenes/Meet';
+import {PROMISE} from './scenes/Promise';
+import {RAID} from './scenes/Raid';
 import {B, EP08_DURATION, SCENES, VO_LINES, VO_TIMINGS, at, voStart} from './timeline';
 
 /**
- * Ep08 sound map. A sketch: the jokes live in the pauses, so music is CUT dead (never faded) before each of the Classic
- * rider's lines, at the hard cut to Sunday morning and when the voice comes from the next room.
- * Music (all original, synthesised): ep08_funk (114 BPM), ep08_docu (scene 4), ep08_spy (scene 5). No laughter.
- * Third cut: the opening chat is spoken, so the groove sits low under it and every spoken message has one pop;
- * the end resolves on the series outro's logo with the R4GE sting (no loop any more).
- * Fourth cut: the music dies as the table stops eating; the bedroom has only his snore; the groove returns with the count.
+ * Ep08 sound map (fifth cut). The jokes live in the pauses, so music is CUT dead (never faded) before each punchline.
+ * Music (all original, synthesised): ep08_funk (114 BPM), ep08_docu, ep08_spy. The dark moment has no music: three switches,
+ * a low hit, a drone and one slow pulse; the ride cuts it off.
  */
 export const VO: VoCue[] = VO_LINES.map((l) => ({id: l.id, from: voStart(l.id), src: `audio/vo/fx/${l.id}.wav`, durationInFrames: VO_TIMINGS[l.id].durationFrames + 2}));
 const BAR = (4 * 60 * 30) / 114;
@@ -20,51 +19,39 @@ const amb = (src: string, from: number, to: number, volume: number): MusicCue =>
 const b = (s: keyof typeof SCENES, n: string) => at(s, B[s][n].from);
 const S = SCENES;
 const end = (s: keyof typeof SCENES) => S[s].from + S[s].dur;
-const C = {bike: b('canceller', 'e8_s01_bike') + 28, bed: b('canceller', 'sleep'), reply: b('canceller', 'e8_c02_noworries') - 3, pause: b('canceller', 'pause')};
-const W = {line: b('scientist', 'e8_w01_radar'), reply: b('scientist', 'reply'), pause: b('scientist', 'pause')};
-const P = {sneak: b('pending', 'sneak'), latch: b('pending', 'latch'), wife: b('pending', 'e8_f01_where'), close: b('pending', 'close'), boots: b('pending', 'boots'), msg: b('pending', 'msg'), stare: b('pending', 'stare')};
-const E = {watch: b('enough', 'watch'), pocket: b('enough', 'pocket'), start: b('enough', 'start'), ride: b('enough', 'ride')};
-const K = S.code.from, OUT = S.outro.from;
+const N = S.note.from, R = S.raid.from, K = S.breakfast.from, OUT = S.outro.from;
 export const MUSIC: MusicCue[] = [
-  // crickets on Saturday night at the tea stall; birds wherever we are at the meetup or outside a house; the dhaba
-  amb('crickets', STALL_AT, S.reality.from, 0.3), amb('morning_ambience', S.reality.from, C.bed, 0.36), amb('morning_ambience', C.reply, W.reply, 0.34), amb('morning_ambience', W.reply, S.pending.from, 0.34),
-  amb('morning_ambience', P.stare, E.ride, 0.34), amb('dhaba_ambience', K, K + END.bed, 0.34), amb('dhaba_ambience', K + END.table, OUT + 16, 0.34), amb('crickets', S.pending.from, P.sneak, 0.3),
-  {from: 0, to: K, src: 'audio/sfx/ep08_engine.wav', volume: 0.4, kind: 'ambience', duck: 0.4},
-  funk(0, STALL_AT, 0, 0.3), // Saturday night, low under the spoken messages; cut dead on the cut to the tea stall
-  funk(S.canceller.from, C.pause, 12, 0.2, 6), // under the voice note; out before "or its owner?"
-  funk(S.scientist.from, W.line - 4, 20, 0.22, 4),
-  {from: W.line - 4, to: W.pause, src: 'audio/music/ep08_docu.wav', volume: 0.34, fadeIn: 3, fadeOut: 1, duck: 0.42}, // cut for "Not a satellite launch."
-  {from: P.sneak, to: P.wife - 1, src: 'audio/music/ep08_spy.wav', volume: 0.5, fadeOut: 1, duck: 1}, // cut by the voice from the next room
-  funk(S.enough.from, E.pocket, 24, 0.3, 4), // out as the phone goes away
-  funk(E.start + 6, b('code', 'freeze') - 8, 28, 0.46, 3, 1, 0.22), // the ride and breakfast, on under the voice note; cut dead as the table stops
+  amb('crickets', 0, S.reality.from, 0.26), amb('morning_ambience', S.reality.from, S.pending.from, 0.34), amb('morning_ambience', b('note', 'e8_h11_start') + 34, N + DARK.steps[0], 0.34),
+  amb('morning_ambience', R + RAID.arrive, K, 0.32), amb('dhaba_ambience', K, OUT + 16, 0.34),
+  amb('drone_hum', N + DARK.steps[2], N + DARK.end, 0.3), // the dark moment: everything else has stopped
+  amb('engine_group_ambience', R, R + RAID.off, 0.62), amb('engine_idle_single', R + RAID.fire + 6, b('raid', 'e8_h17_theek'), 0.3),
+  funk(0, b('promise', 'e8_h03_rok') - 5, 0, 0.3), // two cheerful promises; out for the whisper
+  funk(b('promise', 'stamp'), end('promise'), 4, 0.34), // the flood; cut dead on the cut to Sunday
+  {from: S.scientist.from, to: b('scientist', 'pause'), src: 'audio/music/ep08_docu.wav', volume: 0.3, fadeIn: 3, fadeOut: 1, duck: 0.42}, // cut for the moon
+  {from: S.pending.from, to: b('pending', 'e8_h08_kahan') - 1, src: 'audio/music/ep08_spy.wav', volume: 0.5, fadeOut: 1, duck: 1}, // cut by the voice from the next room
+  funk(N, b('note', 'e8_h12_ruk') - 8, 12, 0.2, 4), // under the voice note
+  funk(R, R + RAID.key, 28, 0.48, 1, 1, 0.22), // the ride and the arrival; out for the key
+  funk(K, K + END.freeze - 4, 20, 0.34, 3), // breakfast; cut dead as five helmets turn
   funk(K + END.ticks[0] - 4, OUT + OUTRO.LOGO, 36, 0.4, 3, 6, 0.2), // the count and the wish; resolves on the logo
 ];
 const POP = ['ep08_pop_a', 'ep08_pop_b', 'ep08_pop_c', 'ep08_pop_d'] as const;
-const pops = (base: number, frames: number[], vol: number, grow = 0): SfxCue[] => frames.map((f, i) => sfx(POP[i % 4], base + f, vol + grow * i));
 export const SFX_CUES: SfxCue[] = [
-  // 1. the chat, spoken: one pop per message, a tick per vote; then the flood comes faster and a little louder
-  sfx('ep08_pop_a', 1, 0.3), sfx('soft_chime', POLL_AT, 0.2), ...pops(0, POPS, 0.34), ...VOTE_TICKS.map((f) => sfx('ui_tick', f, 0.22)),
-  ...pops(0, FLOOD, 0.3, 0.025), ...[3, 6, 9, 12, 15, 18, 21].map((k) => sfx('ui_tick', B.chat.flood.from + k, 0.2)), sfx('rubber_stamp', STAMP_AT, 0.5), sfx('tea_clink', STALL_AT + 10, 0.26),
+  // 1. the promises: a pop as each person appears, the shadow, the flood
+  ...PROMISE.cuts.map((f, i) => sfx(POP[i], f + 1, 0.34)), sfx('suspense_riser', PROMISE.shadow - 8, 0.3, {duration: 42}), ...PROMISE.flood.map((f, i) => sfx(POP[i % 4], f, 0.3 + 0.02 * i)), sfx('rubber_stamp', PROMISE.stamp, 0.5),
   // 2. Sunday
-  sfx('timer_tick', b('reality', 'watch') + 4, 0.34), sfx('timer_tick', b('reality', 'watch') + 34, 0.34), sfx('timer_tick', b('reality', 'watch') + 40, 0.34),
-  sfx('rubber_stamp', b('reality', 'two') + 17, 0.45), sfx('dry_percussion_hit', b('reality', 'two') + 26, 0.4),
-  // 3. the Serial Canceller
-  sfx('ep08_pop_b', S.canceller.from + 16, 0.42), sfx('ui_tick', b('canceller', 'e8_s01_bike') - 1, 0.4), sfx('camera_shutter', C.bike, 0.26), sfx('soft_chime', C.bike + 10, 0.2),
-  sfx('ep08_snore', b('canceller', 'sleep') + 38, 0.55), sfx('tick_typing', b('canceller', 'e8_c02_noworries'), 0.22), sfx('tick_typing', b('canceller', 'e8_c02_noworries') + 22, 0.22), sfx('ep08_send', b('canceller', 'e8_c02_noworries') + B.canceller.e8_c02_noworries.len - 6, 0.4),
-  // 4. the Weather Scientist: seven pictures
-  ...pops(S.scientist.from, [6, 14, 22, 30, 38, 46, 54], 0.34, 0.015), sfx('ep08_pop_d', S.scientist.from + 60, 0.34), sfx('whoosh_short', b('scientist', 'reply') + 7, 0.2), sfx('ep08_send', b('scientist', 'reply') + 26, 0.4),
-  // 5. permission pending
-  sfx('ep08_pop_c', S.pending.from + 3, 0.4), sfx('dry_percussion_hit', S.pending.from, 0.4), sfx('ep08_latch', P.latch + 5, 0.5),
-  sfx('ep08_door', P.close + 30, 0.55), sfx('ep08_strap', P.boots + 5, 0.5), sfx('ep08_strap', P.boots + 18, 0.5), sfx('boots_dry_ground', P.boots + 42, 0.3, {duration: 14}),
-  // the hallway clock is the only sound once the music is cut
-  ...Array.from({length: Math.ceil((P.boots - P.wife) / 30)}, (_, i) => sfx('timer_tick', P.wife + 6 + i * 30, 0.13)),
-  sfx('ep08_pop_harsh', P.msg + 3, 0.42),
-  // 6. more cancellations: every pop a little harsher; every reply the same swish
-  ...CANCEL_POPS.map((f, i) => sfx(i < 2 ? POP[i] : 'ep08_pop_harsh', S.enough.from + f, 0.34 + 0.05 * i)), ...REPLY_SENT.map((f) => sfx('ep08_send', S.enough.from + f, 0.36)),
-  sfx('tick_typing', S.enough.from + 16, 0.3), sfx('timer_tick', E.watch + 12, 0.32), sfx('timer_tick', E.watch + 20, 0.32), sfx('clutch_click', E.pocket + 8, 0.34),
-  // 7. breakfast: the phone on the table, the freeze, the bed, five ticks over five helmets, the wish
-  sfx('tea_clink', K + B.code.eat.from + 4, 0.3), sfx('ep09_phonebuzz', b('code', 'buzz'), 0.5), sfx('ep08_pop_b', b('code', 'buzz') + 2, 0.4), sfx('ui_tick', b('code', 'e8_s05_newyear') - 1, 0.4),
-  sfx('timer_tick', b('code', 'freeze') + 8, 0.34), sfx('timer_tick', b('code', 'freeze') + 24, 0.34), sfx('ep08_strap', K + END.land, 0.3), sfx('ep08_snore', K + END.land + 4, 0.55), sfx('tea_clink', b('code', 'after') + 6, 0.3),
+  sfx('rubber_stamp', S.reality.from + STAMP_REAL, 0.45), sfx('timer_tick', S.reality.from + 24, 0.34), sfx('timer_tick', S.reality.from + 36, 0.34),
+  // 3. the clear sky
+  sfx('whoosh_short', S.scientist.from + 20, 0.2), sfx('ui_tick', S.scientist.from + 30, 0.3),
+  // 4. only the hallway clock once the music is cut
+  ...Array.from({length: 5}, (_, i) => sfx('timer_tick', b('pending', 'e8_h08_kahan') + 6 + i * 30, 0.14)), sfx('descending_tone', b('pending', 'caught') + 14, 0.3),
+  // 5. the voice note; then the light goes in three steps
+  sfx('ep08_pop_b', N + 4, 0.42), sfx('camera_shutter', b('note', 'e8_h11_start') + 34, 0.24), sfx('soft_chime', b('note', 'e8_h11_start') + 46, 0.2),
+  ...DARK.steps.map((f, i) => sfx('clutch_click', N + f, 0.5 + 0.1 * i)), sfx('deep_hit', N + DARK.steps[2], 0.5, {duration: 130}), ...[0, 1, 2].map((i) => sfx('dry_percussion_hit', N + DARK.line + 20 + i * 36, 0.16)),
+  // 6. the raid: key, starter, first try; the curtain
+  sfx('clutch_click', R + RAID.off, 0.4), sfx('boots_dry_ground', R + RAID.key - 12, 0.3, {duration: 12}), sfx('nyr27_ignition', R + RAID.key, 0.42), sfx('nyr27_starter', R + RAID.press, 0.42, {duration: 9}), sfx('engine_rev', R + RAID.fire - 2, 0.5),
+  sfx('ep09_cloth', R + RAID.curtain, 0.5), sfx('clutch_click', b('raid', 'e8_h17_theek') - 1, 0.3),
+  // 7. breakfast, the freeze, six ticks over six helmets, the wish
+  sfx('tea_clink', K + 8, 0.3), sfx('timer_tick', K + END.freeze + 10, 0.34), sfx('timer_tick', K + END.freeze + 24, 0.34), sfx('tea_clink', b('breakfast', 'after') + 8, 0.3),
   ...END.ticks.map((f, i) => sfx('ui_tick', K + f, 0.26 + 0.03 * i)), sfx('rubber_stamp', K + END.wish + 3, 0.45), sfx('tea_clink', K + END.wish + 8, 0.36), sfx('tea_clink', K + END.wish + 15, 0.3), sfx('group_cheer', K + END.wish + 4, 0.34, {duration: 62}),
   // 8. the series outro
   sfx('r4ge_sting', OUT + OUTRO.LOGO, 0.55), sfx('ui_tick', OUT + OUTRO.LINK, 0.36),
