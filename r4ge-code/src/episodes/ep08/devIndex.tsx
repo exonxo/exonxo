@@ -17,6 +17,7 @@ const Ep08Root: React.FC = () => (
     <Composition id="Episode08" component={Episode08} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Episode08Audio" component={Episode08Audio} durationInFrames={EP08_DURATION} defaultProps={EPISODE08_DEFAULTS} {...VIDEO} />
     <Composition id="Episode08Picture" component={Episode08Picture} durationInFrames={EP08_DURATION} {...VIDEO} />
+    <Composition id="Ep08CoverDark" component={Ep08Cover} defaultProps={{dark: true}} durationInFrames={1} {...VIDEO} />
     <Composition id="Ep08Cover" component={Ep08Cover} durationInFrames={1} {...VIDEO} />
   </>
 );

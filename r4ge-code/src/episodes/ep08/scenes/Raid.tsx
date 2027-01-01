@@ -32,7 +32,7 @@ const Drive: React.FC<{f: number; acts?: Partial<Record<Who, Act>>; run?: boolea
   </HomeFront>
 );
 /** the curtain opens and there he is: helmet on, blanket on */
-const AtWindow: React.FC<{f: number; open: number}> = ({f, open}) => (open <= 0 ? null : (
+export const AtWindow: React.FC<{f: number; open: number}> = ({f, open}) => (open <= 0 ? null : (
   <g>
     <clipPath id="e8win"><rect x={116} y={646} width={348} height={318} /></clipPath>
     <g clipPath="url(#e8win)">
