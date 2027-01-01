@@ -23,7 +23,7 @@ const N = S.note.from, R = S.raid.from, K = S.breakfast.from, OUT = S.outro.from
 export const MUSIC: MusicCue[] = [
   amb('crickets', 0, S.reality.from, 0.26), amb('morning_ambience', S.reality.from, S.pending.from, 0.34), amb('morning_ambience', b('note', 'e8_h11_start') + 34, N + DARK.steps[0], 0.34),
   amb('morning_ambience', R + RAID.arrive, K, 0.32), amb('dhaba_ambience', K, OUT + 16, 0.34),
-  amb('drone_hum', N + DARK.steps[2], N + DARK.end, 0.3), // the dark moment: everything else has stopped
+  amb('drone_hum', N + DARK.steps[2], N + DARK.end, 0.1), // the dark moment: everything else has stopped
   amb('engine_group_ambience', R, R + RAID.off, 0.62), amb('engine_idle_single', R + RAID.fire + 6, b('raid', 'e8_h17_theek'), 0.3),
   funk(0, b('promise', 'e8_h03_rok') - 5, 0, 0.3), // two cheerful promises; out for the whisper
   funk(b('promise', 'stamp'), end('promise'), 4, 0.34), // the flood; cut dead on the cut to Sunday
@@ -46,7 +46,7 @@ export const SFX_CUES: SfxCue[] = [
   ...Array.from({length: 5}, (_, i) => sfx('timer_tick', b('pending', 'e8_h08_kahan') + 6 + i * 30, 0.14)), sfx('descending_tone', b('pending', 'caught') + 14, 0.3),
   // 5. the voice note; then the light goes in three steps
   sfx('ep08_pop_b', N + 4, 0.42), sfx('camera_shutter', b('note', 'e8_h11_start') + 34, 0.24), sfx('soft_chime', b('note', 'e8_h11_start') + 46, 0.2),
-  ...DARK.steps.map((f, i) => sfx('clutch_click', N + f, 0.5 + 0.1 * i)), sfx('deep_hit', N + DARK.steps[2], 0.5, {duration: 130}), ...[0, 1, 2].map((i) => sfx('dry_percussion_hit', N + DARK.line + 20 + i * 36, 0.16)),
+  ...DARK.steps.map((f, i) => sfx('clutch_click', N + f, 0.5 + 0.1 * i)), sfx('deep_hit', N + DARK.steps[2], 0.34, {duration: 24}), ...[0, 1, 2].map((i) => sfx('dry_percussion_hit', N + DARK.line + 20 + i * 36, 0.16)),
   // 6. the raid: key, starter, first try; the curtain
   sfx('clutch_click', R + RAID.off, 0.4), sfx('boots_dry_ground', R + RAID.key - 12, 0.3, {duration: 12}), sfx('nyr27_ignition', R + RAID.key, 0.42), sfx('nyr27_starter', R + RAID.press, 0.42, {duration: 9}), sfx('engine_rev', R + RAID.fire - 2, 0.5),
   sfx('ep09_cloth', R + RAID.curtain, 0.5), sfx('clutch_click', b('raid', 'e8_h17_theek') - 1, 0.3),
