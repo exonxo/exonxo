@@ -1,11 +1,11 @@
 # Ep08, fifth cut: DRAFT, waiting for the client's approval (1 January 2027)
 
-Client's choices: the opening chat and the lines are the boring parts; the crew raids the Canceller's house; Hinglish voices with English on screen (voice test first); about 75 seconds; a New Year wish at the end. Nothing of this cut is recorded or drawn yet.
+Client's choices: the opening chat and the lines are the boring parts; the crew raids the Canceller's house; Hinglish voices with English on screen (voice test first); about 75 seconds (about 80 with the senders shown; the times below the first row move by 5 s); a New Year wish at the end. Nothing of this cut is recorded or drawn yet.
 The code in `src/episodes/ep08` is the unfinished fourth cut (breakfast ending, English, 1:59): built and type checked, never rendered. The last delivered film is the third cut, commit 63e5acb.
 
 | Time | Scene | Lines |
 |---|---|---|
-| 0:00-0:05 | Saturday night chat, 25 CONFIRMED | CANCELLER: Kal pakka, bhai! Hundred percent coming! |
+| 0:00-0:10 | Saturday night: each promise is heard over its sender, as in Ep09's `chat` (client, 1 January 2027: "show the faces behind the person, like our Priya video"; helmets stay on). Canceller already under his blanket; Scientist among his weather screens; Pending whispers while a shadow passes the door behind him. Then 25 CONFIRMED | CANCELLER: Kal pakka, bhai! Hundred percent coming! / SCIENTIST: Weather check kar liya. Do baar. / PENDING: Mujhe koi nahi rok sakta. |
 | 0:05-0:12 | Sunday 6 AM, empty road, five riders | CAPTAIN: Pachees confirm the. / CLASSIC: Paanch insaan. Bees notification. |
 | 0:12-0:21 | Weather Scientist under a clear sky | SCIENTIST: Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga. / CLASSIC: Breakfast pe ja rahe hain. Chaand pe nahi. |
 | 0:21-0:30 | Permission Pending sneaks out in full gear | WIFE: Kahan ja rahe ho? / PENDING: Doodh lene. / WIFE: Helmet pehen ke? |
