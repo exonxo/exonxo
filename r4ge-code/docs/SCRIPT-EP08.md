@@ -1,3 +1,21 @@
+# Ep08, fifth cut: DRAFT, waiting for the client's approval (1 January 2027)
+
+Client's choices: the opening chat and the lines are the boring parts; the crew raids the Canceller's house; Hinglish voices with English on screen (voice test first); about 75 seconds; a New Year wish at the end. Nothing of this cut is recorded or drawn yet.
+The code in `src/episodes/ep08` is the unfinished fourth cut (breakfast ending, English, 1:59): built and type checked, never rendered. The last delivered film is the third cut, commit 63e5acb.
+
+| Time | Scene | Lines |
+|---|---|---|
+| 0:00-0:05 | Saturday night chat, 25 CONFIRMED | CANCELLER: Kal pakka, bhai! Hundred percent coming! |
+| 0:05-0:12 | Sunday 6 AM, empty road, five riders | CAPTAIN: Pachees confirm the. / CLASSIC: Paanch insaan. Bees notification. |
+| 0:12-0:21 | Weather Scientist under a clear sky | SCIENTIST: Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga. / CLASSIC: Breakfast pe ja rahe hain. Chaand pe nahi. |
+| 0:21-0:30 | Permission Pending sneaks out in full gear | WIFE: Kahan ja rahe ho? / PENDING: Doodh lene. / WIFE: Helmet pehen ke? |
+| 0:30-0:39 | Canceller's voice note | CANCELLER: Bhai, bike start hi nahi ho rahi. Tum log niklo. / CAPTAIN: Tu ruk. Mechanic bhej raha hoon. / LATIF: Mechanic kaun? / CAPTAIN: Hum paanch. |
+| 0:39-0:56 | The raid: five bikes at his gate, key in the Scrambler, it starts first try; he appears at the window in his blanket | CLASSIC: Chamatkar. / CANCELLER: Bhai... theek kaise hui? / CAPTAIN: Bike theek thi. Owner kharab tha. |
+| 0:56-1:10 | Dhaba, six at the table, six helmets counted | CANCELLER: Happy New Year, bhai! Next Sunday bhi pakka! / CLASSIC: Ab toh address bhi pata hai. / CAPTAIN: We don't count confirmations. We count helmets. |
+| 1:10-1:15 | HAPPY NEW YEAR, series outro | - |
+
+---
+
 # Ep08 "100% Coming, Bro.": dialogue, storyboard, open decisions
 
 State: THIRD CUT built on 24 December 2026 (section below); a half-size preview is with the client. Lines as recorded, with times: `docs/EP08-PACKAGE.md`.

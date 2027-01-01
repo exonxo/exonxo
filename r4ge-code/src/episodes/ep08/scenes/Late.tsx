@@ -1,17 +1,12 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
 import {GroupRoad, chaseCam, leadCam, type RoadCam} from '../../../components/corner/road';
-import {LaterCard} from '../../../components/hud/ep02/Phone';
-import {ramp} from '../../../lib/anim';
 import {find, ride, sampleOf, type GroupRider} from '../../ep07/group';
 import {ridersAt} from '../../ep07/scenes/common';
-import {pk} from '../../../components/edu4/kit';
 import {S} from '../cast';
-import {ChatGround, ChatHeader, Feed, type Msg} from '../chat';
-import {PhoneView, POST_CARD, REPLY, Stamp} from './Chat';
+import {type Msg} from '../chat';
+import {PhoneView, REPLY} from './Chat';
 import {Leaving} from './Meet';
-import {NightStall} from './Stall';
-import {FrameSvg, bt, useSF, type Who} from './common';
+import {bt, useSF, type Who} from './common';
 
 /* ---------- 6. the Captain has had enough ---------- */
 /** [incoming at, text, sender, reply sent at] in local frames: typed, pasted, one tap, then no thought at all */
@@ -49,41 +44,4 @@ export const Enough: React.FC = () => {
   }
   if (f < RI.from) return <Leaving f={f} />;
   return <RideMontage l={f - RI.from} />;
-};
-
-/* ---------- 8. one week later: the three follow the new rule to the letter ---------- */
-const LA = bt('again', 'later'), CH = bt('again', 'chat'), C9 = bt('again', 'c09_who'), S3 = bt('again', 's03_asleep'), W3 = bt('again', 'w03_clear'), G3 = bt('again', 'g03_home'), PO = bt('again', 'poll'), TS = bt('again', 'stall'), P7 = bt('again', 'p07_honest');
-export const A_POST = CH.from + 2;
-/** the three spoken replies pop two frames before their senders start */
-export const AGAIN_POPS = [S3.from - 2, W3.from - 2, G3.from - 2];
-export const AGAIN_POLL = C9.from + 34;
-/** the five votes: the five who always come */
-export const AGAIN_VOTES = [6, 15, 24, 33, 42].map((k) => PO.from + k);
-export const AGAIN_STAMP = PO.from + 50;
-export const AGAIN_STALL = TS.from;
-const AGAIN: Msg[] = [
-  {at: -200, kind: 'chip', text: 'LAST SUNDAY'},
-  {at: -200, from: S.CAP, text: 'New rule. Not coming? Say “not coming”.'},
-  {at: -200, kind: 'chip', text: 'SATURDAY, 11:30 PM'},
-  {...POST_CARD, at: A_POST},
-  {at: AGAIN_POPS[0], from: S.CANC, kind: 'voice', play: S3.from, len: S3.len},
-  {at: AGAIN_POPS[1], from: S.SCI, text: 'Clear skies. Still not coming.'},
-  {at: AGAIN_POPS[2], from: S.PEND, text: 'Asked at home. It’s a no.'},
-  {at: AGAIN_POLL, from: S.CAP, kind: 'poll', title: 'SUNDAY RIDE: WHO IS COMING?', of: 25, count: (g) => AGAIN_VOTES.filter((v) => g >= v).length},
-];
-export const Again: React.FC = () => {
-  const f = useSF();
-  if (f < LA.end) return <LaterCard frame={f} lines={['ONE WEEK', 'LATER…']} />;
-  // Saturday night at the tea stall again: no chai this time, which is the point of his line
-  if (f >= AGAIN_STALL) return <NightStall f={f} from={AGAIN_STALL} line={P7.from} end={P7.end + 12} capLook={P7.from + 34} />;
-  return (
-    <AbsoluteFill>
-      <ChatGround />
-      <FrameSvg>
-        <Feed f={f} msgs={AGAIN} top={400} bottom={1262} />
-        <Stamp a="SATURDAY NIGHT" b="5 CONFIRMED" k={pk(f, AGAIN_STAMP, 5)} y={1444} />
-      </FrameSvg>
-      <ChatHeader sub="42 MEMBERS" />
-    </AbsoluteFill>
-  );
 };

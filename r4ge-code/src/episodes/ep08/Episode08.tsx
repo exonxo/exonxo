@@ -12,13 +12,13 @@ import {MUSIC, SFX_CUES, VO} from './sound';
 import {SCENES, SCENE_ORDER, VO_LINES, voEnd, voStart, type SceneKey} from './timeline';
 import {ChatOpen} from './scenes/Chat';
 import {Canceller, Pending, Scientist} from './scenes/Homes';
-import {Again, Enough} from './scenes/Late';
-import {Code, Reality} from './scenes/Meet';
-import {Outro, Six} from './scenes/Six';
+import {Enough} from './scenes/Late';
+import {Reality} from './scenes/Meet';
+import {Breakfast, Outro} from './scenes/Breakfast';
 
 export type Episode08Props = {bgm: boolean};
 export const EPISODE08_DEFAULTS: Episode08Props = {bgm: true};
-const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, reality: Reality, canceller: Canceller, scientist: Scientist, pending: Pending, enough: Enough, code: Code, again: Again, six: Six, outro: Outro};
+const SCENE_C: Record<SceneKey, React.FC> = {chat: ChatOpen, reality: Reality, canceller: Canceller, scientist: Scientist, pending: Pending, enough: Enough, code: Breakfast, outro: Outro};
 /** a soft dark patch under the spoken words, so they read over any picture */
 const CaptionShade: React.FC<{f: number}> = ({f}) => {
   const k = Math.max(0, ...VO_LINES.map((l) => ramp(f, voStart(l.id) - 4, voStart(l.id) + 3) * (1 - ramp(f, voEnd(l.id) + 6, voEnd(l.id) + 14))));

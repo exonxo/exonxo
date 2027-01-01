@@ -719,398 +719,133 @@
    "matchScore": 0.97
   },
   {
-   "id": "e8_c08_rule",
-   "file": "audio/vo/e8_c08_rule.wav",
-   "durationSec": 3.08,
-   "durationFrames": 93,
+   "id": "e8_s05_newyear",
+   "file": "audio/vo/e8_s05_newyear.wav",
+   "durationSec": 3.32,
+   "durationFrames": 100,
    "words": [
+    {
+     "text": "HAPPY",
+     "startSec": 0.04,
+     "endSec": 0.6
+    },
     {
      "text": "NEW",
-     "startSec": 0.03,
-     "endSec": 0.295
+     "startSec": 0.91,
+     "endSec": 1.412
     },
     {
-     "text": "RULE.",
-     "startSec": 0.295,
-     "endSec": 0.58
-    },
-    {
-     "text": "NOT",
-     "startSec": 0.76,
-     "endSec": 1.06
-    },
-    {
-     "text": "COMING?",
-     "startSec": 1.06,
-     "endSec": 1.42
-    },
-    {
-     "text": "SAY",
-     "startSec": 1.74,
-     "endSec": 2.07
-    },
-    {
-     "text": "NOT",
-     "startSec": 2.36,
-     "endSec": 2.68
-    },
-    {
-     "text": "COMING.",
-     "startSec": 2.68,
-     "endSec": 3.04
-    }
-   ],
-   "whisperText": "New rule not coming, say not coming.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_p06_advanced",
-   "file": "audio/vo/e8_p06_advanced.wav",
-   "durationSec": 1.25,
-   "durationFrames": 38,
-   "words": [
-    {
-     "text": "TOO",
-     "startSec": 0.03,
-     "endSec": 0.229
-    },
-    {
-     "text": "ADVANCED",
-     "startSec": 0.229,
-     "endSec": 0.692
-    },
-    {
-     "text": "FOR",
-     "startSec": 0.692,
-     "endSec": 0.96
-    },
-    {
-     "text": "THEM.",
-     "startSec": 0.96,
-     "endSec": 1.2
-    }
-   ],
-   "whisperText": "Do advanced for them.",
-   "matchScore": 0.914
-  },
-  {
-   "id": "e8_c09_who",
-   "file": "audio/vo/e8_c09_who.wav",
-   "durationSec": 2.12,
-   "durationFrames": 64,
-   "words": [
-    {
-     "text": "SUNDAY",
-     "startSec": 0.01,
-     "endSec": 0.333
-    },
-    {
-     "text": "RIDE.",
-     "startSec": 0.333,
-     "endSec": 0.81
-    },
-    {
-     "text": "WHO'S",
-     "startSec": 1.23,
-     "endSec": 1.35
-    },
-    {
-     "text": "REALLY",
-     "startSec": 1.35,
-     "endSec": 1.71
-    },
-    {
-     "text": "COMING?",
-     "startSec": 1.71,
-     "endSec": 2.07
-    }
-   ],
-   "whisperText": "Sunday ride, who's really coming?",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_s03_asleep",
-   "file": "audio/vo/e8_s03_asleep.wav",
-   "durationSec": 2.09,
-   "durationFrames": 63,
-   "words": [
-    {
-     "text": "NOT",
-     "startSec": 0.04,
-     "endSec": 0.12
-    },
-    {
-     "text": "COMING,",
-     "startSec": 0.12,
-     "endSec": 0.357
-    },
-    {
-     "text": "BHAI.",
-     "startSec": 0.357,
-     "endSec": 0.85
-    },
-    {
-     "text": "I'LL",
-     "startSec": 1.24,
-     "endSec": 1.51
-    },
-    {
-     "text": "BE",
-     "startSec": 1.51,
-     "endSec": 1.69
-    },
-    {
-     "text": "ASLEEP.",
-     "startSec": 1.69,
-     "endSec": 2.05
-    }
-   ],
-   "whisperText": "not coming by, I will be asleep.",
-   "matchScore": 0.917
-  },
-  {
-   "id": "e8_w03_clear",
-   "file": "audio/vo/e8_w03_clear.wav",
-   "durationSec": 2.23,
-   "durationFrames": 67,
-   "words": [
-    {
-     "text": "CLEAR",
-     "startSec": 0.04,
-     "endSec": 0.134
-    },
-    {
-     "text": "SKIES.",
-     "startSec": 0.134,
-     "endSec": 0.434
-    },
-    {
-     "text": "STILL",
-     "startSec": 0.434,
-     "endSec": 0.93
-    },
-    {
-     "text": "NOT",
-     "startSec": 1.39,
-     "endSec": 1.78
-    },
-    {
-     "text": "COMING.",
-     "startSec": 1.78,
-     "endSec": 2.17
-    }
-   ],
-   "whisperText": "Clear skies still not coming.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_g03_home",
-   "file": "audio/vo/e8_g03_home.wav",
-   "durationSec": 2.04,
-   "durationFrames": 62,
-   "words": [
-    {
-     "text": "ASKED",
-     "startSec": 0.04,
-     "endSec": 0.351
-    },
-    {
-     "text": "AT",
-     "startSec": 0.351,
-     "endSec": 0.599
-    },
-    {
-     "text": "HOME.",
-     "startSec": 0.599,
-     "endSec": 0.91
-    },
-    {
-     "text": "IT'S",
-     "startSec": 1.47,
-     "endSec": 1.747
-    },
-    {
-     "text": "A",
-     "startSec": 1.747,
-     "endSec": 1.862
-    },
-    {
-     "text": "NO.",
-     "startSec": 1.862,
-     "endSec": 2.0
-    }
-   ],
-   "whisperText": "Ask at home, it's a no.",
-   "matchScore": 0.938
-  },
-  {
-   "id": "e8_p07_honest",
-   "file": "audio/vo/e8_p07_honest.wav",
-   "durationSec": 2.35,
-   "durationFrames": 71,
-   "words": [
-    {
-     "text": "THREE",
-     "startSec": 0.02,
-     "endSec": 0.294
-    },
-    {
-     "text": "HONEST",
-     "startSec": 0.294,
-     "endSec": 0.681
-    },
-    {
-     "text": "MEN.",
-     "startSec": 0.681,
-     "endSec": 1.16
-    },
-    {
-     "text": "I",
-     "startSec": 1.53,
-     "endSec": 1.61
-    },
-    {
-     "text": "NEED",
-     "startSec": 1.61,
-     "endSec": 1.833
-    },
-    {
-     "text": "CHAI.",
-     "startSec": 1.833,
-     "endSec": 2.31
-    }
-   ],
-   "whisperText": "Three honest men. I need chai.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_c10_five",
-   "file": "audio/vo/e8_c10_five.wav",
-   "durationSec": 2.52,
-   "durationFrames": 76,
-   "words": [
-    {
-     "text": "FIVE",
-     "startSec": 0.06,
-     "endSec": 0.432
-    },
-    {
-     "text": "SAID",
-     "startSec": 0.432,
-     "endSec": 0.762
-    },
-    {
-     "text": "YES.",
-     "startSec": 0.762,
-     "endSec": 1.32
-    },
-    {
-     "text": "FIVE",
-     "startSec": 1.69,
-     "endSec": 1.943
-    },
-    {
-     "text": "CAME.",
-     "startSec": 1.943,
-     "endSec": 2.45
-    }
-   ],
-   "whisperText": "5 said yes, 5 came.",
-   "matchScore": 1.0
-  },
-  {
-   "id": "e8_s04_started",
-   "file": "audio/vo/e8_s04_started.wav",
-   "durationSec": 1.54,
-   "durationFrames": 47,
-   "words": [
-    {
-     "text": "BIKE",
-     "startSec": 0.02,
-     "endSec": 0.344
-    },
-    {
-     "text": "STARTED,",
-     "startSec": 0.344,
-     "endSec": 0.82
+     "text": "YEAR,",
+     "startSec": 1.412,
+     "endSec": 1.652
     },
     {
      "text": "BRO!",
-     "startSec": 1.1,
-     "endSec": 1.5
+     "startSec": 1.652,
+     "endSec": 1.88
+    },
+    {
+     "text": "GREAT",
+     "startSec": 2.2,
+     "endSec": 2.62
+    },
+    {
+     "text": "RIDE",
+     "startSec": 2.62,
+     "endSec": 2.86
+    },
+    {
+     "text": "TODAY!",
+     "startSec": 2.96,
+     "endSec": 3.28
     }
    ],
-   "whisperText": "Bike started, bro.",
+   "whisperText": "Happy new year bro great ride today",
    "matchScore": 1.0
   },
   {
-   "id": "e8_p08_now",
-   "file": "audio/vo/e8_p08_now.wav",
-   "durationSec": 1.38,
-   "durationFrames": 42,
+   "id": "e8_c13_there",
+   "file": "audio/vo/e8_c13_there.wav",
+   "durationSec": 1.23,
+   "durationFrames": 37,
    "words": [
     {
-     "text": "NOW",
+     "text": "YOU",
      "startSec": 0.04,
-     "endSec": 0.433
+     "endSec": 0.302
     },
     {
-     "text": "IT",
-     "startSec": 0.433,
-     "endSec": 0.766
+     "text": "WEREN'T",
+     "startSec": 0.302,
+     "endSec": 0.847
     },
     {
-     "text": "STARTS.",
-     "startSec": 0.766,
-     "endSec": 1.34
+     "text": "THERE.",
+     "startSec": 0.847,
+     "endSec": 1.19
     }
    ],
-   "whisperText": "Now it starts.",
+   "whisperText": "You were not there.",
+   "matchScore": 0.966
+  },
+  {
+   "id": "e8_s06_next",
+   "file": "audio/vo/e8_s06_next.wav",
+   "durationSec": 2.18,
+   "durationFrames": 66,
+   "words": [
+    {
+     "text": "NEXT",
+     "startSec": 0.02,
+     "endSec": 0.288
+    },
+    {
+     "text": "SUNDAY.",
+     "startSec": 0.288,
+     "endSec": 0.68
+    },
+    {
+     "text": "100%",
+     "startSec": 1.08,
+     "endSec": 1.658
+    },
+    {
+     "text": "COMING!",
+     "startSec": 1.77,
+     "endSec": 2.13
+    }
+   ],
+   "whisperText": "next Sunday 100% coming.",
    "matchScore": 1.0
   },
   {
-   "id": "e8_c11_fallin",
-   "file": "audio/vo/e8_c11_fallin.wav",
-   "durationSec": 2.58,
-   "durationFrames": 78,
+   "id": "e8_p09_promise",
+   "file": "audio/vo/e8_p09_promise.wav",
+   "durationSec": 1.89,
+   "durationFrames": 57,
    "words": [
     {
-     "text": "FINE.",
-     "startSec": 0.05,
-     "endSec": 0.51
+     "text": "NEW",
+     "startSec": 0.01,
+     "endSec": 0.242
     },
     {
-     "text": "FALL",
-     "startSec": 0.71,
-     "endSec": 1.013
+     "text": "YEAR.",
+     "startSec": 0.242,
+     "endSec": 0.6
     },
     {
-     "text": "IN.",
-     "startSec": 1.013,
-     "endSec": 1.29
+     "text": "SAME",
+     "startSec": 0.77,
+     "endSec": 1.084
     },
     {
-     "text": "BREAKFAST",
-     "startSec": 1.49,
-     "endSec": 1.688
-    },
-    {
-     "text": "IS",
-     "startSec": 1.688,
-     "endSec": 2.06
-    },
-    {
-     "text": "ON",
-     "startSec": 2.06,
-     "endSec": 2.282
-    },
-    {
-     "text": "YOU.",
-     "startSec": 2.282,
-     "endSec": 2.53
+     "text": "PROMISE.",
+     "startSec": 1.084,
+     "endSec": 1.85
     }
    ],
-   "whisperText": "Fine. Fall in. Breakfast is on you.",
+   "whisperText": "New Year, same promise.",
    "matchScore": 1.0
   },
   {

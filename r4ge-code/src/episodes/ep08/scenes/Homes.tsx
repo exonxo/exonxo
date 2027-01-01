@@ -26,7 +26,7 @@ const Glint: React.FC<{x: number; y: number; f: number; at: number}> = ({x, y, f
 
 /* ---------- 3. The Serial Canceller ---------- */
 /** A very large shape under a blanket: only an arm and a phone are out. cm, origin = floor under the middle of the bed, head on the left. */
-const Sleeper: React.FC<{f: number; down: number; snore: number}> = ({f, down, snore}) => {
+export const Sleeper: React.FC<{f: number; down: number; snore: number}> = ({f, down, snore}) => {
   const b = 1 + 0.035 * Math.sin((f / 30 / 3.2) * Math.PI * 2);
   const arm = mix(-52, 8, down);
   return (

@@ -7,8 +7,8 @@ import timings from './vo-timings.json';
  * Ep08 "100% Coming, Bro." master timeline (30 fps). A comedy sketch: every scene is a list of STEPS (a VO line `gap`
  * frames after the previous step, or a named silent BEAT). Lengths come from the real takes in vo-timings.json.
  * The pauses before the Classic rider's lines are beats of their own, so re-recording never eats them.
- * Third cut: the opening chat is spoken, the ending is new, and the episode ends on the series outro like every other
- * (the loop of the second cut is gone, by the client's decision; the second cut is commit c3f4e5c).
+ * Third cut: the opening chat is spoken and the episode ends on the series outro like every other (second cut: c3f4e5c).
+ * Fourth cut: the story ends at breakfast; "one week later" and "five confirmed, six arrived" are gone (third cut: 63e5acb).
  */
 export type VoLine = (typeof script.lines)[number];
 export const VO_LINES: VoLine[] = script.lines;
@@ -16,7 +16,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['chat', 'reality', 'canceller', 'scientist', 'pending', 'enough', 'code', 'again', 'six', 'outro'] as const;
+export const SCENE_ORDER = ['chat', 'reality', 'canceller', 'scientist', 'pending', 'enough', 'code', 'outro'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -49,15 +49,12 @@ const STEPS: Record<SceneKey, Step[]> = {
   pending: [{beat: 'flash', len: 52}, {beat: 'sneak', len: 84}, {beat: 'latch', len: 22}, {line: 'e8_f01_where', gap: 0}, {beat: 'hold', len: 24}, {line: 'e8_g01_nowhere', gap: 0}, {beat: 'close', len: 40}, {beat: 'boots', len: 54}, {beat: 'msg', len: 66}, {beat: 'stare', len: 30}, {line: 'e8_p03_confirm', gap: 0}, {beat: 'after', len: 14}],
   // 6. The Captain has had enough: more cancellations, mechanical replies, phone away, five leave, three riding shots
   enough: [{beat: 'montage', len: 165}, {beat: 'watch', len: 40}, {beat: 'pocket', len: 26}, {line: 'e8_c03_leaving', gap: 0}, {beat: 'start', len: 50}, {beat: 'ride', len: 138}],
-  // 7. Breakfast: the Captain types a new rule into the group; the Classic rider doubts it
-  code: [{beat: 'dhaba', len: 56}, {beat: 'sit', len: 18}, {line: 'e8_c08_rule', gap: 0}, {beat: 'pause', len: 14}, {line: 'e8_p06_advanced', gap: 0}, {beat: 'nod', len: 26}],
-  // 8. One week later: the same chat; the three follow the rule to the letter; the poll stops at 5; the Classic rider at the tea stall
-  again: [{beat: 'later', len: 38}, {beat: 'chat', len: 16}, {line: 'e8_c09_who', gap: 0}, {line: 'e8_s03_asleep', gap: 12}, {line: 'e8_w03_clear', gap: 10}, {line: 'e8_g03_home', gap: 10}, {beat: 'poll', len: 84},
-    {beat: 'stall', len: 22}, {line: 'e8_p07_honest', gap: 0}, {beat: 'after', len: 12}],
-  // 9. Sunday again: five confirmed, five arrived; a sixth engine; "Now it starts."; six helmets counted; the closing line
-  six: [{beat: 'morning', len: 46}, {beat: 'count', len: 50}, {line: 'e8_c10_five', gap: 0}, {beat: 'engine', len: 30}, {beat: 'roll', len: 78}, {beat: 'greet', len: 14}, {line: 'e8_s04_started', gap: 0}, {beat: 'pause', len: 30},
-    {line: 'e8_p08_now', gap: 0}, {beat: 'hold', len: 16}, {line: 'e8_c11_fallin', gap: 0}, {beat: 'flip', len: 72}, {line: 'e8_c12_close', gap: 0}, {beat: 'end', len: 14}],
-  // 10. The series outro (Episode 1's), with the closing line as its two lines
+  // 7. Breakfast, the ending (fourth cut, client, January 2027: the old one was "too long and boring"): the one who never came
+  //    sends New Year wishes and praises the ride; the table freezes; he promises next Sunday and is asleep before the phone lands;
+  //    the verdict; five helmets counted under the closing line; the crew's own New Year wish
+  code: [{beat: 'dhaba', len: 40}, {beat: 'eat', len: 20}, {beat: 'buzz', len: 18}, {line: 'e8_s05_newyear', gap: 0}, {beat: 'freeze', len: 38}, {line: 'e8_c13_there', gap: 0}, {beat: 'cut', len: 12},
+    {line: 'e8_s06_next', gap: 0}, {beat: 'drop', len: 34}, {beat: 'pause', len: 14}, {line: 'e8_p09_promise', gap: 0}, {beat: 'after', len: 16}, {line: 'e8_c12_close', gap: 6}, {beat: 'wish', len: 62}],
+  // 8. The series outro (Episode 1's), with the closing line as its two lines
   outro: [{beat: 'end', len: OUTRO.LEN}],
 };
 

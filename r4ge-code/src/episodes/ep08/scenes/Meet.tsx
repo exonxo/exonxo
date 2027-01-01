@@ -1,10 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {COLORS} from '../../../brand/tokens';
-import {SeatedFront} from '../../../components/characters';
 import {C4, Pill, T, pk} from '../../../components/edu4/kit';
-import {Dhaba, DHABA} from '../../../components/env/Dhaba';
-import {DHABA_TABLE, DhabaTableBack, DhabaTableFront} from '../../../components/env/DhabaTable';
 import {KolkataMeetPoint, MEETPOINT} from '../../../components/env/KolkataMeetPoint';
 import {MotoRider} from '../../../components/moto';
 import {EASE, ramp} from '../../../lib/anim';
@@ -132,44 +129,5 @@ export const Leaving: React.FC<{f: number}> = ({f}) => {
       </Focus>
       <FrameSvg><Pill x={540} y={336} t="6:30. WHEELS ROLL." size={66} face="head" bg={C4.ink} k={pk(l, 4, 6)} rc="le-t" /></FrameSvg>
     </AbsoluteFill>
-  );
-};
-
-/* ---------- 7. The R4GE Code: breakfast ---------- */
-const SEATS: Who[] = ['HUNTER', 'LATIF', 'CAPTAIN', 'PLAN', 'CREATOR'];
-const SX = [1, 2, 3, 4, 5].map((i) => (DHABA_TABLE.seatX[i - 1] + DHABA_TABLE.seatX[i]) / 2);
-export const Code: React.FC = () => {
-  const f = useSF();
-  const D = bt('code', 'dhaba'), C = bt('code', 'c08_rule'), PA = bt('code', 'pause'), P = bt('code', 'p06_advanced'), N = bt('code', 'nod');
-  if (f < D.len) {
-    // five bikes outside the dhaba
-    return (
-      <AbsoluteFill>
-        <Focus s={mix(1.1, 1.16, ramp(f, 0, D.len))} px={560} py={1200} cy={1130}>
-          <Dhaba frame={f}>
-            {(['HUNTER', 'CAPTAIN', 'PLAN', 'LATIF', 'CREATOR'] as Who[]).map((b, i) => <Parked key={b} who={b} f={f} x={[30, 390, 750, 170, 600][i]} y={i < 3 ? 1440 : 1625} s={(i < 3 ? 2.5 : 2.95) * (DHABA.pxPerCm / 3.2)} />)}
-          </Dhaba>
-        </Focus>
-        <FrameSvg><Pill x={540} y={336} t="BREAKFAST. ALL FIVE." size={62} face="head" bg={C4.ink} k={pk(f, 3, 6)} rc="co-t" /></FrameSvg>
-      </AbsoluteFill>
-    );
-  }
-  // the Captain has his phone out from the first frame of this shot and types the rule as he says it;
-  // the Classic rider listens over his chai, then turns to the camera with his verdict and goes back to the glass
-  const sent = ramp(f, C.end - 2, PA.end, EASE.inOut);
-  const toCam = ramp(f, P.from - 8, P.from, EASE.inOut) * (1 - ramp(f, N.from + 4, N.from + 16, EASE.inOut));
-  const sip = f >= N.from ? Math.sin(Math.min(1, (f - N.from - 4) / 20) * Math.PI) * 0.4 : 0;
-  const acts: Record<string, Act> = {
-    HUNTER: {pose: 'chai', turn: mix(0.5, 0.8, ramp(f, C.from, C.from + 14, EASE.inOut))}, LATIF: {pose: 'chai', turn: mix(0.4, 0.75, ramp(f, C.from + 6, C.from + 20, EASE.inOut))}, CREATOR: {pose: 'table', turn: -0.5},
-    CAPTAIN: {pose: 'phone', pitch: 0.5 * (1 - sent), turn: 0.45 * sent, tic: false},
-    PLAN: {pose: 'chai', turn: mix(-0.6, 0, toCam), tilt: 3 * toCam, pitch: Math.max(0, sip), tic: false, emote: f >= P.from + 4 ? {kind: 'dots', at: P.from + 4 + 18 + 15, dur: 34} : undefined /* his seat runs 15 frames ahead */},
-  };
-  return (
-    <Focus s={mix(1.1, 1.24, ramp(f, D.len, N.end, EASE.out))} px={560} py={1100} cy={900}>
-      <DhabaTableBack frame={f}>
-        {SEATS.map((who, i) => <Place key={who} x={SX[i]} y={DHABA_TABLE.floorY} s={DHABA_TABLE.pxPerCm}><SeatedFront look={LOOK[who]} frame={f + i * 5} pose={acts[who].pose ?? 'table'} headTurn={acts[who].turn} headPitch={acts[who].pitch} headTilt={acts[who].tilt ?? 0} emote={acts[who].emote} tic={acts[who].tic} /></Place>)}
-      </DhabaTableBack>
-      <DhabaTableFront frame={f} food="full" />
-    </Focus>
   );
 };

@@ -15,16 +15,9 @@
   "e8_g01_nowhere": 2006,
   "e8_p03_confirm": 2217,
   "e8_c03_leaving": 2605,
-  "e8_c08_rule": 2900,
-  "e8_p06_advanced": 3007,
-  "e8_c09_who": 3125,
-  "e8_s03_asleep": 3201,
-  "e8_w03_clear": 3274,
-  "e8_g03_home": 3351,
-  "e8_p07_honest": 3519,
-  "e8_c10_five": 3698,
-  "e8_s04_started": 3896,
-  "e8_p08_now": 3973,
-  "e8_c11_fallin": 4031,
-  "e8_c12_close": 4181
+  "e8_s05_newyear": 2904,
+  "e8_c13_there": 3042,
+  "e8_s06_next": 3091,
+  "e8_p09_promise": 3205,
+  "e8_c12_close": 3284
 }
