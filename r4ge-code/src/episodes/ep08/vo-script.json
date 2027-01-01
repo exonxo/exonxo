@@ -78,17 +78,17 @@
       "tts": "Weather check कर लिया। दो बार।"
     },
     {
-      "id": "e8_h03_rok",
+      "id": "e8_h03b_confirm",
       "who": "PENDING",
       "scene": "promise",
-      "text": "Nobody can stop me.",
-      "caption": "NOBODY CAN STOP ME.",
+      "text": "Confirmed, bro! Nobody can stop me.",
+      "caption": "CONFIRMED, BRO! NOBODY CAN STOP ME.",
       "highlight": [
-        "NOBODY"
+        "CONFIRMED,"
       ],
       "language": "hi-IN",
-      "say": "Mujhe koi nahi rok sakta.",
-      "tts": "मुझे कोई नहीं रोक सकता।",
+      "say": "Confirm hai, bhai! Mujhe koi nahi rok sakta.",
+      "tts": "Confirm है, भाई! मुझे कोई नहीं रोक सकता।",
       "fx": "quiet"
     },
     {
@@ -147,6 +147,17 @@
       "tts": "Breakfast पे जा रहे हैं। चाँद पे नहीं।"
     },
     {
+      "id": "e8_h25_koibaat",
+      "who": "CAPTAIN",
+      "scene": "scientist",
+      "text": "No problem.",
+      "caption": "NO PROBLEM.",
+      "highlight": [],
+      "language": "hi-IN",
+      "say": "Koi baat nahi.",
+      "tts": "कोई बात नहीं।"
+    },
+    {
       "id": "e8_h08_kahan",
       "who": "WIFE",
       "scene": "pending",
@@ -186,6 +197,34 @@
       "say": "Helmet pehen ke?",
       "tts": "Helmet पहन के?",
       "fx": "room"
+    },
+    {
+      "id": "e8_h21_nahi",
+      "who": "PENDING",
+      "scene": "pending",
+      "text": "Bro, I'm not coming. I have to get milk.",
+      "caption": "BRO, I'M NOT COMING. I HAVE TO GET MILK.",
+      "highlight": [
+        "NOT",
+        "MILK."
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, main nahi aa raha. Doodh lena hai.",
+      "tts": "भाई, मैं नहीं आ रहा। दूध लेना है।"
+    },
+    {
+      "id": "e8_h26_theek",
+      "who": "CAPTAIN",
+      "scene": "pending",
+      "text": "Fine.",
+      "caption": "FINE.",
+      "highlight": [
+        "FINE."
+      ],
+      "language": "hi-IN",
+      "say": "Theek... hai.",
+      "tts": "ठीक... है।",
+      "pace": 0.9
     },
     {
       "id": "e8_h11_start",
@@ -299,6 +338,20 @@
       "approved": 6
     },
     {
+      "id": "e8_h24_doodhbhi",
+      "who": "WIFE",
+      "scene": "pickup",
+      "text": "And bring the milk!",
+      "caption": "AND BRING THE MILK!",
+      "highlight": [
+        "MILK!"
+      ],
+      "language": "hi-IN",
+      "say": "Doodh bhi le aana!",
+      "tts": "दूध भी ले आना!",
+      "fx": "room"
+    },
+    {
       "id": "e8_h19_newyear",
       "who": "CANCELLER",
       "scene": "breakfast",
@@ -327,16 +380,32 @@
       "approved": 8
     },
     {
-      "id": "e8_c12_close",
+      "id": "e8_h22_pakka",
       "who": "CAPTAIN",
       "scene": "breakfast",
-      "text": "We don't count confirmations. We count helmets.",
-      "caption": "WE DON'T COUNT CONFIRMATIONS. WE COUNT HELMETS.",
+      "text": "For sure?",
+      "caption": "FOR SURE?",
       "highlight": [
-        "HELMETS."
+        "SURE?"
       ],
-      "pace": 1.0,
-      "tts": "We dont count confirmations. We count helmets."
+      "language": "hi-IN",
+      "say": "Pakka?",
+      "tts": "पक्का?",
+      "fx": "creepy",
+      "pace": 0.85
+    },
+    {
+      "id": "e8_h23_paanch",
+      "who": "CANCELLER",
+      "scene": "breakfast",
+      "text": "I'll be there at five, bro.",
+      "caption": "I'LL BE THERE AT FIVE, BRO.",
+      "highlight": [
+        "FIVE,"
+      ],
+      "language": "hi-IN",
+      "say": "Paanch baje aa jaunga, bhai.",
+      "tts": "पाँच बजे आ जाऊँगा, भाई।"
     }
   ]
 }

@@ -15,7 +15,7 @@ type Timing = (typeof timings.lines)[number];
 export const VO_TIMINGS: Record<string, Timing> = Object.fromEntries(timings.lines.map((l) => [l.id, l]));
 
 const FPS = 30;
-export const SCENE_ORDER = ['promise', 'reality', 'scientist', 'pending', 'note', 'raid', 'breakfast', 'outro'] as const;
+export const SCENE_ORDER = ['promise', 'reality', 'scientist', 'pending', 'note', 'raid', 'pickup', 'breakfast', 'outro'] as const;
 export type SceneKey = (typeof SCENE_ORDER)[number];
 
 type Step =
@@ -32,20 +32,23 @@ const lineLen = (id: string) => {
 
 const STEPS: Record<SceneKey, Step[]> = {
   // 1. Saturday night: each promise is heard over the person who makes it (as in Ep09's chat); then 25 CONFIRMED
-  promise: [{beat: 'open', len: 6}, {line: 'e8_h01_pakka', gap: 0}, {line: 'e8_h02_checked', gap: 9}, {line: 'e8_h03_rok', gap: 9}, {beat: 'shadow', len: 34}, {beat: 'stamp', len: 40}],
+  promise: [{beat: 'open', len: 6}, {line: 'e8_h01_pakka', gap: 0}, {line: 'e8_h02_checked', gap: 9}, {line: 'e8_h03b_confirm', gap: 9}, {beat: 'shadow', len: 34}, {beat: 'stamp', len: 40}],
   // 2. Sunday, 6 AM: 25 confirmed, 5 arrived
   reality: [{beat: 'empty', len: 44}, {line: 'e8_h04_pachees', gap: 0}, {line: 'e8_h05_paanch', gap: 12}, {beat: 'after', len: 16}],
+  // 3.-5. Three excuses; after each one the Captain's patience drops (client: "gradually the captain is losing patience"): calm, tight, gone
   // 3. The Weather Scientist
-  scientist: [{beat: 'sky', len: 18}, {line: 'e8_h06_baadal', gap: 0}, {beat: 'pause', len: 14}, {line: 'e8_h07_chaand', gap: 0}, {beat: 'after', len: 14}],
+  scientist: [{beat: 'sky', len: 18}, {line: 'e8_h06_baadal', gap: 0}, {beat: 'pause', len: 14}, {line: 'e8_h07_chaand', gap: 0}, {beat: 'after', len: 10}, {line: 'e8_h25_koibaat', gap: 8}, {beat: 'calm', len: 16}],
   // 4. Permission pending: caught in full gear
-  pending: [{beat: 'sneak', len: 46}, {line: 'e8_h08_kahan', gap: 0}, {beat: 'hold', len: 16}, {line: 'e8_h09_doodh', gap: 0}, {beat: 'hold2', len: 14}, {line: 'e8_h10_helmet', gap: 0}, {beat: 'caught', len: 38}],
+  pending: [{beat: 'sneak', len: 46}, {line: 'e8_h08_kahan', gap: 0}, {beat: 'hold', len: 16}, {line: 'e8_h09_doodh', gap: 0}, {beat: 'hold2', len: 14}, {line: 'e8_h10_helmet', gap: 0}, {beat: 'caught', len: 34}, {line: 'e8_h21_nahi', gap: 8}, {beat: 'no', len: 26}, {line: 'e8_h26_theek', gap: 12}, {beat: 'boil', len: 22}],
   // 5. The Canceller's voice note, the mechanic, and the dark moment
   note: [{beat: 'pop', len: 18}, {line: 'e8_h11_start', gap: 0}, {line: 'e8_h12_ruk', gap: 14}, {line: 'e8_h13_kaun', gap: 6}, {line: 'e8_h14_hum', gap: 10}, {beat: 'dark', len: 44}, {line: 'e8_h15_list', gap: 0}, {beat: 'stare', len: 24}],
   // 6. The raid
   raid: [{beat: 'ride', len: 48}, {beat: 'arrive', len: 62}, {beat: 'key', len: 34}, {beat: 'start', len: 44}, {line: 'e8_h16_chamatkar', gap: 0}, {beat: 'curtain', len: 34}, {line: 'e8_h17_theek', gap: 0}, {line: 'e8_h18_owner', gap: 12}, {beat: 'after', len: 18}],
-  // 7. Breakfast for six: the New Year promise, the address, six helmets, the wish
-  breakfast: [{beat: 'table', len: 36}, {line: 'e8_h19_newyear', gap: 0}, {beat: 'freeze', len: 34}, {line: 'e8_h20_address', gap: 0}, {beat: 'after', len: 18}, {line: 'e8_c12_close', gap: 6}, {beat: 'wish', len: 62}],
-  // 8. The series outro (Episode 1's), with the closing line as its two lines
+  // 6b. The others, quickly: the Scientist under an umbrella he does not need, the RTR rider with his wife's blessing, eight bikes leave
+  pickup: [{beat: 'sky', len: 58}, {beat: 'door', len: 26}, {line: 'e8_h24_doodhbhi', gap: 0}, {beat: 'go', len: 16}, {beat: 'roll', len: 56}],
+  // 7. Breakfast for eight: the New Year promise, the address, the lights go out once more, he gives in, the wish
+  breakfast: [{beat: 'table', len: 36}, {line: 'e8_h19_newyear', gap: 0}, {beat: 'freeze', len: 34}, {line: 'e8_h20_address', gap: 0}, {beat: 'after', len: 14}, {beat: 'dark', len: 34}, {line: 'e8_h22_pakka', gap: 0}, {beat: 'stare', len: 26}, {line: 'e8_h23_paanch', gap: 8}, {beat: 'wish', len: 66}],
+  // 8. The series outro (Episode 1's), with the dark line as its two lines
   outro: [{beat: 'end', len: OUTRO.LEN}],
 };
 

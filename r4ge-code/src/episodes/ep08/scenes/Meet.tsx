@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {pk} from '../../../components/edu4/kit';
+import {C4, T, pk} from '../../../components/edu4/kit';
 import {KolkataMeetPoint, MEETPOINT} from '../../../components/env/KolkataMeetPoint';
 import {EASE, ramp} from '../../../lib/anim';
 import {Stamp} from './Chat';
@@ -24,7 +24,7 @@ export const Crew: React.FC<{f: number; who: Who[]; bikes: Who[]; acts?: Acts; l
 /** all five wait: the two silent riders in the background of every later meetup shot */
 const IDLE: Acts = {HUNTER: {pose: 'idle', turn: 0.5}, CREATOR: {pose: 'crossed', turn: 0.4}, LATIF: {pose: 'idle', turn: 0.3}};
 
-const ALL: Who[] = ['HUNTER', 'CREATOR', 'LATIF', 'CAPTAIN', 'PLAN'];
+export const ALL: Who[] = ['HUNTER', 'CREATOR', 'LATIF', 'CAPTAIN', 'PLAN'];
 /* ---------- 2. Sunday, 6 AM: 25 confirmed, 5 arrived ---------- */
 export const STAMP_REAL = 12;
 export const Reality: React.FC = () => {
@@ -54,4 +54,33 @@ export const ClassicShot: React.FC<{f: number; from: number; line: number; zoom?
   };
   const s = mix(2.2, 2.2 + zoom, ramp(l, 0, 120, EASE.out));
   return <Focus s={s} px={RX.PLAN! - 40} py={1150} cy={900}><Crew f={f} who={ALL} bikes={ALL} acts={acts} /></Focus>;
+};
+
+/* ---------- the Captain's patience: one short answer after each excuse, and a meter that only goes down ---------- */
+/** `from` -> `to` in per cent, dropping at frame `at`; sits under the top safe line */
+export const Patience: React.FC<{f: number; at: number; from: number; to: number; k?: number}> = ({f, at, from, to, k = 1}) => {
+  const v = mix(from, to, ramp(f, at, at + 12, EASE.inOut));
+  const shake = f >= at && f < at + 14 ? 6 * Math.sin(f * 2.7) * (1 - (f - at) / 14) : 0;
+  const c = v > 60 ? '#3CC46B' : v > 25 ? '#F5A623' : '#FF3B30';
+  return k <= 0.01 ? null : (
+    <g opacity={Math.min(1, k)} transform={`translate(${shake.toFixed(1)} 0)`}>
+      <rect x={120} y={262} width={840} height={176} rx={24} fill={C4.ink} />
+      <T x={160} y={326} t="CAPTAIN'S PATIENCE" size={42} face="head" anchor="start" fill="#FFFFFF" maxW={600} rc="pt-l" /><T x={920} y={326} t={`${Math.round(v)}%`} size={48} face="head" anchor="end" fill={c} maxW={170} rc="pt-v" />
+      <rect x={160} y={356} width={760} height={46} rx={23} fill="#3A3A40" /><rect x={160} y={356} width={Math.max(0, 760 * v / 100)} height={46} rx={23} fill={c} />
+    </g>
+  );
+};
+/** the Captain answers, closer and stiffer each time; `level` 1 = polite, 2 = holding on */
+export const CaptainAnswers: React.FC<{f: number; from: number; line: number; end: number; level: 1 | 2}> = ({f, from, line, end, level}) => {
+  const up = ramp(f, line - 8, line, EASE.inOut);
+  const tremble = level === 2 ? 0.9 * Math.sin(f * 2.3) * ramp(f, line, line + 10) : 0;
+  return (
+    <AbsoluteFill>
+      <Focus s={level === 1 ? mix(1.9, 1.96, ramp(f, from, end)) : mix(2.25, 2.6, ramp(f, from, end, EASE.out))} px={RX.CAPTAIN! - 3} py={level === 1 ? 1150 : 1120} cy={920}>
+        <Crew f={f} who={ALL} bikes={ALL} acts={{...IDLE, LATIF: {pose: 'idle', turn: 0.8, tic: false}, PLAN: {pose: 'crossed', turn: -0.75, tic: false},
+          CAPTAIN: level === 1 ? {pose: 'phone', pitch: 0.5 * (1 - up), tilt: 4 * up, tic: false} : {pose: 'handsOnHips', from: 'phone', k: up, pitch: 0.5 * (1 - up) + 0.12 * up, tilt: tremble, tic: false, mood: 'angry', emote: f >= line ? {kind: 'anger', at: line + 18, dur: 60} : undefined}}} />
+      </Focus>
+      <FrameSvg><Patience f={f} at={line} from={level === 1 ? 100 : 66} to={level === 1 ? 66 : 25} /></FrameSvg>
+    </AbsoluteFill>
+  );
 };

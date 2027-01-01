@@ -7,14 +7,16 @@ import {S} from '../cast';
 import {type Msg} from '../chat';
 import {Courtyard, Hallway, HomeFront} from '../sets';
 import {PhoneView} from './Chat';
-import {ClassicShot, Crew, RX} from './Meet';
-import {Glint, NameTag} from './parts';
+import {CaptainAnswers, ClassicShot, Crew, Patience, RX} from './Meet';
+import {Glint, NameTag, VoiceCard} from './parts';
 import {Cam, Focus, FrameSvg, Parked, Stander, bt, mix, useSF, type Act, type Who} from './common';
 
 /* ---------- 3. The Weather Scientist ---------- */
 export const Scientist: React.FC = () => {
   const f = useSF();
   const W = bt('scientist', 'h06_baadal'), PA = bt('scientist', 'pause'), P = bt('scientist', 'h07_chaand');
+  const K = bt('scientist', 'h25_koibaat'), CM = bt('scientist', 'calm');
+  if (f >= K.from - 8) return <CaptainAnswers f={f} from={K.from - 8} line={K.from} end={CM.end} level={1} />;
   if (f >= PA.from) return <ClassicShot f={f} from={PA.from} line={P.from} zoom={0.14} />;
   // a perfectly clear sky, and a man who has read too much about it
   const pt = ramp(f, W.from + 20, W.from + 30);
@@ -37,7 +39,21 @@ export const Scientist: React.FC = () => {
 /* ---------- 4. Permission pending: caught in full gear ---------- */
 export const Pending: React.FC = () => {
   const f = useSF();
-  const SN = bt('pending', 'sneak'), A = bt('pending', 'h08_kahan'), D = bt('pending', 'h09_doodh'), H = bt('pending', 'h10_helmet'), CA = bt('pending', 'caught');
+  const SN = bt('pending', 'sneak'), A = bt('pending', 'h08_kahan'), D = bt('pending', 'h09_doodh'), H = bt('pending', 'h10_helmet'), CA = bt('pending', 'caught'), NO = bt('pending', 'h21_nahi'), NE = bt('pending', 'no');
+  const TH = bt('pending', 'h26_theek'), BO = bt('pending', 'boil');
+  if (f >= TH.from - 12) return <CaptainAnswers f={f} from={TH.from - 12} line={TH.from} end={BO.end} level={2} />;
+  if (f >= NO.from - 8) {
+    // the answer he owes the group, sent from the same spot: not coming
+    return (
+      <AbsoluteFill>
+        <Cam s={mix(1.3, 1.4, ramp(f, NO.from, NE.end, EASE.out))} fx={560} fy={1010}><Hallway f={f}><Stander who="PENDING" f={f} x={560} y={1610} s={4.3} a={{pose: 'phone', pitch: 0.5, turn: 0, tilt: -4, tic: false, mood: 'worried'}} /></Hallway></Cam>
+        <FrameSvg>
+          <VoiceCard f={f} who="PEND" at={NO.from - 60} play={NO.from} len={NO.len} y={250} />
+          <g transform={`rotate(-4 540 600)`}><Pill x={540} y={600} t="NOT COMING" size={104} face="head" bg={COLORS.red} k={pk(f, NE.from - 4, 5)} rc="pe-n" /></g>
+        </FrameSvg>
+      </AbsoluteFill>
+    );
+  }
   const st = Math.max(0, Math.min(SN.len - 4, f)) / 14;
   const walk = Math.min(1, (Math.floor(st) + EASE.inOut(st % 1)) / (SN.len / 14));
   const x = mix(330, 560, walk);
@@ -131,6 +147,7 @@ export const Note: React.FC = () => {
   const latif = f >= L1.from - 3 && f < L1.end + 3;
   const late = f >= L1.end + 3;
   return (
+    <AbsoluteFill>
     <Focus s={latif ? 2.2 : late ? mix(2.05, 2.1, ramp(f, C2.from, DA.from)) : mix(1.95, 2.05, ramp(f, V.end, L1.from))} px={latif ? RX.LATIF! : RX.CAPTAIN! - 3} py={1150} cy={900}>
       <Crew f={f} who={ALL} bikes={ALL} acts={{
         HUNTER: {pose: 'idle', turn: 0.6, tic: false}, CREATOR: {pose: 'crossed', turn: 0.5, tic: false}, PLAN: {pose: 'crossed', turn: -0.7, tic: false},
@@ -138,6 +155,7 @@ export const Note: React.FC = () => {
         CAPTAIN: late ? {pose: 'handsOnHips', turn: mix(-0.6, 0, ramp(f, C2.from - 8, C2.from, EASE.inOut)), tic: false} : {pose: 'phone', pitch: 0.5 * (1 - ramp(f, C1.end - 8, C1.end + 2)), tic: false},
       }} />
     </Focus>
+    {latif ? null : <FrameSvg><Patience f={f} at={late ? C2.from + 4 : C1.from + 4} from={late ? 8 : 25} to={late ? 0 : 8} /></FrameSvg>}
+    </AbsoluteFill>
   );
 };
-void COLORS;

@@ -1,32 +1,39 @@
-# Ep08: "100% Coming, Bro.", fifth cut (1:18, preview, waiting for the client)
+# Ep08: "100% Coming, Bro.", fifth cut, second preview (1:35, preview, waiting for the client)
 
 State, 1 January 2027: half-size preview with music. Hinglish voices, English captions. The client chose: a short opening, the raid on the Canceller's house, Hinglish, about 75 seconds, a New Year wish, the sender shown behind each message (helmets on), and a creepy moment in which the picture goes dark and the camera closes in on the Captain ("if you have the name on the list, you are coming").
 Scenes: `Promise.tsx` (three promises over their senders), `Meet.tsx` (Reality), `Excuses.tsx` (Scientist, Pending, Note with the dark moment), `Raid.tsx`, `Breakfast.tsx`. Voices: `scripts/ep08_hinglish_vo.py`, then `scripts/ep08_vo_fx.py`; picture only: composition `Episode08Picture` in `devIndex.tsx`.
 "Happy New Year" dates the film: for use after mid January it needs another take of `e8_h19_newyear` and no wish stamp.
 
+Client's notes on the first preview (1:18), all done in this one: "We count helmets" is a lame line (it was the client's own choice on 24 December; dropped, also from the outro, which now reads NAME ON THE LIST? / YOU ARE COMING.); the RTR rider never confirmed or declined (he now says "Confirm hai" on Saturday and "main nahi aa raha" on Sunday); the crew picks up all three, the last two in a short run (`Pickup.tsx`); the Captain loses patience step by step (`Patience` meter: 100, 66, 25, 0, then the dark moment). New ending: the lights go out again at breakfast, "Pakka?", and the Canceller offers to come at five.
+
 | Time | Who | Heard | Caption |
 |---|---|---|---|
 | 0:00.2–0:03.8 | CANCELLER | Kal pakka, bhai! Hundred percent coming! | Tomorrow for sure, bro! 100% coming! |
 | 0:04.1–0:06.2 | SCIENTIST | Weather check kar liya. Do baar. | Checked the weather. Twice. |
-| 0:06.5–0:08.1 | PENDING | Mujhe koi nahi rok sakta. | Nobody can stop me. |
-| 0:12.1–0:13.4 | CAPTAIN | Pachees confirm the. | Twenty-five confirmed. |
-| 0:13.8–0:16.3 | PLAN | Paanch insaan. Bees notification. | Five humans. Twenty notifications. |
-| 0:17.5–0:21.1 | SCIENTIST | Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga. | Bro, there's a cloud 87 kilometres away. Not risking it. |
-| 0:21.6–0:24.3 | PLAN | Breakfast pe ja rahe hain. Chaand pe nahi. | We're going for breakfast. Not to the moon. |
-| 0:26.3–0:27.5 | WIFE | Kahan ja rahe ho? | Where are you going? |
-| 0:28.0–0:29.0 | PENDING | Doodh lene. | To get milk. |
-| 0:29.5–0:30.7 | WIFE | Helmet pehen ke? | Wearing a helmet? |
-| 0:32.6–0:36.3 | CANCELLER | Bhai, bike start hi nahi ho rahi. Tum log niklo. | Bro, the bike won't start. You guys go. |
-| 0:36.8–0:38.5 | CAPTAIN | Tu ruk. Mechanic bhej raha hoon. | Wait there. I'm sending a mechanic. |
-| 0:38.7–0:40.2 | LATIF | Mechanic kaun? | Which mechanic? |
-| 0:40.5–0:41.2 | CAPTAIN | Hum paanch. | The five of us. |
-| 0:42.7–0:46.3 | CAPTAIN | List mein naam hai? Toh tu aa raha hai. | Your name is on the list? You are coming. |
-| 0:53.4–0:54.3 | PLAN | Chamatkar. | A miracle. |
-| 0:55.5–0:57.5 | CANCELLER | Bhai... theek kaise ho gayi? | Bro... how did it get fixed? |
-| 0:57.9–0:59.9 | CAPTAIN | Bike theek thi. Owner kharab tha. | The bike was fine. The owner was faulty. |
-| 1:01.7–1:04.9 | CANCELLER | Happy New Year, bhai! Next Sunday bhi pakka! | Happy New Year, bro! Next Sunday, for sure! |
-| 1:06.0–1:07.8 | PLAN | Ab toh address bhi pata hai. | Now we know the address too. |
-| 1:08.6–1:12.0 | CAPTAIN | (English) | We don't count confirmations. We count helmets. |
+| 0:06.5–0:10.0 | PENDING | Confirm hai, bhai! Mujhe koi nahi rok sakta. | Confirmed, bro! Nobody can stop me. |
+| 0:13.9–0:15.2 | CAPTAIN | Pachees confirm the. | Twenty-five confirmed. |
+| 0:15.6–0:18.2 | PLAN | Paanch insaan. Bees notification. | Five humans. Twenty notifications. |
+| 0:19.3–0:22.9 | SCIENTIST | Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga. | Bro, there's a cloud 87 kilometres away. Not risking it. |
+| 0:23.4–0:26.1 | PLAN | Breakfast pe ja rahe hain. Chaand pe nahi. | We're going for breakfast. Not to the moon. |
+| 0:26.7–0:27.6 | CAPTAIN | Koi baat nahi. | No problem. |
+| 0:29.7–0:30.9 | WIFE | Kahan ja rahe ho? | Where are you going? |
+| 0:31.4–0:32.4 | PENDING | Doodh lene. | To get milk. |
+| 0:32.9–0:34.1 | WIFE | Helmet pehen ke? | Wearing a helmet? |
+| 0:35.5–0:38.4 | PENDING | Bhai, main nahi aa raha. Doodh lena hai. | Bro, I'm not coming. I have to get milk. |
+| 0:39.7–0:40.8 | CAPTAIN | Theek... hai. | Fine. |
+| 0:42.1–0:45.9 | CANCELLER | Bhai, bike start hi nahi ho rahi. Tum log niklo. | Bro, the bike won't start. You guys go. |
+| 0:46.3–0:48.1 | CAPTAIN | Tu ruk. Mechanic bhej raha hoon. | Wait there. I'm sending a mechanic. |
+| 0:48.3–0:49.7 | LATIF | Mechanic kaun? | Which mechanic? |
+| 0:50.1–0:50.8 | CAPTAIN | Hum paanch. | The five of us. |
+| 0:52.3–0:55.9 | CAPTAIN | List mein naam hai? Toh tu aa raha hai. | Your name is on the list? You are coming. |
+| 1:03.0–1:03.9 | PLAN | Chamatkar. | A miracle. |
+| 1:05.0–1:07.0 | CANCELLER | Bhai... theek kaise ho gayi? | Bro... how did it get fixed? |
+| 1:07.4–1:09.5 | CAPTAIN | Bike theek thi. Owner kharab tha. | The bike was fine. The owner was faulty. |
+| 1:12.9–1:14.2 | WIFE | Doodh bhi le aana! | And bring the milk! |
+| 1:17.8–1:20.9 | CANCELLER | Happy New Year, bhai! Next Sunday bhi pakka! | Happy New Year, bro! Next Sunday, for sure! |
+| 1:22.0–1:23.8 | PLAN | Ab toh address bhi pata hai. | Now we know the address too. |
+| 1:25.4–1:26.0 | CAPTAIN | Pakka? | For sure? |
+| 1:27.2–1:28.6 | CANCELLER | Paanch baje aa jaunga, bhai. | I'll be there at five, bro. |
 
 ---
 

@@ -13,7 +13,7 @@ import {INK, Sleeper, VoiceCard} from './parts';
 import {Cam, FrameSvg, Place, Stander, bt, mix, useSF} from './common';
 
 /* ---------- 1. Saturday night: who is behind each promise ---------- */
-const H1 = bt('promise', 'h01_pakka'), H2 = bt('promise', 'h02_checked'), H3 = bt('promise', 'h03_rok'), SH = bt('promise', 'shadow'), ST = bt('promise', 'stamp');
+const H1 = bt('promise', 'h01_pakka'), H2 = bt('promise', 'h02_checked'), H3 = bt('promise', 'h03b_confirm'), SH = bt('promise', 'shadow'), ST = bt('promise', 'stamp');
 const CUT2 = H2.from - 5, CUT3 = H3.from - 5;
 /** sound map: a cut to the next person, the shadow, the flood of replies, the stamp */
 export const PROMISE = {cuts: [0, CUT2, CUT3], shadow: SH.from, flood: [0, 3, 6, 9, 12, 15].map((k) => ST.from + k), stamp: ST.from + 12};

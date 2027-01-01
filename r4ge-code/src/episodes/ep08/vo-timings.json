@@ -68,30 +68,40 @@
       ]
     },
     {
-      "id": "e8_h03_rok",
-      "file": "audio/vo/e8_h03_rok.wav",
-      "durationSec": 1.65,
-      "durationFrames": 50,
+      "id": "e8_h03b_confirm",
+      "file": "audio/vo/e8_h03b_confirm.wav",
+      "durationSec": 3.47,
+      "durationFrames": 105,
       "words": [
         {
+          "text": "CONFIRMED,",
+          "startSec": 0.05,
+          "endSec": 0.758
+        },
+        {
+          "text": "BRO!",
+          "startSec": 0.758,
+          "endSec": 1.08
+        },
+        {
           "text": "NOBODY",
-          "startSec": 0.04,
-          "endSec": 0.586
+          "startSec": 1.7,
+          "endSec": 2.295
         },
         {
           "text": "CAN",
-          "startSec": 0.586,
-          "endSec": 0.898
+          "startSec": 2.295,
+          "endSec": 2.635
         },
         {
           "text": "STOP",
-          "startSec": 0.898,
-          "endSec": 1.288
+          "startSec": 2.635,
+          "endSec": 3.06
         },
         {
           "text": "ME.",
-          "startSec": 1.288,
-          "endSec": 1.6
+          "startSec": 3.06,
+          "endSec": 3.4
         }
       ]
     },
@@ -248,6 +258,24 @@
       ]
     },
     {
+      "id": "e8_h25_koibaat",
+      "file": "audio/vo/e8_h25_koibaat.wav",
+      "durationSec": 0.9,
+      "durationFrames": 27,
+      "words": [
+        {
+          "text": "NO",
+          "startSec": 0.02,
+          "endSec": 0.227
+        },
+        {
+          "text": "PROBLEM.",
+          "startSec": 0.227,
+          "endSec": 0.85
+        }
+      ]
+    },
+    {
       "id": "e8_h08_kahan",
       "file": "audio/vo/e8_h08_kahan.wav",
       "durationSec": 1.14,
@@ -318,6 +346,72 @@
           "text": "HELMET?",
           "startSec": 0.678,
           "endSec": 1.18
+        }
+      ]
+    },
+    {
+      "id": "e8_h21_nahi",
+      "file": "audio/vo/e8_h21_nahi.wav",
+      "durationSec": 2.88,
+      "durationFrames": 87,
+      "words": [
+        {
+          "text": "BRO,",
+          "startSec": 0.02,
+          "endSec": 0.315
+        },
+        {
+          "text": "I'M",
+          "startSec": 0.315,
+          "endSec": 0.551
+        },
+        {
+          "text": "NOT",
+          "startSec": 0.551,
+          "endSec": 0.788
+        },
+        {
+          "text": "COMING.",
+          "startSec": 0.788,
+          "endSec": 1.26
+        },
+        {
+          "text": "I",
+          "startSec": 1.93,
+          "endSec": 2.02
+        },
+        {
+          "text": "HAVE",
+          "startSec": 2.02,
+          "endSec": 2.245
+        },
+        {
+          "text": "TO",
+          "startSec": 2.245,
+          "endSec": 2.38
+        },
+        {
+          "text": "GET",
+          "startSec": 2.38,
+          "endSec": 2.56
+        },
+        {
+          "text": "MILK.",
+          "startSec": 2.56,
+          "endSec": 2.83
+        }
+      ]
+    },
+    {
+      "id": "e8_h26_theek",
+      "file": "audio/vo/e8_h26_theek.wav",
+      "durationSec": 1.11,
+      "durationFrames": 34,
+      "words": [
+        {
+          "text": "FINE.",
+          "startSec": 0.04,
+          "endSec": 1.06
         }
       ]
     },
@@ -611,6 +705,34 @@
       ]
     },
     {
+      "id": "e8_h24_doodhbhi",
+      "file": "audio/vo/e8_h24_doodhbhi.wav",
+      "durationSec": 1.24,
+      "durationFrames": 38,
+      "words": [
+        {
+          "text": "AND",
+          "startSec": 0.01,
+          "endSec": 0.244
+        },
+        {
+          "text": "BRING",
+          "startSec": 0.244,
+          "endSec": 0.595
+        },
+        {
+          "text": "THE",
+          "startSec": 0.595,
+          "endSec": 0.829
+        },
+        {
+          "text": "MILK!",
+          "startSec": 0.829,
+          "endSec": 1.18
+        }
+      ]
+    },
+    {
       "id": "e8_h19_newyear",
       "file": "audio/vo/e8_h19_newyear.wav",
       "durationSec": 3.106,
@@ -697,49 +819,60 @@
       ]
     },
     {
-      "id": "e8_c12_close",
-      "file": "audio/vo/e8_c12_close.wav",
-      "durationSec": 3.43,
-      "durationFrames": 103,
+      "id": "e8_h22_pakka",
+      "file": "audio/vo/e8_h22_pakka.wav",
+      "durationSec": 0.58,
+      "durationFrames": 18,
       "words": [
         {
-          "text": "WE",
-          "startSec": 0.02,
-          "endSec": 0.227
+          "text": "FOR",
+          "startSec": 0.04,
+          "endSec": 0.232
         },
         {
-          "text": "DON'T",
-          "startSec": 0.227,
-          "endSec": 0.549
-        },
-        {
-          "text": "COUNT",
-          "startSec": 0.549,
-          "endSec": 0.849
-        },
-        {
-          "text": "CONFIRMATIONS.",
-          "startSec": 0.849,
-          "endSec": 1.72
-        },
-        {
-          "text": "WE",
-          "startSec": 2.09,
-          "endSec": 2.167
-        },
-        {
-          "text": "COUNT",
-          "startSec": 2.152,
-          "endSec": 2.74
-        },
-        {
-          "text": "HELMETS.",
-          "startSec": 2.74,
-          "endSec": 3.39
+          "text": "SURE?",
+          "startSec": 0.232,
+          "endSec": 0.52
         }
-      ],
-      "whisperText": "We don't count confirmations, we count helmets.",
-      "matchScore": 1.0
+      ]
+    },
+    {
+      "id": "e8_h23_paanch",
+      "file": "audio/vo/e8_h23_paanch.wav",
+      "durationSec": 1.44,
+      "durationFrames": 44,
+      "words": [
+        {
+          "text": "I'LL",
+          "startSec": 0.05,
+          "endSec": 0.284
+        },
+        {
+          "text": "BE",
+          "startSec": 0.284,
+          "endSec": 0.424
+        },
+        {
+          "text": "THERE",
+          "startSec": 0.424,
+          "endSec": 0.705
+        },
+        {
+          "text": "AT",
+          "startSec": 0.705,
+          "endSec": 0.845
+        },
+        {
+          "text": "FIVE,",
+          "startSec": 0.845,
+          "endSec": 1.126
+        },
+        {
+          "text": "BRO.",
+          "startSec": 1.126,
+          "endSec": 1.36
+        }
+      ]
     }
   ]
 }
