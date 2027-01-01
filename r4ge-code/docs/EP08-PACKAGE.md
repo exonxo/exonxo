@@ -1,6 +1,6 @@
-# Ep08: "100% Coming, Bro.", fifth cut, second preview (1:35, preview, waiting for the client)
+# Ep08: "100% Coming, Bro.", fifth cut, final (1:35)
 
-State, 1 January 2027: half-size preview with music. Hinglish voices, English captions. The client chose: a short opening, the raid on the Canceller's house, Hinglish, about 75 seconds, a New Year wish, the sender shown behind each message (helmets on), and a creepy moment in which the picture goes dark and the camera closes in on the Captain ("if you have the name on the list, you are coming").
+State, 1 January 2027: delivered at full quality as `out/R4GE-Code-Ep08-Hinglish-1080p.mp4` and `-no-music-1080p.mp4` (not in the repository). Hinglish voices, English captions. The client chose: a short opening, the raid on the Canceller's house, Hinglish, about 75 seconds, a New Year wish, the sender shown behind each message (helmets on), and a creepy moment in which the picture goes dark and the camera closes in on the Captain ("if you have the name on the list, you are coming").
 Scenes: `Promise.tsx` (three promises over their senders), `Meet.tsx` (Reality), `Excuses.tsx` (Scientist, Pending, Note with the dark moment), `Raid.tsx`, `Breakfast.tsx`. Voices: `scripts/ep08_hinglish_vo.py`, then `scripts/ep08_vo_fx.py`; picture only: composition `Episode08Picture` in `devIndex.tsx`.
 "Happy New Year" dates the film: for use after mid January it needs another take of `e8_h19_newyear` and no wish stamp.
 
