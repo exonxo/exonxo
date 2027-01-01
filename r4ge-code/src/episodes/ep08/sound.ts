@@ -22,7 +22,7 @@ const S = SCENES;
 const end = (s: keyof typeof SCENES) => S[s].from + S[s].dur;
 const N = S.note.from, R = S.raid.from, U = S.pickup.from, K = S.breakfast.from, OUT = S.outro.from;
 export const MUSIC: MusicCue[] = [
-  amb('crickets', 0, S.reality.from, 0.26), amb('morning_ambience', S.reality.from, S.pending.from, 0.34), amb('morning_ambience', b('note', 'e8_h11_start') + 34, N + DARK.steps[0], 0.34),
+  amb('crickets', 0, S.reality.from, 0.26), amb('morning_ambience', S.reality.from, S.pending.from, 0.34), amb('morning_ambience', S.pending.from, b('pending', 'e8_h26_theek') - 12, 0.13), amb('morning_ambience', b('pending', 'e8_h26_theek') - 12, N, 0.34), amb('morning_ambience', b('note', 'e8_h11_start') + 34, N + DARK.steps[0], 0.34),
   amb('morning_ambience', R + RAID.arrive, K, 0.32), amb('engine_group_ambience', U + PICK.roll - 6, K, 0.6), amb('dhaba_ambience', K, K + END.steps[0], 0.34), amb('dhaba_ambience', K + END.light, OUT + 16, 0.34), amb('drone_hum', K + END.steps[2], K + END.light, 0.1),
   amb('drone_hum', N + DARK.steps[2], N + DARK.end, 0.1), // the dark moment: everything else has stopped
   amb('engine_group_ambience', R, R + RAID.off, 0.62), amb('engine_idle_single', R + RAID.fire + 6, b('raid', 'e8_h17_theek'), 0.3),
