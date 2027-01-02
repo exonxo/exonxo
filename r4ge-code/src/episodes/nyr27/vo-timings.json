@@ -1,0 +1,335 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "ny_1_sunday",
+   "file": "audio/vo/ny_1_sunday.wav",
+   "durationSec": 3.33,
+   "durationFrames": 100,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.128
+    },
+    {
+     "text": "FIRST",
+     "startSec": 0.128,
+     "endSec": 0.428
+    },
+    {
+     "text": "SUNDAY",
+     "startSec": 0.428,
+     "endSec": 0.788
+    },
+    {
+     "text": "OF",
+     "startSec": 0.788,
+     "endSec": 1.001
+    },
+    {
+     "text": "2027.",
+     "startSec": 1.001,
+     "endSec": 1.92
+    },
+    {
+     "text": "HOW",
+     "startSec": 2.15,
+     "endSec": 2.244
+    },
+    {
+     "text": "ARE",
+     "startSec": 2.244,
+     "endSec": 2.424
+    },
+    {
+     "text": "YOU",
+     "startSec": 2.424,
+     "endSec": 2.57
+    },
+    {
+     "text": "STARTING",
+     "startSec": 2.57,
+     "endSec": 2.95
+    },
+    {
+     "text": "YOURS?",
+     "startSec": 2.95,
+     "endSec": 3.29
+    }
+   ],
+   "whisperText": "The first Sunday of 2027, how are you starting yours?",
+   "matchScore": 1
+  },
+  {
+   "id": "ny_2_presents",
+   "file": "audio/vo/ny_2_presents.wav",
+   "durationSec": 3.44,
+   "durationFrames": 104,
+   "words": [
+    {
+     "text": "R4GE",
+     "startSec": 0.04,
+     "endSec": 0.12
+    },
+    {
+     "text": "PRESENTS",
+     "startSec": 0.12,
+     "endSec": 0.52
+    },
+    {
+     "text": "THE",
+     "startSec": 0.52,
+     "endSec": 0.88
+    },
+    {
+     "text": "NEW",
+     "startSec": 1.12,
+     "endSec": 1.389
+    },
+    {
+     "text": "YEAR",
+     "startSec": 1.389,
+     "endSec": 1.686
+    },
+    {
+     "text": "RIDE",
+     "startSec": 1.686,
+     "endSec": 2.09
+    },
+    {
+     "text": "2027.",
+     "startSec": 2.34,
+     "endSec": 3.4
+    }
+   ],
+   "whisperText": "Rage Presents The New Year Ride 2027",
+   "matchScore": 0.967
+  },
+  {
+   "id": "ny_3_journey",
+   "file": "audio/vo/ny_3_journey.wav",
+   "durationSec": 5.66,
+   "durationFrames": 170,
+   "words": [
+    {
+     "text": "JANUARY",
+     "startSec": 0.01,
+     "endSec": 0.317
+    },
+    {
+     "text": "3RD.",
+     "startSec": 0.317,
+     "endSec": 0.75
+    },
+    {
+     "text": "WE'RE",
+     "startSec": 0.95,
+     "endSec": 1.03
+    },
+    {
+     "text": "HEADING",
+     "startSec": 1.03,
+     "endSec": 1.351
+    },
+    {
+     "text": "TO",
+     "startSec": 1.351,
+     "endSec": 1.564
+    },
+    {
+     "text": "MOTHER'S",
+     "startSec": 1.564,
+     "endSec": 2.21
+    },
+    {
+     "text": "HUT,",
+     "startSec": 2.21,
+     "endSec": 2.39
+    },
+    {
+     "text": "KRISHNANAGAR,",
+     "startSec": 2.72,
+     "endSec": 3.35
+    },
+    {
+     "text": "FOR",
+     "startSec": 3.75,
+     "endSec": 3.908
+    },
+    {
+     "text": "OUR",
+     "startSec": 3.908,
+     "endSec": 4.088
+    },
+    {
+     "text": "FIRST",
+     "startSec": 4.088,
+     "endSec": 4.426
+    },
+    {
+     "text": "BREAKFAST",
+     "startSec": 4.426,
+     "endSec": 4.902
+    },
+    {
+     "text": "RIDE",
+     "startSec": 4.902,
+     "endSec": 5.142
+    },
+    {
+     "text": "OF",
+     "startSec": 5.142,
+     "endSec": 5.262
+    },
+    {
+     "text": "THE",
+     "startSec": 5.262,
+     "endSec": 5.441
+    },
+    {
+     "text": "YEAR.",
+     "startSec": 5.441,
+     "endSec": 5.62
+    }
+   ],
+   "whisperText": "January 3rd, we are heading to Mother's Hut, Krishna Nagar, for our first breakfast ride of the year.",
+   "matchScore": 0.994
+  },
+  {
+   "id": "ny_4_meetup",
+   "file": "audio/vo/ny_4_meetup.wav",
+   "durationSec": 4.74,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "AIRPORT–BELGHARIA.",
+     "startSec": 0.03,
+     "endSec": 1.03
+    },
+    {
+     "text": "REPORTING",
+     "startSec": 1.42,
+     "endSec": 1.581
+    },
+    {
+     "text": "AT",
+     "startSec": 1.581,
+     "endSec": 1.756
+    },
+    {
+     "text": "6",
+     "startSec": 1.756,
+     "endSec": 2.32
+    },
+    {
+     "text": "AM.",
+     "startSec": 2.4,
+     "endSec": 2.986
+    },
+    {
+     "text": "DEPARTURE",
+     "startSec": 2.986,
+     "endSec": 3.436
+    },
+    {
+     "text": "AT",
+     "startSec": 3.436,
+     "endSec": 3.662
+    },
+    {
+     "text": "6:30",
+     "startSec": 3.662,
+     "endSec": 4.18
+    },
+    {
+     "text": "SHARP.",
+     "startSec": 4.36,
+     "endSec": 4.7
+    }
+   ],
+   "whisperText": "Airport Belgaria, reporting at 6am departure at 6.30 sharp.",
+   "matchScore": 0.99
+  },
+  {
+   "id": "ny_5_viikaara",
+   "file": "audio/vo/ny_5_viikaara.wav",
+   "durationSec": 1.89,
+   "durationFrames": 57,
+   "words": [
+    {
+     "text": "VIIKAARA",
+     "startSec": 0.04,
+     "endSec": 0.401
+    },
+    {
+     "text": "IS",
+     "startSec": 0.401,
+     "endSec": 0.71
+    },
+    {
+     "text": "JOINING",
+     "startSec": 0.91,
+     "endSec": 1.321
+    },
+    {
+     "text": "US.",
+     "startSec": 1.321,
+     "endSec": 1.85
+    }
+   ],
+   "whisperText": "Vikara is joining us.",
+   "matchScore": 0.944
+  },
+  {
+   "id": "ny_5_viikaara_b",
+   "file": "audio/vo/ny_5_viikaara_b.wav",
+   "durationSec": 1.43,
+   "durationFrames": 43,
+   "words": [
+    {
+     "text": "VIIKAARA",
+     "startSec": 0.03,
+     "endSec": 0.455
+    },
+    {
+     "text": "IS",
+     "startSec": 0.455,
+     "endSec": 0.63
+    },
+    {
+     "text": "JOINING",
+     "startSec": 0.63,
+     "endSec": 1.05
+    },
+    {
+     "text": "US.",
+     "startSec": 1.05,
+     "endSec": 1.39
+    }
+   ],
+   "whisperText": "Miigata is joining us.",
+   "matchScore": 0.811
+  },
+  {
+   "id": "ny_6_areyou",
+   "file": "audio/vo/ny_6_areyou.wav",
+   "durationSec": 0.53,
+   "durationFrames": 16,
+   "words": [
+    {
+     "text": "ARE",
+     "startSec": 0.04,
+     "endSec": 0.26
+    },
+    {
+     "text": "YOU?",
+     "startSec": 0.26,
+     "endSec": 0.48
+    }
+   ],
+   "whisperText": "Are you?",
+   "matchScore": 1
+  }
+ ]
+}

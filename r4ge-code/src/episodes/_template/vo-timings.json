@@ -1,0 +1,7 @@
+{
+  "fps": 30,
+  "lines": [
+    {"id": "01_hook", "file": "audio/vo/01_hook.wav", "durationSec": 3.0, "durationFrames": 90, "words": [{"text": "POV:", "startSec": 0.0, "endSec": 0.4}]},
+    {"id": "02_lesson", "file": "audio/vo/02_lesson.wav", "durationSec": 2.5, "durationFrames": 75, "words": [{"text": "THE", "startSec": 0.0, "endSec": 0.2}]}
+  ]
+}

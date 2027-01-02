@@ -1,0 +1,105 @@
+{
+  "episode": "story01",
+  "title": "Mechanic Ne Paise Lene Se Mana Kar Diya",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "hi-IN",
+    "pace": 1.0,
+    "temperature": 0.7,
+    "sampleRate": 48000
+  },
+  "lines": [
+    {
+      "id": "s1_01",
+      "who": "CAPTAIN",
+      "tts": "Mechanic ने पैसे लेने से मना कर दिया। हर Sunday करता था।",
+      "gapSec": 0.35
+    },
+    {
+      "id": "s1_02",
+      "who": "CAPTAIN",
+      "tts": "Puncture, chain, clutch cable... सब free।",
+      "gapSec": 0.45
+    },
+    {
+      "id": "s1_03",
+      "who": "CAPTAIN",
+      "tts": "एक बार मैंने चुपके से toolbox के नीचे दो सौ रख दिए। शाम को वही दो सौ मेरे glove में मिले।",
+      "gapSec": 0.6
+    },
+    {
+      "id": "s1_04",
+      "who": "CAPTAIN",
+      "tts": "पर Sunday को free क्यों?",
+      "gapSec": 1.0
+    },
+    {
+      "id": "s1_05",
+      "who": "CAPTAIN",
+      "tts": "दस साल पहले। रात के दो बजे। बारिश। उसकी अपनी bike बंद।",
+      "gapSec": 0.4
+    },
+    {
+      "id": "s1_06",
+      "who": "CAPTAIN",
+      "tts": "Mechanic था, पर tools दुकान में थे।",
+      "gapSec": 0.5
+    },
+    {
+      "id": "s1_07",
+      "who": "CAPTAIN",
+      "tts": "बहुत गाड़ियाँ निकल गईं। एक rider रुका।",
+      "gapSec": 0.5
+    },
+    {
+      "id": "s1_08",
+      "who": "CAPTAIN",
+      "tts": "चाय पिलाई, और सुबह तक वहीं बैठा रहा।",
+      "gapSec": 0.7
+    },
+    {
+      "id": "s1_09",
+      "who": "CAPTAIN",
+      "tts": "सुबह mechanic ने पैसे दिए। Rider ने helmet पे हाथ रखा और बोला: कोई फँसा मिले, तो रुक जाना।",
+      "gapSec": 0.8
+    },
+    {
+      "id": "s1_10",
+      "who": "CAPTAIN",
+      "tts": "तब से हर Sunday, दुकान riders के लिए free।",
+      "gapSec": 0.5
+    },
+    {
+      "id": "s1_11",
+      "who": "CAPTAIN",
+      "tts": "Line लगने लगी। वो bike ठीक करता, और ठीक करना सिखाता भी।",
+      "gapSec": 0.9
+    },
+    {
+      "id": "s1_12",
+      "who": "CAPTAIN",
+      "tts": "फिर एक Sunday, shutter बंद। Mechanic hospital में। तीन महीने का किराया बाकी।",
+      "gapSec": 1.1
+    },
+    {
+      "id": "s1_13",
+      "who": "CAPTAIN",
+      "tts": "दो Sunday बाद, हम चालीस riders आए। किसी ने shutter रंगा, किसी ने tools लगाए। किराया सबने मिलके भरा।",
+      "gapSec": 0.7
+    },
+    {
+      "id": "s1_14",
+      "who": "CAPTAIN",
+      "tts": "Mechanic लौटा, और आदत से बोला: पैसे नहीं लूँगा।",
+      "gapSec": 0.8
+    },
+    {
+      "id": "s1_15",
+      "who": "CAPTAIN",
+      "tts": "मैंने helmet पे हाथ रखा। आज हम रुके हैं।",
+      "gapSec": 1.5
+    }
+  ]
+}

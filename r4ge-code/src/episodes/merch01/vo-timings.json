@@ -1,0 +1,286 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "m1_l01_who",
+   "file": "audio/vo/m1_l01_who.wav",
+   "durationSec": 0.768,
+   "durationFrames": 24,
+   "words": [
+    {
+     "text": "WHO'S",
+     "startSec": 0.01,
+     "endSec": 0.403
+    },
+    {
+     "text": "THAT?",
+     "startSec": 0.403,
+     "endSec": 0.74
+    }
+   ],
+   "whisperText": "Who's that?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "m1_c01_clatic",
+   "file": "audio/vo/m1_c01_clatic.wav",
+   "durationSec": 2.92,
+   "durationFrames": 88,
+   "words": [
+    {
+     "text": "THAT'S",
+     "startSec": 0.03,
+     "endSec": 0.45
+    },
+    {
+     "text": "CLATIC.",
+     "startSec": 0.62,
+     "endSec": 1.15
+    },
+    {
+     "text": "HE",
+     "startSec": 1.32,
+     "endSec": 1.444
+    },
+    {
+     "text": "MADE",
+     "startSec": 1.444,
+     "endSec": 1.89
+    },
+    {
+     "text": "OUR",
+     "startSec": 2.01,
+     "endSec": 2.455
+    },
+    {
+     "text": "JERSEY.",
+     "startSec": 2.455,
+     "endSec": 2.88
+    }
+   ],
+   "whisperText": "That's glatic, he made our jersey.",
+   "matchScore": 0.962
+  },
+  {
+   "id": "m1_r01_mine",
+   "file": "audio/vo/m1_r01_mine.wav",
+   "durationSec": 1.5,
+   "durationFrames": 45,
+   "words": [
+    {
+     "text": "MINE!",
+     "startSec": 0.04,
+     "endSec": 0.38
+    },
+    {
+     "text": "MINE!",
+     "startSec": 0.57,
+     "endSec": 0.96
+    },
+    {
+     "text": "MINE!",
+     "startSec": 1.08,
+     "endSec": 1.46
+    }
+   ],
+   "whisperText": "Mine, mine, mine.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "m1_a01_ohh",
+   "file": "audio/vo/m1_a01_ohh.wav",
+   "durationSec": 0.44,
+   "durationFrames": 14,
+   "words": [
+    {
+     "text": "OHHH!",
+     "startSec": 0.05,
+     "endSec": 0.4
+    }
+   ],
+   "whisperText": "Oh.",
+   "matchScore": 0.667
+  },
+  {
+   "id": "m1_a02_ohh",
+   "file": "audio/vo/m1_a02_ohh.wav",
+   "durationSec": 0.512,
+   "durationFrames": 16,
+   "words": [
+    {
+     "text": "OHHH!",
+     "startSec": 0.01,
+     "endSec": 0.48
+    }
+   ],
+   "whisperText": "Oh!",
+   "matchScore": 0.667
+  },
+  {
+   "id": "m1_a03_ohh",
+   "file": "audio/vo/m1_a03_ohh.wav",
+   "durationSec": 0.4,
+   "durationFrames": 12,
+   "words": [
+    {
+     "text": "OHHH!",
+     "startSec": 0.04,
+     "endSec": 0.36
+    }
+   ],
+   "whisperText": "Oh!",
+   "matchScore": 0.667
+  },
+  {
+   "id": "m1_k01_dots",
+   "file": "audio/vo/m1_k01_dots.wav",
+   "durationSec": 2.21,
+   "durationFrames": 67,
+   "words": [
+    {
+     "text": "WAIT.",
+     "startSec": 0.04,
+     "endSec": 0.31
+    },
+    {
+     "text": "THOSE",
+     "startSec": 0.7,
+     "endSec": 0.943
+    },
+    {
+     "text": "DOTS...",
+     "startSec": 0.943,
+     "endSec": 1.32
+    },
+    {
+     "text": "SAY",
+     "startSec": 1.6,
+     "endSec": 1.84
+    },
+    {
+     "text": "R4GE!",
+     "startSec": 1.84,
+     "endSec": 2.17
+    }
+   ],
+   "whisperText": "wait, those dots, say rage",
+   "matchScore": 0.95
+  },
+  {
+   "id": "m1_r02_five",
+   "file": "audio/vo/m1_r02_five.wav",
+   "durationSec": 1.68,
+   "durationFrames": 51,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.05,
+     "endSec": 0.45
+    },
+    {
+     "text": "I",
+     "startSec": 0.67,
+     "endSec": 0.779
+    },
+    {
+     "text": "NEED",
+     "startSec": 0.779,
+     "endSec": 1.019
+    },
+    {
+     "text": "FIVE",
+     "startSec": 1.019,
+     "endSec": 1.325,
+     "interpolated": true
+    },
+    {
+     "text": "MORE!",
+     "startSec": 1.325,
+     "endSec": 1.63
+    }
+   ],
+   "whisperText": "Bro, I need 5 more.",
+   "matchScore": 0.828
+  },
+  {
+   "id": "m1_c03_join",
+   "file": "audio/vo/m1_c03_join.wav",
+   "durationSec": 2.8,
+   "durationFrames": 84,
+   "words": [
+    {
+     "text": "THEN",
+     "startSec": 0.01,
+     "endSec": 0.39
+    },
+    {
+     "text": "JOIN",
+     "startSec": 0.73,
+     "endSec": 1.07
+    },
+    {
+     "text": "THE",
+     "startSec": 1.07,
+     "endSec": 1.25
+    },
+    {
+     "text": "GROUP.",
+     "startSec": 1.25,
+     "endSec": 1.51
+    },
+    {
+     "text": "LINK",
+     "startSec": 1.77,
+     "endSec": 2.76
+    },
+    {
+     "text": "IN",
+     "startSec": 1.77,
+     "endSec": 2.76
+    },
+    {
+     "text": "BIO.",
+     "startSec": 1.77,
+     "endSec": 2.76
+    }
+   ],
+   "whisperText": "Then join the group, Linkinbio.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "m1_c04_custom",
+   "file": "audio/vo/m1_c04_custom.wav",
+   "durationSec": 2.31,
+   "durationFrames": 70,
+   "words": [
+    {
+     "text": "FOR",
+     "startSec": 0.03,
+     "endSec": 0.16
+    },
+    {
+     "text": "CUSTOM",
+     "startSec": 0.16,
+     "endSec": 0.52
+    },
+    {
+     "text": "ORDERS,",
+     "startSec": 0.52,
+     "endSec": 0.88
+    },
+    {
+     "text": "MESSAGE",
+     "startSec": 1.07,
+     "endSec": 1.55
+    },
+    {
+     "text": "CLATIC.",
+     "startSec": 1.84,
+     "endSec": 2.27
+    }
+   ],
+   "whisperText": "for custom orders, message, classic.",
+   "matchScore": 0.947
+  }
+ ]
+}

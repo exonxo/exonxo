@@ -1,0 +1,9 @@
+﻿use,position,class,basis
+Buying or owning,"No ban found. The 2.4 GHz radio rules say no licence is needed to ""possess or deal in"" this kind of equipment. Being on sale is not permission to use it on the road.",GREEN,"2.4 GHz licence exemption rules, 2005 (whether they were restated under the 2023 telecom law is not confirmed)"
+"Mounted on the helmet, switched off","No text about fitting one. In West Bengal and Bihar the earphone bans do not depend on the device being on, so it turns on whether a helmet speaker is an earphone.",GREY,West Bengal and Bihar: AMBER
+Group talk (Bluetooth),"Not named. A central regulation bans ""any hand held mobile phone or other communication device""; it is unclear whether ""hand held"" covers both.",AMBER,"Driving Regulations 2017, reg 37(1), 5(3)"
+Mesh talk,The same as group talk. No text separates them.,AMBER,"Driving Regulations 2017, reg 37(1), 5(3)"
+Hands-free calls,"The Act punishes handheld devices only. Maharashtra and Odisha say a rider shall not ""use a mobile phone"" at all. The West Bengal Traffic Police FAQ also answers ""No"", but the rule it cites does not mention phones.",AMBER,Act s.184 Explanation (c); Maharashtra rule 250-A; Odisha rule 164A
+Music,"Music as such is not named. ""Loud music"" and anything that distracts are ruled out by the Driving Regulations, in words written for a vehicle.",AMBER,"Driving Regulations 2017, reg 5(3), 5(6), 5(10)"
+Spoken navigation,"Navigation is the one use of a phone the central rules allow, if it does not disturb concentration. Hearing it through a helmet is not addressed.",AMBER,CMVR rule 165; Driving Regulations reg 37 proviso
+In-ear earphones,"Banned while riding in West Bengal; Bihar bans ""head-phones"". Elsewhere no rule was found, though police in Bengaluru and Hyderabad say they fine it.",RED,RED in West Bengal and Bihar; AMBER or GREY elsewhere. West Bengal rule 218(2); Bihar rule 173(5)

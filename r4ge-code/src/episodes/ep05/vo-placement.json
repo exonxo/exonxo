@@ -1,0 +1,22 @@
+{
+  "e5_r01_what": 8,
+  "e5_c01_smooth": 164,
+  "e5_c02_close": 382,
+  "e5_c03_resist": 563,
+  "e5_c04_when": 759,
+  "e5_c05_light": 911,
+  "e5_c06_rpm": 1133,
+  "e5_c07_mismatch": 1279,
+  "e5_c08_jerk": 1481,
+  "e5_c09_fix": 1556,
+  "e5_c10_steps": 1598,
+  "e5_c11_noise": 2096,
+  "e5_c12_mistakes": 2216,
+  "e5_c13_range": 2400,
+  "e5_c14_practice": 2586,
+  "e5_r02_arre": 2941,
+  "e5_c15_congrats": 2993,
+  "e5_r03_newrider": 3084,
+  "e5_c16_hardest": 3235,
+  "e5_c17_next": 3325
+}

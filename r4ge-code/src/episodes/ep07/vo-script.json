@@ -1,0 +1,398 @@
+{
+ "episode": "ep07",
+ "title": "The Worst Place for a New Rider",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "leader: brisk, authoritative, sarcasm underplayed"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "R15 rider: overconfident, defensive, impatient"
+  },
+  "PLAN": {
+   "speaker": "varun",
+   "pace": 1.0,
+   "note": "Classic rider: deep, protective, short-tempered, dry"
+  },
+  "HUNTER": {
+   "speaker": "dev",
+   "pace": 1.15,
+   "temperature": 0.85,
+   "note": "Newbie: college-kid voice, shrill and excited, nervous, polite"
+  }
+ },
+ "delivery": "Comedy from delivery and pauses. The words under the censor beeps are mild stand-ins and are muted in the final files (scripts/ep07_vo_fx.py).",
+ "beeps": {
+  "e7_p01_sake": {
+   "word": "GOD'S",
+   "at": [
+    0.71,
+    0.98
+   ]
+  },
+  "e7_p02_no": {
+   "word": "IDIOT"
+  }
+ },
+ "lines": [
+  {
+   "id": "e7_c01_who",
+   "who": "CAPTAIN",
+   "scene": "volunteer",
+   "text": "Who's looking after the new guy?",
+   "caption": "WHO'S LOOKING AFTER THE NEW GUY?",
+   "highlight": [
+    "NEW",
+    "GUY?"
+   ]
+  },
+  {
+   "id": "e7_r05_intro",
+   "who": "CHAPRII",
+   "scene": "volunteer",
+   "text": "Everyone, this is Newbie! First group ride.",
+   "caption": "EVERYONE, THIS IS NEWBIE! FIRST GROUP RIDE.",
+   "highlight": [
+    "NEWBIE!"
+   ]
+  },
+  {
+   "id": "e7_h03_sleep",
+   "who": "HUNTER",
+   "scene": "volunteer",
+   "text": "Bhai, I didn't sleep all night!",
+   "caption": "BHAI, I DIDN'T SLEEP ALL NIGHT!",
+   "highlight": [
+    "SLEEP"
+   ]
+  },
+  {
+   "id": "e7_p06_notgood",
+   "who": "PLAN",
+   "scene": "volunteer",
+   "text": "That's not a good thing.",
+   "caption": "THAT'S NOT A GOOD THING.",
+   "highlight": [
+    "NOT"
+   ]
+  },
+  {
+   "id": "e7_r01_leave",
+   "who": "CHAPRII",
+   "scene": "volunteer",
+   "text": "Leave him to me, bro. Just stay behind me.",
+   "caption": "LEAVE HIM TO ME, BRO. JUST STAY BEHIND ME.",
+   "highlight": [
+    "BEHIND",
+    "ME."
+   ]
+  },
+  {
+   "id": "e7_h04_promise",
+   "who": "HUNTER",
+   "scene": "volunteer",
+   "text": "Okay bhai! I will not lose you!",
+   "caption": "OKAY BHAI! I WILL NOT LOSE YOU!",
+   "highlight": [
+    "NOT",
+    "LOSE"
+   ]
+  },
+  {
+   "id": "e7_p01_sake",
+   "who": "PLAN",
+   "scene": "volunteer",
+   "text": "Oh, for God's sake.",
+   "caption": "OH, FOR GOD'S SAKE.",
+   "highlight": [
+    "GOD'S"
+   ]
+  },
+  {
+   "id": "e7_h01_slow",
+   "who": "HUNTER",
+   "scene": "dropped",
+   "text": "Bhai... am I really that slow?",
+   "caption": "BHAI AM I REALLY THAT SLOW?",
+   "highlight": [
+    "SLOW?"
+   ]
+  },
+  {
+   "id": "e7_p02_no",
+   "who": "PLAN",
+   "scene": "dropped",
+   "text": "No. That idiot forgot he was supposed to ride with you. Don't chase him. I'm right behind you.",
+   "caption": "NO. THAT IDIOT FORGOT HE WAS SUPPOSED TO RIDE WITH YOU. DON'T CHASE HIM. I'M RIGHT BEHIND YOU.",
+   "highlight": [
+    "IDIOT",
+    "DON'T",
+    "CHASE"
+   ]
+  },
+  {
+   "id": "e7_c10_buddy",
+   "who": "CAPTAIN",
+   "scene": "excuses",
+   "text": "Where is your buddy?",
+   "caption": "WHERE IS YOUR BUDDY?",
+   "highlight": [
+    "BUDDY?"
+   ]
+  },
+  {
+   "id": "e7_r02_fast",
+   "who": "CHAPRII",
+   "scene": "excuses",
+   "text": "Bhai, I wasn't even going fast!",
+   "caption": "BHAI, I WASN'T EVEN GOING FAST!",
+   "highlight": [
+    "FAST!"
+   ]
+  },
+  {
+   "id": "e7_p03_attention",
+   "who": "PLAN",
+   "scene": "excuses",
+   "text": "Pay attention. This part is specifically for you.",
+   "caption": "PAY ATTENTION. THIS PART IS SPECIFICALLY FOR YOU.",
+   "highlight": [
+    "YOU."
+   ]
+  },
+  {
+   "id": "e7_c02_accordion",
+   "who": "CAPTAIN",
+   "scene": "accordion",
+   "text": "Every rider exits the bend at a different time. The front accelerates first, the gap grows, and riders behind feel pressured to catch up. That's the accordion effect.",
+   "caption": "EVERY RIDER EXITS THE BEND AT A DIFFERENT TIME. THE FRONT ACCELERATES FIRST, THE GAP GROWS, AND RIDERS BEHIND FEEL PRESSURED TO CATCH UP. THAT'S THE ACCORDION EFFECT.",
+   "highlight": [
+    "GAP",
+    "GROWS,",
+    "ACCORDION",
+    "EFFECT."
+   ]
+  },
+  {
+   "id": "e7_h02_sorry",
+   "who": "HUNTER",
+   "scene": "apology",
+   "text": "Sorry, bhai. I slowed everyone down.",
+   "caption": "SORRY, BHAI. I SLOWED EVERYONE DOWN.",
+   "highlight": [
+    "SLOWED"
+   ]
+  },
+  {
+   "id": "e7_p04_nothing",
+   "who": "PLAN",
+   "scene": "apology",
+   "text": "You did nothing wrong. It's a group ride.",
+   "caption": "YOU DID NOTHING WRONG. IT'S A GROUP RIDE.",
+   "highlight": [
+    "GROUP",
+    "RIDE."
+   ]
+  },
+  {
+   "id": "e7_p05_remember",
+   "who": "PLAN",
+   "scene": "apology",
+   "text": "Remember the group part?",
+   "caption": "REMEMBER THE GROUP PART?",
+   "highlight": [
+    "GROUP"
+   ]
+  },
+  {
+   "id": "e7_c03_order",
+   "who": "CAPTAIN",
+   "scene": "fix",
+   "text": "Hunter, behind me. Classic, last. R15, in the middle.",
+   "caption": "HUNTER, BEHIND ME. CLASSIC, LAST. R15, IN THE MIDDLE.",
+   "highlight": [
+    "HUNTER,",
+    "CLASSIC,",
+    "R15,"
+   ]
+  },
+  {
+   "id": "e7_r03_why",
+   "who": "CHAPRII",
+   "scene": "fix",
+   "text": "Why me?",
+   "caption": "WHY ME?",
+   "highlight": [
+    "ME?"
+   ]
+  },
+  {
+   "id": "e7_c04_super",
+   "who": "CAPTAIN",
+   "scene": "fix",
+   "text": "Because apparently, you need supervision.",
+   "caption": "BECAUSE APPARENTLY, YOU NEED SUPERVISION.",
+   "highlight": [
+    "SUPERVISION."
+   ]
+  },
+  {
+   "id": "e7_c05_front",
+   "who": "CAPTAIN",
+   "scene": "rules",
+   "text": "New riders near the front. Set the pace to their ability.",
+   "caption": "NEW RIDERS NEAR THE FRONT. SET THE PACE TO THEIR ABILITY.",
+   "highlight": [
+    "FRONT.",
+    "PACE"
+   ]
+  },
+  {
+   "id": "e7_c06_sweep",
+   "who": "CAPTAIN",
+   "scene": "rules",
+   "text": "Keep an experienced sweep at the back.",
+   "caption": "KEEP AN EXPERIENCED SWEEP AT THE BACK.",
+   "highlight": [
+    "SWEEP",
+    "BACK."
+   ]
+  },
+  {
+   "id": "e7_c07_single",
+   "who": "CAPTAIN",
+   "scene": "rules",
+   "text": "Single file through bends, at least two seconds apart.",
+   "caption": "SINGLE FILE THROUGH BENDS, AT LEAST TWO SECONDS APART.",
+   "highlight": [
+    "SINGLE",
+    "FILE",
+    "TWO",
+    "SECONDS"
+   ]
+  },
+  {
+   "id": "e7_c08_regroup",
+   "who": "CAPTAIN",
+   "scene": "rules",
+   "text": "And if you get separated, don't chase. Regroup at the agreed stop.",
+   "caption": "AND IF YOU GET SEPARATED, DON'T CHASE. REGROUP AT THE AGREED STOP.",
+   "highlight": [
+    "DON'T",
+    "CHASE.",
+    "REGROUP"
+   ]
+  },
+  {
+   "id": "e7_h05_nobody",
+   "who": "HUNTER",
+   "scene": "redemption",
+   "text": "Bhai, nobody left me today!",
+   "caption": "BHAI, NOBODY LEFT ME TODAY!",
+   "highlight": [
+    "NOBODY"
+   ]
+  },
+  {
+   "id": "e7_c09_failed",
+   "who": "CAPTAIN",
+   "scene": "redemption",
+   "text": "If your newest rider has to chase you, you've failed as a group.",
+   "caption": "IF YOUR NEWEST RIDER HAS TO CHASE YOU, YOU'VE FAILED AS A GROUP.",
+   "highlight": [
+    "CHASE",
+    "FAILED"
+   ]
+  },
+  {
+   "id": "e7_r04_faster",
+   "who": "CHAPRII",
+   "scene": "redemption",
+   "text": "Bhai, can we go a little faster?",
+   "caption": "BHAI, CAN WE GO A LITTLE FASTER?",
+   "highlight": [
+    "FASTER?"
+   ]
+  },
+  {
+   "id": "e7_x01_shut",
+   "who": "CAPTAIN",
+   "scene": "redemption",
+   "text": "Shut up!",
+   "caption": "SHUT UP!",
+   "highlight": [
+    "SHUT",
+    "UP!"
+   ]
+  },
+  {
+   "id": "e7_x02_shut",
+   "who": "PLAN",
+   "scene": "redemption",
+   "text": "Shut up!",
+   "caption": "SHUT UP!",
+   "highlight": [
+    "SHUT",
+    "UP!"
+   ],
+   "subtitles": false
+  },
+  {
+   "id": "e7_x03_shut",
+   "who": "HUNTER",
+   "scene": "redemption",
+   "text": "Shut up!",
+   "caption": "SHUT UP!",
+   "highlight": [
+    "SHUT",
+    "UP!"
+   ],
+   "subtitles": false
+  },
+  {
+   "id": "e7_c11_mirrors",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "Keep checking your mirrors.",
+   "caption": "KEEP CHECKING YOUR MIRRORS.",
+   "highlight": [
+    "MIRRORS."
+   ]
+  },
+  {
+   "id": "e7_c12_tell",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "Can't see your buddy? Tell the lead.",
+   "caption": "CAN'T SEE YOUR BUDDY? TELL THE LEAD.",
+   "highlight": [
+    "TELL",
+    "LEAD."
+   ]
+  },
+  {
+   "id": "e7_c13_pull",
+   "who": "CAPTAIN",
+   "scene": "mirror",
+   "text": "The whole crew pulls over, somewhere safe.",
+   "caption": "THE WHOLE CREW PULLS OVER, SOMEWHERE SAFE.",
+   "highlight": [
+    "PULLS",
+    "OVER,",
+    "SAFE."
+   ]
+  }
+ ]
+}

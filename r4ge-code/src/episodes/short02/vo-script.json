@@ -1,0 +1,161 @@
+{
+ "episode": "short02",
+ "title": "How to stop fast",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "instructor/host: energetic, expressive Indian English, clear on the teaching words, witty"
+  },
+  "CHAPRII": {
+   "speaker": "vijay",
+   "pace": 1.2,
+   "note": "The Chaprii: young, overconfident (widest pitch swing)"
+  }
+ },
+ "delivery": "Captain: direct, energetic, short punchy lines. R15 rider: overconfident, quick.",
+ "lines": [
+  {
+   "id": "s2_c01_ahead",
+   "who": "CAPTAIN",
+   "scene": 1,
+   "text": "The car ahead brakes hard. What do you do first?",
+   "caption": "THE CAR AHEAD BRAKES HARD. WHAT DO YOU DO FIRST?",
+   "highlight": [
+    "FIRST?"
+   ]
+  },
+  {
+   "id": "s2_r01_grab",
+   "who": "CHAPRII",
+   "scene": 2,
+   "text": "Grab the front brake, bro!",
+   "caption": "GRAB THE FRONT BRAKE, BRO!",
+   "highlight": [
+    "GRAB"
+   ]
+  },
+  {
+   "id": "s2_c02_lock",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "No! Without ABS, your front wheel can lock.",
+   "caption": "NO! WITHOUT ABS, YOUR FRONT WHEEL CAN LOCK.",
+   "highlight": [
+    "LOCK."
+   ]
+  },
+  {
+   "id": "s2_c02b_lift",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "Even with ABS, your rear wheel can lift.",
+   "caption": "EVEN WITH ABS, YOUR REAR WHEEL CAN LIFT.",
+   "highlight": [
+    "LIFT."
+   ]
+  },
+  {
+   "id": "s2_c02c_weight",
+   "who": "CAPTAIN",
+   "scene": 2,
+   "text": "And your weight gets thrown forward.",
+   "caption": "AND YOUR WEIGHT GETS THROWN FORWARD.",
+   "highlight": [
+    "FORWARD."
+   ]
+  },
+  {
+   "id": "s2_c03_throttle",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Do this instead. Throttle off.",
+   "caption": "DO THIS INSTEAD. THROTTLE OFF.",
+   "highlight": [
+    "THROTTLE",
+    "OFF."
+   ]
+  },
+  {
+   "id": "s2_c04_both",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Both brakes. Squeeze quickly, then press harder.",
+   "caption": "BOTH BRAKES. SQUEEZE QUICKLY, THEN PRESS HARDER.",
+   "highlight": [
+    "BOTH",
+    "BRAKES."
+   ]
+  },
+  {
+   "id": "s2_c05_clutch",
+   "who": "CAPTAIN",
+   "scene": 3,
+   "text": "Clutch in, while you're braking.",
+   "caption": "CLUTCH IN, WHILE YOU'RE BRAKING.",
+   "highlight": [
+    "CLUTCH",
+    "IN,"
+   ]
+  },
+  {
+   "id": "s2_c06_body",
+   "who": "CAPTAIN",
+   "scene": 4,
+   "text": "Eyes up. Knees on the tank. Keep the bike straight.",
+   "caption": "EYES UP. KNEES ON THE TANK. KEEP THE BIKE STRAIGHT.",
+   "highlight": [
+    "STRAIGHT."
+   ]
+  },
+  {
+   "id": "s2_c07_follow",
+   "who": "CAPTAIN",
+   "scene": 5,
+   "text": "Follow, because next is what ABS can't do.",
+   "caption": "FOLLOW, BECAUSE NEXT IS WHAT ABS CAN'T DO.",
+   "highlight": [
+    "FOLLOW,"
+   ]
+  },
+  {
+   "id": "s2_c08_watch",
+   "who": "CAPTAIN",
+   "scene": 6,
+   "text": "Now watch it all together. One smooth stop.",
+   "caption": "NOW WATCH IT ALL TOGETHER. ONE SMOOTH STOP.",
+   "highlight": [
+    "TOGETHER."
+   ]
+  },
+  {
+   "id": "s2_c09_practice",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Practise it slowly, in an empty, safe area.",
+   "caption": "PRACTISE IT SLOWLY, IN AN EMPTY, SAFE AREA.",
+   "highlight": [
+    "SLOWLY,"
+   ]
+  },
+  {
+   "id": "s2_c10_save",
+   "who": "CAPTAIN",
+   "scene": 7,
+   "text": "Save this, and send it to a new rider.",
+   "caption": "SAVE THIS, AND SEND IT TO A NEW RIDER.",
+   "highlight": [
+    "SAVE"
+   ]
+  }
+ ]
+}

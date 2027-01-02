@@ -1,0 +1,1280 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "e3_p01_notadv",
+   "file": "audio/vo/e3_p01_notadv.wav",
+   "durationSec": 4.74,
+   "durationFrames": 143,
+   "words": [
+    {
+     "text": "BHAI,",
+     "startSec": 0.01,
+     "endSec": 0.46
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.89,
+     "endSec": 1.159
+    },
+    {
+     "text": "IS",
+     "startSec": 1.159,
+     "endSec": 1.345
+    },
+    {
+     "text": "NOT",
+     "startSec": 1.345,
+     "endSec": 1.614
+    },
+    {
+     "text": "AN",
+     "startSec": 1.614,
+     "endSec": 1.82
+    },
+    {
+     "text": "ADV.",
+     "startSec": 1.82,
+     "endSec": 2.42
+    },
+    {
+     "text": "I'M",
+     "startSec": 2.83,
+     "endSec": 3.173
+    },
+    {
+     "text": "NOT",
+     "startSec": 3.173,
+     "endSec": 3.44
+    },
+    {
+     "text": "TAKING",
+     "startSec": 3.55,
+     "endSec": 3.881
+    },
+    {
+     "text": "IT",
+     "startSec": 3.881,
+     "endSec": 4.135
+    },
+    {
+     "text": "IN",
+     "startSec": 4.135,
+     "endSec": 4.369
+    },
+    {
+     "text": "THERE.",
+     "startSec": 4.369,
+     "endSec": 4.7
+    }
+   ],
+   "whisperText": "Bye. This is not an ADV. I am not taking it in there.",
+   "matchScore": 0.921
+  },
+  {
+   "id": "e3_k01_heavy",
+   "file": "audio/vo/e3_k01_heavy.wav",
+   "durationSec": 2.09,
+   "durationFrames": 63,
+   "words": [
+    {
+     "text": "WAIT\u2026",
+     "startSec": 0.04,
+     "endSec": 0.41
+    },
+    {
+     "text": "WHY",
+     "startSec": 0.64,
+     "endSec": 0.841
+    },
+    {
+     "text": "IS",
+     "startSec": 0.841,
+     "endSec": 0.961
+    },
+    {
+     "text": "IT",
+     "startSec": 0.961,
+     "endSec": 1.081
+    },
+    {
+     "text": "SO",
+     "startSec": 1.081,
+     "endSec": 1.194
+    },
+    {
+     "text": "HEAVY",
+     "startSec": 1.194,
+     "endSec": 1.38
+    },
+    {
+     "text": "WHEN",
+     "startSec": 1.38,
+     "endSec": 1.62
+    },
+    {
+     "text": "IT'S",
+     "startSec": 1.62,
+     "endSec": 1.8
+    },
+    {
+     "text": "SLOW?",
+     "startSec": 1.8,
+     "endSec": 2.04
+    }
+   ],
+   "whisperText": "Wait, why is it so heavy when it's slow?",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c01_see",
+   "file": "audio/vo/e3_c01_see.wav",
+   "durationSec": 4.23,
+   "durationFrames": 127,
+   "words": [
+    {
+     "text": "SEE",
+     "startSec": 0.01,
+     "endSec": 0.173
+    },
+    {
+     "text": "THAT?",
+     "startSec": 0.173,
+     "endSec": 0.53
+    },
+    {
+     "text": "BUYING",
+     "startSec": 0.7,
+     "endSec": 1.008
+    },
+    {
+     "text": "AN",
+     "startSec": 1.008,
+     "endSec": 1.185
+    },
+    {
+     "text": "ADVENTURE",
+     "startSec": 1.185,
+     "endSec": 1.669
+    },
+    {
+     "text": "BIKE",
+     "startSec": 1.669,
+     "endSec": 1.977
+    },
+    {
+     "text": "DOESN'T",
+     "startSec": 1.977,
+     "endSec": 2.467
+    },
+    {
+     "text": "COME",
+     "startSec": 2.467,
+     "endSec": 2.707
+    },
+    {
+     "text": "WITH",
+     "startSec": 2.707,
+     "endSec": 2.947
+    },
+    {
+     "text": "ADVENTURE",
+     "startSec": 2.947,
+     "endSec": 3.446
+    },
+    {
+     "text": "RIDING",
+     "startSec": 3.446,
+     "endSec": 3.806
+    },
+    {
+     "text": "SKILLS.",
+     "startSec": 3.806,
+     "endSec": 4.18
+    }
+   ],
+   "whisperText": "See that? Buying an adventure bike does not come with adventure riding skills.",
+   "matchScore": 0.992
+  },
+  {
+   "id": "e3_c02_start",
+   "file": "audio/vo/e3_c02_start.wav",
+   "durationSec": 1.47,
+   "durationFrames": 45,
+   "words": [
+    {
+     "text": "LET'S",
+     "startSec": 0.01,
+     "endSec": 0.09
+    },
+    {
+     "text": "START",
+     "startSec": 0.09,
+     "endSec": 0.38
+    },
+    {
+     "text": "WITH",
+     "startSec": 0.38,
+     "endSec": 0.553
+    },
+    {
+     "text": "THE",
+     "startSec": 0.553,
+     "endSec": 0.733
+    },
+    {
+     "text": "BIKE",
+     "startSec": 0.733,
+     "endSec": 0.913
+    },
+    {
+     "text": "YOU'VE",
+     "startSec": 0.913,
+     "endSec": 1.213
+    },
+    {
+     "text": "GOT.",
+     "startSec": 1.213,
+     "endSec": 1.42
+    }
+   ],
+   "whisperText": "Let's start with the bike you have got.",
+   "matchScore": 0.966
+  },
+  {
+   "id": "e3_p02_classic",
+   "file": "audio/vo/e3_p02_classic.wav",
+   "durationSec": 2.13,
+   "durationFrames": 64,
+   "words": [
+    {
+     "text": "SO\u2026",
+     "startSec": 0.01,
+     "endSec": 0.186
+    },
+    {
+     "text": "MY",
+     "startSec": 0.186,
+     "endSec": 0.45
+    },
+    {
+     "text": "CLASSIC",
+     "startSec": 0.45,
+     "endSec": 0.877
+    },
+    {
+     "text": "CAN",
+     "startSec": 0.877,
+     "endSec": 1.057
+    },
+    {
+     "text": "ACTUALLY",
+     "startSec": 1.057,
+     "endSec": 1.507
+    },
+    {
+     "text": "DO",
+     "startSec": 1.507,
+     "endSec": 1.816
+    },
+    {
+     "text": "THIS?",
+     "startSec": 1.816,
+     "endSec": 2.08
+    }
+   ],
+   "whisperText": "So my classic can actually do this.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c03_basics",
+   "file": "audio/vo/e3_c03_basics.wav",
+   "durationSec": 7.15,
+   "durationFrames": 215,
+   "words": [
+    {
+     "text": "YOU",
+     "startSec": 0.04,
+     "endSec": 0.157
+    },
+    {
+     "text": "DON'T",
+     "startSec": 0.157,
+     "endSec": 0.397
+    },
+    {
+     "text": "NEED",
+     "startSec": 0.397,
+     "endSec": 0.637
+    },
+    {
+     "text": "MODIFICATIONS",
+     "startSec": 0.637,
+     "endSec": 1.087
+    },
+    {
+     "text": "TO",
+     "startSec": 1.087,
+     "endSec": 1.207
+    },
+    {
+     "text": "LEARN",
+     "startSec": 1.207,
+     "endSec": 1.507
+    },
+    {
+     "text": "THE",
+     "startSec": 1.507,
+     "endSec": 1.674
+    },
+    {
+     "text": "BASICS.",
+     "startSec": 1.674,
+     "endSec": 1.995
+    },
+    {
+     "text": "BUT",
+     "startSec": 1.995,
+     "endSec": 2.53
+    },
+    {
+     "text": "UNDERSTAND",
+     "startSec": 2.84,
+     "endSec": 3.5
+    },
+    {
+     "text": "YOUR",
+     "startSec": 3.5,
+     "endSec": 3.765
+    },
+    {
+     "text": "TYRES,",
+     "startSec": 3.765,
+     "endSec": 4.24
+    },
+    {
+     "text": "GROUND",
+     "startSec": 4.62,
+     "endSec": 4.67
+    },
+    {
+     "text": "CLEARANCE",
+     "startSec": 4.7,
+     "endSec": 4.963
+    },
+    {
+     "text": "AND",
+     "startSec": 4.963,
+     "endSec": 5.54
+    },
+    {
+     "text": "YOUR",
+     "startSec": 5.86,
+     "endSec": 6.134
+    },
+    {
+     "text": "BIKE'S",
+     "startSec": 6.134,
+     "endSec": 6.75
+    },
+    {
+     "text": "LIMITS.",
+     "startSec": 6.75,
+     "endSec": 7.11
+    }
+   ],
+   "whisperText": "You do not need modifications to learn the basics but understand your tires, ground clearance and your bike's limits.",
+   "matchScore": 0.984
+  },
+  {
+   "id": "e3_c04_gearup",
+   "file": "audio/vo/e3_c04_gearup.wav",
+   "durationSec": 5.58,
+   "durationFrames": 168,
+   "words": [
+    {
+     "text": "WEAR",
+     "startSec": 0.01,
+     "endSec": 0.284
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.284,
+     "endSec": 0.524
+    },
+    {
+     "text": "RIDING",
+     "startSec": 0.524,
+     "endSec": 0.884
+    },
+    {
+     "text": "GEAR.",
+     "startSec": 0.884,
+     "endSec": 1.27
+    },
+    {
+     "text": "FIND",
+     "startSec": 1.54,
+     "endSec": 1.771
+    },
+    {
+     "text": "A",
+     "startSec": 1.771,
+     "endSec": 1.878
+    },
+    {
+     "text": "SAFE",
+     "startSec": 1.878,
+     "endSec": 2.118
+    },
+    {
+     "text": "PRACTICE",
+     "startSec": 2.118,
+     "endSec": 2.568
+    },
+    {
+     "text": "AREA.",
+     "startSec": 2.568,
+     "endSec": 3.05
+    },
+    {
+     "text": "START",
+     "startSec": 3.32,
+     "endSec": 3.567
+    },
+    {
+     "text": "ON",
+     "startSec": 3.567,
+     "endSec": 3.838
+    },
+    {
+     "text": "FIRM,",
+     "startSec": 3.838,
+     "endSec": 4.38
+    },
+    {
+     "text": "FLAT",
+     "startSec": 4.56,
+     "endSec": 4.7
+    },
+    {
+     "text": "GROUND.",
+     "startSec": 4.7,
+     "endSec": 5.54
+    }
+   ],
+   "whisperText": "Wear your riding gear. Find a safe practice area. Start on firm, flat ground.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c05_body",
+   "file": "audio/vo/e3_c05_body.wav",
+   "durationSec": 11.07,
+   "durationFrames": 333,
+   "words": [
+    {
+     "text": "RELAX",
+     "startSec": 0.04,
+     "endSec": 0.397
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.397,
+     "endSec": 0.643
+    },
+    {
+     "text": "ARMS",
+     "startSec": 0.643,
+     "endSec": 1.0
+    },
+    {
+     "text": "AND",
+     "startSec": 1.18,
+     "endSec": 1.443
+    },
+    {
+     "text": "LOOK",
+     "startSec": 1.443,
+     "endSec": 1.683
+    },
+    {
+     "text": "AHEAD.",
+     "startSec": 1.683,
+     "endSec": 1.98
+    },
+    {
+     "text": "SIT",
+     "startSec": 2.46,
+     "endSec": 2.531
+    },
+    {
+     "text": "COMFORTABLY",
+     "startSec": 2.531,
+     "endSec": 3.19
+    },
+    {
+     "text": "ON",
+     "startSec": 3.19,
+     "endSec": 3.661
+    },
+    {
+     "text": "SMOOTH",
+     "startSec": 3.661,
+     "endSec": 4.203
+    },
+    {
+     "text": "TERRAIN.",
+     "startSec": 4.203,
+     "endSec": 4.65
+    },
+    {
+     "text": "IF",
+     "startSec": 5.07,
+     "endSec": 5.15
+    },
+    {
+     "text": "YOUR",
+     "startSec": 5.15,
+     "endSec": 5.278
+    },
+    {
+     "text": "BIKE",
+     "startSec": 5.278,
+     "endSec": 5.424
+    },
+    {
+     "text": "ALLOWS",
+     "startSec": 5.424,
+     "endSec": 5.784
+    },
+    {
+     "text": "IT,",
+     "startSec": 5.784,
+     "endSec": 6.04
+    },
+    {
+     "text": "STAND",
+     "startSec": 6.39,
+     "endSec": 6.661
+    },
+    {
+     "text": "ON",
+     "startSec": 6.661,
+     "endSec": 6.91
+    },
+    {
+     "text": "THE",
+     "startSec": 6.91,
+     "endSec": 7.091
+    },
+    {
+     "text": "PEGS",
+     "startSec": 7.091,
+     "endSec": 7.52
+    },
+    {
+     "text": "OVER",
+     "startSec": 7.63,
+     "endSec": 7.95
+    },
+    {
+     "text": "UNEVEN",
+     "startSec": 8.03,
+     "endSec": 8.449
+    },
+    {
+     "text": "GROUND,",
+     "startSec": 8.449,
+     "endSec": 8.85
+    },
+    {
+     "text": "WITH",
+     "startSec": 9.2,
+     "endSec": 9.601
+    },
+    {
+     "text": "YOUR",
+     "startSec": 9.601,
+     "endSec": 9.841
+    },
+    {
+     "text": "KNEES",
+     "startSec": 9.841,
+     "endSec": 10.153
+    },
+    {
+     "text": "AND",
+     "startSec": 10.153,
+     "endSec": 10.365
+    },
+    {
+     "text": "ELBOWS",
+     "startSec": 10.365,
+     "endSec": 10.725
+    },
+    {
+     "text": "BENT.",
+     "startSec": 10.725,
+     "endSec": 11.02
+    }
+   ],
+   "whisperText": "Relax your arms and look ahead. Sit comfortably on smooth terrain. If your bike allows it, stand on the pegs over uneven ground with your knees and elbows bent.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c06_slow",
+   "file": "audio/vo/e3_c06_slow.wav",
+   "durationSec": 8.22,
+   "durationFrames": 247,
+   "words": [
+    {
+     "text": "FIRST,",
+     "startSec": 0.07,
+     "endSec": 0.41
+    },
+    {
+     "text": "RIDE",
+     "startSec": 0.78,
+     "endSec": 0.849
+    },
+    {
+     "text": "SLOWLY",
+     "startSec": 0.849,
+     "endSec": 1.335
+    },
+    {
+     "text": "IN",
+     "startSec": 1.335,
+     "endSec": 1.705
+    },
+    {
+     "text": "A",
+     "startSec": 1.705,
+     "endSec": 1.785
+    },
+    {
+     "text": "STRAIGHT",
+     "startSec": 1.785,
+     "endSec": 2.098
+    },
+    {
+     "text": "LINE.",
+     "startSec": 2.098,
+     "endSec": 2.63
+    },
+    {
+     "text": "USE",
+     "startSec": 3.06,
+     "endSec": 3.14
+    },
+    {
+     "text": "GENTLE",
+     "startSec": 3.14,
+     "endSec": 3.465
+    },
+    {
+     "text": "THROTTLE",
+     "startSec": 3.465,
+     "endSec": 3.915
+    },
+    {
+     "text": "AND",
+     "startSec": 3.915,
+     "endSec": 4.41
+    },
+    {
+     "text": "THE",
+     "startSec": 4.7,
+     "endSec": 4.793
+    },
+    {
+     "text": "CLUTCH'S",
+     "startSec": 4.793,
+     "endSec": 5.213
+    },
+    {
+     "text": "FRICTION",
+     "startSec": 5.213,
+     "endSec": 5.663
+    },
+    {
+     "text": "ZONE.",
+     "startSec": 5.663,
+     "endSec": 6.12
+    },
+    {
+     "text": "NO",
+     "startSec": 6.76,
+     "endSec": 7.121
+    },
+    {
+     "text": "SUDDEN",
+     "startSec": 7.121,
+     "endSec": 7.626
+    },
+    {
+     "text": "INPUTS.",
+     "startSec": 7.626,
+     "endSec": 8.18
+    }
+   ],
+   "whisperText": "First, ride slowly in a straight line, use gentle throttle and the clutch's friction zone, no sudden inputs.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c07_eights",
+   "file": "audio/vo/e3_c07_eights.wav",
+   "durationSec": 6.59,
+   "durationFrames": 198,
+   "words": [
+    {
+     "text": "NEXT,",
+     "startSec": 0.01,
+     "endSec": 0.42
+    },
+    {
+     "text": "WIDE",
+     "startSec": 0.74,
+     "endSec": 0.96
+    },
+    {
+     "text": "FIGURE",
+     "startSec": 0.96,
+     "endSec": 1.32
+    },
+    {
+     "text": "EIGHTS.",
+     "startSec": 1.32,
+     "endSec": 1.94
+    },
+    {
+     "text": "SLOW",
+     "startSec": 2.14,
+     "endSec": 2.211
+    },
+    {
+     "text": "DOWN",
+     "startSec": 2.197,
+     "endSec": 2.623
+    },
+    {
+     "text": "BEFORE",
+     "startSec": 2.623,
+     "endSec": 3.049
+    },
+    {
+     "text": "TURNING",
+     "startSec": 3.049,
+     "endSec": 3.56
+    },
+    {
+     "text": "AND",
+     "startSec": 3.79,
+     "endSec": 3.93
+    },
+    {
+     "text": "LOOK",
+     "startSec": 3.93,
+     "endSec": 4.17
+    },
+    {
+     "text": "THROUGH",
+     "startSec": 4.32,
+     "endSec": 4.55
+    },
+    {
+     "text": "THE",
+     "startSec": 4.55,
+     "endSec": 4.73
+    },
+    {
+     "text": "CORNER,",
+     "startSec": 4.73,
+     "endSec": 5.09
+    },
+    {
+     "text": "NOT",
+     "startSec": 5.32,
+     "endSec": 5.607
+    },
+    {
+     "text": "AT",
+     "startSec": 5.607,
+     "endSec": 6.014
+    },
+    {
+     "text": "THE",
+     "startSec": 6.014,
+     "endSec": 6.205
+    },
+    {
+     "text": "CONE.",
+     "startSec": 6.205,
+     "endSec": 6.54
+    }
+   ],
+   "whisperText": "Next, wide figure 8s, slow down before turning and look through the corner, not at the cone.",
+   "matchScore": 0.959
+  },
+  {
+   "id": "e3_c08_located",
+   "file": "audio/vo/e3_c08_located.wav",
+   "durationSec": 2.88,
+   "durationFrames": 87,
+   "words": [
+    {
+     "text": "EXCELLENT.",
+     "startSec": 0.03,
+     "endSec": 0.58
+    },
+    {
+     "text": "YOU'VE",
+     "startSec": 0.83,
+     "endSec": 1.193
+    },
+    {
+     "text": "SUCCESSFULLY",
+     "startSec": 1.193,
+     "endSec": 1.643
+    },
+    {
+     "text": "LOCATED",
+     "startSec": 1.643,
+     "endSec": 2.37
+    },
+    {
+     "text": "THE",
+     "startSec": 2.37,
+     "endSec": 2.6
+    },
+    {
+     "text": "CONE.",
+     "startSec": 2.6,
+     "endSec": 2.84
+    }
+   ],
+   "whisperText": "Excellent. You have successfully located the cone.",
+   "matchScore": 0.976
+  },
+  {
+   "id": "e3_k02_moved",
+   "file": "audio/vo/e3_k02_moved.wav",
+   "durationSec": 1.41,
+   "durationFrames": 43,
+   "words": [
+    {
+     "text": "THE",
+     "startSec": 0.04,
+     "endSec": 0.279
+    },
+    {
+     "text": "CONE",
+     "startSec": 0.279,
+     "endSec": 0.545
+    },
+    {
+     "text": "MOVED,",
+     "startSec": 0.545,
+     "endSec": 1.024
+    },
+    {
+     "text": "BRO.",
+     "startSec": 1.024,
+     "endSec": 1.37
+    }
+   ],
+   "whisperText": "The cone moved bro.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c09_brake",
+   "file": "audio/vo/e3_c09_brake.wav",
+   "durationSec": 9.67,
+   "durationFrames": 291,
+   "words": [
+    {
+     "text": "FINALLY,",
+     "startSec": 0.05,
+     "endSec": 0.46
+    },
+    {
+     "text": "PRACTISE",
+     "startSec": 0.84,
+     "endSec": 1.13
+    },
+    {
+     "text": "CONTROLLED",
+     "startSec": 1.13,
+     "endSec": 1.733
+    },
+    {
+     "text": "STOPS.",
+     "startSec": 1.733,
+     "endSec": 2.38
+    },
+    {
+     "text": "STAY",
+     "startSec": 2.62,
+     "endSec": 2.727
+    },
+    {
+     "text": "UPRIGHT",
+     "startSec": 2.727,
+     "endSec": 3.147
+    },
+    {
+     "text": "AND",
+     "startSec": 3.147,
+     "endSec": 3.53
+    },
+    {
+     "text": "APPLY",
+     "startSec": 3.76,
+     "endSec": 4.151
+    },
+    {
+     "text": "BOTH",
+     "startSec": 4.151,
+     "endSec": 4.656
+    },
+    {
+     "text": "BRAKES",
+     "startSec": 4.656,
+     "endSec": 5.07
+    },
+    {
+     "text": "PROGRESSIVELY.",
+     "startSec": 5.17,
+     "endSec": 5.76
+    },
+    {
+     "text": "LOOSE",
+     "startSec": 6.04,
+     "endSec": 6.12
+    },
+    {
+     "text": "SURFACES",
+     "startSec": 6.12,
+     "endSec": 6.558
+    },
+    {
+     "text": "HAVE",
+     "startSec": 6.558,
+     "endSec": 6.993
+    },
+    {
+     "text": "LESS",
+     "startSec": 6.993,
+     "endSec": 7.247
+    },
+    {
+     "text": "PREDICTABLE",
+     "startSec": 7.247,
+     "endSec": 7.697
+    },
+    {
+     "text": "GRIP,",
+     "startSec": 7.697,
+     "endSec": 8.07
+    },
+    {
+     "text": "SO",
+     "startSec": 8.36,
+     "endSec": 8.476
+    },
+    {
+     "text": "AVOID",
+     "startSec": 8.476,
+     "endSec": 8.823
+    },
+    {
+     "text": "SUDDEN",
+     "startSec": 8.823,
+     "endSec": 9.19
+    },
+    {
+     "text": "BRAKING.",
+     "startSec": 9.19,
+     "endSec": 9.61
+    }
+   ],
+   "whisperText": "Finally, practice controlled stops. Stay upright and apply both brakes progressively. Loose surfaces have less predictable grip, so avoid sudden braking.",
+   "matchScore": 0.992
+  },
+  {
+   "id": "e3_c10_read",
+   "file": "audio/vo/e3_c10_read.wav",
+   "durationSec": 9.39,
+   "durationFrames": 282,
+   "words": [
+    {
+     "text": "BEFORE",
+     "startSec": 0.01,
+     "endSec": 0.341
+    },
+    {
+     "text": "ENTERING",
+     "startSec": 0.341,
+     "endSec": 0.791
+    },
+    {
+     "text": "A",
+     "startSec": 0.791,
+     "endSec": 0.986
+    },
+    {
+     "text": "TRAIL,",
+     "startSec": 0.986,
+     "endSec": 1.29
+    },
+    {
+     "text": "LOOK",
+     "startSec": 1.63,
+     "endSec": 1.89
+    },
+    {
+     "text": "AHEAD.",
+     "startSec": 1.97,
+     "endSec": 2.28
+    },
+    {
+     "text": "SPOT",
+     "startSec": 2.53,
+     "endSec": 2.741
+    },
+    {
+     "text": "LOOSE",
+     "startSec": 2.741,
+     "endSec": 3.093
+    },
+    {
+     "text": "ROCKS,",
+     "startSec": 3.093,
+     "endSec": 3.68
+    },
+    {
+     "text": "RUTS",
+     "startSec": 3.93,
+     "endSec": 4.38
+    },
+    {
+     "text": "AND",
+     "startSec": 4.6,
+     "endSec": 4.89
+    },
+    {
+     "text": "DEEP",
+     "startSec": 4.89,
+     "endSec": 5.13
+    },
+    {
+     "text": "PATCHES.",
+     "startSec": 5.13,
+     "endSec": 5.55
+    },
+    {
+     "text": "PICK",
+     "startSec": 5.79,
+     "endSec": 5.899
+    },
+    {
+     "text": "THE",
+     "startSec": 5.899,
+     "endSec": 6.096
+    },
+    {
+     "text": "EASIER,",
+     "startSec": 6.096,
+     "endSec": 6.556
+    },
+    {
+     "text": "FIRMER",
+     "startSec": 6.556,
+     "endSec": 7.104
+    },
+    {
+     "text": "LINE",
+     "startSec": 7.104,
+     "endSec": 7.41
+    },
+    {
+     "text": "INSTEAD",
+     "startSec": 7.72,
+     "endSec": 8.298
+    },
+    {
+     "text": "OF",
+     "startSec": 8.298,
+     "endSec": 8.418
+    },
+    {
+     "text": "STARING",
+     "startSec": 8.418,
+     "endSec": 8.753
+    },
+    {
+     "text": "AT",
+     "startSec": 8.753,
+     "endSec": 8.873
+    },
+    {
+     "text": "THE",
+     "startSec": 8.873,
+     "endSec": 9.053
+    },
+    {
+     "text": "OBSTACLE.",
+     "startSec": 9.053,
+     "endSec": 9.35
+    }
+   ],
+   "whisperText": "Before entering a trail, look ahead, spot loose rocks, ruts and deep patches. Pick the easier firmer line instead of staring at the obstacle.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_c11_unsure",
+   "file": "audio/vo/e3_c11_unsure.wav",
+   "durationSec": 3.06,
+   "durationFrames": 92,
+   "words": [
+    {
+     "text": "IF",
+     "startSec": 0.03,
+     "endSec": 0.197
+    },
+    {
+     "text": "YOU'RE",
+     "startSec": 0.197,
+     "endSec": 0.497
+    },
+    {
+     "text": "UNSURE,",
+     "startSec": 0.497,
+     "endSec": 0.94
+    },
+    {
+     "text": "STOP",
+     "startSec": 1.13,
+     "endSec": 1.275
+    },
+    {
+     "text": "SAFELY",
+     "startSec": 1.275,
+     "endSec": 2.09
+    },
+    {
+     "text": "AND",
+     "startSec": 2.32,
+     "endSec": 2.485
+    },
+    {
+     "text": "ASSESS",
+     "startSec": 2.485,
+     "endSec": 2.845
+    },
+    {
+     "text": "IT.",
+     "startSec": 2.845,
+     "endSec": 3.02
+    }
+   ],
+   "whisperText": "If you are unsure, stop safely and assess it.",
+   "matchScore": 0.986
+  },
+  {
+   "id": "e3_p03_arre",
+   "file": "audio/vo/e3_p03_arre.wav",
+   "durationSec": 2.38,
+   "durationFrames": 72,
+   "words": [
+    {
+     "text": "ARRE!",
+     "startSec": 0.01,
+     "endSec": 0.43
+    },
+    {
+     "text": "THAT",
+     "startSec": 0.63,
+     "endSec": 0.993
+    },
+    {
+     "text": "WASN'T",
+     "startSec": 0.993,
+     "endSec": 1.64
+    },
+    {
+     "text": "SO",
+     "startSec": 1.64,
+     "endSec": 1.89
+    },
+    {
+     "text": "DIFFICULT.",
+     "startSec": 1.89,
+     "endSec": 2.34
+    }
+   ],
+   "whisperText": "Aye, that was not so difficult.",
+   "matchScore": 0.917
+  },
+  {
+   "id": "e3_c12_better",
+   "file": "audio/vo/e3_c12_better.wav",
+   "durationSec": 1.94,
+   "durationFrames": 59,
+   "words": [
+    {
+     "text": "SAME",
+     "startSec": 0.02,
+     "endSec": 0.407
+    },
+    {
+     "text": "MOTORCYCLE.",
+     "startSec": 0.407,
+     "endSec": 0.94
+    },
+    {
+     "text": "BETTER",
+     "startSec": 1.21,
+     "endSec": 1.543
+    },
+    {
+     "text": "RIDER.",
+     "startSec": 1.543,
+     "endSec": 1.9
+    }
+   ],
+   "whisperText": "Same motorcycle, better rider.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "e3_k03_hold",
+   "file": "audio/vo/e3_k03_hold.wav",
+   "durationSec": 1.66,
+   "durationFrames": 50,
+   "words": [
+    {
+     "text": "HOLD",
+     "startSec": 0.04,
+     "endSec": 0.325
+    },
+    {
+     "text": "THAT!",
+     "startSec": 0.325,
+     "endSec": 0.67
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.93,
+     "endSec": 1.31
+    },
+    {
+     "text": "PHOTO!",
+     "startSec": 1.31,
+     "endSec": 1.61
+    }
+   ],
+   "whisperText": "Hold that one photo",
+   "matchScore": 1.0
+  }
+ ]
+}

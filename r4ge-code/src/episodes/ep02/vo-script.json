@@ -1,0 +1,360 @@
+{
+  "episode": "ep02",
+  "title": "Every Riding Group Has These 5 Guys",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 1.15,
+    "temperature": 0.7,
+    "sampleRate": 48000
+  },
+  "cast": {
+    "CAPTAIN": {
+      "speaker": "aditya",
+      "pace": 1.15,
+      "note": "narrator; energetic, sarcastic, losing patience"
+    },
+    "LATIF": {
+      "speaker": "ashutosh",
+      "pace": 0.9,
+      "note": "The Late Latif: relaxed, unbothered, sleepy (flattest voice of the cast)"
+    },
+    "CHAPRII": {
+      "speaker": "vijay",
+      "pace": 1.2,
+      "note": "The Chaprii: young, overconfident (widest pitch swing)"
+    },
+    "CREATOR": {
+      "speaker": "sunny",
+      "pace": 1.15,
+      "note": "The Content Creator: excited, obsessive"
+    },
+    "PLAN": {
+      "speaker": "varun",
+      "pace": 1.0,
+      "note": "The Man With a Plan: mature, calm, deepest voice; Bengali when irritated"
+    },
+    "NOMAD": {
+      "speaker": "kabir",
+      "pace": 0.92,
+      "note": "The Nicotine Nomad: laid-back, almost innocent"
+    }
+  },
+  "delivery": "Captain narrates in energetic Indian English; the crew interrupts. Bengali lines are generated with language bn-IN from Bengali script (same speaker as the character's English lines) for correct pronunciation. Swear words are never spoken: a censor beep sits where they would be (sound map).",
+  "lines": [
+    {
+      "id": "e2_c01_plan",
+      "who": "CAPTAIN",
+      "scene": 1,
+      "text": "A perfectly planned Sunday ride. What could possibly go wrong?",
+      "caption": "A PERFECTLY PLANNED SUNDAY RIDE. WHAT COULD POSSIBLY GO WRONG?",
+      "highlight": [
+        "WRONG?"
+      ]
+    },
+    {
+      "id": "e2_l01_almost",
+      "who": "LATIF",
+      "scene": 2,
+      "text": "Almost there, bro.",
+      "caption": "ALMOST THERE, BRO.",
+      "highlight": []
+    },
+    {
+      "id": "e2_c02_legend",
+      "who": "CAPTAIN",
+      "scene": 2,
+      "text": "Reporting time, six. Departure time, seven. All thanks to this absolute legend.",
+      "caption": "REPORTING TIME, SIX. DEPARTURE TIME, SEVEN. ALL THANKS TO THIS ABSOLUTE LEGEND.",
+      "highlight": [
+        "SEVEN.",
+        "LEGEND."
+      ]
+    },
+    {
+      "id": "e2_l02_chalo",
+      "who": "LATIF",
+      "scene": 2,
+      "text": "Chalo, guys! Why are we wasting time?",
+      "caption": "CHALO, GUYS! WHY ARE WE WASTING TIME?",
+      "highlight": [
+        "WASTING",
+        "TIME?"
+      ]
+    },
+    {
+      "id": "e2_c03_unbelievable",
+      "who": "CAPTAIN",
+      "scene": 2,
+      "text": "Unbelievable.",
+      "caption": "UNBELIEVABLE.",
+      "highlight": [
+        "UNBELIEVABLE."
+      ]
+    },
+    {
+      "id": "e2_c04_motogp",
+      "who": "CAPTAIN",
+      "scene": 3,
+      "text": "Every group has one guy who thinks his Monster Energy stickers came with a MotoGP contract.",
+      "caption": "EVERY GROUP HAS ONE GUY WHO THINKS HIS MONSTER ENERGY STICKERS CAME WITH A MOTOGP CONTRACT.",
+      "highlight": [
+        "MOTOGP",
+        "CONTRACT."
+      ]
+    },
+    {
+      "id": "e2_p01_racetrack",
+      "who": "PLAN",
+      "scene": 3,
+      "text": "If you want to race, go to a racetrack! We're here to ride!",
+      "caption": "IF YOU WANT TO RACE, GO TO A RACETRACK! WE'RE HERE TO RIDE!",
+      "highlight": [
+        "RACETRACK!"
+      ]
+    },
+    {
+      "id": "e2_r01_control",
+      "who": "CHAPRII",
+      "scene": 3,
+      "text": "Bro, everything was under control!",
+      "caption": "BRO, EVERYTHING WAS UNDER CONTROL!",
+      "highlight": [
+        "CONTROL!"
+      ]
+    },
+    {
+      "id": "e2_p02_matha",
+      "who": "PLAN",
+      "scene": 3,
+      "language": "bn-IN",
+      "tts": "ভাই, তোর কি মাথা খারাপ হয়ে গেছে?",
+      "text": "Bhai, tor ki matha kharap hoye geche? [BEEP]!",
+      "caption": "BHAI, TOR KI MATHA KHARAP HOYE GECHE? [BEEP]!",
+      "translation": "Bro, have you lost your mind?",
+      "highlight": [
+        "[BEEP]!"
+      ]
+    },
+    {
+      "id": "e2_c05_terminated",
+      "who": "CAPTAIN",
+      "scene": 3,
+      "text": "Contract terminated.",
+      "caption": "CONTRACT TERMINATED.",
+      "highlight": [
+        "TERMINATED."
+      ]
+    },
+    {
+      "id": "e2_c06_ladakh",
+      "who": "CAPTAIN",
+      "scene": 4,
+      "text": "Bro packed for three days in Ladakh. We're going to a dhaba.",
+      "caption": "BRO PACKED FOR THREE DAYS IN LADAKH. WE'RE GOING TO A DHABA.",
+      "highlight": [
+        "DHABA."
+      ]
+    },
+    {
+      "id": "e2_k01_lastshot",
+      "who": "CREATOR",
+      "scene": 4,
+      "text": "Guys, one last shot!",
+      "caption": "GUYS, ONE LAST SHOT!",
+      "highlight": [
+        "LAST",
+        "SHOT!"
+      ]
+    },
+    {
+      "id": "e2_c07_seven",
+      "who": "CAPTAIN",
+      "scene": 4,
+      "text": "We've had seven photo shoots and haven't had breakfast.",
+      "caption": "WE'VE HAD SEVEN PHOTO SHOOTS AND HAVEN'T HAD BREAKFAST.",
+      "highlight": [
+        "SEVEN",
+        "BREAKFAST."
+      ]
+    },
+    {
+      "id": "e2_k02_tonight",
+      "who": "CREATOR",
+      "scene": 4,
+      "text": "I'll send the photos tonight, bhai.",
+      "caption": "I'LL SEND THE PHOTOS TONIGHT, BHAI.",
+      "highlight": [
+        "TONIGHT,"
+      ]
+    },
+    {
+      "id": "e2_c08_patience",
+      "who": "CAPTAIN",
+      "scene": 5,
+      "text": "First aid, tools, puncture kit. This man carries everything except patience.",
+      "caption": "FIRST AID, TOOLS, PUNCTURE KIT. THIS MAN CARRIES EVERYTHING EXCEPT PATIENCE.",
+      "highlight": [
+        "PATIENCE."
+      ]
+    },
+    {
+      "id": "e2_c09_disaster",
+      "who": "CAPTAIN",
+      "scene": 5,
+      "text": "Honestly, without him, we'd be a disaster management team.",
+      "caption": "HONESTLY, WITHOUT HIM, WE'D BE A DISASTER MANAGEMENT TEAM.",
+      "highlight": [
+        "DISASTER"
+      ]
+    },
+    {
+      "id": "e2_c10_water",
+      "who": "CAPTAIN",
+      "scene": 6,
+      "text": "Five-minute water break, guys!",
+      "caption": "FIVE-MINUTE WATER BREAK, GUYS!",
+      "highlight": [
+        "WATER"
+      ]
+    },
+    {
+      "id": "e2_p03_abar",
+      "who": "PLAN",
+      "scene": 6,
+      "language": "bn-IN",
+      "tts": "আবার সিগারেট?! ভাই, প্রতি পঞ্চাশ কিলোমিটারে এই এক নাটক!",
+      "text": "Abar cigarette?! Bhai, proti ponchash kilometre ei ek natok! [BEEP]!",
+      "caption": "ABAR CIGARETTE?! BHAI, PROTI PONCHASH KILOMETRE EI EK NATOK! [BEEP]!",
+      "translation": "Cigarette AGAIN?! Every fifty kilometres, the same drama!",
+      "highlight": [
+        "ABAR",
+        "[BEEP]!"
+      ]
+    },
+    {
+      "id": "e2_n01_lastone",
+      "who": "NOMAD",
+      "scene": 6,
+      "text": "Last one, bhai. Promise.",
+      "caption": "LAST ONE, BHAI. PROMISE.",
+      "highlight": [
+        "PROMISE."
+      ]
+    },
+    {
+      "id": "e2_c11_nicotine",
+      "who": "CAPTAIN",
+      "scene": 6,
+      "text": "His bike runs on petrol. Apparently, our itinerary runs on nicotine.",
+      "caption": "HIS BIKE RUNS ON PETROL. APPARENTLY, OUR ITINERARY RUNS ON NICOTINE.",
+      "highlight": [
+        "NICOTINE."
+      ]
+    },
+    {
+      "id": "e2_c12_recap",
+      "who": "CAPTAIN",
+      "scene": 7,
+      "text": "An hour late, seven photo shoots, countless lectures and god knows how many breaks.",
+      "caption": "AN HOUR LATE, SEVEN PHOTO SHOOTS, COUNTLESS LECTURES AND GOD KNOWS HOW MANY BREAKS.",
+      "highlight": [
+        "HOUR",
+        "LATE,",
+        "SEVEN",
+        "BREAKS."
+      ]
+    },
+    {
+      "id": "e2_c13_nextsunday",
+      "who": "CAPTAIN",
+      "scene": 7,
+      "text": "Same time next Sunday?",
+      "caption": "SAME TIME NEXT SUNDAY?",
+      "highlight": [
+        "NEXT",
+        "SUNDAY?"
+      ]
+    },
+    {
+      "id": "e2_g01_done_plan",
+      "who": "PLAN",
+      "scene": 7,
+      "group": "done",
+      "text": "Done!",
+      "caption": "DONE!",
+      "highlight": [
+        "DONE!"
+      ]
+    },
+    {
+      "id": "e2_g01_done_chaprii",
+      "who": "CHAPRII",
+      "scene": 7,
+      "group": "done",
+      "text": "Done!",
+      "caption": "DONE!",
+      "highlight": [
+        "DONE!"
+      ],
+      "subtitles": false
+    },
+    {
+      "id": "e2_g01_done_creator",
+      "who": "CREATOR",
+      "scene": 7,
+      "group": "done",
+      "text": "Done!",
+      "caption": "DONE!",
+      "highlight": [
+        "DONE!"
+      ],
+      "subtitles": false
+    },
+    {
+      "id": "e2_g01_done_nomad",
+      "who": "NOMAD",
+      "scene": 7,
+      "group": "done",
+      "text": "Done!",
+      "caption": "DONE!",
+      "highlight": [
+        "DONE!"
+      ],
+      "subtitles": false
+    },
+    {
+      "id": "e2_g01_done_latif",
+      "who": "LATIF",
+      "scene": 7,
+      "group": "done",
+      "text": "Done!",
+      "caption": "DONE!",
+      "highlight": [
+        "DONE!"
+      ],
+      "subtitles": false
+    },
+    {
+      "id": "e2_l03_sixsharp",
+      "who": "LATIF",
+      "scene": 7,
+      "text": "Six sharp!",
+      "caption": "SIX SHARP!",
+      "highlight": [
+        "SIX",
+        "SHARP!"
+      ]
+    },
+    {
+      "id": "e2_c14_yeahright",
+      "who": "CAPTAIN",
+      "scene": 7,
+      "text": "Yeah, right.",
+      "caption": "YEAH, RIGHT.",
+      "highlight": []
+    }
+  ]
+}

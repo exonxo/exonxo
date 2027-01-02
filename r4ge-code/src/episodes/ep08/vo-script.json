@@ -1,0 +1,411 @@
+{
+  "episode": "ep08",
+  "title": "100% Coming, Bro.",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 1.15,
+    "temperature": 0.7,
+    "sampleRate": 48000
+  },
+  "cast": {
+    "CAPTAIN": {
+      "speaker": "aditya",
+      "pace": 1.15,
+      "note": "polite organiser, patience running out"
+    },
+    "PLAN": {
+      "speaker": "varun",
+      "pace": 1.0,
+      "note": "Classic rider: deep, dry, short-tempered"
+    },
+    "LATIF": {
+      "speaker": "ashutosh",
+      "pace": 0.9,
+      "note": "early for once, confused"
+    },
+    "CANCELLER": {
+      "speaker": "mani",
+      "pace": 1.0,
+      "note": "Serial Canceller: deep, friendly, convincing (client chose test A; Hinglish test approved 1 January 2027)"
+    },
+    "SCIENTIST": {
+      "speaker": "amit",
+      "pace": 1.0,
+      "note": "Weather Scientist: serious, technical (client chose test B)"
+    },
+    "WIFE": {
+      "speaker": "kavitha",
+      "pace": 1.0,
+      "note": "heard from another room, never seen (client chose test C)"
+    },
+    "PENDING": {
+      "speaker": "manan",
+      "pace": 0.9,
+      "note": "Permission Pending Guy: one whispered word"
+    }
+  },
+  "delivery": "Fifth cut: Hinglish voices (`say` = what is heard, `tts` = the text sent to the voice service), English captions (`caption`). `approved` = index of the take in the client-approved voice test. fx: phone speaker, room (through a wall), quiet, creepy (the dark moment).",
+  "beeps": {},
+  "lines": [
+    {
+      "id": "e8_h01_pakka",
+      "who": "CANCELLER",
+      "scene": "promise",
+      "text": "Tomorrow for sure, bro! 100% coming!",
+      "caption": "TOMORROW FOR SURE, BRO! 100% COMING!",
+      "highlight": [
+        "100%"
+      ],
+      "language": "hi-IN",
+      "say": "Kal pakka, bhai! Hundred percent coming!",
+      "tts": "कल पक्का, भाई! Hundred percent coming!",
+      "approved": 0
+    },
+    {
+      "id": "e8_h02_checked",
+      "who": "SCIENTIST",
+      "scene": "promise",
+      "text": "Checked the weather. Twice.",
+      "caption": "CHECKED THE WEATHER. TWICE.",
+      "highlight": [
+        "TWICE."
+      ],
+      "language": "hi-IN",
+      "say": "Weather check kar liya. Do baar.",
+      "tts": "Weather check कर लिया। दो बार।"
+    },
+    {
+      "id": "e8_h03b_confirm",
+      "who": "PENDING",
+      "scene": "promise",
+      "text": "Confirmed, bro! Nobody can stop me.",
+      "caption": "CONFIRMED, BRO! NOBODY CAN STOP ME.",
+      "highlight": [
+        "CONFIRMED,"
+      ],
+      "language": "hi-IN",
+      "say": "Confirm hai, bhai! Mujhe koi nahi rok sakta.",
+      "tts": "Confirm है, भाई! मुझे कोई नहीं रोक सकता।",
+      "fx": "quiet"
+    },
+    {
+      "id": "e8_h04_pachees",
+      "who": "CAPTAIN",
+      "scene": "reality",
+      "text": "Twenty-five confirmed.",
+      "caption": "TWENTY-FIVE CONFIRMED.",
+      "highlight": [
+        "TWENTY-FIVE"
+      ],
+      "language": "hi-IN",
+      "say": "Pachees confirm the.",
+      "tts": "पच्चीस confirm थे।",
+      "approved": 1
+    },
+    {
+      "id": "e8_h05_paanch",
+      "who": "PLAN",
+      "scene": "reality",
+      "text": "Five humans. Twenty notifications.",
+      "caption": "FIVE HUMANS. TWENTY NOTIFICATIONS.",
+      "highlight": [
+        "NOTIFICATIONS."
+      ],
+      "language": "hi-IN",
+      "say": "Paanch insaan. Bees notification.",
+      "tts": "पाँच इंसान। बीस notification।",
+      "approved": 2
+    },
+    {
+      "id": "e8_h06_baadal",
+      "who": "SCIENTIST",
+      "scene": "scientist",
+      "text": "Bro, there's a cloud 87 kilometres away. Not risking it.",
+      "caption": "BRO, THERE'S A CLOUD 87 KILOMETRES AWAY. NOT RISKING IT.",
+      "highlight": [
+        "87",
+        "KILOMETRES"
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, satasi kilometre door ek baadal hai. Risk nahi lunga.",
+      "tts": "भाई, सत्तासी kilometre दूर एक बादल है। Risk नहीं लूँगा।"
+    },
+    {
+      "id": "e8_h07_chaand",
+      "who": "PLAN",
+      "scene": "scientist",
+      "text": "We're going for breakfast. Not to the moon.",
+      "caption": "WE'RE GOING FOR BREAKFAST. NOT TO THE MOON.",
+      "highlight": [
+        "MOON."
+      ],
+      "language": "hi-IN",
+      "say": "Breakfast pe ja rahe hain. Chaand pe nahi.",
+      "tts": "Breakfast पे जा रहे हैं। चाँद पे नहीं।"
+    },
+    {
+      "id": "e8_h25_koibaat",
+      "who": "CAPTAIN",
+      "scene": "scientist",
+      "text": "No problem.",
+      "caption": "NO PROBLEM.",
+      "highlight": [],
+      "language": "hi-IN",
+      "say": "Koi baat nahi.",
+      "tts": "कोई बात नहीं।"
+    },
+    {
+      "id": "e8_h08_kahan",
+      "who": "WIFE",
+      "scene": "pending",
+      "text": "Where are you going?",
+      "caption": "WHERE ARE YOU GOING?",
+      "highlight": [
+        "WHERE"
+      ],
+      "language": "hi-IN",
+      "say": "Kahan ja rahe ho?",
+      "tts": "कहाँ जा रहे हो?",
+      "fx": "room"
+    },
+    {
+      "id": "e8_h09_doodh",
+      "who": "PENDING",
+      "scene": "pending",
+      "text": "To get milk.",
+      "caption": "TO GET MILK.",
+      "highlight": [
+        "MILK."
+      ],
+      "language": "hi-IN",
+      "say": "Doodh lene.",
+      "tts": "दूध लेने।"
+    },
+    {
+      "id": "e8_h10_helmet",
+      "who": "WIFE",
+      "scene": "pending",
+      "text": "Wearing a helmet?",
+      "caption": "WEARING A HELMET?",
+      "highlight": [
+        "HELMET?"
+      ],
+      "language": "hi-IN",
+      "say": "Helmet pehen ke?",
+      "tts": "Helmet पहन के?",
+      "fx": "room"
+    },
+    {
+      "id": "e8_h21_nahi",
+      "who": "PENDING",
+      "scene": "pending",
+      "text": "Bro, I'm not coming. I have to get milk.",
+      "caption": "BRO, I'M NOT COMING. I HAVE TO GET MILK.",
+      "highlight": [
+        "NOT",
+        "MILK."
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, main nahi aa raha. Doodh lena hai.",
+      "tts": "भाई, मैं नहीं आ रहा। दूध लेना है।"
+    },
+    {
+      "id": "e8_h26_theek",
+      "who": "CAPTAIN",
+      "scene": "pending",
+      "text": "Fine.",
+      "caption": "FINE.",
+      "highlight": [
+        "FINE."
+      ],
+      "language": "hi-IN",
+      "say": "Theek... hai.",
+      "tts": "ठीक... है।",
+      "pace": 0.9
+    },
+    {
+      "id": "e8_h11_start",
+      "who": "CANCELLER",
+      "scene": "note",
+      "text": "Bro, the bike won't start. You guys go.",
+      "caption": "BRO, THE BIKE WON'T START. YOU GUYS GO.",
+      "highlight": [
+        "WON'T",
+        "START."
+      ],
+      "language": "hi-IN",
+      "say": "Bhai, bike start hi nahi ho rahi. Tum log niklo.",
+      "tts": "भाई, bike start ही नहीं हो रही। तुम लोग निकलो।",
+      "approved": 3,
+      "fx": "phone"
+    },
+    {
+      "id": "e8_h12_ruk",
+      "who": "CAPTAIN",
+      "scene": "note",
+      "text": "Wait there. I'm sending a mechanic.",
+      "caption": "WAIT THERE. I'M SENDING A MECHANIC.",
+      "highlight": [
+        "MECHANIC."
+      ],
+      "language": "hi-IN",
+      "say": "Tu ruk. Mechanic bhej raha hoon.",
+      "tts": "तू रुक। Mechanic भेज रहा हूँ।",
+      "approved": 4
+    },
+    {
+      "id": "e8_h13_kaun",
+      "who": "LATIF",
+      "scene": "note",
+      "text": "Which mechanic?",
+      "caption": "WHICH MECHANIC?",
+      "highlight": [],
+      "language": "hi-IN",
+      "say": "Mechanic kaun?",
+      "tts": "Mechanic कौन?"
+    },
+    {
+      "id": "e8_h14_hum",
+      "who": "CAPTAIN",
+      "scene": "note",
+      "text": "The five of us.",
+      "caption": "THE FIVE OF US.",
+      "highlight": [
+        "FIVE"
+      ],
+      "language": "hi-IN",
+      "say": "Hum paanch.",
+      "tts": "हम पाँच।"
+    },
+    {
+      "id": "e8_h15_list",
+      "who": "CAPTAIN",
+      "scene": "note",
+      "text": "Your name is on the list? You are coming.",
+      "caption": "YOUR NAME IS ON THE LIST? YOU ARE COMING.",
+      "highlight": [
+        "LIST?",
+        "COMING."
+      ],
+      "language": "hi-IN",
+      "say": "List mein naam hai? Toh tu aa raha hai.",
+      "tts": "List में नाम है? तो तू आ रहा है।",
+      "fx": "creepy",
+      "pace": 0.85
+    },
+    {
+      "id": "e8_h16_chamatkar",
+      "who": "PLAN",
+      "scene": "raid",
+      "text": "A miracle.",
+      "caption": "A MIRACLE.",
+      "highlight": [
+        "MIRACLE."
+      ],
+      "language": "hi-IN",
+      "say": "Chamatkar.",
+      "tts": "चमत्कार।"
+    },
+    {
+      "id": "e8_h17_theek",
+      "who": "CANCELLER",
+      "scene": "raid",
+      "text": "Bro... how did it get fixed?",
+      "caption": "BRO... HOW DID IT GET FIXED?",
+      "highlight": [
+        "FIXED?"
+      ],
+      "language": "hi-IN",
+      "say": "Bhai... theek kaise ho gayi?",
+      "tts": "भाई... ठीक कैसे हो गई?",
+      "approved": 5
+    },
+    {
+      "id": "e8_h18_owner",
+      "who": "CAPTAIN",
+      "scene": "raid",
+      "text": "The bike was fine. The owner was faulty.",
+      "caption": "THE BIKE WAS FINE. THE OWNER WAS FAULTY.",
+      "highlight": [
+        "OWNER"
+      ],
+      "language": "hi-IN",
+      "say": "Bike theek thi. Owner kharab tha.",
+      "tts": "Bike ठीक थी। Owner ख़राब था।",
+      "approved": 6
+    },
+    {
+      "id": "e8_h24_doodhbhi",
+      "who": "WIFE",
+      "scene": "pickup",
+      "text": "And bring the milk!",
+      "caption": "AND BRING THE MILK!",
+      "highlight": [
+        "MILK!"
+      ],
+      "language": "hi-IN",
+      "say": "Doodh bhi le aana!",
+      "tts": "दूध भी ले आना!",
+      "fx": "room"
+    },
+    {
+      "id": "e8_h19_newyear",
+      "who": "CANCELLER",
+      "scene": "breakfast",
+      "text": "Happy New Year, bro! Next Sunday, for sure!",
+      "caption": "HAPPY NEW YEAR, BRO! NEXT SUNDAY, FOR SURE!",
+      "highlight": [
+        "SURE!"
+      ],
+      "language": "hi-IN",
+      "say": "Happy New Year, bhai! Next Sunday bhi pakka!",
+      "tts": "Happy New Year, भाई! Next Sunday भी पक्का!",
+      "approved": 7
+    },
+    {
+      "id": "e8_h20_address",
+      "who": "PLAN",
+      "scene": "breakfast",
+      "text": "Now we know the address too.",
+      "caption": "NOW WE KNOW THE ADDRESS TOO.",
+      "highlight": [
+        "ADDRESS"
+      ],
+      "language": "hi-IN",
+      "say": "Ab toh address bhi pata hai.",
+      "tts": "अब तो address भी पता है।",
+      "approved": 8
+    },
+    {
+      "id": "e8_h22_pakka",
+      "who": "CAPTAIN",
+      "scene": "breakfast",
+      "text": "For sure?",
+      "caption": "FOR SURE?",
+      "highlight": [
+        "SURE?"
+      ],
+      "language": "hi-IN",
+      "say": "Pakka?",
+      "tts": "पक्का?",
+      "fx": "creepy",
+      "pace": 0.85
+    },
+    {
+      "id": "e8_h23_paanch",
+      "who": "CANCELLER",
+      "scene": "breakfast",
+      "text": "I'll be there at five, bro.",
+      "caption": "I'LL BE THERE AT FIVE, BRO.",
+      "highlight": [
+        "FIVE,"
+      ],
+      "language": "hi-IN",
+      "say": "Paanch baje aa jaunga, bhai.",
+      "tts": "पाँच बजे आ जाऊँगा, भाई।"
+    }
+  ]
+}

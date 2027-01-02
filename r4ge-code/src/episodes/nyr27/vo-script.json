@@ -1,0 +1,105 @@
+{
+ "episode": "nyr27",
+ "title": "NEW YEAR RIDE 2027",
+ "voice": {
+  "provider": "sarvam",
+  "model": "bulbul:v3",
+  "speaker": "aditya",
+  "language": "en-IN",
+  "pace": 1.15,
+  "temperature": 0.7,
+  "sampleRate": 48000
+ },
+ "cast": {
+  "CAPTAIN": {
+   "speaker": "aditya",
+   "pace": 1.15,
+   "note": "the Captain announces the ride: warm, sure, unhurried"
+  }
+ },
+ "delivery": "The client's own words. A calm invitation, not a hard sell. A clear beat between the two questions.",
+ "beeps": {},
+ "lines": [
+  {
+   "id": "ny_1_sunday",
+   "who": "CAPTAIN",
+   "scene": "hook",
+   "text": "The first Sunday of 2027. How are you starting yours?",
+   "caption": "THE FIRST SUNDAY OF 2027. HOW ARE YOU STARTING YOURS?",
+   "highlight": [
+    "2027.",
+    "YOURS?"
+   ],
+   "tts": "The first Sunday of twenty twenty seven. How are you starting yours?"
+  },
+  {
+   "id": "ny_2_presents",
+   "who": "CAPTAIN",
+   "scene": "crew",
+   "text": "R4GE presents the New Year Ride 2027.",
+   "caption": "R4GE PRESENTS THE NEW YEAR RIDE 2027.",
+   "highlight": [
+    "R4GE",
+    "2027."
+   ],
+   "tts": "Rage presents, the New Year Ride, twenty twenty seven."
+  },
+  {
+   "id": "ny_3_journey",
+   "who": "CAPTAIN",
+   "scene": "journey",
+   "text": "January 3rd. We're heading to Mother's Hut, Krishnanagar, for our first breakfast ride of the year.",
+   "caption": "JANUARY 3RD. WE'RE HEADING TO MOTHER'S HUT, KRISHNANAGAR, FOR OUR FIRST BREAKFAST RIDE OF THE YEAR.",
+   "highlight": [
+    "3RD.",
+    "KRISHNANAGAR,",
+    "BREAKFAST"
+   ],
+   "tts": "January third. We're heading to Mother's Hut, Krishnanagar, for our first breakfast ride of the year."
+  },
+  {
+   "id": "ny_4_meetup",
+   "who": "CAPTAIN",
+   "scene": "meetup",
+   "text": "Airport–Belgharia. Reporting at 6 AM. Departure at 6:30 sharp.",
+   "caption": "AIRPORT–BELGHARIA. REPORTING AT 6 AM. DEPARTURE AT 6:30 SHARP.",
+   "highlight": [
+    "6",
+    "AM.",
+    "6:30"
+   ],
+   "tts": "Airport, Belghariya. Reporting at six A M. Departure at six thirty, sharp."
+  },
+  {
+   "id": "ny_5_viikaara",
+   "who": "CAPTAIN",
+   "scene": "invite",
+   "text": "VIIKAARA is joining us.",
+   "caption": "VIIKAARA IS JOINING US.",
+   "highlight": [],
+   "tts": "Veekaaraa is joining us."
+  },
+  {
+   "id": "ny_5_viikaara_b",
+   "who": "CAPTAIN",
+   "scene": "invite",
+   "text": "VIIKAARA is joining us.",
+   "caption": "VIIKAARA IS JOINING US.",
+   "highlight": [],
+   "tts": "Vikaara is joining us.",
+   "spare": true,
+   "subtitles": false
+  },
+  {
+   "id": "ny_6_areyou",
+   "who": "CAPTAIN",
+   "scene": "invite",
+   "text": "Are you?",
+   "caption": "ARE YOU?",
+   "highlight": [
+    "YOU?"
+   ],
+   "tts": "Are you?"
+  }
+ ]
+}

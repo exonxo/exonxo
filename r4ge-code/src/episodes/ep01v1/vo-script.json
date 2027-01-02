@@ -1,0 +1,30 @@
+{
+  "episode": "ep01",
+  "title": "Bro Thinks He's the Main Character",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "language": "en-IN",
+    "pace": 0.95,
+    "sampleRate": 48000
+  },
+  "delivery": "Captain: natural Indian English, mid-low, slightly gravelly, dry deadpan. Like roasting friends at a breakfast stop. Punchlines land through timing and silence, never shouting.",
+  "lines": [
+    {"id": "01_hook", "scene": 1, "targetStart": 0.25, "text": "POV: You joined a Sunday breakfast ride... but bro thinks he's qualifying for MotoGP.", "caption": "POV: YOU JOINED A SUNDAY BREAKFAST RIDE… BUT BRO THINKS HE'S QUALIFYING FOR MOTOGP.", "highlight": ["MOTOGP."]},
+    {"id": "02_valentino", "scene": 2, "targetStart": 7.7, "text": "Relax, Valentino.", "caption": "RELAX, VALENTINO.", "highlight": ["VALENTINO."]},
+    {"id": "03_parathas", "scene": 2, "targetStart": 9.0, "text": "We're going for parathas, not a podium finish.", "caption": "WE'RE GOING FOR PARATHAS, NOT A PODIUM FINISH.", "highlight": ["PARATHAS,"]},
+    {"id": "04_thisguy", "scene": 3, "targetStart": 12.2, "text": "And this guy?", "caption": "AND THIS GUY?", "highlight": []},
+    {"id": "05_onebad", "scene": 3, "targetStart": 13.8, "text": "Maintaining a safe distance of exactly... one bad decision.", "caption": "MAINTAINING A SAFE DISTANCE OF EXACTLY… ONE BAD DECISION.", "highlight": ["ONE", "BAD", "DECISION."]},
+    {"id": "06_backoff", "scene": 3, "targetStart": 18.4, "text": "Back off, brother. Personal space exists on highways too.", "caption": "BACK OFF, BROTHER. PERSONAL SPACE EXISTS ON HIGHWAYS TOO.", "highlight": ["PERSONAL", "SPACE"]},
+    {"id": "07_lost", "scene": 4, "targetStart": 22.3, "text": "Lost your group?", "caption": "LOST YOUR GROUP?", "highlight": []},
+    {"id": "08_furious", "scene": 4, "targetStart": 23.8, "text": "You're not in a Fast and Furious sequel, brother.", "caption": "YOU'RE NOT IN A FAST AND FURIOUS SEQUEL, BROTHER.", "highlight": ["FAST", "AND", "FURIOUS"]},
+    {"id": "09_plan", "scene": 4, "targetStart": 27.9, "text": "Stick to the plan. We'll regroup.", "caption": "STICK TO THE PLAN. WE'LL REGROUP.", "highlight": ["REGROUP."]},
+    {"id": "10_aura", "scene": 5, "targetStart": 31.4, "text": "You know what actually gives you aura?", "caption": "YOU KNOW WHAT ACTUALLY GIVES YOU AURA?", "highlight": ["AURA?"]},
+    {"id": "11_predictably", "scene": 5, "targetStart": 34.0, "text": "Riding predictably, respecting the road, and looking out for your boys.", "caption": "RIDING PREDICTABLY, RESPECTING THE ROAD, AND LOOKING OUT FOR YOUR BOYS.", "highlight": ["PREDICTABLY,", "BOYS."]},
+    {"id": "12_throttle", "scene": 6, "targetStart": 41.4, "text": "Anybody can twist a throttle.", "caption": "ANYBODY CAN TWIST A THROTTLE.", "highlight": []},
+    {"id": "13_ride", "scene": 6, "targetStart": 43.6, "text": "Not everyone knows how to ride.", "caption": "NOT EVERYONE KNOWS HOW TO RIDE.", "highlight": ["RIDE."]},
+    {"id": "14_send", "scene": 7, "targetStart": 46.6, "text": "Send this to that one guy.", "caption": "SEND THIS TO THAT ONE GUY.", "highlight": ["THAT", "ONE", "GUY."]},
+    {"id": "15_who", "scene": 7, "targetStart": 48.4, "text": "You know exactly who.", "caption": "YOU KNOW EXACTLY WHO.", "highlight": ["WHO."]}
+  ]
+}

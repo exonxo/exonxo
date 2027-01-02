@@ -1,0 +1,462 @@
+{
+ "fps": 30,
+ "lines": [
+  {
+   "id": "s1_c01_phone",
+   "file": "audio/vo/s1_c01_phone.wav",
+   "durationSec": 1.52,
+   "durationFrames": 46,
+   "words": [
+    {
+     "text": "CHECK",
+     "startSec": 0.04,
+     "endSec": 0.15
+    },
+    {
+     "text": "YOUR",
+     "startSec": 0.15,
+     "endSec": 0.39
+    },
+    {
+     "text": "PHONE",
+     "startSec": 0.39,
+     "endSec": 0.69
+    },
+    {
+     "text": "WHILE",
+     "startSec": 0.89,
+     "endSec": 1.12
+    },
+    {
+     "text": "RIDING?",
+     "startSec": 1.12,
+     "endSec": 1.48
+    }
+   ],
+   "whisperText": "Check your phone while riding.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s1_c02_metres",
+   "file": "audio/vo/s1_c02_metres.wav",
+   "durationSec": 4.46,
+   "durationFrames": 134,
+   "words": [
+    {
+     "text": "AT",
+     "startSec": 0.02,
+     "endSec": 0.195
+    },
+    {
+     "text": "SIXTY,",
+     "startSec": 0.195,
+     "endSec": 0.72,
+     "interpolated": true
+    },
+    {
+     "text": "ONE",
+     "startSec": 0.93,
+     "endSec": 1.076
+    },
+    {
+     "text": "SECOND",
+     "startSec": 1.076,
+     "endSec": 1.436
+    },
+    {
+     "text": "MEANS",
+     "startSec": 1.436,
+     "endSec": 1.88
+    },
+    {
+     "text": "NEARLY",
+     "startSec": 1.88,
+     "endSec": 2.449
+    },
+    {
+     "text": "SEVENTEEN",
+     "startSec": 2.449,
+     "endSec": 3.06,
+     "interpolated": true
+    },
+    {
+     "text": "METRES,",
+     "startSec": 3.06,
+     "endSec": 3.42
+    },
+    {
+     "text": "WITHOUT",
+     "startSec": 3.7,
+     "endSec": 3.99
+    },
+    {
+     "text": "LOOKING.",
+     "startSec": 3.99,
+     "endSec": 4.41
+    }
+   ],
+   "whisperText": "At 60, one second means nearly 17 meters, without looking.",
+   "matchScore": 0.804
+  },
+  {
+   "id": "s1_c03_brakes",
+   "file": "audio/vo/s1_c03_brakes.wav",
+   "durationSec": 2.49,
+   "durationFrames": 75,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.03,
+     "endSec": 0.22
+    },
+    {
+     "text": "YOU",
+     "startSec": 0.22,
+     "endSec": 0.4
+    },
+    {
+     "text": "HAVEN'T",
+     "startSec": 0.4,
+     "endSec": 0.763
+    },
+    {
+     "text": "EVEN",
+     "startSec": 0.763,
+     "endSec": 1.003
+    },
+    {
+     "text": "TOUCHED",
+     "startSec": 1.003,
+     "endSec": 1.423
+    },
+    {
+     "text": "THE",
+     "startSec": 1.423,
+     "endSec": 1.74
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 1.82,
+     "endSec": 2.44
+    }
+   ],
+   "whisperText": "And you have not even touched the brakes.",
+   "matchScore": 0.985
+  },
+  {
+   "id": "s1_c04_same",
+   "file": "audio/vo/s1_c04_same.wav",
+   "durationSec": 3.53,
+   "durationFrames": 106,
+   "words": [
+    {
+     "text": "SAME",
+     "startSec": 0.01,
+     "endSec": 0.31
+    },
+    {
+     "text": "SPEED.",
+     "startSec": 0.31,
+     "endSec": 0.68
+    },
+    {
+     "text": "SAME",
+     "startSec": 0.87,
+     "endSec": 1.113
+    },
+    {
+     "text": "BRAKES.",
+     "startSec": 1.113,
+     "endSec": 1.66
+    },
+    {
+     "text": "ONLY",
+     "startSec": 1.87,
+     "endSec": 2.118
+    },
+    {
+     "text": "ONE",
+     "startSec": 2.118,
+     "endSec": 2.57
+    },
+    {
+     "text": "RIDER",
+     "startSec": 2.57,
+     "endSec": 2.87
+    },
+    {
+     "text": "WAS",
+     "startSec": 2.87,
+     "endSec": 3.05
+    },
+    {
+     "text": "LOOKING.",
+     "startSec": 3.05,
+     "endSec": 3.47
+    }
+   ],
+   "whisperText": "Same speed, same brakes, only one rider was looking.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s1_r01_abs",
+   "file": "audio/vo/s1_r01_abs.wav",
+   "durationSec": 1.86,
+   "durationFrames": 56,
+   "words": [
+    {
+     "text": "BRO,",
+     "startSec": 0.04,
+     "endSec": 0.36
+    },
+    {
+     "text": "BUT",
+     "startSec": 0.5,
+     "endSec": 0.607
+    },
+    {
+     "text": "I",
+     "startSec": 0.607,
+     "endSec": 0.822
+    },
+    {
+     "text": "HAVE",
+     "startSec": 0.822,
+     "endSec": 1.08
+    },
+    {
+     "text": "ABS!",
+     "startSec": 1.18,
+     "endSec": 1.81
+    }
+   ],
+   "whisperText": "Bro, but I have abs.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s1_c05_after",
+   "file": "audio/vo/s1_c05_after.wav",
+   "durationSec": 3.75,
+   "durationFrames": 113,
+   "words": [
+    {
+     "text": "ABS",
+     "startSec": 0.03,
+     "endSec": 0.36
+    },
+    {
+     "text": "WORKS",
+     "startSec": 0.36,
+     "endSec": 0.813
+    },
+    {
+     "text": "AFTER",
+     "startSec": 0.813,
+     "endSec": 1.24
+    },
+    {
+     "text": "YOU",
+     "startSec": 1.24,
+     "endSec": 1.42
+    },
+    {
+     "text": "BRAKE.",
+     "startSec": 1.42,
+     "endSec": 1.72
+    },
+    {
+     "text": "IT",
+     "startSec": 2.01,
+     "endSec": 2.09
+    },
+    {
+     "text": "CAN'T",
+     "startSec": 2.09,
+     "endSec": 2.329
+    },
+    {
+     "text": "GIVE",
+     "startSec": 2.329,
+     "endSec": 2.569
+    },
+    {
+     "text": "THOSE",
+     "startSec": 2.569,
+     "endSec": 2.869
+    },
+    {
+     "text": "METRES",
+     "startSec": 2.869,
+     "endSec": 3.229
+    },
+    {
+     "text": "BACK.",
+     "startSec": 3.229,
+     "endSec": 3.7
+    }
+   ],
+   "whisperText": "ABS works after you brake. It cannot give those meters back.",
+   "matchScore": 0.957
+  },
+  {
+   "id": "s1_c06_follow",
+   "file": "audio/vo/s1_c06_follow.wav",
+   "durationSec": 4.08,
+   "durationFrames": 123,
+   "words": [
+    {
+     "text": "WANT",
+     "startSec": 0.04,
+     "endSec": 0.294
+    },
+    {
+     "text": "TO",
+     "startSec": 0.294,
+     "endSec": 0.414
+    },
+    {
+     "text": "LEARN",
+     "startSec": 0.414,
+     "endSec": 0.706
+    },
+    {
+     "text": "HOW",
+     "startSec": 0.706,
+     "endSec": 0.981
+    },
+    {
+     "text": "TO",
+     "startSec": 0.981,
+     "endSec": 1.137
+    },
+    {
+     "text": "STOP",
+     "startSec": 1.137,
+     "endSec": 1.49
+    },
+    {
+     "text": "PROPERLY?",
+     "startSec": 1.59,
+     "endSec": 2.15
+    },
+    {
+     "text": "FOLLOW.",
+     "startSec": 2.43,
+     "endSec": 2.84
+    },
+    {
+     "text": "THAT'S",
+     "startSec": 3.11,
+     "endSec": 3.575
+    },
+    {
+     "text": "NEXT.",
+     "startSec": 3.575,
+     "endSec": 4.04
+    }
+   ],
+   "whisperText": "Want to learn how to stop properly? Follow. That's next.",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s1_c07_eyes",
+   "file": "audio/vo/s1_c07_eyes.wav",
+   "durationSec": 2.42,
+   "durationFrames": 73,
+   "words": [
+    {
+     "text": "TILL",
+     "startSec": 0.03,
+     "endSec": 0.221
+    },
+    {
+     "text": "THEN,",
+     "startSec": 0.221,
+     "endSec": 0.56
+    },
+    {
+     "text": "PHONE",
+     "startSec": 0.84,
+     "endSec": 1.027
+    },
+    {
+     "text": "AWAY.",
+     "startSec": 1.027,
+     "endSec": 1.68
+    },
+    {
+     "text": "EYES",
+     "startSec": 1.93,
+     "endSec": 2.088
+    },
+    {
+     "text": "UP.",
+     "startSec": 2.088,
+     "endSec": 2.38
+    }
+   ],
+   "whisperText": "Till then, phone away, eyes up!",
+   "matchScore": 1.0
+  },
+  {
+   "id": "s1_c08_send",
+   "file": "audio/vo/s1_c08_send.wav",
+   "durationSec": 3.2,
+   "durationFrames": 96,
+   "words": [
+    {
+     "text": "AND",
+     "startSec": 0.01,
+     "endSec": 0.101
+    },
+    {
+     "text": "SEND",
+     "startSec": 0.101,
+     "endSec": 0.341
+    },
+    {
+     "text": "THIS",
+     "startSec": 0.341,
+     "endSec": 0.581
+    },
+    {
+     "text": "TO",
+     "startSec": 0.581,
+     "endSec": 0.701
+    },
+    {
+     "text": "THE",
+     "startSec": 0.701,
+     "endSec": 0.853
+    },
+    {
+     "text": "FRIEND",
+     "startSec": 0.853,
+     "endSec": 1.113
+    },
+    {
+     "text": "WHO",
+     "startSec": 1.113,
+     "endSec": 1.52
+    },
+    {
+     "text": "REPLIES",
+     "startSec": 1.68,
+     "endSec": 2.183
+    },
+    {
+     "text": "WHILE",
+     "startSec": 2.183,
+     "endSec": 2.637
+    },
+    {
+     "text": "RIDING.",
+     "startSec": 2.637,
+     "endSec": 3.14
+    }
+   ],
+   "whisperText": "and send this to the friend who replies while riding.",
+   "matchScore": 1.0
+  }
+ ]
+}

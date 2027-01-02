@@ -1,0 +1,57 @@
+{
+ "note": "Source recordings for the Ep02 human-reaction SFX (read by scripts/gen_audio_ep02.py). Everything else in the Ep02 pack is synthesised.",
+ "files": {
+  "Lachkonserve_1.ogg": {
+   "title": "Lachkonserve 1 (audience laughter)",
+   "page": "https://commons.wikimedia.org/wiki/File:Lachkonserve_1.ogg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lachkonserve_1.ogg",
+   "author": "Sleepytomcat (Jens Kraglund), own work",
+   "licence": "Public domain: 'released into the public domain by its author, Sleepytomcat, at the English Wikipedia project. This applies worldwide.' ... 'grants anyone the right to use this work for any purpose, without any conditions'",
+   "sha256_original": "ccdd67e8122f3058a8086144a81014fdc0fb28d439e2d4f49464a9c30b3671c9",
+   "stored_as": "original file, unmodified",
+   "retrieved": "2026-12-21"
+  },
+  "Hm_and_sigh.flac": {
+   "title": "Hm and sigh",
+   "page": "https://commons.wikimedia.org/wiki/File:Hm_and_sigh.ogg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hm_and_sigh.ogg",
+   "origin": "PDSounds http://www.pdsounds.org/sounds/hm_and_sigh (transferred to Commons by Fae)",
+   "author": "ezwa",
+   "licence": "Public domain: 'This work has been released into the public domain by its author, ezwa. This applies worldwide.'",
+   "sha256_original": "074794dbe9d91b7290a0307d02d4657b02b90762dc308824c7cd468f261440ce",
+   "stored_as": "lossless FLAC transcode of the original Ogg Vorbis (ffmpeg; libsndfile cannot open the Ogg Skeleton stream)",
+   "retrieved": "2026-12-21"
+  },
+  "Three_sighs.flac": {
+   "title": "Three sighs",
+   "page": "https://commons.wikimedia.org/wiki/File:Three_sighs.ogg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/Three_sighs.ogg",
+   "origin": "PDSounds http://www.pdsounds.org/sounds/three_sighs",
+   "author": "ezwa",
+   "licence": "Public domain: 'This work has been released into the public domain by its author, ezwa. This applies worldwide.' ... 'grants anyone the right to use this work for any purpose, without any conditions'",
+   "sha256_original": "34a24d0ceff444588965dd75874d6d96ad5deeb7f3ae851d6c47104003835b44",
+   "stored_as": "lossless FLAC transcode of the original Ogg Vorbis",
+   "retrieved": "2026-12-21"
+  },
+  "tts/*.wav": {
+   "title": "Cast vocal reactions (laughs, groans)",
+   "provider": "Sarvam AI text-to-speech, model bulbul:v3, en-IN, 48 kHz; the exact request is in each <name>.json sidecar",
+   "speakers": "aditya (Captain), ashutosh (Latif), vijay (Chaprii), sunny (Creator), varun (Plan), kabir (Nomad)",
+   "licence": "Generated under the project's Sarvam account: same terms as the episode VO (client to confirm commercial use on their Sarvam plan)",
+   "requests": "12 API calls on 2026-12-21 (6 laughs, 6 groans; 2 groan takes rejected after a whisper check and re-requested). gen_audio_ep02.py never calls the API."
+  }
+ },
+ "usedBy": {
+  "group_laugh": ["tts/laugh_*.wav (6 cast voices)", "Lachkonserve_1.ogg (public domain, quiet bed)"],
+  "group_groan": ["tts/groan_varun.wav", "tts/groan_aditya.wav", "tts/groan_ashutosh.wav", "tts/groan_kabir.wav"],
+  "collective_sigh": ["Hm_and_sigh.flac (public domain, ezwa)", "Three_sighs.flac (public domain, ezwa)", "tts/groan_ashutosh.wav"],
+  "sitcom_laugh": ["Lachkonserve_1.ogg (public domain, Sleepytomcat)"]
+ },
+ "rejected": {
+  "Small group laughter.ogg (Commons)": "CC BY 3.0 (attribution required), not CC0/PD",
+  "72843 lonemonk approx-800-laughter-only-1.wav (Commons)": "CC BY 3.0, and an 800-person crowd",
+  "Menschen-Lachen.ogg (Commons)": "CC BY-SA 4.0",
+  "Lachen Mix MM.ogg (Commons)": "CC BY 4.0 / GFDL",
+  "Laughter(s).ogg (Commons, CC0)": "licence fine, but a single high (female-range, f0 ~380 Hz) voice: wrong for an all-male crew"
+ }
+}
